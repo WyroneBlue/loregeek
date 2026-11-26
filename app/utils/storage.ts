@@ -31,8 +31,10 @@ export const STORAGE_KEYS = {
     accountPlan: (userId: string) => `loregeek:plan:${userId}`,
     /** Guest progress (only on this device). */
     progress: 'loregeek:progress',
-    /** Per-account cache of synced progress plus unsynced changes. */
+    /** Per-account cache of synced progress plus unsynced changes (and the "Hier ben je" anchor). */
     accountProgress: (userId: string) => `loregeek:progress:${userId}`,
+    /** Per-account cache of earned badges (with dates), recaps read and extras found. */
+    accountBadges: (userId: string) => `loregeek:badges:${userId}`,
     migrated: 'loregeek:migrated',
     /** Onboarding step and whether it was finished (utils/onboarding.ts). */
     onboarding: 'loregeek:onboarding',
@@ -128,6 +130,29 @@ export function clearAppStorage(storage: ListableStorage | null): string[] {
         for (let i = 0; i < storage.length; i++) {
             const key = storage.key(i)
             if (key && (key.startsWith('loregeek:') || key === LEGACY_SETTINGS_KEY)) keys.push(key)
+        }
+        for (const key of keys) storage.removeItem(key)
+    }
+    catch {
+        // Storage became unavailable: nothing more to clear.
+    }
+    return keys
+}
+
+/**
+ * Sign-out on a shared device: removes every per-account key
+ * (`loregeek:<name>:<userId>`: progress, plan, badges, ...), so the next
+ * person never sees someone else's history. Device preferences (language,
+ * reduced motion, spoiler filter, order, mode), guest state and the public
+ * catalogue overlay cache stay. Returns the removed keys.
+ */
+export function clearAccountStorage(storage: ListableStorage | null, userId: string | null | undefined): string[] {
+    if (!storage || !userId) return []
+    const keys: string[] = []
+    try {
+        for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i)
+            if (key && key.startsWith('loregeek:') && key.endsWith(`:${userId}`)) keys.push(key)
         }
         for (const key of keys) storage.removeItem(key)
     }

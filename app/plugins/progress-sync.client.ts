@@ -184,7 +184,12 @@ export default defineNuxtPlugin(() => {
         void watchPlan.checkCompletion()
     }, { immediate: true })
 
+    // Back online: the slug <-> id map may still be missing (offline start),
+    // then queued progress and the "Hier ben je" anchor are sent.
     window.addEventListener('online', () => {
-        void progress.flushPending()
+        void (async () => {
+            if (user.value) await loadTitleIds()
+            await progress.flushPending()
+        })()
     })
 })

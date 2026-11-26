@@ -31,10 +31,6 @@
         "posterWatched": "{title}, gezien",
         "posterOpen": "{title}, nog niet gezien",
         "badges": "Badges",
-        "badgeProgress": "{done} van {total}",
-        "badgeUniverses": "{done} van {total} andere universums",
-        "badgeRecaps": "{done} van {total} recaps",
-        "badgeEarned": "Verdiend",
         "community": "Community",
         "communityMeta": "Vrienden en ranglijst",
         "friends": "Vrienden",
@@ -52,7 +48,11 @@
             "Avenger": "Avenger",
             "Guardian": "Guardian",
             "Eternal": "Eternal"
-        }
+        },
+        "allBadges": "Alle {total} badges",
+        "friendsCount": "{n} vriend | {n} vrienden",
+        "requestsCount": "{n} verzoek | {n} verzoeken",
+        "rankingPlace": "#{rank} van {total} onder je vrienden"
     },
     "profileEdit": {
         "pageTitle": "Profiel bewerken",
@@ -80,6 +80,7 @@
         "back": "Terug naar profiel",
         "sections": {
             "spoilers": "Spoilers",
+            "notifications": "Meldingen",
             "display": "Weergave",
             "about": "Over",
             "privacy": "Privacy",
@@ -113,7 +114,16 @@
         "deleteAccount": "Account verwijderen",
         "deleteAccountMeta": "Wist je account en al je voortgang",
         "signIn": "Inloggen",
-        "signInMeta": "Bewaar je voortgang op al je apparaten"
+        "signInMeta": "Bewaar je voortgang op al je apparaten",
+        "notifications": "Meldingen",
+        "notificationsMeta": "Releases, vrienden, herinneringen",
+        "signOutConfirm": {
+            "title": "Uitloggen?",
+            "unsaved": "Je hebt nog {n} wijziging die niet is opgeslagen | Je hebt nog {n} wijzigingen die niet zijn opgeslagen",
+            "body": "Ze staan alleen op dit apparaat en gaan verloren als je uitlogt. Ga eerst online om ze te bewaren.",
+            "cancel": "Ingelogd blijven",
+            "confirm": "Toch uitloggen"
+        }
     },
     "language": {
         "title": "Taal",
@@ -286,5 +296,127 @@
                 }
             }
         }
+    },
+    "badges": {
+        "pageTitle": "Badges",
+        "title": "Badges · {count} van {total}",
+        "back": "Terug naar profiel",
+        "intro": "Elke badge is {xp} XP. Voorwerpen verdien je door hun titels te kijken.",
+        "groups": {
+            "artifact": "Voorwerpen · {count} van {total}",
+            "milestone": "Mijlpalen · {count} van {total}"
+        },
+        "open": "{name}, {status}",
+        "earned": "Verdiend",
+        "earnedOn": "Verdiend op {date}",
+        "locked": "Op slot",
+        "xp": "+{xp} XP",
+        "progress": "{done} van {total}",
+        "progressNamed": {
+            "caps_shield": "{done} van {total} · Fase 1",
+            "mjolnir": "{done} van {total} Thor"
+        },
+        "progressUniverses": "{done} van {total} andere universums",
+        "progressRecaps": "{done} van {total} recaps",
+        "progressWatched": "{done} van {total} gezien",
+        "progressAria": "Voortgang voor {name}",
+        "found": "Gevonden",
+        "notFound": "Nog niet gevonden",
+        "watchedList": "Gezien: {titles}",
+        "next": "Volgende: {title}",
+        "guestBody": "Log in om je badges te bewaren. Als gast zie je alleen je voortgang.",
+        "guestAction": "Account maken",
+        "celebrate": {
+            "meta": "Badge verdiend · +{xp} XP",
+            "continue": "Verder kijken",
+            "all": "Alle badges"
+        },
+        "howTo": {
+            "caps_shield": "Kijk alle 6 titels uit Fase 1.",
+            "mjolnir": "Kijk alle 4 Thor-films.",
+            "eye_of_agamotto": "Kijk beide Doctor Strange-films.",
+            "web_shooters": "Kijk de 4 MCU Spider-Man-films.",
+            "heart_shaped_herb": "Kijk beide Black Panther-films.",
+            "pym_particles": "Kijk alle 3 Ant-Man-films.",
+            "ten_rings": "Kijk Shang-Chi and the Legend of the Ten Rings.",
+            "darkhold": "Kijk de 2 titels waarin dit boek opduikt.",
+            "tesseract": "Kijk de 3 titels waarin de Tesseract een rol speelt.",
+            "infinity_gauntlet": "Kijk de 2 films waarin de Gauntlet een rol speelt.",
+            "first_watch": "Markeer je eerste titel als gezien.",
+            "watcher_found": "Iemand kijkt mee. Houd je ogen open op de tijdlijn.",
+            "half_way": "Kijk 31 van de 61 titels van Hoofdverhaal.",
+            "infinity_saga": "Kijk alle 24 titels van de Infinity Saga.",
+            "multiverse": "Kijk een titel uit 3 universums buiten Earth-616.",
+            "lore_master": "Lees alle 20 recaps.",
+            "completionist": "Kijk alle 61 titels van Hoofdverhaal."
+        },
+        "done": {
+            "caps_shield": "Je keek alle 6 titels uit Fase 1.",
+            "mjolnir": "Je keek alle 4 Thor-films.",
+            "eye_of_agamotto": "Je keek beide Doctor Strange-films.",
+            "web_shooters": "Je keek de 4 MCU Spider-Man-films.",
+            "heart_shaped_herb": "Je keek beide Black Panther-films.",
+            "pym_particles": "Je keek alle 3 Ant-Man-films.",
+            "ten_rings": "Je keek Shang-Chi and the Legend of the Ten Rings.",
+            "darkhold": "Je keek beide titels waarin dit boek opduikt.",
+            "tesseract": "Je keek de 3 titels waarin de Tesseract een rol speelt.",
+            "infinity_gauntlet": "Je keek beide films waarin de Gauntlet een rol speelt.",
+            "first_watch": "Je markeerde je eerste titel als gezien.",
+            "watcher_found": "Je zag degene die meekijkt.",
+            "half_way": "Je keek 31 van de 61 titels van Hoofdverhaal.",
+            "infinity_saga": "Je keek alle 24 titels van de Infinity Saga.",
+            "multiverse": "Je keek titels uit 3 universums buiten Earth-616.",
+            "lore_master": "Je las alle 20 recaps.",
+            "completionist": "Je keek alle 61 titels van Hoofdverhaal."
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "Meldingsinstellingen",
+        "title": "Meldingen",
+        "back": "Terug naar instellingen",
+        "loading": "Meldingsinstellingen laden",
+        "errorTitle": "Instellingen niet geladen",
+        "errorBody": "Controleer je verbinding en probeer het opnieuw.",
+        "retry": "Opnieuw proberen",
+        "saveFailed": "Opslaan lukte niet. Probeer het opnieuw.",
+        "sections": {
+            "push": "Pushmeldingen",
+            "topics": "Waarover",
+            "quiet": "Rust"
+        },
+        "push": "Meldingen op dit apparaat",
+        "pushMeta": "Je kunt ze ook in je telefooninstellingen uitzetten",
+        "pushNote": "Meldingen verschijnen voorlopig in de app; op je telefoon volgt later.",
+        "types": {
+            "new_release": {
+                "title": "Nieuwe releases",
+                "meta": "Titels die binnenkort uitkomen"
+            },
+            "ticket_available": {
+                "title": "Kaartjes te koop",
+                "meta": "Voor films in je wachtrij"
+            },
+            "friend": {
+                "title": "Vriendverzoeken"
+            },
+            "badge_level": {
+                "title": "Badges en levels"
+            },
+            "plan_reminder": {
+                "title": "Kijkplan-herinneringen",
+                "meta": "Op de dagen uit je plan"
+            },
+            "quiz": {
+                "title": "Nieuwe quizvragen"
+            }
+        },
+        "quiet": "Stille uren",
+        "quietMeta": "Geen meldingen in deze tijd",
+        "quietRange": "{from}–{until}",
+        "quietNone": "Uit",
+        "quietFrom": "Van",
+        "quietUntil": "Tot",
+        "quietSave": "Opslaan",
+        "quietOff": "Uitzetten"
     }
 }

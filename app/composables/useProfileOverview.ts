@@ -4,21 +4,19 @@
  * poster collection, a read-only badge preview and the last watched titles.
  *
  * Counts follow the user's experience mode ("3 van 61" in Hoofdverhaal).
- * Badges are mode-independent (build plan SHOULD 3) and evaluated read-only
- * from local progress until phase 8 brings user_badges (earned dates).
+ * Badges are mode-independent (build plan SHOULD 3): useBadges() combines the
+ * rules with user_badges (earned dates), recaps read and extras found.
+ * XP and level come from useLevel() (xp_total plus the optimistic delta).
  */
 import {
-    evaluateBadges,
     isJourneyComplete,
     MAIN_PHASES,
     phaseNumber,
     runtimeTotal,
     sortTitles,
-    type BadgeEvaluation,
 } from '#shared/catalog'
-import { levelName, levelProgress, watchXp } from '#shared/xp'
 import type { McuTitle } from '#shared/schemas'
-import { badges } from '~/data/catalog'
+import type { BadgeView } from '~/composables/useBadges'
 
 /** Locked badges shown first in the preview (t7WkIb), after the earned ones. */
 const PREVIEW_ORDER = ['caps_shield', 'half_way', 'infinity_saga', 'multiverse', 'lore_master', 'completionist']
@@ -43,8 +41,9 @@ export function useProfileOverview() {
     const settings = useSettingsStore()
     const progress = useProgressStore()
     const catalog = useCatalogStore()
-    const profile = useProfileStore()
     const { user } = useAuth()
+    const level = useLevel()
+    const badgeViews = useBadges()
 
     const signedIn = computed(() => !!user.value)
     const modeTitles = computed(() => sortTitles(catalog.forMode(settings.mode), settings.order))
@@ -56,16 +55,7 @@ export function useProfileOverview() {
     const hoursWatched = computed(() => Math.round(runtimeTotal(modeTitles.value.filter(title => watchedSet.value.has(title.slug))).hours))
     const remaining = computed(() => Math.max(0, summary.value.total - summary.value.watched))
 
-    /**
-     * profiles.xp_total is the source of truth for accounts (triggers add badge,
-     * quiz and rating XP); it is only refreshed on load, so a fresh tick counts
-     * through the local watch XP until then. Guests only have watch XP.
-     */
-    const localWatchXp = computed(() => catalog.titles.reduce((xp, title) => (watchedSet.value.has(title.slug) ? xp + watchXp(title.type) : xp), 0))
-    const xp = computed(() => (signedIn.value ? Math.max(profile.profile?.xpTotal ?? 0, localWatchXp.value) : localWatchXp.value))
-    const level = computed(() => levelProgress(xp.value))
-    const levelTitle = computed(() => levelName(level.value.level))
-    const xpToNext = computed(() => level.value.needed - level.value.current)
+    const xpToNext = computed(() => level.level.value.needed - level.level.value.current)
 
     const phases = computed<PhaseRow[]>(() => MAIN_PHASES.map((label) => {
         const n = phaseNumber(label) ?? 0
@@ -76,14 +66,10 @@ export function useProfileOverview() {
 
     const collection = computed<CollectionItem[]>(() => modeTitles.value.map(title => ({ title, watched: watchedSet.value.has(title.slug) })))
 
-    const badgeEvaluations = computed<BadgeEvaluation[]>(() => evaluateBadges(badges, {
-        watched: watchedSet.value,
-        recapsRead: new Set(),
-        easterEggsFound: new Set(),
-    }))
-    const earnedCount = computed(() => badgeEvaluations.value.filter(e => e.earned).length)
+    const badgeEvaluations = badgeViews.views
+    const earnedCount = badgeViews.earnedCount
     const badgePreview = computed(() => {
-        const rank = (e: BadgeEvaluation) => {
+        const rank = (e: BadgeView) => {
             if (e.earned) return e.badge.sort_order - 1000
             const index = PREVIEW_ORDER.indexOf(e.badge.code)
             return index >= 0 ? index : 100 + e.badge.sort_order
@@ -106,9 +92,9 @@ export function useProfileOverview() {
         summary,
         hoursWatched,
         remaining,
-        xp,
-        level,
-        levelTitle,
+        xp: level.xp,
+        level: level.level,
+        levelTitle: level.levelTitle,
         xpToNext,
         phases,
         collection,

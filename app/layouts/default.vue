@@ -24,6 +24,8 @@
 
         <LayoutBottomNav v-if="!focusMode" />
         <LayoutToastRegion :with-bottom-nav="!focusMode" />
+        <!-- DXUky: celebration when the server awarded a new badge. -->
+        <BadgesBadgeEarned />
 
         <!-- Legacy extras, reworked in phase 11. -->
         <EasterEggsSnapEffect v-if="settings.hiddenExtras" />

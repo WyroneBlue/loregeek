@@ -14,7 +14,8 @@
  * - moves the guest watch plan into the account when it is newer than the
  *   account's active plan (watchPlan.attachAccount) and clears the guest copy;
  * - carries a guest "Direct instappen" anchor (settings.jumpInTarget) into
- *   profiles.here_title_id when the account has none yet.
+ *   profiles.here_title_id when the account has none yet (queued like
+ *   progress, so it also lands after an offline sign-in).
  * A restored session (page reload) has no request, so the account values win.
  */
 import type { ProfileRemote, ProfileSnapshot, useProfileStore } from '~/stores/profile'
@@ -97,10 +98,6 @@ export async function connectAccount(
             mergedSpoilerFilter = true
             if (guestSpoiler !== snapshot.spoilerFilter) writes.push(profile.saveSpoilerFilter(guestSpoiler))
         }
-        if (guestJump && snapshot.hereTitleId === null) {
-            mergedHere = true
-            writes.push(profile.saveHereSlug(guestJump))
-        }
         // A failed profile write keeps the local value; the next change retries.
         await Promise.all(writes.map(write => write.catch(() => {})))
     }
@@ -110,7 +107,16 @@ export async function connectAccount(
         saveSpoilerFilter: on => profile.saveSpoilerFilter(on),
     })
 
-    await progress.attachAccount(remotes.progress)
+    await progress.attachAccount(remotes.progress, {
+        // undefined when the profile (or the slug <-> id map) could not be
+        // read, e.g. offline: then the cached anchor stays.
+        here: snapshot && (snapshot.hereTitleId === null || profile.hereSlug !== null) ? profile.hereSlug : undefined,
+        saveHere: slug => profile.saveHereSlug(slug),
+    })
+    if (guestJump && snapshot && snapshot.hereTitleId === null && progress.hereSlug === null) {
+        mergedHere = true
+        await progress.setHere(guestJump)
+    }
     const mergedTitles = options.mergeGuest ? await progress.mergeGuestIntoAccount() : 0
     if (stores.watchPlan && remotes.watchPlan) {
         await stores.watchPlan.attachAccount(remotes.watchPlan, { mergeGuest: options.mergeGuest })

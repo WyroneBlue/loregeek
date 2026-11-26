@@ -172,11 +172,34 @@ export const useProfileStore = defineStore('profile', () => {
      * an unknown slug never clears the anchor by accident.
      */
     async function saveHereSlug(slug: string | null): Promise<void> {
-        if (!remote || !profile.value) return
+        // Throws (instead of skipping) without a remote, so a queued anchor
+        // write (stores/progress.ts setHere) stays pending until it really lands.
+        if (!remote) throw new Error('Not signed in')
         const id = slug ? useCatalogStore().idBySlug.get(slug) ?? null : null
         if (slug && id === null) throw new Error(`Unknown title: ${slug}`)
-        profile.value = { ...profile.value, hereTitleId: id }
         await remote.update({ here_title_id: id })
+        if (profile.value) profile.value = { ...profile.value, hereTitleId: id }
+    }
+
+    /**
+     * Refetches the row for profiles.xp_total (kept by DB triggers) after
+     * progress was flushed. Returns the previous and new XP, or null when it
+     * could not be read (offline); the level-up toast compares the two.
+     */
+    async function refreshXp(): Promise<{ previous: number, next: number } | null> {
+        if (!remote || !profile.value) return null
+        const current = remote
+        try {
+            const row = await current.fetch()
+            if (!row || current !== remote || !profile.value) return null
+            const previous = profile.value.xpTotal
+            const next = profileFromRow(row).xpTotal
+            profile.value = { ...profile.value, xpTotal: next }
+            return { previous, next }
+        }
+        catch {
+            return null
+        }
     }
 
     /** choose-username: both values already normalized. Throws the remote error (23505 = taken). */
@@ -239,6 +262,7 @@ export const useProfileStore = defineStore('profile', () => {
         saveExperienceMode,
         saveSpoilerFilter,
         saveHereSlug,
+        refreshXp,
         saveIdentity,
         saveProfile,
         savePrivacy,

@@ -14,9 +14,5 @@
         "primary": "Main navigation",
         "skipToContent": "Skip to content",
         "homeLink": "{app}, home"
-    },
-    "mobileNav": {
-        "home": "Home",
-        "notifications": "Notifications"
     }
 }

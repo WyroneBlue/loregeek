@@ -91,24 +91,30 @@ export function useRecapReads() {
     const client = useSupabaseClient<Database>()
     const catalog = useCatalogStore()
     const progress = useProgressStore()
+    const badges = useBadgesStore()
+    const rewards = useRewardsSyncRequest()
     const recorded = useState<string[]>('recap-reads-recorded', () => [])
 
     async function record(slugs: readonly string[]): Promise<void> {
         const userId = progress.owner
         if (!userId) return
-        const fresh = slugs.filter(slug => recapTexts.has(slug) && !recorded.value.includes(slug))
+        const fresh = slugs.filter(slug => recapTexts.has(slug) && !recorded.value.includes(slug) && !badges.recapsRead.includes(slug))
         if (fresh.length === 0) return
         recorded.value = [...recorded.value, ...fresh]
-        await Promise.all(fresh.map(async (slug) => {
+        const saved = await Promise.all(fresh.map(async (slug) => {
             const titleId = catalog.idBySlug.get(slug)
-            if (titleId === undefined) return
-            try {
-                await client.from('recap_reads').insert({ user_id: userId, title_id: titleId })
-            }
-            catch {
-                // Offline or already recorded: the badge only needs one row per recap.
-            }
-        }))
+            if (titleId === undefined) return null
+            // A duplicate (already recorded) fails on the primary key: that still counts.
+            const { error } = await client.from('recap_reads').insert({ user_id: userId, title_id: titleId })
+            return !error || error.code === '23505' ? slug : null
+        }).map(write => write.catch(() => null)))
+        const done = saved.filter((slug): slug is string => slug !== null)
+        // Failed writes (offline) are tried again on the next read.
+        if (done.length < fresh.length) recorded.value = recorded.value.filter(slug => !fresh.includes(slug) || done.includes(slug))
+        if (done.length === 0) return
+        // Kenner (lore_master) progress, then let the server award it.
+        badges.addRecapReads(done)
+        rewards.value++
     }
 
     return { record }

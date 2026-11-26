@@ -31,15 +31,13 @@
                     </li>
                 </ul>
             </nav>
-            <UiIconButton to="/notifications" :label="$t('nav.notifications')" :icon="Bell" size="md" />
+            <NotificationsMenu />
             <SearchDropdown class="w-70" />
         </div>
     </header>
 </template>
 
 <script setup lang="ts">
-import { Bell } from 'lucide-vue-next'
-
 const { tabs, isActive } = useNavTabs()
 const route = useRoute()
 const scrolled = ref(false)

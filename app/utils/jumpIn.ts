@@ -2,8 +2,10 @@
  * "Direct instappen" (V93qA): start at a title without watching what comes
  * before it.
  *
- * - Sets "Hier ben je" on the target: profiles.here_title_id when signed in,
- *   settings.jumpInTarget (`loregeek:jump-in-target`) for guests.
+ * - Sets "Hier ben je" on the target: for accounts the local anchor in the
+ *   progress store (cached per account, works offline), queued for
+ *   profiles.here_title_id like a progress change; for guests
+ *   settings.jumpInTarget (`loregeek:jump-in-target`).
  * - Leaves every earlier title open; nothing is marked skipped, so progress
  *   counts do not change.
  * - Sets settings.jumpInTarget, so that title's recap opens on "Alleen gemist"
@@ -20,25 +22,27 @@ export interface JumpInStores {
     progress: ReturnType<typeof useProgressStore>
 }
 
-/** The "Hier ben je" anchor: profiles.here_title_id when signed in, the jump target for guests. */
-export function hereAnchorSlug(stores: JumpInStores): string | null {
-    return stores.progress.isGuest ? stores.settings.jumpInTarget : stores.profile.hereSlug
+/**
+ * The "Hier ben je" anchor: the account's local anchor (progress store, seeded
+ * from profiles.here_title_id and kept offline) when signed in, the jump
+ * target for guests.
+ */
+export function hereAnchorSlug(stores: Pick<JumpInStores, 'settings' | 'progress'>): string | null {
+    return stores.progress.isGuest ? stores.settings.jumpInTarget : stores.progress.hereSlug
 }
 
 export async function jumpInAt(stores: JumpInStores, slug: string): Promise<() => Promise<void>> {
-    const { settings, profile, progress } = stores
+    const { settings, progress } = stores
     const signedIn = !progress.isGuest
     const previousTarget = settings.jumpInTarget
-    const previousHere = signedIn ? profile.hereSlug : null
+    const previousHere = signedIn ? progress.hereSlug : null
 
     settings.setJumpInTarget(slug)
-    if (signedIn) {
-        // A failed write keeps the local jump target; the recap rule still needs the anchor.
-        await profile.saveHereSlug(slug).catch(() => {})
-    }
+    // Offline the anchor stays local and queued; flushPending() sends it later.
+    if (signedIn) await progress.setHere(slug)
 
     return async () => {
         settings.setJumpInTarget(previousTarget)
-        if (signedIn) await profile.saveHereSlug(previousHere).catch(() => {})
+        if (signedIn) await progress.setHere(previousHere)
     }
 }

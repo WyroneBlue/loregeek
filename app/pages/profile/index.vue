@@ -75,14 +75,14 @@
                 :total="overview.badgeEvaluations.value.length"
             />
 
-            <!-- Community data (friends, rank, requests) arrives with phase 8; the rows open the current pages. -->
+            <!-- Community: friend and request counts, own place among friends. -->
             <section v-if="overview.signedIn.value" class="order-7 flex flex-col gap-4 desktop:order-none" aria-labelledby="profile-community" data-testid="profile-community">
                 <h2 id="profile-community" class="type-display text-[1.75rem] leading-none text-fg desktop:text-[2.5rem]">{{ $t('profile.community') }}</h2>
                 <div class="flex flex-col divide-y divide-border overflow-hidden rounded-card bg-surface">
-                    <SettingsRow :title="$t('profile.friends')" :meta="$t('profile.friendsMeta')" to="/friends">
+                    <SettingsRow :title="$t('profile.friends')" :meta="friendsMeta" to="/friends" data-testid="profile-friends-row">
                         <template #leading><Users class="size-6 shrink-0 text-accent" aria-hidden="true" /></template>
                     </SettingsRow>
-                    <SettingsRow :title="$t('profile.ranking')" :meta="$t('profile.rankingMeta')" to="/leaderboard">
+                    <SettingsRow :title="$t('profile.ranking')" :meta="rankingMeta" to="/leaderboard" data-testid="profile-ranking-row">
                         <template #leading><Trophy class="size-6 shrink-0 text-accent" aria-hidden="true" /></template>
                     </SettingsRow>
                 </div>
@@ -115,6 +115,26 @@ const avatarUrl = computed(() => avatarImageUrl(profile.profile?.avatarPath, 'w1
 const since = computed(() => {
     const createdAt = overview.signedIn.value ? profile.profile?.createdAt : null
     return createdAt ? formatDate(createdAt, { month: 'long', year: 'numeric' }) : null
+})
+
+const friends = useFriendsStore()
+onMounted(() => {
+    if (!overview.signedIn.value) return
+    void friends.refresh()
+    void friends.loadRanking('friends')
+})
+
+const friendsMeta = computed(() => {
+    if (friends.status !== 'ready') return t('profile.friendsMeta')
+    const n = friends.accepted.length
+    const requests = friends.incoming.length
+    const base = t('profile.friendsCount', { n }, n)
+    return requests > 0 ? `${base} · ${t('profile.requestsCount', { n: requests }, requests)}` : base
+})
+const rankingMeta = computed(() => {
+    const self = friends.ranking.friends.find(row => row.isSelf)
+    if (!self || friends.ranking.friends.length < 2) return t('profile.rankingMeta')
+    return t('profile.rankingPlace', { rank: self.rank, total: friends.ranking.friends.length })
 })
 
 const stats = computed(() => [

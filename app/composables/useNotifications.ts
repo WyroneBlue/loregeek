@@ -1,62 +1,80 @@
-import type { Database } from '~/types/supabase'
+import {
+    isFriendRequest,
+    notificationGroup,
+    notificationTarget,
+    notificationText,
+    notificationTimeLabel,
+    type AppNotification,
+    type NotificationGroup,
+} from '~/utils/notifications'
 
-type Notification = Database['public']['Tables']['notifications']['Row']
+export interface NotificationView {
+    item: AppNotification
+    text: string
+    time: string
+    group: NotificationGroup
+    to: string | null
+    /** Friend request: shows "Bekijk verzoek". */
+    request: boolean
+}
 
+/**
+ * View model for the notification list (papEw), the empty state (QNmlV) and
+ * the desktop dropdown (qp6sb). Text is rendered from type + data in the
+ * current language; names of other users come from the friends list.
+ */
 export function useNotifications() {
-    const client = useSupabaseClient<Database>()
-    const user = useSupabaseUser()
+    const store = useNotificationsStore()
+    const friends = useFriendsStore()
+    const catalog = useCatalogStore()
+    const { xp } = useLevel()
+    const { t, locale } = useI18n()
 
-    const unreadCount = useState<number>('notification-unread', () => 0)
+    const now = ref(new Date())
+    let timer: ReturnType<typeof setInterval> | undefined
+    onMounted(() => {
+        timer = setInterval(() => (now.value = new Date()), 60_000)
+    })
+    onBeforeUnmount(() => clearInterval(timer))
 
-    async function getNotifications(limit = 20): Promise<Notification[]> {
-        if (!user.value) return []
-        const { data, error } = await client
-            .from('notifications')
-            .select('*')
-            .eq('user_id', user.value.id)
-            .order('created_at', { ascending: false })
-            .limit(limit)
-        if (error) throw error
-        return data as Notification[]
-    }
+    const views = computed<NotificationView[]>(() => store.items.map(item => ({
+        item,
+        text: notificationText(item, {
+            t: (key, values, plural) => (plural === undefined ? t(key, values ?? {}) : t(key, values ?? {}, plural)),
+            titleName: slug => catalog.title(slug)?.title ?? null,
+            titleNameById: id => {
+                const slug = catalog.slugById.get(id)
+                return slug ? catalog.title(slug)?.title ?? null : null
+            },
+            badgeName: code => t(`badgeNames.${code}`),
+            personName: userId => friends.nameOf(userId),
+            currentXp: xp.value,
+        }),
+        time: notificationTimeLabel(item.createdAt, now.value, locale.value, (key, values, plural) => (plural === undefined ? t(key, values ?? {}) : t(key, values ?? {}, plural))),
+        group: notificationGroup(item.createdAt, now.value),
+        to: notificationTarget(item),
+        request: isFriendRequest(item),
+    })))
 
-    async function getUnreadCount(): Promise<number> {
-        if (!user.value) return 0
-        const { count, error } = await client
-            .from('notifications')
-            .select('*', { count: 'exact', head: true })
-            .eq('user_id', user.value.id)
-            .eq('read', false)
-        if (error) throw error
-        unreadCount.value = count || 0
-        return count || 0
-    }
+    const groups = computed(() => {
+        const order: NotificationGroup[] = ['today', 'week', 'earlier']
+        return order
+            .map(group => ({ group, items: views.value.filter(view => view.group === group) }))
+            .filter(entry => entry.items.length > 0)
+    })
 
-    async function markAsRead(notificationId: number) {
-        if (!user.value) return
-        await client
-            .from('notifications')
-            .update({ read: true })
-            .eq('id', notificationId)
-            .eq('user_id', user.value.id)
-        await getUnreadCount()
-    }
-
-    async function markAllAsRead() {
-        if (!user.value) return
-        await client
-            .from('notifications')
-            .update({ read: true })
-            .eq('user_id', user.value.id)
-            .eq('read', false)
-        unreadCount.value = 0
-    }
+    // Friend notifications need names: load the friends list once when one is there.
+    watch(() => store.items.some(item => item.type === 'friend') && friends.status === 'idle', (needed) => {
+        if (needed) void friends.refresh()
+    }, { immediate: true })
 
     return {
-        unreadCount: readonly(unreadCount),
-        getNotifications,
-        getUnreadCount,
-        markAsRead,
-        markAllAsRead,
+        views,
+        groups,
+        status: computed(() => store.status),
+        unreadCount: computed(() => store.unreadCount),
+        markRead: (id: number) => store.markRead([id]),
+        markAllRead: () => store.markAllRead(),
+        refresh: () => store.refresh(),
     }
 }

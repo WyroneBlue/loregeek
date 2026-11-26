@@ -443,7 +443,7 @@ const layoutOptions: { value: UniverseLayout; label: string }[] = [
 
 const { watcherPosition } = useWatcherSpawn('universe')
 const { isDiscovered } = useEasterEggs()
-const { awardBadge } = useBadges()
+const badgesStore = useBadgesStore()
 const watcherDiscoveryVisible = ref(false)
 let watcherDiscoveryTimeout: ReturnType<typeof setTimeout> | null = null
 
@@ -452,7 +452,8 @@ function onWatcherFound() {
     discoverEasterEgg('the-watcher')
     watcherDiscoveryVisible.value = true
     watcherDiscoveryTimeout = setTimeout(() => { watcherDiscoveryVisible.value = false }, 3500)
-    awardBadge('watcher_found').catch(() => {})
+    // Recorded as an extra; the server awards watcher_found (phase 8).
+    void badgesStore.recordEasterEgg('the_watcher')
 }
 
 onUnmounted(() => {

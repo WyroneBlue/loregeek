@@ -3,7 +3,6 @@ import type { Database } from '~/types/supabase'
 export function useRatings() {
     const client = useSupabaseClient<Database>()
     const user = useSupabaseUser()
-    const { XP_VALUES, awardXP } = useXP()
 
     async function getMyRating(titleId: number): Promise<number | null> {
         if (!user.value) return null
@@ -32,10 +31,7 @@ export function useRatings() {
             }, { onConflict: 'user_id,title_id' })
         if (error) throw error
 
-        if (isFirst) {
-            await awardXP('rating', XP_VALUES.rating, titleId, { rating })
-        }
-
+        // The first rating's 25 XP comes from the trg_ratings_xp trigger.
         return { isFirst }
     }
 

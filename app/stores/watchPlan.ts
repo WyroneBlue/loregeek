@@ -159,6 +159,11 @@ export const useWatchPlanStore = defineStore('watchPlan', () => {
         }
     }
 
+    /** Sends a plan that is still pending (offline create); used before sign-out. */
+    async function flush(): Promise<void> {
+        if (pending.value && plan.value) await send(plan.value)
+    }
+
     /** Makes `draft` the active plan (replacing any other). */
     async function create(draft: WatchPlanDraft, now: Date = new Date()): Promise<WatchPlan> {
         const next: WatchPlan = {
@@ -293,6 +298,7 @@ export const useWatchPlanStore = defineStore('watchPlan', () => {
         hydrated,
         hydrate,
         create,
+        flush,
         cancel,
         restore,
         viewAt,

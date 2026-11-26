@@ -76,6 +76,12 @@ export const SCOPED_FILES = [
     'app/components/plan',
     'app/pages/admin',
     'app/components/admin',
+    'app/pages/notifications.vue',
+    'app/pages/friends.vue',
+    'app/pages/leaderboard.vue',
+    'app/components/badges',
+    'app/components/notifications',
+    'app/components/community',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

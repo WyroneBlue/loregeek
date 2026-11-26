@@ -31,10 +31,6 @@
         "posterWatched": "{title}, watched",
         "posterOpen": "{title}, not watched yet",
         "badges": "Badges",
-        "badgeProgress": "{done} of {total}",
-        "badgeUniverses": "{done} of {total} other universes",
-        "badgeRecaps": "{done} of {total} recaps",
-        "badgeEarned": "Earned",
         "community": "Community",
         "communityMeta": "Friends and ranking",
         "friends": "Friends",
@@ -52,7 +48,11 @@
             "Avenger": "Avenger",
             "Guardian": "Guardian",
             "Eternal": "Eternal"
-        }
+        },
+        "allBadges": "All {total} badges",
+        "friendsCount": "{n} friend | {n} friends",
+        "requestsCount": "{n} request | {n} requests",
+        "rankingPlace": "#{rank} of {total} among your friends"
     },
     "profileEdit": {
         "pageTitle": "Edit profile",
@@ -80,6 +80,7 @@
         "back": "Back to profile",
         "sections": {
             "spoilers": "Spoilers",
+            "notifications": "Notifications",
             "display": "Display",
             "about": "About",
             "privacy": "Privacy",
@@ -113,7 +114,16 @@
         "deleteAccount": "Delete account",
         "deleteAccountMeta": "Erases your account and all your progress",
         "signIn": "Sign in",
-        "signInMeta": "Keep your progress on all your devices"
+        "signInMeta": "Keep your progress on all your devices",
+        "notifications": "Notifications",
+        "notificationsMeta": "Releases, friends, reminders",
+        "signOutConfirm": {
+            "title": "Sign out?",
+            "unsaved": "You have {n} change that hasn't been saved | You have {n} changes that haven't been saved",
+            "body": "They're only on this device and will be lost when you sign out. Go online first to keep them.",
+            "cancel": "Stay signed in",
+            "confirm": "Sign out anyway"
+        }
     },
     "language": {
         "title": "Language",
@@ -286,5 +296,127 @@
                 }
             }
         }
+    },
+    "badges": {
+        "pageTitle": "Badges",
+        "title": "Badges · {count} of {total}",
+        "back": "Back to profile",
+        "intro": "Every badge is {xp} XP. You earn objects by watching their titles.",
+        "groups": {
+            "artifact": "Objects · {count} of {total}",
+            "milestone": "Milestones · {count} of {total}"
+        },
+        "open": "{name}, {status}",
+        "earned": "Earned",
+        "earnedOn": "Earned on {date}",
+        "locked": "Locked",
+        "xp": "+{xp} XP",
+        "progress": "{done} of {total}",
+        "progressNamed": {
+            "caps_shield": "{done} of {total} · Phase 1",
+            "mjolnir": "{done} of {total} Thor"
+        },
+        "progressUniverses": "{done} of {total} other universes",
+        "progressRecaps": "{done} of {total} recaps",
+        "progressWatched": "{done} of {total} watched",
+        "progressAria": "Progress for {name}",
+        "found": "Found",
+        "notFound": "Not found yet",
+        "watchedList": "Watched: {titles}",
+        "next": "Next: {title}",
+        "guestBody": "Sign in to keep your badges. As a guest you only see your progress.",
+        "guestAction": "Create account",
+        "celebrate": {
+            "meta": "Badge earned · +{xp} XP",
+            "continue": "Keep watching",
+            "all": "All badges"
+        },
+        "howTo": {
+            "caps_shield": "Watch all 6 titles of Phase 1.",
+            "mjolnir": "Watch all 4 Thor films.",
+            "eye_of_agamotto": "Watch both Doctor Strange films.",
+            "web_shooters": "Watch the 4 MCU Spider-Man films.",
+            "heart_shaped_herb": "Watch both Black Panther films.",
+            "pym_particles": "Watch all 3 Ant-Man films.",
+            "ten_rings": "Watch Shang-Chi and the Legend of the Ten Rings.",
+            "darkhold": "Watch the 2 titles in which this book turns up.",
+            "tesseract": "Watch the 3 titles in which the Tesseract plays a part.",
+            "infinity_gauntlet": "Watch the 2 films in which the Gauntlet plays a part.",
+            "first_watch": "Mark your first title as watched.",
+            "watcher_found": "Someone is watching. Keep your eyes open on the timeline.",
+            "half_way": "Watch 31 of the 61 main story titles.",
+            "infinity_saga": "Watch all 24 Infinity Saga titles.",
+            "multiverse": "Watch a title from 3 universes outside Earth-616.",
+            "lore_master": "Read all 20 recaps.",
+            "completionist": "Watch all 61 main story titles."
+        },
+        "done": {
+            "caps_shield": "You watched all 6 titles of Phase 1.",
+            "mjolnir": "You watched all 4 Thor films.",
+            "eye_of_agamotto": "You watched both Doctor Strange films.",
+            "web_shooters": "You watched the 4 MCU Spider-Man films.",
+            "heart_shaped_herb": "You watched both Black Panther films.",
+            "pym_particles": "You watched all 3 Ant-Man films.",
+            "ten_rings": "You watched Shang-Chi and the Legend of the Ten Rings.",
+            "darkhold": "You watched both titles in which this book turns up.",
+            "tesseract": "You watched the 3 titles in which the Tesseract plays a part.",
+            "infinity_gauntlet": "You watched both films in which the Gauntlet plays a part.",
+            "first_watch": "You marked your first title as watched.",
+            "watcher_found": "You noticed the one who watches.",
+            "half_way": "You watched 31 of the 61 main story titles.",
+            "infinity_saga": "You watched all 24 Infinity Saga titles.",
+            "multiverse": "You watched titles from 3 universes outside Earth-616.",
+            "lore_master": "You read all 20 recaps.",
+            "completionist": "You watched all 61 main story titles."
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "Notification settings",
+        "title": "Notifications",
+        "back": "Back to settings",
+        "loading": "Loading notification settings",
+        "errorTitle": "Settings didn't load",
+        "errorBody": "Check your connection and try again.",
+        "retry": "Try again",
+        "saveFailed": "Couldn't save. Try again.",
+        "sections": {
+            "push": "Push notifications",
+            "topics": "About",
+            "quiet": "Quiet"
+        },
+        "push": "Notifications on this device",
+        "pushMeta": "You can also turn them off in your phone settings",
+        "pushNote": "For now notifications appear in the app; delivery to your phone follows later.",
+        "types": {
+            "new_release": {
+                "title": "New releases",
+                "meta": "Titles coming out soon"
+            },
+            "ticket_available": {
+                "title": "Tickets on sale",
+                "meta": "For films in your queue"
+            },
+            "friend": {
+                "title": "Friend requests"
+            },
+            "badge_level": {
+                "title": "Badges and levels"
+            },
+            "plan_reminder": {
+                "title": "Watch plan reminders",
+                "meta": "On the days in your plan"
+            },
+            "quiz": {
+                "title": "New quiz questions"
+            }
+        },
+        "quiet": "Quiet hours",
+        "quietMeta": "No notifications during this time",
+        "quietRange": "{from}–{until}",
+        "quietNone": "Off",
+        "quietFrom": "From",
+        "quietUntil": "Until",
+        "quietSave": "Save",
+        "quietOff": "Turn off"
     }
 }

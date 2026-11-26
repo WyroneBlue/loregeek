@@ -21,14 +21,26 @@
                     </li>
                 </ul>
             </nav>
+            <UiIconButton
+                v-if="signedIn"
+                to="/notifications"
+                :label="unread > 0 ? $t('social.notifications.bellUnread', { n: unread }, unread) : $t('nav.notifications')"
+                :icon="Bell"
+                :dot="unread > 0"
+                data-testid="tablet-notifications"
+            />
             <UiIconButton to="/search" :label="$t('nav.search')" :icon="Search" />
         </div>
     </header>
 </template>
 
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next'
+import { Bell, Search } from 'lucide-vue-next'
 
 const { tabs, isActive } = useNavTabs()
+const user = useSupabaseUser()
+const notifications = useNotificationsStore()
+const signedIn = computed(() => !!user.value)
+const unread = computed(() => notifications.unreadCount)
 const appName = useRuntimeConfig().public.appName as string
 </script>

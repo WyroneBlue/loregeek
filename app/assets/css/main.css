@@ -172,6 +172,17 @@
     scroll-behavior: auto !important;
 }
 
+/* Badge earned (DXUky): the medal pops in once. Reduced motion (above)
+   shortens it to a plain appearance. */
+@keyframes badge-pop {
+    0% { opacity: 0; transform: scale(0.6); }
+    70% { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.animate-badge-pop {
+    animation: badge-pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 /* ==========================================================================
    LEGACY (pre-rebuild). Used only by pages and components that later phases
    rewrite (timeline, title, profile, quiz, friends, admin, ...). Do not use

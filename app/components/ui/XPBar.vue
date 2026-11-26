@@ -11,19 +11,19 @@
         <UiProgressBar :value="progressXP.current" :max="progressXP.needed" :label="`${$t('common.lvl')} ${level}`" />
         <div class="flex justify-between text-xs tabular-nums text-fg-muted">
             <span>{{ $t('components.progress.valueText', { value: progressXP.current, max: progressXP.needed }) }}</span>
-            <span>{{ progressXP.progress }}%</span>
+            <span>{{ progressXP.percent }}%</span>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
+import { levelProgress } from '#shared/xp'
+
 const props = defineProps<{
     xp: number
     level: number
     levelName: string
 }>()
 
-const { getXPForNextLevel } = useXP()
-
-const progressXP = computed(() => getXPForNextLevel(props.xp))
+const progressXP = computed(() => levelProgress(props.xp))
 </script>

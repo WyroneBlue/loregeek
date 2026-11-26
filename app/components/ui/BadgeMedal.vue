@@ -1,25 +1,29 @@
 <template>
-    <figure class="flex w-24 flex-col items-center gap-2 text-center">
+    <figure :class="['flex flex-col items-center gap-2 text-center', size === 'lg' ? 'w-full' : 'w-24']">
         <span
             :class="[
-                'flex size-18 items-center justify-center rounded-full border',
-                earned ? 'border-accent bg-accent-soft' : 'border-border-strong bg-surface',
+                'flex items-center justify-center rounded-full border',
+                size === 'lg' ? 'size-30 border-2' : 'size-18',
+                earned ? 'border-accent bg-accent-soft' : 'border-dashed border-border-strong bg-surface',
+                pop && 'animate-badge-pop',
             ]"
         >
             <span
                 :class="[
-                    'flex size-14 items-center justify-center rounded-full border',
+                    'flex items-center justify-center rounded-full border',
+                    size === 'lg' ? 'size-23' : 'size-14',
                     earned ? 'border-accent-ring-soft' : 'border-transparent',
                 ]"
             >
-                <component :is="icon" :class="['size-6.5', earned ? 'text-accent' : 'text-fg-muted']" aria-hidden="true" />
+                <component :is="icon" :class="[size === 'lg' ? 'size-10' : 'size-6.5', earned ? 'text-accent' : 'text-fg-muted']" aria-hidden="true" />
             </span>
         </span>
-        <figcaption class="flex w-full flex-col gap-0.5">
+        <figcaption v-if="size === 'md'" class="flex w-full flex-col gap-0.5">
             <span :class="['font-poster text-base font-extrabold uppercase leading-tight break-words', earned ? 'text-fg' : 'text-fg-muted']">{{ name }}</span>
             <span v-if="sub" class="text-xs text-fg-muted">{{ sub }}</span>
             <span class="sr-only">{{ earned ? $t('components.badge.earned') : $t('components.badge.locked') }}</span>
         </figcaption>
+        <figcaption v-else class="sr-only">{{ name }}</figcaption>
     </figure>
 </template>
 
@@ -33,5 +37,9 @@ withDefaults(defineProps<{
     sub?: string
     earned?: boolean
     icon?: Component
-}>(), { sub: undefined, icon: () => Clapperboard })
+    /** md = grid tile with caption; lg = the medal of the badge sheet / celebration (caption rendered by the parent). */
+    size?: 'md' | 'lg'
+    /** Pop-in animation (BadgeEarned); reduced motion shortens it. */
+    pop?: boolean
+}>(), { sub: undefined, icon: () => Clapperboard, size: 'md' })
 </script>

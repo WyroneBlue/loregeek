@@ -91,6 +91,12 @@ const I18N_STRICT_FILES = [
     'app/layouts/admin.vue',
     'app/pages/admin/**/*.vue',
     'app/components/admin/*.vue',
+    'app/pages/notifications.vue',
+    'app/pages/friends.vue',
+    'app/pages/leaderboard.vue',
+    'app/components/badges/*.vue',
+    'app/components/notifications/*.vue',
+    'app/components/community/*.vue',
 ]
 
 export default withNuxt(

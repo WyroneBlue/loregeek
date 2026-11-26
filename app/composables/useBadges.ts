@@ -1,101 +1,112 @@
-import type { Database } from '~/types/supabase'
+/**
+ * Read-only view model for badges (dcwhr / OO3KV / kEP3S, profile preview).
+ *
+ * Progress comes from the same rules the server uses to award
+ * (shared/catalog/badges.ts) and never depends on the experience mode. A
+ * badge counts as earned once the server awarded it (user_badges, with its
+ * date) or, before the server answered or for guests, once its rule is met.
+ * Nothing here writes: awarding is server-side (POST /api/badges/evaluate).
+ */
+import {
+    BADGES_WITH_PUBLIC_SET,
+    nextBadgeSlug,
+    orderIndex,
+    watchedForRule,
+    type BadgeEvaluation,
+} from '#shared/catalog'
+import type { Badge, BadgeCategory } from '#shared/schemas'
+import { badgeIcon } from '~/utils/badgeIcons'
 
-type Badge = Database['public']['Tables']['badges']['Row']
+export interface BadgeView extends BadgeEvaluation {
+    code: string
+    category: BadgeCategory
+    /** Awarded by the server (user_badges.awarded_at); null when not (yet) awarded. */
+    awardedAt: string | null
+}
+
+/** Badges whose progress line names its set (dcwhr): "3 van 6 · Fase 1", "0 van 4 Thor". */
+const NAMED_PROGRESS = new Set(['caps_shield', 'mjolnir'])
 
 export function useBadges() {
-    const client = useSupabaseClient<Database>()
-    const user = useSupabaseUser()
+    const store = useBadgesStore()
+    const progress = useProgressStore()
+    const catalog = useCatalogStore()
+    const { t } = useI18n()
+    const { formatDate } = useFormat()
 
-    async function getAllBadges(): Promise<Badge[]> {
-        const { data, error } = await client.from('badges').select('*')
-        if (error) throw error
-        return data as Badge[]
-    }
+    const watched = computed(() => {
+        const set = new Set<string>()
+        for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)
+        return set
+    })
+    const skipped = computed(() => {
+        const set = new Set<string>()
+        for (const [slug, status] of progress.statusMap) if (status === 'skipped') set.add(slug)
+        return set
+    })
 
-    async function getUserBadges(): Promise<{ badge: Badge; awarded_at: string }[]> {
-        if (!user.value) return []
-        const { data, error } = await client
-            .from('user_badges')
-            .select('awarded_at, badge:badges(*)')
-            .eq('user_id', user.value.id)
-        if (error) throw error
-        return (data || []).map((row: any) => ({
-            badge: row.badge as Badge,
-            awarded_at: row.awarded_at,
-        }))
-    }
-
-    async function getUserBadgeCodes(): Promise<Set<string>> {
-        const badges = await getUserBadges()
-        return new Set(badges.map(b => b.badge.code))
-    }
-
-    async function awardBadge(badgeCode: string): Promise<boolean> {
-        if (!user.value) return false
-
-        const existing = await getUserBadgeCodes()
-        if (existing.has(badgeCode)) return false
-
-        const { data: badge } = await client
-            .from('badges')
-            .select('id')
-            .eq('code', badgeCode)
-            .single()
-        if (!badge) return false
-
-        const { error } = await client.from('user_badges').insert({
-            user_id: user.value.id,
-            badge_id: badge.id,
-        })
-        if (error) throw error
-
-        const { awardXP } = useXP()
-        await awardXP('badge', 200, undefined, { badge_code: badgeCode })
-
-        return true
-    }
-
-    async function checkAndAwardBadges(context: {
-        watchedCount: number
-        totalCount: number
-        recentWatchDates?: string[]
-        streakDays?: number
-    }) {
-        const earned = await getUserBadgeCodes()
-        const awarded: string[] = []
-
-        if (context.watchedCount >= 1 && !earned.has('first_watch')) {
-            if (await awardBadge('first_watch')) awarded.push('first_watch')
+    const views = computed<BadgeView[]>(() => store.evaluations(watched.value).map((evaluation) => {
+        const awardedAt = store.earned[evaluation.badge.code] ?? null
+        return {
+            ...evaluation,
+            code: evaluation.badge.code,
+            category: evaluation.badge.category,
+            awardedAt,
+            earned: awardedAt !== null || evaluation.earned,
+            done: awardedAt !== null ? evaluation.total : evaluation.done,
         }
+    }))
 
-        if (context.watchedCount >= Math.ceil(context.totalCount / 2) && !earned.has('half_way')) {
-            if (await awardBadge('half_way')) awarded.push('half_way')
-        }
+    const artifacts = computed(() => views.value.filter(view => view.category === 'artifact'))
+    const milestones = computed(() => views.value.filter(view => view.category === 'milestone'))
+    const earnedCount = computed(() => views.value.filter(view => view.earned).length)
 
-        if ((context.streakDays ?? 0) >= 7 && !earned.has('streak_7')) {
-            if (await awardBadge('streak_7')) awarded.push('streak_7')
-        }
-
-        const last7Days = (context.recentWatchDates ?? []).filter(d => {
-            const diff = Date.now() - new Date(d).getTime()
-            return diff <= 7 * 24 * 60 * 60 * 1000
-        })
-        if (last7Days.length >= 5 && !earned.has('binge_master')) {
-            if (await awardBadge('binge_master')) awarded.push('binge_master')
-        }
-
-        if (context.watchedCount >= context.totalCount && context.totalCount > 0 && !earned.has('completionist')) {
-            if (await awardBadge('completionist')) awarded.push('completionist')
-        }
-
-        return awarded
+    function name(code: string): string {
+        return t(`badgeNames.${code}`)
     }
 
-    return {
-        getAllBadges,
-        getUserBadges,
-        getUserBadgeCodes,
-        awardBadge,
-        checkAndAwardBadges,
+    /** Grid caption: the earned date ("24 nov"), "Verdiend", or progress. */
+    function sub(view: BadgeView): string {
+        if (view.earned) return view.awardedAt ? formatDate(view.awardedAt, { day: 'numeric', month: 'short' }) : t('badges.earned')
+        const values = { done: view.done, total: view.total }
+        if (NAMED_PROGRESS.has(view.code)) return t(`badges.progressNamed.${view.code}`, values)
+        if (view.badge.rule.type === 'universe_count') return t('badges.progressUniverses', values)
+        if (view.badge.rule.type === 'recap_read_all') return t('badges.progressRecaps', values)
+        return t('badges.progress', values)
     }
+
+    /** Spoiler-safe "how to earn" line (never names a title beyond the public set). */
+    function howTo(code: string): string {
+        return t(`badges.howTo.${code}`)
+    }
+
+    /** Past-tense line for an earned badge ("Je keek alle 6 titels uit Fase 1."). */
+    function earnedLine(code: string): string {
+        return t(`badges.done.${code}`)
+    }
+
+    const releaseOrder = computed(() => orderIndex(catalog.titles, 'release'))
+
+    /** The next title to watch, only where the badge's set is public; else null. */
+    function next(view: BadgeView): string | null {
+        if (view.earned) return null
+        return nextBadgeSlug(view.badge, { ...store.context(watched.value), skipped: skipped.value }, releaseOrder.value)
+    }
+
+    /** Watched titles that counted toward a short public set (never unwatched ones). */
+    function watchedTitles(view: BadgeView): string[] {
+        const rule = view.badge.rule
+        if (rule.type !== 'watch_all' || rule.slugs.length > 6 || !BADGES_WITH_PUBLIC_SET.has(view.code)) return []
+        return watchedForRule(rule, watched.value)
+    }
+
+    function icon(badge: Badge) {
+        return badgeIcon(badge.icon)
+    }
+
+    function find(code: string | null): BadgeView | null {
+        return code ? views.value.find(view => view.code === code) ?? null : null
+    }
+
+    return { views, artifacts, milestones, earnedCount, name, sub, howTo, earnedLine, next, watchedTitles, icon, find, isGuest: computed(() => store.isGuest) }
 }

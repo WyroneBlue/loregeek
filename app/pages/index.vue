@@ -6,8 +6,9 @@
             <UiIconButton
                 v-if="!progress.isGuest"
                 to="/notifications"
-                :label="$t('nav.notifications')"
+                :label="notifications.unreadCount > 0 ? $t('social.notifications.bellUnread', { n: notifications.unreadCount }, notifications.unreadCount) : $t('nav.notifications')"
                 :icon="Bell"
+                :dot="notifications.unreadCount > 0"
                 class="bg-overlay text-fg"
             />
         </div>
@@ -199,6 +200,7 @@ useHead({ title: () => t('home.pageTitle') })
 
 const settings = useSettingsStore()
 const progress = useProgressStore()
+const notifications = useNotificationsStore()
 const { formatRuntime, formatDate } = useFormat()
 
 const {

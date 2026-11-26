@@ -20,7 +20,9 @@
             <template #note>{{ $t('settings.androidOnly') }}</template>
         </SettingsSection>
 
-        <!-- "Meldingen" (notification settings) arrives with phase 8. -->
+        <SettingsSection v-if="signedIn" :title="$t('settings.sections.notifications')">
+            <SettingsRow :title="$t('settings.notifications')" :meta="$t('settings.notificationsMeta')" to="/settings/notifications" data-testid="settings-notifications" />
+        </SettingsSection>
 
         <SettingsSection :title="$t('settings.sections.display')">
             <div class="flex min-h-16 items-center gap-3 px-5 py-2">
@@ -110,6 +112,16 @@
         </SettingsSection>
 
         <SettingsLanguageSheet v-model:open="languageOpen" />
+
+        <!-- Sign-out with changes that could not be sent: say so before they are dropped. -->
+        <UiDialog v-model:open="signOutOpen" :title="$t('settings.signOutConfirm.title')" data-testid="sign-out-dialog">
+            <p class="text-ui text-fg-2" data-testid="sign-out-unsaved">{{ $t('settings.signOutConfirm.unsaved', { n: unsavedCount }, unsavedCount) }}</p>
+            <p class="text-ui text-fg-2">{{ $t('settings.signOutConfirm.body') }}</p>
+            <template #actions="{ close }">
+                <UiButton variant="secondary" @click="close">{{ $t('settings.signOutConfirm.cancel') }}</UiButton>
+                <UiButton variant="danger" :loading="signingOut" data-testid="sign-out-confirm" @click="confirmSignOut">{{ $t('settings.signOutConfirm.confirm') }}</UiButton>
+            </template>
+        </UiDialog>
     </div>
 </template>
 
@@ -121,6 +133,8 @@ import { APP_VERSION, TMDB_URL } from '~/utils/appInfo'
 const { t } = useI18n()
 const settings = useSettingsStore()
 const profile = useProfileStore()
+const progress = useProgressStore()
+const watchPlan = useWatchPlanStore()
 const { user, signOut: authSignOut } = useAuth()
 const toast = useToast()
 const { reduced: reducedMotion } = useReducedMotion()
@@ -143,8 +157,43 @@ async function savePrivacy(patch: Partial<PrivacySettings>) {
     }
 }
 
+const signOutOpen = ref(false)
+const signingOut = ref(false)
+const unsavedCount = ref(0)
+
+function pendingChanges(): number {
+    return progress.pendingCount + (watchPlan.pending ? 1 : 0)
+}
+
+async function finishSignOut() {
+    signingOut.value = true
+    try {
+        await authSignOut()
+        toast.show({ message: t('settings.signedOut') })
+    }
+    finally {
+        signingOut.value = false
+        signOutOpen.value = false
+    }
+}
+
+/**
+ * Unsent changes are never dropped silently: try one flush first; when some
+ * are still pending (offline), ask before signing out.
+ */
 async function signOut() {
-    await authSignOut()
-    toast.show({ message: t('settings.signedOut') })
+    if (pendingChanges() > 0) {
+        await Promise.all([progress.flushPending(), watchPlan.flush()])
+    }
+    unsavedCount.value = pendingChanges()
+    if (unsavedCount.value > 0) {
+        signOutOpen.value = true
+        return
+    }
+    await finishSignOut()
+}
+
+async function confirmSignOut() {
+    await finishSignOut()
 }
 </script>

@@ -54,3 +54,54 @@ export function evaluateBadges(badges: readonly Badge[], context: BadgeContext):
 export function earnedBadgeCodes(badges: readonly Badge[], context: BadgeContext): string[] {
     return evaluateBadges(badges, context).filter(e => e.earned).map(e => e.badge.code)
 }
+
+/** Badges that are earned but not held yet: what the server awards. */
+export function missingBadgeCodes(badges: readonly Badge[], context: BadgeContext, held: ReadonlySet<string>): string[] {
+    return earnedBadgeCodes(badges, context).filter(code => !held.has(code))
+}
+
+/**
+ * Badges whose public "how to earn" text already names the set of titles
+ * (Phase 1, the Thor films, ...): the badge sheet may name the next title.
+ * For the others (Darkhold, Tesseract, Infinity Gauntlet) the list itself
+ * would reveal where an object turns up, so the sheet only names titles the
+ * user has already watched, plus counts.
+ */
+export const BADGES_WITH_PUBLIC_SET: ReadonlySet<string> = new Set([
+    'caps_shield',
+    'mjolnir',
+    'eye_of_agamotto',
+    'web_shooters',
+    'heart_shaped_herb',
+    'pym_particles',
+    'ten_rings',
+    'infinity_saga',
+    'half_way',
+    'completionist',
+])
+
+/** Watched titles that count toward a watch rule (for the badge sheet; never unwatched ones). */
+export function watchedForRule(rule: BadgeRule, watched: ReadonlySet<string>): string[] {
+    if (rule.type === 'watch_all' || rule.type === 'watch_count') return rule.slugs.filter(slug => watched.has(slug))
+    return []
+}
+
+/**
+ * The next title to watch for a badge, in the given order (release order of
+ * the catalogue), or null. Only for badges in BADGES_WITH_PUBLIC_SET and
+ * titles that are not watched or skipped.
+ */
+export function nextBadgeSlug(
+    badge: Badge,
+    context: BadgeContext & { skipped?: ReadonlySet<string> },
+    order: ReadonlyMap<string, number>,
+): string | null {
+    if (!BADGES_WITH_PUBLIC_SET.has(badge.code)) return null
+    const rule = badge.rule
+    if (rule.type !== 'watch_all' && rule.type !== 'watch_count') return null
+    if (evaluateRule(rule, context).earned) return null
+    const open = rule.slugs
+        .filter(slug => !context.watched.has(slug) && !context.skipped?.has(slug) && order.has(slug))
+        .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0))
+    return open[0] ?? null
+}

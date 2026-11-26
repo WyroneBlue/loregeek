@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+import { XP_VALUES } from '#shared/xp'
+
 const props = defineProps<{
     titleId: number
 }>()
@@ -54,7 +56,6 @@ const emit = defineEmits<{
 
 const user = useSupabaseUser()
 const { getMyRating, setRating, clearRating, getStats } = useRatings()
-const { XP_VALUES } = useXP()
 
 const myRating = ref<number | null>(null)
 const stats = ref<{ avg: number; count: number } | null>(null)
