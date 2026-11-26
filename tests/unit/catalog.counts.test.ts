@@ -23,6 +23,7 @@ import {
 } from '#shared/catalog'
 import type { Badge } from '#shared/schemas'
 import * as catalog from '~/data/catalog'
+import { quizQuestions, spoilerTerms } from '../../server/data/quiz'
 
 const releaseOrder = orderIndex([...catalog.mcuTitles, ...catalog.multiverseTitles], 'release')
 const mainStory = titlesForMode(catalog.mcuTitles, 'in_depth')
@@ -98,7 +99,7 @@ describe('content counts', () => {
     })
 
     it('quiz questions: 35', () => {
-        expect(catalog.quizQuestions).toHaveLength(35)
+        expect(quizQuestions).toHaveLength(35)
     })
 })
 
@@ -131,7 +132,7 @@ describe('prerequisites', () => {
 
 describe('quiz spoiler terms (draft content)', () => {
     it('no question or option names a term from a later title', () => {
-        expect(findQuizSpoilerLeaks(catalog.quizQuestions, catalog.spoilerTerms, releaseOrder)).toEqual([])
+        expect(findQuizSpoilerLeaks(quizQuestions, spoilerTerms, releaseOrder)).toEqual([])
     })
 
     it('catches the old leaks (FRIDAY/EDITH/KAREN in Iron Man, Mark Ruffalo in The Incredible Hulk)', () => {
@@ -139,7 +140,7 @@ describe('quiz spoiler terms (draft content)', () => {
             { id: 1, title_slug: 'iron-man', question: 'AI?', options: ['FRIDAY', 'JARVIS', 'EDITH', 'KAREN'] },
             { id: 3, title_slug: 'the-incredible-hulk', question: 'Acteur?', options: ['Mark Ruffalo', 'Edward Norton'] },
         ]
-        const leaks = findQuizSpoilerLeaks(old, catalog.spoilerTerms, releaseOrder).map(l => l.term).sort()
+        const leaks = findQuizSpoilerLeaks(old, spoilerTerms, releaseOrder).map(l => l.term).sort()
         expect(leaks).toEqual(['EDITH', 'FRIDAY', 'KAREN', 'Mark Ruffalo'])
     })
 })

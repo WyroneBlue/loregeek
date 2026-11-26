@@ -1,14 +1,3 @@
-export default defineEventHandler(async (event) => {
-    await requireAdmin(event)
-    const db = adminClient()
-    const body = await readBody(event)
+import { adminTitles } from '../../../admin/resources'
 
-    const { data, error } = await db
-        .from('titles')
-        .insert(body)
-        .select()
-        .single()
-
-    if (error) throw createError({ statusCode: 400, message: error.message })
-    return data
-})
+export default adminTitles.create

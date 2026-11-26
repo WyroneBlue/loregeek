@@ -1,0 +1,192 @@
+/**
+ * Hard validation for admin writes: required fields, enums and formats only.
+ * Editorial rules (release year vs phase and similar) are warnings, see
+ * editorialWarnings.ts. Unknown keys are stripped, never written.
+ *
+ * These describe database rows (ids, not slugs), unlike the data-file schemas.
+ */
+import { z } from 'zod'
+import { badgeCategorySchema, badgeRuleSchema } from './badge'
+import { codeSchema, isoDateSchema, nonEmptyString, slugSchema } from './common'
+import { QUIZ_DIFFICULTIES } from './quizQuestion'
+import {
+    CANON_LEVELS,
+    MULTIVERSE_UNIVERSE_CODES,
+    PHASE_LABELS,
+    RELEASE_STATUSES,
+    SAGAS,
+} from './title'
+
+const positiveId = z.number().int().positive()
+const optionalText = z.string().trim().max(10_000).nullable().optional()
+const optionalUrl = z.url().nullable().optional()
+
+/** Every partial update must change something. */
+function nonEmptyUpdate<T extends z.ZodObject>(schema: T) {
+    return schema.partial().refine(value => Object.keys(value).length > 0, { message: 'Nothing to update' })
+}
+
+// ---------- route params and queries ----------
+
+export const adminIdParamsSchema = z.object({ id: z.coerce.number().int().positive() })
+export const adminConfigKeyParamsSchema = z.object({ key: codeSchema })
+
+// ---------- titles ----------
+
+/** The DB also knows 'short'; the catalogue uses movie/series/special. */
+export const ADMIN_TITLE_TYPES = ['movie', 'series', 'special', 'short'] as const
+export const ADMIN_UNIVERSE_CODES = ['earth-616', ...MULTIVERSE_UNIVERSE_CODES] as const
+
+const adminTitleShape = z.object({
+    franchise_id: positiveId.optional(),
+    tmdb_id: positiveId.nullable().optional(),
+    type: z.enum(ADMIN_TITLE_TYPES),
+    title: nonEmptyString.max(200),
+    slug: slugSchema,
+    release_date: isoDateSchema.nullable().optional(),
+    release_status: z.enum(RELEASE_STATUSES),
+    chronology_index: z.number().nullable().optional(),
+    story_year: z.string().trim().max(40).nullable().optional(),
+    story_order: z.number().nullable().optional(),
+    phase: z.enum(PHASE_LABELS).nullable().optional(),
+    saga: z.enum(SAGAS).nullable().optional(),
+    universe_code: z.enum(ADMIN_UNIVERSE_CODES).nullable().optional(),
+    series_key: slugSchema.nullable().optional(),
+    season_number: z.number().int().positive().nullable().optional(),
+    poster_url: optionalUrl,
+    backdrop_url: optionalUrl,
+    trailer_url: optionalUrl,
+    streaming_url: optionalUrl,
+    streaming_platform: z.string().trim().max(80).nullable().optional(),
+    overview: optionalText,
+    runtime_minutes: z.number().int().positive().nullable().optional(),
+    canon_level: z.enum(CANON_LEVELS).optional(),
+    mcu_relevance_score: z.number().int().min(1).max(10).nullable().optional(),
+    retcon_notes: optionalText,
+    retconned_by: z.array(positiveId).nullable().optional(),
+    retcon_date: isoDateSchema.nullable().optional(),
+})
+
+function seriesIssue(seriesKey: string | null, seasonNumber: number | null, ctx: z.RefinementCtx): void {
+    if ((seriesKey === null) !== (seasonNumber === null)) {
+        ctx.addIssue({ code: 'custom', path: ['season_number'], message: 'series_key and season_number go together' })
+    }
+}
+
+/** On create a missing field means null. */
+function checkSeriesCreate(value: { series_key?: string | null, season_number?: number | null }, ctx: z.RefinementCtx): void {
+    seriesIssue(value.series_key ?? null, value.season_number ?? null, ctx)
+}
+
+/** On update only a change of both fields can be checked here; the DB checks the rest. */
+function checkSeriesUpdate(value: { series_key?: string | null, season_number?: number | null }, ctx: z.RefinementCtx): void {
+    if (value.series_key === undefined || value.season_number === undefined) return
+    seriesIssue(value.series_key, value.season_number, ctx)
+}
+
+export const adminTitleCreateSchema = adminTitleShape.superRefine(checkSeriesCreate)
+export const adminTitleUpdateSchema = nonEmptyUpdate(adminTitleShape).superRefine(checkSeriesUpdate)
+
+// ---------- quiz questions ----------
+
+const adminQuizShape = z.object({
+    franchise_id: positiveId.optional(),
+    title_id: positiveId,
+    question: nonEmptyString.max(500),
+    options: z.array(nonEmptyString.max(200)).min(2).max(6),
+    correct_index: z.number().int().min(0),
+    difficulty: z.enum(QUIZ_DIFFICULTIES),
+})
+
+function checkQuizAnswer(value: { options?: string[], correct_index?: number }, ctx: z.RefinementCtx): void {
+    if (value.options === undefined || value.correct_index === undefined) return
+    if (value.correct_index >= value.options.length) {
+        ctx.addIssue({ code: 'custom', path: ['correct_index'], message: 'correct_index must point at an option' })
+    }
+    if (new Set(value.options).size !== value.options.length) {
+        ctx.addIssue({ code: 'custom', path: ['options'], message: 'options must be unique' })
+    }
+}
+
+export const adminQuizCreateSchema = adminQuizShape.superRefine(checkQuizAnswer)
+export const adminQuizUpdateSchema = nonEmptyUpdate(adminQuizShape).superRefine(checkQuizAnswer)
+
+// ---------- badges ----------
+
+const adminBadgeShape = z.object({
+    code: codeSchema,
+    name: nonEmptyString.max(80),
+    description: nonEmptyString.max(500),
+    icon: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Expected an icon key'),
+    category: badgeCategorySchema,
+    rule: badgeRuleSchema,
+    sort_order: z.number().int().positive(),
+    xp: z.number().int().min(0).max(10_000).optional(),
+})
+
+export const adminBadgeCreateSchema = adminBadgeShape
+export const adminBadgeUpdateSchema = nonEmptyUpdate(adminBadgeShape)
+
+// ---------- ticket providers ----------
+
+const adminProviderShape = z.object({
+    code: slugSchema,
+    name: nonEmptyString.max(80),
+    base_url: optionalUrl,
+    logo_url: optionalUrl,
+    country_codes: z.array(z.string().regex(/^[A-Z]{2}$/, 'Expected an ISO country code')).min(1),
+    is_active: z.boolean().optional(),
+})
+
+export const adminProviderCreateSchema = adminProviderShape
+export const adminProviderUpdateSchema = nonEmptyUpdate(adminProviderShape)
+
+// ---------- context summaries (recaps) ----------
+
+export const SUMMARY_STATUSES = ['draft', 'published'] as const
+export const SPOILER_LEVELS = ['safe', 'mild', 'heavy'] as const
+
+const adminSummaryShape = z.object({
+    title_id: positiveId,
+    summary_text: z.string().trim().min(1).max(20_000).nullable().optional(),
+    prerequisite_title_ids: z.array(positiveId).nullable().optional(),
+    key_characters: z.array(nonEmptyString).nullable().optional(),
+    key_events: z.array(nonEmptyString).nullable().optional(),
+    spoiler_level: z.enum(SPOILER_LEVELS).optional(),
+    /** New recaps from the admin start as drafts. */
+    status: z.enum(SUMMARY_STATUSES).default('draft'),
+})
+
+export const adminSummaryCreateSchema = adminSummaryShape
+export const adminSummaryUpdateSchema = nonEmptyUpdate(adminSummaryShape.extend({ status: z.enum(SUMMARY_STATUSES) }))
+
+// ---------- app config ----------
+
+/** Known keys get a value schema; other keys accept any JSON value. */
+export const CONFIG_VALUE_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
+    features: z.record(z.string(), z.boolean()),
+    spoilerguard_download_url: z.union([z.literal(''), z.url({ protocol: /^https$/ })]),
+}
+
+export const adminConfigBodySchema = z.object({
+    value: z.json(),
+    description: z.string().trim().max(500).nullable().optional(),
+})
+
+// ---------- reviews ----------
+
+export const REVIEW_STATUSES = ['pending', 'approved', 'rejected', 'flagged'] as const
+
+export const adminReviewListQuerySchema = z.object({
+    status: z.enum(REVIEW_STATUSES).optional(),
+})
+
+export const adminReviewUpdateSchema = z.object({
+    status: z.enum(['approved', 'rejected']),
+})
+
+export type AdminTitleCreate = z.infer<typeof adminTitleCreateSchema>
+export type AdminQuizCreate = z.infer<typeof adminQuizCreateSchema>
+export type AdminBadgeCreate = z.infer<typeof adminBadgeCreateSchema>
+export type AdminProviderCreate = z.infer<typeof adminProviderCreateSchema>
+export type AdminSummaryCreate = z.infer<typeof adminSummaryCreateSchema>

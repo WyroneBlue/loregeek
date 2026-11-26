@@ -16,6 +16,7 @@ import {
     universesSchema,
 } from '#shared/schemas'
 import * as catalog from '~/data/catalog'
+import { quizQuestions, spoilerTerms } from '../../server/data/quiz'
 
 const dataDir = fileURLToPath(new URL('../../data/', import.meta.url))
 const readJson = (file: string): unknown => JSON.parse(readFileSync(dataDir + file, 'utf8'))
@@ -77,9 +78,9 @@ describe('referential integrity', () => {
         for (const u of catalog.universes) add(`universe ${u.code}`, u.title_slugs)
         for (const b of catalog.timelineBranches) add(`branch ${b.id}`, [b.source_title_slug])
         for (const s of catalog.contextSummaries) add(`summary ${s.title_slug}`, [s.title_slug, ...s.prerequisite_slugs])
-        for (const q of catalog.quizQuestions) add(`quiz ${q.id}`, [q.title_slug])
+        for (const q of quizQuestions) add(`quiz ${q.id}`, [q.title_slug])
         for (const r of catalog.retcons) add('retcon seed', [r.source_slug, r.affected_slug])
-        for (const [term, slug] of Object.entries(catalog.spoilerTerms)) add(`term ${term}`, [slug])
+        for (const [term, slug] of Object.entries(spoilerTerms)) add(`term ${term}`, [slug])
         for (const badge of catalog.badges) {
             const rule = badge.rule
             if ('slugs' in rule) add(`badge ${badge.code}`, rule.slugs)
@@ -95,13 +96,13 @@ describe('referential integrity', () => {
 
     it('keeps quiz phases in line with their titles', () => {
         const phaseOf = new Map(catalog.mcuTitles.map(t => [t.slug, t.phase]))
-        expect(catalog.quizQuestions.filter(q => phaseOf.get(q.title_slug) !== q.phase).map(q => q.id)).toEqual([])
+        expect(quizQuestions.filter(q => phaseOf.get(q.title_slug) !== q.phase).map(q => q.id)).toEqual([])
     })
 
     it('gives badges and recaps unique keys', () => {
         expect(new Set(catalog.badges.map(b => b.code)).size).toBe(catalog.badges.length)
         expect(new Set(catalog.badges.map(b => b.sort_order)).size).toBe(catalog.badges.length)
         expect(new Set(catalog.contextSummaries.map(s => s.title_slug)).size).toBe(catalog.contextSummaries.length)
-        expect(new Set(catalog.quizQuestions.map(q => q.id)).size).toBe(catalog.quizQuestions.length)
+        expect(new Set(quizQuestions.map(q => q.id)).size).toBe(quizQuestions.length)
     })
 })

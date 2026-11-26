@@ -8,7 +8,8 @@ export interface ApprovedReview {
     locale: string
     created_at: string
     updated_at: string
-    profiles: { username: string | null, avatar_url: string | null } | null
+    contains_spoilers: boolean
+    profiles: { display_name: string | null, username: string | null, avatar_url: string | null } | null
 }
 
 export type MyReview = Database['public']['Tables']['reviews']['Row']
@@ -17,20 +18,14 @@ export function useReviews() {
     const client = useSupabaseClient<Database>()
     const user = useSupabaseUser()
 
-    async function authedFetch<T>(path: string, options: { method?: 'POST' | 'PUT' | 'DELETE', body?: Record<string, unknown> } = {}): Promise<T> {
-        const { data: { session } } = await client.auth.getSession()
-        if (!session) throw new Error('Not authenticated')
+    const { api } = useApi()
 
-        return $fetch<T>(path, {
-            ...options,
-            headers: {
-                Authorization: `Bearer ${session.access_token}`,
-            },
-        })
+    async function authedFetch<T>(path: string, options: { method?: 'POST' | 'PUT' | 'DELETE', body?: Record<string, unknown> } = {}): Promise<T> {
+        return api<T>(path, { ...options, auth: 'required' })
     }
 
     async function getApprovedReviews(titleId: number): Promise<ApprovedReview[]> {
-        return $fetch<ApprovedReview[]>('/api/reviews', { query: { title_id: titleId } })
+        return api<ApprovedReview[]>('/api/reviews', { query: { title_id: titleId }, auth: 'none' })
     }
 
     async function getMyReview(titleId: number): Promise<MyReview | null> {

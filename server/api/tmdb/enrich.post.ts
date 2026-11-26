@@ -1,18 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
+import { writeAdminAudit } from '../../utils/adminCrud'
 
 export default defineEventHandler(async (event) => {
-    const config = useRuntimeConfig()
-
-    // Admin-only: require service key as authorization header
-    const authHeader = getHeader(event, 'authorization')
-    if (!config.supabase.serviceKey || authHeader !== `Bearer ${config.supabase.serviceKey}`) {
-        throw createError({ statusCode: 403, message: 'Forbidden' })
-    }
-
-    const supabase = createClient(
-        config.public.supabase.url as string,
-        config.supabase.serviceKey as string
-    )
+    // Admin-only: a signed-in admin's bearer token (no shared service key over the wire).
+    const admin = await requireAdmin(event)
+    const supabase = adminClient()
 
     const { data: titles, error: fetchError } = await supabase
         .from('titles')
@@ -45,6 +36,14 @@ export default defineEventHandler(async (event) => {
             console.error(`Failed to enrich title ${title.id} (tmdb: ${title.tmdb_id}):`, e)
         }
     }
+
+    await writeAdminAudit(supabase, {
+        adminId: admin.id,
+        entity: 'titles',
+        entityId: null,
+        action: 'update',
+        summary: `TMDB enrich: ${enriched} of ${toEnrich.length} titles`,
+    })
 
     return { enriched, total: toEnrich.length }
 })

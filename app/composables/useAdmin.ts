@@ -1,3 +1,5 @@
+import type { ApiOptions } from './useApi'
+
 export function useAdmin() {
     const client = useSupabaseClient()
     const user = useSupabaseUser()
@@ -19,17 +21,11 @@ export function useAdmin() {
         isAdmin.value = data?.is_admin ?? false
     }
 
-    async function adminFetch<T>(path: string, options: any = {}): Promise<T> {
-        const { data: { session } } = await client.auth.getSession()
-        if (!session) throw new Error('Not authenticated')
+    const { api } = useApi()
 
-        return $fetch<T>(path, {
-            ...options,
-            headers: {
-                ...options.headers,
-                Authorization: `Bearer ${session.access_token}`,
-            },
-        })
+    /** Legacy wrapper; new code calls useApi().api directly. */
+    async function adminFetch<T>(path: string, options: Omit<ApiOptions, 'auth'> = {}): Promise<T> {
+        return api<T>(path, { ...options, auth: 'required' })
     }
 
     return { isAuthenticated, isLoading, isAdmin, checkAdmin, adminFetch }

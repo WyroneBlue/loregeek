@@ -49,29 +49,18 @@ export default defineEventHandler(async (event) => {
 
     if (error) throw createError({ statusCode: 400, message: error.message })
 
-    // Award XP once per (user, title) for an approved review
+    // Award XP once per (user, title) for an approved review; the dedupe key makes
+    // repeats a no-op and the xp_events trigger recalculates the total.
     if (moderation.status === 'approved') {
-        const { data: existingXp } = await db
-            .from('xp_events')
-            .select('id')
-            .eq('user_id', user.id)
-            .eq('title_id', titleId)
-            .eq('event_type', 'review')
-            .limit(1)
-            .maybeSingle()
-
-        if (!existingXp) {
-            const { error: xpError } = await db.from('xp_events').insert({
-                user_id: user.id,
-                title_id: titleId,
-                event_type: 'review',
-                xp_delta: 50,
-                metadata_json: { review_id: review.id },
-            })
-            if (!xpError) {
-                await db.rpc('fn_recalc_xp', { uid: user.id })
-            }
-        }
+        const { error: xpError } = await db.from('xp_events').upsert({
+            user_id: user.id,
+            title_id: titleId,
+            event_type: 'review',
+            xp_delta: 50,
+            dedupe_key: `review:${titleId}`,
+            metadata_json: { review_id: review.id },
+        }, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true })
+        if (xpError) console.error(`Review XP failed for review ${review.id}: ${xpError.message}`)
     }
 
     return { review, status: moderation.status }

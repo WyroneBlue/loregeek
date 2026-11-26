@@ -255,6 +255,7 @@
 - `app/composables/useApi.ts` new: base URL from `runtimeConfig.public.apiBase` plus the auth header. Replaces `adminFetch` and `authedFetch`.
 - `server/api/tmdb/enrich.post.ts`: switch to `requireAdmin`.
 - `scripts/check-rls.ts`: anon plus two test users against a local stack.
+- **Local stack only:** `npx supabase@2 start` (config.toml is still CLI v2 format), `npx supabase@2 db reset`, `npm run db:seed`, `npm run db:check-rls`. Both scripts read URL and keys from `supabase status` and refuse non-local URLs; the seed reaches a remote project only with `--remote` plus `LOREGEEK_CONFIRM_REMOTE=<project host>` (MUST 1 still applies); `check-rls` never does.
 
 **Acceptance:** `supabase db reset` on a local stack succeeds; RLS script proves a user cannot read another profile, insert XP, self-accept a friendship or read `correct_index`; typecheck green.
 
@@ -356,6 +357,7 @@
   - The classifier also estimates `contains_spoilers` and never rejects on it. Clean reviews currently skip the classifier, so the estimate needs its own call.
   - Spoiler reviews collapse for viewers who have not seen the title or miss a later one.
 - **Acceptance:** unit tests for unlocks and collapse rule. Playwright: locked phase shows "Kijk eerst …".
+- **Acceptance (bundle):** the client build output (`.output/public`) contains no `"correct_index"`; quiz questions come from the database without that column, answers come back from `fn_answer_quiz`.
 - **Parallel:** quiz (opus), reviews (opus).
 
 ### Phase 10: Ontdek + 3D
@@ -514,6 +516,8 @@
 3. **Badges are mode-independent.** Badge sets are fixed lists (Hoofdverhaal 61, Infinity Saga 24, Halverwege = 31 of Hoofdverhaal, artifact lists), whatever mode the user picks. `profiles.experience_mode` is only for display (friends "22 van 61") and syncing the mode.
 4. **Account deletion and export.** Every new user table (`watch_plans`, `notification_preferences`, `push_subscriptions`, `quiz_answers`, `recap_reads`, `easter_egg_discoveries`) references the user with `on delete cascade`; `admin_audit_log.admin_id` uses `on delete set null`. The export route includes all of them. Phase 1 and phase 5 acceptance: the RLS script proves a deleted user leaves no rows.
 5. **`title_rating_stats`** is a definer view exposing only `title_id`, average and count. Reviewer star ratings on review cards come through the service-role reviews route. Reviewer fields are limited to `display_name`, `username`, `avatar_url` (never `city`/`is_admin`).
+- **Quiz answers stay server-side (phase 1).** `quizQuestions` and `spoilerTerms` live in `server/data/quiz.ts` (seed, server routes, tests), never in `app/`.
+- **Bundled on purpose:** location extended descriptions (`locations.json` `description`) and recaps (`context-summaries.json`) ship in the client bundle via `app/data/catalog.ts`. They are spoilers, not secrets: the UI shows them only when the spoiler rules allow (`locationTexts`, recap visibility).
 
 ### SMALL
 6. The `correct_index` column grant makes `select('*')` on `quiz_questions` fail for clients: the quiz composable selects explicit columns, covered by a test.

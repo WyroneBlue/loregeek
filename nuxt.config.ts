@@ -84,6 +84,8 @@ export default defineNuxtConfig({
         },
         public: {
             appName: 'Loregeek',
+            // Absolute API origin for the static native build; empty means same origin.
+            apiBase: process.env.NUXT_PUBLIC_API_BASE || '',
             supabase: {
                 url: process.env.SUPABASE_URL,
                 key: process.env.SUPABASE_KEY

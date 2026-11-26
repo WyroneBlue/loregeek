@@ -14,6 +14,7 @@ import {
 } from '#shared/catalog'
 import { levelFromXp, levelName, levelProgress, watchXp, XP_VALUES } from '#shared/xp'
 import * as catalog from '~/data/catalog'
+import { quizQuestions } from '../../server/data/quiz'
 
 describe('progress', () => {
     it('leaves skipped titles out of the denominator', () => {
@@ -55,7 +56,7 @@ describe('xp', () => {
 
 describe('quiz', () => {
     it('offers only questions of watched titles', () => {
-        const offered = questionsForWatched(catalog.quizQuestions, new Set(['iron-man']))
+        const offered = questionsForWatched(quizQuestions, new Set(['iron-man']))
         expect(offered.map(q => q.title_slug)).toEqual(['iron-man', 'iron-man'])
     })
 

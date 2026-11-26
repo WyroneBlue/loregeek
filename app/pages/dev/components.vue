@@ -27,7 +27,8 @@
                 <UiButton variant="ghost">{{ t('dev.sample.skip') }}</UiButton>
                 <UiButton variant="secondary" :icon="Play" size="sm">{{ t('dev.sample.startWatching') }}</UiButton>
             </div>
-            <div class="overflow-x-auto">
+            <!-- min-w-0 + max-w-full keep the wide state table inside the column at 390 px; it scrolls instead. -->
+            <div class="min-w-0 max-w-full overflow-x-auto" data-testid="button-state-table">
                 <table class="border-separate border-spacing-x-3 border-spacing-y-2 text-start">
                     <thead>
                         <tr>
@@ -185,7 +186,7 @@
             <h2 id="sec-social" class="text-meta font-medium text-fg-muted">{{ t('dev.sections.social') }}</h2>
             <div class="flex flex-wrap items-start gap-6">
                 <UiBadgeMedal earned :name="t('dev.sample.badgeFirstWatch')" :sub="t('dev.sample.badgeFirstWatchDate')" />
-                <UiBadgeMedal :name="t('dev.sample.badgePhase1')" :sub="t('dev.sample.badgeProgress', { n: 3, total: 6 })" :icon="Shield" />
+                <UiBadgeMedal :name="t('dev.sample.badgeCapsShield')" :sub="t('dev.sample.badgeProgress', { n: 3, total: 6 })" :icon="Shield" />
                 <UiAvatar :src="null" :alt="t('dev.sample.avatarAlt')" />
                 <UiAvatar :src="null" :alt="t('dev.sample.avatarAlt')" size="lg" />
             </div>

@@ -1,13 +1,3 @@
-export default defineEventHandler(async (event) => {
-    await requireAdmin(event)
-    const db = adminClient()
-    const id = getRouterParam(event, 'id')
+import { adminTitles } from '../../../admin/resources'
 
-    const { error } = await db
-        .from('titles')
-        .delete()
-        .eq('id', id)
-
-    if (error) throw createError({ statusCode: 400, message: error.message })
-    return { deleted: true }
-})
+export default adminTitles.remove

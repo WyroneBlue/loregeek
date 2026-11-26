@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
 
     const { data, error } = await db
         .from('reviews')
-        .select('id, user_id, title_id, body, locale, created_at, updated_at, profiles(username, avatar_url)')
+        .select('id, user_id, title_id, body, locale, created_at, updated_at, contains_spoilers, profiles(display_name, username, avatar_url)')
         .eq('title_id', titleId)
         .eq('status', 'approved')
         .order('created_at', { ascending: false })

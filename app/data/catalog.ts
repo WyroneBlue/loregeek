@@ -1,6 +1,11 @@
 /**
  * The single place that imports the bundled data files. Everything else imports
  * these typed, validated arrays instead of the raw JSON.
+ *
+ * Quiz questions and spoiler terms are deliberately not here: they carry the
+ * answers and live in server/data/quiz.ts (server and tests only). Location
+ * extended descriptions and recaps are bundled on purpose; the UI only shows
+ * them when the spoiler rules allow it.
  */
 import {
     badgesSchema,
@@ -8,9 +13,7 @@ import {
     locationsSchema,
     mcuTitlesSchema,
     multiverseTitlesSchema,
-    quizQuestionsSchema,
     retconsSchema,
-    spoilerTermsSchema,
     ticketProvidersSchema,
     timelineBranchesSchema,
     universesSchema,
@@ -19,9 +22,7 @@ import {
     type Location,
     type McuTitle,
     type MultiverseTitle,
-    type QuizQuestion,
     type Retcon,
-    type SpoilerTerms,
     type TicketProvider,
     type TimelineBranch,
     type Universe,
@@ -31,9 +32,7 @@ import contextSummariesJson from '../../data/context-summaries.json'
 import locationsJson from '../../data/locations.json'
 import mcuTitlesJson from '../../data/mcu-titles.json'
 import multiverseTitlesJson from '../../data/multiverse-titles.json'
-import quizQuestionsJson from '../../data/quiz-questions.json'
 import retconsJson from '../../data/retcons-seed.json'
-import spoilerTermsJson from '../../data/spoiler-terms.json'
 import ticketProvidersJson from '../../data/ticket-providers-seed.json'
 import timelineBranchesJson from '../../data/timeline-branches.json'
 import universesJson from '../../data/universes.json'
@@ -45,8 +44,6 @@ export const multiverseTitles: readonly MultiverseTitle[] = multiverseTitlesSche
 export const locations: readonly Location[] = locationsSchema.parse(locationsJson)
 /** Includes stubs with `summary: null` that only carry prerequisites. */
 export const contextSummaries: readonly ContextSummary[] = contextSummariesSchema.parse(contextSummariesJson)
-export const quizQuestions: readonly QuizQuestion[] = quizQuestionsSchema.parse(quizQuestionsJson)
-export const spoilerTerms: Readonly<SpoilerTerms> = spoilerTermsSchema.parse(spoilerTermsJson)
 export const retcons: readonly Retcon[] = retconsSchema.parse(retconsJson)
 export const ticketProviders: readonly TicketProvider[] = ticketProvidersSchema.parse(ticketProvidersJson)
 export const universes: readonly Universe[] = universesSchema.parse(universesJson)
