@@ -9,8 +9,10 @@
             <Meta property="og:title" :content="appName" />
             <Meta property="og:description" :content="description" />
             <Meta property="og:type" content="website" />
-            <Link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+            <Meta name="apple-mobile-web-app-title" :content="appName" />
+            <Link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         </Head>
+        <VitePwaManifest />
         <NuxtRouteAnnouncer />
         <NuxtLayout>
             <NuxtPage />

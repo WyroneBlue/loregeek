@@ -17,6 +17,7 @@
                 </UiButton>
                 <UiButton v-else block class="desktop:w-auto" to="/timeline" data-testid="journey-continue">{{ $t('journey.timeline') }}</UiButton>
                 <UiButton variant="secondary" block class="desktop:w-auto" :to="upcomingLink" data-testid="journey-upcoming">{{ $t('journey.upcoming') }}</UiButton>
+                <ShareButton variant="ghost" block class="desktop:w-auto" :milestone="{ kind: 'journey' }" data-testid="journey-share">{{ $t('share.open') }}</ShareButton>
             </div>
         </div>
     </div>

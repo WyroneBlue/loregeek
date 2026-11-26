@@ -101,6 +101,8 @@ const I18N_STRICT_FILES = [
     'app/components/title/ReviewSheet.vue',
     'app/components/title/TitleRating.vue',
     'app/components/ui/StarInput.vue',
+    'app/components/share/*.vue',
+    'app/components/title/CalendarSheet.vue',
 ]
 
 export default withNuxt(

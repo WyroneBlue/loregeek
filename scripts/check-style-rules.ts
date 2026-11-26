@@ -87,6 +87,12 @@ export const SCOPED_FILES = [
     'app/components/title/ReviewCard.vue',
     'app/components/title/ReviewSheet.vue',
     'app/components/title/TitleRating.vue',
+    'app/components/share',
+    'app/components/title/CalendarSheet.vue',
+    'app/composables/useShareCard.ts',
+    'app/composables/useShareMilestones.ts',
+    'app/composables/useInstallPrompt.ts',
+    'app/utils/installPrompt.ts',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

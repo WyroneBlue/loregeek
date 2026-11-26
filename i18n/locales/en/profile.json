@@ -329,7 +329,8 @@
         "celebrate": {
             "meta": "Badge earned · +{xp} XP",
             "continue": "Keep watching",
-            "all": "All badges"
+            "all": "All badges",
+            "share": "Share this"
         },
         "howTo": {
             "caps_shield": "Watch all 6 titles of Phase 1.",

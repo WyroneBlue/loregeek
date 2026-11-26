@@ -52,6 +52,13 @@
                 </div>
             </dl>
 
+            <ShareButton
+                v-if="overview.summary.value.watched > 0"
+                class="order-3 self-start desktop:order-none"
+                :milestone="shareMilestone"
+                data-testid="profile-share"
+            />
+
             <NuxtLink
                 v-if="overview.journeyComplete.value"
                 to="/journey-complete"
@@ -99,6 +106,7 @@
 <script setup lang="ts">
 import { ChevronRight, Pencil, Settings, Trophy, Users } from 'lucide-vue-next'
 import { avatarImageUrl } from '#shared/account'
+import type { ShareMilestone } from '~/composables/useShareMilestones'
 
 const { t } = useI18n()
 const profile = useProfileStore()
@@ -115,6 +123,14 @@ const avatarUrl = computed(() => avatarImageUrl(profile.profile?.avatarPath, 'w1
 const since = computed(() => {
     const createdAt = overview.signedIn.value ? profile.profile?.createdAt : null
     return createdAt ? formatDate(createdAt, { month: 'long', year: 'numeric' }) : null
+})
+
+/** Share the biggest finished milestone: the journey, else the latest finished phase, else plain progress. */
+const shareMilestones = useShareMilestones()
+const shareMilestone = computed<ShareMilestone>(() => {
+    if (overview.journeyComplete.value) return { kind: 'journey' }
+    const latest = shareMilestones.completedPhases.value.at(-1)
+    return latest ? { kind: 'phase', n: latest } : { kind: 'progress' }
 })
 
 const friends = useFriendsStore()

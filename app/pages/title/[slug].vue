@@ -66,6 +66,7 @@
                         :readiness="readiness"
                         :plan-link="planLink"
                         :queued="status === 'queued'"
+                        :event="{ slug: title.slug, title: title.title, date: title.release_date }"
                         @toggle-queue="setStatus(status === 'queued' ? 'open' : 'queued')"
                     />
                     <TitleActions

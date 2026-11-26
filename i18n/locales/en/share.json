@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "Share",
+        "title": "Share your progress",
+        "share": "Share",
+        "download": "Save image",
+        "downloaded": "Image saved",
+        "failed": "Could not make the image. Try again.",
+        "note": "Shows only titles you have already watched, never what comes next.",
+        "previewAlt": "Preview of your share image",
+        "format": {
+            "label": "Image format",
+            "story": "Story",
+            "square": "Square"
+        },
+        "hours": "{n} hours",
+        "phase": {
+            "headline": "I finished Phase {n}",
+            "titles": "{n} title | {n} titles",
+            "badge": "badge {name}"
+        },
+        "journey": {
+            "headline": "I finished the main story",
+            "titles": "{n} title | {n} titles"
+        },
+        "progress": {
+            "headline": "My MCU journey",
+            "count": "{watched} of {total} titles watched"
+        }
+    },
+    "calendar": {
+        "open": "Add to calendar",
+        "title": "Add to your calendar",
+        "when": "{date} · all day",
+        "reminder": "Reminder 1 day before",
+        "google": "Google Calendar",
+        "apple": "Apple Calendar",
+        "outlook": "Outlook",
+        "file": "Calendar file (.ics)",
+        "note": "Your calendar only gets the title and the date, no summary."
+    },
+    "install": {
+        "title": "Put {app} on your home screen",
+        "body": "Then it also works offline",
+        "action": "Install",
+        "how": "How?",
+        "stepsTitle": "Add to home screen",
+        "step1": "Tap Share in Safari's toolbar",
+        "step2": "Choose \"Add to Home Screen\"",
+        "step3": "Tap \"Add\""
+    }
+}

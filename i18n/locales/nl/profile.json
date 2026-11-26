@@ -329,7 +329,8 @@
         "celebrate": {
             "meta": "Badge verdiend · +{xp} XP",
             "continue": "Verder kijken",
-            "all": "Alle badges"
+            "all": "Alle badges",
+            "share": "Deel dit"
         },
         "howTo": {
             "caps_shield": "Kijk alle 6 titels uit Fase 1.",

@@ -13,6 +13,8 @@ export default defineEventHandler(async (event) => {
     setResponseHeaders(event, {
         'Content-Type': response.headers.get('content-type') || 'image/jpeg',
         'Cache-Control': 'public, max-age=604800, immutable',
+        // The native build calls this route cross-origin; the share card reads the pixels.
+        'Access-Control-Allow-Origin': '*',
     })
 
     const buffer = await response.arrayBuffer()
