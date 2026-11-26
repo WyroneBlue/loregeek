@@ -15,18 +15,23 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 400, message: 'Review must be between 10 and 2000 characters' })
     }
 
-    // DB-based rate limit: max 3 review writes per user per hour (creates + edits)
+    // Rate limit: max 3 submissions per user per hour, counted from the append-only
+    // review_submissions log (deleting your own review does not reset it). Every
+    // attempt that reaches moderation (one AI call) is logged first.
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
     const { count: recentCount, error: countError } = await db
-        .from('reviews')
+        .from('review_submissions')
         .select('id', { count: 'exact', head: true })
         .eq('user_id', user.id)
-        .gte('updated_at', oneHourAgo)
+        .gte('created_at', oneHourAgo)
 
     if (countError) throw createError({ statusCode: 500, message: countError.message })
     if ((recentCount ?? 0) >= 3) {
         throw createError({ statusCode: 429, message: 'Too many reviews, try again later' })
     }
+
+    const { error: logError } = await db.from('review_submissions').insert({ user_id: user.id, title_id: titleId })
+    if (logError) throw createError({ statusCode: 500, message: logError.message })
 
     const moderation = await moderateReview(text, locale)
 

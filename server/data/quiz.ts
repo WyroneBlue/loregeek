@@ -11,7 +11,7 @@ import {
     spoilerTermsSchema,
     type QuizQuestion,
     type SpoilerTerms,
-} from '../../shared/schemas'
+} from '../../shared/schemas/quizQuestion'
 
 export const quizQuestions: readonly QuizQuestion[] = quizQuestionsSchema.parse(quizQuestionsJson)
 export const spoilerTerms: Readonly<SpoilerTerms> = spoilerTermsSchema.parse(spoilerTermsJson)

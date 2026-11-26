@@ -909,6 +909,43 @@ export type Database = {
           },
         ];
       };
+      review_submissions: {
+        Row: {
+          created_at: string;
+          id: number;
+          title_id: number | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: number;
+          title_id?: number | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: number;
+          title_id?: number | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "review_submissions_title_id_fkey";
+            columns: ["title_id"];
+            isOneToOne: false;
+            referencedRelation: "titles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "review_submissions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       reviews: {
         Row: {
           body: string;
@@ -1497,6 +1534,20 @@ export type Database = {
       };
     };
     Functions: {
+      fn_admin_write: {
+        Args: {
+          p_action: string;
+          p_admin_id: string;
+          p_entity: string;
+          p_key?: string;
+          p_key_column?: string;
+          p_row?: Json;
+          p_summary?: string;
+          p_table: string;
+          p_upsert?: boolean;
+        };
+        Returns: Json;
+      };
       fn_answer_quiz: { Args: { p_answer: number; p_question_id: number }; Returns: Json };
       fn_create_notification: {
         Args: {

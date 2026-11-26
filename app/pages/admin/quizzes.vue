@@ -67,7 +67,7 @@ const formData = ref<Record<string, any>>({})
 const fields = [
     { key: 'question', label: 'Vraag', type: 'textarea', required: true },
     { key: 'options', label: 'Opties (JSON array)', type: 'json', required: true },
-    { key: 'correct_index', label: 'Correct Index (0-based)', type: 'number', required: true },
+    { key: 'answer_index', label: 'Answer index (0-based)', type: 'number', required: true },
     { key: 'difficulty', label: 'Moeilijkheid', type: 'select', options: ['easy', 'medium', 'hard'], required: true },
     { key: 'title_id', label: 'Title ID', type: 'number' },
     { key: 'franchise_id', label: 'Franchise ID', type: 'number', required: true },

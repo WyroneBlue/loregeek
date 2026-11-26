@@ -6,17 +6,20 @@ import { describe, expect, it } from 'vitest'
 import {
     adminBadgeCreateSchema,
     adminConfigBodySchema,
+    adminProviderCreateSchema,
     adminQuizCreateSchema,
     adminReviewUpdateSchema,
     adminSummaryCreateSchema,
     adminTitleCreateSchema,
     adminTitleUpdateSchema,
     CONFIG_VALUE_SCHEMAS,
+    httpsUrlSchema,
     summaryEditorialWarnings,
     titleEditorialWarnings,
 } from '#shared/schemas'
 import * as catalog from '~/data/catalog'
 import { buildTitleRows } from '../../scripts/lib/seedMapping'
+import { isApiPath } from '~/composables/useApi'
 import { parseOrThrow, zodFieldErrors } from '../../server/utils/validate'
 
 const titleRows = buildTitleRows([...catalog.mcuTitles, ...catalog.multiverseTitles], 1)
@@ -103,12 +106,36 @@ describe('admin title schema', () => {
     })
 })
 
+describe('admin URL fields are https only', () => {
+    const hostile = ['javascript:alert(1)', 'JAVASCRIPT:alert(1)', 'data:text/html,<script>alert(1)</script>', 'http://example.com/a.jpg', 'ftp://example.com/x', 'vbscript:msgbox(1)']
+
+    it.each(['poster_url', 'backdrop_url', 'trailer_url', 'streaming_url'])('titles.%s rejects non-https schemes', (field) => {
+        for (const url of hostile) {
+            expect(adminTitleCreateSchema.safeParse({ ...titleRow('thor'), [field]: url }).success, `${field}=${url}`).toBe(false)
+        }
+        expect(adminTitleCreateSchema.safeParse({ ...titleRow('thor'), [field]: 'https://example.com/a.jpg' }).success).toBe(true)
+    })
+
+    it.each(['base_url', 'logo_url'])('ticket_providers.%s rejects non-https schemes', (field) => {
+        const base = { code: 'test-cinema', name: 'Test', country_codes: ['NL'] }
+        for (const url of hostile) {
+            expect(adminProviderCreateSchema.safeParse({ ...base, [field]: url }).success, `${field}=${url}`).toBe(false)
+        }
+        expect(adminProviderCreateSchema.safeParse({ ...base, [field]: 'https://example.com' }).success).toBe(true)
+    })
+
+    it('the shared https schema rejects javascript: (z.url() alone accepts it)', () => {
+        expect(httpsUrlSchema.safeParse('javascript:alert(1)').success).toBe(false)
+        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('javascript:alert(1)').success).toBe(false)
+    })
+})
+
 describe('other admin schemas', () => {
-    it('quiz: correct_index must point at an option', () => {
+    it('quiz: answer_index must point at an option', () => {
         const base = { title_id: 1, question: 'Q?', options: ['A', 'B'], difficulty: 'easy' }
-        expect(adminQuizCreateSchema.safeParse({ ...base, correct_index: 1 }).success).toBe(true)
-        expect(adminQuizCreateSchema.safeParse({ ...base, correct_index: 2 }).success).toBe(false)
-        expect(adminQuizCreateSchema.safeParse({ ...base, correct_index: 0, difficulty: 'insane' }).success).toBe(false)
+        expect(adminQuizCreateSchema.safeParse({ ...base, answer_index: 1 }).success).toBe(true)
+        expect(adminQuizCreateSchema.safeParse({ ...base, answer_index: 2 }).success).toBe(false)
+        expect(adminQuizCreateSchema.safeParse({ ...base, answer_index: 0, difficulty: 'insane' }).success).toBe(false)
     })
 
     it('badges from the seed file pass the admin schema', () => {
@@ -126,5 +153,15 @@ describe('other admin schemas', () => {
         expect(CONFIG_VALUE_SCHEMAS.features!.safeParse({ quizzes_enabled: 'yes' }).success).toBe(false)
         expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('').success).toBe(true)
         expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('ftp:/nope').success).toBe(false)
+    })
+})
+
+describe('useApi path guard', () => {
+    it('only allows same-origin API paths, so the bearer token never leaves the API', () => {
+        expect(isApiPath('/api/reviews')).toBe(true)
+        expect(isApiPath('https://evil.example/api')).toBe(false)
+        expect(isApiPath('//evil.example/api')).toBe(false)
+        expect(isApiPath('/\\evil.example')).toBe(false)
+        expect(isApiPath('api/reviews')).toBe(false)
     })
 })

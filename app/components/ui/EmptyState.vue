@@ -17,6 +17,6 @@ withDefaults(defineProps<{
     title: string
     body?: string
     icon?: Component
-    headingTag?: 'h2' | 'h3' | 'p'
+    headingTag?: 'h1' | 'h2' | 'h3' | 'p'
 }>(), { body: undefined, icon: () => SearchX, headingTag: 'h2' })
 </script>

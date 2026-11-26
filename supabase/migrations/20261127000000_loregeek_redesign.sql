@@ -6,12 +6,21 @@
 -- triggers -> RLS and grants -> XP rebuild and recalculation.
 --
 -- Works on a fresh `supabase db reset` (tables mostly empty, the JSON seed
--- has not run yet) and on populated data. Re-running it is safe.
+-- has not run yet) and on populated data. Re-running it is safe: steps that
+-- align seed-owned rows (badges, ticket providers, app_config) only run on the
+-- first application (loregeek.first_run), so later admin edits and
+-- admin-created rows are kept.
 -- ============================================================
 
 -- While this flag is on, fn_recalc_xp and fn_notify create no notifications,
 -- so rebuilding XP does not flood users with level-up or badge messages.
 select set_config('loregeek.migrating', 'on', false);
+
+-- First application = the badges.category column does not exist yet.
+select set_config('loregeek.first_run', case when exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'badges' and column_name = 'category'
+) then 'off' else 'on' end, false);
 
 -- ============================================================
 -- 1. DATA STEPS
@@ -97,6 +106,13 @@ begin
         update retcons set affected_title_id = new_id where affected_title_id = old_id;
         update quiz_questions set title_id = new_id where title_id = old_id;
         update context_summaries set title_id = new_id where title_id = old_id;
+        update context_summaries
+        set prerequisite_title_ids = (
+            select jsonb_agg(case when e = to_jsonb(old_id) then to_jsonb(new_id) else e end order by ord)
+            from jsonb_array_elements(prerequisite_title_ids) with ordinality as x(e, ord)
+        )
+        where jsonb_typeof(prerequisite_title_ids) = 'array'
+            and prerequisite_title_ids @> jsonb_build_array(old_id);
         update title_tickets set title_id = new_id where title_id = old_id;
         update upcoming_releases set title_id = new_id where title_id = old_id;
         update timeline_branches set source_title_id = new_id where source_title_id = old_id;
@@ -239,7 +255,10 @@ alter table badges add column if not exists rule jsonb;
 alter table badges add column if not exists sort_order int;
 alter table badges add column if not exists xp int not null default 200;
 
-insert into badges (code, name, description, icon, category, rule, sort_order, xp) values
+-- Seed-owned rows are aligned on the first application only (admin edits survive a rerun).
+insert into badges (code, name, description, icon, category, rule, sort_order, xp)
+select v.code, v.name, v.description, v.icon, v.category, v.rule, v.sort_order, v.xp
+from (values
     ('caps_shield', 'Captain America''s Shield', 'Watch every Phase 1 title.', 'shield', 'artifact', '{"type":"watch_all","slugs":["iron-man","the-incredible-hulk","iron-man-2","thor","captain-america-the-first-avenger","the-avengers"]}'::jsonb, 1, 200),
     ('mjolnir', 'Mjolnir', 'Watch all four Thor films.', 'hammer', 'artifact', '{"type":"watch_all","slugs":["thor","thor-the-dark-world","thor-ragnarok","thor-love-and-thunder"]}'::jsonb, 2, 200),
     ('eye_of_agamotto', 'Eye of Agamotto', 'Watch both Doctor Strange films.', 'eye', 'artifact', '{"type":"watch_all","slugs":["doctor-strange","doctor-strange-in-the-multiverse-of-madness"]}'::jsonb, 3, 200),
@@ -257,6 +276,8 @@ insert into badges (code, name, description, icon, category, rule, sort_order, x
     ('multiverse', 'Multiverse', 'Watch a title from 3 universes outside Earth-616.', 'orbit', 'milestone', '{"type":"universe_count","count":3,"universes":{"blade-verse":["blade-1998","blade-ii","blade-trinity"],"fox-verse":["x-men","x2-x-men-united","x-men-the-last-stand","x-men-origins-wolverine","x-men-first-class","the-wolverine","x-men-days-of-future-past-fox","deadpool-fox","x-men-apocalypse","logan-fox","deadpool-2-fox","dark-phoenix","the-new-mutants"],"raimi-verse":["spider-man-raimi","spider-man-2-raimi","spider-man-3-raimi"],"webb-verse":["the-amazing-spider-man","the-amazing-spider-man-2"],"sony-verse":["venom-sony","venom-let-there-be-carnage-sony","morbius-sony","madame-web-sony","venom-the-last-dance-sony","kraven-the-hunter"]}}'::jsonb, 15, 200),
     ('lore_master', 'Lore Master', 'Read all 20 recaps.', 'scroll', 'milestone', '{"type":"recap_read_all","slugs":["the-incredible-hulk","iron-man-2","thor","captain-america-the-first-avenger","the-avengers","iron-man-3","thor-the-dark-world","captain-america-the-winter-soldier","guardians-of-the-galaxy","avengers-age-of-ultron","captain-america-civil-war","doctor-strange","black-panther","avengers-infinity-war","avengers-endgame","wandavision","loki","spider-man-no-way-home","doctor-strange-in-the-multiverse-of-madness","thor-ragnarok"]}'::jsonb, 16, 200),
     ('completionist', 'Completionist', 'Watch all 61 main story titles.', 'trophy', 'milestone', '{"type":"watch_all","slugs":["iron-man","the-incredible-hulk","iron-man-2","thor","captain-america-the-first-avenger","the-avengers","iron-man-3","thor-the-dark-world","captain-america-the-winter-soldier","guardians-of-the-galaxy","agent-carter","avengers-age-of-ultron","ant-man","captain-america-civil-war","doctor-strange","guardians-of-the-galaxy-vol-2","spider-man-homecoming","thor-ragnarok","black-panther","avengers-infinity-war","ant-man-and-the-wasp","captain-marvel","avengers-endgame","spider-man-far-from-home","wandavision","the-falcon-and-the-winter-soldier","loki","black-widow","what-if","shang-chi-and-the-legend-of-the-ten-rings","eternals","hawkeye","spider-man-no-way-home","moon-knight","doctor-strange-in-the-multiverse-of-madness","ms-marvel","thor-love-and-thunder","she-hulk-attorney-at-law","black-panther-wakanda-forever","ant-man-and-the-wasp-quantumania","guardians-of-the-galaxy-vol-3","secret-invasion","loki-season-2","the-marvels","echo","deadpool-and-wolverine","agatha-all-along","your-friendly-neighborhood-spider-man","captain-america-brave-new-world","daredevil-born-again","thunderbolts","ironheart","the-fantastic-four-first-steps","eyes-of-wakanda","marvel-zombies","wonder-man","daredevil-born-again-season-2","the-punisher-one-last-kill","spider-man-brand-new-day","avengers-doomsday","avengers-secret-wars"]}'::jsonb, 17, 200)
+) as v(code, name, description, icon, category, rule, sort_order, xp)
+where current_setting('loregeek.first_run') = 'on'
 on conflict (code) do update set
     name = excluded.name,
     description = excluded.description,
@@ -275,9 +296,10 @@ cross join badges cs
 where cs.code = 'caps_shield'
 on conflict (user_id, badge_id) do nothing;
 
--- Dropped badges (phase_1_complete, streak_7, binge_master) and anything else
--- outside the fixed list of 17; user_badges rows cascade.
-delete from badges where code not in (
+-- Dropped badges (user_badges rows cascade). On the first application also any
+-- legacy badge outside the fixed list of 17; later runs keep admin-created badges.
+delete from badges where code in ('phase_1_complete', 'streak_7', 'binge_master');
+delete from badges where current_setting('loregeek.first_run') = 'on' and code not in (
     'caps_shield', 'mjolnir', 'eye_of_agamotto', 'web_shooters', 'heart_shaped_herb',
     'pym_particles', 'ten_rings', 'darkhold', 'tesseract', 'infinity_gauntlet',
     'first_watch', 'half_way', 'completionist', 'infinity_saga', 'multiverse',
@@ -343,6 +365,18 @@ alter table quiz_questions add constraint quiz_questions_title_id_fkey
     foreign key (title_id) references titles(id) on delete cascade;
 -- Ids below 1000 belong to the seed (data/quiz-questions.json keeps them stable,
 -- so re-seeding never orphans quiz_answers); admin-created questions start above.
+-- The answer must point at an option (admin updates can change either field alone).
+delete from quiz_questions
+where jsonb_typeof(options) <> 'array'
+    or correct_index < 0
+    or correct_index >= jsonb_array_length(case when jsonb_typeof(options) = 'array' then options else '[]'::jsonb end);
+alter table quiz_questions drop constraint if exists quiz_questions_correct_index_check;
+alter table quiz_questions add constraint quiz_questions_correct_index_check check (
+    case when jsonb_typeof(options) = 'array'
+        then correct_index >= 0 and correct_index < jsonb_array_length(options)
+        else false
+    end
+);
 select setval(pg_get_serial_sequence('quiz_questions', 'id'), greatest(1000, (select coalesce(max(id), 0) from quiz_questions)));
 
 -- ---------- friends ----------
@@ -375,8 +409,10 @@ create trigger trg_progress_touch_updated_at
 alter table ticket_providers add column if not exists is_active boolean not null default true;
 -- "vue" is "vue-cinemas" in data/ticket-providers-seed.json.
 update ticket_providers set code = 'vue-cinemas'
-where code = 'vue' and not exists (select 1 from ticket_providers where code = 'vue-cinemas');
-insert into ticket_providers (code, name, base_url, country_codes) values
+where current_setting('loregeek.first_run') = 'on' and code = 'vue' and not exists (select 1 from ticket_providers where code = 'vue-cinemas');
+insert into ticket_providers (code, name, base_url, country_codes)
+select v.code, v.name, v.base_url, v.country_codes
+from (values
     ('pathe', 'Pathé', 'https://www.pathe.nl', array['NL']::text[]),
     ('vue-cinemas', 'Vue Cinemas', 'https://www.vuecinemas.nl', array['NL']::text[]),
     ('kinepolis', 'Kinepolis', 'https://kinepolis.nl', array['NL', 'BE']::text[]),
@@ -387,11 +423,13 @@ insert into ticket_providers (code, name, base_url, country_codes) values
     ('odeon', 'Odeon', 'https://www.odeon.co.uk', array['GB']::text[]),
     ('cineworld', 'Cineworld', 'https://www.cineworld.co.uk', array['GB']::text[]),
     ('cinemaxx', 'CinemaxX', 'https://www.cinemaxx.de', array['DE']::text[])
+) as v(code, name, base_url, country_codes)
+where current_setting('loregeek.first_run') = 'on'
 on conflict (code) do update set
     name = excluded.name,
     base_url = excluded.base_url,
     country_codes = excluded.country_codes;
-delete from ticket_providers where code not in (
+delete from ticket_providers where current_setting('loregeek.first_run') = 'on' and code not in (
     'pathe', 'vue-cinemas', 'kinepolis', 'ugc', 'amc', 'fandango', 'cinemark', 'odeon', 'cineworld', 'cinemaxx'
 );
 
@@ -399,16 +437,20 @@ delete from ticket_providers where code not in (
 insert into app_config (key, value, description)
 values ('spoilerguard_download_url', '""'::jsonb, 'Download URL of the SpoilerGuard Android app; empty means not publicly available yet')
 on conflict (key) do nothing;
-delete from app_config where key in ('badge_icons', 'theme');
+delete from app_config where current_setting('loregeek.first_run') = 'on' and key in ('badge_icons', 'theme');
 
 -- ---------- title_rating_stats ----------
 -- Definer view (no security_invoker): aggregates keep working while ratings
 -- rows are own-only. Exposes nothing but title_id, average and count.
+-- The Supabase linter reports this as security_definer_view (ERROR). That is
+-- intended (build plan 8.5): do NOT add security_invoker, or the aggregates
+-- would only count the viewer's own rating.
 drop view if exists title_rating_stats;
 create view title_rating_stats as
 select title_id, round(avg(rating)::numeric, 1) as avg_rating, count(*) as rating_count
 from ratings
 group by title_id;
+comment on view title_rating_stats is 'Intentional security definer view (build plan 8.5): public aggregates over own-only ratings. The security_definer_view lint is expected; do not switch to security_invoker.';
 revoke all on title_rating_stats from anon, authenticated;
 grant select on title_rating_stats to anon, authenticated;
 
@@ -500,12 +542,22 @@ create table if not exists admin_audit_log (
 );
 create index if not exists idx_admin_audit_log_created on admin_audit_log (created_at desc);
 
+-- Append-only log of review submissions. The rate limit counts these rows, so
+-- deleting your own review does not reset it. Server (service role) only.
+create table if not exists review_submissions (
+    id bigint generated by default as identity primary key,
+    user_id uuid not null references profiles(id) on delete cascade,
+    title_id bigint references titles(id) on delete set null,
+    created_at timestamptz not null default now()
+);
+create index if not exists idx_review_submissions_user_created on review_submissions (user_id, created_at desc);
+
 -- ============================================================
 -- 4. FUNCTIONS AND TRIGGERS
--- All SECURITY DEFINER functions pin search_path = public.
+-- All SECURITY DEFINER functions pin search_path = public, pg_temp.
 -- ============================================================
 
-alter function fn_touch_updated_at() set search_path = public;
+alter function fn_touch_updated_at() set search_path = public, pg_temp;
 
 -- Internal: creates an in-app notification unless the user switched that
 -- kind off. Not callable by clients.
@@ -513,7 +565,7 @@ create or replace function fn_notify(p_user_id uuid, p_type text, p_data jsonb d
 returns bigint
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     allowed boolean;
@@ -547,6 +599,91 @@ begin
 end;
 $$;
 
+-- Admin write plus its admin_audit_log row in one transaction (service role
+-- only; server/utils/adminCrud.ts). Only listed tables; only the columns present
+-- in p_row are written, so column defaults still apply. p_summary may contain
+-- {column} placeholders, filled from the written row. Returns the row, or null
+-- when the key matched nothing (no audit row then).
+create or replace function fn_admin_write(
+    p_admin_id uuid,
+    p_entity text,
+    p_table text,
+    p_action text,
+    p_key_column text default 'id',
+    p_key text default null,
+    p_row jsonb default '{}'::jsonb,
+    p_summary text default null,
+    p_upsert boolean default false
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    cols text;
+    excluded_cols text;
+    result jsonb;
+    summary text := p_summary;
+    field record;
+begin
+    if p_table not in ('titles', 'quiz_questions', 'badges', 'ticket_providers', 'context_summaries', 'app_config', 'reviews') then
+        raise exception 'table_not_allowed: %', p_table using errcode = '42501';
+    end if;
+    if p_action not in ('create', 'update', 'delete') then
+        raise exception 'invalid_action: %', p_action using errcode = '22023';
+    end if;
+
+    if p_action <> 'delete' then
+        if p_row is null or jsonb_typeof(p_row) <> 'object' or p_row = '{}'::jsonb then
+            raise exception 'empty_row' using errcode = '22023';
+        end if;
+        select string_agg(quote_ident(k), ', ' order by k), string_agg('excluded.' || quote_ident(k), ', ' order by k)
+        into cols, excluded_cols
+        from jsonb_object_keys(p_row) as k;
+    end if;
+
+    if p_action = 'create' or p_upsert then
+        execute format(
+            'insert into public.%1$I as t (%2$s) select %2$s from jsonb_populate_record(null::public.%1$I, $1) %3$s returning to_jsonb(t.*)',
+            p_table,
+            cols,
+            case when p_upsert then format('on conflict (%I) do update set (%s) = row(%s)', p_key_column, cols, excluded_cols) else '' end
+        ) into result using p_row;
+    elsif p_action = 'update' then
+        execute format(
+            'update public.%1$I as t set (%2$s) = (select %2$s from jsonb_populate_record(null::public.%1$I, $1)) where t.%3$I::text = $2 returning to_jsonb(t.*)',
+            p_table, cols, p_key_column
+        ) into result using p_row, p_key;
+    else
+        execute format(
+            'delete from public.%1$I as t where t.%2$I::text = $1 returning to_jsonb(t.*)',
+            p_table, p_key_column
+        ) into result using p_key;
+    end if;
+
+    if result is null then
+        return null;
+    end if;
+
+    if summary is not null then
+        for field in select key, value from jsonb_each_text(result) loop
+            summary := replace(summary, '{' || field.key || '}', coalesce(field.value, ''));
+        end loop;
+    end if;
+
+    insert into admin_audit_log (admin_id, entity, entity_id, action, summary)
+    values (
+        p_admin_id,
+        p_entity,
+        coalesce(p_key, result ->> p_key_column),
+        case when p_upsert then 'update' else p_action end,
+        summary
+    );
+    return result;
+end;
+$$;
+
 -- Legacy server helper; now service role only.
 create or replace function fn_create_notification(
     p_user_id uuid,
@@ -558,7 +695,7 @@ create or replace function fn_create_notification(
 returns bigint
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     new_id bigint;
@@ -575,7 +712,7 @@ create or replace function fn_recalc_xp(uid uuid)
 returns void
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     total int;
@@ -602,7 +739,7 @@ create or replace function trg_xp_events_recalc()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
     if tg_op = 'DELETE' then
@@ -622,7 +759,7 @@ create or replace function trg_progress_xp()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     was_watched boolean := false;
@@ -656,7 +793,7 @@ create or replace function trg_ratings_xp()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
     insert into xp_events (user_id, title_id, event_type, xp_delta, dedupe_key, metadata_json)
@@ -671,7 +808,7 @@ create or replace function trg_user_badges_xp()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     badge record;
@@ -699,13 +836,14 @@ create or replace function fn_answer_quiz(p_question_id bigint, p_answer int)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     uid uuid := auth.uid();
     question record;
     is_correct boolean;
     inserted int;
+    xp_inserted int := 0;
     awarded int := 0;
 begin
     if uid is null then
@@ -738,7 +876,11 @@ begin
         insert into xp_events (user_id, title_id, event_type, xp_delta, dedupe_key, metadata_json)
         values (uid, question.title_id, 'quiz', 25, 'quiz:' || question.id, jsonb_build_object('question_id', question.id))
         on conflict (user_id, dedupe_key) do nothing;
-        awarded := 25;
+        get diagnostics xp_inserted = row_count;
+        -- Only report XP that was actually written.
+        if xp_inserted = 1 then
+            awarded := 25;
+        end if;
     end if;
 
     return jsonb_build_object(
@@ -756,7 +898,7 @@ returns table (id uuid, username text, display_name text, avatar_url text)
 language sql
 stable
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
     select p.id, p.username, p.display_name, p.avatar_url
     from profiles p
@@ -772,7 +914,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
     select coalesce(p_username ~ '^[a-z0-9_]{3,20}$', false)
         and not exists (
@@ -801,7 +943,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
     select
         p.id,
@@ -842,7 +984,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
     with pool as (
         select p.*
@@ -880,10 +1022,22 @@ create or replace function trg_friends_notify()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
     if tg_op = 'INSERT' and new.status = 'pending' then
+        -- Anti-spam: re-sending (insert, delete, insert ...) notifies at most once
+        -- while an earlier request notification is unread or younger than 24 h.
+        if exists (
+            select 1 from notifications n
+            where n.user_id = new.friend_id
+                and n.type = 'friend'
+                and n.data ->> 'kind' = 'request'
+                and n.data ->> 'user_id' = new.user_id::text
+                and (n.read = false or n.created_at > now() - interval '24 hours')
+        ) then
+            return null;
+        end if;
         perform fn_notify(new.friend_id, 'friend', jsonb_build_object('kind', 'request', 'user_id', new.user_id));
     elsif tg_op = 'UPDATE' and old.status = 'pending' and new.status = 'accepted' then
         perform fn_notify(new.user_id, 'friend', jsonb_build_object('kind', 'accepted', 'user_id', new.friend_id));
@@ -896,7 +1050,7 @@ $$;
 create or replace function trg_watch_plans_before_write()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
     if not exists (select 1 from pg_timezone_names where name = new.timezone) then
@@ -912,7 +1066,7 @@ create or replace function fn_dispatch_release_notifications()
 returns int
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     sent int := 0;
@@ -944,7 +1098,7 @@ create or replace function fn_dispatch_plan_reminders()
 returns int
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
     sent int := 0;
@@ -1012,6 +1166,8 @@ create trigger trg_notification_preferences_touch_updated_at
 -- Internal helpers, trigger functions and dispatchers: no client access.
 revoke execute on function fn_notify(uuid, text, jsonb) from public, anon, authenticated;
 revoke execute on function fn_create_notification(uuid, text, text, text, jsonb) from public, anon, authenticated;
+revoke execute on function fn_admin_write(uuid, text, text, text, text, text, jsonb, text, boolean) from public, anon, authenticated;
+grant execute on function fn_admin_write(uuid, text, text, text, text, text, jsonb, text, boolean) to service_role;
 revoke execute on function fn_recalc_xp(uuid) from public, anon, authenticated;
 revoke execute on function trg_xp_events_recalc() from public, anon, authenticated;
 revoke execute on function trg_progress_xp() from public, anon, authenticated;
@@ -1032,13 +1188,14 @@ revoke execute on function fn_answer_quiz(bigint, int) from public, anon;
 revoke execute on function fn_find_profile_by_username(text) from public, anon;
 revoke execute on function fn_friend_profiles() from public, anon;
 revoke execute on function fn_leaderboard(text, int) from public, anon;
-revoke execute on function fn_username_available(text) from public;
+revoke execute on function fn_username_available(text) from public, anon;
 grant execute on function fn_answer_quiz(bigint, int) to authenticated, service_role;
 grant execute on function fn_find_profile_by_username(text) to authenticated, service_role;
 grant execute on function fn_friend_profiles() to authenticated, service_role;
 grant execute on function fn_leaderboard(text, int) to authenticated, service_role;
--- Anon too: onboarding checks the name before the account exists.
-grant execute on function fn_username_available(text) to anon, authenticated, service_role;
+-- Signed-in only (no anonymous username enumeration); onboarding asks for the
+-- name after the account step.
+grant execute on function fn_username_available(text) to authenticated, service_role;
 
 -- ---------- scheduling (only when pg_cron is installed) ----------
 do $$
@@ -1086,6 +1243,7 @@ alter table quiz_answers enable row level security;
 alter table recap_reads enable row level security;
 alter table easter_egg_discoveries enable row level security;
 alter table admin_audit_log enable row level security;
+alter table review_submissions enable row level security;
 
 -- Public catalogue tables keep their "public read" policies; writes are
 -- service role only (no write policies). Defence in depth: no client writes.
@@ -1119,8 +1277,10 @@ grant insert (
     id, username, display_name, avatar_url, favorite_hero, onboarding_completed, spoiler_mode,
     country_code, city, show_in_global_ranking, share_progress_with_friends, experience_mode, here_title_id
 ) on profiles to authenticated;
+-- `id` is included because PostgREST upserts emit ON CONFLICT (id) DO UPDATE SET id = excluded.id;
+-- the policy's with check (auth.uid() = id) keeps it pinned to the caller's own row.
 grant update (
-    username, display_name, avatar_url, favorite_hero, onboarding_completed, spoiler_mode,
+    id, username, display_name, avatar_url, favorite_hero, onboarding_completed, spoiler_mode,
     country_code, city, show_in_global_ranking, share_progress_with_friends, experience_mode, here_title_id
 ) on profiles to authenticated;
 
@@ -1188,7 +1348,32 @@ create policy "ratings update own" on ratings for update using (auth.uid() = use
 
 -- reviews, review_reports: unchanged (approved-or-own read, own delete, own reports).
 -- generated_recaps, admin_audit_log: RLS on, no policies, no client grants.
-revoke all on generated_recaps, admin_audit_log from anon, authenticated;
+revoke all on generated_recaps, admin_audit_log, review_submissions from anon, authenticated;
+
+-- Explicit privileges on user tables instead of Supabase's default
+-- "all to anon, authenticated". anon gets nothing on any user table;
+-- authenticated keeps only what its policies are meant to allow.
+revoke all on
+    profiles, progress, user_badges, xp_events, quiz_scores, quiz_answers, friends,
+    notifications, notification_preferences, push_subscriptions, ratings, review_reports,
+    watch_plans, recap_reads, easter_egg_discoveries
+from anon;
+-- reviews: anon may still read approved reviews (policy); never write.
+revoke insert, update, delete, truncate, references, trigger on reviews from anon;
+revoke truncate, references, trigger on
+    profiles, progress, user_badges, xp_events, quiz_scores, quiz_answers, friends,
+    notifications, notification_preferences, push_subscriptions, ratings, reviews, review_reports,
+    watch_plans, recap_reads, easter_egg_discoveries
+from authenticated;
+-- Writes go through the moderated server routes.
+revoke insert, update on reviews from authenticated;
+revoke insert, update, delete on review_reports from authenticated;
+-- Operations without a policy: no grant either.
+revoke update, delete on quiz_scores from authenticated;
+revoke update, delete on recap_reads from authenticated;
+revoke delete on notification_preferences from authenticated;
+revoke update on push_subscriptions from authenticated;
+revoke delete on easter_egg_discoveries from authenticated;
 
 -- watch_plans: full own access.
 drop policy if exists "watch_plans read own" on watch_plans;

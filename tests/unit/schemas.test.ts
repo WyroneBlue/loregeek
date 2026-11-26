@@ -8,13 +8,12 @@ import {
     locationsSchema,
     mcuTitlesSchema,
     multiverseTitlesSchema,
-    quizQuestionsSchema,
     retconsSchema,
-    spoilerTermsSchema,
     ticketProvidersSchema,
     timelineBranchesSchema,
     universesSchema,
 } from '#shared/schemas'
+import { quizQuestionsSchema, spoilerTermsSchema } from '#shared/schemas/quizQuestion'
 import * as catalog from '~/data/catalog'
 import { quizQuestions, spoilerTerms } from '../../server/data/quiz'
 

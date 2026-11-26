@@ -84,6 +84,7 @@ const USER_TABLES: Array<{ table: string, columns: string[] }> = [
     { table: 'push_subscriptions', columns: ['user_id'] },
     { table: 'ratings', columns: ['user_id'] },
     { table: 'reviews', columns: ['user_id'] },
+    { table: 'review_submissions', columns: ['user_id'] },
     { table: 'review_reports', columns: ['user_id'] },
     { table: 'watch_plans', columns: ['user_id'] },
     { table: 'recap_reads', columns: ['user_id'] },
@@ -134,6 +135,15 @@ async function main(): Promise<void> {
     check('own xp_total/level_int/is_admin unchanged', afterUpdate?.xp_total === 0 && afterUpdate?.level_int === 1 && afterUpdate?.is_admin === false, JSON.stringify(afterUpdate))
     const nameUpdate = await a.client.from('profiles').update({ display_name: 'Agent A', show_in_global_ranking: true }).eq('id', a.user.id)
     check('user can update own display_name and privacy flags', nameUpdate.error === null, nameUpdate.error?.message)
+    // PostgREST upsert = INSERT ... ON CONFLICT (id) DO UPDATE SET id = excluded.id, ... (onboarding.vue).
+    const upsert = await a.client.from('profiles').upsert({ id: a.user.id, display_name: 'Agent A2', onboarding_completed: true }, { onConflict: 'id' })
+    const { data: upserted } = await service.from('profiles').select('display_name, onboarding_completed').eq('id', a.user.id).single()
+    check('user can merge-upsert own profile', upsert.error === null && upserted?.display_name === 'Agent A2' && upserted?.onboarding_completed === true, upsert.error?.message)
+    const foreignUpsert = await a.client.from('profiles').upsert({ id: b.user.id, display_name: 'Hijacked' }, { onConflict: 'id' })
+    const { data: bAfterUpsert } = await service.from('profiles').select('display_name').eq('id', b.user.id).single()
+    check('user cannot upsert another user\'s profile', foreignUpsert.error !== null && bAfterUpsert?.display_name !== 'Hijacked')
+    const adminUpsert = await a.client.from('profiles').upsert({ id: a.user.id, is_admin: true }, { onConflict: 'id' })
+    check('upsert cannot set is_admin', adminUpsert.error !== null)
     const badName = await a.client.from('profiles').update({ username: 'Not Valid!' }).eq('id', a.user.id)
     check('username format is enforced', badName.error !== null)
 
@@ -147,6 +157,27 @@ async function main(): Promise<void> {
     check('user cannot call fn_recalc_xp', recalc.error !== null)
     const createNotification = await a.client.rpc('fn_create_notification', { p_user_id: b.user.id, p_type: 'friend', p_title: 'spam' })
     check('user cannot call fn_create_notification', createNotification.error !== null)
+
+    const adminWriteAsUser = await a.client.rpc('fn_admin_write', { p_admin_id: a.user.id, p_entity: 'badges', p_table: 'badges', p_action: 'delete', p_key_column: 'code', p_key: 'first_watch' })
+    check('user cannot call fn_admin_write', adminWriteAsUser.error !== null)
+    const auditCount = async (): Promise<number> => (await service.from('admin_audit_log').select('*', { count: 'exact', head: true })).count ?? -1
+    const auditBefore = await auditCount()
+    const badWrite = await service.rpc('fn_admin_write', {
+        p_admin_id: a.user.id, p_entity: 'badges', p_table: 'badges', p_action: 'create',
+        p_row: { code: `rls_${runId}`, name: 'x', category: 'not-a-category', rule: {} }, p_summary: 'create badge {code}',
+    })
+    check('fn_admin_write: a failed write leaves no audit row', badWrite.error !== null && await auditCount() === auditBefore)
+    const goodWrite = await service.rpc('fn_admin_write', {
+        p_admin_id: a.user.id, p_entity: 'badges', p_table: 'badges', p_action: 'create',
+        p_row: { code: `rls_${runId}`, name: 'RLS', category: 'milestone', rule: { type: 'watch_any', count: 1 }, icon: 'play' }, p_summary: 'create badge {code}',
+    })
+    const { data: auditRow } = await service.from('admin_audit_log').select('summary, entity_id').order('id', { ascending: false }).limit(1).single()
+    check('fn_admin_write: write and audit row land together', goodWrite.error === null && auditRow?.summary === `create badge rls_${runId}`, JSON.stringify(goodWrite.error ?? auditRow))
+    const deleted = await service.rpc('fn_admin_write', { p_admin_id: a.user.id, p_entity: 'badges', p_table: 'badges', p_action: 'delete', p_key_column: 'code', p_key: `rls_${runId}`, p_summary: 'delete badge {code}' })
+    check('fn_admin_write: delete is audited', deleted.error === null && await auditCount() === auditBefore + 2)
+    const notAllowed = await service.rpc('fn_admin_write', { p_admin_id: a.user.id, p_entity: 'profiles', p_table: 'profiles', p_action: 'update', p_key: a.user.id, p_row: { is_admin: true } })
+    check('fn_admin_write refuses tables outside its list', notAllowed.error !== null)
+    await service.from('admin_audit_log').delete().eq('admin_id', a.user.id)
 
     // ---------- progress -> XP trigger ----------
     await a.client.from('progress').insert({ user_id: a.user.id, title_id: loki, status: 'watched' })
@@ -186,6 +217,19 @@ async function main(): Promise<void> {
     const answeredAgain = await b.client.rpc('fn_answer_quiz', { p_question_id: question.id, p_answer: correct })
     check('answering the same question again gives no XP', answeredAgain.data?.xp_awarded === 0 && await xpOf(b.user.id) === 125)
 
+    const badAnswer = await service.from('quiz_questions').update({ correct_index: 99 }).eq('id', question.id)
+    check('DB rejects a correct_index outside the options', badAnswer.error !== null)
+    // A pre-existing quiz XP row: the first correct answer must not report XP it did not write.
+    const conflictQuestion = await service.from('quiz_questions').select('id, correct_index').eq('title_id', ironMan).neq('id', question.id).order('id').limit(1).single()
+    if (conflictQuestion.data) {
+        await service.from('xp_events').insert({ user_id: b.user.id, title_id: ironMan, event_type: 'quiz', xp_delta: 25, dedupe_key: `quiz:${conflictQuestion.data.id}` })
+        const conflict = await b.client.rpc('fn_answer_quiz', { p_question_id: conflictQuestion.data.id, p_answer: conflictQuestion.data.correct_index })
+        check('fn_answer_quiz reports 0 XP when the XP row already existed', conflict.data?.first_attempt === true && conflict.data?.xp_awarded === 0, JSON.stringify(conflict.data ?? conflict.error))
+        await service.from('xp_events').delete().eq('user_id', b.user.id).eq('dedupe_key', `quiz:${conflictQuestion.data.id}`)
+    } else {
+        check('fn_answer_quiz conflict case has a second iron-man question', false)
+    }
+
     // ---------- friends ----------
     const selfAccepted = await a.client.from('friends').insert({ user_id: a.user.id, friend_id: b.user.id, status: 'accepted' })
     check('user cannot insert an accepted friendship', selfAccepted.error !== null)
@@ -208,6 +252,16 @@ async function main(): Promise<void> {
     check('user cannot read another user\'s notifications', (foreignNotifications.data ?? []).length === 0)
     const notificationEdit = await a.client.from('notifications').update({ type: 'badge' }).eq('user_id', a.user.id)
     check('notifications: only the read flag is writable', notificationEdit.error !== null)
+
+    // Request spam: insert, delete, insert ... notifies the target once.
+    const d = await createTestUser('d')
+    await d.client.from('profiles').insert({ id: d.user.id, username: d.username })
+    for (let i = 0; i < 3; i++) {
+        await d.client.from('friends').insert({ user_id: d.user.id, friend_id: a.user.id })
+        await d.client.from('friends').delete().eq('user_id', d.user.id).eq('friend_id', a.user.id)
+    }
+    const spam = await service.from('notifications').select('id').eq('user_id', a.user.id).eq('type', 'friend').eq('data->>kind', 'request').eq('data->>user_id', d.user.id)
+    check('repeated friend requests notify the target only once', spam.data?.length === 1, `got ${spam.data?.length}`)
 
     const friendProfiles = await a.client.rpc('fn_friend_profiles')
     const friendRow = (friendProfiles.data ?? []).find((f: { friend_id: string }) => f.friend_id === b.user.id)
@@ -233,10 +287,13 @@ async function main(): Promise<void> {
     check('anon cannot call fn_leaderboard', anonBoard.error !== null)
 
     // ---------- usernames ----------
-    const taken = await anon.rpc('fn_username_available', { p_username: a.username })
-    const free = await anon.rpc('fn_username_available', { p_username: `free_${runId}`.slice(0, 20) })
-    const invalid = await anon.rpc('fn_username_available', { p_username: 'No' })
-    check('fn_username_available: taken, free and invalid names', taken.data === false && free.data === true && invalid.data === false)
+    const anonAvailable = await anon.rpc('fn_username_available', { p_username: 'someone' })
+    check('anon cannot call fn_username_available', anonAvailable.error !== null)
+    const taken = await b.client.rpc('fn_username_available', { p_username: a.username })
+    const own = await a.client.rpc('fn_username_available', { p_username: a.username })
+    const free = await b.client.rpc('fn_username_available', { p_username: `free_${runId}`.slice(0, 20) })
+    const invalid = await b.client.rpc('fn_username_available', { p_username: 'No' })
+    check('fn_username_available: taken, own, free and invalid names', taken.data === false && own.data === true && free.data === true && invalid.data === false)
 
     // ---------- ratings ----------
     await a.client.from('ratings').insert({ user_id: a.user.id, title_id: ironMan, rating: 4 })
@@ -262,7 +319,15 @@ async function main(): Promise<void> {
     const drafts = await anon.from('context_summaries').select('id').eq('status', 'draft')
     check('draft recaps are hidden', !drafts.error && drafts.data.length === 0)
     await service.from('context_summaries').delete().eq('title_id', ironMan).eq('status', 'draft')
-    for (const table of ['admin_audit_log', 'generated_recaps']) {
+    for (const table of ['progress', 'ratings', 'friends', 'watch_plans', 'notification_preferences', 'push_subscriptions', 'quiz_answers', 'recap_reads', 'easter_egg_discoveries', 'notifications', 'user_badges', 'xp_events']) {
+        const res = await anon.from(table).select('*').limit(1)
+        check(`anon has no access to ${table}`, res.error !== null)
+    }
+    const anonReviewWrite = await anon.from('reviews').insert({ user_id: a.user.id, title_id: ironMan, body: 'anonymous review text' })
+    check('anon cannot write reviews', anonReviewWrite.error !== null)
+    const userReviewWrite = await a.client.from('reviews').insert({ user_id: a.user.id, title_id: ironMan, body: 'bypassing moderation', status: 'approved' })
+    check('user cannot write reviews directly (moderated route only)', userReviewWrite.error !== null)
+    for (const table of ['admin_audit_log', 'generated_recaps', 'review_submissions']) {
         const res = await a.client.from(table).select('*').limit(1)
         check(`user cannot read ${table}`, res.error !== null || res.data.length === 0)
     }
@@ -289,6 +354,7 @@ async function main(): Promise<void> {
     await a.client.from('friends').update({ status: 'accepted' }).eq('user_id', c.user.id).eq('friend_id', a.user.id)
     const { data: review } = await service.from('reviews').insert({ user_id: c.user.id, title_id: quizTitle, body: 'A review long enough to pass.', status: 'approved' }).select('id').single()
     await service.from('review_reports').insert({ review_id: review?.id, user_id: c.user.id, reason: 'test' })
+    await service.from('review_submissions').insert({ user_id: c.user.id, title_id: quizTitle })
     const { data: audit } = await service.from('admin_audit_log').insert({ admin_id: c.user.id, entity: 'titles', entity_id: '1', action: 'update', summary: 'rls check' }).select('id').single()
 
     const countRows = async (): Promise<Record<string, number>> => {

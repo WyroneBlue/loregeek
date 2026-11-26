@@ -9,12 +9,12 @@ import type {
     Location,
     McuTitle,
     MultiverseTitle,
-    QuizQuestion,
     Retcon,
     TicketProvider,
     TimelineBranch,
     Universe,
 } from '../../shared/schemas'
+import type { QuizQuestion } from '../../shared/schemas/quizQuestion'
 import type { Json, TablesInsert } from '../../types/supabase'
 
 export type SlugMap = ReadonlyMap<string, number>

@@ -81,6 +81,7 @@ export default defineEventHandler(async (event) => {
         .from('context_summaries')
         .select('prerequisite_title_ids')
         .eq('title_id', titleId)
+        .eq('status', 'published')
         .maybeSingle()
 
     const prerequisiteIds: number[] = Array.isArray(targetSummary?.prerequisite_title_ids)
@@ -145,6 +146,9 @@ export default defineEventHandler(async (event) => {
         .from('context_summaries')
         .select('title_id, summary_text, key_characters, key_events, spoiler_level')
         .in('title_id', coveredIds)
+        // Drafts never reach the prompt or users; prerequisite-only stubs have no text.
+        .eq('status', 'published')
+        .not('summary_text', 'is', null)
     if (spoilerBucket === 'safe') {
         summariesQuery = summariesQuery.eq('spoiler_level', 'safe')
     }

@@ -8,7 +8,7 @@
 import { z } from 'zod'
 import { badgeCategorySchema, badgeRuleSchema } from './badge'
 import { codeSchema, isoDateSchema, nonEmptyString, slugSchema } from './common'
-import { QUIZ_DIFFICULTIES } from './quizQuestion'
+import { QUIZ_DIFFICULTIES } from './quizDifficulty'
 import {
     CANON_LEVELS,
     MULTIVERSE_UNIVERSE_CODES,
@@ -19,7 +19,12 @@ import {
 
 const positiveId = z.number().int().positive()
 const optionalText = z.string().trim().max(10_000).nullable().optional()
-const optionalUrl = z.url().nullable().optional()
+/**
+ * https only: z.url() alone also accepts javascript:, data: and other schemes
+ * (zod 4.6.7), which would end up in href/src attributes.
+ */
+export const httpsUrlSchema = z.url({ protocol: /^https$/, error: 'Expected an https:// URL' })
+const optionalUrl = httpsUrlSchema.nullable().optional()
 
 /** Every partial update must change something. */
 function nonEmptyUpdate<T extends z.ZodObject>(schema: T) {
@@ -94,14 +99,16 @@ const adminQuizShape = z.object({
     title_id: positiveId,
     question: nonEmptyString.max(500),
     options: z.array(nonEmptyString.max(200)).min(2).max(6),
-    correct_index: z.number().int().min(0),
+    /** Wire name for the answer column; the server maps it (the column name never ships to the client). */
+    answer_index: z.number().int().min(0),
     difficulty: z.enum(QUIZ_DIFFICULTIES),
 })
 
-function checkQuizAnswer(value: { options?: string[], correct_index?: number }, ctx: z.RefinementCtx): void {
-    if (value.options === undefined || value.correct_index === undefined) return
-    if (value.correct_index >= value.options.length) {
-        ctx.addIssue({ code: 'custom', path: ['correct_index'], message: 'correct_index must point at an option' })
+/** The DB check constraint covers single-field updates; this gives a field error when both arrive. */
+function checkQuizAnswer(value: { options?: string[], answer_index?: number }, ctx: z.RefinementCtx): void {
+    if (value.options === undefined || value.answer_index === undefined) return
+    if (value.answer_index >= value.options.length) {
+        ctx.addIssue({ code: 'custom', path: ['answer_index'], message: 'answer_index must point at an option' })
     }
     if (new Set(value.options).size !== value.options.length) {
         ctx.addIssue({ code: 'custom', path: ['options'], message: 'options must be unique' })
@@ -165,7 +172,7 @@ export const adminSummaryUpdateSchema = nonEmptyUpdate(adminSummaryShape.extend(
 /** Known keys get a value schema; other keys accept any JSON value. */
 export const CONFIG_VALUE_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
     features: z.record(z.string(), z.boolean()),
-    spoilerguard_download_url: z.union([z.literal(''), z.url({ protocol: /^https$/ })]),
+    spoilerguard_download_url: z.union([z.literal(''), httpsUrlSchema]),
 }
 
 export const adminConfigBodySchema = z.object({

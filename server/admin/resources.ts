@@ -39,16 +39,25 @@ export const adminTitles = defineAdminCrud({
     update: adminTitleUpdateSchema,
     prepareCreate: async (input, ctx) => ({ ...input, franchise_id: input.franchise_id ?? await mcuFranchiseId(ctx) }),
     warnings: row => titleEditorialWarnings(row as Parameters<typeof titleEditorialWarnings>[0]),
-    summarize: (row, action) => `${action} title ${String(row.slug)}`,
+    summary: action => `${action} title {slug}`,
 })
+
+/** The admin API calls the answer column `answer_index`, so the column name never ships in client code. */
+function toQuizRow<T extends { answer_index?: number }>(input: T): Omit<T, 'answer_index'> & { correct_index?: number } {
+    const { answer_index, ...rest } = input
+    return answer_index === undefined ? rest : { ...rest, correct_index: answer_index }
+}
 
 export const adminQuizzes = defineAdminCrud({
     table: 'quiz_questions',
+    select: 'id, franchise_id, title_id, question, options, difficulty, correct_index, titles(title)',
     order: { column: 'id', ascending: true },
     create: adminQuizCreateSchema,
     update: adminQuizUpdateSchema,
-    prepareCreate: async (input, ctx) => ({ ...input, franchise_id: input.franchise_id ?? await mcuFranchiseId(ctx) }),
-    summarize: (row, action) => `${action} quiz question ${String(row.id)} (title ${String(row.title_id)})`,
+    prepareCreate: async (input, ctx) => toQuizRow({ ...input, franchise_id: input.franchise_id ?? await mcuFranchiseId(ctx) }),
+    prepareUpdate: input => toQuizRow(input),
+    present: ({ correct_index, ...rest }) => ({ ...rest, answer_index: correct_index }),
+    summary: action => `${action} quiz question {id} (title {title_id})`,
 })
 
 export const adminBadges = defineAdminCrud({
@@ -56,7 +65,7 @@ export const adminBadges = defineAdminCrud({
     order: { column: 'sort_order', ascending: true },
     create: adminBadgeCreateSchema,
     update: adminBadgeUpdateSchema,
-    summarize: (row, action) => `${action} badge ${String(row.code)}`,
+    summary: action => `${action} badge {code}`,
 })
 
 export const adminProviders = defineAdminCrud({
@@ -64,7 +73,7 @@ export const adminProviders = defineAdminCrud({
     order: { column: 'name', ascending: true },
     create: adminProviderCreateSchema,
     update: adminProviderUpdateSchema,
-    summarize: (row, action) => `${action} ticket provider ${String(row.code)}`,
+    summary: action => `${action} ticket provider {code}`,
 })
 
 export const adminSummaries = defineAdminCrud({
@@ -74,7 +83,7 @@ export const adminSummaries = defineAdminCrud({
     create: adminSummaryCreateSchema,
     update: adminSummaryUpdateSchema,
     warnings: row => summaryEditorialWarnings(row as Parameters<typeof summaryEditorialWarnings>[0]),
-    summarize: (row, action) => `${action} ${String(row.status)} recap for title ${String(row.title_id)}`,
+    summary: action => `${action} {status} recap for title {title_id}`,
 })
 
 export const adminConfig = defineAdminCrud({
@@ -93,7 +102,7 @@ export const adminConfig = defineAdminCrud({
             updated_at: new Date().toISOString(),
         }
     },
-    summarize: (row, action) => `${action} config ${String(row.key)}`,
+    summary: action => `${action} config {key}`,
 })
 
 export const adminReviews = defineAdminCrud({
@@ -116,5 +125,5 @@ export const adminReviews = defineAdminCrud({
             },
         }
     },
-    summarize: (row, action) => `${action} review ${String(row.id)}${action === 'update' ? ` -> ${String(row.status)}` : ''}`,
+    summary: action => (action === 'update' ? 'update review {id} -> {status}' : `${action} review {id}`),
 })

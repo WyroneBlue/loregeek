@@ -12,6 +12,7 @@ const I18N_STRICT_FILES = [
     'app/layouts/default.vue',
     'app/layouts/auth.vue',
     'app/pages/dev/**/*.vue',
+    'app/pages/quiz/index.vue',
     'app/components/layout/BottomNav.vue',
     'app/components/layout/TabletNav.vue',
     'app/components/layout/DesktopNav.vue',

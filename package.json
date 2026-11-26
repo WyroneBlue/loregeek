@@ -15,7 +15,7 @@
     "cap:android": "cap run android",
     "cap:sync": "cap sync",
     "typecheck": "nuxt typecheck",
-    "lint": "eslint app/components/ui app/components/layout app/layouts app/pages/dev app/theme app/utils app/data app/error.vue shared tests scripts/check-style-rules.ts scripts/seed.ts scripts/check-rls.ts scripts/lib server/utils/validate.ts server/utils/adminCrud.ts server/admin server/api/admin server/data app/composables/useApi.ts playwright.config.ts && tsx scripts/check-style-rules.ts",
+    "lint": "eslint app/components/ui app/components/layout app/layouts app/pages/dev app/pages/quiz app/theme app/utils app/data app/error.vue shared tests scripts/check-style-rules.ts scripts/seed.ts scripts/check-rls.ts scripts/lib server/utils/validate.ts server/utils/adminCrud.ts server/admin server/api/admin server/data app/composables/useApi.ts playwright.config.ts && tsx scripts/check-style-rules.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint:all": "eslint .",

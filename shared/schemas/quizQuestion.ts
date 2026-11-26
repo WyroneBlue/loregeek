@@ -2,8 +2,13 @@ import { z } from 'zod'
 import { nonEmptyString, slugSchema } from './common'
 import { phaseLabelSchema } from './title'
 
-export const QUIZ_DIFFICULTIES = ['easy', 'medium', 'hard'] as const
-export const quizDifficultySchema = z.enum(QUIZ_DIFFICULTIES)
+import { quizDifficultySchema } from './quizDifficulty'
+
+/**
+ * Data-file schema for quiz questions, answers included. Deliberately NOT
+ * re-exported from ./index (that barrel is bundled into the client); import it
+ * from '#shared/schemas/quizQuestion' in server, seed and test code only.
+ */
 
 export const quizQuestionSchema = z
     .strictObject({
@@ -29,6 +34,5 @@ export const quizQuestionsSchema = z.array(quizQuestionSchema)
 /** Term -> slug of the title that introduces it; drives the distractor spoiler check. */
 export const spoilerTermsSchema = z.record(nonEmptyString, slugSchema)
 
-export type QuizDifficulty = z.infer<typeof quizDifficultySchema>
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>
 export type SpoilerTerms = z.infer<typeof spoilerTermsSchema>

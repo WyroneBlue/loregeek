@@ -1,5 +1,7 @@
 {
     "quiz": {
+        "soonTitle": "De quiz komt eraan",
+        "soonBody": "Binnenkort test je hier je kennis van elke titel die je hebt gezien.",
         "title": "MCU QUIZ",
         "subtitle": "Test je kennis van het Marvel Cinematic Universe.",
         "answered": "Beantwoord",

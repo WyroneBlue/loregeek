@@ -22,6 +22,14 @@ export class ApiAuthError extends Error {
     }
 }
 
+/**
+ * Only same-API paths ("/api/..."), never absolute or protocol-relative URLs,
+ * so the bearer token cannot be sent to another origin.
+ */
+export function isApiPath(path: string): boolean {
+    return path.startsWith('/') && !path.startsWith('//') && !path.startsWith('/\\')
+}
+
 export function useApi() {
     const config = useRuntimeConfig()
     const client = useSupabaseClient()
@@ -38,6 +46,7 @@ export function useApi() {
     }
 
     async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
+        if (!isApiPath(path)) throw new Error(`useApi only calls API paths starting with "/" (got "${path}")`)
         const { auth = 'optional', headers, ...rest } = options
         return $fetch<T>(path, {
             ...rest,
