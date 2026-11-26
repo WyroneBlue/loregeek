@@ -159,6 +159,7 @@
         "saveError": "Your rating was not saved. Please try again."
     },
     "reviews": {
+        "watchFirst": "Mark as watched to rate or review",
         "heading": "Reviews · {count}",
         "headingEmpty": "Reviews",
         "write": "Write a review",

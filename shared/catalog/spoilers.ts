@@ -54,7 +54,9 @@ export interface ReviewViewer {
 
 /**
  * A review marked as containing spoilers collapses for viewers who have not seen
- * the title, or who miss any title that comes after it in their order.
+ * the title, or who miss any title that comes after it in their order. This
+ * holds regardless of the viewer's spoiler-filter setting; the caller exempts
+ * the viewer's own review.
  */
 export function shouldCollapseReview(review: SpoilerReview, viewer: ReviewViewer): boolean {
     if (!review.contains_spoilers) return false

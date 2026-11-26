@@ -23,6 +23,17 @@ export default defineEventHandler(async (event) => {
     if (titleError) throw createError({ statusCode: 500, message: titleError.message })
     if (!title) throw createError({ statusCode: 404, message: 'Title not found' })
 
+    // Only watched titles can be reviewed (checked with the service role against the verified user).
+    const { data: watchedRow, error: watchedError } = await db
+        .from('progress')
+        .select('title_id')
+        .eq('user_id', user.id)
+        .eq('title_id', titleId)
+        .eq('status', 'watched')
+        .maybeSingle()
+    if (watchedError) throw createError({ statusCode: 500, message: watchedError.message })
+    if (!watchedRow) throw createError({ statusCode: 403, message: 'Mark this title as watched to review it' })
+
     // Rate limit: counted from the append-only review_submissions log, so
     // deleting your own review does not reset it. Every attempt that reaches
     // moderation (up to two AI calls) is logged first.

@@ -318,7 +318,10 @@ async function main(): Promise<void> {
     check('fn_username_available: taken, own, free and invalid names', taken.data === false && own.data === true && free.data === true && invalid.data === false)
 
     // ---------- ratings ----------
-    await a.client.from('ratings').insert({ user_id: a.user.id, title_id: ironMan, rating: 4 })
+    const unwatchedRating = await a.client.from('ratings').insert({ user_id: a.user.id, title_id: await titleId('black-panther'), rating: 3 })
+    check('a rating on an unwatched title is denied', unwatchedRating.error !== null, JSON.stringify(unwatchedRating.error))
+    const watchedRating = await a.client.from('ratings').insert({ user_id: a.user.id, title_id: ironMan, rating: 4 })
+    check('a rating on a watched title is allowed', watchedRating.error === null, JSON.stringify(watchedRating.error))
     const otherRatings = await b.client.from('ratings').select('user_id').eq('title_id', ironMan)
     check('user cannot read another user\'s ratings', (otherRatings.data ?? []).every(r => r.user_id === b.user.id))
     const stats = await anon.from('title_rating_stats').select('*').eq('title_id', ironMan).maybeSingle()
@@ -358,8 +361,10 @@ async function main(): Promise<void> {
     const c = await createTestUser('c')
     await c.client.from('profiles').insert({ id: c.user.id, username: c.username })
     const quizTitle = ironMan
+    // Ratings need a watched progress row, so progress goes first.
+    const progressWrite = await c.client.from('progress').insert({ user_id: c.user.id, title_id: quizTitle, status: 'watched' })
     const writes = await Promise.all([
-        c.client.from('progress').insert({ user_id: c.user.id, title_id: quizTitle, status: 'watched' }),
+        Promise.resolve(progressWrite),
         c.client.from('ratings').insert({ user_id: c.user.id, title_id: quizTitle, rating: 5 }),
         c.client.from('notification_preferences').insert({ user_id: c.user.id, quiz: true }),
         c.client.from('push_subscriptions').insert({ user_id: c.user.id, platform: 'web', token: `token-${runId}` }),

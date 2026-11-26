@@ -187,6 +187,13 @@ describe('reviews: spoiler collapse rule', () => {
     it('never collapses a review without spoilers', () => {
         expect(shouldCollapseReview({ ...spoiler, contains_spoilers: false }, viewer([]))).toBe(false)
     })
+
+    it('ignores the viewer spoiler-filter setting (reviewer decision)', () => {
+        for (const spoilerFilterOn of [true, false]) {
+            const withFilter = { ...viewer([]), spoilerFilterOn }
+            expect(shouldCollapseReview(spoiler, withFilter)).toBe(true)
+        }
+    })
 })
 
 describe('reviews: contains_spoilers = author switch OR classifier estimate', () => {

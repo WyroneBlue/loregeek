@@ -853,6 +853,24 @@ begin
 end;
 $$;
 
+-- Ratings are client-written: only for a title the user marked as watched.
+create or replace function trg_ratings_require_watched()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+    if not exists (
+        select 1 from progress
+        where user_id = new.user_id and title_id = new.title_id and status = 'watched'
+    ) then
+        raise exception 'title_not_watched' using errcode = '42501';
+    end if;
+    return new;
+end;
+$$;
+
 -- Badge XP (200 by default) plus a badge notification; revoking a badge removes its XP.
 create or replace function trg_user_badges_xp()
 returns trigger
@@ -1189,6 +1207,11 @@ create trigger trg_progress_xp
     after insert or update of status, title_id, user_id or delete on progress
     for each row execute function trg_progress_xp();
 
+drop trigger if exists trg_ratings_require_watched on ratings;
+create trigger trg_ratings_require_watched
+    before insert or update of rating, title_id, user_id on ratings
+    for each row execute function trg_ratings_require_watched();
+
 drop trigger if exists trg_ratings_xp on ratings;
 create trigger trg_ratings_xp
     after insert on ratings
@@ -1226,6 +1249,7 @@ revoke execute on function fn_recalc_xp(uuid) from public, anon, authenticated;
 revoke execute on function trg_xp_events_recalc() from public, anon, authenticated;
 revoke execute on function trg_progress_xp() from public, anon, authenticated;
 revoke execute on function trg_ratings_xp() from public, anon, authenticated;
+revoke execute on function trg_ratings_require_watched() from public, anon, authenticated;
 revoke execute on function trg_user_badges_xp() from public, anon, authenticated;
 revoke execute on function trg_friends_notify() from public, anon, authenticated;
 revoke execute on function trg_watch_plans_before_write() from public, anon, authenticated;

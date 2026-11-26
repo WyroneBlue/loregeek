@@ -224,7 +224,7 @@ test.describe('mobile 390', () => {
         expect(errors).toEqual([])
     })
 
-    test('title page reviews (guest): rating card, spoiler review collapsed and not in the DOM until "Toon"', async ({ page }) => {
+    test('title page reviews (guest, unwatched title): one line instead of rating card and write button, spoiler review collapsed until "Toon"', async ({ page }) => {
         const errors = trackErrors(page)
         await freshDevice(page, guestProgress(['iron-man']))
         await stubReviews(page)
@@ -232,9 +232,9 @@ test.describe('mobile 390', () => {
 
         const block = page.getByTestId('title-reviews')
         await expect(block.getByTestId('reviews-heading')).toHaveText('Reviews · 128')
-        await expect(block.getByTestId('title-rating-average')).toHaveText('Gemiddeld 4,1 uit 2.340 beoordelingen')
-        await expect(block.getByTestId('title-rating-sign-in')).toHaveText('Log in om een cijfer te geven')
-        await expect(block.getByTestId('reviews-write')).toHaveAttribute('href', /\/login\?redirect=/)
+        await expect(block.getByTestId('reviews-watch-first')).toHaveText('Markeer als gezien om een cijfer of review te geven')
+        await expect(block.getByTestId('title-rating')).toHaveCount(0)
+        await expect(block.getByTestId('reviews-write')).toHaveCount(0)
 
         const spoiler = block.locator('[data-testid="review-card"][data-review-id="12"]')
         await expect(spoiler).toHaveAttribute('data-collapsed', 'true')
@@ -325,11 +325,15 @@ test.describe('desktop 1280', () => {
         expect(errors).toEqual([])
     })
 
-    test('title page reviews (guest, watched title)', async ({ page }) => {
+    test('title page reviews (guest, watched title): rating card with sign-in link and write button', async ({ page }) => {
         await freshDevice(page, guestProgress(['iron-man', 'the-incredible-hulk']))
         await stubReviews(page)
         await page.goto('/title/the-incredible-hulk')
         const block = page.getByTestId('title-reviews')
+        await expect(block.getByTestId('reviews-watch-first')).toHaveCount(0)
+        await expect(block.getByTestId('title-rating-average')).toHaveText('Gemiddeld 4,1 uit 2.340 beoordelingen')
+        await expect(block.getByTestId('title-rating-sign-in')).toHaveText('Log in om een cijfer te geven')
+        await expect(block.getByTestId('reviews-write')).toHaveAttribute('href', /\/login\?redirect=/)
         await expect(block.locator('[data-review-id="12"]')).toHaveAttribute('data-collapsed', 'true')
         await block.scrollIntoViewIfNeeded()
         if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/phase9-reviews-guest-1280.png`, fullPage: true })

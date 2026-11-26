@@ -4,6 +4,7 @@
          Spoiler reviews collapse per shared/catalog/spoilers (shouldCollapseReview). -->
     <section class="flex flex-col gap-5" :aria-labelledby="headingId" data-testid="title-reviews">
         <TitleRating
+            v-if="isWatched"
             :title="title"
             :rating="myRating"
             :stats="stats"
@@ -13,12 +14,15 @@
             @rate="rate"
         />
 
+        <p v-else class="text-meta text-fg-muted" data-testid="reviews-watch-first">{{ $t('reviews.watchFirst') }}</p>
+
         <div class="flex flex-col gap-1">
             <div class="flex items-center justify-between gap-3">
                 <h2 :id="headingId" class="type-display text-[1.375rem] leading-none text-fg" data-testid="reviews-heading">
                     {{ total > 0 ? $t('reviews.heading', { count: formatNumber(total) }) : $t('reviews.headingEmpty') }}
                 </h2>
                 <UiButton
+                    v-if="isWatched"
                     variant="secondary"
                     size="sm"
                     :to="signedIn ? undefined : signInLink"
@@ -181,10 +185,11 @@ const watched = computed(() => {
     return set
 })
 
-/** The own review never collapses; spoiler filter off shows everything (as for synopses). */
+const isWatched = computed(() => watched.value.has(props.slug))
+
+/** The own review never collapses; the viewer's spoiler filter does not matter (reviewer decision). */
 function isCollapsed(review: { id: number, contains_spoilers: boolean }): boolean {
     if (revealed.has(review.id) || review.id === myReview.value?.id) return false
-    if (!settings.spoilerFilter) return false
     return shouldCollapseReview(
         { title_slug: props.slug, contains_spoilers: review.contains_spoilers },
         { watched: watched.value, orderedSlugs: orderedSlugs.value },

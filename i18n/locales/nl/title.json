@@ -159,6 +159,7 @@
         "saveError": "Je cijfer is niet opgeslagen. Probeer het opnieuw."
     },
     "reviews": {
+        "watchFirst": "Markeer als gezien om een cijfer of review te geven",
         "heading": "Reviews · {count}",
         "headingEmpty": "Reviews",
         "write": "Schrijf een review",
