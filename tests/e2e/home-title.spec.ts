@@ -141,7 +141,8 @@ test.describe('mobile 390', () => {
         // d3TY0: no published recap for Doomsday, so no "What came before" row.
         await expect(page.getByTestId('open-recap')).toHaveCount(0)
 
-        // Phase 6: "See the 8 titles" leads to the watch plan with those 8 titles + the goal.
+        // Phase 6: "Make a watch plan · 9 titles" (8 prerequisites + Doomsday) leads to the plan.
+        await expect(page.getByTestId('readiness-plan')).toHaveText('Make a watch plan · 9 titles')
         await page.getByTestId('readiness-plan').click()
         await expect(page).toHaveURL(/\/plan\/new\?target=avengers-doomsday$/)
         await expect(page.getByTestId('plan-item')).toHaveCount(8)

@@ -34,6 +34,7 @@
             "noDays": "Kies minstens één dag."
         },
         "start": "Start kijkplan",
+        "make": "Maak een kijkplan · {n} titel | Maak een kijkplan · {n} titels",
         "replaces": "Dit vervangt je kijkplan voor {title}.",
         "started": "Kijkplan voor {title} gestart",
         "stopped": "Kijkplan voor {title} gestopt",
@@ -64,7 +65,6 @@
             "title": "Hier instappen?",
             "meta": "{title} · {phase}",
             "body": "{title} bouwt voort op {n} titel die je nog niet zag. Met een kijkplan haal je die in je eigen tempo in. | {title} bouwt voort op {n} titels die je nog niet zag. Met een kijkplan haal je ze in je eigen tempo in.",
-            "plan": "Bekijk de titel | Bekijk de {n} titels",
             "direct": "Direct instappen",
             "notRecommended": "(niet aanbevolen)"
         },

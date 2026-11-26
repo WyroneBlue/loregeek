@@ -5,6 +5,7 @@ import {
     defaultRecapLevel,
     hasPublishedRecap,
     readingMinutes,
+    recapRowLevel,
     sortTitles,
     type RecapItem,
     type RecapLevel,
@@ -75,7 +76,10 @@ export function useRecap(slug: Ref<string>) {
     /** Title page row only for a title with a published recap (d3TY0). */
     const hasRecap = computed(() => hasPublishedRecap(slug.value, recapTexts))
 
-    return { levels, defaultLevel, defaultItems, minutesFor, hasRecap }
+    /** Level the title-page row opens and describes; null hides the row. */
+    const rowLevel = computed(() => recapRowLevel(levels.value, defaultLevel.value))
+
+    return { levels, defaultLevel, defaultItems, minutesFor, hasRecap, rowLevel }
 }
 
 /**

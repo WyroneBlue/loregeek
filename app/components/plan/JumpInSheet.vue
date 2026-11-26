@@ -20,7 +20,7 @@
         <div v-if="title && step === 'choose'" class="flex flex-col gap-3.5">
             <p class="text-ui text-fg-2">{{ $t('jumpIn.sheet.body', { title: title.title, n: remaining }, remaining) }}</p>
             <UiButton block data-testid="jump-in-plan" @click="goToPlan">
-                {{ $t('jumpIn.sheet.plan', { n: remaining }, remaining) }}
+                {{ $t('plan.make', { n: remaining + 1 }, remaining + 1) }}
             </UiButton>
             <button
                 type="button"
@@ -90,7 +90,7 @@ const watched = computed(() => {
     return set
 })
 
-/** "Alles wat nodig is" minus watched: what the plan would cover. */
+/** "Alles wat nodig is" minus watched (the body's "7 titels"); the plan adds the goal ("· 8 titels"). */
 const remaining = computed(() => planChain(props.slug, prerequisiteIndex, 'all', { watched: watched.value }).length)
 
 const meta = computed(() => {

@@ -34,6 +34,7 @@
             "noDays": "Pick at least one day."
         },
         "start": "Start watch plan",
+        "make": "Make a watch plan · {n} title | Make a watch plan · {n} titles",
         "replaces": "This replaces your watch plan for {title}.",
         "started": "Watch plan for {title} started",
         "stopped": "Watch plan for {title} stopped",
@@ -64,7 +65,6 @@
             "title": "Start here?",
             "meta": "{title} · {phase}",
             "body": "{title} builds on {n} title you haven't watched yet. A watch plan helps you catch up at your own pace. | {title} builds on {n} titles you haven't watched yet. A watch plan helps you catch up at your own pace.",
-            "plan": "See the title | See the {n} titles",
             "direct": "Jump straight in",
             "notRecommended": "(not recommended)"
         },

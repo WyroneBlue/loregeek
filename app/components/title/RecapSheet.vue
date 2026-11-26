@@ -1,7 +1,8 @@
 <template>
     <!-- "Wat vooraf ging": sheet on mobile (JxjbL), dialog on desktop (RQSEb).
          Opens on the default level ("Voor mij", or "Alleen gemist" for the
-         jump-in target) and never switches level by itself. -->
+         jump-in target), or on `startLevel` from the title-page row, and
+         never switches level by itself. -->
     <UiResponsiveSheet
         :open="open"
         :title="$t('recap.title')"
@@ -60,6 +61,8 @@ import type { RecapLevel } from '#shared/catalog'
 const props = defineProps<{
     open: boolean
     slug: string
+    /** Level to open on (the title-page row passes the level it describes); default level otherwise. */
+    startLevel?: RecapLevel | null
 }>()
 
 const emit = defineEmits<{
@@ -72,11 +75,11 @@ const slugRef = computed(() => props.slug)
 const { levels, defaultLevel, minutesFor } = useRecap(slugRef)
 const { record } = useRecapReads()
 
-const level = ref<RecapLevel>(defaultLevel.value)
+const level = ref<RecapLevel>(props.startLevel ?? defaultLevel.value)
 
-// Every time the sheet opens it starts on the default level; after that only the user changes it.
+// Every time the sheet opens it starts on the requested or default level; after that only the user changes it.
 watch(() => props.open, (isOpen) => {
-    if (isOpen) level.value = defaultLevel.value
+    if (isOpen) level.value = props.startLevel ?? defaultLevel.value
 }, { immediate: true })
 
 const titleName = computed(() => catalog.title(props.slug)?.title ?? props.slug)

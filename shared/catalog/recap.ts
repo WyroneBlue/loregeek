@@ -77,6 +77,22 @@ export function buildRecapLevels(input: RecapInput): RecapLevels {
     }
 }
 
+/**
+ * The level the "Wat vooraf ging" row on the title page opens and describes.
+ * - The default level when it has recap text ("Voor mij", or "Alleen gemist"
+ *   after a jump-in).
+ * - Without a jump-in, an empty "Voor mij" falls back to "Gedetailleerd".
+ * - Null when that level has no recap text either: the row is hidden, since a
+ *   row that announces nothing is noise. The sheet itself (deep link) still
+ *   opens on the default level with its empty state.
+ */
+export function recapRowLevel(levels: RecapLevels, defaultLevel: RecapLevel): RecapLevel | null {
+    const hasText = (level: RecapLevel) => levels[level].some(item => item.summary)
+    if (hasText(defaultLevel)) return defaultLevel
+    if (defaultLevel === 'for_me' && hasText('detailed')) return 'detailed'
+    return null
+}
+
 /** Reading time for the recap texts, at least one minute. */
 export function readingMinutes(items: readonly RecapItem[], wordsPerMinute = 100): number {
     const words = items.reduce((sum, entry) => sum + (entry.summary?.split(/\s+/).filter(Boolean).length ?? 0), 0)

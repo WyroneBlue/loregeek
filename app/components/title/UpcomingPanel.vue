@@ -1,6 +1,6 @@
 <template>
     <!-- Upcoming title (d3TY0 / A6lU0): release date, readiness and queue.
-         Primary = "Bekijk de N titels" (to the watch plan) when the
+         Primary = "Maak een kijkplan · N titels" (prerequisites + the title) when the
          prerequisites are known, otherwise "Zet in wachtrij". -->
     <div class="flex flex-col gap-7 desktop:gap-5" data-testid="upcoming-panel">
         <div class="flex items-center gap-3 rounded-card bg-surface px-4 py-3.5 desktop:bg-transparent desktop:p-0">
@@ -31,7 +31,7 @@
                     :to="planLink"
                     data-testid="readiness-plan"
                 >
-                    {{ $t('titlePage.upcoming.readyAction', { n: readiness.remaining }, readiness.remaining) }}
+                    {{ $t('plan.make', { n: readiness.remaining + 1 }, readiness.remaining + 1) }}
                 </UiButton>
             </section>
 

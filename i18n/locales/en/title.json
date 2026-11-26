@@ -45,7 +45,9 @@
         },
         "recapRow": {
             "title": "Previously",
-            "sub": "Catch up in {min} min: {titles}"
+            "sub": "Catch up in {min} min: {titles}",
+            "detailed": "Detailed · {n} title | Detailed · {n} titles",
+            "missed": "Only missed · {n} title | Only missed · {n} titles"
         },
         "synopsis": {
             "heading": "Summary",
@@ -84,7 +86,6 @@
             "readyTitle": "Ready for {date}?",
             "readyBody": "This title helps most to follow {title}. You have watched {watched} of it. | These {n} titles help most to follow {title}. You have watched {watched} of them so far.",
             "readyDone": "You've watched all {n} titles that help to follow {title}.",
-            "readyAction": "See the title | See the {n} titles",
             "queue": "Add to queue",
             "queued": "In queue"
         },

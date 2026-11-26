@@ -13,6 +13,7 @@ import {
     phasePosition,
     readinessCount,
     readingMinutes,
+    recapRowLevel,
     relatedTitles,
     releasedToday,
     shortTitle,
@@ -144,6 +145,8 @@ describe('TMDB credits parsing', () => {
     })
 })
 
+const BP_CHAIN = ['captain-america-civil-war', 'avengers-age-of-ultron', 'captain-america-the-winter-soldier', 'ant-man', 'the-avengers', 'iron-man', 'captain-america-the-first-avenger', 'thor']
+
 describe('recap levels', () => {
     const watchedThree = new Set(['iron-man', 'the-incredible-hulk', 'iron-man-2'])
     const levelsFor = (target: string, watched: Set<string>) => buildRecapLevels({
@@ -152,6 +155,26 @@ describe('recap levels', () => {
         index,
         summaries: recapTexts,
         watched,
+    })
+
+    it('title-page row: describes the level that opens, falls back from an empty "Voor mij" to "Gedetailleerd", hides when empty', () => {
+        // Black Panther, only Iron Man watched (no recap read yet): "Voor mij" is empty -> "Gedetailleerd".
+        const bp = levelsFor('black-panther', new Set(['iron-man']))
+        expect(bp.for_me).toEqual([])
+        expect(recapRowLevel(bp, 'for_me')).toBe('detailed')
+        expect(bp.detailed).toHaveLength(8)
+        // After "Direct instappen" the row opens and describes "Alleen gemist · 7".
+        expect(recapRowLevel(bp, defaultRecapLevel({ slug: 'black-panther', jumpInTarget: 'black-panther', anchorSlug: 'black-panther' }))).toBe('missed')
+        expect(bp.missed).toHaveLength(7)
+        // Thor with three watched: "Voor mij" has text, so it stays.
+        expect(recapRowLevel(levelsFor('thor', watchedThree), 'for_me')).toBe('for_me')
+        // Nothing missed after a jump-in, or no prerequisites at all: no row.
+        const allSeen = levelsFor('black-panther', new Set(BP_CHAIN))
+        expect(recapRowLevel(allSeen, 'missed')).toBeNull()
+        const empty = { for_me: [], detailed: [], missed: [] }
+        expect(recapRowLevel(empty, 'for_me')).toBeNull()
+        // A level whose titles have no recap text counts as empty.
+        expect(recapRowLevel({ for_me: [], detailed: [{ slug: 'x', summary: null, watched: false }], missed: [] }, 'for_me')).toBeNull()
     })
 
     it('"Voor mij" is the default, also when nothing was missed (no auto-switch)', () => {

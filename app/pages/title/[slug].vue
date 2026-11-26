@@ -133,11 +133,11 @@
 
                     <!-- "Wat vooraf ging": only for a title with a published recap (d3TY0), not once watched. -->
                     <button
-                        v-if="status !== 'watched' && hasRecap"
+                        v-if="status !== 'watched' && hasRecap && rowLevel"
                         type="button"
                         class="flex min-h-11 items-center gap-3.5 rounded-card bg-surface py-3.5 ps-4 pe-3 text-start transition-colors duration-150 hover:bg-surface-hover desktop:py-4 desktop:ps-4.5 desktop:pe-4"
                         data-testid="open-recap"
-                        @click="recapOpen = true"
+                        @click="openRecapFromRow"
                     >
                         <History class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
                         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -199,7 +199,7 @@
                 </aside>
             </div>
 
-            <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" />
+            <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" :start-level="recapStartLevel" />
             <PlanJumpInSheet v-if="showJumpIn || jumpInOpen" v-model:open="jumpInOpen" :slug="title.slug" />
             <TitleTrailerSheet
                 v-model:open="trailerOpen"
@@ -230,6 +230,7 @@ import {
     selectHereSlug,
     shortTitle,
     sortTitles,
+    type RecapLevel,
 } from '#shared/catalog'
 import type { AnyTitle, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
@@ -377,22 +378,35 @@ const coverBody = computed(() => (earlierOpen.value > 0
     ? t('titlePage.synopsis.coverEarlier', earlierOpen.value)
     : t('titlePage.synopsis.coverTitle', { title: title.value?.title ?? '' })))
 
-// Recap row: the default level's titles and reading time.
-const { defaultItems, defaultLevel, minutesFor, hasRecap } = useRecap(slug)
+// Recap row: describes and opens the level from recapRowLevel (hidden when that level is empty).
+const { levels, minutesFor, hasRecap, rowLevel } = useRecap(slug)
+/** Set by the row; the deep link (?recap=1) leaves it null and opens on the default level. */
+const recapStartLevel = ref<RecapLevel | null>(null)
+
+function openRecapFromRow() {
+    recapStartLevel.value = rowLevel.value
+    recapOpen.value = true
+}
 
 // Deep link (?recap=1) opens the sheet directly, also for a title without a recap (empty state).
 onMounted(() => {
     if (route.query.recap !== undefined) recapOpen.value = true
 })
 watch(recapOpen, (open) => {
+    if (!open) recapStartLevel.value = null
     if (!open && route.query.recap !== undefined) {
         const { recap: _recap, ...query } = route.query
         void router.replace({ query })
     }
 })
 const recapSub = computed(() => {
-    const shown = defaultItems.value.filter(item => item.summary)
-    if (shown.length === 0) return t(`recap.emptyTitle.${defaultLevel.value}`)
+    const level = rowLevel.value
+    if (!level) return ''
+    if (level !== 'for_me') {
+        const n = levels.value[level].length
+        return t(`titlePage.recapRow.${level}`, { n }, n)
+    }
+    const shown = levels.value.for_me.filter(item => item.summary)
     const names = shown.map(item => item.title?.title ?? item.slug)
     const list = new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(names)
     return t('titlePage.recapRow.sub', { min: minutesFor(shown), titles: list })
