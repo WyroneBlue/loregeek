@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "探索",
+        "back": "返回探索",
+        "worlds": {
+            "title": "世界",
+            "body": "游历 MCU 中的 {n} 个地点，从阿斯加德到纽约，看看哪些电影的故事发生在那里。",
+            "open": "在 3D 中打开",
+            "hint": "拖动旋转 · 滚动缩放 · 点击一个世界",
+            "hintTouch": "拖动旋转 · 双指缩放 · 点按一个世界"
+        },
+        "earth": {
+            "title": "地球",
+            "hint": "地球上的 {n} 个地点。点击一个图钉。",
+            "hintTouch": "地球上的 {n} 个地点。点按一个图钉。"
+        },
+        "quiz": {
+            "title": "测验",
+            "body": "每看完一部作品，就会解锁相应的题目",
+            "meta": "暂无题目 | {n} 道题 | {n} 道题"
+        },
+        "multiverse": {
+            "title": "多元宇宙",
+            "body": "变体、What If…? 及其他时间线",
+            "meta": "{n} 个宇宙"
+        },
+        "extras": {
+            "title": "隐藏彩蛋",
+            "body": "沿途发现的彩蛋",
+            "meta": "{found}/{total}"
+        },
+        "scope": {
+            "label": "太空或地球",
+            "space": "太空",
+            "earth": "地球"
+        },
+        "types": {
+            "label": "显示",
+            "all": "全部",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "你的设备不支持 3D。时间线和作品页面仍可正常使用，并显示相同的作品。",
+            "action": "返回探索"
+        }
+    },
+    "location": {
+        "type_planet": "星球",
+        "type_realm": "国度",
+        "type_dimension": "维度",
+        "type_construct": "构造体",
+        "type_region": "区域",
+        "type_planets": "星球",
+        "type_realms": "国度",
+        "type_dimensions": "维度",
+        "type_constructs": "构造体",
+        "type_regions": "区域",
+        "titles": "{n} 部作品 | {n} 部作品",
+        "watched": "已观看 {n} 部",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "看完 Phase {phase} 中的一部作品后解锁更多信息",
+        "reveal": "仍然显示",
+        "showAll": "显示全部 {n} 部",
+        "showLess": "收起",
+        "close": "关闭",
+        "posters": "此地点的作品",
+        "noTitles": "此地点暂无作品",
+        "hiddenMoreOther": "看完后续作品后解锁更多信息",
+        "laterTitles": "+{n} 部后续作品 | +{n} 部后续作品"
+    },
+    "three": {
+        "loading": "正在加载 3D",
+        "unavailable": {
+            "title": "3D 在此无法使用",
+            "body": "你的设备不支持 3D，或 3D 视图卡住了。列表始终可用，内容完全相同。",
+            "action": "前往列表"
+        },
+        "camera": {
+            "label": "镜头",
+            "here": "前往“你在这里”",
+            "reset": "重置",
+            "resetLabel": "重置镜头",
+            "zoomIn": "放大",
+            "zoomOut": "缩小"
+        },
+        "settings": {
+            "open": "视图",
+            "title": "3D 视图",
+            "shape": "形状",
+            "spiral": "螺旋",
+            "helix": "螺旋线",
+            "movement": "移动方式",
+            "snap": "逐部作品",
+            "free": "自由",
+            "quality": "画质",
+            "low": "低",
+            "medium": "中",
+            "high": "高",
+            "prevNext": "上一部/下一部按钮",
+            "posterTitles": "海报上显示作品名",
+            "reducedMotion": "开启“减弱动态效果”后，镜头会直接跳转而不是飞行，星星和星云也会静止。可在“设置 → 显示”中设置。",
+            "reducedMotionShort": "开启“减弱动态效果”后，镜头会直接跳转，星星和星云也会静止。",
+            "close": "关闭"
+        }
+    },
+    "extras": {
+        "title": "隐藏彩蛋",
+        "back": "返回探索",
+        "breadcrumb": "探索",
+        "intro": "沿途偶遇的小惊喜。不用着急，也不会过期。",
+        "stonesHeading": "无限宝石",
+        "stonesCount": "{found}/{total}",
+        "foundOn": "{date} 发现",
+        "unknownName": "?",
+        "othersHeading": "其他发现",
+        "watcherFound": "在“世界”中发现 · 徽章 + 200 XP",
+        "watcherHint": "他在远处注视着，就在某个 3D 视图里",
+        "stanLeeFound": "来客串了 {n} 次 · 他有时会突然现身",
+        "stanLeeHint": "他有时会突然现身",
+        "snapFound": "集齐六颗宝石 · {date} 发现",
+        "footnote": "集齐六颗宝石，就能打一次响指。不想要？可在“设置”中关闭隐藏彩蛋。",
+        "settingsLink": "设置",
+        "off": "隐藏彩蛋已关闭。可在“设置”中重新开启。",
+        "foundStatus": "已发现",
+        "notFoundStatus": "尚未发现",
+        "stones": {
+            "spotLabel": "一颗隐藏的宝石",
+            "space_stone": {
+                "name": "空间宝石",
+                "short": "空间",
+                "hint": "在“探索”附近"
+            },
+            "mind_stone": {
+                "name": "心灵宝石",
+                "short": "心灵",
+                "hint": "在 3D 时间线的某处"
+            },
+            "reality_stone": {
+                "name": "现实宝石",
+                "short": "现实",
+                "hint": "在世界与世界之间"
+            },
+            "power_stone": {
+                "name": "力量宝石",
+                "short": "力量",
+                "hint": "在某颗星球周围"
+            },
+            "time_stone": {
+                "name": "时间宝石",
+                "short": "时间",
+                "hint": "在地球上"
+            },
+            "soul_stone": {
+                "name": "灵魂宝石",
+                "short": "灵魂",
+                "hint": "在你最少看的地方"
+            }
+        },
+        "moment": {
+            "stone": "你发现了{stone} · {n}/{total}",
+            "stanLee": "Excelsior！Stan Lee 来客串了。"
+        },
+        "watcher": {
+            "title": "你被看见了",
+            "body": "一直有人在注视着你。你发现了观察者。",
+            "xp": "+{xp} XP",
+            "guest": "登录即可获得观察者徽章和 {xp} XP。",
+            "continue": "继续探索"
+        },
+        "snap": {
+            "title": "集齐六颗宝石",
+            "body": "你打了个响指。你的片单有一半暂时消失了……5 秒后就会回来。你的勾选都会保留。",
+            "reduced": "开启“减弱动态效果”后，你只会看到这条消息。"
+        }
+    },
+    "multiverse": {
+        "title": "多元宇宙",
+        "intro": "MCU 主时间线之外的电影，不计入你的进度。",
+        "universesHeading": "宇宙 · {n}",
+        "films": "{n} 部电影 | {n} 部电影",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · 不计入你的进度",
+        "showAll": "显示全部 {n} 部",
+        "showLess": "收起",
+        "titles": "此宇宙中的作品",
+        "open": "打开 {name}",
+        "notFound": "此宇宙不存在。",
+        "back": "返回多元宇宙",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "20 世纪福克斯出品的初代 X-Men 电影，主角有金刚狼、X 教授和万磁王。"
+            },
+            "sony-verse": {
+                "name": "Sony's Spider-Man",
+                "about": "索尼自己的 Spider-Man 宇宙，围绕毒液、莫比亚斯和克莱文展开。"
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "山姆·雷米执导、托比·马奎尔主演的 Spider-Man 三部曲。"
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "马克·韦布执导、安德鲁·加菲尔德主演的两部 Spider-Man 电影。"
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "韦斯利·斯奈普斯主演的 Blade 三部曲，讲述 Marvel 的吸血鬼猎人。"
+            }
+        },
+        "branches": {
+            "heading": "分支 · {n}",
+            "intro": "时间线发生分裂的时刻。已解锁 {unlocked}/{total}：看完对应作品后即可解锁。",
+            "lockedPhase": "看完 Phase {phase} 中的一部作品后解锁",
+            "lockedOther": "看完主要 Phase 之外的一部作品后解锁",
+            "restMobile": "还有 {n} 个，在 Phase {phases}",
+            "restDesktop": "+ {n} 个，在 Phase {phases}",
+            "restNoPhase": "还有 {n} 个",
+            "restNoPhaseDesktop": "+ {n} 个",
+            "from": "始于《{title}》",
+            "unlockedLabel": "已解锁",
+            "lockedLabel": "未解锁"
+        }
+    },
+    "easterEggs": {
+        "watcher": "观察者",
+        "stanLee": "Stan Lee",
+        "snap": "响指"
+    }
+}

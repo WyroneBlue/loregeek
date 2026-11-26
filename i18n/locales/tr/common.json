@@ -1,0 +1,54 @@
+{
+    "common": {
+        "login": "Giriş yap",
+        "back": "Geri",
+        "next": "İleri",
+        "loading": "Yükleniyor...",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "delete": "Sil",
+        "remove": "Kaldır",
+        "reset": "Sıfırla",
+        "send": "Gönder",
+        "accept": "Kabul et",
+        "decline": "Reddet",
+        "or": "veya",
+        "xp": "XP",
+        "lvl": "Svy",
+        "soon": "YAKINDA",
+        "live": "CANLI",
+        "explore": "Keşfet",
+        "phase": "Phase",
+        "dateTBA": "Tarih açıklanacak",
+        "dateUnknown": "Tarih bilinmiyor",
+        "anonymous": "Anonim",
+        "all": "Tümü",
+        "close": "Kapat",
+        "show": "Göster",
+        "hide": "Gizle",
+        "undo": "Geri al",
+        "dismiss": "Kapat",
+        "format": {
+            "runtime": "{h} sa {m} dk",
+            "runtimeHours": "{h} sa",
+            "runtimeMinutes": "{m} dk",
+            "approxHours": "± {h}"
+        },
+        "error": {
+            "notFoundTitle": "Bu sayfa yok",
+            "notFoundBody": "Bağlantı eski ya da yanlış yazılmış olabilir.",
+            "genericTitle": "Bir şeyler ters gitti",
+            "genericBody": "Birazdan tekrar dene.",
+            "backHome": "Ana sayfaya dön"
+        },
+        "meta": {
+            "description": "MCU'yu doğru sırayla, spoiler'sız izle."
+        }
+    },
+    "spoiler": {
+        "modeOn": "Spoiler'sız mod açık",
+        "modeOff": "Tüm spoiler'lar görünür",
+        "spoilersOff": "Spoiler'lar kapalı",
+        "spoilersOn": "Spoiler'lar açık"
+    }
+}

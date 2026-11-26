@@ -1,0 +1,204 @@
+{
+    "titlePage": {
+        "back": "Indietro",
+        "backToTimeline": "Torna alla timeline",
+        "loading": "Caricamento titolo",
+        "position": {
+            "movie": "{phase} · film {index} di {total}",
+            "title": "{phase} · titolo {index} di {total}"
+        },
+        "seasons": "{n} stagione | {n} stagioni",
+        "season": {
+            "tabs": "Stagioni",
+            "label": "Stagione {n}",
+            "title": "Stagione {n} · {year}",
+            "episodes": "{n} episodio | {n} episodi",
+            "hours": "± {h} ore",
+            "markWatched": "Segna la stagione {n} come vista",
+            "hint": "Ogni stagione conta come 1 titolo nei tuoi progressi. Per ora non puoi spuntare i singoli episodi."
+        },
+        "actions": {
+            "markWatched": "Segna come visto",
+            "queue": "Metti in coda",
+            "queued": "In coda",
+            "skip": "Salta",
+            "skipped": "Saltato",
+            "skipHint": "Salta = non lo guarderai. Così non conta per i tuoi progressi.",
+            "watched": "Visto",
+            "watchedOn": "Il {date}",
+            "unwatch": "Segna come non visto",
+            "next": "Successivo: {title}"
+        },
+        "toast": {
+            "queued": "{title} aggiunto alla tua coda",
+            "unqueued": "{title} rimosso dalla tua coda",
+            "skipped": "{title} saltato; non conta per i tuoi progressi",
+            "unskipped": "{title} conta di nuovo"
+        },
+        "links": {
+            "label": "Guarda e altro",
+            "trailer": "Trailer",
+            "watchOn": "Guarda su {platform}",
+            "tickets": "Compra i biglietti",
+            "calendar": "Aggiungi al calendario",
+            "newWindow": "(si apre in una nuova finestra)"
+        },
+        "recapRow": {
+            "title": "Nelle puntate precedenti",
+            "sub": "Recupera in {min} min: {titles}",
+            "detailed": "Dettagliato · {n} titolo | Dettagliato · {n} titoli",
+            "missed": "Solo quelli persi · {n} titolo | Solo quelli persi · {n} titoli"
+        },
+        "synopsis": {
+            "heading": "Trama",
+            "coverTitle": "Non hai ancora visto {title}. La trama potrebbe svelare cosa succede.",
+            "coverEarlier": "Non hai ancora visto {n} titolo precedente. La trama potrebbe svelarne qualcosa. | Non hai ancora visto {n} titoli precedenti. La trama potrebbe svelarne qualcosa.",
+            "hide": "Nascondi trama",
+            "upcoming": "La trama non c'è ancora. Arriverà intorno all'uscita.",
+            "none": "Non c'è una trama per questo titolo."
+        },
+        "cast": {
+            "heading": "Con"
+        },
+        "related": {
+            "heading": "Correlati",
+            "reason": "Stessi personaggi"
+        },
+        "facts": {
+            "label": "Dettagli",
+            "director": "Regia",
+            "setIn": "Si svolge a",
+            "unknown": "Non ancora noto",
+            "importance": "Importanza per la storia",
+            "mainStory": "Storia principale",
+            "everything": "Solo in Tutto",
+            "watch": "Guarda",
+            "cinema": "Al cinema",
+            "and": "{a} e {b}"
+        },
+        "retcon": {
+            "title": "Cambiato in seguito"
+        },
+        "upcoming": {
+            "inCinemas": "Al cinema dal {date}",
+            "inDays": "Tra {n} giorno | Tra {n} giorni",
+            "inCinemasInDays": "Al cinema dal {date} · tra {n} giorno | Al cinema dal {date} · tra {n} giorni",
+            "readyTitle": "Pronto per il {date}?",
+            "readyBody": "Questo titolo è il più utile per seguire {title}. Ne hai visti {watched}. | Questi {n} titoli sono i più utili per seguire {title}. Finora ne hai visti {watched}.",
+            "readyDone": "Hai visto tutti i {n} titoli utili per seguire {title}.",
+            "queue": "Metti in coda",
+            "queued": "In coda"
+        },
+        "error": {
+            "title": "Impossibile caricare questo titolo",
+            "body": "Controlla la connessione a internet e riprova.",
+            "retry": "Riprova",
+            "notFoundTitle": "Titolo non trovato",
+            "notFoundBody": "Questo titolo non esiste o è stato spostato."
+        }
+    },
+    "recap": {
+        "title": "Nelle puntate precedenti",
+        "sub": "Cosa devi sapere prima di {title} · {min} min di lettura",
+        "subEmpty": "Cosa devi sapere prima di {title}",
+        "levels": "Livello del riepilogo",
+        "level": {
+            "for_me": "Per me",
+            "detailed": "Dettagliato",
+            "missed": "Solo quelli persi · {n}"
+        },
+        "hint": "Per me: gli ultimi titoli che hai visto. Dettagliato: tutto ciò su cui si basa questo titolo. Solo quelli persi: ciò che hai saltato.",
+        "noteForMe": "Include solo titoli che hai già visto.",
+        "noteUnwatched": "Include anche titoli che non hai ancora visto.",
+        "noRecap": "Ancora nessun riepilogo per questo titolo.",
+        "notWatched": "Non ancora visto",
+        "emptyTitle": {
+            "for_me": "Ancora niente da ripassare",
+            "detailed": "Non serve sapere niente prima",
+            "missed": "Non ti sei perso niente"
+        },
+        "empty": {
+            "for_me": "Non hai ancora visto niente con un riepilogo prima di {title}. Scegli Dettagliato per tutto ciò su cui si basa questo titolo.",
+            "detailed": "{title} non si basa su titoli precedenti. Puoi iniziare subito.",
+            "missed": "Non ti sei perso niente di ciò su cui si basa {title}."
+        },
+        "done": "Fatto"
+    },
+    "trailer": {
+        "label": "Trailer di {title}",
+        "heading": "{title} · {type}",
+        "type": {
+            "Trailer": "Trailer",
+            "Teaser": "Teaser"
+        },
+        "official": "Trailer ufficiale",
+        "via": "tramite YouTube",
+        "play": "Riproduci {name}",
+        "more": "Altri video",
+        "loading": "Caricamento trailer",
+        "emptyTitle": "Nessun trailer trovato",
+        "emptyBody": "Non c'è ancora un trailer per questo titolo.",
+        "frameTitle": "{name} su YouTube"
+    },
+    "tickets": {
+        "title": "Biglietti per {title}",
+        "from": "Al cinema dal {date}",
+        "country": "Cinema in",
+        "note": "Andrai sul sito del cinema. {app} non vende biglietti.",
+        "empty": "Ancora nessun cinema per questo paese.",
+        "open": "{name}, {host} (si apre in una nuova finestra)"
+    },
+    "ratings": {
+        "heading": "Il tuo voto",
+        "firstXp": "+{xp} XP",
+        "average": "Media {avg} su {count} voto | Media {avg} su {count} voti",
+        "none": "Ancora nessun voto",
+        "starsLabel": "Il tuo voto per {title}",
+        "star": "{n} stella | {n} stelle",
+        "signIn": "Accedi per votare",
+        "saveError": "Il tuo voto non è stato salvato. Riprova."
+    },
+    "reviews": {
+        "watchFirst": "Segna come visto per votare o recensire",
+        "heading": "Recensioni · {count}",
+        "headingEmpty": "Recensioni",
+        "write": "Scrivi una recensione",
+        "edit": "Modifica la tua recensione",
+        "empty": "Ancora nessuna recensione. Scrivi la prima.",
+        "loadError": "Impossibile caricare le recensioni.",
+        "spoiler": "Contiene spoiler su titoli successivi",
+        "show": "Mostra",
+        "showLabel": "Mostra la recensione di {name}",
+        "showAll": "Mostra tutte le {count} recensioni",
+        "anonymous": "Spettatore",
+        "more": "Altre opzioni per la recensione di {name}",
+        "report": "Segnala",
+        "reported": "Segnalata",
+        "reportTitle": "Segnalare questa recensione?",
+        "reportBody": "La ricontrolleremo. Dopo tre segnalazioni va offline finché non l'abbiamo verificata.",
+        "reportConfirm": "Segnala",
+        "cancel": "Annulla",
+        "yours": "La tua recensione",
+        "pending": "Ancora in verifica",
+        "rejected": "Rifiutata",
+        "sheet": {
+            "title": "Recensione di {title}",
+            "starsLabel": "Il tuo voto",
+            "bodyLabel": "La tua recensione",
+            "placeholder": "Cosa ne pensi?",
+            "min": "Almeno {min} caratteri",
+            "count": "{count} / {max}",
+            "spoilerTitle": "Contiene spoiler su titoli successivi",
+            "spoilerBody": "Così la tua recensione resta chiusa per chi non è ancora arrivato fin lì",
+            "note": "Le recensioni vengono verificate prima. Niente link né parolacce.",
+            "post": "Pubblica",
+            "delete": "Elimina recensione",
+            "posted": "La tua recensione è online",
+            "held": "La tua recensione è ancora in verifica",
+            "rejected": "La tua recensione è stata rifiutata. Modificala e riprova.",
+            "rateLimited": "Hai già pubblicato 3 recensioni in quest'ora. Riprova più tardi.",
+            "error": "Pubblicazione non riuscita. Riprova.",
+            "deleted": "La tua recensione è stata eliminata"
+        }
+    }
+}

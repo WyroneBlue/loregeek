@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "Plan de visionado",
+        "title": "Plan de visionado",
+        "titleWithTarget": "Plan de visionado · {title}",
+        "back": "Atrás",
+        "goal": "Objetivo",
+        "goalMeta": "{n} título · {hours} horas | {n} títulos · {hours} horas",
+        "intro": "{title} se basa en {n} título que aún no has visto. | {title} se basa en {n} títulos que aún no has visto.",
+        "introNone": "Has visto todo aquello en lo que se basa {title}.",
+        "scope": {
+            "label": "Qué títulos",
+            "all": "Todo lo necesario · {n}",
+            "direct": "Solo los directos · {n}"
+        },
+        "list": {
+            "label": "Títulos de tu plan de visionado, en orden",
+            "goal": "Objetivo: {title}"
+        },
+        "pace": {
+            "title": "Ritmo",
+            "perWeek": "{n} por semana",
+            "less": "Menos por semana",
+            "more": "Más por semana",
+            "finish": "Terminas el {date}"
+        },
+        "reminder": {
+            "title": "Recordármelo",
+            "summary": "{days} a las {time}",
+            "off": "Sin recordatorios",
+            "toggle": "Recordármelo",
+            "days": "Días",
+            "time": "Hora",
+            "noDays": "Elige al menos un día."
+        },
+        "start": "Empezar plan",
+        "make": "Crear un plan de visionado · {n} título | Crear un plan de visionado · {n} títulos",
+        "replaces": "Esto sustituye tu plan de visionado para {title}.",
+        "started": "Plan de visionado para {title} iniciado",
+        "stopped": "Plan de visionado para {title} detenido",
+        "stop": "Detener",
+        "stopLabel": "Detener el plan de visionado para {title}",
+        "notFound": {
+            "title": "No se puede crear un plan",
+            "body": "Este título no existe o no tiene nada que debas ver antes.",
+            "action": "Ir a la línea temporal"
+        },
+        "card": {
+            "title": "Plan de visionado · {title}",
+            "finish": "{title} el {date}",
+            "week": "Esta semana",
+            "today": "{day}: previsto para hoy",
+            "planned": "{day}: previsto",
+            "past": "{day}: estaba previsto",
+            "none": "{day}: nada previsto"
+        },
+        "hero": "A continuación · Plan de visionado {title}, {index} de {total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "Empezar por {title}",
+            "sub": "Se basa en {n} título que aún no has visto | Se basa en {n} títulos que aún no has visto"
+        },
+        "sheet": {
+            "title": "¿Empezar aquí?",
+            "meta": "{title} · {phase}",
+            "body": "{title} se basa en {n} título que aún no has visto. Un plan de visionado te ayuda a ponerte al día a tu ritmo. | {title} se basa en {n} títulos que aún no has visto. Un plan de visionado te ayuda a ponerte al día a tu ritmo.",
+            "direct": "Empezar directamente",
+            "notRecommended": "(no recomendado)"
+        },
+        "confirm": {
+            "title": "¿Empezar directamente?",
+            "body": "{title} se basa en {n} título que aún no has visto. Podrás seguirlo, pero te faltará algo de contexto. | {title} se basa en {n} títulos que aún no has visto. Podrás seguirlo, pero te faltará algo de contexto.",
+            "what": "Qué pasa",
+            "here": "“Estás aquí” pasa a {title}",
+            "open": "Ese título sigue pendiente en tu lista; no cuenta como omitido | Los {n} títulos siguen pendientes en tu lista; no cuentan como omitidos",
+            "recap": "El repaso de {title} se abre en “Solo lo omitido”",
+            "plan": "Mejor crear un plan de visionado",
+            "jump": "Sí, empezar directamente"
+        },
+        "done": "Empiezas por {title}"
+    }
+}

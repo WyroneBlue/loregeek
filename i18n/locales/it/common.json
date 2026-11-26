@@ -1,0 +1,54 @@
+{
+    "common": {
+        "login": "Accedi",
+        "back": "Indietro",
+        "next": "Avanti",
+        "loading": "Caricamento...",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "delete": "Elimina",
+        "remove": "Rimuovi",
+        "reset": "Reimposta",
+        "send": "Invia",
+        "accept": "Accetta",
+        "decline": "Rifiuta",
+        "or": "o",
+        "xp": "XP",
+        "lvl": "Liv",
+        "soon": "PRESTO",
+        "live": "LIVE",
+        "explore": "Esplora",
+        "phase": "Fase",
+        "dateTBA": "Data da annunciare",
+        "dateUnknown": "Data sconosciuta",
+        "anonymous": "Anonimo",
+        "all": "Tutti",
+        "close": "Chiudi",
+        "show": "Mostra",
+        "hide": "Nascondi",
+        "undo": "Annulla",
+        "dismiss": "Ignora",
+        "format": {
+            "runtime": "{h}h {m}m",
+            "runtimeHours": "{h}h",
+            "runtimeMinutes": "{m}m",
+            "approxHours": "± {h}"
+        },
+        "error": {
+            "notFoundTitle": "Questa pagina non esiste",
+            "notFoundBody": "Il link potrebbe essere vecchio o scritto male.",
+            "genericTitle": "Qualcosa è andato storto",
+            "genericBody": "Riprova tra un attimo.",
+            "backHome": "Vai alla home"
+        },
+        "meta": {
+            "description": "Guarda l'MCU nell'ordine giusto, senza spoiler."
+        }
+    },
+    "spoiler": {
+        "modeOn": "Modalità senza spoiler attiva",
+        "modeOff": "Tutti gli spoiler visibili",
+        "spoilersOff": "Spoiler disattivati",
+        "spoilersOn": "Spoiler attivati"
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "components": {
+        "button": {
+            "loading": "جارٍ التحميل"
+        },
+        "statusCheck": {
+            "open": "لم تشاهده بعد",
+            "watched": "تمت المشاهدة",
+            "queued": "في قائمة الانتظار",
+            "skipped": "تم التخطي",
+            "label": "{title}: {status}"
+        },
+        "input": {
+            "showPassword": "إظهار كلمة المرور",
+            "hidePassword": "إخفاء كلمة المرور"
+        },
+        "search": {
+            "label": "بحث",
+            "placeholder": "ابحث عن عمل"
+        },
+        "spoiler": {
+            "title": "الملخص مخفي",
+            "reveal": "أظهره على أي حال"
+        },
+        "progress": {
+            "valueText": "{value} من {max}"
+        },
+        "badge": {
+            "earned": "مكتسبة",
+            "locked": "مقفلة"
+        },
+        "logo": {
+            "label": "شعار {app}"
+        },
+        "starRating": {
+            "star": "{n} من 5 نجوم"
+        },
+        "toast": {
+            "region": "الإشعارات"
+        },
+        "stars": {
+            "value": "{n} من أصل 5 نجوم",
+            "option": "بلا نجوم | نجمة واحدة | نجمتان | {n} نجوم | {n} نجمة | {n} نجمة"
+        }
+    }
+}

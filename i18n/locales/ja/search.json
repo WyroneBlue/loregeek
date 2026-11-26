@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "検索",
+        "label": "検索",
+        "placeholder": "作品を検索",
+        "back": "戻る",
+        "prompt": "{mode}の映画やシリーズを検索できます。",
+        "resultsHeading": "作品 · {n}",
+        "empty": {
+            "title": "「{query}」に一致する作品はありません",
+            "body": "つづりを確認するか、別の作品名でお試しください。",
+            "status": "結果なし",
+            "didYouMean": "もしかして「{title}」？",
+            "otherMode": "{mode}にもあります：{titles}",
+            "switchMode": "{mode}に切り替える",
+            "multiverse": "マルチバースにもあります：{titles}",
+            "and": "、"
+        },
+        "dropdown": {
+            "none": "「{query}」に一致する作品はありません",
+            "seeAll": "すべての結果を見る",
+            "keys": "↑↓で選択 · Enterで開く · Escで閉じる"
+        }
+    }
+}

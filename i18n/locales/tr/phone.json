@@ -1,0 +1,111 @@
+{
+    "phoneProtection": {
+        "title": "Telefonunda spoiler'lar",
+        "back": "Ayarlara dön",
+        "loading": "SpoilerGuard kontrol ediliyor",
+        "status": {
+            "active": {
+                "title": "SpoilerGuard açık",
+                "body": "Aşağıdaki yapımlarla ilgili gönderiler, SpoilerGuard'da seçtiğin uygulamalarda gizlenir.",
+                "action": "SpoilerGuard'ı aç"
+            },
+            "off": {
+                "title": "SpoilerGuard kapalı",
+                "body": "Erişilebilirlik hizmeti kapatıldı, örneğin bir güncellemeden sonra. Kapalıyken hiçbir şey engellenmez.",
+                "action": "SpoilerGuard'da aç"
+            },
+            "revoked": {
+                "title": "Loregeek, SpoilerGuard'da kapalı",
+                "body": "SpoilerGuard'da Bağlı uygulamalar altından Loregeek'i aç. O zamana kadar yeni yapım eklenmez.",
+                "action": "SpoilerGuard'ı aç"
+            }
+        },
+        "install": {
+            "title": "Önce SpoilerGuard'ı yükle",
+            "body": "SpoilerGuard ücretsiz Android uygulamamız. YouTube, Reddit ve WhatsApp gibi uygulamalarda henüz izlemediğin filmlerle ilgili gönderileri gizler.",
+            "steps": {
+                "download": "SpoilerGuard'ı indir",
+                "service": "Erişilebilirlik hizmetini aç (uygulama nedenini açıklıyor)",
+                "back": "Geri gel ve engellenecek yapımları seç"
+            },
+            "download": "SpoilerGuard'ı indir",
+            "notPublic": "Henüz herkese açık değil",
+            "note": "Ücretsiz · Sadece Android · İnternet erişimi yok",
+            "newWindow": "(tarayıcında açılır)"
+        },
+        "outdated": {
+            "title": "SpoilerGuard'ı güncelle",
+            "body": "SpoilerGuard'ın bu sürümü henüz Loregeek'ten yapım alamıyor. En son sürümü yükleyip geri gel.",
+            "download": "En son sürümü indir"
+        },
+        "sections": {
+            "blocked": "Engellendi",
+            "paused": "Duraklatıldı",
+            "auto": "Otomatik"
+        },
+        "row": {
+            "blockedUntil": "Tamamen engellendi · {date} tarihine kadar",
+            "paused": "Hizmeti açana kadar duraklatıldı",
+            "empty": "Henüz hiçbir şey engellenmedi. Bir yapım aç ve Telefonunda spoiler'lar'a dokun."
+        },
+        "auto": {
+            "releases": "Yeni çıkışları engelle",
+            "releasesMeta": "Yakında çıkacak her film veya dizi otomatik olarak eklenir.",
+            "stopOnWatched": "Bir şeyi izlendi olarak işaretlediğimde durdur"
+        },
+        "settingsRow": {
+            "active": "Açık",
+            "off": "SpoilerGuard kapalı",
+            "notInstalled": "Önce SpoilerGuard'ı yükle",
+            "outdated": "SpoilerGuard'ı güncelle",
+            "revoked": "Loregeek, SpoilerGuard'da kapalı"
+        },
+        "sheet": {
+            "title": "Telefonunda spoiler'ları engelle",
+            "body": "Bunu ücretsiz Android uygulamamız SpoilerGuard yapar. YouTube, Reddit ve WhatsApp gibi uygulamalarda bu kelimeleri içeren gönderileri gizler. Kapatmak için bir kelimeye dokun.",
+            "keywords": "Gizlenen kelimeler",
+            "blocks": "Engelleme",
+            "blocksValue": "Şu andan itibaren",
+            "stops": "Bitiş",
+            "stopsWatched": "İzlendi olarak işaretlediğinde",
+            "stopsDate": "Son gün",
+            "until": "En geç",
+            "confirm": "Spoiler'ları engelle",
+            "remove": "Engellemeyi durdur",
+            "privacy": "Sadece Android. İnternete hiçbir şey gitmez.",
+            "allOff": "Engellemek için en az bir kelimeyi aç."
+        },
+        "titleRow": {
+            "title": "Telefonunda spoiler'lar",
+            "sub": "Bu yapımı YouTube ve Reddit gibi uygulamalarda engelle",
+            "blocked": "Telefonunda engellendi",
+            "blockedSub": "İzlendi olarak işaretleyene kadar · SpoilerGuard ile",
+            "blockedSubUntil": "{date} tarihine kadar · SpoilerGuard ile",
+            "paused": "Telefonunda duraklatıldı",
+            "pausedSub": "Hizmeti SpoilerGuard'da aç",
+            "installSub": "Önce SpoilerGuard'ı yükle"
+        },
+        "toast": {
+            "blocked": "{title} artık diğer uygulamalarında engelleniyor",
+            "unblocked": "{title} artık engellenmiyor"
+        },
+        "onboarding": {
+            "title": "Diğer uygulamalarda da spoiler'ları engelle",
+            "body": "Ücretsiz Android uygulamamız SpoilerGuard ile, henüz izlemediğin filmlerle ilgili gönderiler YouTube, Reddit ve WhatsApp'ta gizlenir.",
+            "note": "Sadece Android"
+        }
+    },
+    "widget": {
+        "next": "Sıradaki",
+        "daysOne": "gün kaldı",
+        "daysOther": "gün kaldı",
+        "today": "Bugün",
+        "allDone": "Hepsi izlendi",
+        "open": "Loregeek'i aç"
+    },
+    "reminder": {
+        "title": "İzleme planı zamanı",
+        "body": "Sıradaki: {title}",
+        "bodyTarget": "Son bir adım: {title}"
+    }
+}

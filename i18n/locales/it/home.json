@@ -1,0 +1,49 @@
+{
+    "home": {
+        "pageTitle": "Home",
+        "loading": "Caricamento home",
+        "nextUp": {
+            "label": "Prossimo",
+            "positionMovie": "Prossimo · {phase}, film {index} di {total}",
+            "positionTitle": "Prossimo · {phase}, titolo {index} di {total}",
+            "markWatched": "Segna come visto",
+            "details": "Più info",
+            "detailsLabel": "Più info su {title}"
+        },
+        "releaseDay": {
+            "label": "Oggi al cinema",
+            "tickets": "Compra i biglietti",
+            "continue": "Continua con {title}"
+        },
+        "done": {
+            "title": "Sei in pari",
+            "body": "Hai visto tutto in {mode}.",
+            "action": "Alla timeline"
+        },
+        "countdown": {
+            "label": "Prossimo al cinema",
+            "daysUntil": "giorno all'uscita | giorni all'uscita",
+            "days": "giorno | giorni",
+            "remaining": "{n} titolo da vedere prima di {title} | {n} titoli da vedere prima di {title}",
+            "ready": "Pronto per {title}",
+            "comingSoon": "Presto al cinema",
+            "dateIn": "{date} · tra {n} giorno | {date} · tra {n} giorni"
+        },
+        "phase": {
+            "summary": "{watched} di {total} visti · {all} di {allTotal} in totale",
+            "timeline": "Timeline",
+            "toTimeline": "Alla timeline",
+            "posters": "Titoli in {phase}"
+        },
+        "progress": {
+            "count": "{watched} di {total} visti",
+            "label": "I tuoi progressi"
+        },
+        "after": "Dopo",
+        "guest": {
+            "short": "I tuoi progressi sono salvati solo su questo dispositivo.",
+            "long": "I tuoi progressi sono salvati solo su questo dispositivo. Accedi per vederli su tutti i tuoi dispositivi.",
+            "login": "Accedi"
+        }
+    }
+}

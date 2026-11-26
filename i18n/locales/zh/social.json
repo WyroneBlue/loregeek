@@ -1,0 +1,132 @@
+{
+    "social": {
+        "notifications": {
+            "pageTitle": "通知",
+            "title": "通知",
+            "back": "返回首页",
+            "markAllRead": "全部标为已读",
+            "loading": "正在加载通知",
+            "emptyTitle": "没有新通知",
+            "emptyBody": "新通知会显示在这里，例如新片上映、好友请求和徽章。",
+            "settings": "通知设置",
+            "errorTitle": "通知加载失败",
+            "errorBody": "请检查网络连接后重试。",
+            "retry": "重试",
+            "all": "全部通知",
+            "unread": "未读",
+            "viewRequest": "查看请求",
+            "bellUnread": "通知，{n} 条未读 | 通知，{n} 条未读",
+            "groups": {
+                "today": "今天",
+                "week": "本周",
+                "earlier": "更早"
+            },
+            "time": {
+                "justNow": "刚刚",
+                "minutes": "{n} 分钟前 | {n} 分钟前",
+                "hours": "{n} 小时前 | {n} 小时前",
+                "yesterday": "昨天"
+            },
+            "text": {
+                "newReleaseToday": "《{title}》现已上映",
+                "newReleaseIn": "《{title}》将于 {n} 天后上映 | 《{title}》将于 {n} 天后上映",
+                "newReleaseUnknown": "有新作品上映了",
+                "tickets": "《{title}》开始售票了",
+                "ticketsUnknown": "开始售票了",
+                "badge": "获得徽章：{badge} · +{xp} XP",
+                "badgeUnknown": "获得徽章 · +{xp} XP",
+                "levelUp": "已达到 {level} 级",
+                "levelUpNext": "已达到 {level} 级 · 距 {next} 级还差 {xp} XP",
+                "friendRequest": "{name} 想加你为好友",
+                "friendAccepted": "{name} 接受了你的好友请求",
+                "someone": "某人",
+                "planReminder": "该执行观影计划了：继续向《{title}》进发",
+                "planReminderUnknown": "该执行观影计划了",
+                "quiz": "有新的测验题目"
+            }
+        },
+        "levelUp": {
+            "toast": "{level} 级 · 距 {next} 级还差 {xp} XP"
+        },
+        "friends": {
+            "pageTitle": "好友",
+            "title": "好友",
+            "usernameLabel": "好友的用户名",
+            "usernamePlaceholder": "用户名",
+            "usernamePlaceholderLong": "通过用户名添加好友",
+            "add": "添加",
+            "loading": "正在加载好友",
+            "errorTitle": "好友加载失败",
+            "errorBody": "请检查网络连接后重试。",
+            "retry": "重试",
+            "requests": "请求 · {n}",
+            "yours": "你的好友 · {n}",
+            "sent": "已发送 · {n}",
+            "wantsToAdd": "想加你为好友",
+            "waiting": "等待回应",
+            "accept": "接受",
+            "acceptName": "接受 {name}",
+            "decline": "拒绝",
+            "declineName": "拒绝 {name}",
+            "cancel": "撤回",
+            "cancelName": "撤回发给 {name} 的请求",
+            "removeName": "将 {name} 从好友中移除",
+            "removeTitle": "移除 {name}？",
+            "removeBody": "你们将无法再看到彼此的进度。之后可以重新添加。",
+            "remove": "移除",
+            "keep": "保留",
+            "accepted": "你们现在是好友了",
+            "declined": "已拒绝请求",
+            "cancelled": "已撤回请求",
+            "removed": "已移除好友",
+            "failed": "操作失败，请重试。",
+            "progress": "{watched}/{total}",
+            "progressAria": "{name} 的进度",
+            "meta": "{levelName} · {level} 级 · {gap}",
+            "ahead": "领先你 {n} 部作品 | 领先你 {n} 部作品",
+            "behind": "落后你 {n} 部作品 | 落后你 {n} 部作品",
+            "even": "与你进度相同",
+            "private": "未公开进度",
+            "unknown": "未知用户",
+            "emptyTitle": "还没有好友",
+            "emptyBody": "通过用户名添加好友，或分享你的用户名：{username}",
+            "emptyBodyNoName": "通过用户名添加好友。",
+            "share": "分享我的用户名",
+            "shareText": "在 Loregeek 上加我为好友：{username}",
+            "copied": "用户名已复制",
+            "result": {
+                "empty": "请输入用户名",
+                "sent": "已向 {username} 发送请求",
+                "not_found": "没有人使用 {username}",
+                "self": "这是你自己的用户名",
+                "exists": "你和 {username} 已经是好友，或已有待处理的请求",
+                "error": "操作失败，请重试。"
+            }
+        },
+        "ranking": {
+            "pageTitle": "排行榜",
+            "title": "排行榜",
+            "scopeLabel": "排行榜范围",
+            "friends": "好友",
+            "global": "所有人",
+            "loading": "正在加载排行榜",
+            "error": "排行榜加载失败，请稍后再试。",
+            "you": "你",
+            "level": "{levelName} · {level} 级",
+            "xp": "{xp} XP",
+            "empty": {
+                "friends": "添加好友，比一比 XP。",
+                "global": "“所有人”排行榜上还没有人。"
+            },
+            "note": "只有在“设置 → 隐私”中开启后，你才会出现在“所有人”排行榜中。",
+            "optInTitle": "你不在此榜单中",
+            "optInBody": "“所有人”排行榜只显示主动选择加入的人。开启“在所有人排行榜中显示我”即可加入。",
+            "optInAction": "前往隐私设置"
+        },
+        "community": {
+            "pageTitle": "社区",
+            "title": "社区",
+            "back": "个人资料"
+        }
+    }
+}

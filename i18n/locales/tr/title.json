@@ -1,0 +1,204 @@
+{
+    "titlePage": {
+        "back": "Geri",
+        "backToTimeline": "Zaman çizelgesine dön",
+        "loading": "Yapım yükleniyor",
+        "position": {
+            "movie": "{phase} · film {index}/{total}",
+            "title": "{phase} · yapım {index}/{total}"
+        },
+        "seasons": "{n} sezon | {n} sezon",
+        "season": {
+            "tabs": "Sezonlar",
+            "label": "Sezon {n}",
+            "title": "Sezon {n} · {year}",
+            "episodes": "{n} bölüm | {n} bölüm",
+            "hours": "± {h} saat",
+            "markWatched": "Sezon {n}: izlendi olarak işaretle",
+            "hint": "Her sezon ilerlemende 1 yapım sayılır. Tek tek bölüm işaretlemek henüz mümkün değil."
+        },
+        "actions": {
+            "markWatched": "İzlendi olarak işaretle",
+            "queue": "Sıraya ekle",
+            "queued": "Sırada",
+            "skip": "Atla",
+            "skipped": "Atlandı",
+            "skipHint": "Atla = izlemeyeceksin. O zaman ilerlemene sayılmaz.",
+            "watched": "İzlendi",
+            "watchedOn": "{date} tarihinde",
+            "unwatch": "İzlenmedi olarak işaretle",
+            "next": "Sonraki: {title}"
+        },
+        "toast": {
+            "queued": "{title} sırana eklendi",
+            "unqueued": "{title} sırandan çıkarıldı",
+            "skipped": "{title} atlandı; ilerlemene sayılmaz",
+            "unskipped": "{title} tekrar sayılıyor"
+        },
+        "links": {
+            "label": "İzle ve daha fazlası",
+            "trailer": "Fragman",
+            "watchOn": "{platform} üzerinde izle",
+            "tickets": "Bilet al",
+            "calendar": "Takvime ekle",
+            "newWindow": "(yeni pencerede açılır)"
+        },
+        "recapRow": {
+            "title": "Önceki bölümlerde",
+            "sub": "{min} dakikada yetiş: {titles}",
+            "detailed": "Ayrıntılı · {n} yapım | Ayrıntılı · {n} yapım",
+            "missed": "Sadece kaçırılanlar · {n} yapım | Sadece kaçırılanlar · {n} yapım"
+        },
+        "synopsis": {
+            "heading": "Özet",
+            "coverTitle": "{title} yapımını henüz izlemedin. Özet neler olduğunu ele verebilir.",
+            "coverEarlier": "Daha önceki {n} yapımı henüz izlemedin. Özet onunla ilgili bir şeyler ele verebilir. | Daha önceki {n} yapımı henüz izlemedin. Özet onlarla ilgili bir şeyler ele verebilir.",
+            "hide": "Özeti gizle",
+            "upcoming": "Henüz özet yok. Çıkış tarihine doğru eklenecek.",
+            "none": "Bu yapım için özet yok."
+        },
+        "cast": {
+            "heading": "Oyuncular"
+        },
+        "related": {
+            "heading": "İlgili",
+            "reason": "Aynı karakterler"
+        },
+        "facts": {
+            "label": "Ayrıntılar",
+            "director": "Yönetmen",
+            "setIn": "Geçtiği dönem",
+            "unknown": "Henüz bilinmiyor",
+            "importance": "Hikâyedeki önemi",
+            "mainStory": "Ana hikâye",
+            "everything": "Sadece Her şey modunda",
+            "watch": "İzle",
+            "cinema": "Sinemalarda",
+            "and": "{a} ve {b}"
+        },
+        "retcon": {
+            "title": "Sonradan değişti"
+        },
+        "upcoming": {
+            "inCinemas": "{date} tarihinde sinemalarda",
+            "inDays": "{n} gün sonra | {n} gün sonra",
+            "inCinemasInDays": "{date} tarihinde sinemalarda · {n} gün sonra | {date} tarihinde sinemalarda · {n} gün sonra",
+            "readyTitle": "{date} için hazır mısın?",
+            "readyBody": "{title} yapımını takip etmek için en çok bu yapım yardımcı olur. {watched} tanesini izledin. | {title} yapımını takip etmek için en çok bu {n} yapım yardımcı olur. Şimdiye kadar {watched} tanesini izledin.",
+            "readyDone": "{title} yapımını takip etmeye yardımcı olan {n} yapımın hepsini izledin.",
+            "queue": "Sıraya ekle",
+            "queued": "Sırada"
+        },
+        "error": {
+            "title": "Bu yapım yüklenemedi",
+            "body": "İnternet bağlantını kontrol edip tekrar dene.",
+            "retry": "Tekrar dene",
+            "notFoundTitle": "Yapım bulunamadı",
+            "notFoundBody": "Bu yapım yok ya da taşındı."
+        }
+    },
+    "recap": {
+        "title": "Önceki bölümlerde",
+        "sub": "{title} öncesi bilmen gerekenler · {min} dk okuma",
+        "subEmpty": "{title} öncesi bilmen gerekenler",
+        "levels": "Özet düzeyi",
+        "level": {
+            "for_me": "Bana özel",
+            "detailed": "Ayrıntılı",
+            "missed": "Sadece kaçırılanlar · {n}"
+        },
+        "hint": "Bana özel: izlediğin son yapımlar. Ayrıntılı: bu yapımın üzerine kurulu olduğu her şey. Sadece kaçırılanlar: atladıkların.",
+        "noteForMe": "Sadece izlediğin yapımları içerir.",
+        "noteUnwatched": "Henüz izlemediğin yapımları da içerir.",
+        "noRecap": "Bu yapım için henüz özet yok.",
+        "notWatched": "Henüz izlenmedi",
+        "emptyTitle": {
+            "for_me": "Henüz tazelenecek bir şey yok",
+            "detailed": "Ön bilgi gerekmiyor",
+            "missed": "Kaçırılan bir şey yok"
+        },
+        "empty": {
+            "for_me": "{title} öncesinde özeti olan hiçbir şey henüz izlemedin. Bu yapımın üzerine kurulu olduğu her şey için Ayrıntılı'yı seç.",
+            "detailed": "{title} önceki yapımların üzerine kurulu değil. Hemen başlayabilirsin.",
+            "missed": "{title} için gereken hiçbir şeyi kaçırmadın."
+        },
+        "done": "Tamam"
+    },
+    "trailer": {
+        "label": "{title} fragmanı",
+        "heading": "{title} · {type}",
+        "type": {
+            "Trailer": "Fragman",
+            "Teaser": "Teaser"
+        },
+        "official": "Resmi fragman",
+        "via": "YouTube üzerinden",
+        "play": "Oynat: {name}",
+        "more": "Daha fazla video",
+        "loading": "Fragmanlar yükleniyor",
+        "emptyTitle": "Fragman bulunamadı",
+        "emptyBody": "Bu yapım için henüz fragman yok.",
+        "frameTitle": "YouTube'da {name}"
+    },
+    "tickets": {
+        "title": "{title} biletleri",
+        "from": "{date} tarihinden itibaren sinemalarda",
+        "country": "Sinemaların ülkesi",
+        "note": "Sinemanın web sitesine yönlendirileceksin. {app} kendisi bilet satmaz.",
+        "empty": "Bu ülke için henüz sinema listelenmedi.",
+        "open": "{name}, {host} (yeni pencerede açılır)"
+    },
+    "ratings": {
+        "heading": "Puanın",
+        "firstXp": "+{xp} XP",
+        "average": "Ortalama {avg} · {count} puan | Ortalama {avg} · {count} puan",
+        "none": "Henüz puan yok",
+        "starsLabel": "{title} için puanın",
+        "star": "{n} yıldız | {n} yıldız",
+        "signIn": "Puan vermek için giriş yap",
+        "saveError": "Puanın kaydedilmedi. Tekrar dene."
+    },
+    "reviews": {
+        "watchFirst": "Puan vermek veya inceleme yazmak için izlendi olarak işaretle",
+        "heading": "İncelemeler · {count}",
+        "headingEmpty": "İncelemeler",
+        "write": "İnceleme yaz",
+        "edit": "İncelemeni düzenle",
+        "empty": "Henüz inceleme yok. İlkini sen yaz.",
+        "loadError": "İncelemeler yüklenemedi.",
+        "spoiler": "Sonraki yapımlarla ilgili spoiler içeriyor",
+        "show": "Göster",
+        "showLabel": "{name} incelemesini göster",
+        "showAll": "Tüm incelemeleri göster ({count})",
+        "anonymous": "İzleyici",
+        "more": "{name} incelemesi için daha fazla seçenek",
+        "report": "Bildir",
+        "reported": "Bildirildi",
+        "reportTitle": "Bu inceleme bildirilsin mi?",
+        "reportBody": "Tekrar inceleyeceğiz. Üç bildirimden sonra biz kontrol edene kadar yayından kalkar.",
+        "reportConfirm": "Bildir",
+        "cancel": "İptal",
+        "yours": "İncelemen",
+        "pending": "Hâlâ kontrol ediliyor",
+        "rejected": "Reddedildi",
+        "sheet": {
+            "title": "{title} incelemesi",
+            "starsLabel": "Puanın",
+            "bodyLabel": "İncelemen",
+            "placeholder": "Ne düşündün?",
+            "min": "En az {min} karakter",
+            "count": "{count} / {max}",
+            "spoilerTitle": "Sonraki yapımlarla ilgili spoiler içeriyor",
+            "spoilerBody": "İncelemen, henüz o kadar ilerlememiş kişiler için kapalı gösterilir",
+            "note": "İncelemeler önce kontrol edilir. Bağlantı veya küfür yok.",
+            "post": "Yayınla",
+            "delete": "İncelemeyi sil",
+            "posted": "İncelemen yayında",
+            "held": "İncelemen hâlâ kontrol ediliyor",
+            "rejected": "İncelemen reddedildi. Düzenleyip tekrar dene.",
+            "rateLimited": "Bu saat içinde zaten 3 inceleme yayınladın. Daha sonra tekrar dene.",
+            "error": "Yayınlanamadı. Tekrar dene.",
+            "deleted": "İncelemen silindi"
+        }
+    }
+}

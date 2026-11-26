@@ -1,0 +1,18 @@
+{
+    "nav": {
+        "timeline": "タイムライン",
+        "quiz": "クイズ",
+        "friends": "フレンド",
+        "leaderboard": "ランキング",
+        "profile": "プロフィール",
+        "planet": "惑星",
+        "multiverse": "マルチバース",
+        "home": "ホーム",
+        "explore": "探索",
+        "search": "検索",
+        "notifications": "通知",
+        "primary": "メインナビゲーション",
+        "skipToContent": "本文へスキップ",
+        "homeLink": "{app}、ホーム"
+    }
+}

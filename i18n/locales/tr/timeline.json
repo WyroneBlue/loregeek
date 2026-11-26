@@ -1,0 +1,121 @@
+{
+    "timeline": {
+        "title": "Zaman çizelgesi",
+        "loading": "Zaman çizelgesi yükleniyor",
+        "progress": {
+            "watchedOf": "/ {total} izlendi",
+            "count": "{watched}/{total} izlendi",
+            "remaining": "± {h} saat kaldı",
+            "remainingShort": "± {h} saat kaldı",
+            "loading": "Yükleniyor…",
+            "label": "İlerleme"
+        },
+        "order": {
+            "label": "Sıralama",
+            "release": "Çıkış",
+            "story": "Kronolojik",
+            "storyCaption": "Hikâye sırasına göre. Yıl, olayların geçtiği zamanı gösterir."
+        },
+        "mode": {
+            "label": "Neyi görmek istiyorsun?",
+            "simple": "Temel filmler",
+            "in_depth": "Ana hikâye",
+            "extreme": "Her şey",
+            "hint": "Temel filmler: {simple} yapım. Ana hikâye: önemli dizilerle birlikte {inDepth}. Her şey: S.H.I.E.L.D. ve Netflix dizileri dahil {extreme}."
+        },
+        "filter": {
+            "open": "Filtre",
+            "openCount": "Filtre · {n}",
+            "title": "Filtre",
+            "clear": "Filtreleri temizle",
+            "convention": "Hiçbir şey seçmezsen her şeyi görürsün.",
+            "type": "Tür",
+            "status": "Durum",
+            "saga": "Saga",
+            "apply": "{n} yapımı göster | {n} yapımı göster",
+            "applyNone": "Yapım yok",
+            "active": "Etkin filtreler",
+            "remove": "{label} filtresini kaldır",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "Filmler",
+            "series": "Diziler",
+            "special": "Özel bölümler"
+        },
+        "type": {
+            "movie": "Film",
+            "series": "Dizi",
+            "special": "Özel bölüm"
+        },
+        "statusFilter": {
+            "unwatched": "Henüz izlenmedi",
+            "watched": "İzlendi",
+            "queued": "Sıra"
+        },
+        "saga": {
+            "infinity": "Infinity Saga",
+            "multiverse": "Multiverse Saga",
+            "netflix": "Netflix Saga",
+            "abc": "ABC Saga"
+        },
+        "phase": {
+            "pre1": "Phase 1 öncesi",
+            "p1": "Phase 1",
+            "p2": "Phase 2",
+            "p3": "Phase 3",
+            "pre4": "Phase 4 öncesi",
+            "p4": "Phase 4",
+            "p5": "Phase 5",
+            "p6": "Phase 6",
+            "p1to5": "Phase 1–5",
+            "none": "Diğer"
+        },
+        "phaseCount": "{watched}/{total}",
+        "jump": {
+            "label": "Şuraya git",
+            "count": "{watched}/{total}",
+            "countLabel": "{watched}/{total} izlendi"
+        },
+        "here": {
+            "label": "Buradasın",
+            "labelStory": "Buradasın · izlemediğin ilk yapım"
+        },
+        "row": {
+            "queued": "Sıranda",
+            "skipped": "Atlandı · sayılmaz",
+            "released": "çıkış {year}"
+        },
+        "empty": {
+            "title": "Bu filtrelerle yapım yok",
+            "body": "Tüm filtrelerine uyan bir yapım yok. Daha fazlasını görmek için bir filtreyi kaldır.",
+            "mode": "Bu modda yapım yok."
+        },
+        "guest": {
+            "body": "İlerlemen sadece bu cihazda kayıtlı.",
+            "login": "Giriş yap"
+        },
+        "offline": "Çevrimdışısın. İşaretlerin kaydedilir ve sonra eşitlenir.",
+        "toast": {
+            "watched": "{title} izlendi olarak işaretlendi",
+            "unwatched": "{title} artık izlendi olarak işaretli değil"
+        },
+        "view": {
+            "label": "Görünüm",
+            "list": "Liste",
+            "3d": "3D",
+            "previous": "Önceki: {title}",
+            "next": "Sonraki: {title}",
+            "hereLabel": "Buradasın · {phase}",
+            "hereLabelLong": "Buradasın · {phase}, yapım {n}/{total}",
+            "phaseLabelLong": "{phase}, yapım {n}/{total}",
+            "phases": "Phase'ler",
+            "markWatched": "İzlendi olarak işaretle",
+            "watched": "İzlendi",
+            "open": "Aç",
+            "hint": "Döndürmek için sürükle · yakınlaştırmak için kaydır · bir postere tıkla · önceki ve sonraki için ← →",
+            "hintTouch": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
+            "empty": "3D'de gösterilecek yapım yok. Listeden filtreleri değiştir."
+        }
+    }
+}

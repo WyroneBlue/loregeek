@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "Condividi",
+        "title": "Condividi i tuoi progressi",
+        "share": "Condividi",
+        "download": "Salva immagine",
+        "downloaded": "Immagine salvata",
+        "failed": "Impossibile creare l'immagine. Riprova.",
+        "note": "Mostra solo i titoli che hai già visto, mai cosa viene dopo.",
+        "previewAlt": "Anteprima della tua immagine da condividere",
+        "format": {
+            "label": "Formato immagine",
+            "story": "Storia",
+            "square": "Quadrato"
+        },
+        "hours": "{n} ore",
+        "phase": {
+            "headline": "Ho finito la Fase {n}",
+            "titles": "{n} titolo | {n} titoli",
+            "badge": "badge {name}"
+        },
+        "journey": {
+            "headline": "Ho finito la storia principale",
+            "titles": "{n} titolo | {n} titoli"
+        },
+        "progress": {
+            "headline": "Il mio viaggio nell'MCU",
+            "count": "{watched} di {total} titoli visti"
+        }
+    },
+    "calendar": {
+        "open": "Aggiungi al calendario",
+        "title": "Aggiungi al tuo calendario",
+        "when": "{date} · tutto il giorno",
+        "reminder": "Con un promemoria 1 giorno prima tramite Calendario Apple o il file",
+        "google": "Google Calendar",
+        "apple": "Calendario Apple",
+        "outlook": "Outlook",
+        "file": "File calendario (.ics)",
+        "note": "Il tuo calendario riceve solo il titolo e la data, nessuna trama."
+    },
+    "install": {
+        "title": "Metti {app} nella schermata Home",
+        "body": "Così funziona anche offline",
+        "action": "Installa",
+        "how": "Come?",
+        "stepsTitle": "Aggiungi alla schermata Home",
+        "step1": "Tocca Condividi nella barra di Safari",
+        "step2": "Scegli \"Aggiungi alla schermata Home\"",
+        "step3": "Tocca \"Aggiungi\""
+    }
+}

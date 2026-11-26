@@ -1,0 +1,132 @@
+{
+    "social": {
+        "notifications": {
+            "pageTitle": "Notificaciones",
+            "title": "Notificaciones",
+            "back": "Volver al inicio",
+            "markAllRead": "Marcar todo como leído",
+            "loading": "Cargando notificaciones",
+            "emptyTitle": "Estás al día",
+            "emptyBody": "Aquí aparecerán las nuevas notificaciones, como estrenos, solicitudes de amistad e insignias.",
+            "settings": "Ajustes de notificaciones",
+            "errorTitle": "No se cargaron las notificaciones",
+            "errorBody": "Revisa tu conexión y vuelve a intentarlo.",
+            "retry": "Reintentar",
+            "all": "Todas las notificaciones",
+            "unread": "No leídas",
+            "viewRequest": "Ver solicitud",
+            "bellUnread": "Notificaciones, {n} sin leer | Notificaciones, {n} sin leer",
+            "groups": {
+                "today": "Hoy",
+                "week": "Esta semana",
+                "earlier": "Antes"
+            },
+            "time": {
+                "justNow": "Ahora mismo",
+                "minutes": "Hace {n} min | Hace {n} min",
+                "hours": "Hace {n} hora | Hace {n} horas",
+                "yesterday": "Ayer"
+            },
+            "text": {
+                "newReleaseToday": "{title} ya está disponible",
+                "newReleaseIn": "{title} se estrena en {n} día | {title} se estrena en {n} días",
+                "newReleaseUnknown": "Hay un nuevo título disponible",
+                "tickets": "Ya hay entradas a la venta para {title}",
+                "ticketsUnknown": "Ya hay entradas a la venta",
+                "badge": "Insignia conseguida: {badge} · +{xp} XP",
+                "badgeUnknown": "Insignia conseguida · +{xp} XP",
+                "levelUp": "Has alcanzado el nivel {level}",
+                "levelUpNext": "Has alcanzado el nivel {level} · {xp} XP para el nivel {next}",
+                "friendRequest": "{name} quiere ser tu amigo",
+                "friendAccepted": "{name} ha aceptado tu solicitud de amistad",
+                "someone": "Alguien",
+                "planReminder": "Hora de tu plan de visionado: lo siguiente en el camino hacia {title}",
+                "planReminderUnknown": "Hora de tu plan de visionado",
+                "quiz": "Nuevas preguntas de quiz"
+            }
+        },
+        "levelUp": {
+            "toast": "Nivel {level} · {xp} XP para el nivel {next}"
+        },
+        "friends": {
+            "pageTitle": "Amigos",
+            "title": "Amigos",
+            "usernameLabel": "Nombre de usuario de tu amigo",
+            "usernamePlaceholder": "Nombre de usuario",
+            "usernamePlaceholderLong": "Añade un amigo por su nombre de usuario",
+            "add": "Añadir",
+            "loading": "Cargando amigos",
+            "errorTitle": "No se cargaron tus amigos",
+            "errorBody": "Revisa tu conexión y vuelve a intentarlo.",
+            "retry": "Reintentar",
+            "requests": "Solicitudes · {n}",
+            "yours": "Tus amigos · {n}",
+            "sent": "Enviadas · {n}",
+            "wantsToAdd": "Quiere ser tu amigo",
+            "waiting": "Esperando respuesta",
+            "accept": "Aceptar",
+            "acceptName": "Aceptar a {name}",
+            "decline": "Rechazar",
+            "declineName": "Rechazar a {name}",
+            "cancel": "Cancelar",
+            "cancelName": "Cancelar la solicitud a {name}",
+            "removeName": "Quitar a {name} de tus amigos",
+            "removeTitle": "¿Quitar a {name}?",
+            "removeBody": "El progreso dejará de compartirse entre los dos. Puedes volver a añadir a esta persona más tarde.",
+            "remove": "Quitar",
+            "keep": "Mantener",
+            "accepted": "Solicitud aceptada",
+            "declined": "Solicitud rechazada",
+            "cancelled": "Solicitud cancelada",
+            "removed": "Amigo eliminado",
+            "failed": "No ha funcionado. Inténtalo de nuevo.",
+            "progress": "{watched} de {total}",
+            "progressAria": "Progreso de {name}",
+            "meta": "{levelName} · nivel {level} · {gap}",
+            "ahead": "{n} título por delante de ti | {n} títulos por delante de ti",
+            "behind": "{n} título por detrás de ti | {n} títulos por detrás de ti",
+            "even": "igual que tú",
+            "private": "No comparte su progreso",
+            "unknown": "Usuario desconocido",
+            "emptyTitle": "Aún no tienes amigos",
+            "emptyBody": "Añade a alguien por su nombre de usuario o comparte el tuyo: {username}",
+            "emptyBodyNoName": "Añade a alguien por su nombre de usuario.",
+            "share": "Compartir mi nombre de usuario",
+            "shareText": "Añádeme en Loregeek: {username}",
+            "copied": "Nombre de usuario copiado",
+            "result": {
+                "empty": "Introduce un nombre de usuario",
+                "sent": "Solicitud enviada a {username}",
+                "not_found": "Nadie usa {username}",
+                "self": "Ese es tu propio nombre de usuario",
+                "exists": "Ya eres amigo de {username} o hay una solicitud pendiente",
+                "error": "No ha funcionado. Inténtalo de nuevo."
+            }
+        },
+        "ranking": {
+            "pageTitle": "Clasificación",
+            "title": "Clasificación",
+            "scopeLabel": "Mostrar clasificación de",
+            "friends": "Amigos",
+            "global": "Todos",
+            "loading": "Cargando clasificación",
+            "error": "La clasificación no se ha cargado. Inténtalo más tarde.",
+            "you": "Tú",
+            "level": "{levelName} · nivel {level}",
+            "xp": "{xp} XP",
+            "empty": {
+                "friends": "Añade amigos para comparar tu XP.",
+                "global": "Todavía no hay nadie en la clasificación general."
+            },
+            "note": "Solo apareces en 'Todos' si lo activas en Ajustes → Privacidad.",
+            "optInTitle": "No estás en esta lista",
+            "optInBody": "'Todos' solo muestra a quienes lo han elegido. Activa 'Mostrarme en la clasificación general' para unirte.",
+            "optInAction": "Ir a ajustes de privacidad"
+        },
+        "community": {
+            "pageTitle": "Comunidad",
+            "title": "Comunidad",
+            "back": "Perfil"
+        }
+    }
+}

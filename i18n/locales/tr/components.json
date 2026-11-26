@@ -1,0 +1,46 @@
+{
+    "components": {
+        "button": {
+            "loading": "Yükleniyor"
+        },
+        "statusCheck": {
+            "open": "Henüz izlenmedi",
+            "watched": "İzlendi",
+            "queued": "Sırada",
+            "skipped": "Atlandı",
+            "label": "{title}: {status}"
+        },
+        "input": {
+            "showPassword": "Şifreyi göster",
+            "hidePassword": "Şifreyi gizle"
+        },
+        "search": {
+            "label": "Ara",
+            "placeholder": "Bir yapım ara"
+        },
+        "spoiler": {
+            "title": "Özet gizli",
+            "reveal": "Yine de göster"
+        },
+        "progress": {
+            "valueText": "{max} içinden {value}"
+        },
+        "badge": {
+            "earned": "Kazanıldı",
+            "locked": "Kilitli"
+        },
+        "logo": {
+            "label": "{app} logosu"
+        },
+        "starRating": {
+            "star": "5 üzerinden {n} yıldız"
+        },
+        "toast": {
+            "region": "Bildirimler"
+        },
+        "stars": {
+            "value": "5 üzerinden {n} yıldız",
+            "option": "{n} yıldız | {n} yıldız"
+        }
+    }
+}

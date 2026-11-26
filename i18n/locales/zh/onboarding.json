@@ -1,0 +1,65 @@
+{
+    "onboarding": {
+        "pageTitle": "开始使用",
+        "stepOf": "第 {step} 步，共 {total} 步",
+        "skip": "跳过",
+        "next": "下一步",
+        "back": "返回",
+        "recommended": "推荐",
+        "welcome": {
+            "title": "按正确顺序观看 MCU",
+            "body": "勾选你看过的作品，立刻知道下一部该看什么，还没看的内容不会被剧透。",
+            "start": "开始",
+            "hasAccount": "我已有账户"
+        },
+        "mode": {
+            "title": "你想看多少？",
+            "body": "之后随时可以更改。",
+            "label": "你想看多少？",
+            "meta": "{n} 部作品 · {hours} 小时 | {n} 部作品 · {hours} 小时",
+            "simple": {
+                "name": "核心电影",
+                "desc": "只看讲述主线大故事的电影。"
+            },
+            "in_depth": {
+                "name": "主线故事",
+                "desc": "电影，加上重要的剧集。"
+            },
+            "extreme": {
+                "name": "全部作品",
+                "desc": "还包括《Agents of S.H.I.E.L.D.》以及《Daredevil》等 Netflix 剧集。"
+            }
+        },
+        "watched": {
+            "title": "你已经看过哪些？",
+            "bodyTouch": "点按所有你看过的作品，之后随时可以更改。",
+            "bodyPointer": "点击所有你看过的作品，之后随时可以更改。",
+            "phases": "Phase",
+            "count": "已选 {picked}/{total}",
+            "selectAll": "勾选 {phase} 的全部作品",
+            "clearAll": "取消勾选 {phase} 的全部作品",
+            "titles": "{phase} 中的作品",
+            "saved": "尚未选择任何作品 | 已选 {n} 部 · 已保存在此设备上 | 已选 {n} 部 · 已保存在此设备上"
+        },
+        "spoilers": {
+            "title": "你如何对待剧透？",
+            "label": "你如何对待剧透？",
+            "hide": {
+                "name": "隐藏我没看过的",
+                "desc": "未观看作品的简介会保持折叠，直到你主动打开。"
+            },
+            "show": {
+                "name": "全部显示",
+                "desc": "所有地方都显示完整简介。"
+            },
+            "androidNote": "在 Android 上，你还可以用 SpoilerGuard 屏蔽其他应用中的剧透。请在手机上的应用里进行设置。"
+        },
+        "account": {
+            "title": "保存你的进度",
+            "body": "注册免费账户，你的片单就能在所有设备上同步。",
+            "bodyPicks": "注册免费账户，你的片单就能在所有设备上同步。我们会保留你已选的作品。 | 注册免费账户，你的片单就能在所有设备上同步。我们会保留你已选的 {n} 部作品。",
+            "later": "以后再说",
+            "laterNote": "你的选择将保存在此设备上。"
+        }
+    }
+}

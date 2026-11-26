@@ -1,0 +1,423 @@
+{
+    "profile": {
+        "pageTitle": "个人资料",
+        "title": "个人资料",
+        "settings": "设置",
+        "edit": "编辑个人资料",
+        "editShort": "编辑",
+        "watchingSince": "{date} 开始观看",
+        "guestName": "访客",
+        "guestBody": "你的进度仅保存在此设备上。创建账户即可随处同步。",
+        "guestAction": "创建账户",
+        "level": "{level} 级",
+        "xp": "{xp} XP",
+        "xpToNext": "距 {level} 级还差 {xp} XP。看一部电影得 {movie} XP，一部剧集得 {series} XP。",
+        "levelProgress": "{level} 级",
+        "stats": {
+            "watched": "已看作品",
+            "hours": "观看小时数",
+            "remaining": "剩余"
+        },
+        "perPhase": "按 Phase",
+        "phase": "Phase {n}",
+        "phaseShort": "P{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "Phase {n}：{watched}/{total}",
+        "collection": "你的收藏",
+        "countOf": "{count}/{total}",
+        "showAll": "显示全部 {total} 部",
+        "showLess": "收起",
+        "collectionNote": "你看过的每部作品都会在这里亮起。",
+        "posterWatched": "《{title}》，已观看",
+        "posterOpen": "《{title}》，尚未观看",
+        "badges": "徽章",
+        "community": "社区",
+        "communityMeta": "好友和排行榜",
+        "friends": "好友",
+        "friendsMeta": "你的好友和请求",
+        "ranking": "排行榜",
+        "rankingMeta": "你在好友中的排名",
+        "recent": "最近观看",
+        "recentEmpty": "还没有看过任何作品。在时间线上勾选一部作品吧。",
+        "watched": "已观看",
+        "journey": "你看完了主线故事",
+        "journeyMeta": "查看你的总览",
+        "levelNames": {
+            "Recruit": "新兵",
+            "Agent": "特工",
+            "Avenger": "复仇者",
+            "Guardian": "守护者",
+            "Eternal": "永恒族"
+        },
+        "allBadges": "全部 {total} 枚徽章",
+        "friendsCount": "{n} 位好友 | {n} 位好友",
+        "requestsCount": "{n} 个请求 | {n} 个请求",
+        "rankingPlace": "在好友中排名 #{rank}，共 {total} 人"
+    },
+    "profileEdit": {
+        "pageTitle": "编辑个人资料",
+        "title": "编辑个人资料",
+        "close": "关闭",
+        "avatarHint": "从整条时间线中挑选一张海报。你的好友可以看到你的头像。",
+        "avatarLegend": "头像",
+        "avatarCurrent": "你的头像",
+        "posterOption": "《{title}》海报",
+        "morePosters": "更多海报",
+        "displayName": "显示名称",
+        "save": "保存",
+        "cancel": "取消",
+        "saved": "个人资料已保存",
+        "saveFailed": "保存失败，请重试。"
+    },
+    "settings": {
+        "snap": "吸附",
+        "free": "自由",
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "pageTitle": "设置",
+        "title": "设置",
+        "back": "返回个人资料",
+        "sections": {
+            "spoilers": "剧透",
+            "notifications": "通知",
+            "display": "显示",
+            "about": "关于",
+            "privacy": "隐私",
+            "account": "账户"
+        },
+        "hideSummaries": "隐藏简介",
+        "hideSummariesMeta": "针对你还没看的作品",
+        "androidOnly": "在其他应用中屏蔽剧透仅支持 Android。请在手机上的应用里进行设置。",
+        "language": "语言",
+        "languageChange": "更改语言，当前为{language}",
+        "reducedMotion": "减弱动态效果",
+        "reducedMotionMeta": "关闭动画",
+        "hiddenExtras": "隐藏彩蛋",
+        "hiddenExtrasMeta": "无限宝石、观察者和 Stan Lee",
+        "version": "版本",
+        "tmdbNotice": "本产品使用 TMDB API，但未经 TMDB 认可或认证。",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database (TMDB)，在新窗口中打开",
+        "terms": "服务条款",
+        "privacyPolicy": "隐私政策",
+        "rankingPublic": "在所有人排行榜中显示我",
+        "rankingPublicMeta": "否则只有你的好友能看到你的排名",
+        "shareProgress": "好友可以看到我的进度",
+        "shareProgressMeta": "你看过多少部作品以及你的排名",
+        "privacySaveFailed": "保存失败，请重试。",
+        "email": "邮箱",
+        "download": "下载你的数据",
+        "downloadMeta": "账户、进度、影评和设置 (JSON)",
+        "signOut": "退出登录",
+        "signedOut": "你已退出登录",
+        "deleteAccount": "删除账户",
+        "deleteAccountMeta": "清除你的账户和所有进度",
+        "signIn": "登录",
+        "signInMeta": "在所有设备上同步你的进度",
+        "notifications": "通知",
+        "notificationsMeta": "新片上映、好友、提醒",
+        "signOutConfirm": {
+            "title": "退出登录？",
+            "unsaved": "你有 {n} 项更改尚未保存 | 你有 {n} 项更改尚未保存",
+            "body": "这些更改仅保存在此设备上，退出登录后将会丢失。请先联网以保留它们。",
+            "cancel": "保持登录",
+            "confirm": "仍然退出"
+        }
+    },
+    "language": {
+        "title": "语言",
+        "selected": "已选择",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "阿拉伯语 · 从右到左",
+            "zh": "简体中文",
+            "ja": "日语"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "下载你的数据",
+            "title": "你的数据",
+            "intro": "你将获得一个文件 (JSON)，包含 Loregeek 存储的所有关于你的信息：",
+            "itemAccount": "账户：邮箱、用户名、设置",
+            "itemProgress": "进度：已观看、待观看、已跳过，含日期",
+            "itemActivity": "影评、评分、测验得分、徽章和 XP",
+            "itemFriends": "好友和请求",
+            "download": "下载 (JSON)",
+            "note": "手机防剧透的数据保存在 SpoilerGuard 中，不包含在内。",
+            "done": "你的数据已下载",
+            "failed": "下载失败，请重试。"
+        },
+        "delete": {
+            "pageTitle": "删除账户",
+            "title": "删除账户？",
+            "intro": "此操作将永久清除：",
+            "itemAccount": "你的账户（{email}）",
+            "itemAccountNoEmail": "你的账户",
+            "itemProgress": "你的进度、待看列表和已跳过的作品",
+            "itemSocial": "你的影评、评分、测验答案、徽章、XP、好友和观影计划",
+            "itemSettings": "你的设置",
+            "irreversible": "此操作无法撤销。",
+            "confirmUsername": "输入你的用户名 {name} 以确认",
+            "confirmEmail": "输入你的邮箱地址以确认",
+            "mismatch": "输入不匹配",
+            "confirm": "是的，删除我的账户",
+            "cancel": "取消",
+            "failed": "无法删除你的账户，请重试。",
+            "deleted": "你的账户已删除"
+        }
+    },
+    "journey": {
+        "pageTitle": "主线故事已看完",
+        "title": "你看完了主线故事",
+        "body": "{count} 部作品，约 {hours} 小时。你可以继续看 S.H.I.E.L.D. 和 Netflix 剧集，或者为即将上映的作品做好准备。",
+        "continue": "继续观看全部作品 · {count} 部",
+        "timeline": "前往时间线",
+        "upcoming": "查看即将上映"
+    },
+    "badgeNames": {
+        "caps_shield": "美国队长的盾牌",
+        "mjolnir": "雷神之锤",
+        "eye_of_agamotto": "阿戈摩托之眼",
+        "web_shooters": "蛛丝发射器",
+        "heart_shaped_herb": "心形草",
+        "pym_particles": "皮姆粒子",
+        "ten_rings": "十环",
+        "darkhold": "暗黑魔典",
+        "tesseract": "宇宙魔方",
+        "infinity_gauntlet": "无限手套",
+        "first_watch": "第一部作品",
+        "watcher_found": "观察者",
+        "half_way": "半程",
+        "infinity_saga": "无限传奇",
+        "multiverse": "多元宇宙",
+        "lore_master": "设定大师",
+        "completionist": "主线完成"
+    },
+    "legal": {
+        "concept": "草案",
+        "conceptNote": "此文本为草案，尚未获批，内容仍可能变更。",
+        "back": "返回",
+        "contactPlaceholder": "[联系邮箱]",
+        "terms": {
+            "pageTitle": "服务条款",
+            "title": "服务条款",
+            "intro": "感谢使用 Loregeek。以下是相关使用条款。",
+            "sections": {
+                "about": {
+                    "title": "关于 Loregeek",
+                    "body": "Loregeek 帮助你按合理的顺序观看漫威电影宇宙（Marvel Cinematic Universe）的电影和剧集，且不受剧透困扰。Loregeek 是一个独立的粉丝项目，与 Marvel、Disney 或 TMDB 均无关联。"
+                },
+                "account": {
+                    "title": "你的账户",
+                    "body": "你无需账户即可使用 Loregeek，此时你的进度仅保存在此设备上。拥有账户后，你的进度会保存在线上。请妥善保管密码，并选择不会伤害或冒充他人的用户名。"
+                },
+                "conduct": {
+                    "title": "影评与行为规范",
+                    "body": "影评在公开显示前会经过审核。请勿发布冒犯性、歧视性或违法的内容。对于不遵守这些规则的影评和账户，我们可能会拒绝或删除影评，并封禁账户。"
+                },
+                "thirdParty": {
+                    "title": "第三方内容",
+                    "body": "作品信息和图片来自 TMDB。本产品使用 TMDB API，但未经 TMDB 认可或认证。名称、商标和图片归其各自所有者所有。"
+                },
+                "availability": {
+                    "title": "可用性",
+                    "body": "我们会尽力而为，但无法保证 Loregeek 始终可用、没有错误或永久存在。上映日期和观看顺序可能会变化。"
+                },
+                "deletion": {
+                    "title": "删除你的账户",
+                    "body": "你可以随时在“设置 > 删除账户”中自行删除账户。这将清除你的账户及所有关联数据，且无法撤销。"
+                },
+                "changes": {
+                    "title": "条款变更",
+                    "body": "如果这些条款发生变更，我们会在应用内通知你。此后若你继续使用 Loregeek，即适用新条款。"
+                },
+                "contact": {
+                    "title": "联系我们",
+                    "body": "对这些条款有疑问？请发送邮件至 {email}。"
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "隐私政策",
+            "title": "隐私",
+            "intro": "Loregeek 尽可能少地存储数据。以下说明我们存储什么、为什么存储，以及你可以自行做些什么。",
+            "sections": {
+                "account": {
+                    "title": "拥有账户时",
+                    "body": "你的邮箱地址、用户名、显示名称、你选作头像的海报，以及你的设置（观看顺序、剧透过滤和隐私选项）。"
+                },
+                "progress": {
+                    "title": "你的进度",
+                    "body": "你观看、加入待看或跳过了哪些作品，以及相应日期。还包括你的评分和影评、测验答案和得分、徽章和 XP、已读回顾、已发现的彩蛋、观影计划、好友和请求、通知以及通知偏好。"
+                },
+                "device": {
+                    "title": "在你的设备上",
+                    "body": "没有账户时，我们只会把你的进度和设置（语言、观看顺序、剧透过滤、减弱动态效果）保存在浏览器或应用的本地存储中。这些数据绝不会离开你的设备。登录后，我们会将你的进度转移到你的账户中。"
+                },
+                "purpose": {
+                    "title": "用途",
+                    "body": "仅用于让 Loregeek 正常运行：显示你的进度、隐藏剧透、记录徽章和排名。我们不展示广告，也不出售数据。"
+                },
+                "visibility": {
+                    "title": "谁能看到什么",
+                    "body": "你的邮箱地址不会公开。好友可以看到你的用户名和头像；如果你开启相应选项，他们还能看到你的进度。只有你自己开启后，才会出现在所有人排行榜中。通过审核的影评会连同你的显示名称公开显示。"
+                },
+                "services": {
+                    "title": "我们使用的服务",
+                    "body": "Supabase 用于登录和存储。TMDB 用于作品信息和图片：你的设备会直接从 TMDB 加载这些图片。新影评在显示前会由 AI 服务（Anthropic）自动审核。"
+                },
+                "export": {
+                    "title": "下载你的数据",
+                    "body": "在“设置 > 下载你的数据”中，你可以获得一个文件 (JSON)，包含 Loregeek 存储的所有关于你的信息。"
+                },
+                "deletion": {
+                    "title": "删除你的账户",
+                    "body": "在“设置 > 删除账户”中，你可以清除你的账户及所有关联数据。Loregeek 在此设备上存储的数据也会一并清除。此操作无法撤销。"
+                },
+                "retention": {
+                    "title": "保存期限",
+                    "body": "只要你的账户存在，我们就会保存你的数据。删除后，数据会立即清除。"
+                },
+                "contact": {
+                    "title": "联系方式与你的权利",
+                    "body": "你可以查看、更正或删除你的数据。有疑问或请求？请发送邮件至 {email}。"
+                }
+            }
+        }
+    },
+    "badges": {
+        "pageTitle": "徽章",
+        "title": "徽章 · {count}/{total}",
+        "back": "返回个人资料",
+        "intro": "每枚徽章价值 {xp} XP。看完相关作品即可获得物品徽章。",
+        "groups": {
+            "artifact": "物品 · {count}/{total}",
+            "milestone": "里程碑 · {count}/{total}"
+        },
+        "open": "{name}，{status}",
+        "earned": "已获得",
+        "earnedOn": "{date} 获得",
+        "locked": "未解锁",
+        "xp": "+{xp} XP",
+        "progress": "{done}/{total}",
+        "progressNamed": {
+            "caps_shield": "{done}/{total} · Phase 1",
+            "mjolnir": "{done}/{total} Thor"
+        },
+        "progressUniverses": "其他宇宙 {done}/{total}",
+        "progressRecaps": "回顾 {done}/{total}",
+        "progressWatched": "已观看 {done}/{total}",
+        "progressAria": "{name}的进度",
+        "found": "已发现",
+        "notFound": "尚未发现",
+        "watchedList": "已观看：{titles}",
+        "next": "下一部：《{title}》",
+        "guestBody": "登录即可保留你的徽章。访客只能查看进度。",
+        "guestAction": "创建账户",
+        "celebrate": {
+            "meta": "获得徽章 · +{xp} XP",
+            "continue": "继续观看",
+            "all": "全部徽章",
+            "share": "分享"
+        },
+        "howTo": {
+            "caps_shield": "看完 Phase 1 的全部 6 部作品。",
+            "mjolnir": "看完全部 4 部 Thor 电影。",
+            "eye_of_agamotto": "看完两部 Doctor Strange 电影。",
+            "web_shooters": "看完 MCU 的 4 部 Spider-Man 电影。",
+            "heart_shaped_herb": "看完两部 Black Panther 电影。",
+            "pym_particles": "看完全部 3 部 Ant-Man 电影。",
+            "ten_rings": "看完《Shang-Chi and the Legend of the Ten Rings》。",
+            "darkhold": "看完这本书出现过的 2 部作品。",
+            "tesseract": "看完宇宙魔方发挥作用的 3 部作品。",
+            "infinity_gauntlet": "看完无限手套发挥作用的 2 部电影。",
+            "first_watch": "将你的第一部作品标记为已观看。",
+            "watcher_found": "有人在注视着。在时间线上留心观察。",
+            "half_way": "看完主线故事 61 部作品中的 31 部。",
+            "infinity_saga": "看完无限传奇的全部 24 部作品。",
+            "multiverse": "看完来自地球-616 之外 3 个宇宙的作品。",
+            "lore_master": "读完全部 20 篇回顾。",
+            "completionist": "看完主线故事的全部 61 部作品。"
+        },
+        "done": {
+            "caps_shield": "你看完了 Phase 1 的全部 6 部作品。",
+            "mjolnir": "你看完了全部 4 部 Thor 电影。",
+            "eye_of_agamotto": "你看完了两部 Doctor Strange 电影。",
+            "web_shooters": "你看完了 MCU 的 4 部 Spider-Man 电影。",
+            "heart_shaped_herb": "你看完了两部 Black Panther 电影。",
+            "pym_particles": "你看完了全部 3 部 Ant-Man 电影。",
+            "ten_rings": "你看完了《Shang-Chi and the Legend of the Ten Rings》。",
+            "darkhold": "你看完了这本书出现过的两部作品。",
+            "tesseract": "你看完了宇宙魔方发挥作用的 3 部作品。",
+            "infinity_gauntlet": "你看完了无限手套发挥作用的两部电影。",
+            "first_watch": "你将第一部作品标记为已观看。",
+            "watcher_found": "你注意到了那位注视者。",
+            "half_way": "你看完了主线故事 61 部作品中的 31 部。",
+            "infinity_saga": "你看完了无限传奇的全部 24 部作品。",
+            "multiverse": "你看完了来自地球-616 之外 3 个宇宙的作品。",
+            "lore_master": "你读完了全部 20 篇回顾。",
+            "completionist": "你看完了主线故事的全部 61 部作品。"
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "通知设置",
+        "title": "通知",
+        "back": "返回设置",
+        "loading": "正在加载通知设置",
+        "errorTitle": "设置加载失败",
+        "errorBody": "请检查网络连接后重试。",
+        "retry": "重试",
+        "saveFailed": "保存失败，请重试。",
+        "sections": {
+            "push": "推送通知",
+            "topics": "通知内容",
+            "quiet": "免打扰"
+        },
+        "push": "此设备上的通知",
+        "pushMeta": "你也可以在手机设置中关闭通知",
+        "pushNote": "目前通知会显示在应用内，推送到手机的功能将稍后推出。",
+        "types": {
+            "new_release": {
+                "title": "新片上映",
+                "meta": "即将上映的作品"
+            },
+            "ticket_available": {
+                "title": "开始售票",
+                "meta": "针对你待看列表中的电影"
+            },
+            "friend": {
+                "title": "好友请求"
+            },
+            "badge_level": {
+                "title": "徽章和等级"
+            },
+            "plan_reminder": {
+                "title": "观影计划提醒",
+                "meta": "在你计划中的日子"
+            },
+            "quiz": {
+                "title": "新的测验题目"
+            }
+        },
+        "quiet": "免打扰时段",
+        "quietMeta": "此时段内不发送通知",
+        "quietRange": "{from}–{until}",
+        "quietNone": "关闭",
+        "quietFrom": "开始",
+        "quietUntil": "结束",
+        "quietSave": "保存",
+        "quietOff": "关闭"
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "onboarding": {
+        "pageTitle": "Primeiros passos",
+        "stepOf": "Passo {step} de {total}",
+        "skip": "Pular",
+        "next": "Próximo",
+        "back": "Voltar",
+        "recommended": "Recomendado",
+        "welcome": {
+            "title": "Assista ao MCU na ordem certa",
+            "body": "Marque o que você já viu, saiba na hora o que assistir depois e não leia nada sobre o que ainda falta ver.",
+            "start": "Começar",
+            "hasAccount": "Já tenho uma conta"
+        },
+        "mode": {
+            "title": "Quanto você quer assistir?",
+            "body": "Você pode mudar isso depois quando quiser.",
+            "label": "Quanto você quer assistir?",
+            "meta": "{n} título · {hours} horas | {n} títulos · {hours} horas",
+            "simple": {
+                "name": "Filmes essenciais",
+                "desc": "Só os filmes que contam a grande história."
+            },
+            "in_depth": {
+                "name": "História principal",
+                "desc": "Os filmes e as séries que importam."
+            },
+            "extreme": {
+                "name": "Tudo",
+                "desc": "Inclui Agents of S.H.I.E.L.D. e as séries da Netflix, como Daredevil."
+            }
+        },
+        "watched": {
+            "title": "O que você já viu?",
+            "bodyTouch": "Toque em tudo o que você já viu. Dá para mudar depois quando quiser.",
+            "bodyPointer": "Clique em tudo o que você já viu. Dá para mudar depois quando quiser.",
+            "phases": "Fase",
+            "count": "{picked} de {total} escolhidos",
+            "selectAll": "Marcar tudo da {phase}",
+            "clearAll": "Desmarcar tudo da {phase}",
+            "titles": "Títulos da {phase}",
+            "saved": "Nada escolhido ainda | {n} escolhido · salvo neste aparelho | {n} escolhidos · salvos neste aparelho"
+        },
+        "spoilers": {
+            "title": "Como você lida com spoilers?",
+            "label": "Como você lida com spoilers?",
+            "hide": {
+                "name": "Ocultar o que eu não vi",
+                "desc": "Os resumos dos títulos que você ainda não viu ficam fechados até você abrir."
+            },
+            "show": {
+                "name": "Mostrar tudo",
+                "desc": "Você vê o resumo completo em todo lugar."
+            },
+            "androidNote": "No Android, você também pode bloquear spoilers em outros apps com o SpoilerGuard. Isso é configurado no app do seu celular."
+        },
+        "account": {
+            "title": "Salve seu progresso",
+            "body": "Com uma conta grátis, sua lista fica em todos os seus aparelhos.",
+            "bodyPicks": "Com uma conta grátis, sua lista fica em todos os seus aparelhos. Levamos junto o título que você escolheu. | Com uma conta grátis, sua lista fica em todos os seus aparelhos. Levamos junto os {n} títulos que você escolheu.",
+            "later": "Depois",
+            "laterNote": "Suas escolhas continuam salvas neste aparelho."
+        }
+    }
+}

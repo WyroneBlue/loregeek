@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "Plano de maratona",
+        "title": "Plano de maratona",
+        "titleWithTarget": "Plano de maratona · {title}",
+        "back": "Voltar",
+        "goal": "Meta",
+        "goalMeta": "{n} título · {hours} horas | {n} títulos · {hours} horas",
+        "intro": "{title} se baseia em {n} título que você ainda não assistiu. | {title} se baseia em {n} títulos que você ainda não assistiu.",
+        "introNone": "Você já assistiu a tudo em que {title} se baseia.",
+        "scope": {
+            "label": "Quais títulos",
+            "all": "Tudo o que é preciso · {n}",
+            "direct": "Só os diretos · {n}"
+        },
+        "list": {
+            "label": "Títulos do seu plano de maratona, em ordem",
+            "goal": "Meta: {title}"
+        },
+        "pace": {
+            "title": "Ritmo",
+            "perWeek": "{n} por semana",
+            "less": "Menos por semana",
+            "more": "Mais por semana",
+            "finish": "Pronto em {date}"
+        },
+        "reminder": {
+            "title": "Me lembrar",
+            "summary": "{days} às {time}",
+            "off": "Sem lembretes",
+            "toggle": "Me lembrar",
+            "days": "Dias",
+            "time": "Horário",
+            "noDays": "Escolha pelo menos um dia."
+        },
+        "start": "Começar plano de maratona",
+        "make": "Criar um plano de maratona · {n} título | Criar um plano de maratona · {n} títulos",
+        "replaces": "Isto substitui seu plano de maratona para {title}.",
+        "started": "Plano de maratona para {title} iniciado",
+        "stopped": "Plano de maratona para {title} encerrado",
+        "stop": "Encerrar",
+        "stopLabel": "Encerrar o plano de maratona para {title}",
+        "notFound": {
+            "title": "Não dá para criar um plano de maratona",
+            "body": "Este título não existe ou não tem nada que você precise assistir antes.",
+            "action": "Ir para a linha do tempo"
+        },
+        "card": {
+            "title": "Plano de maratona · {title}",
+            "finish": "{title} em {date}",
+            "week": "Esta semana",
+            "today": "{day}: planejado para hoje",
+            "planned": "{day}: planejado",
+            "past": "{day}: estava planejado",
+            "none": "{day}: nada planejado"
+        },
+        "hero": "A seguir · Plano de maratona {title}, {index} de {total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "Começar por {title}",
+            "sub": "Se baseia em {n} título que você ainda não assistiu | Se baseia em {n} títulos que você ainda não assistiu"
+        },
+        "sheet": {
+            "title": "Começar por aqui?",
+            "meta": "{title} · {phase}",
+            "body": "{title} se baseia em {n} título que você ainda não assistiu. Um plano de maratona ajuda você a se atualizar no seu ritmo. | {title} se baseia em {n} títulos que você ainda não assistiu. Um plano de maratona ajuda você a se atualizar no seu ritmo.",
+            "direct": "Ir direto",
+            "notRecommended": "(não recomendado)"
+        },
+        "confirm": {
+            "title": "Ir direto?",
+            "body": "{title} se baseia em {n} título que você ainda não assistiu. Dá para acompanhar, mas você vai perder um pouco de contexto. | {title} se baseia em {n} títulos que você ainda não assistiu. Dá para acompanhar, mas você vai perder um pouco de contexto.",
+            "what": "O que acontece",
+            "here": "“Você está aqui” passa para {title}",
+            "open": "Esse título continua em aberto na sua lista; não conta como pulado | Os {n} títulos continuam em aberto na sua lista; não contam como pulados",
+            "recap": "A recapitulação de {title} abre em “Só o que perdi”",
+            "plan": "Criar um plano de maratona em vez disso",
+            "jump": "Sim, ir direto"
+        },
+        "done": "Você começa por {title}"
+    }
+}

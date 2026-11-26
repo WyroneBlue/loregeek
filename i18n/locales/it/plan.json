@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "Piano di visione",
+        "title": "Piano di visione",
+        "titleWithTarget": "Piano di visione · {title}",
+        "back": "Indietro",
+        "goal": "Obiettivo",
+        "goalMeta": "{n} titolo · {hours} ore | {n} titoli · {hours} ore",
+        "intro": "{title} si basa su {n} titolo che non hai ancora visto. | {title} si basa su {n} titoli che non hai ancora visto.",
+        "introNone": "Hai visto tutto ciò su cui si basa {title}.",
+        "scope": {
+            "label": "Quali titoli",
+            "all": "Tutto il necessario · {n}",
+            "direct": "Solo quelli diretti · {n}"
+        },
+        "list": {
+            "label": "Titoli nel tuo piano di visione, in ordine",
+            "goal": "Obiettivo: {title}"
+        },
+        "pace": {
+            "title": "Ritmo",
+            "perWeek": "{n} a settimana",
+            "less": "Meno a settimana",
+            "more": "Di più a settimana",
+            "finish": "Finito il {date}"
+        },
+        "reminder": {
+            "title": "Ricordamelo",
+            "summary": "{days} alle {time}",
+            "off": "Nessun promemoria",
+            "toggle": "Ricordamelo",
+            "days": "Giorni",
+            "time": "Ora",
+            "noDays": "Scegli almeno un giorno."
+        },
+        "start": "Avvia piano di visione",
+        "make": "Crea un piano di visione · {n} titolo | Crea un piano di visione · {n} titoli",
+        "replaces": "Questo sostituisce il tuo piano di visione per {title}.",
+        "started": "Piano di visione per {title} avviato",
+        "stopped": "Piano di visione per {title} interrotto",
+        "stop": "Interrompi",
+        "stopLabel": "Interrompi il piano di visione per {title}",
+        "notFound": {
+            "title": "Nessun piano di visione possibile",
+            "body": "Questo titolo non esiste o non c'è niente da guardare prima.",
+            "action": "Vai alla timeline"
+        },
+        "card": {
+            "title": "Piano di visione · {title}",
+            "finish": "{title} il {date}",
+            "week": "Questa settimana",
+            "today": "{day}: previsto per oggi",
+            "planned": "{day}: previsto",
+            "past": "{day}: era previsto",
+            "none": "{day}: niente in programma"
+        },
+        "hero": "Prossimo · Piano di visione {title}, {index} di {total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "Inizia da {title}",
+            "sub": "Si basa su {n} titolo che non hai ancora visto | Si basa su {n} titoli che non hai ancora visto"
+        },
+        "sheet": {
+            "title": "Iniziare da qui?",
+            "meta": "{title} · {phase}",
+            "body": "{title} si basa su {n} titolo che non hai ancora visto. Un piano di visione ti aiuta a recuperare con calma. | {title} si basa su {n} titoli che non hai ancora visto. Un piano di visione ti aiuta a recuperare con calma.",
+            "direct": "Inizia subito",
+            "notRecommended": "(sconsigliato)"
+        },
+        "confirm": {
+            "title": "Iniziare subito?",
+            "body": "{title} si basa su {n} titolo che non hai ancora visto. Puoi seguirlo lo stesso, ma ti perderai un po' di contesto. | {title} si basa su {n} titoli che non hai ancora visto. Puoi seguirlo lo stesso, ma ti perderai un po' di contesto.",
+            "what": "Cosa succede",
+            "here": "“Sei qui” si sposta su {title}",
+            "open": "Quel titolo resta aperto nella tua lista; non conta come saltato | I {n} titoli restano aperti nella tua lista; non contano come saltati",
+            "recap": "Il riepilogo di {title} si apre su “Solo quelli persi”",
+            "plan": "Crea invece un piano di visione",
+            "jump": "Sì, inizia subito"
+        },
+        "done": "Inizi da {title}"
+    }
+}

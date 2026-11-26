@@ -1,0 +1,423 @@
+{
+    "profile": {
+        "pageTitle": "Profilo",
+        "title": "Profilo",
+        "settings": "Impostazioni",
+        "edit": "Modifica profilo",
+        "editShort": "Modifica",
+        "watchingSince": "Guarda dal {date}",
+        "guestName": "Ospite",
+        "guestBody": "I tuoi progressi sono solo su questo dispositivo. Crea un account per averli ovunque.",
+        "guestAction": "Crea account",
+        "level": "livello {level}",
+        "xp": "{xp} XP",
+        "xpToNext": "{xp} XP al livello {level}. Un film vale {movie} XP, una serie {series}.",
+        "levelProgress": "Livello {level}",
+        "stats": {
+            "watched": "titoli visti",
+            "hours": "ore guardate",
+            "remaining": "ancora da vedere"
+        },
+        "perPhase": "Per fase",
+        "phase": "Fase {n}",
+        "phaseShort": "F{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "Fase {n}: {watched} di {total}",
+        "collection": "La tua collezione",
+        "countOf": "{count} di {total}",
+        "showAll": "Mostra tutti e {total}",
+        "showLess": "Mostra meno",
+        "collectionNote": "Ogni titolo che guardi si illumina qui.",
+        "posterWatched": "{title}, visto",
+        "posterOpen": "{title}, non ancora visto",
+        "badges": "Badge",
+        "community": "Community",
+        "communityMeta": "Amici e classifica",
+        "friends": "Amici",
+        "friendsMeta": "I tuoi amici e le richieste",
+        "ranking": "Classifica",
+        "rankingMeta": "La tua posizione tra i tuoi amici",
+        "recent": "Visti di recente",
+        "recentEmpty": "Ancora niente di visto. Spunta un titolo nella timeline.",
+        "watched": "Visto",
+        "journey": "Hai finito la storia principale",
+        "journeyMeta": "Vedi il tuo riepilogo",
+        "levelNames": {
+            "Recruit": "Recluta",
+            "Agent": "Agente",
+            "Avenger": "Avenger",
+            "Guardian": "Guardiano",
+            "Eternal": "Eterno"
+        },
+        "allBadges": "Tutti i {total} badge",
+        "friendsCount": "{n} amico | {n} amici",
+        "requestsCount": "{n} richiesta | {n} richieste",
+        "rankingPlace": "#{rank} su {total} tra i tuoi amici"
+    },
+    "profileEdit": {
+        "pageTitle": "Modifica profilo",
+        "title": "Modifica profilo",
+        "close": "Chiudi",
+        "avatarHint": "Scegli un poster da tutta la timeline. I tuoi amici vedono il tuo avatar.",
+        "avatarLegend": "Avatar",
+        "avatarCurrent": "Il tuo avatar",
+        "posterOption": "Poster di {title}",
+        "morePosters": "Altri poster",
+        "displayName": "Nome visualizzato",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "saved": "Profilo salvato",
+        "saveFailed": "Impossibile salvare. Riprova."
+    },
+    "settings": {
+        "snap": "Aggancio",
+        "free": "Libero",
+        "low": "Bassa",
+        "medium": "Media",
+        "high": "Alta",
+        "pageTitle": "Impostazioni",
+        "title": "Impostazioni",
+        "back": "Torna al profilo",
+        "sections": {
+            "spoilers": "Spoiler",
+            "notifications": "Notifiche",
+            "display": "Aspetto",
+            "about": "Info",
+            "privacy": "Privacy",
+            "account": "Account"
+        },
+        "hideSummaries": "Nascondi le trame",
+        "hideSummariesMeta": "Dei titoli che non hai ancora visto",
+        "androidOnly": "Bloccare gli spoiler in altre app funziona solo su Android. Lo configuri nell'app sul tuo telefono.",
+        "language": "Lingua",
+        "languageChange": "Cambia lingua, ora {language}",
+        "reducedMotion": "Riduci movimento",
+        "reducedMotionMeta": "Disattiva le animazioni",
+        "hiddenExtras": "Extra nascosti",
+        "hiddenExtrasMeta": "Gemme dell'Infinito, l'Osservatore e Stan Lee",
+        "version": "Versione",
+        "tmdbNotice": "Questo prodotto usa l'API di TMDB ma non è approvato né certificato da TMDB.",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database (TMDB), si apre in una nuova finestra",
+        "terms": "Termini",
+        "privacyPolicy": "Informativa sulla privacy",
+        "rankingPublic": "Mostrami nella classifica di tutti",
+        "rankingPublicMeta": "Altrimenti solo i tuoi amici vedono la tua posizione",
+        "shareProgress": "Gli amici vedono i miei progressi",
+        "shareProgressMeta": "Quanti titoli hai visto e la tua posizione",
+        "privacySaveFailed": "Impossibile salvare. Riprova.",
+        "email": "Email",
+        "download": "Scarica i tuoi dati",
+        "downloadMeta": "Account, progressi, recensioni e impostazioni (JSON)",
+        "signOut": "Esci",
+        "signedOut": "Sei uscito",
+        "deleteAccount": "Elimina account",
+        "deleteAccountMeta": "Cancella il tuo account e tutti i tuoi progressi",
+        "signIn": "Accedi",
+        "signInMeta": "Tieni i tuoi progressi su tutti i tuoi dispositivi",
+        "notifications": "Notifiche",
+        "notificationsMeta": "Uscite, amici, promemoria",
+        "signOutConfirm": {
+            "title": "Uscire?",
+            "unsaved": "Hai {n} modifica non salvata | Hai {n} modifiche non salvate",
+            "body": "Sono solo su questo dispositivo e andranno perse se esci. Prima vai online per tenerle.",
+            "cancel": "Resta connesso",
+            "confirm": "Esci comunque"
+        }
+    },
+    "language": {
+        "title": "Lingua",
+        "selected": "Selezionata",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "Arabo · da destra a sinistra",
+            "zh": "Cinese",
+            "ja": "Giapponese"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "Scarica i tuoi dati",
+            "title": "I tuoi dati",
+            "intro": "Ricevi un unico file (JSON) con tutto ciò che Loregeek salva su di te:",
+            "itemAccount": "Account: email, nome utente, impostazioni",
+            "itemProgress": "Progressi: visti, in coda, saltati, con la data",
+            "itemActivity": "Recensioni, voti, punteggi dei quiz, badge e XP",
+            "itemFriends": "Amici e richieste",
+            "download": "Scarica (JSON)",
+            "note": "Gli spoiler sul tuo telefono stanno in SpoilerGuard e non sono inclusi.",
+            "done": "I tuoi dati sono stati scaricati",
+            "failed": "Impossibile scaricare. Riprova."
+        },
+        "delete": {
+            "pageTitle": "Elimina account",
+            "title": "Eliminare l'account?",
+            "intro": "Questo cancella per sempre:",
+            "itemAccount": "Il tuo account ({email})",
+            "itemAccountNoEmail": "Il tuo account",
+            "itemProgress": "I tuoi progressi, la tua coda e ciò che hai saltato",
+            "itemSocial": "Le tue recensioni, voti, risposte ai quiz, badge, XP, amici e piano di visione",
+            "itemSettings": "Le tue impostazioni",
+            "irreversible": "Non puoi annullare questa azione.",
+            "confirmUsername": "Scrivi il tuo nome utente {name} per confermare",
+            "confirmEmail": "Scrivi il tuo indirizzo email per confermare",
+            "mismatch": "Non corrisponde",
+            "confirm": "Sì, elimina il mio account",
+            "cancel": "Annulla",
+            "failed": "Impossibile eliminare il tuo account. Riprova.",
+            "deleted": "Il tuo account è stato eliminato"
+        }
+    },
+    "journey": {
+        "pageTitle": "Storia principale finita",
+        "title": "Hai finito la storia principale",
+        "body": "{count} titoli e circa {hours} ore. Puoi continuare con S.H.I.E.L.D. e le serie Netflix, oppure prepararti per ciò che deve ancora uscire.",
+        "continue": "Continua con Tutto · {count} titoli",
+        "timeline": "Vai alla timeline",
+        "upcoming": "Vedi cosa arriva presto"
+    },
+    "badgeNames": {
+        "caps_shield": "Scudo di Cap",
+        "mjolnir": "Mjolnir",
+        "eye_of_agamotto": "Occhio di Agamotto",
+        "web_shooters": "Spararagnatele",
+        "heart_shaped_herb": "Erba a forma di cuore",
+        "pym_particles": "Particelle Pym",
+        "ten_rings": "Dieci Anelli",
+        "darkhold": "Darkhold",
+        "tesseract": "Tesseract",
+        "infinity_gauntlet": "Guanto dell'Infinito",
+        "first_watch": "Primo titolo",
+        "watcher_found": "L'Osservatore",
+        "half_way": "A metà strada",
+        "infinity_saga": "Infinity Saga",
+        "multiverse": "Multiverso",
+        "lore_master": "Maestro della lore",
+        "completionist": "Storia principale completata"
+    },
+    "legal": {
+        "concept": "Bozza",
+        "conceptNote": "Questo testo è una bozza e non è ancora stato approvato. Può ancora cambiare tutto.",
+        "back": "Indietro",
+        "contactPlaceholder": "[email di contatto]",
+        "terms": {
+            "pageTitle": "Termini",
+            "title": "Termini",
+            "intro": "Grazie per usare Loregeek. Questi sono i termini che lo accompagnano.",
+            "sections": {
+                "about": {
+                    "title": "Cos'è Loregeek",
+                    "body": "Loregeek ti aiuta a guardare i film e le serie del Marvel Cinematic Universe in un ordine sensato, senza spoiler. Loregeek è un progetto indipendente di fan e non è affiliato a Marvel, Disney o TMDB."
+                },
+                "account": {
+                    "title": "Il tuo account",
+                    "body": "Puoi usare Loregeek senza un account; in quel caso i tuoi progressi restano solo su questo dispositivo. Con un account i tuoi progressi vengono salvati online. Tieni per te la tua password e scegli un nome utente che non offenda né imiti nessuno."
+                },
+                "conduct": {
+                    "title": "Recensioni e comportamento",
+                    "body": "Le recensioni vengono verificate prima di diventare visibili. Non pubblicare contenuti offensivi, discriminatori o illegali. Possiamo rifiutare o rimuovere recensioni e bloccare gli account che non rispettano queste regole."
+                },
+                "thirdParty": {
+                    "title": "Contenuti di terzi",
+                    "body": "Le informazioni e le immagini dei titoli provengono da TMDB. Questo prodotto usa l'API di TMDB ma non è approvato né certificato da TMDB. Nomi, marchi e immagini appartengono ai rispettivi proprietari."
+                },
+                "availability": {
+                    "title": "Disponibilità",
+                    "body": "Facciamo del nostro meglio, ma non possiamo promettere che Loregeek funzioni sempre, sia privo di errori o esista per sempre. Date di uscita e ordini di visione possono cambiare."
+                },
+                "deletion": {
+                    "title": "Eliminare il tuo account",
+                    "body": "Puoi eliminare il tuo account in qualsiasi momento da Impostazioni > Elimina account. Questo cancella il tuo account e tutti i dati collegati. Non si può annullare."
+                },
+                "changes": {
+                    "title": "Modifiche",
+                    "body": "Se questi termini cambiano, te lo faremo sapere nell'app. Se continui a usare Loregeek dopo, valgono i nuovi termini."
+                },
+                "contact": {
+                    "title": "Contatti",
+                    "body": "Domande su questi termini? Scrivi a {email}."
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "Informativa sulla privacy",
+            "title": "Privacy",
+            "intro": "Loregeek salva il meno possibile. Ecco cosa salviamo, perché, e cosa puoi fare tu.",
+            "sections": {
+                "account": {
+                    "title": "Con un account",
+                    "body": "Il tuo indirizzo email, nome utente, nome visualizzato, il poster che scegli come avatar e le tue impostazioni (ordine di visione, filtro spoiler e le tue scelte sulla privacy)."
+                },
+                "progress": {
+                    "title": "I tuoi progressi",
+                    "body": "Quali titoli hai visto, messo in coda o saltato, con la data. Inoltre i tuoi voti e recensioni, risposte e punteggi dei quiz, badge e XP, riepiloghi letti, extra trovati, piani di visione, amici e richieste, notifiche e preferenze di notifica."
+                },
+                "device": {
+                    "title": "Sul tuo dispositivo",
+                    "body": "Senza un account teniamo i tuoi progressi e le impostazioni (lingua, ordine di visione, filtro spoiler, movimento ridotto) solo nella memoria locale del browser o dell'app. Quei dati non lasciano mai il tuo dispositivo. Quando accedi, spostiamo i tuoi progressi nel tuo account."
+                },
+                "purpose": {
+                    "title": "A cosa servono",
+                    "body": "Solo a far funzionare Loregeek: mostrare i tuoi progressi, nascondere gli spoiler, tenere traccia di badge e classifiche. Non mostriamo pubblicità e non vendiamo dati."
+                },
+                "visibility": {
+                    "title": "Chi vede cosa",
+                    "body": "Il tuo indirizzo email è privato. Gli amici vedono il tuo nome utente e avatar, e i tuoi progressi se lo attivi. Compari nella classifica di tutti solo se lo attivi tu. Le recensioni approvate sono pubbliche, con il tuo nome visualizzato."
+                },
+                "services": {
+                    "title": "Servizi che usiamo",
+                    "body": "Supabase per l'accesso e l'archiviazione. TMDB per le informazioni e le immagini dei titoli: il tuo dispositivo carica quelle immagini direttamente da TMDB. Le nuove recensioni vengono verificate automaticamente da un servizio di IA (Anthropic) prima di comparire."
+                },
+                "export": {
+                    "title": "Scaricare i tuoi dati",
+                    "body": "Da Impostazioni > Scarica i tuoi dati ricevi un unico file (JSON) con tutto ciò che Loregeek salva su di te."
+                },
+                "deletion": {
+                    "title": "Eliminare il tuo account",
+                    "body": "Da Impostazioni > Elimina account cancelli il tuo account e tutti i dati collegati. Viene cancellato anche ciò che Loregeek ha salvato su questo dispositivo. Non si può annullare."
+                },
+                "retention": {
+                    "title": "Per quanto tempo",
+                    "body": "Conserviamo i tuoi dati finché esiste il tuo account. Dopo l'eliminazione spariscono subito."
+                },
+                "contact": {
+                    "title": "Contatti e i tuoi diritti",
+                    "body": "Puoi vedere, correggere o eliminare i tuoi dati. Domande o richieste? Scrivi a {email}."
+                }
+            }
+        }
+    },
+    "badges": {
+        "pageTitle": "Badge",
+        "title": "Badge · {count} di {total}",
+        "back": "Torna al profilo",
+        "intro": "Ogni badge vale {xp} XP. Gli oggetti li ottieni guardando i loro titoli.",
+        "groups": {
+            "artifact": "Oggetti · {count} di {total}",
+            "milestone": "Traguardi · {count} di {total}"
+        },
+        "open": "{name}, {status}",
+        "earned": "Ottenuto",
+        "earnedOn": "Ottenuto il {date}",
+        "locked": "Bloccato",
+        "xp": "+{xp} XP",
+        "progress": "{done} di {total}",
+        "progressNamed": {
+            "caps_shield": "{done} di {total} · Fase 1",
+            "mjolnir": "{done} di {total} Thor"
+        },
+        "progressUniverses": "{done} di {total} altri universi",
+        "progressRecaps": "{done} di {total} riepiloghi",
+        "progressWatched": "{done} di {total} visti",
+        "progressAria": "Progressi per {name}",
+        "found": "Trovato",
+        "notFound": "Non ancora trovato",
+        "watchedList": "Visti: {titles}",
+        "next": "Prossimo: {title}",
+        "guestBody": "Accedi per tenere i tuoi badge. Come ospite vedi solo i tuoi progressi.",
+        "guestAction": "Crea account",
+        "celebrate": {
+            "meta": "Badge ottenuto · +{xp} XP",
+            "continue": "Continua a guardare",
+            "all": "Tutti i badge",
+            "share": "Condividi"
+        },
+        "howTo": {
+            "caps_shield": "Guarda tutti i 6 titoli della Fase 1.",
+            "mjolnir": "Guarda tutti e 4 i film di Thor.",
+            "eye_of_agamotto": "Guarda entrambi i film di Doctor Strange.",
+            "web_shooters": "Guarda i 4 film di Spider-Man dell'MCU.",
+            "heart_shaped_herb": "Guarda entrambi i film di Black Panther.",
+            "pym_particles": "Guarda tutti e 3 i film di Ant-Man.",
+            "ten_rings": "Guarda Shang-Chi e la leggenda dei Dieci Anelli.",
+            "darkhold": "Guarda i 2 titoli in cui compare questo libro.",
+            "tesseract": "Guarda i 3 titoli in cui il Tesseract ha un ruolo.",
+            "infinity_gauntlet": "Guarda i 2 film in cui il Guanto ha un ruolo.",
+            "first_watch": "Segna il tuo primo titolo come visto.",
+            "watcher_found": "Qualcuno sta osservando. Tieni gli occhi aperti nella timeline.",
+            "half_way": "Guarda 31 dei 61 titoli della storia principale.",
+            "infinity_saga": "Guarda tutti i 24 titoli della Infinity Saga.",
+            "multiverse": "Guarda un titolo di 3 universi al di fuori di Terra-616.",
+            "lore_master": "Leggi tutti i 20 riepiloghi.",
+            "completionist": "Guarda tutti i 61 titoli della storia principale."
+        },
+        "done": {
+            "caps_shield": "Hai visto tutti i 6 titoli della Fase 1.",
+            "mjolnir": "Hai visto tutti e 4 i film di Thor.",
+            "eye_of_agamotto": "Hai visto entrambi i film di Doctor Strange.",
+            "web_shooters": "Hai visto i 4 film di Spider-Man dell'MCU.",
+            "heart_shaped_herb": "Hai visto entrambi i film di Black Panther.",
+            "pym_particles": "Hai visto tutti e 3 i film di Ant-Man.",
+            "ten_rings": "Hai visto Shang-Chi e la leggenda dei Dieci Anelli.",
+            "darkhold": "Hai visto entrambi i titoli in cui compare questo libro.",
+            "tesseract": "Hai visto i 3 titoli in cui il Tesseract ha un ruolo.",
+            "infinity_gauntlet": "Hai visto entrambi i film in cui il Guanto ha un ruolo.",
+            "first_watch": "Hai segnato il tuo primo titolo come visto.",
+            "watcher_found": "Hai notato chi osserva.",
+            "half_way": "Hai visto 31 dei 61 titoli della storia principale.",
+            "infinity_saga": "Hai visto tutti i 24 titoli della Infinity Saga.",
+            "multiverse": "Hai visto titoli di 3 universi al di fuori di Terra-616.",
+            "lore_master": "Hai letto tutti i 20 riepiloghi.",
+            "completionist": "Hai visto tutti i 61 titoli della storia principale."
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "Impostazioni notifiche",
+        "title": "Notifiche",
+        "back": "Torna alle impostazioni",
+        "loading": "Caricamento impostazioni notifiche",
+        "errorTitle": "Impossibile caricare le impostazioni",
+        "errorBody": "Controlla la connessione e riprova.",
+        "retry": "Riprova",
+        "saveFailed": "Impossibile salvare. Riprova.",
+        "sections": {
+            "push": "Notifiche push",
+            "topics": "Argomenti",
+            "quiet": "Silenzio"
+        },
+        "push": "Notifiche su questo dispositivo",
+        "pushMeta": "Puoi disattivarle anche nelle impostazioni del telefono",
+        "pushNote": "Per ora le notifiche compaiono nell'app; l'invio al telefono arriverà più avanti.",
+        "types": {
+            "new_release": {
+                "title": "Nuove uscite",
+                "meta": "Titoli in uscita a breve"
+            },
+            "ticket_available": {
+                "title": "Biglietti in vendita",
+                "meta": "Per i film nella tua coda"
+            },
+            "friend": {
+                "title": "Richieste di amicizia"
+            },
+            "badge_level": {
+                "title": "Badge e livelli"
+            },
+            "plan_reminder": {
+                "title": "Promemoria del piano di visione",
+                "meta": "Nei giorni del tuo piano"
+            },
+            "quiz": {
+                "title": "Nuove domande del quiz"
+            }
+        },
+        "quiet": "Ore di silenzio",
+        "quietMeta": "Nessuna notifica in questa fascia oraria",
+        "quietRange": "{from}–{until}",
+        "quietNone": "Disattivato",
+        "quietFrom": "Dalle",
+        "quietUntil": "Alle",
+        "quietSave": "Salva",
+        "quietOff": "Disattiva"
+    }
+}

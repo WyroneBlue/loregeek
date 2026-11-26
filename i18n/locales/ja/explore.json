@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "探索",
+        "back": "探索に戻る",
+        "worlds": {
+            "title": "ワールド",
+            "body": "アスガルドからニューヨークまで、MCUの{n}か所を旅して、どの映画の舞台なのかを見てみましょう。",
+            "open": "3Dで開く",
+            "hint": "ドラッグで回転 · スクロールでズーム · ワールドをクリック",
+            "hintTouch": "ドラッグで回転 · ピンチでズーム · ワールドをタップ"
+        },
+        "earth": {
+            "title": "地球",
+            "hint": "地球上の{n}か所。ピンをクリックしてください。",
+            "hintTouch": "地球上の{n}か所。ピンをタップしてください。"
+        },
+        "quiz": {
+            "title": "クイズ",
+            "body": "作品を観るたびに問題が解放されます",
+            "meta": "まだ問題はありません | {n}問 | {n}問"
+        },
+        "multiverse": {
+            "title": "マルチバース",
+            "body": "ヴァリアント、What If…? などの別のタイムライン",
+            "meta": "{n}のユニバース"
+        },
+        "extras": {
+            "title": "隠し要素",
+            "body": "見つけながら進むイースターエッグ",
+            "meta": "{total}個中{found}個"
+        },
+        "scope": {
+            "label": "宇宙または地球",
+            "space": "宇宙",
+            "earth": "地球"
+        },
+        "types": {
+            "label": "表示",
+            "all": "すべて",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "お使いの端末は3Dに対応していません。タイムラインと作品ページは引き続き使え、同じ作品が表示されます。",
+            "action": "探索に戻る"
+        }
+    },
+    "location": {
+        "type_planet": "惑星",
+        "type_realm": "領域",
+        "type_dimension": "次元",
+        "type_construct": "構造体",
+        "type_region": "地域",
+        "type_planets": "惑星",
+        "type_realms": "領域",
+        "type_dimensions": "次元",
+        "type_constructs": "構造体",
+        "type_regions": "地域",
+        "titles": "{n}作品 | {n}作品",
+        "watched": "{n}作品視聴済み",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "フェーズ{phase}の作品を観ると詳細が解放されます",
+        "reveal": "それでも表示する",
+        "showAll": "{n}件すべて表示",
+        "showLess": "表示を減らす",
+        "close": "閉じる",
+        "posters": "この場所の作品",
+        "noTitles": "この場所の作品はありません",
+        "hiddenMoreOther": "後の作品を観ると詳細が解放されます",
+        "laterTitles": "+後の作品{n}本 | +後の作品{n}本"
+    },
+    "three": {
+        "loading": "3Dを読み込み中",
+        "unavailable": {
+            "title": "ここでは3Dが使えません",
+            "body": "お使いの端末が3Dに対応していないか、3D表示が止まってしまいました。リストならいつでも使え、まったく同じ内容が表示されます。",
+            "action": "リストへ"
+        },
+        "camera": {
+            "label": "カメラ",
+            "here": "現在地へ移動",
+            "reset": "リセット",
+            "resetLabel": "カメラをリセット",
+            "zoomIn": "ズームイン",
+            "zoomOut": "ズームアウト"
+        },
+        "settings": {
+            "open": "表示",
+            "title": "3D表示",
+            "shape": "形",
+            "spiral": "スパイラル",
+            "helix": "らせん",
+            "movement": "動き",
+            "snap": "1作品ずつ",
+            "free": "自由",
+            "quality": "画質",
+            "low": "低",
+            "medium": "中",
+            "high": "高",
+            "prevNext": "前へ/次へボタン",
+            "posterTitles": "ポスターに作品名を表示",
+            "reducedMotion": "「モーションを減らす」がオンの場合、カメラは飛ばずにジャンプし、星や星雲は静止します。設定 → 表示で変更できます。",
+            "reducedMotionShort": "「モーションを減らす」がオンの場合、カメラはジャンプし、星や星雲は静止します。",
+            "close": "閉じる"
+        }
+    },
+    "extras": {
+        "title": "隠し要素",
+        "back": "探索に戻る",
+        "breadcrumb": "探索",
+        "intro": "進むうちに出会える小さなサプライズです。急ぐ必要はなく、期限もありません。",
+        "stonesHeading": "インフィニティ・ストーン",
+        "stonesCount": "{total}個中{found}個",
+        "foundOn": "{date}に発見",
+        "unknownName": "?",
+        "othersHeading": "その他の発見",
+        "watcherFound": "ワールドで発見 · バッジ + 200 XP",
+        "watcherHint": "3D表示のどこかで、遠くから見守っています",
+        "stanLeeFound": "{n}回登場 · ときどき突然現れます",
+        "stanLeeHint": "ときどき突然現れます",
+        "snapFound": "6つのストーンすべて · {date}に発見",
+        "footnote": "6つのストーンをすべて見つけると、1回だけ指を鳴らせます。不要な場合は、設定で隠し要素をオフにしてください。",
+        "settingsLink": "設定",
+        "off": "隠し要素はオフです。設定からオンに戻せます。",
+        "foundStatus": "発見済み",
+        "notFoundStatus": "未発見",
+        "stones": {
+            "spotLabel": "隠されたストーン",
+            "space_stone": {
+                "name": "スペース・ストーン",
+                "short": "スペース",
+                "hint": "探索の近く"
+            },
+            "mind_stone": {
+                "name": "マインド・ストーン",
+                "short": "マインド",
+                "hint": "3Dタイムラインのどこか"
+            },
+            "reality_stone": {
+                "name": "リアリティ・ストーン",
+                "short": "リアリティ",
+                "hint": "ワールドとワールドの間"
+            },
+            "power_stone": {
+                "name": "パワー・ストーン",
+                "short": "パワー",
+                "hint": "ある惑星の周り"
+            },
+            "time_stone": {
+                "name": "タイム・ストーン",
+                "short": "タイム",
+                "hint": "地球上"
+            },
+            "soul_stone": {
+                "name": "ソウル・ストーン",
+                "short": "ソウル",
+                "hint": "いちばん見ない場所"
+            }
+        },
+        "moment": {
+            "stone": "{stone}を見つけました · {total}個中{n}個",
+            "stanLee": "エクセルシオール！スタン・リーが立ち寄りました。"
+        },
+        "watcher": {
+            "title": "見られていました",
+            "body": "ずっと誰かが見ていました。ウォッチャーを見つけました。",
+            "xp": "+{xp} XP",
+            "guest": "ログインすると、ウォッチャーのバッジと{xp} XPを獲得できます。",
+            "continue": "視聴を続ける"
+        },
+        "snap": {
+            "title": "6つのストーンすべて",
+            "body": "あなたは指を鳴らしました。リストの半分が一瞬消えて…5秒後に戻ってきます。チェックはそのまま残ります。",
+            "reduced": "「モーションを減らす」がオンの場合は、このメッセージのみ表示されます。"
+        }
+    },
+    "multiverse": {
+        "title": "マルチバース",
+        "intro": "MCUのメインタイムライン以外の映画です。進捗にはカウントされません。",
+        "universesHeading": "ユニバース · {n}",
+        "films": "{n}本の映画 | {n}本の映画",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · 進捗にはカウントされません",
+        "showAll": "{n}件すべて表示",
+        "showLess": "表示を減らす",
+        "titles": "このユニバースの作品",
+        "open": "{name}を開く",
+        "notFound": "このユニバースは存在しません。",
+        "back": "マルチバースに戻る",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "20th Century Fox によるオリジナルの X-Men 映画。ウルヴァリン、プロフェッサーX、マグニートーが登場します。"
+            },
+            "sony-verse": {
+                "name": "Sony's Spider-Man",
+                "about": "ヴェノム、モービウス、クレイヴンを中心とした Sony 独自の Spider-Man ユニバース。"
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "サム・ライミ監督、トビー・マグワイア主演の Spider-Man 三部作。"
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "マーク・ウェブ監督、アンドリュー・ガーフィールド主演の Spider-Man 映画2作。"
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "ウェズリー・スナイプス主演、Marvel のヴァンパイアハンターを描く Blade 三部作。"
+            }
+        },
+        "branches": {
+            "heading": "分岐 · {n}",
+            "intro": "タイムラインが分かれる瞬間です。{total}個中{unlocked}個を解放済み：その出来事が起こる作品を観ると解放されます。",
+            "lockedPhase": "フェーズ{phase}の作品を観ると解放",
+            "lockedOther": "メインフェーズ以外の作品を観ると解放",
+            "restMobile": "ほか{n}個、フェーズ{phases}",
+            "restDesktop": "+ ほか{n}個、フェーズ{phases}",
+            "restNoPhase": "ほか{n}個",
+            "restNoPhaseDesktop": "+ ほか{n}個",
+            "from": "{title}から始まる",
+            "unlockedLabel": "解放済み",
+            "lockedLabel": "ロック中"
+        }
+    },
+    "easterEggs": {
+        "watcher": "ウォッチャー",
+        "stanLee": "スタン・リー",
+        "snap": "指パッチン"
+    }
+}

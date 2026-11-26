@@ -1,0 +1,132 @@
+{
+    "social": {
+        "notifications": {
+            "pageTitle": "Notifiche",
+            "title": "Notifiche",
+            "back": "Torna alla home",
+            "markAllRead": "Segna tutte come lette",
+            "loading": "Caricamento notifiche",
+            "emptyTitle": "Sei in pari",
+            "emptyBody": "Qui compaiono le nuove notifiche, come uscite, richieste di amicizia e badge.",
+            "settings": "Impostazioni notifiche",
+            "errorTitle": "Impossibile caricare le notifiche",
+            "errorBody": "Controlla la connessione e riprova.",
+            "retry": "Riprova",
+            "all": "Tutte le notifiche",
+            "unread": "Non lette",
+            "viewRequest": "Vedi richiesta",
+            "bellUnread": "Notifiche, {n} non letta | Notifiche, {n} non lette",
+            "groups": {
+                "today": "Oggi",
+                "week": "Questa settimana",
+                "earlier": "Prima"
+            },
+            "time": {
+                "justNow": "Adesso",
+                "minutes": "{n} min fa | {n} min fa",
+                "hours": "{n} ora fa | {n} ore fa",
+                "yesterday": "Ieri"
+            },
+            "text": {
+                "newReleaseToday": "{title} è uscito",
+                "newReleaseIn": "{title} esce tra {n} giorno | {title} esce tra {n} giorni",
+                "newReleaseUnknown": "È uscito un nuovo titolo",
+                "tickets": "I biglietti per {title} sono in vendita",
+                "ticketsUnknown": "I biglietti sono in vendita",
+                "badge": "Badge ottenuto: {badge} · +{xp} XP",
+                "badgeUnknown": "Badge ottenuto · +{xp} XP",
+                "levelUp": "Hai raggiunto il livello {level}",
+                "levelUpNext": "Hai raggiunto il livello {level} · {xp} XP al livello {next}",
+                "friendRequest": "{name} vuole essere tuo amico",
+                "friendAccepted": "{name} ha accettato la tua richiesta di amicizia",
+                "someone": "Qualcuno",
+                "planReminder": "È ora del tuo piano di visione: il prossimo verso {title}",
+                "planReminderUnknown": "È ora del tuo piano di visione",
+                "quiz": "Nuove domande del quiz"
+            }
+        },
+        "levelUp": {
+            "toast": "Livello {level} · {xp} XP al livello {next}"
+        },
+        "friends": {
+            "pageTitle": "Amici",
+            "title": "Amici",
+            "usernameLabel": "Nome utente del tuo amico",
+            "usernamePlaceholder": "Nome utente",
+            "usernamePlaceholderLong": "Aggiungi un amico con il nome utente",
+            "add": "Aggiungi",
+            "loading": "Caricamento amici",
+            "errorTitle": "Impossibile caricare gli amici",
+            "errorBody": "Controlla la connessione e riprova.",
+            "retry": "Riprova",
+            "requests": "Richieste · {n}",
+            "yours": "I tuoi amici · {n}",
+            "sent": "Inviate · {n}",
+            "wantsToAdd": "Vuole essere tuo amico",
+            "waiting": "In attesa di risposta",
+            "accept": "Accetta",
+            "acceptName": "Accetta {name}",
+            "decline": "Rifiuta",
+            "declineName": "Rifiuta {name}",
+            "cancel": "Annulla",
+            "cancelName": "Annulla la richiesta a {name}",
+            "removeName": "Rimuovi {name} dagli amici",
+            "removeTitle": "Rimuovere {name}?",
+            "removeBody": "Non vedrete più i progressi l'uno dell'altro. Potrete aggiungervi di nuovo più tardi.",
+            "remove": "Rimuovi",
+            "keep": "Tieni",
+            "accepted": "Ora siete amici",
+            "declined": "Richiesta rifiutata",
+            "cancelled": "Richiesta annullata",
+            "removed": "Amico rimosso",
+            "failed": "Non ha funzionato. Riprova.",
+            "progress": "{watched} di {total}",
+            "progressAria": "Progressi di {name}",
+            "meta": "{levelName} · livello {level} · {gap}",
+            "ahead": "{n} titolo avanti a te | {n} titoli avanti a te",
+            "behind": "{n} titolo dietro di te | {n} titoli dietro di te",
+            "even": "alla pari con te",
+            "private": "Non condivide i suoi progressi",
+            "unknown": "Utente sconosciuto",
+            "emptyTitle": "Ancora nessun amico",
+            "emptyBody": "Aggiungi qualcuno con il suo nome utente, oppure condividi il tuo: {username}",
+            "emptyBodyNoName": "Aggiungi qualcuno con il suo nome utente.",
+            "share": "Condividi il mio nome utente",
+            "shareText": "Aggiungimi su Loregeek: {username}",
+            "copied": "Nome utente copiato",
+            "result": {
+                "empty": "Inserisci un nome utente",
+                "sent": "Richiesta inviata a {username}",
+                "not_found": "Nessuno usa {username}",
+                "self": "È il tuo nome utente",
+                "exists": "Sei già amico di {username}, oppure c'è una richiesta in sospeso",
+                "error": "Non ha funzionato. Riprova."
+            }
+        },
+        "ranking": {
+            "pageTitle": "Classifica",
+            "title": "Classifica",
+            "scopeLabel": "Mostra la classifica di",
+            "friends": "Amici",
+            "global": "Tutti",
+            "loading": "Caricamento classifica",
+            "error": "Impossibile caricare la classifica. Riprova più tardi.",
+            "you": "Tu",
+            "level": "{levelName} · livello {level}",
+            "xp": "{xp} XP",
+            "empty": {
+                "friends": "Aggiungi amici per confrontare i tuoi XP.",
+                "global": "Nessuno è ancora nella classifica di tutti."
+            },
+            "note": "Compari in 'Tutti' solo se lo attivi in Impostazioni → Privacy.",
+            "optInTitle": "Non sei in questa lista",
+            "optInBody": "'Tutti' mostra solo chi ha scelto di comparire. Attiva 'Mostrami nella classifica di tutti' per partecipare.",
+            "optInAction": "Vai alle impostazioni privacy"
+        },
+        "community": {
+            "pageTitle": "Community",
+            "title": "Community",
+            "back": "Profilo"
+        }
+    }
+}

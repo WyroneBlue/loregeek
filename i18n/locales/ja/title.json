@@ -1,0 +1,204 @@
+{
+    "titlePage": {
+        "back": "戻る",
+        "backToTimeline": "タイムラインに戻る",
+        "loading": "作品を読み込み中",
+        "position": {
+            "movie": "{phase} · 映画 {index}/{total}",
+            "title": "{phase} · 作品 {index}/{total}"
+        },
+        "seasons": "{n}シーズン | {n}シーズン",
+        "season": {
+            "tabs": "シーズン",
+            "label": "シーズン{n}",
+            "title": "シーズン{n} · {year}",
+            "episodes": "{n}話 | {n}話",
+            "hours": "約{h}時間",
+            "markWatched": "シーズン{n}を視聴済みにする",
+            "hint": "各シーズンは進捗で1作品としてカウントされます。エピソードごとのチェックはまだできません。"
+        },
+        "actions": {
+            "markWatched": "視聴済みにする",
+            "queue": "視聴予定に追加",
+            "queued": "視聴予定",
+            "skip": "スキップ",
+            "skipped": "スキップ済み",
+            "skipHint": "スキップ＝観ない作品です。進捗にはカウントされません。",
+            "watched": "視聴済み",
+            "watchedOn": "{date}に視聴",
+            "unwatch": "未視聴に戻す",
+            "next": "次へ：{title}"
+        },
+        "toast": {
+            "queued": "{title}を視聴予定に追加しました",
+            "unqueued": "{title}を視聴予定から外しました",
+            "skipped": "{title}をスキップしました。進捗にはカウントされません",
+            "unskipped": "{title}が再びカウントされます"
+        },
+        "links": {
+            "label": "視聴とその他",
+            "trailer": "予告編",
+            "watchOn": "{platform}で観る",
+            "tickets": "チケットを購入",
+            "calendar": "カレンダーに追加",
+            "newWindow": "（新しいウィンドウで開きます）"
+        },
+        "recapRow": {
+            "title": "これまでのあらすじ",
+            "sub": "{min}分でおさらい：{titles}",
+            "detailed": "詳しく · {n}作品 | 詳しく · {n}作品",
+            "missed": "見逃しのみ · {n}作品 | 見逃しのみ · {n}作品"
+        },
+        "synopsis": {
+            "heading": "あらすじ",
+            "coverTitle": "{title}はまだ観ていません。あらすじで展開がわかってしまうかもしれません。",
+            "coverEarlier": "まだ観ていない前の作品が{n}本あります。あらすじにその作品のネタバレが含まれるかもしれません。 | まだ観ていない前の作品が{n}本あります。あらすじにそれらの作品のネタバレが含まれるかもしれません。",
+            "hide": "あらすじを隠す",
+            "upcoming": "あらすじはまだありません。公開が近づくと表示されます。",
+            "none": "この作品のあらすじはありません。"
+        },
+        "cast": {
+            "heading": "出演"
+        },
+        "related": {
+            "heading": "関連作品",
+            "reason": "同じキャラクター"
+        },
+        "facts": {
+            "label": "詳細",
+            "director": "監督",
+            "setIn": "舞台",
+            "unknown": "未定",
+            "importance": "物語における重要度",
+            "mainStory": "メインストーリー",
+            "everything": "「全作品」のみ",
+            "watch": "視聴",
+            "cinema": "劇場公開",
+            "and": "{a}、{b}"
+        },
+        "retcon": {
+            "title": "後に変更された設定"
+        },
+        "upcoming": {
+            "inCinemas": "{date}劇場公開",
+            "inDays": "あと{n}日 | あと{n}日",
+            "inCinemasInDays": "{date}劇場公開 · あと{n}日 | {date}劇場公開 · あと{n}日",
+            "readyTitle": "{date}の準備はできていますか？",
+            "readyBody": "{title}をいちばん楽しむには、この作品を観ておきましょう。視聴済み：{watched}作品。 | {title}をいちばん楽しむには、これらの{n}作品を観ておきましょう。これまでの視聴済み：{watched}作品。",
+            "readyDone": "{title}を楽しむための{n}作品をすべて観ました。",
+            "queue": "視聴予定に追加",
+            "queued": "視聴予定"
+        },
+        "error": {
+            "title": "この作品を読み込めませんでした",
+            "body": "インターネット接続を確認して、もう一度お試しください。",
+            "retry": "再試行",
+            "notFoundTitle": "作品が見つかりません",
+            "notFoundBody": "この作品は存在しないか、移動されました。"
+        }
+    },
+    "recap": {
+        "title": "これまでのあらすじ",
+        "sub": "{title}の前に知っておきたいこと · {min}分で読めます",
+        "subEmpty": "{title}の前に知っておきたいこと",
+        "levels": "おさらいのレベル",
+        "level": {
+            "for_me": "自分向け",
+            "detailed": "詳しく",
+            "missed": "見逃しのみ · {n}"
+        },
+        "hint": "自分向け：最近観た作品。詳しく：この作品につながるすべて。見逃しのみ：スキップした作品。",
+        "noteForMe": "視聴済みの作品のみ含まれます。",
+        "noteUnwatched": "まだ観ていない作品も含まれます。",
+        "noRecap": "この作品のおさらいはまだありません。",
+        "notWatched": "未視聴",
+        "emptyTitle": {
+            "for_me": "まだおさらいするものはありません",
+            "detailed": "予備知識は不要です",
+            "missed": "見逃しはありません"
+        },
+        "empty": {
+            "for_me": "{title}より前で、おさらいのある作品をまだ観ていません。この作品につながるすべてを見るには「詳しく」を選んでください。",
+            "detailed": "{title}は前の作品とつながっていません。すぐに観始められます。",
+            "missed": "{title}につながる作品で見逃したものはありません。"
+        },
+        "done": "完了"
+    },
+    "trailer": {
+        "label": "{title}の予告編",
+        "heading": "{title} · {type}",
+        "type": {
+            "Trailer": "予告編",
+            "Teaser": "ティザー"
+        },
+        "official": "公式予告編",
+        "via": "YouTube より",
+        "play": "{name}を再生",
+        "more": "その他の動画",
+        "loading": "予告編を読み込み中",
+        "emptyTitle": "予告編が見つかりません",
+        "emptyBody": "この作品の予告編はまだありません。",
+        "frameTitle": "YouTube の{name}"
+    },
+    "tickets": {
+        "title": "{title}のチケット",
+        "from": "{date}から劇場公開",
+        "country": "映画館の国",
+        "note": "映画館のウェブサイトに移動します。{app}自体はチケットを販売していません。",
+        "empty": "この国の映画館はまだ登録されていません。",
+        "open": "{name}、{host}（新しいウィンドウで開きます）"
+    },
+    "ratings": {
+        "heading": "あなたの評価",
+        "firstXp": "+{xp} XP",
+        "average": "平均{avg}（{count}件の評価） | 平均{avg}（{count}件の評価）",
+        "none": "まだ評価はありません",
+        "starsLabel": "{title}のあなたの評価",
+        "star": "星{n}つ | 星{n}つ",
+        "signIn": "ログインして評価",
+        "saveError": "評価を保存できませんでした。もう一度お試しください。"
+    },
+    "reviews": {
+        "watchFirst": "評価やレビューをするには視聴済みにしてください",
+        "heading": "レビュー · {count}",
+        "headingEmpty": "レビュー",
+        "write": "レビューを書く",
+        "edit": "レビューを編集",
+        "empty": "まだレビューはありません。最初のレビューを書きましょう。",
+        "loadError": "レビューを読み込めませんでした。",
+        "spoiler": "後の作品のネタバレを含みます",
+        "show": "表示",
+        "showLabel": "{name}さんのレビューを表示",
+        "showAll": "{count}件のレビューをすべて表示",
+        "anonymous": "視聴者",
+        "more": "{name}さんのレビューのその他のオプション",
+        "report": "報告",
+        "reported": "報告済み",
+        "reportTitle": "このレビューを報告しますか？",
+        "reportBody": "改めて確認します。報告が3件に達すると、確認が終わるまで非公開になります。",
+        "reportConfirm": "報告",
+        "cancel": "キャンセル",
+        "yours": "あなたのレビュー",
+        "pending": "確認中",
+        "rejected": "却下",
+        "sheet": {
+            "title": "{title}のレビュー",
+            "starsLabel": "あなたの評価",
+            "bodyLabel": "あなたのレビュー",
+            "placeholder": "どうでしたか？",
+            "min": "{min}文字以上",
+            "count": "{count} / {max}",
+            "spoilerTitle": "後の作品のネタバレを含みます",
+            "spoilerBody": "まだそこまで観ていない人には、レビューが折りたたまれて表示されます",
+            "note": "レビューは公開前に確認されます。リンクや不適切な言葉は使えません。",
+            "post": "投稿",
+            "delete": "レビューを削除",
+            "posted": "レビューが公開されました",
+            "held": "レビューは確認中です",
+            "rejected": "レビューは却下されました。編集してもう一度お試しください。",
+            "rateLimited": "この1時間ですでに3件のレビューを投稿しています。あとでもう一度お試しください。",
+            "error": "投稿できませんでした。もう一度お試しください。",
+            "deleted": "レビューを削除しました"
+        }
+    }
+}

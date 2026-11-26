@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "观影计划",
+        "title": "观影计划",
+        "titleWithTarget": "观影计划 · 《{title}》",
+        "back": "返回",
+        "goal": "目标",
+        "goalMeta": "{n} 部作品 · {hours} 小时 | {n} 部作品 · {hours} 小时",
+        "intro": "《{title}》承接了 {n} 部你还没看的作品。 | 《{title}》承接了 {n} 部你还没看的作品。",
+        "introNone": "《{title}》所承接的作品你都已看过。",
+        "scope": {
+            "label": "包含哪些作品",
+            "all": "所有前置作品 · {n}",
+            "direct": "仅直接相关作品 · {n}"
+        },
+        "list": {
+            "label": "观影计划中的作品（按顺序）",
+            "goal": "目标：《{title}》"
+        },
+        "pace": {
+            "title": "节奏",
+            "perWeek": "每周 {n} 部",
+            "less": "每周少看一部",
+            "more": "每周多看一部",
+            "finish": "{date} 完成"
+        },
+        "reminder": {
+            "title": "提醒我",
+            "summary": "{days} {time}",
+            "off": "不提醒",
+            "toggle": "提醒我",
+            "days": "日期",
+            "time": "时间",
+            "noDays": "请至少选择一天。"
+        },
+        "start": "开始观影计划",
+        "make": "制定观影计划 · {n} 部作品 | 制定观影计划 · {n} 部作品",
+        "replaces": "这将替换你为《{title}》制定的观影计划。",
+        "started": "《{title}》观影计划已开始",
+        "stopped": "《{title}》观影计划已停止",
+        "stop": "停止",
+        "stopLabel": "停止《{title}》的观影计划",
+        "notFound": {
+            "title": "无法制定观影计划",
+            "body": "此作品不存在，或没有需要提前观看的作品。",
+            "action": "前往时间线"
+        },
+        "card": {
+            "title": "观影计划 · 《{title}》",
+            "finish": "{date} 看《{title}》",
+            "week": "本周",
+            "today": "{day}：今天的计划",
+            "planned": "{day}：已安排",
+            "past": "{day}：曾安排",
+            "none": "{day}：无安排"
+        },
+        "hero": "接下来 · 观影计划《{title}》，第 {index} 部（共 {total} 部）"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "从《{title}》开始",
+            "sub": "承接了 {n} 部你还没看的作品 | 承接了 {n} 部你还没看的作品"
+        },
+        "sheet": {
+            "title": "从这里开始？",
+            "meta": "《{title}》 · {phase}",
+            "body": "《{title}》承接了 {n} 部你还没看的作品。观影计划能帮你按自己的节奏补上。 | 《{title}》承接了 {n} 部你还没看的作品。观影计划能帮你按自己的节奏补上。",
+            "direct": "直接开看",
+            "notRecommended": "（不推荐）"
+        },
+        "confirm": {
+            "title": "直接开看？",
+            "body": "《{title}》承接了 {n} 部你还没看的作品。你仍能看懂，但会错过一些背景。 | 《{title}》承接了 {n} 部你还没看的作品。你仍能看懂，但会错过一些背景。",
+            "what": "会发生什么",
+            "here": "“你在这里”将移到《{title}》",
+            "open": "该作品仍保留在你的列表中，不算作跳过 | 这 {n} 部作品仍保留在你的列表中，不算作跳过",
+            "recap": "《{title}》的回顾将以“仅错过的”模式打开",
+            "plan": "改为制定观影计划",
+            "jump": "是的，直接开看"
+        },
+        "done": "你从《{title}》开始"
+    }
+}

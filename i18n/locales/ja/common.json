@@ -1,0 +1,54 @@
+{
+    "common": {
+        "login": "ログイン",
+        "back": "戻る",
+        "next": "次へ",
+        "loading": "読み込み中...",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "delete": "削除",
+        "remove": "削除",
+        "reset": "リセット",
+        "send": "送信",
+        "accept": "承認",
+        "decline": "拒否",
+        "or": "または",
+        "xp": "XP",
+        "lvl": "Lv",
+        "soon": "近日公開",
+        "live": "公開中",
+        "explore": "探索",
+        "phase": "フェーズ",
+        "dateTBA": "日程未定",
+        "dateUnknown": "日程不明",
+        "anonymous": "匿名",
+        "all": "すべて",
+        "close": "閉じる",
+        "show": "表示",
+        "hide": "非表示",
+        "undo": "元に戻す",
+        "dismiss": "閉じる",
+        "format": {
+            "runtime": "{h}時間{m}分",
+            "runtimeHours": "{h}時間",
+            "runtimeMinutes": "{m}分",
+            "approxHours": "約{h}"
+        },
+        "error": {
+            "notFoundTitle": "このページは存在しません",
+            "notFoundBody": "リンクが古いか、入力ミスの可能性があります。",
+            "genericTitle": "問題が発生しました",
+            "genericBody": "しばらくしてからもう一度お試しください。",
+            "backHome": "ホームへ"
+        },
+        "meta": {
+            "description": "MCUを正しい順番で、ネタバレなしで。"
+        }
+    },
+    "spoiler": {
+        "modeOn": "ネタバレ防止モード オン",
+        "modeOff": "すべてのネタバレを表示中",
+        "spoilersOff": "ネタバレ オフ",
+        "spoilersOn": "ネタバレ オン"
+    }
+}

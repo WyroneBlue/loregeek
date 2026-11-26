@@ -1,0 +1,46 @@
+{
+    "components": {
+        "button": {
+            "loading": "加载中"
+        },
+        "statusCheck": {
+            "open": "尚未观看",
+            "watched": "已观看",
+            "queued": "待观看",
+            "skipped": "已跳过",
+            "label": "{title}：{status}"
+        },
+        "input": {
+            "showPassword": "显示密码",
+            "hidePassword": "隐藏密码"
+        },
+        "search": {
+            "label": "搜索",
+            "placeholder": "搜索作品"
+        },
+        "spoiler": {
+            "title": "简介已隐藏",
+            "reveal": "仍然显示"
+        },
+        "progress": {
+            "valueText": "{value} / {max}"
+        },
+        "badge": {
+            "earned": "已获得",
+            "locked": "未解锁"
+        },
+        "logo": {
+            "label": "{app} 标志"
+        },
+        "starRating": {
+            "star": "{n} 星（满分 5 星）"
+        },
+        "toast": {
+            "region": "通知"
+        },
+        "stars": {
+            "value": "{n} 星（满分 5 星）",
+            "option": "{n} 星 | {n} 星"
+        }
+    }
+}

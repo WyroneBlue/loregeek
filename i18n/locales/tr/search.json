@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "Ara",
+        "label": "Ara",
+        "placeholder": "Bir yapım ara",
+        "back": "Geri",
+        "prompt": "{mode} içinde bir film veya dizi ara.",
+        "resultsHeading": "Yapımlar · {n}",
+        "empty": {
+            "title": "“{query}” için sonuç bulunamadı",
+            "body": "Yazımı kontrol et veya başka bir yapım dene.",
+            "status": "Sonuç yok",
+            "didYouMean": "'{title}' mi demek istedin?",
+            "otherMode": "{mode} içinde de var: {titles}",
+            "switchMode": "{mode} moduna geç",
+            "multiverse": "Çoklu Evren'de de var: {titles}",
+            "and": " ve "
+        },
+        "dropdown": {
+            "none": "“{query}” için sonuç bulunamadı",
+            "seeAll": "Tüm sonuçları gör",
+            "keys": "↑↓ seç · Enter aç · Esc kapat"
+        }
+    }
+}

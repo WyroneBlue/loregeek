@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "Cerca",
+        "label": "Cerca",
+        "placeholder": "Cerca un titolo",
+        "back": "Indietro",
+        "prompt": "Cerca un film o una serie in {mode}.",
+        "resultsHeading": "Titoli · {n}",
+        "empty": {
+            "title": "Nessun risultato per “{query}”",
+            "body": "Controlla l'ortografia o prova un altro titolo.",
+            "status": "Nessun risultato",
+            "didYouMean": "Forse cercavi '{title}'?",
+            "otherMode": "Anche in {mode}: {titles}",
+            "switchMode": "Passa a {mode}",
+            "multiverse": "Anche nel Multiverso: {titles}",
+            "and": " e "
+        },
+        "dropdown": {
+            "none": "Nessun risultato per “{query}”",
+            "seeAll": "Vedi tutti i risultati",
+            "keys": "↑↓ per scegliere · Invio per aprire · Esc per chiudere"
+        }
+    }
+}

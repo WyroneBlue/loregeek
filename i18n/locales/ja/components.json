@@ -1,0 +1,46 @@
+{
+    "components": {
+        "button": {
+            "loading": "読み込み中"
+        },
+        "statusCheck": {
+            "open": "未視聴",
+            "watched": "視聴済み",
+            "queued": "視聴予定",
+            "skipped": "スキップ済み",
+            "label": "{title}：{status}"
+        },
+        "input": {
+            "showPassword": "パスワードを表示",
+            "hidePassword": "パスワードを隠す"
+        },
+        "search": {
+            "label": "検索",
+            "placeholder": "作品を検索"
+        },
+        "spoiler": {
+            "title": "あらすじは非表示です",
+            "reveal": "それでも表示する"
+        },
+        "progress": {
+            "valueText": "{max}中{value}"
+        },
+        "badge": {
+            "earned": "獲得済み",
+            "locked": "未獲得"
+        },
+        "logo": {
+            "label": "{app}のロゴ"
+        },
+        "starRating": {
+            "star": "5つ星中{n}"
+        },
+        "toast": {
+            "region": "通知"
+        },
+        "stars": {
+            "value": "5つ星中{n}",
+            "option": "星{n}つ | 星{n}つ"
+        }
+    }
+}

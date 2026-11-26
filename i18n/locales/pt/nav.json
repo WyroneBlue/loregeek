@@ -1,0 +1,18 @@
+{
+    "nav": {
+        "timeline": "Linha do tempo",
+        "quiz": "Quiz",
+        "friends": "Amigos",
+        "leaderboard": "Ranking",
+        "profile": "Perfil",
+        "planet": "Planeta",
+        "multiverse": "Multiverso",
+        "home": "Início",
+        "explore": "Explorar",
+        "search": "Buscar",
+        "notifications": "Notificações",
+        "primary": "Navegação principal",
+        "skipToContent": "Pular para o conteúdo",
+        "homeLink": "{app}, início"
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "Compartir",
+        "title": "Comparte tu progreso",
+        "share": "Compartir",
+        "download": "Guardar imagen",
+        "downloaded": "Imagen guardada",
+        "failed": "No se pudo crear la imagen. Inténtalo de nuevo.",
+        "note": "Solo muestra títulos que ya has visto, nunca lo que viene después.",
+        "previewAlt": "Vista previa de tu imagen para compartir",
+        "format": {
+            "label": "Formato de imagen",
+            "story": "Story",
+            "square": "Cuadrado"
+        },
+        "hours": "{n} horas",
+        "phase": {
+            "headline": "He terminado la Fase {n}",
+            "titles": "{n} título | {n} títulos",
+            "badge": "insignia {name}"
+        },
+        "journey": {
+            "headline": "He terminado la historia principal",
+            "titles": "{n} título | {n} títulos"
+        },
+        "progress": {
+            "headline": "Mi viaje por el MCU",
+            "count": "{watched} de {total} títulos vistos"
+        }
+    },
+    "calendar": {
+        "open": "Añadir al calendario",
+        "title": "Añadir a tu calendario",
+        "when": "{date} · todo el día",
+        "reminder": "Con un recordatorio 1 día antes con Calendario de Apple o el archivo",
+        "google": "Google Calendar",
+        "apple": "Calendario de Apple",
+        "outlook": "Outlook",
+        "file": "Archivo de calendario (.ics)",
+        "note": "Tu calendario solo recibe el título y la fecha, sin resumen."
+    },
+    "install": {
+        "title": "Añade {app} a tu pantalla de inicio",
+        "body": "Así también funciona sin conexión",
+        "action": "Instalar",
+        "how": "¿Cómo?",
+        "stepsTitle": "Añadir a la pantalla de inicio",
+        "step1": "Toca Compartir en la barra de Safari",
+        "step2": "Elige \"Añadir a pantalla de inicio\"",
+        "step3": "Toca \"Añadir\""
+    }
+}

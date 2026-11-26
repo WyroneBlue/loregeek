@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "Esplora",
+        "back": "Torna a Esplora",
+        "worlds": {
+            "title": "Mondi",
+            "body": "Viaggia in {n} luoghi dell'MCU, da Asgard a New York, e scopri quali film sono ambientati lì.",
+            "open": "Apri in 3D",
+            "hint": "Trascina per ruotare · scorri per lo zoom · clicca un mondo",
+            "hintTouch": "Trascina per ruotare · pizzica per lo zoom · tocca un mondo"
+        },
+        "earth": {
+            "title": "Terra",
+            "hint": "{n} luoghi sulla Terra. Clicca un segnaposto.",
+            "hintTouch": "{n} luoghi sulla Terra. Tocca un segnaposto."
+        },
+        "quiz": {
+            "title": "Quiz",
+            "body": "Per ogni titolo che hai visto si sbloccano delle domande",
+            "meta": "Ancora nessuna domanda | {n} domanda | {n} domande"
+        },
+        "multiverse": {
+            "title": "Multiverso",
+            "body": "Varianti, What If…? e altre linee temporali",
+            "meta": "{n} universi"
+        },
+        "extras": {
+            "title": "Extra nascosti",
+            "body": "Easter egg che trovi strada facendo",
+            "meta": "{found} di {total}"
+        },
+        "scope": {
+            "label": "Spazio o Terra",
+            "space": "Spazio",
+            "earth": "Terra"
+        },
+        "types": {
+            "label": "Mostra",
+            "all": "Tutti",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "Il tuo dispositivo non supporta il 3D. La timeline e le pagine dei titoli funzionano comunque e mostrano gli stessi titoli.",
+            "action": "Torna a Esplora"
+        }
+    },
+    "location": {
+        "type_planet": "Pianeta",
+        "type_realm": "Regno",
+        "type_dimension": "Dimensione",
+        "type_construct": "Costrutto",
+        "type_region": "Regione",
+        "type_planets": "Pianeti",
+        "type_realms": "Regni",
+        "type_dimensions": "Dimensioni",
+        "type_constructs": "Costrutti",
+        "type_regions": "Regioni",
+        "titles": "{n} titolo | {n} titoli",
+        "watched": "{n} visti",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "Altre info si sbloccano dopo un titolo della Fase {phase}",
+        "reveal": "Mostra comunque",
+        "showAll": "Mostra tutti e {n}",
+        "showLess": "Mostra meno",
+        "close": "Chiudi",
+        "posters": "Titoli in questo luogo",
+        "noTitles": "Nessun titolo in questo luogo",
+        "hiddenMoreOther": "Altre info si sbloccano dopo un titolo successivo",
+        "laterTitles": "+{n} titolo successivo | +{n} titoli successivi"
+    },
+    "three": {
+        "loading": "Caricamento 3D",
+        "unavailable": {
+            "title": "Il 3D non funziona qui",
+            "body": "Il tuo dispositivo non supporta il 3D, oppure la vista 3D si è bloccata. La lista funziona sempre e mostra esattamente lo stesso.",
+            "action": "Vai alla lista"
+        },
+        "camera": {
+            "label": "Camera",
+            "here": "Vai a Sei qui",
+            "reset": "Reimposta",
+            "resetLabel": "Reimposta camera",
+            "zoomIn": "Ingrandisci",
+            "zoomOut": "Rimpicciolisci"
+        },
+        "settings": {
+            "open": "Vista",
+            "title": "Vista 3D",
+            "shape": "Forma",
+            "spiral": "Spirale",
+            "helix": "Elica",
+            "movement": "Movimento",
+            "snap": "Per titolo",
+            "free": "Libero",
+            "quality": "Qualità",
+            "low": "Bassa",
+            "medium": "Media",
+            "high": "Alta",
+            "prevNext": "Pulsanti precedente/successivo",
+            "posterTitles": "Titoli sui poster",
+            "reducedMotion": "Con 'Riduci movimento' attivo, la camera salta invece di volare e stelle e nebulose restano ferme. Lo imposti in Impostazioni → Aspetto.",
+            "reducedMotionShort": "Con 'Riduci movimento' la camera salta e stelle e nebulose restano ferme.",
+            "close": "Chiudi"
+        }
+    },
+    "extras": {
+        "title": "Extra nascosti",
+        "back": "Torna a Esplora",
+        "breadcrumb": "Esplora",
+        "intro": "Piccole sorprese che incontri strada facendo. Nessuna fretta, niente scade.",
+        "stonesHeading": "Gemme dell'Infinito",
+        "stonesCount": "{found} di {total}",
+        "foundOn": "Trovata il {date}",
+        "unknownName": "?",
+        "othersHeading": "Trovati anche",
+        "watcherFound": "Trovato in Mondi · badge + 200 XP",
+        "watcherHint": "Osserva da lontano, da qualche parte nelle viste 3D",
+        "stanLeeFound": "Passato {n}× · a volte spunta e basta",
+        "stanLeeHint": "A volte spunta e basta",
+        "snapFound": "Tutte e sei le gemme · trovate il {date}",
+        "footnote": "Trova tutte e sei le gemme e potrai schioccare le dita una volta. Preferisci di no? Disattiva gli extra nascosti nelle Impostazioni.",
+        "settingsLink": "Impostazioni",
+        "off": "Gli extra nascosti sono disattivati. Puoi riattivarli nelle Impostazioni.",
+        "foundStatus": "Trovato",
+        "notFoundStatus": "Non ancora trovato",
+        "stones": {
+            "spotLabel": "Una gemma nascosta",
+            "space_stone": {
+                "name": "Gemma dello Spazio",
+                "short": "SPAZIO",
+                "hint": "Vicino a Esplora"
+            },
+            "mind_stone": {
+                "name": "Gemma della Mente",
+                "short": "MENTE",
+                "hint": "Da qualche parte nella timeline 3D"
+            },
+            "reality_stone": {
+                "name": "Gemma della Realtà",
+                "short": "REALTÀ",
+                "hint": "Tra i mondi"
+            },
+            "power_stone": {
+                "name": "Gemma del Potere",
+                "short": "POTERE",
+                "hint": "Intorno a un pianeta"
+            },
+            "time_stone": {
+                "name": "Gemma del Tempo",
+                "short": "TEMPO",
+                "hint": "Sulla Terra"
+            },
+            "soul_stone": {
+                "name": "Gemma dell'Anima",
+                "short": "ANIMA",
+                "hint": "Dove guardi di meno"
+            }
+        },
+        "moment": {
+            "stone": "Hai trovato la {stone} · {n} di {total}",
+            "stanLee": "Excelsior! È passato Stan Lee."
+        },
+        "watcher": {
+            "title": "Sei stato visto",
+            "body": "Qualcuno ti osservava da sempre. Hai trovato l'Osservatore.",
+            "xp": "+{xp} XP",
+            "guest": "Accedi per ottenere il badge L'Osservatore e {xp} XP.",
+            "continue": "Continua a guardare"
+        },
+        "snap": {
+            "title": "Tutte e sei le gemme",
+            "body": "Hai schioccato le dita. Metà della tua lista sparisce per un attimo… e torna dopo 5 secondi. Le tue spunte restano.",
+            "reduced": "Con 'Riduci movimento' attivo vedi solo questo messaggio."
+        }
+    },
+    "multiverse": {
+        "title": "Multiverso",
+        "intro": "Film fuori dalla timeline principale dell'MCU. Non contano per i tuoi progressi.",
+        "universesHeading": "Universi · {n}",
+        "films": "{n} film | {n} film",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · non conta per i tuoi progressi",
+        "showAll": "Mostra tutti e {n}",
+        "showLess": "Mostra meno",
+        "titles": "Titoli in questo universo",
+        "open": "Apri {name}",
+        "notFound": "Questo universo non esiste.",
+        "back": "Torna al Multiverso",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "I film originali degli X-Men della 20th Century Fox, con Wolverine, il Professor X e Magneto."
+            },
+            "sony-verse": {
+                "name": "Sony's Spider-Man",
+                "about": "L'universo di Spider-Man della Sony, con Venom, Morbius e Kraven."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "La trilogia di Spider-Man di Sam Raimi con Tobey Maguire."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "I due film di Spider-Man di Marc Webb con Andrew Garfield."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "La trilogia di Blade con Wesley Snipes, il cacciatore di vampiri della Marvel."
+            }
+        },
+        "branches": {
+            "heading": "Diramazioni · {n}",
+            "intro": "Momenti in cui la linea temporale si divide. {unlocked} di {total} sbloccate: si sbloccano dopo il titolo in cui avvengono.",
+            "lockedPhase": "Si sblocca dopo un titolo della Fase {phase}",
+            "lockedOther": "Si sblocca dopo un titolo fuori dalle fasi principali",
+            "restMobile": "E altre {n}, nella Fase {phases}",
+            "restDesktop": "+ altre {n}, nella Fase {phases}",
+            "restNoPhase": "E altre {n}",
+            "restNoPhaseDesktop": "+ altre {n}",
+            "from": "Inizia in {title}",
+            "unlockedLabel": "Sbloccata",
+            "lockedLabel": "Bloccata"
+        }
+    },
+    "easterEggs": {
+        "watcher": "L'Osservatore",
+        "stanLee": "Stan Lee",
+        "snap": "Lo Schiocco"
+    }
+}

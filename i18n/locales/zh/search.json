@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "搜索",
+        "label": "搜索",
+        "placeholder": "搜索作品",
+        "back": "返回",
+        "prompt": "在{mode}中搜索电影或剧集。",
+        "resultsHeading": "作品 · {n}",
+        "empty": {
+            "title": "未找到与“{query}”相关的结果",
+            "body": "请检查拼写，或换个作品试试。",
+            "status": "无结果",
+            "didYouMean": "你是不是要找“{title}”？",
+            "otherMode": "{mode}中也有：{titles}",
+            "switchMode": "切换到{mode}",
+            "multiverse": "多元宇宙中也有：{titles}",
+            "and": "和"
+        },
+        "dropdown": {
+            "none": "未找到与“{query}”相关的结果",
+            "seeAll": "查看全部结果",
+            "keys": "↑↓ 选择 · Enter 打开 · Esc 关闭"
+        }
+    }
+}

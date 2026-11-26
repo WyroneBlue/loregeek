@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "Keşfet",
+        "back": "Keşfet'e dön",
+        "worlds": {
+            "title": "Dünyalar",
+            "body": "Asgard'dan New York'a MCU'daki {n} yeri gez ve hangi filmlerin orada geçtiğini gör.",
+            "open": "3D'de aç",
+            "hint": "Döndürmek için sürükle · yakınlaştırmak için kaydır · bir dünyaya tıkla",
+            "hintTouch": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir dünyaya dokun"
+        },
+        "earth": {
+            "title": "Dünya",
+            "hint": "Dünya'da {n} yer. Bir işarete tıkla.",
+            "hintTouch": "Dünya'da {n} yer. Bir işarete dokun."
+        },
+        "quiz": {
+            "title": "Quiz",
+            "body": "İzlediğin her yapım için sorular açılır",
+            "meta": "Henüz soru yok | {n} soru | {n} soru"
+        },
+        "multiverse": {
+            "title": "Çoklu Evren",
+            "body": "Varyantlar, What If…? ve diğer zaman çizgileri",
+            "meta": "{n} evren"
+        },
+        "extras": {
+            "title": "Gizli sürprizler",
+            "body": "Yolda bulduğun easter egg'ler",
+            "meta": "{found}/{total}"
+        },
+        "scope": {
+            "label": "Uzay veya Dünya",
+            "space": "Uzay",
+            "earth": "Dünya"
+        },
+        "types": {
+            "label": "Göster",
+            "all": "Tümü",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "Cihazın 3D'yi desteklemiyor. Zaman çizelgesi ve yapım sayfaları yine çalışır ve aynı yapımları gösterir.",
+            "action": "Keşfet'e dön"
+        }
+    },
+    "location": {
+        "type_planet": "Gezegen",
+        "type_realm": "Diyar",
+        "type_dimension": "Boyut",
+        "type_construct": "Yapı",
+        "type_region": "Bölge",
+        "type_planets": "Gezegenler",
+        "type_realms": "Diyarlar",
+        "type_dimensions": "Boyutlar",
+        "type_constructs": "Yapılar",
+        "type_regions": "Bölgeler",
+        "titles": "{n} yapım | {n} yapım",
+        "watched": "{n} izlendi",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "Daha fazla bilgi Phase {phase} içindeki bir yapımdan sonra açılır",
+        "reveal": "Yine de göster",
+        "showAll": "Tümünü göster ({n})",
+        "showLess": "Daha az göster",
+        "close": "Kapat",
+        "posters": "Bu yerdeki yapımlar",
+        "noTitles": "Bu yerde yapım yok",
+        "hiddenMoreOther": "Daha fazla bilgi sonraki bir yapımdan sonra açılır",
+        "laterTitles": "+{n} sonraki yapım | +{n} sonraki yapım"
+    },
+    "three": {
+        "loading": "3D yükleniyor",
+        "unavailable": {
+            "title": "3D burada çalışmıyor",
+            "body": "Cihazın 3D'yi desteklemiyor ya da 3D görünüm takıldı. Liste her zaman çalışır ve tam olarak aynısını gösterir.",
+            "action": "Listeye git"
+        },
+        "camera": {
+            "label": "Kamera",
+            "here": "Buradasın'a git",
+            "reset": "Sıfırla",
+            "resetLabel": "Kamerayı sıfırla",
+            "zoomIn": "Yakınlaştır",
+            "zoomOut": "Uzaklaştır"
+        },
+        "settings": {
+            "open": "Görünüm",
+            "title": "3D görünüm",
+            "shape": "Şekil",
+            "spiral": "Spiral",
+            "helix": "Sarmal",
+            "movement": "Hareket",
+            "snap": "Yapım yapım",
+            "free": "Serbest",
+            "quality": "Kalite",
+            "low": "Düşük",
+            "medium": "Orta",
+            "high": "Yüksek",
+            "prevNext": "Önceki/sonraki düğmeleri",
+            "posterTitles": "Posterlerde yapım adları",
+            "reducedMotion": "'Hareketi azalt' açıkken kamera uçmak yerine atlar, yıldızlar ve bulutsular sabit durur. Bunu Ayarlar → Ekran'dan ayarlarsın.",
+            "reducedMotionShort": "'Hareketi azalt' ile kamera atlar, yıldızlar ve bulutsular sabit durur.",
+            "close": "Kapat"
+        }
+    },
+    "extras": {
+        "title": "Gizli sürprizler",
+        "back": "Keşfet'e dön",
+        "breadcrumb": "Keşfet",
+        "intro": "Yol boyunca karşına çıkan küçük sürprizler. Acelesi yok, hiçbir şeyin süresi dolmaz.",
+        "stonesHeading": "Sonsuzluk Taşları",
+        "stonesCount": "{found}/{total}",
+        "foundOn": "Bulundu: {date}",
+        "unknownName": "?",
+        "othersHeading": "Bunlar da bulundu",
+        "watcherFound": "Dünyalar'da bulundu · rozet + 200 XP",
+        "watcherHint": "3D görünümlerde bir yerden, uzaktan izliyor",
+        "stanLeeFound": "{n}× uğradı · bazen öylece ortaya çıkıyor",
+        "stanLeeHint": "Bazen öylece ortaya çıkıyor",
+        "snapFound": "Altı taşın hepsi · bulundu: {date}",
+        "footnote": "Altı taşın hepsini bul, bir kez şıklatma hakkı kazan. İstemiyor musun? Gizli sürprizleri Ayarlar'dan kapat.",
+        "settingsLink": "Ayarlar",
+        "off": "Gizli sürprizler kapalı. Ayarlar'dan tekrar açabilirsin.",
+        "foundStatus": "Bulundu",
+        "notFoundStatus": "Henüz bulunmadı",
+        "stones": {
+            "spotLabel": "Gizli bir taş",
+            "space_stone": {
+                "name": "Uzay Taşı",
+                "short": "UZAY",
+                "hint": "Keşfet'in yakınında"
+            },
+            "mind_stone": {
+                "name": "Zihin Taşı",
+                "short": "ZİHİN",
+                "hint": "3D zaman çizelgesinde bir yerde"
+            },
+            "reality_stone": {
+                "name": "Gerçeklik Taşı",
+                "short": "GERÇEKLİK",
+                "hint": "Dünyaların arasında"
+            },
+            "power_stone": {
+                "name": "Güç Taşı",
+                "short": "GÜÇ",
+                "hint": "Bir gezegenin etrafında"
+            },
+            "time_stone": {
+                "name": "Zaman Taşı",
+                "short": "ZAMAN",
+                "hint": "Dünya'da"
+            },
+            "soul_stone": {
+                "name": "Ruh Taşı",
+                "short": "RUH",
+                "hint": "En az baktığın yerde"
+            }
+        },
+        "moment": {
+            "stone": "Buldun: {stone} · {n}/{total}",
+            "stanLee": "Excelsior! Stan Lee uğradı."
+        },
+        "watcher": {
+            "title": "Görüldün",
+            "body": "Biri baştan beri izliyordu. Gözcü'yü buldun.",
+            "xp": "+{xp} XP",
+            "guest": "Gözcü rozetini ve {xp} XP'yi almak için giriş yap.",
+            "continue": "İzlemeye devam et"
+        },
+        "snap": {
+            "title": "Altı taşın hepsi",
+            "body": "Parmaklarını şıklattın. Listenin yarısı bir anlığına kayboluyor… ve 5 saniye sonra geri geliyor. İşaretlerin korunur.",
+            "reduced": "'Hareketi azalt' açıkken sadece bu mesajı görürsün."
+        }
+    },
+    "multiverse": {
+        "title": "Çoklu Evren",
+        "intro": "Ana MCU zaman çizgisinin dışındaki filmler. İlerlemene sayılmazlar.",
+        "universesHeading": "Evrenler · {n}",
+        "films": "{n} film | {n} film",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · ilerlemene sayılmaz",
+        "showAll": "Tümünü göster ({n})",
+        "showLess": "Daha az göster",
+        "titles": "Bu evrendeki yapımlar",
+        "open": "Aç: {name}",
+        "notFound": "Bu evren yok.",
+        "back": "Çoklu Evren'e dön",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "20th Century Fox'un orijinal X-Men filmleri; Wolverine, Profesör X ve Magneto ile."
+            },
+            "sony-verse": {
+                "name": "Sony'nin Spider-Man'i",
+                "about": "Sony'nin Venom, Morbius ve Kraven etrafındaki kendi Spider-Man evreni."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "Sam Raimi'nin Tobey Maguire'lı Spider-Man üçlemesi."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "Marc Webb'in Andrew Garfield'lı iki Spider-Man filmi."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "Marvel'ın vampir avcısı Wesley Snipes'lı Blade üçlemesi."
+            }
+        },
+        "branches": {
+            "heading": "Dallar · {n}",
+            "intro": "Zaman çizgisinin ayrıldığı anlar. {total} daldan {unlocked} tanesi açıldı: geçtikleri yapımdan sonra açılırlar.",
+            "lockedPhase": "Phase {phase} içindeki bir yapımdan sonra açılır",
+            "lockedOther": "Ana Phase'lerin dışındaki bir yapımdan sonra açılır",
+            "restMobile": "Ve {n} tane daha, Phase {phases} içinde",
+            "restDesktop": "+ {n} tane daha, Phase {phases} içinde",
+            "restNoPhase": "Ve {n} tane daha",
+            "restNoPhaseDesktop": "+ {n} tane daha",
+            "from": "Başladığı yer: {title}",
+            "unlockedLabel": "Açık",
+            "lockedLabel": "Kilitli"
+        }
+    },
+    "easterEggs": {
+        "watcher": "Gözcü",
+        "stanLee": "Stan Lee",
+        "snap": "Şıklatma"
+    }
+}
