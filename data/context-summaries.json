@@ -138,5 +138,12 @@
     "summary": "Thor ontdekt dat zijn zus Hela bestaat en Asgard wil vernietigen. Gestrand op de planeet Sakaar moet hij ontsnappen uit gladiatorengevechten (waar hij de Hulk tegenkomt) en Hela stoppen.",
     "key_characters": ["Thor", "Loki", "Hela", "Valkyrie", "Hulk / Bruce Banner", "Grandmaster", "Korg"],
     "key_events": ["Odin sterft en onthult Hela's bestaan", "Thor verliest Mjolnir", "Thor ontdekt zijn bliksem-krachten", "Asgard wordt vernietigd (Ragnarok) om Hela te verslaan", "Asgardische vluchtelingen vertrekken in een schip", "Post-credits: Thanos' schip verschijnt"]
+  },
+  {
+    "title_slug": "avengers-doomsday",
+    "prerequisite_slugs": ["shang-chi-and-the-legend-of-the-ten-rings", "black-panther-wakanda-forever", "ant-man-and-the-wasp-quantumania", "loki-season-2", "deadpool-and-wolverine", "captain-america-brave-new-world", "thunderbolts", "the-fantastic-four-first-steps"],
+    "summary": null,
+    "key_characters": [],
+    "key_events": []
   }
 ]

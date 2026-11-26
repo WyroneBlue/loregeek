@@ -1,31 +1,31 @@
 [
   {
     "source_slug": "spider-man-no-way-home",
-    "affected_slug": "venom-let-there-be-carnage",
+    "affected_slug": "venom-let-there-be-carnage-sony",
     "description": "No Way Home's multiverse-spell trekt Venom kort naar het MCU-universum, waardoor Sony's Spider-Man Universe een directe connectie krijgt met de MCU",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
-    "affected_slug": "deadpool",
+    "affected_slug": "deadpool-fox",
     "description": "Deadpool & Wolverine brengt het Fox X-Men universum officieel in MCU-canon via de TVA en multiverse. Deadpool is nu een MCU-character.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
-    "affected_slug": "deadpool-2",
+    "affected_slug": "deadpool-2-fox",
     "description": "Events uit Deadpool 2 zijn nu MCU-relevant doordat Deadpool via de TVA in het MCU terechtkwam",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
-    "affected_slug": "logan",
+    "affected_slug": "logan-fox",
     "description": "Logan's verhaal wordt gecontextualiseerd als een alternatieve timeline binnen het multiverse, direct gerefereerd in Deadpool & Wolverine",
     "retcon_type": "timeline_shift"
   },
   {
     "source_slug": "deadpool-and-wolverine",
-    "affected_slug": "x-men-days-of-future-past",
+    "affected_slug": "x-men-days-of-future-past-fox",
     "description": "De Fox X-Men timeline wordt erkend als een bestaand universum binnen het MCU-multiverse",
     "retcon_type": "canon_change"
   },

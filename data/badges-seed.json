@@ -1,0 +1,231 @@
+[
+  {
+    "code": "caps_shield",
+    "name": "Captain America's Shield",
+    "description": "Watch every Phase 1 title.",
+    "icon": "shield",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "the-avengers"]
+    },
+    "sort_order": 1
+  },
+  {
+    "code": "mjolnir",
+    "name": "Mjolnir",
+    "description": "Watch all four Thor films.",
+    "icon": "hammer",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["thor", "thor-the-dark-world", "thor-ragnarok", "thor-love-and-thunder"]
+    },
+    "sort_order": 2
+  },
+  {
+    "code": "eye_of_agamotto",
+    "name": "Eye of Agamotto",
+    "description": "Watch both Doctor Strange films.",
+    "icon": "eye",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["doctor-strange", "doctor-strange-in-the-multiverse-of-madness"]
+    },
+    "sort_order": 3
+  },
+  {
+    "code": "web_shooters",
+    "name": "Web-Shooters",
+    "description": "Watch the four MCU Spider-Man films.",
+    "icon": "web",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["spider-man-homecoming", "spider-man-far-from-home", "spider-man-no-way-home", "spider-man-brand-new-day"]
+    },
+    "sort_order": 4
+  },
+  {
+    "code": "heart_shaped_herb",
+    "name": "Heart-Shaped Herb",
+    "description": "Watch both Black Panther films.",
+    "icon": "herb",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["black-panther", "black-panther-wakanda-forever"]
+    },
+    "sort_order": 5
+  },
+  {
+    "code": "pym_particles",
+    "name": "Pym Particles",
+    "description": "Watch all three Ant-Man films.",
+    "icon": "atom",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["ant-man", "ant-man-and-the-wasp", "ant-man-and-the-wasp-quantumania"]
+    },
+    "sort_order": 6
+  },
+  {
+    "code": "ten_rings",
+    "name": "Ten Rings",
+    "description": "Watch Shang-Chi and the Legend of the Ten Rings.",
+    "icon": "rings",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["shang-chi-and-the-legend-of-the-ten-rings"]
+    },
+    "sort_order": 7
+  },
+  {
+    "code": "darkhold",
+    "name": "Darkhold",
+    "description": "Watch WandaVision and Doctor Strange in the Multiverse of Madness.",
+    "icon": "book",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["wandavision", "doctor-strange-in-the-multiverse-of-madness"]
+    },
+    "sort_order": 8
+  },
+  {
+    "code": "tesseract",
+    "name": "Tesseract",
+    "description": "Watch Captain America: The First Avenger, The Avengers and Captain Marvel.",
+    "icon": "cube",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["captain-america-the-first-avenger", "the-avengers", "captain-marvel"]
+    },
+    "sort_order": 9
+  },
+  {
+    "code": "infinity_gauntlet",
+    "name": "Infinity Gauntlet",
+    "description": "Watch Avengers: Infinity War and Avengers: Endgame.",
+    "icon": "gauntlet",
+    "category": "artifact",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["avengers-infinity-war", "avengers-endgame"]
+    },
+    "sort_order": 10
+  },
+  {
+    "code": "first_watch",
+    "name": "First Watch",
+    "description": "Mark your first title as watched.",
+    "icon": "play",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "watch_any",
+      "count": 1
+    },
+    "sort_order": 11
+  },
+  {
+    "code": "watcher_found",
+    "name": "The Watcher",
+    "description": "You noticed the one who watches.",
+    "icon": "watcher",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "easter_egg",
+      "code": "the_watcher"
+    },
+    "sort_order": 12
+  },
+  {
+    "code": "half_way",
+    "name": "Halfway There",
+    "description": "Watch 31 of the 61 main story titles.",
+    "icon": "half",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "watch_count",
+      "count": 31,
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "the-avengers", "iron-man-3", "thor-the-dark-world", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "echo", "deadpool-and-wolverine", "agatha-all-along", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
+    },
+    "sort_order": 13
+  },
+  {
+    "code": "infinity_saga",
+    "name": "Infinity Saga",
+    "description": "Watch all 24 Infinity Saga titles.",
+    "icon": "infinity",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "the-avengers", "iron-man-3", "thor-the-dark-world", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home"]
+    },
+    "sort_order": 14
+  },
+  {
+    "code": "multiverse",
+    "name": "Multiverse",
+    "description": "Watch a title from 3 universes outside Earth-616.",
+    "icon": "orbit",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "universe_count",
+      "count": 3,
+      "universes": {
+        "blade-verse": ["blade-1998", "blade-ii", "blade-trinity"],
+        "fox-verse": ["x-men", "x2-x-men-united", "x-men-the-last-stand", "x-men-origins-wolverine", "x-men-first-class", "the-wolverine", "x-men-days-of-future-past-fox", "deadpool-fox", "x-men-apocalypse", "logan-fox", "deadpool-2-fox", "dark-phoenix", "the-new-mutants"],
+        "raimi-verse": ["spider-man-raimi", "spider-man-2-raimi", "spider-man-3-raimi"],
+        "webb-verse": ["the-amazing-spider-man", "the-amazing-spider-man-2"],
+        "sony-verse": ["venom-sony", "venom-let-there-be-carnage-sony", "morbius-sony", "madame-web-sony", "venom-the-last-dance-sony", "kraven-the-hunter"]
+      }
+    },
+    "sort_order": 15
+  },
+  {
+    "code": "lore_master",
+    "name": "Lore Master",
+    "description": "Read all 20 recaps.",
+    "icon": "scroll",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "recap_read_all",
+      "slugs": ["the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "the-avengers", "iron-man-3", "thor-the-dark-world", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "avengers-age-of-ultron", "captain-america-civil-war", "doctor-strange", "black-panther", "avengers-infinity-war", "avengers-endgame", "wandavision", "loki", "spider-man-no-way-home", "doctor-strange-in-the-multiverse-of-madness", "thor-ragnarok"]
+    },
+    "sort_order": 16
+  },
+  {
+    "code": "completionist",
+    "name": "Completionist",
+    "description": "Watch all 61 main story titles.",
+    "icon": "trophy",
+    "category": "milestone",
+    "xp": 200,
+    "rule": {
+      "type": "watch_all",
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "the-avengers", "iron-man-3", "thor-the-dark-world", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "echo", "deadpool-and-wolverine", "agatha-all-along", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
+    },
+    "sort_order": 17
+  }
+]

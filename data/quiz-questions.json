@@ -4,7 +4,7 @@
     "phase": "Phase 1",
     "title_slug": "iron-man",
     "question": "Wat is de naam van Tony Starks AI-assistent in de eerste Iron Man film?",
-    "options": ["FRIDAY", "JARVIS", "EDITH", "KAREN"],
+    "options": ["SIRI", "JARVIS", "HAL", "MAX"],
     "correct_index": 1,
     "difficulty": "easy"
   },
@@ -13,7 +13,7 @@
     "phase": "Phase 1",
     "title_slug": "iron-man",
     "question": "In welke grot bouwt Tony Stark zijn eerste Iron Man-pak?",
-    "options": ["Een Afghaanse grot", "Een Siberische bunker", "Een ondergrondse basis", "Een verlaten mijn"],
+    "options": ["Een Afghaanse grot", "Een bergbunker", "Een ondergrondse basis", "Een verlaten mijn"],
     "correct_index": 0,
     "difficulty": "easy"
   },
@@ -22,7 +22,7 @@
     "phase": "Phase 1",
     "title_slug": "the-incredible-hulk",
     "question": "Welke acteur speelt Bruce Banner in The Incredible Hulk?",
-    "options": ["Mark Ruffalo", "Eric Bana", "Edward Norton", "Bill Bixby"],
+    "options": ["Lou Ferrigno", "Eric Bana", "Edward Norton", "Bill Bixby"],
     "correct_index": 2,
     "difficulty": "easy"
   },
@@ -31,7 +31,7 @@
     "phase": "Phase 1",
     "title_slug": "thor",
     "question": "Hoe heet de regenboogbrug die Asgard verbindt met andere werelden?",
-    "options": ["De Bifrost", "De Convergentie", "Yggdrasil", "De Tesseract-brug"],
+    "options": ["De Bifrost", "De Sterrenpoort", "Yggdrasil", "De Tesseract-brug"],
     "correct_index": 0,
     "difficulty": "easy"
   },
@@ -48,9 +48,9 @@
     "id": 6,
     "phase": "Phase 1",
     "title_slug": "the-avengers",
-    "question": "Welk Infinity Stone zit in Loki's scepter?",
-    "options": ["Power Stone", "Space Stone", "Mind Stone", "Reality Stone"],
-    "correct_index": 2,
+    "question": "Waarmee neemt Loki de geest van Hawkeye en Erik Selvig over?",
+    "options": ["Met zijn scepter", "Met de Tesseract", "Met een gif", "Met Mjolnir"],
+    "correct_index": 0,
     "difficulty": "medium"
   },
   {
@@ -58,7 +58,7 @@
     "phase": "Phase 1",
     "title_slug": "the-avengers",
     "question": "Welk buitenaards ras valt New York binnen onder leiding van Loki?",
-    "options": ["De Kree", "De Chitauri", "De Skrulls", "De Dark Elves"],
+    "options": ["De Frost Giants", "De Chitauri", "De Asgardiërs", "Buitenaardse robots"],
     "correct_index": 1,
     "difficulty": "easy"
   },
@@ -75,9 +75,9 @@
     "id": 9,
     "phase": "Phase 2",
     "title_slug": "thor-the-dark-world",
-    "question": "Welke Infinity Stone is de Aether?",
-    "options": ["Power Stone", "Soul Stone", "Reality Stone", "Time Stone"],
-    "correct_index": 2,
+    "question": "Wie wil de Aether gebruiken om het universum in duisternis te storten?",
+    "options": ["Malekith", "Laufey", "Loki", "Odin"],
+    "correct_index": 0,
     "difficulty": "medium"
   },
   {
@@ -85,7 +85,7 @@
     "phase": "Phase 2",
     "title_slug": "captain-america-the-winter-soldier",
     "question": "Welke organisatie blijkt S.H.I.E.L.D. van binnenuit te hebben geïnfiltreerd?",
-    "options": ["A.I.M.", "HYDRA", "The Hand", "Leviathan"],
+    "options": ["A.I.M.", "HYDRA", "De Ten Rings", "Hammer Industries"],
     "correct_index": 1,
     "difficulty": "easy"
   },
@@ -102,9 +102,9 @@
     "id": 12,
     "phase": "Phase 2",
     "title_slug": "avengers-age-of-ultron",
-    "question": "Uit welke Infinity Stone is Vision geboren?",
-    "options": ["Space Stone", "Time Stone", "Mind Stone", "Soul Stone"],
-    "correct_index": 2,
+    "question": "Wat zit er in het voorhoofd van Vision?",
+    "options": ["De Mind Stone", "De Tesseract", "De Aether", "Een arc reactor"],
+    "correct_index": 0,
     "difficulty": "medium"
   },
   {
@@ -130,7 +130,7 @@
     "phase": "Phase 3",
     "title_slug": "spider-man-homecoming",
     "question": "Wie is de Vulture in het dagelijks leven?",
-    "options": ["Norman Osborn", "Adrian Toomes", "Mac Gargan", "Quentin Beck"],
+    "options": ["Herman Schultz", "Adrian Toomes", "Mac Gargan", "Phineas Mason"],
     "correct_index": 1,
     "difficulty": "medium"
   },
@@ -139,7 +139,7 @@
     "phase": "Phase 3",
     "title_slug": "thor-ragnarok",
     "question": "Op welke planeet wordt Thor gedwongen om als gladiator te vechten?",
-    "options": ["Knowhere", "Xandar", "Sakaar", "Vormir"],
+    "options": ["Knowhere", "Xandar", "Sakaar", "Jotunheim"],
     "correct_index": 2,
     "difficulty": "easy"
   },
@@ -148,7 +148,7 @@
     "phase": "Phase 3",
     "title_slug": "black-panther",
     "question": "Hoe heet het fictieve metaal waar Wakanda's technologie op gebaseerd is?",
-    "options": ["Adamantium", "Vibranium", "Uru", "Carbonadium"],
+    "options": ["Titanium", "Vibranium", "Palladium", "Platina"],
     "correct_index": 1,
     "difficulty": "easy"
   },
@@ -238,7 +238,7 @@
     "phase": "Phase 5",
     "title_slug": "deadpool-and-wolverine",
     "question": "Via welke organisatie reist Deadpool naar het MCU?",
-    "options": ["S.H.I.E.L.D.", "De X-Men", "De TVA", "De Fantastic Four"],
+    "options": ["S.H.I.E.L.D.", "De X-Men", "De TVA", "De Avengers"],
     "correct_index": 2,
     "difficulty": "easy"
   },
@@ -256,7 +256,7 @@
     "phase": "Phase 2",
     "title_slug": "ant-man",
     "question": "Wie is de originele Ant-Man die het pak doorgeeft aan Scott Lang?",
-    "options": ["Tony Stark", "Howard Stark", "Hank Pym", "Bill Foster"],
+    "options": ["Tony Stark", "Howard Stark", "Hank Pym", "Darren Cross"],
     "correct_index": 2,
     "difficulty": "medium"
   },
@@ -265,7 +265,7 @@
     "phase": "Phase 4",
     "title_slug": "shang-chi-and-the-legend-of-the-ten-rings",
     "question": "Hoe heet de vader van Shang-Chi?",
-    "options": ["The Mandarin", "Xu Wenwu", "Iron Fist", "Fu Manchu"],
+    "options": ["Death Dealer", "Xu Wenwu", "Iron Fist", "Razor Fist"],
     "correct_index": 1,
     "difficulty": "medium"
   },
