@@ -3,6 +3,7 @@ import { WATCH_STATUSES } from '#shared/catalog'
 import type { ProgressRemote, RemoteProgressRow } from '~/stores/progress'
 import type { ProfileRemote, ProfileRow } from '~/stores/profile'
 import { parseWatchPlan, type WatchPlan, type WatchPlanRemote } from '~/stores/watchPlan'
+import { OVERLAY_SELECT } from '~/stores/catalog'
 import { connectAccount, disconnectAccount, takeGuestMergeRequest } from '~/utils/accountSession'
 import { getStorage } from '~/utils/storage'
 import type { Database } from '~~/types/supabase'
@@ -59,6 +60,15 @@ export default defineNuxtPlugin(() => {
             return data ?? []
         })
     }
+
+    // Admin edits to titles win over the bundled data; fetched once, in the
+    // background, and ignored silently when offline.
+    void catalog.loadOverlay(async () => {
+        if (!navigator.onLine) throw new Error('offline')
+        const { data, error } = await client.from('titles').select(OVERLAY_SELECT)
+        if (error) throw error
+        return data ?? []
+    }, getStorage())
 
     function progressRemote(userId: string): ProgressRemote {
         return {

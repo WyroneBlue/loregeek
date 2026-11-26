@@ -177,6 +177,27 @@ async function main(): Promise<void> {
     check('fn_admin_write: delete is audited', deleted.error === null && await auditCount() === auditBefore + 2)
     const notAllowed = await service.rpc('fn_admin_write', { p_admin_id: a.user.id, p_entity: 'profiles', p_table: 'profiles', p_action: 'update', p_key: a.user.id, p_row: { is_admin: true } })
     check('fn_admin_write refuses tables outside its list', notAllowed.error !== null)
+
+    // fn_publish_recap: service role only, atomic (promote or merge, drop the draft, one audit row).
+    const publishAsUser = await a.client.rpc('fn_publish_recap', { p_title_id: ironMan, p_admin_id: a.user.id })
+    check('user cannot call fn_publish_recap', publishAsUser.error !== null)
+    const publishAsAnon = await anon.rpc('fn_publish_recap', { p_title_id: ironMan, p_admin_id: a.user.id })
+    check('anon cannot call fn_publish_recap', publishAsAnon.error !== null)
+    await service.from('context_summaries').delete().eq('title_id', ironMan)
+    const recapRows = async (): Promise<Array<{ status: string, summary_text: string | null }>> =>
+        ((await service.from('context_summaries').select('status, summary_text').eq('title_id', ironMan)).data ?? []) as Array<{ status: string, summary_text: string | null }>
+    const recapAudit = async (): Promise<number> => (await service.from('admin_audit_log').select('*', { count: 'exact', head: true }).eq('admin_id', a.user.id).eq('entity', 'context_summaries')).count ?? -1
+    const noDraft = await service.rpc('fn_publish_recap', { p_title_id: ironMan, p_admin_id: a.user.id })
+    check('fn_publish_recap: no draft is an error and writes no audit row', noDraft.error !== null && await recapAudit() === 0)
+    await service.from('context_summaries').insert({ title_id: ironMan, status: 'draft', summary_text: `draft ${runId}` })
+    const promoted = await service.rpc('fn_publish_recap', { p_title_id: ironMan, p_admin_id: a.user.id })
+    const afterPromote = await recapRows()
+    check('fn_publish_recap: a lone draft becomes the published row', promoted.error === null && afterPromote.length === 1 && afterPromote[0]?.status === 'published' && afterPromote[0]?.summary_text === `draft ${runId}` && await recapAudit() === 1, JSON.stringify(promoted.error ?? afterPromote))
+    await service.from('context_summaries').insert({ title_id: ironMan, status: 'draft', summary_text: `second ${runId}` })
+    const merged = await service.rpc('fn_publish_recap', { p_title_id: ironMan, p_admin_id: a.user.id })
+    const afterMerge = await recapRows()
+    check('fn_publish_recap: draft merges into published, draft removed, one more audit row', merged.error === null && afterMerge.length === 1 && afterMerge[0]?.status === 'published' && afterMerge[0]?.summary_text === `second ${runId}` && await recapAudit() === 2, JSON.stringify(merged.error ?? afterMerge))
+    await service.from('context_summaries').delete().eq('title_id', ironMan)
     await service.from('admin_audit_log').delete().eq('admin_id', a.user.id)
 
     // ---------- progress -> XP trigger ----------

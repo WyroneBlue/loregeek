@@ -684,6 +684,56 @@ begin
 end;
 $$;
 
+-- Publishes a recap draft atomically (service role only). context_summaries is
+-- unique on (title_id, status), so: with no published recap yet the draft row
+-- becomes published; otherwise the published row takes the draft's content and
+-- the draft is deleted. One transaction, one admin_audit_log row.
+create or replace function fn_publish_recap(
+    p_title_id integer,
+    p_admin_id uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    draft context_summaries%rowtype;
+    published_id bigint;
+    result jsonb;
+begin
+    select * into draft from context_summaries
+    where title_id = p_title_id and status = 'draft'
+    for update;
+    if not found then
+        raise exception 'draft_not_found' using errcode = 'P0002';
+    end if;
+
+    select id into published_id from context_summaries
+    where title_id = p_title_id and status = 'published'
+    for update;
+
+    if published_id is null then
+        update context_summaries set status = 'published' where id = draft.id
+        returning to_jsonb(context_summaries.*) into result;
+    else
+        update context_summaries set
+            summary_text = draft.summary_text,
+            prerequisite_title_ids = draft.prerequisite_title_ids,
+            key_characters = draft.key_characters,
+            key_events = draft.key_events,
+            spoiler_level = draft.spoiler_level
+        where id = published_id
+        returning to_jsonb(context_summaries.*) into result;
+        delete from context_summaries where id = draft.id;
+    end if;
+
+    insert into admin_audit_log (admin_id, entity, entity_id, action, summary)
+    values (p_admin_id, 'context_summaries', result ->> 'id', 'update', 'publish recap for title ' || p_title_id);
+    return result;
+end;
+$$;
+
 -- Legacy server helper; now service role only.
 create or replace function fn_create_notification(
     p_user_id uuid,
@@ -1168,6 +1218,8 @@ revoke execute on function fn_notify(uuid, text, jsonb) from public, anon, authe
 revoke execute on function fn_create_notification(uuid, text, text, text, jsonb) from public, anon, authenticated;
 revoke execute on function fn_admin_write(uuid, text, text, text, text, text, jsonb, text, boolean) from public, anon, authenticated;
 grant execute on function fn_admin_write(uuid, text, text, text, text, text, jsonb, text, boolean) to service_role;
+revoke execute on function fn_publish_recap(integer, uuid) from public, anon, authenticated;
+grant execute on function fn_publish_recap(integer, uuid) to service_role;
 revoke execute on function fn_recalc_xp(uuid) from public, anon, authenticated;
 revoke execute on function trg_xp_events_recalc() from public, anon, authenticated;
 revoke execute on function trg_progress_xp() from public, anon, authenticated;

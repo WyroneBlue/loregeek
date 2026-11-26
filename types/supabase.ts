@@ -1548,6 +1548,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      fn_publish_recap: { Args: { p_admin_id: string; p_title_id: number }; Returns: Json };
       fn_answer_quiz: { Args: { p_answer: number; p_question_id: number }; Returns: Json };
       fn_create_notification: {
         Args: {

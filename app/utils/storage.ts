@@ -50,6 +50,8 @@ export const STORAGE_KEYS = {
     hiddenExtras: 'loregeek:hidden-extras',
     /** The journey-complete screen was shown once (shared/catalog/journey.ts). */
     journeyShown: 'loregeek:journey-complete-shown',
+    /** Last good titles overlay from the database (stores/catalog.ts); a cache, safe to delete. */
+    catalogOverlay: 'loregeek:catalog-overlay',
     /** Legacy 3D view settings (composables/useSettings.ts, reworked in phase 10). */
     view3d: 'loregeek:view-3d',
 } as const
