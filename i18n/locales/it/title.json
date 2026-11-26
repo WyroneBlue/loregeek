@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Nelle puntate precedenti",
             "sub": "Recupera in {min} min: {titles}",
-            "detailed": "Dettagliato · {n} titolo | Dettagliato · {n} titoli",
             "missed": "Solo quelli persi · {n} titolo | Solo quelli persi · {n} titoli"
         },
         "synopsis": {

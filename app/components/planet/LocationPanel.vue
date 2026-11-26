@@ -123,7 +123,8 @@ const allTitles = computed<McuTitle[]>(() =>
         .sort((a, b) => a.chronology_index - b.chronology_index),
 )
 
-const here = useHereAnchor()
+/** "Hier ben je" (next up, from the jump-in anchor when there is one): visible by name, never in "+N latere titels". */
+const here = useHereSlug()
 const split = computed(() => splitLocationTitles(allTitles.value, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter, hereSlug: here.value }))
 /** Titles shown by name and poster; the rest is just "+N latere titels". */
 const titles = computed(() => split.value.visible)

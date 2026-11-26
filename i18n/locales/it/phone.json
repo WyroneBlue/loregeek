@@ -64,6 +64,8 @@
             "title": "Blocca gli spoiler sul tuo telefono",
             "body": "Ci pensa SpoilerGuard, la nostra app Android gratuita. Copre i post con queste parole in app come YouTube, Reddit e WhatsApp. Tocca una parola per disattivarla.",
             "keywords": "Parole che vengono coperte",
+            "keywordsCoverTitle": "Parole nascoste",
+            "keywordsCoverBody": "Nominano personaggi e squadre di questo titolo. SpoilerGuard le blocca anche se non le guardi.",
             "blocks": "Blocca",
             "blocksValue": "Da adesso",
             "stops": "Smette",

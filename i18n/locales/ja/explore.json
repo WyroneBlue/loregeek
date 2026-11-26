@@ -110,7 +110,7 @@
         "foundOn": "{date}に発見",
         "unknownName": "?",
         "othersHeading": "その他の発見",
-        "watcherFound": "ワールドで発見 · バッジ + 200 XP",
+        "watcherFound": "ワールドで発見 · バッジ + {xp} XP",
         "watcherHint": "3D表示のどこかで、遠くから見守っています",
         "stanLeeFound": "{n}回登場 · ときどき突然現れます",
         "stanLeeHint": "ときどき突然現れます",

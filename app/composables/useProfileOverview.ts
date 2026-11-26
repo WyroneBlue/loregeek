@@ -9,6 +9,7 @@
  * XP and level come from useLevel() (xp_total plus the optimistic delta).
  */
 import {
+    approxHoursLabel,
     isJourneyComplete,
     MAIN_PHASES,
     phaseNumber,
@@ -52,7 +53,8 @@ export function useProfileOverview() {
     ))
 
     const summary = computed(() => progress.summary(modeTitles.value.map(title => title.slug)))
-    const hoursWatched = computed(() => Math.round(runtimeTotal(modeTitles.value.filter(title => watchedSet.value.has(title.slug))).hours))
+    /** "± 12": runtimes are never exact, so hours are always shown as an approximation. */
+    const hoursWatched = computed(() => approxHoursLabel(runtimeTotal(modeTitles.value.filter(title => watchedSet.value.has(title.slug)))))
     const remaining = computed(() => Math.max(0, summary.value.total - summary.value.watched))
 
     const xpToNext = computed(() => level.level.value.needed - level.level.value.current)

@@ -201,6 +201,18 @@ export function planSync(desired: ReadonlyMap<string, SpoilerGuardTitle>, synced
     return ops
 }
 
+/**
+ * Sign-out on a shared device: forget everything the synced record says about
+ * the account (its watched states and what was sent for them) but keep which
+ * slugs SpoilerGuard holds. The next sync then re-sends every desired title
+ * with the next person's state (empty hash = changed) and still removes the
+ * titles that are no longer wanted. Deleting the record outright would leave
+ * those titles in SpoilerGuard, since only differences are sent.
+ */
+export function forgetSyncedState(synced: SyncedTitles): SyncedTitles {
+    return Object.fromEntries(Object.keys(synced).map(slug => [slug, { hash: '', watched: false }]))
+}
+
 export function hasOps(ops: SyncOps): boolean {
     return ops.upserts.length + ops.watched.length + ops.removes.length > 0
 }

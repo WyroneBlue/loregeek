@@ -86,6 +86,7 @@
 import { ArrowLeft, ChevronLeft, Eye, Gem, Glasses, Lock, Zap } from 'lucide-vue-next'
 import { STONE_CODES } from '#shared/catalog'
 import { STONE_STYLE } from '~/composables/useEasterEggs'
+import { badges } from '~/data/catalog'
 
 const { t } = useI18n()
 const { formatDate } = useFormat()
@@ -102,6 +103,9 @@ function shortDate(value: string): string {
     return formatDate(value, { day: 'numeric', month: 'short' }).replace(/\.$/, '')
 }
 
+/** XP of the badge The Watcher earns (from its rule data, never hardcoded in the copy). */
+const WATCHER_BADGE_XP = badges.find(badge => badge.rule.type === 'easter_egg' && badge.rule.code === 'the_watcher')?.xp ?? 0
+
 const stones = computed(() => STONE_CODES.map((code) => {
     const found = extras.discovery(code)
     return { code, found: found !== null, date: found ? shortDate(found.foundAt) : '' }
@@ -117,7 +121,7 @@ const others = computed(() => {
             icon: Eye,
             name: t('easterEggs.watcher'),
             found: watcher !== null,
-            text: watcher ? t('extras.watcherFound') : t('extras.watcherHint'),
+            text: watcher ? t('extras.watcherFound', { xp: WATCHER_BADGE_XP }) : t('extras.watcherHint'),
         },
         {
             code: 'stan_lee',

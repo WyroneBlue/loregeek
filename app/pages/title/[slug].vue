@@ -35,7 +35,7 @@
         <template v-else>
             <!-- Desktop backdrop band (QXBPz). -->
             <div class="relative hidden h-[22.5rem] overflow-hidden bg-bg-raised desktop:block" aria-hidden="true">
-                <img v-if="title.backdrop_url" :src="title.backdrop_url" alt="" class="size-full object-cover" decoding="async" @error="hideBrokenImage">
+                <img v-if="backdrop" :src="backdrop" alt="" class="size-full object-cover" decoding="async" @error="hideBrokenImage">
                 <div class="scrim-backdrop absolute inset-0" />
             </div>
 
@@ -44,7 +44,7 @@
                     <TitleHero
                         :title="title.title"
                         :meta="meta"
-                        :backdrop="title.backdrop_url"
+                        :backdrop="backdrop"
                         :label="positionLabel"
                         @back="goBack"
                     />
@@ -186,7 +186,7 @@
                         unwatched title it is not rendered until the synopsis cover is revealed
                         (one reveal for both); without a synopsis the cast gets its own cover.
                     -->
-                    <section v-if="credits?.cast.length && (castVisible || !title.overview)" class="flex flex-col gap-2 desktop:order-last" aria-labelledby="cast-heading" data-testid="cast-section">
+                    <section v-if="credits?.cast.length && (castVisible || !title.overview)" class="flex flex-col gap-2" aria-labelledby="cast-heading" data-testid="cast-section">
                         <h2 id="cast-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('titlePage.cast.heading') }}</h2>
                         <UiSpoilerCover :covered="!castVisible" :body="coverBody" data-testid="cast-cover" @reveal="reveal(title.slug)">
                             <p class="text-ui text-fg-2 desktop:text-base" data-testid="title-cast">{{ credits.cast.join(', ') }}</p>
@@ -216,7 +216,7 @@
                 :title="title.title"
                 :tmdb-id="title.tmdb_id"
                 :type="title.type"
-                :backdrop="title.backdrop_url"
+                :backdrop="backdrop"
                 :fallback-url="title.trailer_url"
             />
             <TitleTicketsSheet v-if="isUpcoming" v-model:open="ticketsOpen" :title="title.title" :release-date="title.release_date" />
@@ -228,9 +228,9 @@
 import { ArrowLeft, CalendarPlus, ChevronRight, CircleCheck, EyeOff, History, Play, Route, Ticket, WifiOff } from 'lucide-vue-next'
 import {
     buildPrerequisiteIndex,
+    canShowTitleBackdrop,
     daysUntil,
     isInMode,
-    isCastVisible,
     isRetconVisible,
     parseIsoDate,
     phasePosition,
@@ -367,7 +367,14 @@ const reviewsPlacement = computed<'top' | 'bottom' | null>(() => {
 })
 
 const retconVisible = computed(() => (title.value ? isRetconVisible(title.value, watchedSet.value) : false))
-const related = computed(() => (title.value ? relatedTitles(title.value, catalog.titles) : []))
+/** "Zelfde personages": with the spoiler filter on, never a later unwatched title (no character returns revealed). */
+const related = computed(() => (title.value
+    ? relatedTitles(title.value, catalog.titles, 4, {
+        spoilerFilterOn: settings.spoilerFilter,
+        watched: watchedSet.value,
+        hereSlug: hereSlug.value,
+    })
+    : []))
 
 /** Released titles before this one that are neither watched nor skipped (spoiler cover copy). */
 const earlierOpen = computed(() => {
@@ -381,20 +388,23 @@ const earlierOpen = computed(() => {
 })
 
 /** "Hier ben je": the next-up title in the active mode (from the jump-in anchor, if any). */
-const anchor = useHereAnchor()
-const hereSlug = computed(() => selectHereSlug(sortTitles(catalog.forMode(settings.mode), 'release'), progress.watchStatusOf, anchor.value))
-const castVisible = computed(() => isCastVisible({
-    spoilerFilterOn: settings.spoilerFilter,
-    watched: status.value === 'watched',
-    isHere: hereSlug.value === slug.value,
-    revealed: !isCovered(slug.value),
-}))
+const hereSlug = useHereSlug()
+const castVisible = useCastVisible(slug)
+
+/** Release day: the key-art backdrop waits until the user reaches the title's phase (as on home). */
+const backdrop = computed(() => {
+    const entry = title.value
+    if (!entry?.backdrop_url) return null
+    const here = hereSlug.value ? catalog.title(hereSlug.value) ?? null : null
+    return canShowTitleBackdrop(entry, here, new Date()) ? entry.backdrop_url : null
+})
 
 const coverBody = computed(() => (earlierOpen.value > 0
     ? t('titlePage.synopsis.coverEarlier', earlierOpen.value)
     : t('titlePage.synopsis.coverTitle', { title: title.value?.title ?? '' })))
 
-// Recap row: describes and opens the level from recapRowLevel (hidden when that level is empty).
+// Recap row: describes and opens the level from recapRowLevel ("Voor mij", or "Alleen gemist" after a
+// jump-in; hidden when that level has no recap text, never a fallback to "Gedetailleerd").
 const { levels, minutesFor, hasRecap, rowLevel } = useRecap(slug)
 /** Set by the row; the deep link (?recap=1) leaves it null and opens on the default level. */
 const recapStartLevel = ref<RecapLevel | null>(null)
@@ -418,9 +428,9 @@ watch(recapOpen, (open) => {
 const recapSub = computed(() => {
     const level = rowLevel.value
     if (!level) return ''
-    if (level !== 'for_me') {
-        const n = levels.value[level].length
-        return t(`titlePage.recapRow.${level}`, { n }, n)
+    if (level === 'missed') {
+        const n = levels.value.missed.length
+        return t('titlePage.recapRow.missed', { n }, n)
     }
     const shown = levels.value.for_me.filter(item => item.summary)
     const names = shown.map(item => item.title?.title ?? item.slug)

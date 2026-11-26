@@ -11,7 +11,7 @@
 import type { User } from '@supabase/supabase-js'
 import { cancelGuestMerge, requestGuestMerge } from '~/utils/accountSession'
 import { mapAuthError, safeRedirect, type AuthFailure } from '~/utils/authErrors'
-import { clearAccountStorage, getStorage, readJson, removeKey, STORAGE_KEYS, writeJson, type ListableStorage } from '~/utils/storage'
+import { clearSignOutStorage, getStorage, readJson, removeKey, STORAGE_KEYS, writeJson, type ListableStorage } from '~/utils/storage'
 import type { Database } from '~~/types/supabase'
 
 export type OAuthProvider = 'google' | 'apple'
@@ -177,8 +177,10 @@ export function useAuth() {
 
     /**
      * Signs out and removes this account's local caches (every
-     * `loregeek:*:<userId>` key: progress, plan, badges), so the next person
-     * on a shared device starts from the guest state. Device preferences,
+     * `loregeek:*:<userId>` key: progress, plan, badges), the pending e-mail
+     * (sessionStorage) and the account's watched states in the SpoilerGuard
+     * sync record, so the next person on a shared device starts from the
+     * guest state. Device preferences,
      * guest data and the catalogue overlay stay. Callers flush pending
      * changes first and warn when some could not be sent (settings page).
      */
@@ -187,7 +189,8 @@ export function useAuth() {
         // Offline the global sign-out fails and keeps the session: then end it locally.
         const { error } = await client.auth.signOut().catch((caught: unknown) => ({ error: caught }))
         if (error) await client.auth.signOut({ scope: 'local' }).catch(() => {})
-        clearAccountStorage(getStorage() as ListableStorage | null, userId)
+        clearSignOutStorage(getStorage() as ListableStorage | null, sessionStore(), userId)
+        usePhoneProtectionStore().forgetAccountSync()
         await navigateTo('/login')
     }
 

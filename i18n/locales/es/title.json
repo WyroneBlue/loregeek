@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Anteriormente",
             "sub": "Ponte al día en {min} min: {titles}",
-            "detailed": "Detallado · {n} título | Detallado · {n} títulos",
             "missed": "Solo lo omitido · {n} título | Solo lo omitido · {n} títulos"
         },
         "synopsis": {

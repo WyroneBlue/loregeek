@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Önceki bölümlerde",
             "sub": "{min} dakikada yetiş: {titles}",
-            "detailed": "Ayrıntılı · {n} yapım | Ayrıntılı · {n} yapım",
             "missed": "Sadece kaçırılanlar · {n} yapım | Sadece kaçırılanlar · {n} yapım"
         },
         "synopsis": {

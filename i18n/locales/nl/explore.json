@@ -110,7 +110,7 @@
         "foundOn": "Gevonden {date}",
         "unknownName": "?",
         "othersHeading": "Ook gevonden",
-        "watcherFound": "Gevonden in Werelden · badge + 200 XP",
+        "watcherFound": "Gevonden in Werelden · badge + {xp} XP",
         "watcherHint": "Hij kijkt mee vanuit de verte, ergens in de 3D-weergaves",
         "stanLeeFound": "Kwam {n}× langs · hij duikt soms zomaar op",
         "stanLeeHint": "Hij duikt soms zomaar even op",

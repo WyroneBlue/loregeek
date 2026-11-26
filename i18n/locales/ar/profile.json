@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "مع الحساب",
-                    "body": "بريدك الإلكتروني واسم المستخدم والاسم المعروض والملصق الذي تختاره صورةً رمزية وإعداداتك (ترتيب المشاهدة وفلتر حرق الأحداث وخيارات الخصوصية)."
+                    "body": "بريدك الإلكتروني واسم المستخدم والاسم المعروض والملصق الذي تختاره صورةً رمزية وإعداداتك (ترتيب المشاهدة و«إخفاء الملخصات» وخيارات الخصوصية)."
                 },
                 "progress": {
                     "title": "تقدّمك",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "على جهازك",
-                    "body": "دون حساب نحتفظ بتقدّمك وإعداداتك (اللغة وترتيب المشاهدة وفلتر حرق الأحداث وتقليل الحركة) في التخزين المحلي لمتصفحك أو للتطبيق فقط. لا تغادر هذه البيانات جهازك أبدًا. وعند تسجيل الدخول ننقل تقدّمك إلى حسابك."
+                    "body": "دون حساب نحتفظ بتقدّمك وإعداداتك (اللغة وترتيب المشاهدة و«إخفاء الملخصات» وتقليل الحركة) في التخزين المحلي لمتصفحك أو للتطبيق فقط. لا تغادر هذه البيانات جهازك أبدًا. وعند تسجيل الدخول ننقل تقدّمك إلى حسابك."
                 },
                 "purpose": {
                     "title": "لأي غرض",
@@ -321,7 +321,7 @@
         "notFound": "لم يُعثر عليها بعد",
         "watchedList": "تمت مشاهدة: {titles}",
         "next": "التالي: {title}",
-        "guestBody": "سجّل الدخول للاحتفاظ بشاراتك. كضيف ترى تقدّمك فقط.",
+        "guestBody": "أنشئ حسابًا للاحتفاظ بشاراتك. كضيف ترى تقدّمك فقط.",
         "guestAction": "إنشاء حساب",
         "celebrate": {
             "meta": "شارة جديدة · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "شارك هذا"
         },
         "howTo": {
-            "caps_shield": "شاهد أعمال المرحلة 1 الـ6 كلها.",
-            "mjolnir": "شاهد أفلام Thor الـ4 كلها.",
-            "eye_of_agamotto": "شاهد فيلمي Doctor Strange كليهما.",
-            "web_shooters": "شاهد أفلام Spider-Man الـ4 في MCU.",
-            "heart_shaped_herb": "شاهد فيلمي Black Panther كليهما.",
-            "pym_particles": "شاهد أفلام Ant-Man الـ3 كلها.",
+            "caps_shield": "شاهد أعمال المرحلة 1 الـ{total} كلها.",
+            "mjolnir": "شاهد أفلام Thor الـ{total} كلها.",
+            "eye_of_agamotto": "شاهد أفلام Doctor Strange الـ{total} كلها.",
+            "web_shooters": "شاهد أفلام Spider-Man الـ{total} في MCU.",
+            "heart_shaped_herb": "شاهد أفلام Black Panther الـ{total} كلها.",
+            "pym_particles": "شاهد أفلام Ant-Man الـ{total} كلها.",
             "ten_rings": "شاهد Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "شاهد العملين اللذين يظهر فيهما هذا الكتاب.",
-            "tesseract": "شاهد الأعمال الـ3 التي يؤدي فيها Tesseract دورًا.",
-            "infinity_gauntlet": "شاهد الفيلمين اللذين يؤدي فيهما القفاز دورًا.",
+            "darkhold": "شاهد الأعمال الـ{total} التي يظهر فيها هذا الكتاب.",
+            "tesseract": "شاهد الأعمال الـ{total} التي يؤدي فيها Tesseract دورًا.",
+            "infinity_gauntlet": "شاهد الأفلام الـ{total} التي يؤدي فيها القفاز دورًا.",
             "first_watch": "حدّد أول عمل لك كمُشاهَد.",
             "watcher_found": "هناك من يراقب. أبقِ عينيك مفتوحتين على الخط الزمني.",
-            "half_way": "شاهد 31 من أعمال القصة الرئيسية الـ61.",
-            "infinity_saga": "شاهد أعمال Infinity Saga الـ24 كلها.",
-            "multiverse": "شاهد عملًا من 3 أكوان خارج Earth-616.",
-            "lore_master": "اقرأ الخلاصات الـ20 كلها.",
-            "completionist": "شاهد أعمال القصة الرئيسية الـ61 كلها."
+            "half_way": "شاهد {part} من أعمال القصة الرئيسية الـ{total}.",
+            "infinity_saga": "شاهد أعمال Infinity Saga الـ{total} كلها.",
+            "multiverse": "شاهد عملًا من {total} أكوان خارج Earth-616.",
+            "lore_master": "اقرأ الخلاصات الـ{total} كلها.",
+            "completionist": "شاهد أعمال القصة الرئيسية الـ{total} كلها."
         },
         "done": {
-            "caps_shield": "شاهدت أعمال المرحلة 1 الـ6 كلها.",
-            "mjolnir": "شاهدت أفلام Thor الـ4 كلها.",
-            "eye_of_agamotto": "شاهدت فيلمي Doctor Strange كليهما.",
-            "web_shooters": "شاهدت أفلام Spider-Man الـ4 في MCU.",
-            "heart_shaped_herb": "شاهدت فيلمي Black Panther كليهما.",
-            "pym_particles": "شاهدت أفلام Ant-Man الـ3 كلها.",
+            "caps_shield": "شاهدت أعمال المرحلة 1 الـ{total} كلها.",
+            "mjolnir": "شاهدت أفلام Thor الـ{total} كلها.",
+            "eye_of_agamotto": "شاهدت أفلام Doctor Strange الـ{total} كلها.",
+            "web_shooters": "شاهدت أفلام Spider-Man الـ{total} في MCU.",
+            "heart_shaped_herb": "شاهدت أفلام Black Panther الـ{total} كلها.",
+            "pym_particles": "شاهدت أفلام Ant-Man الـ{total} كلها.",
             "ten_rings": "شاهدت Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "شاهدت العملين اللذين يظهر فيهما هذا الكتاب.",
-            "tesseract": "شاهدت الأعمال الـ3 التي يؤدي فيها Tesseract دورًا.",
-            "infinity_gauntlet": "شاهدت الفيلمين اللذين يؤدي فيهما القفاز دورًا.",
+            "darkhold": "شاهدت الأعمال الـ{total} التي يظهر فيها هذا الكتاب.",
+            "tesseract": "شاهدت الأعمال الـ{total} التي يؤدي فيها Tesseract دورًا.",
+            "infinity_gauntlet": "شاهدت الأفلام الـ{total} التي يؤدي فيها القفاز دورًا.",
             "first_watch": "حدّدت أول عمل لك كمُشاهَد.",
             "watcher_found": "لاحظت من يراقب.",
-            "half_way": "شاهدت 31 من أعمال القصة الرئيسية الـ61.",
-            "infinity_saga": "شاهدت أعمال Infinity Saga الـ24 كلها.",
-            "multiverse": "شاهدت أعمالًا من 3 أكوان خارج Earth-616.",
-            "lore_master": "قرأت الخلاصات الـ20 كلها.",
-            "completionist": "شاهدت أعمال القصة الرئيسية الـ61 كلها."
+            "half_way": "شاهدت {part} من أعمال القصة الرئيسية الـ{total}.",
+            "infinity_saga": "شاهدت أعمال Infinity Saga الـ{total} كلها.",
+            "multiverse": "شاهدت أعمالًا من {total} أكوان خارج Earth-616.",
+            "lore_master": "قرأت الخلاصات الـ{total} كلها.",
+            "completionist": "شاهدت أعمال القصة الرئيسية الـ{total} كلها."
         }
     },
     "notificationSettings": {

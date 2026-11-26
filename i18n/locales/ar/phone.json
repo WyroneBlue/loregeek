@@ -64,6 +64,8 @@
             "title": "احجب حرق الأحداث على هاتفك",
             "body": "يتولى ذلك SpoilerGuard، تطبيقنا المجاني لـ Android. يغطّي المنشورات التي تحتوي على هذه الكلمات في تطبيقات مثل YouTube وReddit وWhatsApp. اضغط على كلمة لإيقافها.",
             "keywords": "الكلمات التي تُغطّى",
+            "keywordsCoverTitle": "الكلمات مخفية",
+            "keywordsCoverBody": "تذكر شخصيات وفرقًا من هذا العمل. يحجبها SpoilerGuard حتى لو لم تطّلع عليها.",
             "blocks": "يبدأ الحجب",
             "blocksValue": "من الآن",
             "stops": "يتوقف",

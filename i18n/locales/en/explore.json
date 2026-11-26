@@ -110,7 +110,7 @@
         "foundOn": "Found {date}",
         "unknownName": "?",
         "othersHeading": "Also found",
-        "watcherFound": "Found in Worlds · badge + 200 XP",
+        "watcherFound": "Found in Worlds · badge + {xp} XP",
         "watcherHint": "He watches from the distance, somewhere in the 3D views",
         "stanLeeFound": "Dropped by {n}× · he sometimes just shows up",
         "stanLeeHint": "He sometimes just shows up",

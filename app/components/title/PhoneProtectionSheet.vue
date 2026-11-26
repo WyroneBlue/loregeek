@@ -22,15 +22,30 @@
         <div v-if="info" class="flex flex-col gap-6">
             <p class="text-ui text-fg-2">{{ $t('phoneProtection.sheet.body') }}</p>
 
-            <div role="group" :aria-label="$t('phoneProtection.sheet.keywords')" class="-m-1 flex flex-wrap" data-testid="phone-keywords">
-                <UiChip
-                    v-for="word in info.keywords"
-                    :key="word"
-                    :selected="!disabled.includes(word)"
-                    class="px-1"
-                    @update:selected="toggle(word, $event)"
-                >{{ word }}</UiChip>
-            </div>
+            <!--
+                The words name characters and teams (e.g. a return in a later
+                title), so they follow the cast rule: covered and NOT in the DOM
+                for a later unwatched title until "Toon toch" (one reveal for
+                synopsis, cast and these words). What is sent to SpoilerGuard
+                does not change.
+            -->
+            <UiSpoilerCover
+                :covered="!keywordsVisible"
+                :title="$t('phoneProtection.sheet.keywordsCoverTitle')"
+                :body="$t('phoneProtection.sheet.keywordsCoverBody')"
+                data-testid="phone-keywords-cover"
+                @reveal="reveal(slug)"
+            >
+                <div role="group" :aria-label="$t('phoneProtection.sheet.keywords')" class="-m-1 flex flex-wrap" data-testid="phone-keywords">
+                    <UiChip
+                        v-for="word in info.keywords"
+                        :key="word"
+                        :selected="!disabled.includes(word)"
+                        class="px-1"
+                        @update:selected="toggle(word, $event)"
+                    >{{ word }}</UiChip>
+                </div>
+            </UiSpoilerCover>
 
             <dl class="flex flex-col">
                 <div class="flex justify-between gap-4 border-b border-border py-3 text-sm">
@@ -81,6 +96,8 @@ const emit = defineEmits<{ 'update:open': [value: boolean] }>()
 
 const { formatDate } = useFormat()
 const { phone, info: infoFor, block, unblock } = usePhoneProtection()
+const { reveal } = useSpoilerFilter()
+const keywordsVisible = useCastVisible(() => props.slug)
 
 const info = computed(() => {
     void phone.revision

@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "Met een account",
-                    "body": "Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, spoilerfilter en je privacykeuzes)."
+                    "body": "Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, 'Verberg samenvattingen' en je privacykeuzes)."
                 },
                 "progress": {
                     "title": "Je voortgang",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "Op je apparaat",
-                    "body": "Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, spoilerfilter, minder beweging) alleen in de lokale opslag van je browser of app. Die gegevens verlaten je apparaat niet. Log je in, dan zetten we je voortgang over naar je account."
+                    "body": "Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, 'Verberg samenvattingen', minder beweging) alleen in de lokale opslag van je browser of app. Die gegevens verlaten je apparaat niet. Log je in, dan zetten we je voortgang over naar je account."
                 },
                 "purpose": {
                     "title": "Waarvoor",
@@ -321,7 +321,7 @@
         "notFound": "Nog niet gevonden",
         "watchedList": "Gezien: {titles}",
         "next": "Volgende: {title}",
-        "guestBody": "Log in om je badges te bewaren. Als gast zie je alleen je voortgang.",
+        "guestBody": "Maak een account om je badges te bewaren. Als gast zie je alleen je voortgang.",
         "guestAction": "Account maken",
         "celebrate": {
             "meta": "Badge verdiend · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "Deel dit"
         },
         "howTo": {
-            "caps_shield": "Kijk alle 6 titels uit Fase 1.",
-            "mjolnir": "Kijk alle 4 Thor-films.",
-            "eye_of_agamotto": "Kijk beide Doctor Strange-films.",
-            "web_shooters": "Kijk de 4 MCU Spider-Man-films.",
-            "heart_shaped_herb": "Kijk beide Black Panther-films.",
-            "pym_particles": "Kijk alle 3 Ant-Man-films.",
+            "caps_shield": "Kijk alle {total} titels uit Fase 1.",
+            "mjolnir": "Kijk alle {total} Thor-films.",
+            "eye_of_agamotto": "Kijk de {total} Doctor Strange-films.",
+            "web_shooters": "Kijk de {total} MCU Spider-Man-films.",
+            "heart_shaped_herb": "Kijk de {total} Black Panther-films.",
+            "pym_particles": "Kijk alle {total} Ant-Man-films.",
             "ten_rings": "Kijk Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "Kijk de 2 titels waarin dit boek opduikt.",
-            "tesseract": "Kijk de 3 titels waarin de Tesseract een rol speelt.",
-            "infinity_gauntlet": "Kijk de 2 films waarin de Gauntlet een rol speelt.",
+            "darkhold": "Kijk de {total} titels waarin dit boek opduikt.",
+            "tesseract": "Kijk de {total} titels waarin de Tesseract een rol speelt.",
+            "infinity_gauntlet": "Kijk de {total} films waarin de Gauntlet een rol speelt.",
             "first_watch": "Markeer je eerste titel als gezien.",
             "watcher_found": "Iemand kijkt mee. Houd je ogen open op de tijdlijn.",
-            "half_way": "Kijk 31 van de 61 titels van Hoofdverhaal.",
-            "infinity_saga": "Kijk alle 24 titels van de Infinity Saga.",
-            "multiverse": "Kijk een titel uit 3 universums buiten Earth-616.",
-            "lore_master": "Lees alle 20 recaps.",
-            "completionist": "Kijk alle 61 titels van Hoofdverhaal."
+            "half_way": "Kijk {part} van de {total} titels van Hoofdverhaal.",
+            "infinity_saga": "Kijk alle {total} titels van de Infinity Saga.",
+            "multiverse": "Kijk een titel uit {total} universums buiten Earth-616.",
+            "lore_master": "Lees alle {total} recaps.",
+            "completionist": "Kijk alle {total} titels van Hoofdverhaal."
         },
         "done": {
-            "caps_shield": "Je keek alle 6 titels uit Fase 1.",
-            "mjolnir": "Je keek alle 4 Thor-films.",
-            "eye_of_agamotto": "Je keek beide Doctor Strange-films.",
-            "web_shooters": "Je keek de 4 MCU Spider-Man-films.",
-            "heart_shaped_herb": "Je keek beide Black Panther-films.",
-            "pym_particles": "Je keek alle 3 Ant-Man-films.",
+            "caps_shield": "Je keek alle {total} titels uit Fase 1.",
+            "mjolnir": "Je keek alle {total} Thor-films.",
+            "eye_of_agamotto": "Je keek de {total} Doctor Strange-films.",
+            "web_shooters": "Je keek de {total} MCU Spider-Man-films.",
+            "heart_shaped_herb": "Je keek de {total} Black Panther-films.",
+            "pym_particles": "Je keek alle {total} Ant-Man-films.",
             "ten_rings": "Je keek Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "Je keek beide titels waarin dit boek opduikt.",
-            "tesseract": "Je keek de 3 titels waarin de Tesseract een rol speelt.",
-            "infinity_gauntlet": "Je keek beide films waarin de Gauntlet een rol speelt.",
+            "darkhold": "Je keek de {total} titels waarin dit boek opduikt.",
+            "tesseract": "Je keek de {total} titels waarin de Tesseract een rol speelt.",
+            "infinity_gauntlet": "Je keek de {total} films waarin de Gauntlet een rol speelt.",
             "first_watch": "Je markeerde je eerste titel als gezien.",
             "watcher_found": "Je zag degene die meekijkt.",
-            "half_way": "Je keek 31 van de 61 titels van Hoofdverhaal.",
-            "infinity_saga": "Je keek alle 24 titels van de Infinity Saga.",
-            "multiverse": "Je keek titels uit 3 universums buiten Earth-616.",
-            "lore_master": "Je las alle 20 recaps.",
-            "completionist": "Je keek alle 61 titels van Hoofdverhaal."
+            "half_way": "Je keek {part} van de {total} titels van Hoofdverhaal.",
+            "infinity_saga": "Je keek alle {total} titels van de Infinity Saga.",
+            "multiverse": "Je keek titels uit {total} universums buiten Earth-616.",
+            "lore_master": "Je las alle {total} recaps.",
+            "completionist": "Je keek alle {total} titels van Hoofdverhaal."
         }
     },
     "notificationSettings": {

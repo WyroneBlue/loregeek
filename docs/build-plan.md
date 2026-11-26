@@ -324,6 +324,7 @@
   - Recursive prerequisite chain minus watched; "Alleen de directe" is level one only.
   - Finish date from tempo.
   - Jump-in sets `here_title_id`, leaves earlier titles open, and makes that target's recap default to "Alleen gemist". It is never a primary button.
+  - **Recap row (decision, hardening 2):** the "Wat vooraf ging" row on the title page describes and opens the default level only. Without a jump-in it shows only when "Voor mij" has recap text, otherwise it is hidden (no fallback to "Gedetailleerd", which lists titles the user has not seen). With a jump-in it stays on "Alleen gemist". In the RecapSheet the note "Bevat alleen titels die je al hebt gezien" shows only on "Voor mij"; "Gedetailleerd" and "Alleen gemist" say "Bevat ook titels die je nog niet zag" (`recapRowLevel`, `recapNoteKey` in `shared/catalog/recap.ts`).
 - **Acceptance:** unit test: Black Panther gives 8, minus Iron Man gives 7 + goal; direct gives 1. Playwright: create a plan, home shows the plan card.
 - **Tier:** opus; plan UI and jump-in sheet are parallel.
 

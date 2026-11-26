@@ -110,7 +110,7 @@
         "foundOn": "{date} 发现",
         "unknownName": "?",
         "othersHeading": "其他发现",
-        "watcherFound": "在“世界”中发现 · 徽章 + 200 XP",
+        "watcherFound": "在“世界”中发现 · 徽章 + {xp} XP",
         "watcherHint": "他在远处注视着，就在某个 3D 视图里",
         "stanLeeFound": "来客串了 {n} 次 · 他有时会突然现身",
         "stanLeeHint": "他有时会突然现身",

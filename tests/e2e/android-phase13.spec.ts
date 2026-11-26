@@ -160,6 +160,9 @@ test.describe('android (stubbed plugin)', () => {
         await row.click()
         const sheet = page.getByTestId('phone-protection-sheet')
         await expect(sheet.getByRole('heading', { name: 'Blokkeer spoilers op je telefoon' })).toBeVisible()
+        // Thor is a later unwatched title (Iron Man is next up): the words sit under the spoiler cover.
+        await expect(sheet.getByTestId('phone-keywords')).toHaveCount(0)
+        await sheet.getByTestId('phone-keywords-cover').getByRole('button', { name: 'Toch tonen' }).click()
         await expect(sheet.getByTestId('phone-keywords').getByRole('button')).toContainText(['Thor', 'Loki', 'Jane Foster', 'Odin', 'Heimdall', 'Asgardians'])
         await sheet.getByRole('button', { name: 'Odin' }).click()
         await expect(sheet.getByRole('button', { name: 'Odin' })).toHaveAttribute('aria-pressed', 'false')
@@ -184,6 +187,35 @@ test.describe('android (stubbed plugin)', () => {
         await expect(toggle).toHaveAttribute('aria-checked', 'true')
         const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('loregeek:phone-protection') ?? '{}'))
         expect(stored.autoReleases).toBe(true)
+    })
+
+    test('a later title keeps its character words covered (review MUST 2), the sync is unchanged', async ({ page }) => {
+        // A Phase 1 guest: Iron Man watched, so "Hier ben je" is The Incredible Hulk.
+        const progress = { v: 1, entries: { 'iron-man': { status: 'watched', at: '2026-11-24T10:00:00.000Z' } }, ticks: 0 }
+        await setup(page, { android: ACTIVE, storage: { 'loregeek:progress': JSON.stringify(progress) } })
+        await page.goto('/title/avengers-endgame')
+        await page.getByTestId('phone-protection-row').click()
+        const sheet = page.getByTestId('phone-protection-sheet')
+        const cover = sheet.getByTestId('phone-keywords-cover')
+        await expect(cover).toContainText('Woorden verborgen')
+        await expect(sheet.getByTestId('phone-keywords')).toHaveCount(0)
+        // Not hidden by CSS: the words are not in the DOM at all.
+        const html = await sheet.evaluate(element => element.innerHTML)
+        expect(html).not.toContain('Spider-Man')
+        expect(html).not.toContain('Peter Parker')
+
+        // Blocking still sends every word to SpoilerGuard.
+        await sheet.getByTestId('phone-block-confirm').click()
+        await expect.poll(async () => {
+            const upserts = await calls(page, 'upsertTitle')
+            return upserts.flatMap(call => (call.args as { titles: Array<{ id: string, keywords: string[] }> }).titles)
+                .find(title => title.id === 'avengers-endgame')?.keywords ?? []
+        }, { timeout: 6000 }).toContain('Spider-Man')
+
+        // "Toch tonen" reveals them (one reveal with the synopsis and cast).
+        await page.getByTestId('phone-protection-row').click()
+        await page.getByTestId('phone-keywords-cover').getByRole('button', { name: 'Toch tonen' }).click()
+        await expect(page.getByTestId('phone-keywords').getByRole('button', { name: 'Spider-Man' })).toBeVisible()
     })
 
     test('the widget gets a spoiler-safe payload', async ({ page }) => {

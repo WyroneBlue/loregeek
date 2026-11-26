@@ -110,7 +110,7 @@
         "foundOn": "Encontrada em {date}",
         "unknownName": "?",
         "othersHeading": "Também encontrados",
-        "watcherFound": "Encontrado em Mundos · insígnia + 200 XP",
+        "watcherFound": "Encontrado em Mundos · insígnia + {xp} XP",
         "watcherHint": "Ele observa de longe, em algum lugar das visualizações 3D",
         "stanLeeFound": "Apareceu {n}× · às vezes ele simplesmente aparece",
         "stanLeeHint": "Às vezes ele simplesmente aparece",

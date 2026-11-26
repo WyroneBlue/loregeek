@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "アカウントがある場合",
-                    "body": "メールアドレス、ユーザー名、表示名、アバターとして選んだポスター、設定（視聴順、ネタバレフィルター、プライバシーの選択）。"
+                    "body": "メールアドレス、ユーザー名、表示名、アバターとして選んだポスター、設定（視聴順、「あらすじを隠す」、プライバシーの選択）。"
                 },
                 "progress": {
                     "title": "あなたの進捗",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "あなたの端末上",
-                    "body": "アカウントがない場合、進捗と設定（言語、視聴順、ネタバレフィルター、モーションの軽減）はブラウザまたはアプリのローカルストレージにのみ保存されます。そのデータが端末の外に出ることはありません。ログインすると、進捗はアカウントに移行されます。"
+                    "body": "アカウントがない場合、進捗と設定（言語、視聴順、「あらすじを隠す」、モーションの軽減）はブラウザまたはアプリのローカルストレージにのみ保存されます。そのデータが端末の外に出ることはありません。ログインすると、進捗はアカウントに移行されます。"
                 },
                 "purpose": {
                     "title": "利用目的",
@@ -321,7 +321,7 @@
         "notFound": "未発見",
         "watchedList": "視聴済み：{titles}",
         "next": "次へ：{title}",
-        "guestBody": "ログインするとバッジを保持できます。ゲストの場合は進捗のみ表示されます。",
+        "guestBody": "アカウントを作成するとバッジを保持できます。ゲストの場合は進捗のみ表示されます。",
         "guestAction": "アカウントを作成",
         "celebrate": {
             "meta": "バッジ獲得 · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "シェアする"
         },
         "howTo": {
-            "caps_shield": "フェーズ1の6作品をすべて観る。",
-            "mjolnir": "Thor の映画4作をすべて観る。",
-            "eye_of_agamotto": "Doctor Strange の映画2作を両方観る。",
-            "web_shooters": "MCU の Spider-Man 映画4作を観る。",
-            "heart_shaped_herb": "Black Panther の映画2作を両方観る。",
-            "pym_particles": "Ant-Man の映画3作をすべて観る。",
+            "caps_shield": "フェーズ1の{total}作品をすべて観る。",
+            "mjolnir": "Thor の映画{total}作をすべて観る。",
+            "eye_of_agamotto": "Doctor Strange の映画{total}作をすべて観る。",
+            "web_shooters": "MCU の Spider-Man 映画{total}作を観る。",
+            "heart_shaped_herb": "Black Panther の映画{total}作をすべて観る。",
+            "pym_particles": "Ant-Man の映画{total}作をすべて観る。",
             "ten_rings": "Shang-Chi and the Legend of the Ten Rings を観る。",
-            "darkhold": "この書物が登場する2作品を観る。",
-            "tesseract": "四次元キューブが重要な役割を果たす3作品を観る。",
-            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画2作を観る。",
+            "darkhold": "この書物が登場する{total}作品を観る。",
+            "tesseract": "四次元キューブが重要な役割を果たす{total}作品を観る。",
+            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画{total}作を観る。",
             "first_watch": "最初の作品を視聴済みにする。",
             "watcher_found": "誰かが見ています。タイムラインで目を凝らしてください。",
-            "half_way": "メインストーリー61作品のうち31作品を観る。",
-            "infinity_saga": "Infinity Saga の24作品をすべて観る。",
-            "multiverse": "Earth-616 以外の3つのユニバースの作品を観る。",
-            "lore_master": "20件のおさらいをすべて読む。",
-            "completionist": "メインストーリー61作品をすべて観る。"
+            "half_way": "メインストーリー{total}作品のうち{part}作品を観る。",
+            "infinity_saga": "Infinity Saga の{total}作品をすべて観る。",
+            "multiverse": "Earth-616 以外の{total}つのユニバースの作品を観る。",
+            "lore_master": "{total}件のおさらいをすべて読む。",
+            "completionist": "メインストーリー{total}作品をすべて観る。"
         },
         "done": {
-            "caps_shield": "フェーズ1の6作品をすべて観ました。",
-            "mjolnir": "Thor の映画4作をすべて観ました。",
-            "eye_of_agamotto": "Doctor Strange の映画2作を両方観ました。",
-            "web_shooters": "MCU の Spider-Man 映画4作を観ました。",
-            "heart_shaped_herb": "Black Panther の映画2作を両方観ました。",
-            "pym_particles": "Ant-Man の映画3作をすべて観ました。",
+            "caps_shield": "フェーズ1の{total}作品をすべて観ました。",
+            "mjolnir": "Thor の映画{total}作をすべて観ました。",
+            "eye_of_agamotto": "Doctor Strange の映画{total}作をすべて観ました。",
+            "web_shooters": "MCU の Spider-Man 映画{total}作を観ました。",
+            "heart_shaped_herb": "Black Panther の映画{total}作をすべて観ました。",
+            "pym_particles": "Ant-Man の映画{total}作をすべて観ました。",
             "ten_rings": "Shang-Chi and the Legend of the Ten Rings を観ました。",
-            "darkhold": "この書物が登場する2作品を両方観ました。",
-            "tesseract": "四次元キューブが重要な役割を果たす3作品を観ました。",
-            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画2作を両方観ました。",
+            "darkhold": "この書物が登場する{total}作品をすべて観ました。",
+            "tesseract": "四次元キューブが重要な役割を果たす{total}作品を観ました。",
+            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画{total}作をすべて観ました。",
             "first_watch": "最初の作品を視聴済みにしました。",
             "watcher_found": "見守る者に気づきました。",
-            "half_way": "メインストーリー61作品のうち31作品を観ました。",
-            "infinity_saga": "Infinity Saga の24作品をすべて観ました。",
-            "multiverse": "Earth-616 以外の3つのユニバースの作品を観ました。",
-            "lore_master": "20件のおさらいをすべて読みました。",
-            "completionist": "メインストーリー61作品をすべて観ました。"
+            "half_way": "メインストーリー{total}作品のうち{part}作品を観ました。",
+            "infinity_saga": "Infinity Saga の{total}作品をすべて観ました。",
+            "multiverse": "Earth-616 以外の{total}つのユニバースの作品を観ました。",
+            "lore_master": "{total}件のおさらいをすべて読みました。",
+            "completionist": "メインストーリー{total}作品をすべて観ました。"
         }
     },
     "notificationSettings": {

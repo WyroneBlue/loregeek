@@ -64,6 +64,8 @@
             "title": "Telefonunda spoiler'ları engelle",
             "body": "Bunu ücretsiz Android uygulamamız SpoilerGuard yapar. YouTube, Reddit ve WhatsApp gibi uygulamalarda bu kelimeleri içeren gönderileri gizler. Kapatmak için bir kelimeye dokun.",
             "keywords": "Gizlenen kelimeler",
+            "keywordsCoverTitle": "Kelimeler gizli",
+            "keywordsCoverBody": "Bu yapımdaki karakterleri ve takımları adlandırırlar. Onlara bakmasan da SpoilerGuard onları engeller.",
             "blocks": "Engelleme",
             "blocksValue": "Şu andan itibaren",
             "stops": "Bitiş",

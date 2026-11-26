@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "拥有账户时",
-                    "body": "你的邮箱地址、用户名、显示名称、你选作头像的海报，以及你的设置（观看顺序、剧透过滤和隐私选项）。"
+                    "body": "你的邮箱地址、用户名、显示名称、你选作头像的海报，以及你的设置（观看顺序、“隐藏简介”和隐私选项）。"
                 },
                 "progress": {
                     "title": "你的进度",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "在你的设备上",
-                    "body": "没有账户时，我们只会把你的进度和设置（语言、观看顺序、剧透过滤、减弱动态效果）保存在浏览器或应用的本地存储中。这些数据绝不会离开你的设备。登录后，我们会将你的进度转移到你的账户中。"
+                    "body": "没有账户时，我们只会把你的进度和设置（语言、观看顺序、“隐藏简介”、减弱动态效果）保存在浏览器或应用的本地存储中。这些数据绝不会离开你的设备。登录后，我们会将你的进度转移到你的账户中。"
                 },
                 "purpose": {
                     "title": "用途",
@@ -321,7 +321,7 @@
         "notFound": "尚未发现",
         "watchedList": "已观看：{titles}",
         "next": "下一部：《{title}》",
-        "guestBody": "登录即可保留你的徽章。访客只能查看进度。",
+        "guestBody": "创建账户即可保留你的徽章。访客只能查看进度。",
         "guestAction": "创建账户",
         "celebrate": {
             "meta": "获得徽章 · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "分享"
         },
         "howTo": {
-            "caps_shield": "看完 Phase 1 的全部 6 部作品。",
-            "mjolnir": "看完全部 4 部 Thor 电影。",
-            "eye_of_agamotto": "看完两部 Doctor Strange 电影。",
-            "web_shooters": "看完 MCU 的 4 部 Spider-Man 电影。",
-            "heart_shaped_herb": "看完两部 Black Panther 电影。",
-            "pym_particles": "看完全部 3 部 Ant-Man 电影。",
+            "caps_shield": "看完 Phase 1 的全部 {total} 部作品。",
+            "mjolnir": "看完全部 {total} 部 Thor 电影。",
+            "eye_of_agamotto": "看完全部 {total} 部 Doctor Strange 电影。",
+            "web_shooters": "看完 MCU 的 {total} 部 Spider-Man 电影。",
+            "heart_shaped_herb": "看完全部 {total} 部 Black Panther 电影。",
+            "pym_particles": "看完全部 {total} 部 Ant-Man 电影。",
             "ten_rings": "看完《Shang-Chi and the Legend of the Ten Rings》。",
-            "darkhold": "看完这本书出现过的 2 部作品。",
-            "tesseract": "看完宇宙魔方发挥作用的 3 部作品。",
-            "infinity_gauntlet": "看完无限手套发挥作用的 2 部电影。",
+            "darkhold": "看完这本书出现过的 {total} 部作品。",
+            "tesseract": "看完宇宙魔方发挥作用的 {total} 部作品。",
+            "infinity_gauntlet": "看完无限手套发挥作用的 {total} 部电影。",
             "first_watch": "将你的第一部作品标记为已观看。",
             "watcher_found": "有人在注视着。在时间线上留心观察。",
-            "half_way": "看完主线故事 61 部作品中的 31 部。",
-            "infinity_saga": "看完无限传奇的全部 24 部作品。",
-            "multiverse": "看完来自地球-616 之外 3 个宇宙的作品。",
-            "lore_master": "读完全部 20 篇回顾。",
-            "completionist": "看完主线故事的全部 61 部作品。"
+            "half_way": "看完主线故事 {total} 部作品中的 {part} 部。",
+            "infinity_saga": "看完无限传奇的全部 {total} 部作品。",
+            "multiverse": "看完来自地球-616 之外 {total} 个宇宙的作品。",
+            "lore_master": "读完全部 {total} 篇回顾。",
+            "completionist": "看完主线故事的全部 {total} 部作品。"
         },
         "done": {
-            "caps_shield": "你看完了 Phase 1 的全部 6 部作品。",
-            "mjolnir": "你看完了全部 4 部 Thor 电影。",
-            "eye_of_agamotto": "你看完了两部 Doctor Strange 电影。",
-            "web_shooters": "你看完了 MCU 的 4 部 Spider-Man 电影。",
-            "heart_shaped_herb": "你看完了两部 Black Panther 电影。",
-            "pym_particles": "你看完了全部 3 部 Ant-Man 电影。",
+            "caps_shield": "你看完了 Phase 1 的全部 {total} 部作品。",
+            "mjolnir": "你看完了全部 {total} 部 Thor 电影。",
+            "eye_of_agamotto": "你看完了全部 {total} 部 Doctor Strange 电影。",
+            "web_shooters": "你看完了 MCU 的 {total} 部 Spider-Man 电影。",
+            "heart_shaped_herb": "你看完了全部 {total} 部 Black Panther 电影。",
+            "pym_particles": "你看完了全部 {total} 部 Ant-Man 电影。",
             "ten_rings": "你看完了《Shang-Chi and the Legend of the Ten Rings》。",
-            "darkhold": "你看完了这本书出现过的两部作品。",
-            "tesseract": "你看完了宇宙魔方发挥作用的 3 部作品。",
-            "infinity_gauntlet": "你看完了无限手套发挥作用的两部电影。",
+            "darkhold": "你看完了这本书出现过的 {total} 部作品。",
+            "tesseract": "你看完了宇宙魔方发挥作用的 {total} 部作品。",
+            "infinity_gauntlet": "你看完了无限手套发挥作用的 {total} 部电影。",
             "first_watch": "你将第一部作品标记为已观看。",
             "watcher_found": "你注意到了那位注视者。",
-            "half_way": "你看完了主线故事 61 部作品中的 31 部。",
-            "infinity_saga": "你看完了无限传奇的全部 24 部作品。",
-            "multiverse": "你看完了来自地球-616 之外 3 个宇宙的作品。",
-            "lore_master": "你读完了全部 20 篇回顾。",
-            "completionist": "你看完了主线故事的全部 61 部作品。"
+            "half_way": "你看完了主线故事 {total} 部作品中的 {part} 部。",
+            "infinity_saga": "你看完了无限传奇的全部 {total} 部作品。",
+            "multiverse": "你看完了来自地球-616 之外 {total} 个宇宙的作品。",
+            "lore_master": "你读完了全部 {total} 篇回顾。",
+            "completionist": "你看完了主线故事的全部 {total} 部作品。"
         }
     },
     "notificationSettings": {

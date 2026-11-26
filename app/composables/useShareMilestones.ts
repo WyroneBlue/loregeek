@@ -4,7 +4,7 @@
  * user's own watched set (selectShareTitles), copy comes from i18n and there
  * is never a synopsis or anything about what is next.
  */
-import { MAIN_PHASES, isJourneyComplete, JOURNEY_MODE, phaseNumber, runtimeTotal, sortTitles } from '#shared/catalog'
+import { approxHoursLabel, MAIN_PHASES, isJourneyComplete, JOURNEY_MODE, phaseNumber, runtimeTotal, sortTitles } from '#shared/catalog'
 import { XP_VALUES } from '#shared/xp'
 import { MAX_SHARE_POSTERS, selectShareTitles } from '#shared/share'
 import type { McuTitle } from '#shared/schemas'
@@ -26,7 +26,6 @@ export function useShareMilestones() {
     const settings = useSettingsStore()
     const profile = useProfileStore()
     const badges = useBadges()
-    const { formatNumber } = useFormat()
 
     const byline = computed(() => {
         const current = profile.profile
@@ -39,8 +38,9 @@ export function useShareMilestones() {
     const modeTitles = computed(() => sortTitles(catalog.forMode(settings.mode), settings.order))
     const isWatched = (slug: string) => progress.watchStatusOf(slug)
 
-    function hours(titles: readonly McuTitle[]): number {
-        return Math.round(runtimeTotal(titles).hours)
+    /** "± 179": runtimes are never exact, so hours are always an approximation. */
+    function hours(titles: readonly McuTitle[]): string {
+        return approxHoursLabel(runtimeTotal(titles))
     }
 
     function phaseTitles(n: number): McuTitle[] {
@@ -69,7 +69,7 @@ export function useShareMilestones() {
             case 'phase': {
                 const titles = phaseTitles(milestone.n)
                 const posters = selectShareTitles(titles, isWatched)
-                const parts = [t('share.phase.titles', { n: titles.length }, titles.length), t('share.hours', { n: formatNumber(hours(titles)) })]
+                const parts = [t('share.phase.titles', { n: titles.length }, titles.length), t('share.hours', { n: hours(titles) })]
                 const badgeCode = PHASE_BADGE[milestone.n]
                 const badge = badgeCode ? badges.find(badgeCode) : null
                 if (badge?.earned) parts.push(t('share.phase.badge', { name: badges.name(badge.code) }))
@@ -102,7 +102,7 @@ export function useShareMilestones() {
                 return {
                     ...base,
                     headline: t('share.journey.headline'),
-                    subline: [t('share.journey.titles', { n: main.length }, main.length), t('share.hours', { n: formatNumber(hours(main)) })].join(' · '),
+                    subline: [t('share.journey.titles', { n: main.length }, main.length), t('share.hours', { n: hours(main) })].join(' · '),
                     posterUrls: posters.map(title => title.poster_url!),
                     fileName: 'loregeek-journey',
                     shareTitle: t('share.journey.headline'),
@@ -114,7 +114,7 @@ export function useShareMilestones() {
                 return {
                     ...base,
                     headline: t('share.progress.headline'),
-                    subline: [t('share.progress.count', { watched: watched.length, total: modeTitles.value.length }), t('share.hours', { n: formatNumber(hours(watched)) })].join(' · '),
+                    subline: [t('share.progress.count', { watched: watched.length, total: modeTitles.value.length }), t('share.hours', { n: hours(watched) })].join(' · '),
                     posterUrls: posters.map(title => title.poster_url!),
                     fileName: 'loregeek-progress',
                     shareTitle: t('share.progress.headline'),

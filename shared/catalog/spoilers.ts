@@ -1,3 +1,4 @@
+import { sortTitles, type OrderedTitle } from './order'
 import { phaseNumber } from './phases'
 import type { PhaseLabel } from '../schemas/title'
 
@@ -80,6 +81,23 @@ export function shouldCollapseReview(review: SpoilerReview, viewer: ReviewViewer
     const position = viewer.orderedSlugs.indexOf(review.title_slug)
     if (position === -1) return false
     return viewer.orderedSlugs.slice(position + 1).some(slug => !viewer.watched.has(slug))
+}
+
+/**
+ * The order shouldCollapseReview reads "later titles" from: the released titles
+ * of the active mode when the reviewed title is in it; otherwise every
+ * released title (catalogue plus multiverse) in release order. Without that
+ * fallback a review on a title outside the mode (position -1) never collapses.
+ */
+export function reviewOrderSlugs<T extends OrderedTitle & { release_status: string }>(
+    slug: string,
+    modeTitles: readonly T[],
+    allTitles: readonly T[],
+): string[] {
+    const source = modeTitles.some(title => title.slug === slug) ? modeTitles : allTitles
+    return sortTitles(source, 'release')
+        .filter(title => title.release_status === 'released')
+        .map(title => title.slug)
 }
 
 export interface CastViewer {

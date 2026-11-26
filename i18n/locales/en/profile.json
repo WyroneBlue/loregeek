@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "With an account",
-                    "body": "Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, spoiler filter and your privacy choices)."
+                    "body": "Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, 'Hide summaries' and your privacy choices)."
                 },
                 "progress": {
                     "title": "Your progress",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "On your device",
-                    "body": "Without an account we keep your progress and settings (language, watch order, spoiler filter, reduced motion) only in your browser's or app's local storage. That data never leaves your device. When you sign in, we move your progress into your account."
+                    "body": "Without an account we keep your progress and settings (language, watch order, 'Hide summaries', reduced motion) only in your browser's or app's local storage. That data never leaves your device. When you sign in, we move your progress into your account."
                 },
                 "purpose": {
                     "title": "What for",
@@ -321,7 +321,7 @@
         "notFound": "Not found yet",
         "watchedList": "Watched: {titles}",
         "next": "Next: {title}",
-        "guestBody": "Sign in to keep your badges. As a guest you only see your progress.",
+        "guestBody": "Create an account to keep your badges. As a guest you only see your progress.",
         "guestAction": "Create account",
         "celebrate": {
             "meta": "Badge earned · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "Share this"
         },
         "howTo": {
-            "caps_shield": "Watch all 6 titles of Phase 1.",
-            "mjolnir": "Watch all 4 Thor films.",
-            "eye_of_agamotto": "Watch both Doctor Strange films.",
-            "web_shooters": "Watch the 4 MCU Spider-Man films.",
-            "heart_shaped_herb": "Watch both Black Panther films.",
-            "pym_particles": "Watch all 3 Ant-Man films.",
+            "caps_shield": "Watch all {total} titles of Phase 1.",
+            "mjolnir": "Watch all {total} Thor films.",
+            "eye_of_agamotto": "Watch the {total} Doctor Strange films.",
+            "web_shooters": "Watch the {total} MCU Spider-Man films.",
+            "heart_shaped_herb": "Watch the {total} Black Panther films.",
+            "pym_particles": "Watch all {total} Ant-Man films.",
             "ten_rings": "Watch Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "Watch the 2 titles in which this book turns up.",
-            "tesseract": "Watch the 3 titles in which the Tesseract plays a part.",
-            "infinity_gauntlet": "Watch the 2 films in which the Gauntlet plays a part.",
+            "darkhold": "Watch the {total} titles in which this book turns up.",
+            "tesseract": "Watch the {total} titles in which the Tesseract plays a part.",
+            "infinity_gauntlet": "Watch the {total} films in which the Gauntlet plays a part.",
             "first_watch": "Mark your first title as watched.",
             "watcher_found": "Someone is watching. Keep your eyes open on the timeline.",
-            "half_way": "Watch 31 of the 61 main story titles.",
-            "infinity_saga": "Watch all 24 Infinity Saga titles.",
-            "multiverse": "Watch a title from 3 universes outside Earth-616.",
-            "lore_master": "Read all 20 recaps.",
-            "completionist": "Watch all 61 main story titles."
+            "half_way": "Watch {part} of the {total} main story titles.",
+            "infinity_saga": "Watch all {total} Infinity Saga titles.",
+            "multiverse": "Watch a title from {total} universes outside Earth-616.",
+            "lore_master": "Read all {total} recaps.",
+            "completionist": "Watch all {total} main story titles."
         },
         "done": {
-            "caps_shield": "You watched all 6 titles of Phase 1.",
-            "mjolnir": "You watched all 4 Thor films.",
-            "eye_of_agamotto": "You watched both Doctor Strange films.",
-            "web_shooters": "You watched the 4 MCU Spider-Man films.",
-            "heart_shaped_herb": "You watched both Black Panther films.",
-            "pym_particles": "You watched all 3 Ant-Man films.",
+            "caps_shield": "You watched all {total} titles of Phase 1.",
+            "mjolnir": "You watched all {total} Thor films.",
+            "eye_of_agamotto": "You watched the {total} Doctor Strange films.",
+            "web_shooters": "You watched the {total} MCU Spider-Man films.",
+            "heart_shaped_herb": "You watched the {total} Black Panther films.",
+            "pym_particles": "You watched all {total} Ant-Man films.",
             "ten_rings": "You watched Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "You watched both titles in which this book turns up.",
-            "tesseract": "You watched the 3 titles in which the Tesseract plays a part.",
-            "infinity_gauntlet": "You watched both films in which the Gauntlet plays a part.",
+            "darkhold": "You watched the {total} titles in which this book turns up.",
+            "tesseract": "You watched the {total} titles in which the Tesseract plays a part.",
+            "infinity_gauntlet": "You watched the {total} films in which the Gauntlet plays a part.",
             "first_watch": "You marked your first title as watched.",
             "watcher_found": "You noticed the one who watches.",
-            "half_way": "You watched 31 of the 61 main story titles.",
-            "infinity_saga": "You watched all 24 Infinity Saga titles.",
-            "multiverse": "You watched titles from 3 universes outside Earth-616.",
-            "lore_master": "You read all 20 recaps.",
-            "completionist": "You watched all 61 main story titles."
+            "half_way": "You watched {part} of the {total} main story titles.",
+            "infinity_saga": "You watched all {total} Infinity Saga titles.",
+            "multiverse": "You watched titles from {total} universes outside Earth-616.",
+            "lore_master": "You read all {total} recaps.",
+            "completionist": "You watched all {total} main story titles."
         }
     },
     "notificationSettings": {

@@ -64,6 +64,8 @@
             "title": "Blokkeer spoilers op je telefoon",
             "body": "Dat doet SpoilerGuard, onze gratis Android-app. Die dekt berichten met deze woorden af in apps als YouTube, Reddit en WhatsApp. Tik op een woord om het uit te zetten.",
             "keywords": "Woorden die worden afgedekt",
+            "keywordsCoverTitle": "Woorden verborgen",
+            "keywordsCoverBody": "Ze noemen personages en teams uit deze titel. SpoilerGuard blokkeert ze ook als je ze niet bekijkt.",
             "blocks": "Blokkeert",
             "blocksValue": "Vanaf nu",
             "stops": "Stopt",
@@ -105,7 +107,7 @@
     },
     "reminder": {
         "title": "Tijd voor je kijkplan",
-        "body": "Hierna: {title}",
+        "body": "Volgende: {title}",
         "bodyTarget": "Nog één stap: {title}"
     }
 }

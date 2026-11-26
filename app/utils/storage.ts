@@ -178,6 +178,26 @@ export function clearAccountStorage(storage: ListableStorage | null, userId: str
     return keys
 }
 
+/**
+ * Everything sign-out clears besides the per-account keys: the e-mail address
+ * a link was last sent to (sessionStorage, check-email page). The SpoilerGuard
+ * sync record is reset by the phone-protection store (forgetAccountSync).
+ * Returns the removed keys.
+ */
+export function clearSignOutStorage(local: ListableStorage | null, session: KeyValueStorage | null, userId: string | null | undefined): string[] {
+    const removed = clearAccountStorage(local, userId)
+    try {
+        if (session && session.getItem(STORAGE_KEYS.pendingEmail) !== null) {
+            session.removeItem(STORAGE_KEYS.pendingEmail)
+            removed.push(STORAGE_KEYS.pendingEmail)
+        }
+    }
+    catch {
+        // sessionStorage unavailable: nothing to clear.
+    }
+    return removed
+}
+
 /** Pre-rebuild keys, read once and then deleted. */
 export const LEGACY_KEYS = ['ck:mode', 'experience_mode', 'ck:sortBy', 'ck:viewMode'] as const
 

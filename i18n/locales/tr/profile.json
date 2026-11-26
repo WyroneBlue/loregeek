@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "Hesapla",
-                    "body": "E-posta adresin, kullanıcı adın, görünen adın, avatar olarak seçtiğin poster ve ayarların (izleme sırası, spoiler filtresi ve gizlilik tercihlerin)."
+                    "body": "E-posta adresin, kullanıcı adın, görünen adın, avatar olarak seçtiğin poster ve ayarların (izleme sırası, 'Özetleri gizle' ve gizlilik tercihlerin)."
                 },
                 "progress": {
                     "title": "İlerlemen",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "Cihazında",
-                    "body": "Hesap olmadan ilerlemeni ve ayarlarını (dil, izleme sırası, spoiler filtresi, azaltılmış hareket) sadece tarayıcının veya uygulamanın yerel depolamasında tutarız. Bu veriler cihazından asla çıkmaz. Giriş yaptığında ilerlemeni hesabına taşırız."
+                    "body": "Hesap olmadan ilerlemeni ve ayarlarını (dil, izleme sırası, 'Özetleri gizle', azaltılmış hareket) sadece tarayıcının veya uygulamanın yerel depolamasında tutarız. Bu veriler cihazından asla çıkmaz. Giriş yaptığında ilerlemeni hesabına taşırız."
                 },
                 "purpose": {
                     "title": "Ne için",
@@ -321,7 +321,7 @@
         "notFound": "Henüz bulunmadı",
         "watchedList": "İzlendi: {titles}",
         "next": "Sıradaki: {title}",
-        "guestBody": "Rozetlerini saklamak için giriş yap. Misafir olarak sadece ilerlemeni görürsün.",
+        "guestBody": "Rozetlerini saklamak için bir hesap oluştur. Misafir olarak sadece ilerlemeni görürsün.",
         "guestAction": "Hesap oluştur",
         "celebrate": {
             "meta": "Rozet kazanıldı · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "Paylaş"
         },
         "howTo": {
-            "caps_shield": "Phase 1'in 6 yapımının hepsini izle.",
-            "mjolnir": "4 Thor filminin hepsini izle.",
-            "eye_of_agamotto": "İki Doctor Strange filmini de izle.",
-            "web_shooters": "4 MCU Spider-Man filmini izle.",
-            "heart_shaped_herb": "İki Black Panther filmini de izle.",
-            "pym_particles": "3 Ant-Man filminin hepsini izle.",
+            "caps_shield": "Phase 1'in {total} yapımının hepsini izle.",
+            "mjolnir": "{total} Thor filminin hepsini izle.",
+            "eye_of_agamotto": "{total} Doctor Strange filminin hepsini izle.",
+            "web_shooters": "{total} MCU Spider-Man filmini izle.",
+            "heart_shaped_herb": "{total} Black Panther filminin hepsini izle.",
+            "pym_particles": "{total} Ant-Man filminin hepsini izle.",
             "ten_rings": "Shang-Chi and the Legend of the Ten Rings'i izle.",
-            "darkhold": "Bu kitabın ortaya çıktığı 2 yapımı izle.",
-            "tesseract": "Tesseract'ın rol oynadığı 3 yapımı izle.",
-            "infinity_gauntlet": "Eldivenin rol oynadığı 2 filmi izle.",
+            "darkhold": "Bu kitabın ortaya çıktığı {total} yapımı izle.",
+            "tesseract": "Tesseract'ın rol oynadığı {total} yapımı izle.",
+            "infinity_gauntlet": "Eldivenin rol oynadığı {total} filmi izle.",
             "first_watch": "İlk yapımını izlendi olarak işaretle.",
             "watcher_found": "Biri izliyor. Zaman çizelgesinde gözünü dört aç.",
-            "half_way": "61 ana hikâye yapımından 31'ini izle.",
-            "infinity_saga": "24 Infinity Saga yapımının hepsini izle.",
-            "multiverse": "Dünya-616 dışındaki 3 evrenden birer yapım izle.",
-            "lore_master": "20 özetin hepsini oku.",
-            "completionist": "61 ana hikâye yapımının hepsini izle."
+            "half_way": "{total} ana hikâye yapımından {part} tanesini izle.",
+            "infinity_saga": "{total} Infinity Saga yapımının hepsini izle.",
+            "multiverse": "Dünya-616 dışındaki {total} evrenden birer yapım izle.",
+            "lore_master": "{total} özetin hepsini oku.",
+            "completionist": "{total} ana hikâye yapımının hepsini izle."
         },
         "done": {
-            "caps_shield": "Phase 1'in 6 yapımının hepsini izledin.",
-            "mjolnir": "4 Thor filminin hepsini izledin.",
-            "eye_of_agamotto": "İki Doctor Strange filmini de izledin.",
-            "web_shooters": "4 MCU Spider-Man filmini izledin.",
-            "heart_shaped_herb": "İki Black Panther filmini de izledin.",
-            "pym_particles": "3 Ant-Man filminin hepsini izledin.",
+            "caps_shield": "Phase 1'in {total} yapımının hepsini izledin.",
+            "mjolnir": "{total} Thor filminin hepsini izledin.",
+            "eye_of_agamotto": "{total} Doctor Strange filminin hepsini izledin.",
+            "web_shooters": "{total} MCU Spider-Man filmini izledin.",
+            "heart_shaped_herb": "{total} Black Panther filminin hepsini izledin.",
+            "pym_particles": "{total} Ant-Man filminin hepsini izledin.",
             "ten_rings": "Shang-Chi and the Legend of the Ten Rings'i izledin.",
-            "darkhold": "Bu kitabın ortaya çıktığı iki yapımı da izledin.",
-            "tesseract": "Tesseract'ın rol oynadığı 3 yapımı izledin.",
-            "infinity_gauntlet": "Eldivenin rol oynadığı iki filmi de izledin.",
+            "darkhold": "Bu kitabın ortaya çıktığı {total} yapımı izledin.",
+            "tesseract": "Tesseract'ın rol oynadığı {total} yapımı izledin.",
+            "infinity_gauntlet": "Eldivenin rol oynadığı {total} filmi izledin.",
             "first_watch": "İlk yapımını izlendi olarak işaretledin.",
             "watcher_found": "İzleyeni fark ettin.",
-            "half_way": "61 ana hikâye yapımından 31'ini izledin.",
-            "infinity_saga": "24 Infinity Saga yapımının hepsini izledin.",
-            "multiverse": "Dünya-616 dışındaki 3 evrenden yapımlar izledin.",
-            "lore_master": "20 özetin hepsini okudun.",
-            "completionist": "61 ana hikâye yapımının hepsini izledin."
+            "half_way": "{total} ana hikâye yapımından {part} tanesini izledin.",
+            "infinity_saga": "{total} Infinity Saga yapımının hepsini izledin.",
+            "multiverse": "Dünya-616 dışındaki {total} evrenden yapımlar izledin.",
+            "lore_master": "{total} özetin hepsini okudun.",
+            "completionist": "{total} ana hikâye yapımının hepsini izledin."
         }
     },
     "notificationSettings": {

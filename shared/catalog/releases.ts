@@ -63,6 +63,20 @@ export function canShowKeyArt(release: { phase: PhaseLabel | null }, hereTitle: 
     return here >= target
 }
 
+/**
+ * Title page backdrop: on the release day the backdrop is the new key art, so
+ * it follows the same rule as the home hero (canShowKeyArt). On any other day
+ * the backdrop shows as usual.
+ */
+export function canShowTitleBackdrop(
+    title: { release_date: string, phase: PhaseLabel | null },
+    hereTitle: { phase: PhaseLabel | null } | null,
+    today: Date,
+): boolean {
+    if (daysUntil(title.release_date, today) !== 0) return true
+    return canShowKeyArt(title, hereTitle)
+}
+
 export interface ReadinessCount {
     /** Prerequisite titles still to watch before the target. */
     remaining: number

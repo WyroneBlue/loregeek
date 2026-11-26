@@ -254,7 +254,7 @@
             "sections": {
                 "account": {
                     "title": "Con una cuenta",
-                    "body": "Tu correo electrónico, nombre de usuario, nombre visible, el póster que elijas como avatar y tus ajustes (orden de visionado, filtro de spoilers y tus opciones de privacidad)."
+                    "body": "Tu correo electrónico, nombre de usuario, nombre visible, el póster que elijas como avatar y tus ajustes (orden de visionado, 'Ocultar resúmenes' y tus opciones de privacidad)."
                 },
                 "progress": {
                     "title": "Tu progreso",
@@ -262,7 +262,7 @@
                 },
                 "device": {
                     "title": "En tu dispositivo",
-                    "body": "Sin cuenta, guardamos tu progreso y tus ajustes (idioma, orden de visionado, filtro de spoilers, movimiento reducido) solo en el almacenamiento local de tu navegador o de la app. Esos datos nunca salen de tu dispositivo. Al iniciar sesión, trasladamos tu progreso a tu cuenta."
+                    "body": "Sin cuenta, guardamos tu progreso y tus ajustes (idioma, orden de visionado, 'Ocultar resúmenes', movimiento reducido) solo en el almacenamiento local de tu navegador o de la app. Esos datos nunca salen de tu dispositivo. Al iniciar sesión, trasladamos tu progreso a tu cuenta."
                 },
                 "purpose": {
                     "title": "Para qué",
@@ -321,7 +321,7 @@
         "notFound": "Aún no encontrada",
         "watchedList": "Vistos: {titles}",
         "next": "Siguiente: {title}",
-        "guestBody": "Inicia sesión para conservar tus insignias. Como invitado solo ves tu progreso.",
+        "guestBody": "Crea una cuenta para conservar tus insignias. Como invitado solo ves tu progreso.",
         "guestAction": "Crear cuenta",
         "celebrate": {
             "meta": "Insignia conseguida · +{xp} XP",
@@ -329,42 +329,42 @@
             "share": "Compartir"
         },
         "howTo": {
-            "caps_shield": "Mira los 6 títulos de la Fase 1.",
-            "mjolnir": "Mira las 4 películas de Thor.",
-            "eye_of_agamotto": "Mira las dos películas de Doctor Strange.",
-            "web_shooters": "Mira las 4 películas de Spider-Man del MCU.",
-            "heart_shaped_herb": "Mira las dos películas de Black Panther.",
-            "pym_particles": "Mira las 3 películas de Ant-Man.",
+            "caps_shield": "Mira los {total} títulos de la Fase 1.",
+            "mjolnir": "Mira las {total} películas de Thor.",
+            "eye_of_agamotto": "Mira las {total} películas de Doctor Strange.",
+            "web_shooters": "Mira las {total} películas de Spider-Man del MCU.",
+            "heart_shaped_herb": "Mira las {total} películas de Black Panther.",
+            "pym_particles": "Mira las {total} películas de Ant-Man.",
             "ten_rings": "Mira Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "Mira los 2 títulos en los que aparece este libro.",
-            "tesseract": "Mira los 3 títulos en los que aparece el Teseracto.",
-            "infinity_gauntlet": "Mira las 2 películas en las que aparece el Guantelete.",
+            "darkhold": "Mira los {total} títulos en los que aparece este libro.",
+            "tesseract": "Mira los {total} títulos en los que aparece el Teseracto.",
+            "infinity_gauntlet": "Mira las {total} películas en las que aparece el Guantelete.",
             "first_watch": "Marca tu primer título como visto.",
             "watcher_found": "Alguien te observa. Mantén los ojos abiertos en la línea temporal.",
-            "half_way": "Mira 31 de los 61 títulos de la historia principal.",
-            "infinity_saga": "Mira los 24 títulos de la Saga del Infinito.",
-            "multiverse": "Mira un título de 3 universos fuera de Tierra-616.",
-            "lore_master": "Lee los 20 repasos.",
-            "completionist": "Mira los 61 títulos de la historia principal."
+            "half_way": "Mira {part} de los {total} títulos de la historia principal.",
+            "infinity_saga": "Mira los {total} títulos de la Saga del Infinito.",
+            "multiverse": "Mira un título de {total} universos fuera de Tierra-616.",
+            "lore_master": "Lee los {total} repasos.",
+            "completionist": "Mira los {total} títulos de la historia principal."
         },
         "done": {
-            "caps_shield": "Has visto los 6 títulos de la Fase 1.",
-            "mjolnir": "Has visto las 4 películas de Thor.",
-            "eye_of_agamotto": "Has visto las dos películas de Doctor Strange.",
-            "web_shooters": "Has visto las 4 películas de Spider-Man del MCU.",
-            "heart_shaped_herb": "Has visto las dos películas de Black Panther.",
-            "pym_particles": "Has visto las 3 películas de Ant-Man.",
+            "caps_shield": "Has visto los {total} títulos de la Fase 1.",
+            "mjolnir": "Has visto las {total} películas de Thor.",
+            "eye_of_agamotto": "Has visto las {total} películas de Doctor Strange.",
+            "web_shooters": "Has visto las {total} películas de Spider-Man del MCU.",
+            "heart_shaped_herb": "Has visto las {total} películas de Black Panther.",
+            "pym_particles": "Has visto las {total} películas de Ant-Man.",
             "ten_rings": "Has visto Shang-Chi and the Legend of the Ten Rings.",
-            "darkhold": "Has visto los dos títulos en los que aparece este libro.",
-            "tesseract": "Has visto los 3 títulos en los que aparece el Teseracto.",
-            "infinity_gauntlet": "Has visto las dos películas en las que aparece el Guantelete.",
+            "darkhold": "Has visto los {total} títulos en los que aparece este libro.",
+            "tesseract": "Has visto los {total} títulos en los que aparece el Teseracto.",
+            "infinity_gauntlet": "Has visto las {total} películas en las que aparece el Guantelete.",
             "first_watch": "Has marcado tu primer título como visto.",
             "watcher_found": "Te has dado cuenta de quién observa.",
-            "half_way": "Has visto 31 de los 61 títulos de la historia principal.",
-            "infinity_saga": "Has visto los 24 títulos de la Saga del Infinito.",
-            "multiverse": "Has visto títulos de 3 universos fuera de Tierra-616.",
-            "lore_master": "Has leído los 20 repasos.",
-            "completionist": "Has visto los 61 títulos de la historia principal."
+            "half_way": "Has visto {part} de los {total} títulos de la historia principal.",
+            "infinity_saga": "Has visto los {total} títulos de la Saga del Infinito.",
+            "multiverse": "Has visto títulos de {total} universos fuera de Tierra-616.",
+            "lore_master": "Has leído los {total} repasos.",
+            "completionist": "Has visto los {total} títulos de la historia principal."
         }
     },
     "notificationSettings": {

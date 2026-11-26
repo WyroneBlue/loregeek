@@ -112,12 +112,9 @@ for (const width of [390, 1280]) {
             const errors = trackErrors(page)
             await seed(page, { 'iron-man': 'watched' })
             await page.goto('/title/black-panther')
-            // Recap row before the jump: "Voor mij" is empty, so it describes and opens "Detailed".
-            await expect(page.getByTestId('open-recap')).toContainText('Detailed · 8 titles')
-            await page.getByTestId('open-recap').click()
-            await expect(openDialog(page).getByTestId('recap-items')).toHaveAttribute('data-level', 'detailed')
-            await openDialog(page).getByRole('button', { name: 'Done' }).click()
-            await expect(openDialog(page)).toHaveCount(0)
+            // Recap row before the jump: "Voor mij" is empty, so there is no row (no fallback to "Detailed").
+            await expect(page.getByTestId('title-heading')).toHaveText('Black Panther')
+            await expect(page.getByTestId('open-recap')).toHaveCount(0)
 
             await page.getByTestId('open-jump-in').click()
             await openDialog(page).getByTestId('jump-in-direct').click()
@@ -142,13 +139,19 @@ for (const width of [390, 1280]) {
             await page.getByTestId('open-recap').click()
             await expect(openDialog(page).getByRole('radio', { name: /Only missed/ })).toHaveAttribute('aria-checked', 'true')
             await expect(openDialog(page).getByTestId('recap-items')).toHaveAttribute('data-level', 'missed')
+            // Only "For me" is built from watched titles; the other levels say they may hold unwatched ones.
+            await expect(openDialog(page)).toContainText('Also includes titles you haven\'t watched yet.')
+            await expect(openDialog(page)).not.toContainText('Only includes titles you\'ve already watched.')
             await openDialog(page).getByRole('button', { name: 'Done' }).click()
 
-            // Another title never opens on "Only missed": with "For me" empty its row falls back to "Detailed".
+            // Another title never opens on "Only missed": with "For me" empty it has no row, and the
+            // deep link opens on "For me" (its empty state).
             await page.goto('/title/captain-america-civil-war')
-            await expect(page.getByTestId('open-recap')).toContainText('Detailed · ')
-            await page.getByTestId('open-recap').click()
-            await expect(openDialog(page).getByTestId('recap-items')).toHaveAttribute('data-level', 'detailed')
+            await expect(page.getByTestId('title-heading')).toHaveText('Captain America: Civil War')
+            await expect(page.getByTestId('open-recap')).toHaveCount(0)
+            await page.goto('/title/captain-america-civil-war?recap=1')
+            await expect(openDialog(page).getByTestId('recap-empty')).toBeVisible()
+            await expect(openDialog(page).getByRole('radio', { name: /For me/ })).toHaveAttribute('aria-checked', 'true')
             await expect(openDialog(page).getByRole('radio', { name: /Only missed/ })).toHaveAttribute('aria-checked', 'false')
 
             // Timeline: "Hier ben je" is Black Panther, earlier titles stay open (not skipped).

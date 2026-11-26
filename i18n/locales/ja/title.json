@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "これまでのあらすじ",
             "sub": "{min}分でおさらい：{titles}",
-            "detailed": "詳しく · {n}作品 | 詳しく · {n}作品",
             "missed": "見逃しのみ · {n}作品 | 見逃しのみ · {n}作品"
         },
         "synopsis": {

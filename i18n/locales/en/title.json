@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Previously",
             "sub": "Catch up in {min} min: {titles}",
-            "detailed": "Detailed · {n} title | Detailed · {n} titles",
             "missed": "Only missed · {n} title | Only missed · {n} titles"
         },
         "synopsis": {

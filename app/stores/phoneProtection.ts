@@ -17,12 +17,13 @@ import { NOT_INSTALLED, SpoilerGuard, type SpoilerGuardStatus } from '~/plugins/
 import { canSync, normalizeDownloadUrl, phoneProtectionState } from '~/utils/phoneProtection'
 import {
     DEFAULT_PHONE_PROTECTION,
+    forgetSyncedState,
     parsePhoneProtection,
     parseSynced,
     type PhoneProtectionPrefs,
     type SyncedTitles,
 } from '~/utils/spoilerGuardSync'
-import { getStorage, readJson, STORAGE_KEYS, writeJson, type KeyValueStorage } from '~/utils/storage'
+import { getStorage, readJson, removeKey, STORAGE_KEYS, writeJson, type KeyValueStorage } from '~/utils/storage'
 
 export const usePhoneProtectionStore = defineStore('phoneProtection', () => {
     const prefs = ref<PhoneProtectionPrefs>({ ...DEFAULT_PHONE_PROTECTION })
@@ -62,6 +63,23 @@ export const usePhoneProtectionStore = defineStore('phoneProtection', () => {
     function setSynced(next: SyncedTitles): void {
         synced.value = next
         writeJson(storage, STORAGE_KEYS.spoilerGuardSynced, next)
+    }
+
+    /**
+     * Sign-out: drop the account's part of the synced record (watched states).
+     * An empty record removes `loregeek:spoilerguard-synced` altogether; with
+     * titles in SpoilerGuard only their slugs stay, so the next sync can still
+     * remove them (utils/spoilerGuardSync.ts forgetSyncedState).
+     */
+    function forgetAccountSync(): void {
+        ensureHydrated()
+        const next = forgetSyncedState(synced.value)
+        if (Object.keys(next).length === 0) {
+            synced.value = {}
+            removeKey(storage, STORAGE_KEYS.spoilerGuardSynced)
+            return
+        }
+        setSynced(next)
     }
 
     /** Asks the plugin; never throws (a failing bridge counts as "not installed"). */
@@ -142,6 +160,7 @@ export const usePhoneProtectionStore = defineStore('phoneProtection', () => {
         hydrate,
         ensureHydrated,
         setSynced,
+        forgetAccountSync,
         refreshStatus,
         loadDownloadUrl,
         setAutoReleases,

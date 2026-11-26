@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Wat vooraf ging",
             "sub": "Bijpraten in {min} min: {titles}",
-            "detailed": "Gedetailleerd · {n} titel | Gedetailleerd · {n} titels",
             "missed": "Alleen gemist · {n} titel | Alleen gemist · {n} titels"
         },
         "synopsis": {
@@ -108,7 +107,7 @@
         },
         "hint": "Voor mij: de laatste titels die jij zag. Gedetailleerd: alles wat deze titel nodig heeft. Alleen gemist: wat je oversloeg.",
         "noteForMe": "Bevat alleen titels die je al hebt gezien.",
-        "noteUnwatched": "Bevat ook titels die je nog niet hebt gezien.",
+        "noteUnwatched": "Bevat ook titels die je nog niet zag.",
         "noRecap": "Nog geen recap voor deze titel.",
         "notWatched": "Nog niet gezien",
         "emptyTitle": {

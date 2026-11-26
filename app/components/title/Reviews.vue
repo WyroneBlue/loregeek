@@ -95,10 +95,12 @@
 
 <script setup lang="ts">
 import { CircleCheck } from 'lucide-vue-next'
-import { shouldCollapseReview, sortTitles } from '#shared/catalog'
+import { reviewOrderSlugs, shouldCollapseReview } from '#shared/catalog'
+import type { AnyTitle } from '#shared/schemas'
 import type { PublicReview, RatingStats } from '#shared/reviews'
 import type { MyReview } from '~/composables/useReviews'
 import type { ReviewCardItem, ReviewDraft } from '~/types/reviews'
+import { multiverseTitles } from '~/data/catalog'
 
 const props = defineProps<{
     slug: string
@@ -175,10 +177,11 @@ const items = computed<ListItem[]>(() => {
 })
 const visibleItems = computed(() => (showAll.value ? items.value : items.value.slice(0, PREVIEW_COUNT)))
 
-/** Released titles of the active mode in viewing order (the collapse rule's "later" titles). */
-const orderedSlugs = computed(() => sortTitles(catalog.forMode(settings.mode), 'release')
-    .filter(entry => entry.release_status === 'released')
-    .map(entry => entry.slug))
+/**
+ * Released titles in viewing order (the collapse rule's "later" titles): the
+ * active mode, or the whole catalogue plus multiverse for a title outside it.
+ */
+const orderedSlugs = computed(() => reviewOrderSlugs<AnyTitle>(props.slug, catalog.forMode(settings.mode), [...catalog.titles, ...multiverseTitles]))
 const watched = computed(() => {
     const set = new Set<string>()
     for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)

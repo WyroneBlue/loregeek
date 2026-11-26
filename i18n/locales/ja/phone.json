@@ -64,6 +64,8 @@
             "title": "スマートフォンでネタバレをブロック",
             "body": "無料の Android アプリ SpoilerGuard がブロックします。YouTube、Reddit、WhatsApp などのアプリで、これらの単語を含む投稿を隠します。単語をタップするとオフにできます。",
             "keywords": "隠される単語",
+            "keywordsCoverTitle": "ワードは非表示です",
+            "keywordsCoverBody": "この作品のキャラクターやチーム名が含まれます。表示しなくても SpoilerGuard がブロックします。",
             "blocks": "ブロック開始",
             "blocksValue": "今すぐ",
             "stops": "ブロック終了",

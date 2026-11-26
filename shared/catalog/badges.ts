@@ -40,6 +40,27 @@ export function evaluateRule(rule: BadgeRule, context: BadgeContext): RuleProgre
     }
 }
 
+/**
+ * Numbers for the badge copy ("Kijk alle {total} Thor-films", "Kijk {part} van
+ * de {total} titels"), read from the rule itself so an admin rule change can
+ * never make the text lie. total: size of the set (or the count when there is
+ * no set); part: how many of it are needed.
+ */
+export function badgeCopyValues(rule: BadgeRule): { total: number, part: number } {
+    switch (rule.type) {
+        case 'watch_all':
+        case 'recap_read_all':
+            return { total: rule.slugs.length, part: rule.slugs.length }
+        case 'watch_count':
+            return { total: rule.slugs.length, part: rule.count }
+        case 'watch_any':
+        case 'universe_count':
+            return { total: rule.count, part: rule.count }
+        case 'easter_egg':
+            return { total: 1, part: 1 }
+    }
+}
+
 export interface BadgeEvaluation extends RuleProgress {
     badge: Badge
 }

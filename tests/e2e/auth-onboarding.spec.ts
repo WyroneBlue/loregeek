@@ -166,6 +166,16 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('auth-alert')).toHaveText('We sent the link again.')
     })
 
+    test('reset password without a recovery link: explanation and a new-link button, no form', async ({ page }) => {
+        await freshDevice(page)
+        await stubSupabase(page)
+        await page.goto('/reset-password')
+        await expect(page.getByTestId('reset-no-link')).toHaveText('Open this page through the link in the reset email to choose a new password. That link works once.')
+        await expect(page.getByTestId('reset-form')).toHaveCount(0)
+        await page.getByRole('link', { name: 'Request a new link' }).click()
+        await expect(page).toHaveURL(/\/forgot-password$/)
+    })
+
     test('middleware: protected route as a guest goes to login', async ({ page }) => {
         await freshDevice(page, { 'loregeek:progress': JSON.stringify({ v: 1, entries: {}, ticks: 0 }) })
         await page.goto('/choose-username')

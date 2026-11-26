@@ -110,7 +110,7 @@
         "foundOn": "Bulundu: {date}",
         "unknownName": "?",
         "othersHeading": "Bunlar da bulundu",
-        "watcherFound": "Dünyalar'da bulundu · rozet + 200 XP",
+        "watcherFound": "Dünyalar'da bulundu · rozet + {xp} XP",
         "watcherHint": "3D görünümlerde bir yerden, uzaktan izliyor",
         "stanLeeFound": "{n}× uğradı · bazen öylece ortaya çıkıyor",
         "stanLeeHint": "Bazen öylece ortaya çıkıyor",

@@ -110,7 +110,7 @@
         "foundOn": "Trovata il {date}",
         "unknownName": "?",
         "othersHeading": "Trovati anche",
-        "watcherFound": "Trovato in Mondi · badge + 200 XP",
+        "watcherFound": "Trovato in Mondi · badge + {xp} XP",
         "watcherHint": "Osserva da lontano, da qualche parte nelle viste 3D",
         "stanLeeFound": "Passato {n}× · a volte spunta e basta",
         "stanLeeHint": "A volte spunta e basta",

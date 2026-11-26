@@ -64,6 +64,8 @@
             "title": "在手机上屏蔽剧透",
             "body": "这由我们的免费 Android 应用 SpoilerGuard 完成。它会在 YouTube、Reddit、WhatsApp 等应用中遮挡包含这些词的内容。点按某个词即可将其关闭。",
             "keywords": "会被遮挡的词",
+            "keywordsCoverTitle": "词语已隐藏",
+            "keywordsCoverBody": "这些词提到了本作品中的角色和团队。即使你不查看，SpoilerGuard 也会屏蔽它们。",
             "blocks": "开始屏蔽",
             "blocksValue": "从现在起",
             "stops": "停止屏蔽",

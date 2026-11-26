@@ -78,19 +78,26 @@ export function buildRecapLevels(input: RecapInput): RecapLevels {
 }
 
 /**
- * The level the "Wat vooraf ging" row on the title page opens and describes.
- * - The default level when it has recap text ("Voor mij", or "Alleen gemist"
- *   after a jump-in).
- * - Without a jump-in, an empty "Voor mij" falls back to "Gedetailleerd".
- * - Null when that level has no recap text either: the row is hidden, since a
- *   row that announces nothing is noise. The sheet itself (deep link) still
- *   opens on the default level with its empty state.
+ * The level the "Wat vooraf ging" row on the title page opens and describes:
+ * the default level, but only when it has recap text ("Voor mij", or
+ * "Alleen gemist" after a jump-in). There is no fallback to "Gedetailleerd":
+ * that level holds titles the user has not seen, which the row must not
+ * suggest as "what came before for you". Null hides the row; the sheet itself
+ * (deep link) still opens on the default level with its empty state.
  */
 export function recapRowLevel(levels: RecapLevels, defaultLevel: RecapLevel): RecapLevel | null {
-    const hasText = (level: RecapLevel) => levels[level].some(item => item.summary)
-    if (hasText(defaultLevel)) return defaultLevel
-    if (defaultLevel === 'for_me' && hasText('detailed')) return 'detailed'
-    return null
+    return levels[defaultLevel].some(item => item.summary) ? defaultLevel : null
+}
+
+/**
+ * Footnote under the recap sheet: only "Voor mij" is built from watched titles
+ * ("Bevat alleen titels die je al hebt gezien"). "Gedetailleerd" and "Alleen
+ * gemist" can hold unwatched titles ("Bevat ook titels die je nog niet zag").
+ * Null for an empty level (the empty state says enough).
+ */
+export function recapNoteKey(level: RecapLevel, itemCount: number): 'noteForMe' | 'noteUnwatched' | null {
+    if (itemCount === 0) return null
+    return level === 'for_me' ? 'noteForMe' : 'noteUnwatched'
 }
 
 /** Reading time for the recap texts, at least one minute. */

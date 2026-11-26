@@ -64,6 +64,8 @@
             "title": "Block spoilers on your phone",
             "body": "SpoilerGuard does that, our free Android app. It covers posts with these words in apps like YouTube, Reddit and WhatsApp. Tap a word to turn it off.",
             "keywords": "Words that get covered",
+            "keywordsCoverTitle": "Words hidden",
+            "keywordsCoverBody": "They name characters and teams from this title. SpoilerGuard blocks them even if you don't look at them.",
             "blocks": "Blocks",
             "blocksValue": "From now on",
             "stops": "Stops",

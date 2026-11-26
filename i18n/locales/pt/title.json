@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "Anteriormente",
             "sub": "Fique em dia em {min} min: {titles}",
-            "detailed": "Detalhado · {n} título | Detalhado · {n} títulos",
             "missed": "Só o que perdi · {n} título | Só o que perdi · {n} títulos"
         },
         "synopsis": {

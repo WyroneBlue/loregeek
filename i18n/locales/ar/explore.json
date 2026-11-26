@@ -110,7 +110,7 @@
         "foundOn": "عُثر عليه في {date}",
         "unknownName": "?",
         "othersHeading": "عُثر عليه أيضًا",
-        "watcherFound": "في العوالم · شارة + 200 XP",
+        "watcherFound": "في العوالم · شارة + {xp} XP",
         "watcherHint": "يراقب من بعيد، في مكان ما داخل عروض 3D",
         "stanLeeFound": "مرّ {n}× · يظهر أحيانًا فجأة",
         "stanLeeHint": "يظهر أحيانًا فجأة",

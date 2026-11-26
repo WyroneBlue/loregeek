@@ -56,7 +56,7 @@
 
 <script setup lang="ts">
 import { BookOpenCheck, History } from 'lucide-vue-next'
-import type { RecapLevel } from '#shared/catalog'
+import { recapNoteKey, type RecapLevel } from '#shared/catalog'
 
 const props = defineProps<{
     open: boolean
@@ -98,9 +98,10 @@ const levelOptions = computed(() => [
     { value: 'missed', label: t('recap.level.missed', { n: levels.value.missed.length }) },
 ])
 
+/** Only "Voor mij" is built from watched titles; the other levels can hold unwatched ones. */
 const note = computed(() => {
-    if (items.value.length === 0) return ''
-    return items.value.every(item => item.watched) ? t('recap.noteForMe') : t('recap.noteUnwatched')
+    const key = recapNoteKey(level.value, items.value.length)
+    return key ? t(`recap.${key}`) : ''
 })
 
 const emptyIcon = computed(() => (level.value === 'missed' ? BookOpenCheck : History))

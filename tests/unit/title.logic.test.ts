@@ -157,12 +157,14 @@ describe('recap levels', () => {
         watched,
     })
 
-    it('title-page row: describes the level that opens, falls back from an empty "Voor mij" to "Gedetailleerd", hides when empty', () => {
-        // Black Panther, only Iron Man watched (no recap read yet): "Voor mij" is empty -> "Gedetailleerd".
+    it('title-page row: describes the default level only, hides an empty "Voor mij" (no "Gedetailleerd" fallback)', () => {
+        // Black Panther, only Iron Man watched (Iron Man has no published recap): "Voor mij" is empty -> no row,
+        // even though "Gedetailleerd" has 8 titles (it would list titles the user has not seen).
         const bp = levelsFor('black-panther', new Set(['iron-man']))
         expect(bp.for_me).toEqual([])
-        expect(recapRowLevel(bp, 'for_me')).toBe('detailed')
+        expect(recapRowLevel(bp, 'for_me')).toBeNull()
         expect(bp.detailed).toHaveLength(8)
+        expect(bp.detailed.some(item => item.summary)).toBe(true)
         // After "Direct instappen" the row opens and describes "Alleen gemist · 7".
         expect(recapRowLevel(bp, defaultRecapLevel({ slug: 'black-panther', jumpInTarget: 'black-panther', anchorSlug: 'black-panther' }))).toBe('missed')
         expect(bp.missed).toHaveLength(7)

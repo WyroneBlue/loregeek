@@ -9,6 +9,7 @@
  */
 import {
     BADGES_WITH_PUBLIC_SET,
+    badgeCopyValues,
     nextBadgeSlug,
     orderIndex,
     watchedForRule,
@@ -75,14 +76,20 @@ export function useBadges() {
         return t('badges.progress', values)
     }
 
+    /** {total} / {part} for the copy, from the badge's own rule (never hardcoded in the locales). */
+    function copyValues(code: string): { total: number, part: number } {
+        const view = views.value.find(entry => entry.code === code)
+        return view ? badgeCopyValues(view.badge.rule) : { total: 0, part: 0 }
+    }
+
     /** Spoiler-safe "how to earn" line (never names a title beyond the public set). */
     function howTo(code: string): string {
-        return t(`badges.howTo.${code}`)
+        return t(`badges.howTo.${code}`, copyValues(code))
     }
 
     /** Past-tense line for an earned badge ("Je keek alle 6 titels uit Fase 1."). */
     function earnedLine(code: string): string {
-        return t(`badges.done.${code}`)
+        return t(`badges.done.${code}`, copyValues(code))
     }
 
     const releaseOrder = computed(() => orderIndex(catalog.titles, 'release'))

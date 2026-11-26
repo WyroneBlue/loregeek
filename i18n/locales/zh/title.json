@@ -45,7 +45,6 @@
         "recapRow": {
             "title": "前情提要",
             "sub": "{min} 分钟补课：{titles}",
-            "detailed": "详细 · {n} 部作品 | 详细 · {n} 部作品",
             "missed": "仅错过的 · {n} 部作品 | 仅错过的 · {n} 部作品"
         },
         "synopsis": {
