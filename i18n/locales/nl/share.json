@@ -32,7 +32,7 @@
         "open": "Zet in je agenda",
         "title": "Zet in je agenda",
         "when": "{date} · hele dag",
-        "reminder": "Herinnering 1 dag van tevoren",
+        "reminder": "Met herinnering 1 dag van tevoren via Apple Agenda of het bestand",
         "google": "Google Agenda",
         "apple": "Apple Agenda",
         "outlook": "Outlook",

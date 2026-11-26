@@ -60,7 +60,7 @@ test.describe('calendar sheet', () => {
         await expect(sheet).toBeVisible()
         await expect(sheet.getByTestId('calendar-event-title')).toHaveText('Avengers: Doomsday')
         await expect(sheet).toContainText('vrijdag 18 december 2026 · hele dag')
-        await expect(sheet).toContainText('Herinnering 1 dag van tevoren')
+        await expect(sheet).toContainText('Met herinnering 1 dag van tevoren via Apple Agenda of het bestand')
         await expect(sheet.getByTestId('calendar-google')).toHaveAttribute('href', /calendar\.google\.com\/calendar\/render\?.*dates=20261218%2F20261219/)
         await expect(sheet.getByTestId('calendar-outlook')).toHaveAttribute('href', /outlook\.live\.com\/calendar\/0\/deeplink\/compose\?.*startdt=2026-12-18/)
         if (SCRATCHPAD) await page.screenshot({ path: join(SCRATCHPAD, 'phase12-calendar-sheet.png') })

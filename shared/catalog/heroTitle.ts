@@ -68,15 +68,31 @@ function baseFontSize(length: number, rule: HeroRule): number {
     return rule.tiers.find(tier => length <= tier.maxChars)?.fontSize ?? rule.longFontSize
 }
 
+/**
+ * Conservative glyph width used only to keep the longest single word inside the column.
+ * It covers the wider fallback font that shows before the display face loads (font-display: swap),
+ * so a word is never clipped in the hero; with the real font it costs at most a few pixels.
+ */
+const LONGEST_WORD_GLYPH_RATIO = 0.56
+
+/** Largest font size at which the longest word still fits on one line. */
+export function longestWordMaxSize(text: string, containerWidth: number): number {
+    const longest = Math.max(0, ...text.trim().split(/\s+/).map(word => word.length))
+    if (longest === 0) return Number.POSITIVE_INFINITY
+    return Math.floor(containerWidth / (longest * LONGEST_WORD_GLYPH_RATIO))
+}
+
 export function heroTitleStyle(title: string, breakpoint: HeroBreakpoint, options: HeroTitleOptions = {}): HeroTitleStyle {
     const rule = RULES[breakpoint]
     const text = title.trim().toUpperCase()
     const width = options.containerWidth ?? rule.defaultContainerWidth
     const linesAt = (size: number) => estimateLines(text, width / (size * GLYPH_WIDTH_RATIO))
-    const preferred = baseFontSize(text.length, rule)
-    const preferredLines = linesAt(preferred)
-    if (preferredLines <= rule.maxLines) {
-        return { fontSize: preferred, lineHeight: HERO_LINE_HEIGHT, lines: preferredLines }
+    const wordCap = longestWordMaxSize(text, width)
+    const style = (size: number): HeroTitleStyle => {
+        const fontSize = Math.min(size, wordCap)
+        return { fontSize, lineHeight: HERO_LINE_HEIGHT, lines: linesAt(fontSize) }
     }
-    return { fontSize: rule.fallbackFontSize, lineHeight: HERO_LINE_HEIGHT, lines: linesAt(rule.fallbackFontSize) }
+    const preferred = baseFontSize(text.length, rule)
+    if (linesAt(preferred) <= rule.maxLines) return style(preferred)
+    return style(rule.fallbackFontSize)
 }

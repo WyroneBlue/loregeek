@@ -32,7 +32,7 @@
         "open": "Add to calendar",
         "title": "Add to your calendar",
         "when": "{date} · all day",
-        "reminder": "Reminder 1 day before",
+        "reminder": "With a reminder 1 day before via Apple Calendar or the file",
         "google": "Google Calendar",
         "apple": "Apple Calendar",
         "outlook": "Outlook",

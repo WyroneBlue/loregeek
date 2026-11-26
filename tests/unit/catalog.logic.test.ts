@@ -3,6 +3,7 @@ import {
     computeProgress,
     estimateLines,
     heroTitleStyle,
+    longestWordMaxSize,
     locationTexts,
     questionsForWatched,
     quizXp,
@@ -96,6 +97,15 @@ describe('hero title', () => {
         expect(heroTitleStyle('Avengers: Doomsday', 'mobile').fontSize).toBe(64)
         expect(heroTitleStyle('Shang-Chi and the Legend of the Ten Rings', 'mobile').fontSize).toBe(52)
         expect(heroTitleStyle('Doctor Strange in the Multiverse of Madness', 'mobile').fontSize).toBe(44)
+    })
+
+    it('steps down so the longest word fits with the fallback font', () => {
+        // "INCREDIBLE" (10 chars) at 358 px: floor(358 / (10 * 0.56)) = 63 instead of the 64 tier.
+        expect(heroTitleStyle('The Incredible Hulk', 'mobile').fontSize).toBe(63)
+        expect(heroTitleStyle('The Incredible Hulk', 'mobile', { containerWidth: 350 }).fontSize).toBe(62)
+        // "QUANTUMANIA" (11 chars) caps the 52 tier: floor(358 / (11 * 0.56)) = 58, so 52 stays.
+        expect(heroTitleStyle('Ant-Man and the Wasp: Quantumania', 'mobile').fontSize).toBe(52)
+        expect(longestWordMaxSize('THE INCREDIBLE HULK', 350)).toBe(62)
     })
 
     it('follows the desktop tiers', () => {
