@@ -131,7 +131,7 @@
             <!-- No results (GBuB5 / oL06g). -->
             <UiEmptyState
                 v-else-if="isEmpty"
-                :title="filterCount > 0 ? $t('timeline.empty.title') : $t('timeline.empty.mode')"
+                :title="filterCount > 0 ? emptyTitle : $t('timeline.empty.mode')"
                 :body="filterCount > 0 ? $t('timeline.empty.body') : undefined"
                 data-testid="timeline-empty"
             >
@@ -228,6 +228,7 @@ const {
     filterCount,
     activeChips,
     isEmpty,
+    emptyTitle,
     setFilters,
     removeFilter,
     clearFilters,

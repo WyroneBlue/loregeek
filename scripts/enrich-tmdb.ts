@@ -19,14 +19,29 @@ interface TmdbTitle {
     poster_url?: string | null
     backdrop_url?: string | null
     overview?: string | null
-    [key: string]: any
+    trailer_url?: string | null
+    videos?: Array<{ youtube_key: string, name: string, video_type: string, official: boolean }>
 }
 
-async function fetchTmdb(tmdbId: number, mediaType: 'movie' | 'tv') {
+interface TmdbDetails {
+    poster_path?: string | null
+    backdrop_path?: string | null
+    overview?: string | null
+}
+
+interface TmdbVideoResult {
+    key?: string
+    name?: string
+    type?: string
+    site?: string
+    official?: boolean
+}
+
+async function fetchTmdb(tmdbId: number, mediaType: 'movie' | 'tv'): Promise<TmdbDetails> {
     const url = `${TMDB_BASE}/${mediaType}/${tmdbId}?api_key=${API_KEY}&language=nl-NL`
     const res = await fetch(url)
     if (!res.ok) throw new Error(`TMDB ${res.status} for ${tmdbId}`)
-    return res.json()
+    return await res.json() as TmdbDetails
 }
 
 interface TmdbVideo {
@@ -41,15 +56,15 @@ async function fetchVideos(tmdbId: number, mediaType: 'movie' | 'tv') {
     const url = `${TMDB_BASE}/${mediaType}/${tmdbId}/videos?api_key=${API_KEY}`
     const res = await fetch(url)
     if (!res.ok) return { trailerUrl: null, videos: [] }
-    const data = await res.json()
+    const data = await res.json() as { results?: TmdbVideoResult[] }
 
-    const youtubeVideos: TmdbVideo[] = (data.results || [])
-        .filter((v: any) => v.site === 'YouTube' && v.key)
-        .map((v: any) => ({
-            key: v.key,
-            name: v.name,
-            type: v.type,
-            site: v.site,
+    const youtubeVideos: TmdbVideo[] = (data.results ?? [])
+        .filter(v => v.site === 'YouTube' && v.key)
+        .map(v => ({
+            key: v.key ?? '',
+            name: v.name ?? '',
+            type: v.type ?? '',
+            site: 'YouTube',
             official: v.official ?? false,
         }))
 
@@ -101,7 +116,7 @@ async function main() {
             }
 
             if (videoResult.videos.length > 0) {
-                (title as any).videos = videoResult.videos
+                title.videos = videoResult.videos
             }
 
             enriched++
@@ -109,8 +124,8 @@ async function main() {
             console.log(`✓ ${title.title} [${[title.poster_url ? 'P' : '', title.trailer_url ? 'T' : '', title.backdrop_url ? 'B' : '', vCount > 0 ? `V:${vCount}` : ''].filter(Boolean).join('')}]`)
 
             await new Promise(r => setTimeout(r, 350))
-        } catch (e: any) {
-            console.error(`✗ ${title.title}: ${e.message}`)
+        } catch (e) {
+            console.error(`✗ ${title.title}: ${e instanceof Error ? e.message : String(e)}`)
         }
     }
 

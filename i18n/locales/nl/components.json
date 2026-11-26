@@ -32,9 +32,6 @@
         "logo": {
             "label": "{app}-logo"
         },
-        "starRating": {
-            "star": "{n} van 5 sterren"
-        },
         "toast": {
             "region": "Meldingen"
         },

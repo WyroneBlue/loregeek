@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import { BASE_SECURITY_HEADERS } from './shared/securityHeaders'
 
 // E2E builds (see playwright.config.ts) use their own build and output dirs so
 // a running dev server and its .nuxt are never touched.
@@ -35,8 +36,6 @@ export default defineNuxtConfig({
             })
         },
         '@nuxt/eslint',
-        '@nuxt/image',
-        '@nuxt/scripts',
         '@pinia/nuxt',
         '@nuxtjs/supabase',
         '@tresjs/nuxt',
@@ -171,6 +170,14 @@ export default defineNuxtConfig({
     },
 
     ...(e2eOutputDir ? { nitro: { output: { dir: e2eOutputDir } } } : {}),
+
+    // Web deploy only: base security headers on every response (the Vercel
+    // preset turns these into CDN headers, so static files get them too). The
+    // CSP is added per HTML document in server/plugins/security-headers.ts.
+    // The static Capacitor build ignores route rules.
+    routeRules: {
+        '/**': { headers: { ...BASE_SECURITY_HEADERS } },
+    },
 
     vite: {
         // Keep the E2E build's Vite cache apart from the dev server's.

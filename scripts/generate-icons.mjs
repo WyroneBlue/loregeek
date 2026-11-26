@@ -5,7 +5,7 @@
  * (the OS applies its own mask; the logo stays inside the 66% safe zone).
  *
  * Run: node scripts/generate-icons.mjs
- * Uses sharp, which ships with @nuxt/image (no extra dependency).
+ * Uses sharp (devDependency).
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'

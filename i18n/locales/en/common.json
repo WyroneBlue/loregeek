@@ -1,28 +1,13 @@
 {
     "common": {
         "login": "Sign in",
-        "back": "Back",
-        "next": "Next",
         "loading": "Loading...",
         "save": "Save",
         "cancel": "Cancel",
-        "delete": "Delete",
         "remove": "Remove",
-        "reset": "Reset",
-        "send": "Send",
-        "accept": "Accept",
-        "decline": "Decline",
-        "or": "or",
         "xp": "XP",
         "lvl": "Lvl",
-        "soon": "SOON",
-        "live": "LIVE",
-        "explore": "Explore",
-        "phase": "Phase",
-        "dateTBA": "Date TBA",
-        "dateUnknown": "Date unknown",
         "anonymous": "Anonymous",
-        "all": "All",
         "close": "Close",
         "show": "Show",
         "hide": "Hide",
@@ -31,8 +16,7 @@
         "format": {
             "runtime": "{h}h {m}m",
             "runtimeHours": "{h}h",
-            "runtimeMinutes": "{m}m",
-            "approxHours": "± {h}"
+            "runtimeMinutes": "{m}m"
         },
         "error": {
             "notFoundTitle": "This page doesn't exist",
@@ -44,11 +28,5 @@
         "meta": {
             "description": "Watch the MCU in the right order, without spoilers."
         }
-    },
-    "spoiler": {
-        "modeOn": "Spoiler-free mode on",
-        "modeOff": "All spoilers visible",
-        "spoilersOff": "Spoilers off",
-        "spoilersOn": "Spoilers on"
     }
 }

@@ -34,3 +34,37 @@ export const typeLabelKey = (type: TitleType) => `timeline.type.${type}`
 
 /** Plural type for filter chips ("Films"). */
 export const typesLabelKey = (type: TitleType) => `timeline.types.${type}`
+
+type Translate = (key: string, params?: Record<string, unknown>) => string
+
+/** Joins values as "films or series" in the active locale. */
+function orList(values: string[], locale: string): string {
+    if (values.length < 2) return values[0] ?? ''
+    try {
+        return new Intl.ListFormat(locale, { type: 'disjunction' }).format(values)
+    }
+    catch {
+        return values.join(', ')
+    }
+}
+
+/**
+ * Empty-state title that names the active filters (review decision after
+ * phase 2): "Je hebt geen series in je wachtrij", "Geen specials in de ABC
+ * Saga". Several statuses at once fall back to the generic title.
+ */
+export function emptyFilterTitle(
+    filters: { types: readonly TitleType[], statuses: readonly string[], sagas: readonly Saga[] },
+    t: Translate,
+    locale: string,
+): string {
+    if (filters.statuses.length > 1) return t('timeline.empty.title')
+    let what = filters.types.length
+        ? orList(filters.types.map(type => t(`timeline.empty.subject.${type}`)), locale)
+        : t('timeline.empty.subject.titles')
+    if (filters.sagas.length) {
+        what = t('timeline.empty.inSaga', { what, saga: orList(filters.sagas.map(saga => t(sagaLabelKey(saga))), locale) })
+    }
+    const status = filters.statuses[0] ?? 'any'
+    return t(`timeline.empty.named.${status}`, { what })
+}

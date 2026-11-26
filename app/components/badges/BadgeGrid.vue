@@ -10,7 +10,6 @@
                 <button
                     type="button"
                     class="flex w-full max-w-28 min-h-11 justify-center rounded-card p-0.5 transition-colors duration-150 hover:bg-surface/60"
-                    :aria-label="$t('badges.open', { name: name(item.code), status: sub(item) })"
                     :data-code="item.code"
                     :data-earned="item.earned"
                     data-testid="badge-tile"

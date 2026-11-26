@@ -11,8 +11,8 @@
  *   - glow / shadow-glow
  *   - gradient utilities and CSS gradients
  *
- * Scope: SCOPED_DIRS below. Legacy files inside those dirs that later phases
- * rewrite or delete are listed in LEGACY_FILES; remove entries as they go.
+ * Scope: SCOPED_DIRS and SCOPED_FILES below. The WebGL scene files
+ * (*Scene.vue, *Canvas.vue) draw with fixed colours and stay out.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -118,14 +118,6 @@ export const SCOPED_FILES = [
     'app/utils/planReminders.ts',
 ]
 
-/** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */
-export const LEGACY_FILES = new Set([
-    'app/components/ui/CanonBadge.vue', // phase 2/3
-    'app/components/ui/PhaseTag.vue', // phase 2
-    'app/components/layout/AppHeader.vue', // phase 15 (replaced by Tablet/DesktopNav)
-    'app/components/layout/MobileNav.vue', // phase 15 (replaced by BottomNav)
-])
-
 interface Rule {
     name: string
     pattern: RegExp
@@ -169,7 +161,6 @@ for (const file of SCOPED_FILES) collect(join(ROOT, file), files)
 const problems: string[] = []
 for (const file of files) {
     const rel = relative(ROOT, file)
-    if (LEGACY_FILES.has(rel)) continue
     const text = readFileSync(file, 'utf8')
     for (const rule of RULES) {
         for (const match of text.matchAll(rule.pattern)) {
@@ -182,4 +173,4 @@ if (problems.length) {
     console.error(`check-style-rules: ${problems.length} problem(s)\n${problems.join('\n')}`)
     process.exit(1)
 }
-console.log(`check-style-rules: ${files.length - [...LEGACY_FILES].filter(f => files.includes(join(ROOT, f))).length} files clean`)
+console.log(`check-style-rules: ${files.length} files clean`)

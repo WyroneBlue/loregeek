@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "Terug",
         "backToTimeline": "Terug naar tijdlijn",
-        "loading": "Titel laden",
         "position": {
             "movie": "{phase} · film {index} van {total}",
             "title": "{phase} · titel {index} van {total}"

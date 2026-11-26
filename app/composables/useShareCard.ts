@@ -3,7 +3,9 @@ import {
     posterRowPositions,
     SHARE_SIZES,
     shareLayout,
+    shareTextAnchor,
     wrapHeadline,
+    type ShareDirection,
     type ShareFormat,
 } from '#shared/share'
 import { LOGO_PATH, LOGO_VIEWBOX } from '~/utils/logo'
@@ -73,12 +75,14 @@ function drawCover(ctx: CanvasRenderingContext2D, image: HTMLImageElement, x: nu
  * Renders the share image on a canvas (1080x1920 story, 1080x1080 square).
  * Posters come through our same-origin poster proxy so the canvas stays
  * untainted and can be exported. Only poster URLs in `content` are drawn: the
- * caller passes watched titles only.
+ * caller passes watched titles only. In RTL (Arabic) the card is mirrored:
+ * brand and text start at the right edge and the first poster is on the right.
  */
 export async function renderShareCanvas(
     content: ShareCardContent,
     format: ShareFormat,
     apiBase = '',
+    direction: ShareDirection = 'ltr',
 ): Promise<HTMLCanvasElement> {
     const layout = shareLayout(format)
     const { width, height } = SHARE_SIZES[format]
@@ -115,13 +119,17 @@ export async function renderShareCanvas(
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, width, height)
 
-    ctx.direction = 'ltr'
+    const rtl = direction === 'rtl'
+    const anchor = shareTextAnchor(layout, direction)
+    ctx.direction = direction
     ctx.textBaseline = 'alphabetic'
+    ctx.textAlign = anchor.align
 
-    // Top: brand mark + wordmark.
+    // Top: brand mark + wordmark (mirrored in RTL: mark at the right edge).
     const logoScale = layout.logoHeight / LOGO_VIEWBOX.height
+    const logoX = rtl ? width - layout.padding - layout.logoWidth : layout.padding
     ctx.save()
-    ctx.translate(layout.padding, layout.padding)
+    ctx.translate(logoX, layout.padding)
     ctx.scale(logoScale, logoScale)
     ctx.translate(-LOGO_VIEWBOX.x, -LOGO_VIEWBOX.y)
     ctx.fillStyle = palette.accent
@@ -129,7 +137,8 @@ export async function renderShareCanvas(
     ctx.restore()
     ctx.fillStyle = palette.text
     ctx.font = `800 ${layout.wordmarkSize}px ${fontDisplay}`
-    ctx.fillText('LOREGEEK', layout.padding + layout.logoWidth + 24, layout.padding + layout.logoHeight / 2 + layout.wordmarkSize * 0.35)
+    const wordmarkX = rtl ? logoX - 24 : layout.padding + layout.logoWidth + 24
+    ctx.fillText('LOREGEEK', wordmarkX, layout.padding + layout.logoHeight / 2 + layout.wordmarkSize * 0.35)
 
     // Middle: posters, headline, subline (vertically centred between top and byline).
     const maxWidth = width - layout.padding * 2
@@ -156,7 +165,7 @@ export async function renderShareCanvas(
     let y = Math.round(topEnd + (bottomStart - topEnd - blockHeight) / 2)
 
     if (hasPosters) {
-        const xs = posterRowPositions(layout, posters.length)
+        const xs = posterRowPositions(layout, posters.length, direction)
         posters.forEach((image, index) => {
             const x = xs[index]!
             ctx.save()
@@ -172,21 +181,20 @@ export async function renderShareCanvas(
 
     ctx.fillStyle = palette.text
     ctx.font = `800 ${headlineSize}px ${fontDisplay}`
-    ctx.textAlign = 'start'
     for (const line of lines) {
         y += lineHeight
-        ctx.fillText(line, layout.padding, y - Math.round(headlineSize * 0.08))
+        ctx.fillText(line, anchor.x, y - Math.round(headlineSize * 0.08))
     }
     y += layout.blockGap * 0.5 + layout.sublineSize
     ctx.fillStyle = palette.text2
     ctx.font = `400 ${layout.sublineSize}px ${fontBody}`
-    ctx.fillText(content.subline, layout.padding, y - Math.round(layout.sublineSize * 0.15), maxWidth)
+    ctx.fillText(content.subline, anchor.x, y - Math.round(layout.sublineSize * 0.15), maxWidth)
 
     // Bottom: who shared it.
     if (content.byline) {
         ctx.fillStyle = palette.accent
         ctx.font = `600 ${layout.bylineSize}px ${fontBody}`
-        ctx.fillText(content.byline, layout.padding, height - layout.padding, maxWidth)
+        ctx.fillText(content.byline, anchor.x, height - layout.padding, maxWidth)
     }
 
     return canvas
@@ -218,7 +226,8 @@ export function useShareCard() {
     const apiBase = (useRuntimeConfig().public.apiBase as string) || ''
 
     async function render(content: ShareCardContent, format: ShareFormat): Promise<Blob> {
-        return canvasToBlob(await renderShareCanvas(content, format, apiBase))
+        const direction: ShareDirection = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'
+        return canvasToBlob(await renderShareCanvas(content, format, apiBase, direction))
     }
 
     function download(blob: Blob, content: ShareCardContent, format: ShareFormat) {

@@ -100,10 +100,24 @@ export function shareLayout(format: ShareFormat): ShareLayout {
 }
 
 /** X positions of `count` centred posters in one row. */
-export function posterRowPositions(layout: ShareLayout, count: number): number[] {
+export function posterRowPositions(layout: ShareLayout, count: number, direction: ShareDirection = 'ltr'): number[] {
     const rowWidth = count * layout.posterWidth + Math.max(count - 1, 0) * layout.posterGap
     const start = Math.round((layout.width - rowWidth) / 2)
-    return Array.from({ length: count }, (_, index) => start + index * (layout.posterWidth + layout.posterGap))
+    const xs = Array.from({ length: count }, (_, index) => start + index * (layout.posterWidth + layout.posterGap))
+    // Right-to-left: the first poster sits on the right.
+    return direction === 'rtl' ? xs.reverse() : xs
+}
+
+export type ShareDirection = 'ltr' | 'rtl'
+
+/**
+ * Where text lines start and how they align: the left padding in LTR, the
+ * right padding (aligned right) in RTL, so Arabic reads from the right edge.
+ */
+export function shareTextAnchor(layout: ShareLayout, direction: ShareDirection): { x: number, align: 'left' | 'right' } {
+    return direction === 'rtl'
+        ? { x: layout.width - layout.padding, align: 'right' }
+        : { x: layout.padding, align: 'left' }
 }
 
 /**

@@ -6,6 +6,9 @@
         class="flex w-full gap-0.5 rounded-control bg-surface-2 p-0.75"
         @keydown="onKeydown"
     >
+        <!-- Equal widths while the labels fit (flex-1); a longer label, such as
+             Alleen gemist · 0 at 390, keeps its own width (min-w-fit) instead of
+             overflowing its segment. -->
         <button
             v-for="opt in options"
             :key="opt.value"
@@ -14,14 +17,15 @@
             :aria-checked="modelValue === opt.value"
             :tabindex="opt.value === focusValue ? 0 : -1"
             :class="[
-                'h-11 min-w-11 flex-1 rounded-control-inner border px-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
+                'h-11 min-w-fit flex-1 rounded-control-inner border px-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 modelValue === opt.value
                     ? 'border-border bg-surface text-fg'
                     : 'border-transparent text-fg-muted hover:text-fg-2',
             ]"
             @click="select(opt.value)"
         >
-            {{ opt.label }}
+            <!-- min-w-7 + px-2 keeps every segment at least 44px wide. -->
+            <span class="inline-block min-w-7">{{ opt.label }}</span>
         </button>
     </div>
 </template>

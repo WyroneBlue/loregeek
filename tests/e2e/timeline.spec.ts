@@ -102,6 +102,8 @@ test.describe('mobile 390', () => {
         await page.getByTestId('filter-apply').click()
 
         await expect(page.getByTestId('timeline-empty')).toBeVisible()
+        // The empty state names the active filter (review decision after phase 2).
+        await expect(page.getByTestId('timeline-empty')).toContainText('You have no series in your queue')
         await expect(page.getByTestId('filter-open')).toHaveText(/Filter · 2/)
         await page.getByTestId('timeline-empty').getByRole('button', { name: 'Clear filters' }).click()
         await expect(page.getByTestId('timeline-list')).toBeVisible()

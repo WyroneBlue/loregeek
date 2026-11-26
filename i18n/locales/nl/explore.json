@@ -5,9 +5,7 @@
         "worlds": {
             "title": "Werelden",
             "body": "Reis langs {n} plekken uit het MCU, van Asgard tot New York, en zie welke films er spelen.",
-            "open": "Open in 3D",
-            "hint": "Sleep om te draaien · scroll om te zoomen · klik op een wereld",
-            "hintTouch": "Sleep om te draaien · knijp om te zoomen · tik op een wereld"
+            "open": "Open in 3D"
         },
         "earth": {
             "title": "Aarde",
@@ -100,13 +98,11 @@
             "prevNext": "Vorige/volgende-knoppen",
             "posterTitles": "Titels bij posters",
             "reducedMotion": "Staat 'Minder beweging' aan, dan springt de camera in plaats van te vliegen en staan sterren en nevels stil. Dat stel je in bij Instellingen → Weergave.",
-            "reducedMotionShort": "Bij 'Minder beweging' springt de camera en staan sterren en nevels stil.",
             "close": "Sluiten"
         }
     },
     "extras": {
         "title": "Verborgen extra's",
-        "back": "Terug naar Ontdek",
         "breadcrumb": "Ontdek",
         "intro": "Kleine verrassingen die je onderweg tegenkomt. Er is geen haast en niets verloopt.",
         "stonesHeading": "Infinity Stones",
@@ -122,7 +118,6 @@
         "footnote": "Vind je alle zes stenen, dan mag je één keer knippen. Liever niet? Zet verborgen extra's uit in Instellingen.",
         "settingsLink": "Instellingen",
         "off": "Verborgen extra's staan uit. Je kunt ze weer aanzetten in Instellingen.",
-        "foundStatus": "Gevonden",
         "notFoundStatus": "Nog niet gevonden",
         "stones": {
             "spotLabel": "Een verborgen steen",
@@ -185,7 +180,6 @@
         "showAll": "Toon alle {n}",
         "showLess": "Toon minder",
         "titles": "Titels in dit universum",
-        "open": "Open {name}",
         "notFound": "Dit universum bestaat niet.",
         "back": "Terug naar Multiverse",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} andere, in Fase {phases}",
             "restNoPhase": "En nog {n}",
             "restNoPhaseDesktop": "+ {n} andere",
-            "from": "Ontstaat in {title}",
-            "unlockedLabel": "Vrijgespeeld",
-            "lockedLabel": "Vergrendeld"
+            "from": "Ontstaat in {title}"
         }
     },
     "easterEggs": {

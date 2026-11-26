@@ -1,12 +1,7 @@
 {
     "nav": {
         "timeline": "Timeline",
-        "quiz": "Quiz",
-        "friends": "Friends",
-        "leaderboard": "Leaderboard",
         "profile": "Profile",
-        "planet": "Planet",
-        "multiverse": "Multiverse",
         "home": "Home",
         "explore": "Explore",
         "search": "Search",

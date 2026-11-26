@@ -3,7 +3,7 @@
     <!-- Desktop nav search (avToc / vaMR2): combobox + listbox. Arrow up/down
          choose, Enter opens, Esc closes; Enter without a choice shows all results. -->
     <div ref="rootEl" class="relative" @focusout="onFocusOut">
-        <form role="search" @submit.prevent="submitAll">
+        <form role="search" :aria-label="$t('nav.search')" @submit.prevent="submitAll">
             <label :for="inputId" class="sr-only">{{ $t('search.label') }}</label>
             <Search class="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-fg-2" aria-hidden="true" />
             <input

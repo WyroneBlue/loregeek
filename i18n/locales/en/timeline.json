@@ -89,7 +89,20 @@
         "empty": {
             "title": "No titles with these filters",
             "body": "No title matches all your filters. Remove a filter to see more.",
-            "mode": "No titles in this mode."
+            "mode": "No titles in this mode.",
+            "named": {
+                "any": "No {what}",
+                "queued": "You have no {what} in your queue",
+                "watched": "You haven't watched any {what} yet",
+                "unwatched": "No {what} left to watch"
+            },
+            "subject": {
+                "movie": "films",
+                "series": "series",
+                "special": "specials",
+                "titles": "titles"
+            },
+            "inSaga": "{what} in the {saga}"
         },
         "guest": {
             "body": "Your progress is only saved on this device.",

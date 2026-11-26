@@ -5,9 +5,7 @@
         "worlds": {
             "title": "Worlds",
             "body": "Travel to {n} places in the MCU, from Asgard to New York, and see which films are set there.",
-            "open": "Open in 3D",
-            "hint": "Drag to rotate · scroll to zoom · click a world",
-            "hintTouch": "Drag to rotate · pinch to zoom · tap a world"
+            "open": "Open in 3D"
         },
         "earth": {
             "title": "Earth",
@@ -100,13 +98,11 @@
             "prevNext": "Previous/next buttons",
             "posterTitles": "Titles on posters",
             "reducedMotion": "With 'Reduce motion' on, the camera jumps instead of flying and stars and nebulae stand still. You set this in Settings → Display.",
-            "reducedMotionShort": "With 'Reduce motion' the camera jumps and stars and nebulae stand still.",
             "close": "Close"
         }
     },
     "extras": {
         "title": "Hidden extras",
-        "back": "Back to Explore",
         "breadcrumb": "Explore",
         "intro": "Small surprises you run into along the way. There is no hurry and nothing expires.",
         "stonesHeading": "Infinity Stones",
@@ -122,7 +118,6 @@
         "footnote": "Find all six stones and you get to snap once. Rather not? Turn hidden extras off in Settings.",
         "settingsLink": "Settings",
         "off": "Hidden extras are off. You can turn them back on in Settings.",
-        "foundStatus": "Found",
         "notFoundStatus": "Not found yet",
         "stones": {
             "spotLabel": "A hidden stone",
@@ -185,7 +180,6 @@
         "showAll": "Show all {n}",
         "showLess": "Show less",
         "titles": "Titles in this universe",
-        "open": "Open {name}",
         "notFound": "This universe does not exist.",
         "back": "Back to Multiverse",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} more, in Phase {phases}",
             "restNoPhase": "And {n} more",
             "restNoPhaseDesktop": "+ {n} more",
-            "from": "Starts in {title}",
-            "unlockedLabel": "Unlocked",
-            "lockedLabel": "Locked"
+            "from": "Starts in {title}"
         }
     },
     "easterEggs": {

@@ -13,6 +13,19 @@ Every editorial text written during phase 0 is a **DRAFT** until you approve it.
 
 Spoiler rule used for every draft: a text may only reveal what the title it belongs to (or the title in `spoiler_after_slug` / `retcon_mention_slugs`) reveals, measured in release order.
 
+## Status: release blockers
+
+Everything below is still a draft and blocks the release until you approve it. Fill in the last column when you do.
+
+| Item | Block | File / field | Status | Approved |
+|---|---|---|---|---|
+| Legal text (terms + privacy), incl. contact placeholder `[contact e-mail]` | 8 | `i18n/locales/{nl,en}/profile.json` `legal.*` | Concept, release blocker | |
+| 49 location texts (`description_safe`, `spoiler_after_slug`) | 6 | `data/locations.json` | Concept, release blocker | |
+| Quiz distractors; Q6, Q9, Q12 and Q30 are called out: the question itself changed or is optional | 4 | `data/quiz-questions.json` | Concept, release blocker | |
+| Doomsday 8 prerequisites | 1 | `data/context-summaries.json` entry `avengers-doomsday` | Concept, release blocker | |
+| Brand New Day retcon note | 2 | `data/mcu-titles.json` `spider-man-brand-new-day.retcon_notes` | Concept, release blocker | |
+| Retcon mention lists | 3 + appendix | `data/mcu-titles.json` `retcon_mention_slugs` | Concept, release blocker | |
+
 ## 1. Avengers: Doomsday prerequisites
 
 File `data/context-summaries.json`, new entry `avengers-doomsday` with `summary: null` (no recap yet, so it does not count toward the 20 recaps). None of these eight has its own prerequisites in the file, so the recursive chain is exactly these 8 ("Bekijk de 8 titels"). Reasons are based on publicly announced cast only.

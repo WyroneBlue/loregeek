@@ -1,28 +1,13 @@
 {
     "common": {
         "login": "Inloggen",
-        "back": "Terug",
-        "next": "Volgende",
         "loading": "Laden...",
         "save": "Opslaan",
         "cancel": "Annuleren",
-        "delete": "Verwijderen",
         "remove": "Verwijderen",
-        "reset": "Resetten",
-        "send": "Verzenden",
-        "accept": "Accepteren",
-        "decline": "Weigeren",
-        "or": "of",
         "xp": "XP",
         "lvl": "Lvl",
-        "soon": "BINNENKORT",
-        "live": "LIVE",
-        "explore": "Ontdekken",
-        "phase": "Phase",
-        "dateTBA": "Datum volgt",
-        "dateUnknown": "Datum onbekend",
         "anonymous": "Anoniem",
-        "all": "Alles",
         "close": "Sluiten",
         "show": "Toon",
         "hide": "Verberg",
@@ -31,8 +16,7 @@
         "format": {
             "runtime": "{h}u {m}m",
             "runtimeHours": "{h}u",
-            "runtimeMinutes": "{m}m",
-            "approxHours": "± {h}"
+            "runtimeMinutes": "{m}m"
         },
         "error": {
             "notFoundTitle": "Deze pagina bestaat niet",
@@ -44,11 +28,5 @@
         "meta": {
             "description": "Kijk de MCU in de juiste volgorde, zonder spoilers."
         }
-    },
-    "spoiler": {
-        "modeOn": "Spoilervrije modus aan",
-        "modeOff": "Alle spoilers zichtbaar",
-        "spoilersOff": "Spoilers uit",
-        "spoilersOn": "Spoilers aan"
     }
 }

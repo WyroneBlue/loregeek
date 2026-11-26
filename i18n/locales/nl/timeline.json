@@ -89,7 +89,20 @@
         "empty": {
             "title": "Geen titels met deze filters",
             "body": "Er past geen titel bij al je filters. Haal een filter weg om meer te zien.",
-            "mode": "Geen titels in deze modus."
+            "mode": "Geen titels in deze modus.",
+            "named": {
+                "any": "Geen {what}",
+                "queued": "Je hebt geen {what} in je wachtrij",
+                "watched": "Je hebt nog geen {what} gezien",
+                "unwatched": "Geen {what} die je nog niet hebt gezien"
+            },
+            "subject": {
+                "movie": "films",
+                "series": "series",
+                "special": "specials",
+                "titles": "titels"
+            },
+            "inSaga": "{what} in de {saga}"
         },
         "guest": {
             "body": "Je voortgang staat alleen op dit apparaat.",

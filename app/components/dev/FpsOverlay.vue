@@ -1,3 +1,4 @@
+<!-- eslint-disable @intlify/vue-i18n/no-raw-text -- developer render stats; renders only when import.meta.dev, never in a production build -->
 <template>
     <div
         v-if="isDev"

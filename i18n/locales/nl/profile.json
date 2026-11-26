@@ -4,7 +4,6 @@
         "title": "Profiel",
         "settings": "Instellingen",
         "edit": "Profiel bewerken",
-        "editShort": "Bewerken",
         "watchingSince": "Kijkt sinds {date}",
         "guestName": "Gast",
         "guestBody": "Je voortgang staat alleen op dit apparaat. Maak een account om hem overal te bewaren.",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}, nog niet gezien",
         "badges": "Badges",
         "community": "Community",
-        "communityMeta": "Vrienden en ranglijst",
         "friends": "Vrienden",
         "friendsMeta": "Je vrienden en verzoeken",
         "ranking": "Ranglijst",
@@ -98,7 +96,7 @@
         "version": "Versie",
         "tmdbNotice": "Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB.",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB), opent in een nieuw venster",
+        "tmdbLink": "TMDB: The Movie Database, opent in een nieuw venster",
         "terms": "Voorwaarden",
         "privacyPolicy": "Privacyverklaring",
         "rankingPublic": "Toon mij in de ranglijst voor iedereen",
@@ -306,7 +304,6 @@
             "artifact": "Voorwerpen · {count} van {total}",
             "milestone": "Mijlpalen · {count} van {total}"
         },
-        "open": "{name}, {status}",
         "earned": "Verdiend",
         "earnedOn": "Verdiend op {date}",
         "locked": "Op slot",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "Badge verdiend · +{xp} XP",
             "continue": "Verder kijken",
-            "all": "Alle badges",
             "share": "Deel dit"
         },
         "howTo": {

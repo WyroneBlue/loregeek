@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "Back",
         "backToTimeline": "Back to timeline",
-        "loading": "Loading title",
         "position": {
             "movie": "{phase} · film {index} of {total}",
             "title": "{phase} · title {index} of {total}"

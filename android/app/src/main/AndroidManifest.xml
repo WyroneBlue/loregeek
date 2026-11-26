@@ -8,8 +8,10 @@
         <provider android:authorities="com.spoilerguard.integration" />
     </queries>
 
+    <!-- No Android auto backup: the WebView storage holds Supabase session tokens,
+         and for signed-in users the server already is the backup. -->
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"

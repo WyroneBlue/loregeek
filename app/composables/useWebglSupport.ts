@@ -40,8 +40,3 @@ export function useWebglSupport() {
     }
     return { supported: readonly(supported) }
 }
-
-/** Test hook: forget the cached result. */
-export function resetWebglSupportCache(): void {
-    cached = null
-}

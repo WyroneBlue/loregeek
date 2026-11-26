@@ -44,7 +44,7 @@ export type ActiveFilterChip =
  * order, statuses by slug) plus the session filters (type, status, saga).
  */
 export function useTimeline() {
-    const { t } = useI18n()
+    const { t, locale } = useI18n()
     const { formatRuntime } = useFormat()
     const catalog = useCatalogStore()
     const settings = useSettingsStore()
@@ -74,6 +74,8 @@ export function useTimeline() {
     const filtered = computed(() => applyFilters(ordered.value, filters.value, progress.watchStatusOf))
     const filterCount = computed(() => activeFilterCount(filters.value))
     const isEmpty = computed(() => filtered.value.length === 0)
+    /** Names the active filters ("Je hebt geen series in je wachtrij"). */
+    const emptyTitle = computed(() => emptyFilterTitle(filters.value, t, locale.value))
 
     function meta(title: McuTitle, here: boolean): string {
         const year = title.release_date.slice(0, 4)
@@ -194,6 +196,7 @@ export function useTimeline() {
         filterCount,
         activeChips,
         isEmpty,
+        emptyTitle,
         setFilters,
         removeFilter,
         clearFilters,

@@ -89,12 +89,6 @@ export function fieldMessagesFromServer(error: unknown): FieldMessages | null {
     return messages
 }
 
-/** HTTP status of a $fetch error, if any. */
-export function errorStatus(error: unknown): number | undefined {
-    const value = error as { statusCode?: number, status?: number, response?: { status?: number } } | null
-    return value?.statusCode ?? value?.status ?? value?.response?.status
-}
-
 /**
  * Parses a form with a schema. Empty strings become null first (an empty
  * optional field means "no value"), numeric fields are converted.

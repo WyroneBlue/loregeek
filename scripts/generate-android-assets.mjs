@@ -14,7 +14,7 @@
  *   mipmap-<density>/ic_launcher(_round).png  legacy icons (API < 26)
  * and removes the Capacitor template's PNG splash and foreground files.
  *
- * Run: node scripts/generate-android-assets.mjs   (sharp ships with @nuxt/image)
+ * Run: node scripts/generate-android-assets.mjs   (uses the sharp devDependency)
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'

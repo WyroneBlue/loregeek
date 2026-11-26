@@ -12,7 +12,6 @@
                 <NuxtLink
                     :to="{ path: '/profile/badges', query: { badge: item.code } }"
                     class="flex w-full max-w-24 justify-center rounded-card transition-colors duration-150 hover:bg-surface/60"
-                    :aria-label="$t('badges.open', { name: name(item.code), status: sub(item) })"
                 >
                     <UiBadgeMedal
                         class="w-full!"

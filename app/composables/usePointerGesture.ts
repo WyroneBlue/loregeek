@@ -1,4 +1,4 @@
-import { ref, toValue, watch, onUnmounted, type MaybeRef, type Ref } from 'vue'
+import { ref, toValue, watch, onUnmounted, type MaybeRef } from 'vue'
 
 export interface GestureState {
   isDragging: boolean
@@ -31,7 +31,7 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
   function onPointerDown(e: PointerEvent) {
     const target = toValue(el)
     if (!target) return
-    try { target.setPointerCapture(e.pointerId) } catch {}
+    try { target.setPointerCapture(e.pointerId) } catch { /* pointer already released */ }
 
     isDragging.value = true
     wasTap = false
@@ -83,7 +83,7 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
   function onPointerUp(e: PointerEvent) {
     const target = toValue(el)
     if (target) {
-      try { target.releasePointerCapture(e.pointerId) } catch {}
+      try { target.releasePointerCapture(e.pointerId) } catch { /* pointer already released */ }
     }
 
     activePointers.delete(e.pointerId)
