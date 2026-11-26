@@ -20,22 +20,26 @@
     "@capacitor/cli": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@capacitor/ios": "^7.4.3",
+    "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@nuxt/eslint": "1.9.0",
     "@nuxt/image": "^1.1.0",
     "@nuxt/scripts": "0.11.13",
-    "@nuxt/ui": "3.3.4",
     "@nuxtjs/supabase": "^1.0.0",
-    "@nuxtjs/tailwindcss": "^6.12.1",
     "@pinia/nuxt": "0.11.2",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "4.1.13",
     "@tresjs/nuxt": "4.0.0",
     "@types/node": "24.5.1",
     "@types/three": "^0.180.0",
     "@vite-pwa/nuxt": "^1.1.1",
-    "autoprefixer": "^10.4.21",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
     "nuxt": "4.1.2",
     "postcss": "^8.5.6",
     "tailwindcss": "4.1.13",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.6"
   },
   "dependencies": {
@@ -45,8 +49,10 @@
     "@tailwindcss/postcss": "^4.1.13",
     "@tresjs/core": "^4.3.6",
     "gsap": "^3.15.0",
+    "lucide-vue-next": "^1.0.0",
     "pinia": "3.0.3",
     "three": "^0.180.0",
-    "vite-tsconfig-paths": "^5.1.4"
+    "vite-tsconfig-paths": "^5.1.4",
+    "zod": "^4.6.7"
   }
 }
