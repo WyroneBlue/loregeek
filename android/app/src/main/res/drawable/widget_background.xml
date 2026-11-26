@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CPlGQ widget card: #0E1320 at 95 %, 24 dp corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/lg_widget_bg" />
+    <corners android:radius="24dp" />
+</shape>

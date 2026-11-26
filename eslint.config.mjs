@@ -103,6 +103,8 @@ const I18N_STRICT_FILES = [
     'app/components/ui/StarInput.vue',
     'app/components/share/*.vue',
     'app/components/title/CalendarSheet.vue',
+    'app/components/title/PhoneProtectionSheet.vue',
+    'app/components/title/PhoneProtectionRow.vue',
 ]
 
 export default withNuxt(

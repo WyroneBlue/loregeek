@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_next_name">Kijk hierna</string>
+    <string name="widget_next_description">Je volgende titel en je voortgang</string>
+    <string name="widget_countdown_name">Aftellen</string>
+    <string name="widget_countdown_description">Dagen tot de volgende release</string>
+    <string name="widget_empty">Open Loregeek om te beginnen</string>
+</resources>
