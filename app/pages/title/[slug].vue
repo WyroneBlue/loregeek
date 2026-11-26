@@ -89,6 +89,9 @@
                         </template>
                     </TitleActions>
 
+                    <!-- cyArJ "Spoilers op je telefoon" (SpoilerGuard): Android only, never for a watched title. -->
+                    <TitlePhoneProtectionRow v-if="status !== 'watched' && catalog.title(title.slug)" :slug="title.slug" />
+
                     <TitleRetconNote v-if="retconVisible && title.retcon_notes" :note="title.retcon_notes" />
 
                     <!-- Rating and reviews (Jka4F): right below the status for a watched title. -->

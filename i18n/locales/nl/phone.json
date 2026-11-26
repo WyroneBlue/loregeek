@@ -1,0 +1,111 @@
+{
+    "phoneProtection": {
+        "title": "Spoilers op je telefoon",
+        "back": "Terug naar instellingen",
+        "loading": "SpoilerGuard controleren",
+        "status": {
+            "active": {
+                "title": "SpoilerGuard staat aan",
+                "body": "Berichten over de titels hieronder worden afgedekt in de apps die je in SpoilerGuard hebt gekozen.",
+                "action": "Open SpoilerGuard"
+            },
+            "off": {
+                "title": "SpoilerGuard staat uit",
+                "body": "De toegankelijkheidsdienst is uitgezet, bijvoorbeeld na een update. Zolang die uit staat, wordt er niets geblokkeerd.",
+                "action": "Aanzetten in SpoilerGuard"
+            },
+            "revoked": {
+                "title": "Loregeek staat uit in SpoilerGuard",
+                "body": "Zet Loregeek aan bij Verbonden apps in SpoilerGuard. Tot dan komen er geen nieuwe titels bij.",
+                "action": "Open SpoilerGuard"
+            }
+        },
+        "install": {
+            "title": "Installeer eerst SpoilerGuard",
+            "body": "SpoilerGuard is onze gratis Android-app. Hij dekt berichten over films die je nog niet zag af in apps als YouTube, Reddit en WhatsApp.",
+            "steps": {
+                "download": "Download SpoilerGuard",
+                "service": "Zet de toegankelijkheidsdienst aan (de app legt uit waarom)",
+                "back": "Kom terug en kies welke titels je wilt blokkeren"
+            },
+            "download": "SpoilerGuard downloaden",
+            "notPublic": "Nog niet openbaar beschikbaar",
+            "note": "Gratis · Alleen Android · Geen internettoegang",
+            "newWindow": "(opent in je browser)"
+        },
+        "outdated": {
+            "title": "Werk SpoilerGuard bij",
+            "body": "Deze versie van SpoilerGuard kan nog geen titels van Loregeek ontvangen. Installeer de nieuwste versie en kom dan terug.",
+            "download": "Nieuwste versie downloaden"
+        },
+        "sections": {
+            "blocked": "Geblokkeerd",
+            "paused": "Gepauzeerd",
+            "auto": "Automatisch"
+        },
+        "row": {
+            "blockedUntil": "Volledig geblokkeerd · tot {date}",
+            "paused": "Gepauzeerd tot je de dienst aanzet",
+            "empty": "Nog niets geblokkeerd. Open een titel en tik op Spoilers op je telefoon."
+        },
+        "auto": {
+            "releases": "Nieuwe releases blokkeren",
+            "releasesMeta": "Elke film of serie die binnenkort uitkomt, komt er vanzelf bij.",
+            "stopOnWatched": "Stoppen als ik iets als gezien markeer"
+        },
+        "settingsRow": {
+            "active": "Aan",
+            "off": "SpoilerGuard staat uit",
+            "notInstalled": "Installeer eerst SpoilerGuard",
+            "outdated": "Werk SpoilerGuard bij",
+            "revoked": "Loregeek staat uit in SpoilerGuard"
+        },
+        "sheet": {
+            "title": "Blokkeer spoilers op je telefoon",
+            "body": "Dat doet SpoilerGuard, onze gratis Android-app. Die dekt berichten met deze woorden af in apps als YouTube, Reddit en WhatsApp. Tik op een woord om het uit te zetten.",
+            "keywords": "Woorden die worden afgedekt",
+            "blocks": "Blokkeert",
+            "blocksValue": "Vanaf nu",
+            "stops": "Stopt",
+            "stopsWatched": "Als je hem als gezien markeert",
+            "stopsDate": "Op de uiterste datum",
+            "until": "Uiterlijk",
+            "confirm": "Spoilers blokkeren",
+            "remove": "Niet meer blokkeren",
+            "privacy": "Alleen op Android. Er gaat niets naar internet.",
+            "allOff": "Zet minstens één woord aan om te blokkeren."
+        },
+        "titleRow": {
+            "title": "Spoilers op je telefoon",
+            "sub": "Blokkeer deze titel in apps als YouTube en Reddit",
+            "blocked": "Geblokkeerd op je telefoon",
+            "blockedSub": "Tot je hem als gezien markeert · via SpoilerGuard",
+            "blockedSubUntil": "Tot {date} · via SpoilerGuard",
+            "paused": "Gepauzeerd op je telefoon",
+            "pausedSub": "Zet de dienst aan in SpoilerGuard",
+            "installSub": "Installeer eerst SpoilerGuard"
+        },
+        "toast": {
+            "blocked": "{title} wordt nu geblokkeerd in je andere apps",
+            "unblocked": "{title} wordt niet meer geblokkeerd"
+        },
+        "onboarding": {
+            "title": "Ook spoilers in andere apps blokkeren",
+            "body": "Met SpoilerGuard, onze gratis Android-app, worden berichten over films die je nog niet zag afgedekt in YouTube, Reddit en WhatsApp.",
+            "note": "Alleen op Android"
+        }
+    },
+    "widget": {
+        "next": "Kijk hierna",
+        "daysOne": "dag tot",
+        "daysOther": "dagen tot",
+        "today": "Vandaag",
+        "allDone": "Alles gezien",
+        "open": "Open Loregeek"
+    },
+    "reminder": {
+        "title": "Tijd voor je kijkplan",
+        "body": "Hierna: {title}",
+        "bodyTarget": "Nog één stap: {title}"
+    }
+}

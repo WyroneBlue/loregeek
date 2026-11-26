@@ -92,6 +92,7 @@
 <script setup lang="ts">
 import { ArrowLeft, ChevronRight, CloudOff } from 'lucide-vue-next'
 import { PREFERENCE_TYPES, type NotificationPreferences, type PreferenceType } from '~/composables/useNotificationPreferences'
+import { requestReminderRefresh } from '~/plugins/native/bridges'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -108,6 +109,8 @@ onMounted(load)
 async function update(patch: Partial<NotificationPreferences>) {
     try {
         await save(patch)
+        // Android: plan reminders follow plan_reminder and the quiet hours (no-op on web).
+        requestReminderRefresh()
     }
     catch {
         toast.show({ message: t('notificationSettings.saveFailed'), tone: 'danger' })

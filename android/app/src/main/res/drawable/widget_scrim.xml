@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solid scrim behind the text of the small poster widget (no gradients, per the style rules). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/lg_scrim" />
+    <corners android:bottomLeftRadius="24dp" android:bottomRightRadius="24dp" />
+</shape>

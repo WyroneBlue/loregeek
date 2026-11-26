@@ -107,6 +107,15 @@ export const SCOPED_FILES = [
     'app/composables/useUniverses.ts',
     'app/composables/useWatcherSpawn.ts',
     'app/plugins/stan-lee.client.ts',
+    'app/components/title/PhoneProtectionSheet.vue',
+    'app/components/title/PhoneProtectionRow.vue',
+    'app/composables/usePhoneProtection.ts',
+    'app/stores/phoneProtection.ts',
+    'app/plugins/native',
+    'app/utils/phoneProtection.ts',
+    'app/utils/spoilerGuardSync.ts',
+    'app/utils/widgetPayload.ts',
+    'app/utils/planReminders.ts',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

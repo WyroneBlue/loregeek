@@ -110,6 +110,8 @@ const I18N_STRICT_FILES = [
     'app/components/timeline/ViewToggle.vue',
     'app/components/planet/LocationPanel.vue',
     'app/components/easter-eggs/*.vue',
+    'app/components/title/PhoneProtectionSheet.vue',
+    'app/components/title/PhoneProtectionRow.vue',
 ]
 
 export default withNuxt(

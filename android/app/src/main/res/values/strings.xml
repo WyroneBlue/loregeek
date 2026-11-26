@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Loregeek</string>
+    <string name="title_activity_main">Loregeek</string>
+    <string name="package_name">com.loregeek.mcu</string>
+    <string name="custom_url_scheme">com.loregeek.mcu</string>
+    <!-- Widget picker and the state before the app has sent anything; the widget content itself
+         arrives translated from the web app (app/utils/widgetPayload.ts). -->
+    <string name="widget_next_name">Watch next</string>
+    <string name="widget_next_description">Your next title and your progress</string>
+    <string name="widget_countdown_name">Countdown</string>
+    <string name="widget_countdown_description">Days until the next release</string>
+    <string name="widget_empty">Open Loregeek to get started</string>
+</resources>

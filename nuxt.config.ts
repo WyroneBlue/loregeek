@@ -12,6 +12,7 @@ const enableDevPages = process.env.LOREGEEK_DEV_PAGES === '1'
 const FEATURE_LOCALE_FILES = [
     'common', 'nav', 'components', 'home', 'auth', 'onboarding', 'timeline',
     'social', 'profile', 'title', 'quiz', 'explore', 'search', 'plan', 'admin', 'share',
+    'phone',
 ]
 const featureFiles = (code: string, dev: boolean) =>
     [...FEATURE_LOCALE_FILES, ...(dev ? ['dev'] : [])].map(f => `${code}/${f}.json`)
@@ -85,6 +86,8 @@ export default defineNuxtConfig({
             appName: 'Loregeek',
             // Absolute API origin for the static native build; empty means same origin.
             apiBase: process.env.NUXT_PUBLIC_API_BASE || '',
+            // E2E/dev builds only: honour window.__LOREGEEK_NATIVE_STUB__ (app/plugins/native/platform.ts).
+            nativeStub: enableDevPages,
             supabase: {
                 url: process.env.SUPABASE_URL,
                 key: process.env.SUPABASE_KEY

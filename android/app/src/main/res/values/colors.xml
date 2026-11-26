@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loregeek MCU theme tokens (app/assets/css/tokens.css), for the widgets and the splash. -->
+<resources>
+    <color name="colorPrimary">#070A12</color>
+    <color name="colorPrimaryDark">#070A12</color>
+    <color name="colorAccent">#F5A623</color>
+    <color name="lg_bg">#070A12</color>
+    <color name="lg_widget_bg">#F20E1320</color>
+    <color name="lg_surface_2">#1E2538</color>
+    <color name="lg_text">#F2F4F8</color>
+    <color name="lg_text_2">#B6BECD</color>
+    <color name="lg_text_muted">#8E97AA</color>
+    <color name="lg_accent">#F5A623</color>
+    <color name="lg_scrim">#CC070A12</color>
+</resources>

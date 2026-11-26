@@ -7,6 +7,7 @@ import { parseWatchPlan, type WatchPlan, type WatchPlanRemote } from '~/stores/w
 import { OVERLAY_SELECT } from '~/stores/catalog'
 import { connectAccount, disconnectAccount, takeGuestMergeRequest } from '~/utils/accountSession'
 import { getStorage } from '~/utils/storage'
+import { startNativeBridges } from '~/plugins/native/bridges'
 import type { Database } from '~~/types/supabase'
 
 function isWatchStatus(value: string): value is WatchStatus {
@@ -205,6 +206,10 @@ export default defineNuxtPlugin(() => {
     watch(() => progress.statusMap, () => {
         void watchPlan.checkCompletion()
     }, { immediate: true })
+
+    // Android (phase 13): SpoilerGuard sync, widget refresh and plan
+    // reminders after each tick; does nothing on web and iOS.
+    startNativeBridges({ catalog, settings, progress, watchPlan, phone: usePhoneProtectionStore() })
 
     // Back online: the slug <-> id map may still be missing (offline start),
     // then queued progress and the "Hier ben je" anchor are sent.

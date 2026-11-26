@@ -69,6 +69,10 @@ export const STORAGE_KEYS = {
     timelineView: 'loregeek:timeline-view',
     /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
     installDismissed: 'loregeek:install-dismissed',
+    /** Android "Spoilers op je telefoon" choices (stores/phoneProtection.ts); per device. */
+    phoneProtection: 'loregeek:phone-protection',
+    /** What was last sent to SpoilerGuard (slug -> hash + watched), so only changes are sent. */
+    spoilerGuardSynced: 'loregeek:spoilerguard-synced',
 } as const
 
 /** The nine interface languages; `ar` is right-to-left. */

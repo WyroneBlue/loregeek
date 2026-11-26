@@ -32,6 +32,17 @@ logs
 test-results/
 playwright-report/
 
+# Android (Capacitor): build outputs, Gradle caches, the local SDK path and the
+# native web build (npm run cap:build); the rest of android/ is committed.
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/capacitor-cordova-android-plugins/build/
+/android/local.properties
+/android/app/src/main/assets/public/
+.nuxt-cap
+.output-cap
+
 # Local design assets and agent worktrees
 /design/*
 !/design/canon-keeper.pen

@@ -16,8 +16,15 @@
                 testid="toggle-spoiler-filter"
                 @update:model-value="settings.setSpoilerFilter($event)"
             />
-            <!-- "Spoilers op je telefoon" (SpoilerGuard) is Android-only: phase 13. -->
-            <template #note>{{ $t('settings.androidOnly') }}</template>
+            <!-- "Spoilers op je telefoon" (SpoilerGuard): a row on Android, a note on web and iOS. -->
+            <SettingsRow
+                v-if="phone.visible"
+                :title="$t('phoneProtection.title')"
+                :meta="phoneMeta"
+                to="/settings/phone-protection"
+                data-testid="settings-phone-protection"
+            />
+            <template v-if="!phone.visible" #note>{{ $t('settings.androidOnly') }}</template>
         </SettingsSection>
 
         <SettingsSection v-if="signedIn" :title="$t('settings.sections.notifications')">
@@ -140,6 +147,23 @@ const toast = useToast()
 const { reduced: reducedMotion } = useReducedMotion()
 
 useHead({ title: () => t('settings.pageTitle') })
+
+const phone = usePhoneProtectionStore()
+phone.ensureHydrated()
+const PHONE_META = {
+    'active': 'phoneProtection.settingsRow.active',
+    'service-off': 'phoneProtection.settingsRow.off',
+    'not-installed': 'phoneProtection.settingsRow.notInstalled',
+    'outdated': 'phoneProtection.settingsRow.outdated',
+    'revoked': 'phoneProtection.settingsRow.revoked',
+} as const
+const phoneMeta = computed(() => {
+    const state = phone.state
+    return state === 'hidden' || state === 'loading' ? undefined : t(PHONE_META[state])
+})
+onMounted(() => {
+    if (phone.visible) void phone.refreshStatus()
+})
 
 const languageOpen = ref(false)
 const languageLabelId = `language-label-${useId()}`
