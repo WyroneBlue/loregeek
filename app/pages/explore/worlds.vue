@@ -33,11 +33,10 @@
 
             <!-- Mobile and tablet. -->
             <div class="pointer-events-none absolute inset-0 flex flex-col tablet:pt-16 desktop:hidden">
-                <header class="pointer-events-auto flex h-16 items-center gap-1 ps-2 pe-4 tablet:ps-6 tablet:pe-gutter-d">
+                <header class="pointer-events-auto flex min-h-16 flex-wrap items-center gap-x-1 gap-y-1 py-1 ps-2 pe-4 tablet:ps-6 tablet:pe-gutter-d">
                     <UiIconButton :icon="ArrowLeft" mirror to="/explore" :label="$t('explore.back')" />
                     <h1 class="type-display text-title leading-none text-fg">{{ $t('explore.worlds.title') }}</h1>
-                    <div class="flex-1" />
-                    <ExploreScopeSwitch current="space" />
+                    <ExploreScopeSwitch class="ms-auto" current="space" />
                 </header>
                 <ul class="pointer-events-auto flex gap-2 overflow-x-auto ps-4 pe-4 tablet:px-gutter-d" :aria-label="$t('explore.types.label')">
                     <li v-for="option in typeOptions" :key="option.value ?? 'all'" class="shrink-0">
