@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "分享",
+        "title": "分享你的进度",
+        "share": "分享",
+        "download": "保存图片",
+        "downloaded": "图片已保存",
+        "failed": "无法生成图片，请重试。",
+        "note": "只显示你已看过的作品，绝不透露接下来的内容。",
+        "previewAlt": "分享图片预览",
+        "format": {
+            "label": "图片格式",
+            "story": "快拍",
+            "square": "方形"
+        },
+        "hours": "{n} 小时",
+        "phase": {
+            "headline": "我看完了 Phase {n}",
+            "titles": "{n} 部作品 | {n} 部作品",
+            "badge": "徽章：{name}"
+        },
+        "journey": {
+            "headline": "我看完了主线故事",
+            "titles": "{n} 部作品 | {n} 部作品"
+        },
+        "progress": {
+            "headline": "我的 MCU 之旅",
+            "count": "已观看 {watched}/{total} 部作品"
+        }
+    },
+    "calendar": {
+        "open": "添加到日历",
+        "title": "添加到你的日历",
+        "when": "{date} · 全天",
+        "reminder": "通过 Apple 日历或日历文件，提前 1 天提醒",
+        "google": "Google 日历",
+        "apple": "Apple 日历",
+        "outlook": "Outlook",
+        "file": "日历文件 (.ics)",
+        "note": "日历中只会写入作品名称和日期，不含简介。"
+    },
+    "install": {
+        "title": "将 {app} 添加到主屏幕",
+        "body": "这样离线也能使用",
+        "action": "安装",
+        "how": "怎么操作？",
+        "stepsTitle": "添加到主屏幕",
+        "step1": "点按 Safari 工具栏中的“分享”",
+        "step2": "选择“添加到主屏幕”",
+        "step3": "点按“添加”"
+    }
+}

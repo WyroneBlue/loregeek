@@ -1,0 +1,121 @@
+{
+    "timeline": {
+        "title": "タイムライン",
+        "loading": "タイムラインを読み込み中",
+        "progress": {
+            "watchedOf": "/{total}作品視聴",
+            "count": "{total}作品中{watched}作品視聴",
+            "remaining": "残り約{h}時間",
+            "remainingShort": "残り約{h}時間",
+            "loading": "読み込み中…",
+            "label": "進捗"
+        },
+        "order": {
+            "label": "順番",
+            "release": "公開順",
+            "story": "時系列順",
+            "storyCaption": "物語の順番です。年は物語の舞台となる年です。"
+        },
+        "mode": {
+            "label": "何を観ますか？",
+            "simple": "コア映画",
+            "in_depth": "メインストーリー",
+            "extreme": "全作品",
+            "hint": "コア映画：{simple}作品。メインストーリー：{inDepth}作品、重要なシリーズを含みます。全作品：{extreme}作品、S.H.I.E.L.D. と Netflix シリーズも含みます。"
+        },
+        "filter": {
+            "open": "フィルター",
+            "openCount": "フィルター · {n}",
+            "title": "フィルター",
+            "clear": "フィルターをクリア",
+            "convention": "何も選ばなければ、すべて表示されます。",
+            "type": "種類",
+            "status": "ステータス",
+            "saga": "サーガ",
+            "apply": "{n}作品を表示 | {n}作品を表示",
+            "applyNone": "該当作品なし",
+            "active": "適用中のフィルター",
+            "remove": "フィルター「{label}」を解除",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "映画",
+            "series": "シリーズ",
+            "special": "スペシャル"
+        },
+        "type": {
+            "movie": "映画",
+            "series": "シリーズ",
+            "special": "スペシャル"
+        },
+        "statusFilter": {
+            "unwatched": "未視聴",
+            "watched": "視聴済み",
+            "queued": "視聴予定"
+        },
+        "saga": {
+            "infinity": "Infinity Saga",
+            "multiverse": "Multiverse Saga",
+            "netflix": "Netflix Saga",
+            "abc": "ABC Saga"
+        },
+        "phase": {
+            "pre1": "フェーズ1以前",
+            "p1": "フェーズ1",
+            "p2": "フェーズ2",
+            "p3": "フェーズ3",
+            "pre4": "フェーズ4以前",
+            "p4": "フェーズ4",
+            "p5": "フェーズ5",
+            "p6": "フェーズ6",
+            "p1to5": "フェーズ1〜5",
+            "none": "その他"
+        },
+        "phaseCount": "{watched}/{total}",
+        "jump": {
+            "label": "移動",
+            "count": "{watched}/{total}",
+            "countLabel": "{total}作品中{watched}作品視聴"
+        },
+        "here": {
+            "label": "現在地",
+            "labelStory": "現在地 · まだ観ていない最初の作品"
+        },
+        "row": {
+            "queued": "視聴予定に追加済み",
+            "skipped": "スキップ済み · 進捗に含まれません",
+            "released": "{year}年公開"
+        },
+        "empty": {
+            "title": "このフィルターに一致する作品はありません",
+            "body": "すべてのフィルターに一致する作品がありません。フィルターを解除すると、さらに表示されます。",
+            "mode": "このモードには作品がありません。"
+        },
+        "guest": {
+            "body": "進捗はこの端末にのみ保存されます。",
+            "login": "ログイン"
+        },
+        "offline": "オフラインです。チェックは保存され、あとで同期されます。",
+        "toast": {
+            "watched": "{title}を視聴済みにしました",
+            "unwatched": "{title}の視聴済みを取り消しました"
+        },
+        "view": {
+            "label": "表示",
+            "list": "リスト",
+            "3d": "3D",
+            "previous": "前へ：{title}",
+            "next": "次へ：{title}",
+            "hereLabel": "現在地 · {phase}",
+            "hereLabelLong": "現在地 · {phase}、作品 {n}/{total}",
+            "phaseLabelLong": "{phase}、作品 {n}/{total}",
+            "phases": "フェーズ",
+            "markWatched": "視聴済みにする",
+            "watched": "視聴済み",
+            "open": "開く",
+            "hint": "ドラッグで回転 · スクロールでズーム · ポスターをクリック · ← → で前後へ",
+            "hintTouch": "ドラッグで回転 · ピンチでズーム · ポスターをタップ",
+            "empty": "3Dで表示できる作品がありません。リストでフィルターを変更してください。"
+        }
+    }
+}

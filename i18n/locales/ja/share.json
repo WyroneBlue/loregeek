@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "シェア",
+        "title": "進捗をシェア",
+        "share": "シェア",
+        "download": "画像を保存",
+        "downloaded": "画像を保存しました",
+        "failed": "画像を作成できませんでした。もう一度お試しください。",
+        "note": "表示されるのは視聴済みの作品だけです。この先の作品は表示されません。",
+        "previewAlt": "シェア画像のプレビュー",
+        "format": {
+            "label": "画像の形式",
+            "story": "ストーリー",
+            "square": "正方形"
+        },
+        "hours": "{n}時間",
+        "phase": {
+            "headline": "フェーズ{n}を観終わりました",
+            "titles": "{n}作品 | {n}作品",
+            "badge": "バッジ「{name}」"
+        },
+        "journey": {
+            "headline": "メインストーリーを観終わりました",
+            "titles": "{n}作品 | {n}作品"
+        },
+        "progress": {
+            "headline": "私のMCUの旅",
+            "count": "{total}作品中{watched}作品を視聴"
+        }
+    },
+    "calendar": {
+        "open": "カレンダーに追加",
+        "title": "カレンダーに追加",
+        "when": "{date} · 終日",
+        "reminder": "Apple カレンダーまたはファイルなら、前日にリマインダー付き",
+        "google": "Google カレンダー",
+        "apple": "Apple カレンダー",
+        "outlook": "Outlook",
+        "file": "カレンダーファイル（.ics）",
+        "note": "カレンダーに登録されるのはタイトルと日付だけで、あらすじは含まれません。"
+    },
+    "install": {
+        "title": "{app}をホーム画面に追加",
+        "body": "オフラインでも使えるようになります",
+        "action": "インストール",
+        "how": "方法は？",
+        "stepsTitle": "ホーム画面に追加",
+        "step1": "Safari のツールバーで共有をタップ",
+        "step2": "「ホーム画面に追加」を選択",
+        "step3": "「追加」をタップ"
+    }
+}

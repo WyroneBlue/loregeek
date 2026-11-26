@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "İzleme planı",
+        "title": "İzleme planı",
+        "titleWithTarget": "İzleme planı · {title}",
+        "back": "Geri",
+        "goal": "Hedef",
+        "goalMeta": "{n} yapım · {hours} saat | {n} yapım · {hours} saat",
+        "intro": "{title}, henüz izlemediğin {n} yapımın üzerine kurulu. | {title}, henüz izlemediğin {n} yapımın üzerine kurulu.",
+        "introNone": "{title} için gereken her şeyi izledin.",
+        "scope": {
+            "label": "Hangi yapımlar",
+            "all": "Gereken her şey · {n}",
+            "direct": "Sadece doğrudan bağlantılılar · {n}"
+        },
+        "list": {
+            "label": "İzleme planındaki yapımlar, sırayla",
+            "goal": "Hedef: {title}"
+        },
+        "pace": {
+            "title": "Tempo",
+            "perWeek": "Haftada {n}",
+            "less": "Haftada daha az",
+            "more": "Haftada daha fazla",
+            "finish": "Bitiş: {date}"
+        },
+        "reminder": {
+            "title": "Bana hatırlat",
+            "summary": "{days}, saat {time}",
+            "off": "Hatırlatma yok",
+            "toggle": "Bana hatırlat",
+            "days": "Günler",
+            "time": "Saat",
+            "noDays": "En az bir gün seç."
+        },
+        "start": "İzleme planını başlat",
+        "make": "İzleme planı oluştur · {n} yapım | İzleme planı oluştur · {n} yapım",
+        "replaces": "Bu, {title} için olan izleme planının yerini alır.",
+        "started": "{title} için izleme planı başladı",
+        "stopped": "{title} için izleme planı durduruldu",
+        "stop": "Durdur",
+        "stopLabel": "{title} için izleme planını durdur",
+        "notFound": {
+            "title": "İzleme planı oluşturulamıyor",
+            "body": "Bu yapım yok ya da öncesinde izlemen gereken bir şey yok.",
+            "action": "Zaman çizelgesine git"
+        },
+        "card": {
+            "title": "İzleme planı · {title}",
+            "finish": "{title} · {date}",
+            "week": "Bu hafta",
+            "today": "{day}: bugüne planlandı",
+            "planned": "{day}: planlandı",
+            "past": "{day}: planlanmıştı",
+            "none": "{day}: plan yok"
+        },
+        "hero": "Sıradaki · İzleme planı {title}, {index}/{total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "{title} ile başla",
+            "sub": "Henüz izlemediğin {n} yapımın üzerine kurulu | Henüz izlemediğin {n} yapımın üzerine kurulu"
+        },
+        "sheet": {
+            "title": "Buradan mı başlıyorsun?",
+            "meta": "{title} · {phase}",
+            "body": "{title}, henüz izlemediğin {n} yapımın üzerine kurulu. Bir izleme planıyla kendi temponda yetişebilirsin. | {title}, henüz izlemediğin {n} yapımın üzerine kurulu. Bir izleme planıyla kendi temponda yetişebilirsin.",
+            "direct": "Doğrudan başla",
+            "notRecommended": "(önerilmez)"
+        },
+        "confirm": {
+            "title": "Doğrudan başlansın mı?",
+            "body": "{title}, henüz izlemediğin {n} yapımın üzerine kurulu. Takip edebilirsin ama bazı bağlamları kaçırırsın. | {title}, henüz izlemediğin {n} yapımın üzerine kurulu. Takip edebilirsin ama bazı bağlamları kaçırırsın.",
+            "what": "Ne olacak",
+            "here": "“Buradasın” işareti {title} yapımına geçer",
+            "open": "O yapım listende açık kalır; atlanmış sayılmaz | {n} yapım listende açık kalır; atlanmış sayılmaz",
+            "recap": "{title} özeti “Sadece kaçırılanlar” ile açılır",
+            "plan": "Bunun yerine izleme planı oluştur",
+            "jump": "Evet, doğrudan başla"
+        },
+        "done": "{title} ile başlıyorsun"
+    }
+}

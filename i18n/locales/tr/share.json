@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "Paylaş",
+        "title": "İlerlemeni paylaş",
+        "share": "Paylaş",
+        "download": "Görseli kaydet",
+        "downloaded": "Görsel kaydedildi",
+        "failed": "Görsel oluşturulamadı. Tekrar dene.",
+        "note": "Sadece izlediğin yapımları gösterir, sıradakileri asla.",
+        "previewAlt": "Paylaşım görselinin önizlemesi",
+        "format": {
+            "label": "Görsel formatı",
+            "story": "Hikâye",
+            "square": "Kare"
+        },
+        "hours": "{n} saat",
+        "phase": {
+            "headline": "Phase {n} bitti",
+            "titles": "{n} yapım | {n} yapım",
+            "badge": "{name} rozeti"
+        },
+        "journey": {
+            "headline": "Ana hikâyeyi bitirdim",
+            "titles": "{n} yapım | {n} yapım"
+        },
+        "progress": {
+            "headline": "MCU yolculuğum",
+            "count": "{total} yapımdan {watched} tanesi izlendi"
+        }
+    },
+    "calendar": {
+        "open": "Takvime ekle",
+        "title": "Takvimine ekle",
+        "when": "{date} · tüm gün",
+        "reminder": "Apple Takvim veya dosya ile 1 gün önce hatırlatmalı",
+        "google": "Google Takvim",
+        "apple": "Apple Takvim",
+        "outlook": "Outlook",
+        "file": "Takvim dosyası (.ics)",
+        "note": "Takvimine sadece yapımın adı ve tarihi eklenir, özet eklenmez."
+    },
+    "install": {
+        "title": "{app} uygulamasını ana ekranına ekle",
+        "body": "Böylece çevrimdışı da çalışır",
+        "action": "Yükle",
+        "how": "Nasıl?",
+        "stepsTitle": "Ana ekrana ekle",
+        "step1": "Safari araç çubuğunda Paylaş'a dokun",
+        "step2": "\"Ana Ekrana Ekle\"yi seç",
+        "step3": "\"Ekle\"ye dokun"
+    }
+}

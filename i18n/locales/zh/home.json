@@ -1,0 +1,49 @@
+{
+    "home": {
+        "pageTitle": "首页",
+        "loading": "正在加载首页",
+        "nextUp": {
+            "label": "接下来",
+            "positionMovie": "接下来 · {phase}，第 {index} 部电影（共 {total} 部）",
+            "positionTitle": "接下来 · {phase}，第 {index} 部作品（共 {total} 部）",
+            "markWatched": "标记为已观看",
+            "details": "更多信息",
+            "detailsLabel": "关于《{title}》的更多信息"
+        },
+        "releaseDay": {
+            "label": "今日上映",
+            "tickets": "购票",
+            "continue": "继续观看《{title}》"
+        },
+        "done": {
+            "title": "你已全部看完",
+            "body": "你已看完{mode}中的所有作品。",
+            "action": "前往时间线"
+        },
+        "countdown": {
+            "label": "下一部院线作品",
+            "daysUntil": "天后上映 | 天后上映",
+            "days": "天 | 天",
+            "remaining": "距《{title}》还有 {n} 部作品 | 距《{title}》还有 {n} 部作品",
+            "ready": "已准备好观看《{title}》",
+            "comingSoon": "即将登陆影院",
+            "dateIn": "{date} · {n} 天后 | {date} · {n} 天后"
+        },
+        "phase": {
+            "summary": "已观看 {watched}/{total} · 总计 {all}/{allTotal}",
+            "timeline": "时间线",
+            "toTimeline": "前往时间线",
+            "posters": "{phase} 中的作品"
+        },
+        "progress": {
+            "count": "已观看 {watched}/{total}",
+            "label": "你的进度"
+        },
+        "after": "之后",
+        "guest": {
+            "short": "你的进度仅保存在此设备上。",
+            "long": "你的进度仅保存在此设备上。登录后即可在所有设备上查看。",
+            "login": "登录"
+        }
+    }
+}

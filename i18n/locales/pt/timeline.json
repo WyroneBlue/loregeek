@@ -1,0 +1,121 @@
+{
+    "timeline": {
+        "title": "Linha do tempo",
+        "loading": "Carregando a linha do tempo",
+        "progress": {
+            "watchedOf": "de {total} assistidos",
+            "count": "{watched} de {total} assistidos",
+            "remaining": "± {h} horas pela frente",
+            "remainingShort": "± {h} horas restantes",
+            "loading": "Carregando…",
+            "label": "Progresso"
+        },
+        "order": {
+            "label": "Ordem",
+            "release": "Lançamento",
+            "story": "Cronológica",
+            "storyCaption": "Na ordem da história. O ano é quando a história se passa."
+        },
+        "mode": {
+            "label": "O que você quer ver?",
+            "simple": "Filmes essenciais",
+            "in_depth": "História principal",
+            "extreme": "Tudo",
+            "hint": "Filmes essenciais: {simple} títulos. História principal: {inDepth}, com as séries que importam. Tudo: {extreme}, incluindo S.H.I.E.L.D. e as séries da Netflix."
+        },
+        "filter": {
+            "open": "Filtrar",
+            "openCount": "Filtrar · {n}",
+            "title": "Filtrar",
+            "clear": "Limpar filtros",
+            "convention": "Sem nenhuma escolha, você vê tudo.",
+            "type": "Tipo",
+            "status": "Status",
+            "saga": "Saga",
+            "apply": "Mostrar {n} título | Mostrar {n} títulos",
+            "applyNone": "Nenhum título",
+            "active": "Filtros ativos",
+            "remove": "Remover filtro {label}",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "Filmes",
+            "series": "Séries",
+            "special": "Especiais"
+        },
+        "type": {
+            "movie": "Filme",
+            "series": "Série",
+            "special": "Especial"
+        },
+        "statusFilter": {
+            "unwatched": "Ainda não assistido",
+            "watched": "Assistido",
+            "queued": "Fila"
+        },
+        "saga": {
+            "infinity": "Saga do Infinito",
+            "multiverse": "Saga do Multiverso",
+            "netflix": "Saga Netflix",
+            "abc": "Saga ABC"
+        },
+        "phase": {
+            "pre1": "Antes da Fase 1",
+            "p1": "Fase 1",
+            "p2": "Fase 2",
+            "p3": "Fase 3",
+            "pre4": "Antes da Fase 4",
+            "p4": "Fase 4",
+            "p5": "Fase 5",
+            "p6": "Fase 6",
+            "p1to5": "Fases 1–5",
+            "none": "Outros"
+        },
+        "phaseCount": "{watched} de {total}",
+        "jump": {
+            "label": "Ir para",
+            "count": "{watched}/{total}",
+            "countLabel": "{watched} de {total} assistidos"
+        },
+        "here": {
+            "label": "Você está aqui",
+            "labelStory": "Você está aqui · o primeiro que você ainda não viu"
+        },
+        "row": {
+            "queued": "Na sua fila",
+            "skipped": "Pulado · não conta",
+            "released": "lançado em {year}"
+        },
+        "empty": {
+            "title": "Nenhum título com esses filtros",
+            "body": "Nenhum título combina com todos os seus filtros. Remova um filtro para ver mais.",
+            "mode": "Nenhum título neste modo."
+        },
+        "guest": {
+            "body": "Seu progresso fica salvo só neste aparelho.",
+            "login": "Entrar"
+        },
+        "offline": "Você está offline. O que você marcar fica salvo e é sincronizado depois.",
+        "toast": {
+            "watched": "{title} marcado como assistido",
+            "unwatched": "{title} não está mais marcado como assistido"
+        },
+        "view": {
+            "label": "Visualização",
+            "list": "Lista",
+            "3d": "3D",
+            "previous": "Anterior: {title}",
+            "next": "Próximo: {title}",
+            "hereLabel": "Você está aqui · {phase}",
+            "hereLabelLong": "Você está aqui · {phase}, título {n} de {total}",
+            "phaseLabelLong": "{phase}, título {n} de {total}",
+            "phases": "Fases",
+            "markWatched": "Marcar como assistido",
+            "watched": "Assistido",
+            "open": "Abrir",
+            "hint": "Arraste para girar · role para dar zoom · clique em um pôster · ← → para anterior e próximo",
+            "hintTouch": "Arraste para girar · faça pinça para dar zoom · toque em um pôster",
+            "empty": "Nenhum título para mostrar em 3D. Mude os filtros na lista."
+        }
+    }
+}

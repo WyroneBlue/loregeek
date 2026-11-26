@@ -1,0 +1,121 @@
+{
+    "timeline": {
+        "title": "Timeline",
+        "loading": "Caricamento timeline",
+        "progress": {
+            "watchedOf": "di {total} visti",
+            "count": "{watched} di {total} visti",
+            "remaining": "± {h} ore da guardare",
+            "remainingShort": "± {h} ore rimaste",
+            "loading": "Caricamento…",
+            "label": "Progressi"
+        },
+        "order": {
+            "label": "Ordine",
+            "release": "Uscita",
+            "story": "Cronologico",
+            "storyCaption": "In ordine di storia. L'anno è quando si svolge."
+        },
+        "mode": {
+            "label": "Cosa vuoi vedere?",
+            "simple": "Film essenziali",
+            "in_depth": "Storia principale",
+            "extreme": "Tutto",
+            "hint": "Film essenziali: {simple} titoli. Storia principale: {inDepth}, con le serie che contano. Tutto: {extreme}, compresi S.H.I.E.L.D. e le serie Netflix."
+        },
+        "filter": {
+            "open": "Filtra",
+            "openCount": "Filtra · {n}",
+            "title": "Filtra",
+            "clear": "Cancella filtri",
+            "convention": "Se non scegli niente, vedi tutto.",
+            "type": "Tipo",
+            "status": "Stato",
+            "saga": "Saga",
+            "apply": "Mostra {n} titolo | Mostra {n} titoli",
+            "applyNone": "Nessun titolo",
+            "active": "Filtri attivi",
+            "remove": "Rimuovi filtro {label}",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "Film",
+            "series": "Serie",
+            "special": "Speciali"
+        },
+        "type": {
+            "movie": "Film",
+            "series": "Serie",
+            "special": "Speciale"
+        },
+        "statusFilter": {
+            "unwatched": "Non ancora visti",
+            "watched": "Visti",
+            "queued": "In coda"
+        },
+        "saga": {
+            "infinity": "Infinity Saga",
+            "multiverse": "Multiverse Saga",
+            "netflix": "Netflix Saga",
+            "abc": "ABC Saga"
+        },
+        "phase": {
+            "pre1": "Prima della Fase 1",
+            "p1": "Fase 1",
+            "p2": "Fase 2",
+            "p3": "Fase 3",
+            "pre4": "Prima della Fase 4",
+            "p4": "Fase 4",
+            "p5": "Fase 5",
+            "p6": "Fase 6",
+            "p1to5": "Fase 1–5",
+            "none": "Altro"
+        },
+        "phaseCount": "{watched} di {total}",
+        "jump": {
+            "label": "Vai a",
+            "count": "{watched}/{total}",
+            "countLabel": "{watched} di {total} visti"
+        },
+        "here": {
+            "label": "Sei qui",
+            "labelStory": "Sei qui · il primo che non hai visto"
+        },
+        "row": {
+            "queued": "Nella tua coda",
+            "skipped": "Saltato · non conta",
+            "released": "uscito nel {year}"
+        },
+        "empty": {
+            "title": "Nessun titolo con questi filtri",
+            "body": "Nessun titolo corrisponde a tutti i tuoi filtri. Rimuovi un filtro per vederne di più.",
+            "mode": "Nessun titolo in questa modalità."
+        },
+        "guest": {
+            "body": "I tuoi progressi sono salvati solo su questo dispositivo.",
+            "login": "Accedi"
+        },
+        "offline": "Sei offline. Le tue spunte sono salvate e verranno sincronizzate più tardi.",
+        "toast": {
+            "watched": "{title} segnato come visto",
+            "unwatched": "{title} non è più segnato come visto"
+        },
+        "view": {
+            "label": "Vista",
+            "list": "Lista",
+            "3d": "3D",
+            "previous": "Precedente: {title}",
+            "next": "Successivo: {title}",
+            "hereLabel": "Sei qui · {phase}",
+            "hereLabelLong": "Sei qui · {phase}, titolo {n} di {total}",
+            "phaseLabelLong": "{phase}, titolo {n} di {total}",
+            "phases": "Fasi",
+            "markWatched": "Segna come visto",
+            "watched": "Visto",
+            "open": "Apri",
+            "hint": "Trascina per ruotare · scorri per lo zoom · clicca un poster · ← → per precedente e successivo",
+            "hintTouch": "Trascina per ruotare · pizzica per lo zoom · tocca un poster",
+            "empty": "Nessun titolo da mostrare in 3D. Cambia i filtri nella lista."
+        }
+    }
+}

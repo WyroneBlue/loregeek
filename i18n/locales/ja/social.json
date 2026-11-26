@@ -1,0 +1,132 @@
+{
+    "social": {
+        "notifications": {
+            "pageTitle": "通知",
+            "title": "通知",
+            "back": "ホームに戻る",
+            "markAllRead": "すべて既読にする",
+            "loading": "通知を読み込み中",
+            "emptyTitle": "新しい通知はありません",
+            "emptyBody": "新作の公開、フレンドリクエスト、バッジなどの通知がここに表示されます。",
+            "settings": "通知設定",
+            "errorTitle": "通知を読み込めませんでした",
+            "errorBody": "接続を確認して、もう一度お試しください。",
+            "retry": "再試行",
+            "all": "すべての通知",
+            "unread": "未読",
+            "viewRequest": "リクエストを見る",
+            "bellUnread": "通知、未読{n}件 | 通知、未読{n}件",
+            "groups": {
+                "today": "今日",
+                "week": "今週",
+                "earlier": "それ以前"
+            },
+            "time": {
+                "justNow": "たった今",
+                "minutes": "{n}分前 | {n}分前",
+                "hours": "{n}時間前 | {n}時間前",
+                "yesterday": "昨日"
+            },
+            "text": {
+                "newReleaseToday": "{title}が公開されました",
+                "newReleaseIn": "{title}はあと{n}日で公開 | {title}はあと{n}日で公開",
+                "newReleaseUnknown": "新しい作品が公開されました",
+                "tickets": "{title}のチケットが発売中です",
+                "ticketsUnknown": "チケットが発売中です",
+                "badge": "バッジ獲得：{badge} · +{xp} XP",
+                "badgeUnknown": "バッジ獲得 · +{xp} XP",
+                "levelUp": "レベル{level}に到達",
+                "levelUpNext": "レベル{level}に到達 · レベル{next}まであと{xp} XP",
+                "friendRequest": "{name}さんからフレンドリクエストが届きました",
+                "friendAccepted": "{name}さんがフレンドリクエストを承認しました",
+                "someone": "誰か",
+                "planReminder": "視聴プランの時間です：{title}に向けて次の作品を観ましょう",
+                "planReminderUnknown": "視聴プランの時間です",
+                "quiz": "新しいクイズ問題"
+            }
+        },
+        "levelUp": {
+            "toast": "レベル{level} · レベル{next}まであと{xp} XP"
+        },
+        "friends": {
+            "pageTitle": "フレンド",
+            "title": "フレンド",
+            "usernameLabel": "フレンドのユーザー名",
+            "usernamePlaceholder": "ユーザー名",
+            "usernamePlaceholderLong": "ユーザー名でフレンドを追加",
+            "add": "追加",
+            "loading": "フレンドを読み込み中",
+            "errorTitle": "フレンドを読み込めませんでした",
+            "errorBody": "接続を確認して、もう一度お試しください。",
+            "retry": "再試行",
+            "requests": "リクエスト · {n}",
+            "yours": "フレンド · {n}",
+            "sent": "送信済み · {n}",
+            "wantsToAdd": "フレンドになりたがっています",
+            "waiting": "返事を待っています",
+            "accept": "承認",
+            "acceptName": "{name}さんを承認",
+            "decline": "拒否",
+            "declineName": "{name}さんを拒否",
+            "cancel": "取り消す",
+            "cancelName": "{name}さんへのリクエストを取り消す",
+            "removeName": "{name}さんをフレンドから削除",
+            "removeTitle": "{name}さんを削除しますか？",
+            "removeBody": "お互いの進捗が見えなくなります。あとでもう一度追加できます。",
+            "remove": "削除",
+            "keep": "残す",
+            "accepted": "フレンドになりました",
+            "declined": "リクエストを拒否しました",
+            "cancelled": "リクエストを取り消しました",
+            "removed": "フレンドを削除しました",
+            "failed": "うまくいきませんでした。もう一度お試しください。",
+            "progress": "{watched}/{total}",
+            "progressAria": "{name}さんの進捗",
+            "meta": "{levelName} · レベル{level} · {gap}",
+            "ahead": "あなたより{n}作品先 | あなたより{n}作品先",
+            "behind": "あなたより{n}作品後ろ | あなたより{n}作品後ろ",
+            "even": "あなたと同じ",
+            "private": "進捗を公開していません",
+            "unknown": "不明なユーザー",
+            "emptyTitle": "まだフレンドがいません",
+            "emptyBody": "ユーザー名で誰かを追加するか、あなたのユーザー名をシェアしましょう：{username}",
+            "emptyBodyNoName": "ユーザー名で誰かを追加しましょう。",
+            "share": "ユーザー名をシェア",
+            "shareText": "Loregeek でフレンドになろう：{username}",
+            "copied": "ユーザー名をコピーしました",
+            "result": {
+                "empty": "ユーザー名を入力してください",
+                "sent": "{username}にリクエストを送信しました",
+                "not_found": "{username}というユーザーはいません",
+                "self": "それはあなた自身のユーザー名です",
+                "exists": "{username}とはすでにフレンドか、リクエストが保留中です",
+                "error": "うまくいきませんでした。もう一度お試しください。"
+            }
+        },
+        "ranking": {
+            "pageTitle": "ランキング",
+            "title": "ランキング",
+            "scopeLabel": "ランキングの対象",
+            "friends": "フレンド",
+            "global": "全員",
+            "loading": "ランキングを読み込み中",
+            "error": "ランキングを読み込めませんでした。あとでもう一度お試しください。",
+            "you": "あなた",
+            "level": "{levelName} · レベル{level}",
+            "xp": "{xp} XP",
+            "empty": {
+                "friends": "フレンドを追加して、XPを比べましょう。",
+                "global": "全員のランキングにはまだ誰もいません。"
+            },
+            "note": "「全員」に表示されるのは、設定 → プライバシーでオンにした場合のみです。",
+            "optInTitle": "あなたはこのリストに表示されていません",
+            "optInBody": "「全員」には、表示を選んだ人だけが載ります。参加するには「全員のランキングに表示する」をオンにしてください。",
+            "optInAction": "プライバシー設定へ"
+        },
+        "community": {
+            "pageTitle": "コミュニティ",
+            "title": "コミュニティ",
+            "back": "プロフィール"
+        }
+    }
+}

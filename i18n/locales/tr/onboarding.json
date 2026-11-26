@@ -1,0 +1,65 @@
+{
+    "onboarding": {
+        "pageTitle": "Başla",
+        "stepOf": "Adım {step}/{total}",
+        "skip": "Atla",
+        "next": "İleri",
+        "back": "Geri",
+        "recommended": "Önerilen",
+        "welcome": {
+            "title": "MCU'yu doğru sırayla izle",
+            "body": "İzlediklerini işaretle, sırada ne olduğunu hemen gör ve henüz izlemediklerin hakkında hiçbir şey okuma.",
+            "start": "Başla",
+            "hasAccount": "Zaten hesabım var"
+        },
+        "mode": {
+            "title": "Ne kadar izlemek istiyorsun?",
+            "body": "Bunu daha sonra her zaman değiştirebilirsin.",
+            "label": "Ne kadar izlemek istiyorsun?",
+            "meta": "{n} yapım · {hours} saat | {n} yapım · {hours} saat",
+            "simple": {
+                "name": "Temel filmler",
+                "desc": "Sadece büyük hikâyeyi anlatan filmler."
+            },
+            "in_depth": {
+                "name": "Ana hikâye",
+                "desc": "Filmler ve önemli diziler."
+            },
+            "extreme": {
+                "name": "Her şey",
+                "desc": "Agents of S.H.I.E.L.D. ve Daredevil gibi Netflix dizileri de dahil."
+            }
+        },
+        "watched": {
+            "title": "Neleri izledin?",
+            "bodyTouch": "İzlediğin her şeye dokun. Daha sonra her zaman değiştirebilirsin.",
+            "bodyPointer": "İzlediğin her şeye tıkla. Daha sonra her zaman değiştirebilirsin.",
+            "phases": "Phase",
+            "count": "{total} içinden {picked} seçildi",
+            "selectAll": "{phase} içindeki her şeyi işaretle",
+            "clearAll": "{phase} içindeki işaretleri kaldır",
+            "titles": "{phase} yapımları",
+            "saved": "Henüz bir şey seçilmedi | {n} seçildi · bu cihaza kaydedildi | {n} seçildi · bu cihaza kaydedildi"
+        },
+        "spoilers": {
+            "title": "Spoiler'lara karşı tavrın ne?",
+            "label": "Spoiler'lara karşı tavrın ne?",
+            "hide": {
+                "name": "İzlemediklerimi gizle",
+                "desc": "İzlemediğin yapımların özetleri sen açana kadar kapalı kalır."
+            },
+            "show": {
+                "name": "Her şeyi göster",
+                "desc": "Her yerde özetin tamamını görürsün."
+            },
+            "androidNote": "Android'de SpoilerGuard ile diğer uygulamalardaki spoiler'ları da engelleyebilirsin. Bunu telefonundaki uygulamadan ayarlarsın."
+        },
+        "account": {
+            "title": "İlerlemeni kaydet",
+            "body": "Ücretsiz bir hesapla listen tüm cihazlarında olur.",
+            "bodyPicks": "Ücretsiz bir hesapla listen tüm cihazlarında olur. Seçtiğin yapımı da aktarırız. | Ücretsiz bir hesapla listen tüm cihazlarında olur. Seçtiğin {n} yapımı da aktarırız.",
+            "later": "Sonra",
+            "laterNote": "Seçimlerin bu cihazda kayıtlı kalır."
+        }
+    }
+}

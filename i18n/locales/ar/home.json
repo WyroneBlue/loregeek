@@ -1,0 +1,49 @@
+{
+    "home": {
+        "pageTitle": "الرئيسية",
+        "loading": "جارٍ تحميل الرئيسية",
+        "nextUp": {
+            "label": "التالي",
+            "positionMovie": "التالي · {phase}، الفيلم {index} من {total}",
+            "positionTitle": "التالي · {phase}، العمل {index} من {total}",
+            "markWatched": "تحديد كمُشاهَد",
+            "details": "مزيد من المعلومات",
+            "detailsLabel": "مزيد من المعلومات عن {title}"
+        },
+        "releaseDay": {
+            "label": "في دور العرض اليوم",
+            "tickets": "شراء التذاكر",
+            "continue": "تابع مع {title}"
+        },
+        "done": {
+            "title": "أنت مواكب لكل شيء",
+            "body": "شاهدت كل ما في «{mode}».",
+            "action": "إلى الخط الزمني"
+        },
+        "countdown": {
+            "label": "التالي في دور العرض",
+            "daysUntil": "أيام متبقية | يوم متبقٍ | يومان متبقيان | أيام متبقية | يومًا متبقيًا | يوم متبقٍ",
+            "days": "أيام | يوم | يومان | أيام | يومًا | يوم",
+            "remaining": "لا أعمال متبقية قبل {title} | عمل واحد متبقٍ قبل {title} | عملان متبقيان قبل {title} | {n} أعمال متبقية قبل {title} | {n} عملًا متبقيًا قبل {title} | {n} عمل متبقٍ قبل {title}",
+            "ready": "جاهز لـ{title}",
+            "comingSoon": "قريبًا في دور العرض",
+            "dateIn": "{date} · اليوم | {date} · بعد يوم واحد | {date} · بعد يومين | {date} · بعد {n} أيام | {date} · بعد {n} يومًا | {date} · بعد {n} يوم"
+        },
+        "phase": {
+            "summary": "شاهدت {watched} من {total} · {all} من {allTotal} إجمالًا",
+            "timeline": "الخط الزمني",
+            "toTimeline": "إلى الخط الزمني",
+            "posters": "أعمال {phase}"
+        },
+        "progress": {
+            "count": "شاهدت {watched} من {total}",
+            "label": "تقدّمك"
+        },
+        "after": "بعد ذلك",
+        "guest": {
+            "short": "تقدّمك محفوظ على هذا الجهاز فقط.",
+            "long": "تقدّمك محفوظ على هذا الجهاز فقط. سجّل الدخول لتراه على كل أجهزتك.",
+            "login": "تسجيل الدخول"
+        }
+    }
+}

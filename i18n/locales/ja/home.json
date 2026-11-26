@@ -1,0 +1,49 @@
+{
+    "home": {
+        "pageTitle": "ホーム",
+        "loading": "ホームを読み込み中",
+        "nextUp": {
+            "label": "次に観る",
+            "positionMovie": "次に観る · {phase}、映画 {index}/{total}",
+            "positionTitle": "次に観る · {phase}、作品 {index}/{total}",
+            "markWatched": "視聴済みにする",
+            "details": "詳細",
+            "detailsLabel": "{title}の詳細"
+        },
+        "releaseDay": {
+            "label": "本日劇場公開",
+            "tickets": "チケットを購入",
+            "continue": "{title}に進む"
+        },
+        "done": {
+            "title": "すべて観終わりました",
+            "body": "{mode}の作品をすべて視聴しました。",
+            "action": "タイムラインへ"
+        },
+        "countdown": {
+            "label": "次の劇場公開",
+            "daysUntil": "日後 | 日後",
+            "days": "日 | 日",
+            "remaining": "{title}まであと{n}作品 | {title}まであと{n}作品",
+            "ready": "{title}の準備OK",
+            "comingSoon": "近日劇場公開",
+            "dateIn": "{date} · あと{n}日 | {date} · あと{n}日"
+        },
+        "phase": {
+            "summary": "{total}作品中{watched}作品視聴 · 全体 {allTotal}作品中{all}作品",
+            "timeline": "タイムライン",
+            "toTimeline": "タイムラインへ",
+            "posters": "{phase}の作品"
+        },
+        "progress": {
+            "count": "{total}作品中{watched}作品視聴",
+            "label": "あなたの進捗"
+        },
+        "after": "その次",
+        "guest": {
+            "short": "進捗はこの端末にのみ保存されます。",
+            "long": "進捗はこの端末にのみ保存されます。ログインすると、すべての端末で確認できます。",
+            "login": "ログイン"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "nav": {
+        "timeline": "Zaman çizelgesi",
+        "quiz": "Quiz",
+        "friends": "Arkadaşlar",
+        "leaderboard": "Sıralama",
+        "profile": "Profil",
+        "planet": "Gezegen",
+        "multiverse": "Çoklu Evren",
+        "home": "Ana sayfa",
+        "explore": "Keşfet",
+        "search": "Ara",
+        "notifications": "Bildirimler",
+        "primary": "Ana gezinme",
+        "skipToContent": "İçeriğe geç",
+        "homeLink": "{app}, ana sayfa"
+    }
+}

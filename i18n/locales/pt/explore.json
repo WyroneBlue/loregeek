@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "Explorar",
+        "back": "Voltar para Explorar",
+        "worlds": {
+            "title": "Mundos",
+            "body": "Viaje por {n} lugares do MCU, de Asgard a Nova York, e veja quais filmes se passam lá.",
+            "open": "Abrir em 3D",
+            "hint": "Arraste para girar · role para dar zoom · clique em um mundo",
+            "hintTouch": "Arraste para girar · faça pinça para dar zoom · toque em um mundo"
+        },
+        "earth": {
+            "title": "Terra",
+            "hint": "{n} lugares na Terra. Clique em um marcador.",
+            "hintTouch": "{n} lugares na Terra. Toque em um marcador."
+        },
+        "quiz": {
+            "title": "Quiz",
+            "body": "Cada título que você assiste libera perguntas",
+            "meta": "Ainda sem perguntas | {n} pergunta | {n} perguntas"
+        },
+        "multiverse": {
+            "title": "Multiverso",
+            "body": "Variantes, What If…? e outras linhas do tempo",
+            "meta": "{n} universos"
+        },
+        "extras": {
+            "title": "Extras escondidos",
+            "body": "Easter eggs que você encontra pelo caminho",
+            "meta": "{found} de {total}"
+        },
+        "scope": {
+            "label": "Espaço ou Terra",
+            "space": "Espaço",
+            "earth": "Terra"
+        },
+        "types": {
+            "label": "Mostrar",
+            "all": "Todos",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "Seu aparelho não é compatível com 3D. A linha do tempo e as páginas dos títulos continuam funcionando e mostram os mesmos títulos.",
+            "action": "Voltar para Explorar"
+        }
+    },
+    "location": {
+        "type_planet": "Planeta",
+        "type_realm": "Reino",
+        "type_dimension": "Dimensão",
+        "type_construct": "Construto",
+        "type_region": "Região",
+        "type_planets": "Planetas",
+        "type_realms": "Reinos",
+        "type_dimensions": "Dimensões",
+        "type_constructs": "Construtos",
+        "type_regions": "Regiões",
+        "titles": "{n} título | {n} títulos",
+        "watched": "{n} assistidos",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "Mais informações liberadas depois de um título da Fase {phase}",
+        "reveal": "Mostrar mesmo assim",
+        "showAll": "Mostrar todos os {n}",
+        "showLess": "Mostrar menos",
+        "close": "Fechar",
+        "posters": "Títulos neste lugar",
+        "noTitles": "Nenhum título neste lugar",
+        "hiddenMoreOther": "Mais informações liberadas depois de um título posterior",
+        "laterTitles": "+{n} título posterior | +{n} títulos posteriores"
+    },
+    "three": {
+        "loading": "Carregando 3D",
+        "unavailable": {
+            "title": "O 3D não funciona aqui",
+            "body": "Seu aparelho não é compatível com 3D, ou a visualização 3D travou. A lista sempre funciona e mostra exatamente o mesmo.",
+            "action": "Ir para a lista"
+        },
+        "camera": {
+            "label": "Câmera",
+            "here": "Ir para Você está aqui",
+            "reset": "Redefinir",
+            "resetLabel": "Redefinir câmera",
+            "zoomIn": "Aproximar",
+            "zoomOut": "Afastar"
+        },
+        "settings": {
+            "open": "Visualização",
+            "title": "Visualização 3D",
+            "shape": "Forma",
+            "spiral": "Espiral",
+            "helix": "Hélice",
+            "movement": "Movimento",
+            "snap": "Por título",
+            "free": "Livre",
+            "quality": "Qualidade",
+            "low": "Baixa",
+            "medium": "Média",
+            "high": "Alta",
+            "prevNext": "Botões anterior/próximo",
+            "posterTitles": "Títulos nos pôsteres",
+            "reducedMotion": "Com 'Reduzir movimento' ativado, a câmera pula em vez de voar e as estrelas e nebulosas ficam paradas. Isso é configurado em Configurações → Exibição.",
+            "reducedMotionShort": "Com 'Reduzir movimento', a câmera pula e as estrelas e nebulosas ficam paradas.",
+            "close": "Fechar"
+        }
+    },
+    "extras": {
+        "title": "Extras escondidos",
+        "back": "Voltar para Explorar",
+        "breadcrumb": "Explorar",
+        "intro": "Pequenas surpresas que você encontra pelo caminho. Não tem pressa e nada expira.",
+        "stonesHeading": "Joias do Infinito",
+        "stonesCount": "{found} de {total}",
+        "foundOn": "Encontrada em {date}",
+        "unknownName": "?",
+        "othersHeading": "Também encontrados",
+        "watcherFound": "Encontrado em Mundos · insígnia + 200 XP",
+        "watcherHint": "Ele observa de longe, em algum lugar das visualizações 3D",
+        "stanLeeFound": "Apareceu {n}× · às vezes ele simplesmente aparece",
+        "stanLeeHint": "Às vezes ele simplesmente aparece",
+        "snapFound": "Todas as seis joias · encontradas em {date}",
+        "footnote": "Encontre as seis joias e você pode estalar os dedos uma vez. Prefere não? Desative os extras escondidos em Configurações.",
+        "settingsLink": "Configurações",
+        "off": "Os extras escondidos estão desativados. Você pode reativá-los em Configurações.",
+        "foundStatus": "Encontrado",
+        "notFoundStatus": "Ainda não encontrado",
+        "stones": {
+            "spotLabel": "Uma joia escondida",
+            "space_stone": {
+                "name": "Joia do Espaço",
+                "short": "ESPAÇO",
+                "hint": "Perto de Explorar"
+            },
+            "mind_stone": {
+                "name": "Joia da Mente",
+                "short": "MENTE",
+                "hint": "Em algum lugar da linha do tempo 3D"
+            },
+            "reality_stone": {
+                "name": "Joia da Realidade",
+                "short": "REALIDADE",
+                "hint": "Entre os mundos"
+            },
+            "power_stone": {
+                "name": "Joia do Poder",
+                "short": "PODER",
+                "hint": "Em volta de um planeta"
+            },
+            "time_stone": {
+                "name": "Joia do Tempo",
+                "short": "TEMPO",
+                "hint": "Na Terra"
+            },
+            "soul_stone": {
+                "name": "Joia da Alma",
+                "short": "ALMA",
+                "hint": "Onde você menos procura"
+            }
+        },
+        "moment": {
+            "stone": "Você encontrou a {stone} · {n} de {total}",
+            "stanLee": "Excelsior! O Stan Lee deu uma passada."
+        },
+        "watcher": {
+            "title": "Você foi visto",
+            "body": "Alguém estava observando o tempo todo. Você encontrou O Vigia.",
+            "xp": "+{xp} XP",
+            "guest": "Entre para ganhar a insígnia O Vigia e {xp} XP.",
+            "continue": "Continuar assistindo"
+        },
+        "snap": {
+            "title": "Todas as seis joias",
+            "body": "Você estalou os dedos. Metade da sua lista some por um instante… e volta em 5 segundos. O que você marcou continua salvo.",
+            "reduced": "Com 'Reduzir movimento' ativado, você só vê esta mensagem."
+        }
+    },
+    "multiverse": {
+        "title": "Multiverso",
+        "intro": "Filmes fora da linha do tempo principal do MCU. Eles não contam no seu progresso.",
+        "universesHeading": "Universos · {n}",
+        "films": "{n} filme | {n} filmes",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · não conta no seu progresso",
+        "showAll": "Mostrar todos os {n}",
+        "showLess": "Mostrar menos",
+        "titles": "Títulos neste universo",
+        "open": "Abrir {name}",
+        "notFound": "Este universo não existe.",
+        "back": "Voltar ao Multiverso",
+        "universe": {
+            "fox-verse": {
+                "name": "X-Men da Fox",
+                "about": "Os filmes originais dos X-Men da 20th Century Fox, com Wolverine, Professor X e Magneto."
+            },
+            "sony-verse": {
+                "name": "Spider-Man da Sony",
+                "about": "O universo próprio do Spider-Man da Sony, com Venom, Morbius e Kraven."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "A trilogia Spider-Man de Sam Raimi, com Tobey Maguire."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "Os dois filmes do Spider-Man de Marc Webb, com Andrew Garfield."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "A trilogia Blade com Wesley Snipes, o caçador de vampiros da Marvel."
+            }
+        },
+        "branches": {
+            "heading": "Ramificações · {n}",
+            "intro": "Momentos em que a linha do tempo se divide. {unlocked} de {total} liberadas: elas são liberadas depois do título em que acontecem.",
+            "lockedPhase": "Liberada depois de um título da Fase {phase}",
+            "lockedOther": "Liberada depois de um título fora das fases principais",
+            "restMobile": "E mais {n}, na Fase {phases}",
+            "restDesktop": "+ {n} a mais, na Fase {phases}",
+            "restNoPhase": "E mais {n}",
+            "restNoPhaseDesktop": "+ {n} a mais",
+            "from": "Começa em {title}",
+            "unlockedLabel": "Liberada",
+            "lockedLabel": "Bloqueada"
+        }
+    },
+    "easterEggs": {
+        "watcher": "O Vigia",
+        "stanLee": "Stan Lee",
+        "snap": "O Estalo"
+    }
+}

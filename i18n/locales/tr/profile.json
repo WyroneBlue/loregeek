@@ -1,0 +1,423 @@
+{
+    "profile": {
+        "pageTitle": "Profil",
+        "title": "Profil",
+        "settings": "Ayarlar",
+        "edit": "Profili düzenle",
+        "editShort": "Düzenle",
+        "watchingSince": "{date} tarihinden beri izliyor",
+        "guestName": "Misafir",
+        "guestBody": "İlerlemen sadece bu cihazda. Her yerde saklamak için bir hesap oluştur.",
+        "guestAction": "Hesap oluştur",
+        "level": "seviye {level}",
+        "xp": "{xp} XP",
+        "xpToNext": "Seviye {level} için {xp} XP. Bir film {movie} XP, bir dizi {series}.",
+        "levelProgress": "Seviye {level}",
+        "stats": {
+            "watched": "yapım izlendi",
+            "hours": "saat izlendi",
+            "remaining": "kaldı"
+        },
+        "perPhase": "Phase'e göre",
+        "phase": "Phase {n}",
+        "phaseShort": "P{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "Phase {n}: {watched}/{total}",
+        "collection": "Koleksiyonun",
+        "countOf": "{count}/{total}",
+        "showAll": "Tümünü göster ({total})",
+        "showLess": "Daha az göster",
+        "collectionNote": "İzlediğin her yapım burada parlar.",
+        "posterWatched": "{title}, izlendi",
+        "posterOpen": "{title}, henüz izlenmedi",
+        "badges": "Rozetler",
+        "community": "Topluluk",
+        "communityMeta": "Arkadaşlar ve sıralama",
+        "friends": "Arkadaşlar",
+        "friendsMeta": "Arkadaşların ve istekler",
+        "ranking": "Sıralama",
+        "rankingMeta": "Arkadaşların arasındaki yerin",
+        "recent": "Son izlenenler",
+        "recentEmpty": "Henüz hiçbir şey izlenmedi. Zaman çizelgesinde bir yapımı işaretle.",
+        "watched": "İzlendi",
+        "journey": "Ana hikâyeyi bitirdin",
+        "journeyMeta": "Özetini gör",
+        "levelNames": {
+            "Recruit": "Acemi",
+            "Agent": "Ajan",
+            "Avenger": "Yenilmez",
+            "Guardian": "Koruyucu",
+            "Eternal": "Ebedi"
+        },
+        "allBadges": "Tüm rozetler ({total})",
+        "friendsCount": "{n} arkadaş | {n} arkadaş",
+        "requestsCount": "{n} istek | {n} istek",
+        "rankingPlace": "Arkadaşların arasında #{rank} / {total}"
+    },
+    "profileEdit": {
+        "pageTitle": "Profili düzenle",
+        "title": "Profili düzenle",
+        "close": "Kapat",
+        "avatarHint": "Tüm zaman çizelgesinden bir poster seç. Arkadaşların avatarını görebilir.",
+        "avatarLegend": "Avatar",
+        "avatarCurrent": "Avatarın",
+        "posterOption": "{title} posteri",
+        "morePosters": "Daha fazla poster",
+        "displayName": "Görünen ad",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "saved": "Profil kaydedildi",
+        "saveFailed": "Kaydedilemedi. Tekrar dene."
+    },
+    "settings": {
+        "snap": "Yapış",
+        "free": "Serbest",
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek",
+        "pageTitle": "Ayarlar",
+        "title": "Ayarlar",
+        "back": "Profile dön",
+        "sections": {
+            "spoilers": "Spoiler'lar",
+            "notifications": "Bildirimler",
+            "display": "Ekran",
+            "about": "Hakkında",
+            "privacy": "Gizlilik",
+            "account": "Hesap"
+        },
+        "hideSummaries": "Özetleri gizle",
+        "hideSummariesMeta": "Henüz izlemediğin yapımların",
+        "androidOnly": "Diğer uygulamalarda spoiler engelleme sadece Android'de çalışır. Bunu telefonundaki uygulamadan ayarlarsın.",
+        "language": "Dil",
+        "languageChange": "Dili değiştir, şu an {language}",
+        "reducedMotion": "Hareketi azalt",
+        "reducedMotionMeta": "Animasyonları kapatır",
+        "hiddenExtras": "Gizli sürprizler",
+        "hiddenExtrasMeta": "Sonsuzluk Taşları, Gözcü ve Stan Lee",
+        "version": "Sürüm",
+        "tmdbNotice": "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database (TMDB), yeni pencerede açılır",
+        "terms": "Kullanım koşulları",
+        "privacyPolicy": "Gizlilik politikası",
+        "rankingPublic": "Beni herkesin sıralamasında göster",
+        "rankingPublicMeta": "Aksi halde yerini sadece arkadaşların görür",
+        "shareProgress": "Arkadaşlarım ilerlememi görsün",
+        "shareProgressMeta": "Kaç yapım izlediğin ve sıralaman",
+        "privacySaveFailed": "Kaydedilemedi. Tekrar dene.",
+        "email": "E-posta",
+        "download": "Verilerini indir",
+        "downloadMeta": "Hesap, ilerleme, incelemeler ve ayarlar (JSON)",
+        "signOut": "Çıkış yap",
+        "signedOut": "Çıkış yaptın",
+        "deleteAccount": "Hesabı sil",
+        "deleteAccountMeta": "Hesabını ve tüm ilerlemeni siler",
+        "signIn": "Giriş yap",
+        "signInMeta": "İlerlemeni tüm cihazlarında sakla",
+        "notifications": "Bildirimler",
+        "notificationsMeta": "Çıkışlar, arkadaşlar, hatırlatmalar",
+        "signOutConfirm": {
+            "title": "Çıkış yapılsın mı?",
+            "unsaved": "Kaydedilmemiş {n} değişikliğin var | Kaydedilmemiş {n} değişikliğin var",
+            "body": "Bunlar sadece bu cihazda ve çıkış yaptığında kaybolur. Saklamak için önce çevrimiçi ol.",
+            "cancel": "Oturumu açık tut",
+            "confirm": "Yine de çıkış yap"
+        }
+    },
+    "language": {
+        "title": "Dil",
+        "selected": "Seçili",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "Arapça · sağdan sola",
+            "zh": "Çince",
+            "ja": "Japonca"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "Verilerini indir",
+            "title": "Verilerin",
+            "intro": "Loregeek'in senin hakkında sakladığı her şeyi içeren tek bir dosya (JSON) alırsın:",
+            "itemAccount": "Hesap: e-posta, kullanıcı adı, ayarlar",
+            "itemProgress": "İlerleme: izlenen, sıradaki, atlanan, tarihleriyle",
+            "itemActivity": "İncelemeler, puanlar, quiz skorları, rozetler ve XP",
+            "itemFriends": "Arkadaşlar ve istekler",
+            "download": "İndir (JSON)",
+            "note": "Telefonundaki spoiler ayarları SpoilerGuard'da durur ve dahil değildir.",
+            "done": "Verilerin indirildi",
+            "failed": "İndirilemedi. Tekrar dene."
+        },
+        "delete": {
+            "pageTitle": "Hesabı sil",
+            "title": "Hesap silinsin mi?",
+            "intro": "Bu işlem şunları kalıcı olarak siler:",
+            "itemAccount": "Hesabın ({email})",
+            "itemAccountNoEmail": "Hesabın",
+            "itemProgress": "İlerlemen, sıran ve atladıkların",
+            "itemSocial": "İncelemelerin, puanların, quiz cevapların, rozetlerin, XP'n, arkadaşların ve izleme planın",
+            "itemSettings": "Ayarların",
+            "irreversible": "Bu işlem geri alınamaz.",
+            "confirmUsername": "Onaylamak için kullanıcı adını yaz: {name}",
+            "confirmEmail": "Onaylamak için e-posta adresini yaz",
+            "mismatch": "Eşleşmiyor",
+            "confirm": "Evet, hesabımı sil",
+            "cancel": "İptal",
+            "failed": "Hesabın silinemedi. Tekrar dene.",
+            "deleted": "Hesabın silindi"
+        }
+    },
+    "journey": {
+        "pageTitle": "Ana hikâye bitti",
+        "title": "Ana hikâyeyi bitirdin",
+        "body": "{count} yapım ve yaklaşık {hours} saat. S.H.I.E.L.D. ve Netflix dizileriyle devam edebilir ya da yaklaşanlara hazırlanabilirsin.",
+        "continue": "Her şey ile devam et · {count} yapım",
+        "timeline": "Zaman çizelgesine git",
+        "upcoming": "Yakında çıkacakları gör"
+    },
+    "badgeNames": {
+        "caps_shield": "Kaptan'ın kalkanı",
+        "mjolnir": "Mjolnir",
+        "eye_of_agamotto": "Agamotto'nun Gözü",
+        "web_shooters": "Ağ atıcılar",
+        "heart_shaped_herb": "Kalp biçimli bitki",
+        "pym_particles": "Pym parçacıkları",
+        "ten_rings": "On Halka",
+        "darkhold": "Darkhold",
+        "tesseract": "Tesseract",
+        "infinity_gauntlet": "Sonsuzluk Eldiveni",
+        "first_watch": "İlk yapım",
+        "watcher_found": "Gözcü",
+        "half_way": "Yarı yol",
+        "infinity_saga": "Infinity Saga",
+        "multiverse": "Çoklu Evren",
+        "lore_master": "Lore ustası",
+        "completionist": "Ana hikâye tamam"
+    },
+    "legal": {
+        "concept": "Taslak",
+        "conceptNote": "Bu metin bir taslaktır ve henüz onaylanmadı. Her şey hâlâ değişebilir.",
+        "back": "Geri",
+        "contactPlaceholder": "[iletişim e-postası]",
+        "terms": {
+            "pageTitle": "Kullanım koşulları",
+            "title": "Kullanım koşulları",
+            "intro": "Loregeek'i kullandığın için teşekkürler. Kullanım koşulları şunlardır.",
+            "sections": {
+                "about": {
+                    "title": "Loregeek hakkında",
+                    "body": "Loregeek, Marvel Sinematik Evreni'nin film ve dizilerini mantıklı bir sırayla ve spoiler'sız izlemene yardımcı olur. Loregeek bağımsız bir hayran projesidir; Marvel, Disney veya TMDB ile bağlantılı değildir."
+                },
+                "account": {
+                    "title": "Hesabın",
+                    "body": "Loregeek'i hesapsız kullanabilirsin; bu durumda ilerlemen sadece bu cihazda kalır. Hesapla ilerlemen çevrimiçi kaydedilir. Şifreni kimseyle paylaşma ve kimseyi incitmeyen ya da kimsenin kimliğine bürünmeyen bir kullanıcı adı seç."
+                },
+                "conduct": {
+                    "title": "İncelemeler ve davranış",
+                    "body": "İncelemeler görünür olmadan önce kontrol edilir. Saldırgan, ayrımcı veya yasa dışı içerik paylaşma. Bu kurallara uymayan incelemeleri reddedebilir veya kaldırabilir, hesapları engelleyebiliriz."
+                },
+                "thirdParty": {
+                    "title": "Başkalarına ait içerik",
+                    "body": "Yapım bilgileri ve görseller TMDB'den gelir. Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır. İsimler, ticari markalar ve görseller sahiplerine aittir."
+                },
+                "availability": {
+                    "title": "Erişilebilirlik",
+                    "body": "Elimizden geleni yapıyoruz ama Loregeek'in her zaman çalışacağını, hatasız olacağını veya hep var olacağını garanti edemeyiz. Çıkış tarihleri ve izleme sıraları değişebilir."
+                },
+                "deletion": {
+                    "title": "Hesabını silme",
+                    "body": "Hesabını istediğin zaman Ayarlar > Hesabı sil bölümünden kendin silebilirsin. Bu, hesabını ve ona bağlı tüm verileri siler. Geri alınamaz."
+                },
+                "changes": {
+                    "title": "Değişiklikler",
+                    "body": "Bu koşullar değişirse sana uygulamada haber veririz. Sonrasında Loregeek'i kullanmaya devam edersen yeni koşullar geçerli olur."
+                },
+                "contact": {
+                    "title": "İletişim",
+                    "body": "Bu koşullarla ilgili soruların mı var? {email} adresine e-posta gönder."
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "Gizlilik politikası",
+            "title": "Gizlilik",
+            "intro": "Loregeek mümkün olduğunca az veri saklar. Neyi, neden sakladığımız ve senin neler yapabileceğin burada.",
+            "sections": {
+                "account": {
+                    "title": "Hesapla",
+                    "body": "E-posta adresin, kullanıcı adın, görünen adın, avatar olarak seçtiğin poster ve ayarların (izleme sırası, spoiler filtresi ve gizlilik tercihlerin)."
+                },
+                "progress": {
+                    "title": "İlerlemen",
+                    "body": "Hangi yapımları izlediğin, sıraya eklediğin veya atladığın, tarihleriyle. Ayrıca puanların ve incelemelerin, quiz cevapların ve skorların, rozetlerin ve XP'n, okuduğun özetler, bulduğun sürprizler, izleme planları, arkadaşlar ve istekler, bildirimler ve bildirim tercihleri."
+                },
+                "device": {
+                    "title": "Cihazında",
+                    "body": "Hesap olmadan ilerlemeni ve ayarlarını (dil, izleme sırası, spoiler filtresi, azaltılmış hareket) sadece tarayıcının veya uygulamanın yerel depolamasında tutarız. Bu veriler cihazından asla çıkmaz. Giriş yaptığında ilerlemeni hesabına taşırız."
+                },
+                "purpose": {
+                    "title": "Ne için",
+                    "body": "Sadece Loregeek'in çalışması için: ilerlemeni göstermek, spoiler'ları gizlemek, rozetleri ve sıralamaları takip etmek. Reklam göstermeyiz ve veri satmayız."
+                },
+                "visibility": {
+                    "title": "Kim neyi görür",
+                    "body": "E-posta adresin gizlidir. Arkadaşların kullanıcı adını ve avatarını, bunu açarsan da ilerlemeni görür. Herkesin sıralamasında yalnızca bunu kendin açarsan görünürsün. Onaylanan incelemeler görünen adınla herkese açıktır."
+                },
+                "services": {
+                    "title": "Kullandığımız hizmetler",
+                    "body": "Giriş ve depolama için Supabase. Yapım bilgileri ve görseller için TMDB: cihazın bu görselleri doğrudan TMDB'den yükler. Yeni incelemeler görünmeden önce bir yapay zekâ hizmeti (Anthropic) tarafından otomatik olarak kontrol edilir."
+                },
+                "export": {
+                    "title": "Verilerini indirme",
+                    "body": "Ayarlar > Verilerini indir bölümünden Loregeek'in senin hakkında sakladığı her şeyi içeren tek bir dosya (JSON) alırsın."
+                },
+                "deletion": {
+                    "title": "Hesabını silme",
+                    "body": "Ayarlar > Hesabı sil bölümünden hesabını ve ona bağlı tüm verileri silersin. Loregeek'in bu cihazda sakladığı her şey de silinir. Geri alınamaz."
+                },
+                "retention": {
+                    "title": "Ne kadar süre",
+                    "body": "Verilerini hesabın var olduğu sürece saklarız. Silindikten sonra hemen yok olur."
+                },
+                "contact": {
+                    "title": "İletişim ve hakların",
+                    "body": "Verilerini görüntüleyebilir, düzeltebilir veya silebilirsin. Soruların ya da taleplerin mi var? {email} adresine e-posta gönder."
+                }
+            }
+        }
+    },
+    "badges": {
+        "pageTitle": "Rozetler",
+        "title": "Rozetler · {count}/{total}",
+        "back": "Profile dön",
+        "intro": "Her rozet {xp} XP. Nesneleri, ait oldukları yapımları izleyerek kazanırsın.",
+        "groups": {
+            "artifact": "Nesneler · {count}/{total}",
+            "milestone": "Kilometre taşları · {count}/{total}"
+        },
+        "open": "{name}, {status}",
+        "earned": "Kazanıldı",
+        "earnedOn": "Kazanıldı: {date}",
+        "locked": "Kilitli",
+        "xp": "+{xp} XP",
+        "progress": "{done}/{total}",
+        "progressNamed": {
+            "caps_shield": "{done}/{total} · Phase 1",
+            "mjolnir": "{done}/{total} Thor"
+        },
+        "progressUniverses": "{done}/{total} diğer evren",
+        "progressRecaps": "{done}/{total} özet",
+        "progressWatched": "{done}/{total} izlendi",
+        "progressAria": "İlerleme: {name}",
+        "found": "Bulundu",
+        "notFound": "Henüz bulunmadı",
+        "watchedList": "İzlendi: {titles}",
+        "next": "Sıradaki: {title}",
+        "guestBody": "Rozetlerini saklamak için giriş yap. Misafir olarak sadece ilerlemeni görürsün.",
+        "guestAction": "Hesap oluştur",
+        "celebrate": {
+            "meta": "Rozet kazanıldı · +{xp} XP",
+            "continue": "İzlemeye devam et",
+            "all": "Tüm rozetler",
+            "share": "Paylaş"
+        },
+        "howTo": {
+            "caps_shield": "Phase 1'in 6 yapımının hepsini izle.",
+            "mjolnir": "4 Thor filminin hepsini izle.",
+            "eye_of_agamotto": "İki Doctor Strange filmini de izle.",
+            "web_shooters": "4 MCU Spider-Man filmini izle.",
+            "heart_shaped_herb": "İki Black Panther filmini de izle.",
+            "pym_particles": "3 Ant-Man filminin hepsini izle.",
+            "ten_rings": "Shang-Chi and the Legend of the Ten Rings'i izle.",
+            "darkhold": "Bu kitabın ortaya çıktığı 2 yapımı izle.",
+            "tesseract": "Tesseract'ın rol oynadığı 3 yapımı izle.",
+            "infinity_gauntlet": "Eldivenin rol oynadığı 2 filmi izle.",
+            "first_watch": "İlk yapımını izlendi olarak işaretle.",
+            "watcher_found": "Biri izliyor. Zaman çizelgesinde gözünü dört aç.",
+            "half_way": "61 ana hikâye yapımından 31'ini izle.",
+            "infinity_saga": "24 Infinity Saga yapımının hepsini izle.",
+            "multiverse": "Dünya-616 dışındaki 3 evrenden birer yapım izle.",
+            "lore_master": "20 özetin hepsini oku.",
+            "completionist": "61 ana hikâye yapımının hepsini izle."
+        },
+        "done": {
+            "caps_shield": "Phase 1'in 6 yapımının hepsini izledin.",
+            "mjolnir": "4 Thor filminin hepsini izledin.",
+            "eye_of_agamotto": "İki Doctor Strange filmini de izledin.",
+            "web_shooters": "4 MCU Spider-Man filmini izledin.",
+            "heart_shaped_herb": "İki Black Panther filmini de izledin.",
+            "pym_particles": "3 Ant-Man filminin hepsini izledin.",
+            "ten_rings": "Shang-Chi and the Legend of the Ten Rings'i izledin.",
+            "darkhold": "Bu kitabın ortaya çıktığı iki yapımı da izledin.",
+            "tesseract": "Tesseract'ın rol oynadığı 3 yapımı izledin.",
+            "infinity_gauntlet": "Eldivenin rol oynadığı iki filmi de izledin.",
+            "first_watch": "İlk yapımını izlendi olarak işaretledin.",
+            "watcher_found": "İzleyeni fark ettin.",
+            "half_way": "61 ana hikâye yapımından 31'ini izledin.",
+            "infinity_saga": "24 Infinity Saga yapımının hepsini izledin.",
+            "multiverse": "Dünya-616 dışındaki 3 evrenden yapımlar izledin.",
+            "lore_master": "20 özetin hepsini okudun.",
+            "completionist": "61 ana hikâye yapımının hepsini izledin."
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "Bildirim ayarları",
+        "title": "Bildirimler",
+        "back": "Ayarlara dön",
+        "loading": "Bildirim ayarları yükleniyor",
+        "errorTitle": "Ayarlar yüklenemedi",
+        "errorBody": "Bağlantını kontrol edip tekrar dene.",
+        "retry": "Tekrar dene",
+        "saveFailed": "Kaydedilemedi. Tekrar dene.",
+        "sections": {
+            "push": "Anlık bildirimler",
+            "topics": "Konular",
+            "quiet": "Sessiz"
+        },
+        "push": "Bu cihazda bildirimler",
+        "pushMeta": "Telefon ayarlarından da kapatabilirsin",
+        "pushNote": "Şimdilik bildirimler uygulamada görünür; telefonuna gönderim daha sonra gelecek.",
+        "types": {
+            "new_release": {
+                "title": "Yeni çıkışlar",
+                "meta": "Yakında çıkacak yapımlar"
+            },
+            "ticket_available": {
+                "title": "Biletler satışta",
+                "meta": "Sırandaki filmler için"
+            },
+            "friend": {
+                "title": "Arkadaşlık istekleri"
+            },
+            "badge_level": {
+                "title": "Rozetler ve seviyeler"
+            },
+            "plan_reminder": {
+                "title": "İzleme planı hatırlatmaları",
+                "meta": "Planındaki günlerde"
+            },
+            "quiz": {
+                "title": "Yeni quiz soruları"
+            }
+        },
+        "quiet": "Sessiz saatler",
+        "quietMeta": "Bu sürede bildirim yok",
+        "quietRange": "{from}–{until}",
+        "quietNone": "Kapalı",
+        "quietFrom": "Başlangıç",
+        "quietUntil": "Bitiş",
+        "quietSave": "Kaydet",
+        "quietOff": "Kapat"
+    }
+}

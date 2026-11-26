@@ -9,14 +9,23 @@ const e2eOutputDir = process.env.NUXT_OUTPUT_DIR
 // /dev/* pages (component gallery) exist only in dev and E2E builds.
 const enableDevPages = process.env.LOREGEEK_DEV_PAGES === '1'
 
-// Per-feature locale files: i18n/locales/<code>/<feature>.json (en and nl).
+const devLocales = enableDevPages || process.env.NODE_ENV !== 'production'
+
+// Per-feature locale files: i18n/locales/<code>/<feature>.json.
 const FEATURE_LOCALE_FILES = [
     'common', 'nav', 'components', 'home', 'auth', 'onboarding', 'timeline',
-    'social', 'profile', 'title', 'quiz', 'explore', 'search', 'plan', 'admin', 'share',
+    'social', 'profile', 'title', 'quiz', 'explore', 'search', 'plan', 'share',
     'phone',
 ]
-const featureFiles = (code: string, dev: boolean) =>
-    [...FEATURE_LOCALE_FILES, ...(dev ? ['dev'] : [])].map(f => `${code}/${f}.json`)
+// admin and dev are internal (staff-only) and stay English: only en and nl ship
+// them; every other locale resolves those namespaces through fallbackLocale 'en'.
+const INTERNAL_LOCALE_FILES = ['admin']
+const featureFiles = (code: string, dev: boolean, internal = false) =>
+    [
+        ...FEATURE_LOCALE_FILES,
+        ...(internal ? INTERNAL_LOCALE_FILES : []),
+        ...(internal && dev ? ['dev'] : []),
+    ].map(f => `${code}/${f}.json`)
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -46,17 +55,15 @@ export default defineNuxtConfig({
     i18n: {
         langDir: 'locales',
         locales: [
-            { code: 'en', name: 'English', files: featureFiles('en', enableDevPages || process.env.NODE_ENV !== 'production') },
-            { code: 'nl', name: 'Nederlands', files: featureFiles('nl', enableDevPages || process.env.NODE_ENV !== 'production') },
-            // The other locales still use one legacy file each and fall back to
-            // en for missing keys until phase 15.
-            { code: 'es', name: 'Español', file: 'es.json' },
-            { code: 'pt', name: 'Português', file: 'pt.json' },
-            { code: 'it', name: 'Italiano', file: 'it.json' },
-            { code: 'tr', name: 'Türkçe', file: 'tr.json' },
-            { code: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.json' },
-            { code: 'zh', name: '中文', file: 'zh.json' },
-            { code: 'ja', name: '日本語', file: 'ja.json' },
+            { code: 'en', name: 'English', files: featureFiles('en', devLocales, true) },
+            { code: 'nl', name: 'Nederlands', files: featureFiles('nl', devLocales, true) },
+            { code: 'es', name: 'Español', files: featureFiles('es', false) },
+            { code: 'pt', name: 'Português', files: featureFiles('pt', false) },
+            { code: 'it', name: 'Italiano', files: featureFiles('it', false) },
+            { code: 'tr', name: 'Türkçe', files: featureFiles('tr', false) },
+            { code: 'ar', name: 'العربية', dir: 'rtl', files: featureFiles('ar', false) },
+            { code: 'zh', name: '中文', files: featureFiles('zh', false) },
+            { code: 'ja', name: '日本語', files: featureFiles('ja', false) },
         ],
         defaultLocale: 'en',
         strategy: 'no_prefix',

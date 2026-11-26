@@ -1,0 +1,46 @@
+{
+    "components": {
+        "button": {
+            "loading": "Cargando"
+        },
+        "statusCheck": {
+            "open": "Aún no visto",
+            "watched": "Visto",
+            "queued": "En cola",
+            "skipped": "Omitido",
+            "label": "{title}: {status}"
+        },
+        "input": {
+            "showPassword": "Mostrar contraseña",
+            "hidePassword": "Ocultar contraseña"
+        },
+        "search": {
+            "label": "Buscar",
+            "placeholder": "Busca un título"
+        },
+        "spoiler": {
+            "title": "Resumen oculto",
+            "reveal": "Mostrar igualmente"
+        },
+        "progress": {
+            "valueText": "{value} de {max}"
+        },
+        "badge": {
+            "earned": "Conseguida",
+            "locked": "Bloqueada"
+        },
+        "logo": {
+            "label": "Logo de {app}"
+        },
+        "starRating": {
+            "star": "{n} de 5 estrellas"
+        },
+        "toast": {
+            "region": "Notificaciones"
+        },
+        "stars": {
+            "value": "{n} de 5 estrellas",
+            "option": "{n} estrella | {n} estrellas"
+        }
+    }
+}

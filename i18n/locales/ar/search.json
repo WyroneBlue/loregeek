@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "بحث",
+        "label": "بحث",
+        "placeholder": "ابحث عن عمل",
+        "back": "رجوع",
+        "prompt": "ابحث عن فيلم أو مسلسل في «{mode}».",
+        "resultsHeading": "الأعمال · {n}",
+        "empty": {
+            "title": "لا نتائج لـ«{query}»",
+            "body": "تحقّق من الإملاء أو جرّب عملًا آخر.",
+            "status": "لا نتائج",
+            "didYouMean": "هل تقصد «{title}»؟",
+            "otherMode": "موجود أيضًا في «{mode}»: {titles}",
+            "switchMode": "التبديل إلى «{mode}»",
+            "multiverse": "موجود أيضًا في الأكوان المتعددة: {titles}",
+            "and": " و"
+        },
+        "dropdown": {
+            "none": "لا نتائج لـ«{query}»",
+            "seeAll": "عرض كل النتائج",
+            "keys": "↑↓ للاختيار · Enter للفتح · Esc للإغلاق"
+        }
+    }
+}

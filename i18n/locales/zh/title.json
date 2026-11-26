@@ -1,0 +1,204 @@
+{
+    "titlePage": {
+        "back": "返回",
+        "backToTimeline": "返回时间线",
+        "loading": "正在加载作品",
+        "position": {
+            "movie": "{phase} · 第 {index} 部电影（共 {total} 部）",
+            "title": "{phase} · 第 {index} 部作品（共 {total} 部）"
+        },
+        "seasons": "{n} 季 | {n} 季",
+        "season": {
+            "tabs": "季",
+            "label": "第 {n} 季",
+            "title": "第 {n} 季 · {year}",
+            "episodes": "{n} 集 | {n} 集",
+            "hours": "约 {h} 小时",
+            "markWatched": "将第 {n} 季标记为已观看",
+            "hint": "每一季在你的进度中算作 1 部作品。暂不支持逐集勾选。"
+        },
+        "actions": {
+            "markWatched": "标记为已观看",
+            "queue": "加入待看",
+            "queued": "待观看",
+            "skip": "跳过",
+            "skipped": "已跳过",
+            "skipHint": "跳过 = 你不打算看。跳过的作品不计入进度。",
+            "watched": "已观看",
+            "watchedOn": "{date} 观看",
+            "unwatch": "标记为未观看",
+            "next": "下一部：《{title}》"
+        },
+        "toast": {
+            "queued": "已将《{title}》加入待看列表",
+            "unqueued": "已将《{title}》移出待看列表",
+            "skipped": "已跳过《{title}》，不计入进度",
+            "unskipped": "《{title}》重新计入进度"
+        },
+        "links": {
+            "label": "观看及更多",
+            "trailer": "预告片",
+            "watchOn": "在 {platform} 观看",
+            "tickets": "购票",
+            "calendar": "添加到日历",
+            "newWindow": "（在新窗口中打开）"
+        },
+        "recapRow": {
+            "title": "前情提要",
+            "sub": "{min} 分钟补课：{titles}",
+            "detailed": "详细 · {n} 部作品 | 详细 · {n} 部作品",
+            "missed": "仅错过的 · {n} 部作品 | 仅错过的 · {n} 部作品"
+        },
+        "synopsis": {
+            "heading": "简介",
+            "coverTitle": "你还没看《{title}》，简介可能会透露剧情。",
+            "coverEarlier": "你还有 {n} 部之前的作品没看，简介可能会透露相关剧情。 | 你还有 {n} 部之前的作品没看，简介可能会透露相关剧情。",
+            "hide": "隐藏简介",
+            "upcoming": "暂无简介，将在上映前后发布。",
+            "none": "此作品暂无简介。"
+        },
+        "cast": {
+            "heading": "主演"
+        },
+        "related": {
+            "heading": "相关作品",
+            "reason": "相同角色"
+        },
+        "facts": {
+            "label": "详情",
+            "director": "导演",
+            "setIn": "故事发生于",
+            "unknown": "暂不清楚",
+            "importance": "对主线的重要性",
+            "mainStory": "主线故事",
+            "everything": "仅在“全部作品”中",
+            "watch": "观看",
+            "cinema": "院线上映",
+            "and": "{a}和{b}"
+        },
+        "retcon": {
+            "title": "后续改动"
+        },
+        "upcoming": {
+            "inCinemas": "{date} 院线上映",
+            "inDays": "{n} 天后 | {n} 天后",
+            "inCinemasInDays": "{date} 院线上映 · {n} 天后 | {date} 院线上映 · {n} 天后",
+            "readyTitle": "准备好迎接 {date} 了吗？",
+            "readyBody": "这部作品最有助于看懂《{title}》。你已看过 {watched} 部。 | 这 {n} 部作品最有助于看懂《{title}》。目前你已看过 {watched} 部。",
+            "readyDone": "有助于看懂《{title}》的 {n} 部作品你已全部看完。",
+            "queue": "加入待看",
+            "queued": "待观看"
+        },
+        "error": {
+            "title": "此作品加载失败",
+            "body": "请检查网络连接后重试。",
+            "retry": "重试",
+            "notFoundTitle": "未找到作品",
+            "notFoundBody": "此作品不存在或已移动。"
+        }
+    },
+    "recap": {
+        "title": "前情提要",
+        "sub": "观看《{title}》前需要了解的内容 · 阅读约 {min} 分钟",
+        "subEmpty": "观看《{title}》前需要了解的内容",
+        "levels": "回顾详细程度",
+        "level": {
+            "for_me": "为我定制",
+            "detailed": "详细",
+            "missed": "仅错过的 · {n}"
+        },
+        "hint": "为我定制：你最近看过的作品。详细：此作品承接的全部内容。仅错过的：你跳过的作品。",
+        "noteForMe": "仅包含你已看过的作品。",
+        "noteUnwatched": "也包含你还没看的作品。",
+        "noRecap": "此作品暂无回顾。",
+        "notWatched": "尚未观看",
+        "emptyTitle": {
+            "for_me": "暂无需要回顾的内容",
+            "detailed": "无需前置知识",
+            "missed": "没有错过任何内容"
+        },
+        "empty": {
+            "for_me": "在《{title}》之前，你还没看过任何有回顾的作品。选择“详细”可查看此作品承接的全部内容。",
+            "detailed": "《{title}》不承接之前的作品，可以直接开看。",
+            "missed": "《{title}》所承接的内容你一部都没错过。"
+        },
+        "done": "完成"
+    },
+    "trailer": {
+        "label": "《{title}》预告片",
+        "heading": "《{title}》 · {type}",
+        "type": {
+            "Trailer": "预告片",
+            "Teaser": "先导预告"
+        },
+        "official": "官方预告片",
+        "via": "来自 YouTube",
+        "play": "播放 {name}",
+        "more": "更多视频",
+        "loading": "正在加载预告片",
+        "emptyTitle": "未找到预告片",
+        "emptyBody": "此作品暂无预告片。",
+        "frameTitle": "YouTube 上的 {name}"
+    },
+    "tickets": {
+        "title": "《{title}》购票",
+        "from": "{date} 起院线上映",
+        "country": "影院所在地区",
+        "note": "你将前往影院网站。{app} 本身不售票。",
+        "empty": "此地区暂无影院信息。",
+        "open": "{name}，{host}（在新窗口中打开）"
+    },
+    "ratings": {
+        "heading": "你的评分",
+        "firstXp": "+{xp} XP",
+        "average": "平均 {avg} 分，共 {count} 个评分 | 平均 {avg} 分，共 {count} 个评分",
+        "none": "暂无评分",
+        "starsLabel": "你对《{title}》的评分",
+        "star": "{n} 星 | {n} 星",
+        "signIn": "登录后评分",
+        "saveError": "评分未保存，请重试。"
+    },
+    "reviews": {
+        "watchFirst": "标记为已观看后即可评分或写影评",
+        "heading": "影评 · {count}",
+        "headingEmpty": "影评",
+        "write": "写影评",
+        "edit": "编辑你的影评",
+        "empty": "暂无影评，来写第一条吧。",
+        "loadError": "影评加载失败。",
+        "spoiler": "含有后续作品的剧透",
+        "show": "显示",
+        "showLabel": "显示 {name} 的影评",
+        "showAll": "显示全部 {count} 条影评",
+        "anonymous": "观众",
+        "more": "{name} 的影评的更多选项",
+        "report": "举报",
+        "reported": "已举报",
+        "reportTitle": "举报这条影评？",
+        "reportBody": "我们会重新审核。被举报三次后，影评将暂时下线，直至审核完成。",
+        "reportConfirm": "举报",
+        "cancel": "取消",
+        "yours": "你的影评",
+        "pending": "审核中",
+        "rejected": "未通过",
+        "sheet": {
+            "title": "《{title}》影评",
+            "starsLabel": "你的评分",
+            "bodyLabel": "你的影评",
+            "placeholder": "你觉得怎么样？",
+            "min": "至少 {min} 个字符",
+            "count": "{count} / {max}",
+            "spoilerTitle": "含有后续作品的剧透",
+            "spoilerBody": "对于还没看到这里的人，你的影评会被折叠",
+            "note": "影评需先经过审核。不得包含链接或脏话。",
+            "post": "发布",
+            "delete": "删除影评",
+            "posted": "你的影评已发布",
+            "held": "你的影评正在审核中",
+            "rejected": "你的影评未通过审核。请修改后重试。",
+            "rateLimited": "你在这一小时内已发布 3 条影评，请稍后再试。",
+            "error": "发布失败，请重试。",
+            "deleted": "你的影评已删除"
+        }
+    }
+}

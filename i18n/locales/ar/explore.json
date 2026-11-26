@@ -1,0 +1,232 @@
+{
+    "explore": {
+        "title": "استكشف",
+        "back": "العودة إلى استكشف",
+        "worlds": {
+            "title": "العوالم",
+            "body": "سافر إلى {n} من أماكن MCU، من Asgard إلى نيويورك، واكتشف الأفلام التي تدور أحداثها فيها.",
+            "open": "فتح بتقنية 3D",
+            "hint": "اسحب للتدوير · مرّر للتكبير · انقر على عالم",
+            "hintTouch": "اسحب للتدوير · قرّب بإصبعين للتكبير · اضغط على عالم"
+        },
+        "earth": {
+            "title": "الأرض",
+            "hint": "{n} من الأماكن على الأرض. انقر على دبوس.",
+            "hintTouch": "{n} من الأماكن على الأرض. اضغط على دبوس."
+        },
+        "quiz": {
+            "title": "اختبار",
+            "body": "تُفتح الأسئلة مع كل عمل شاهدته",
+            "meta": "لا أسئلة بعد | سؤال واحد | سؤالان | {n} أسئلة | {n} سؤالًا | {n} سؤال"
+        },
+        "multiverse": {
+            "title": "الأكوان المتعددة",
+            "body": "نسخ بديلة وWhat If…? وخطوط زمنية أخرى",
+            "meta": "الأكوان: {n}"
+        },
+        "extras": {
+            "title": "إضافات مخفية",
+            "body": "مفاجآت مخفية تجدها في طريقك",
+            "meta": "{found} من {total}"
+        },
+        "scope": {
+            "label": "الفضاء أو الأرض",
+            "space": "الفضاء",
+            "earth": "الأرض"
+        },
+        "types": {
+            "label": "عرض",
+            "all": "الكل",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "جهازك لا يدعم 3D. الخط الزمني وصفحات الأعمال ما زالت تعمل وتعرض الأعمال نفسها.",
+            "action": "العودة إلى استكشف"
+        }
+    },
+    "location": {
+        "type_planet": "كوكب",
+        "type_realm": "مملكة",
+        "type_dimension": "بُعد",
+        "type_construct": "بنية",
+        "type_region": "منطقة",
+        "type_planets": "كواكب",
+        "type_realms": "ممالك",
+        "type_dimensions": "أبعاد",
+        "type_constructs": "بُنى",
+        "type_regions": "مناطق",
+        "titles": "لا أعمال | عمل واحد | عملان | {n} أعمال | {n} عملًا | {n} عمل",
+        "watched": "شاهدت {n}",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "تُفتح معلومات إضافية بعد عمل من المرحلة {phase}",
+        "reveal": "أظهره على أي حال",
+        "showAll": "عرض الكل ({n})",
+        "showLess": "عرض أقل",
+        "close": "إغلاق",
+        "posters": "الأعمال في هذا المكان",
+        "noTitles": "لا أعمال في هذا المكان",
+        "hiddenMoreOther": "تُفتح معلومات إضافية بعد عمل لاحق",
+        "laterTitles": "لا أعمال لاحقة | +عمل لاحق واحد | +عملان لاحقان | +{n} أعمال لاحقة | +{n} عملًا لاحقًا | +{n} عمل لاحق"
+    },
+    "three": {
+        "loading": "جارٍ تحميل 3D",
+        "unavailable": {
+            "title": "3D لا يعمل هنا",
+            "body": "جهازك لا يدعم 3D، أو توقف عرض 3D. القائمة تعمل دائمًا وتعرض الشيء نفسه تمامًا.",
+            "action": "إلى القائمة"
+        },
+        "camera": {
+            "label": "الكاميرا",
+            "here": "انتقل إلى «أنت هنا»",
+            "reset": "إعادة ضبط",
+            "resetLabel": "إعادة ضبط الكاميرا",
+            "zoomIn": "تكبير",
+            "zoomOut": "تصغير"
+        },
+        "settings": {
+            "open": "العرض",
+            "title": "عرض 3D",
+            "shape": "الشكل",
+            "spiral": "حلزوني",
+            "helix": "لولبي",
+            "movement": "الحركة",
+            "snap": "عملًا بعمل",
+            "free": "حرة",
+            "quality": "الجودة",
+            "low": "منخفضة",
+            "medium": "متوسطة",
+            "high": "عالية",
+            "prevNext": "أزرار السابق/التالي",
+            "posterTitles": "العناوين على الملصقات",
+            "reducedMotion": "عند تفعيل «تقليل الحركة» تقفز الكاميرا بدل أن تطير، وتثبت النجوم والسُدُم في مكانها. يمكنك ضبط ذلك في الإعدادات ← العرض.",
+            "reducedMotionShort": "مع «تقليل الحركة» تقفز الكاميرا وتثبت النجوم والسُدُم في مكانها.",
+            "close": "إغلاق"
+        }
+    },
+    "extras": {
+        "title": "إضافات مخفية",
+        "back": "العودة إلى استكشف",
+        "breadcrumb": "استكشف",
+        "intro": "مفاجآت صغيرة تصادفها في طريقك. لا داعي للعجلة ولا شيء ينتهي.",
+        "stonesHeading": "أحجار اللانهاية",
+        "stonesCount": "{found} من {total}",
+        "foundOn": "عُثر عليه في {date}",
+        "unknownName": "?",
+        "othersHeading": "عُثر عليه أيضًا",
+        "watcherFound": "في العوالم · شارة + 200 XP",
+        "watcherHint": "يراقب من بعيد، في مكان ما داخل عروض 3D",
+        "stanLeeFound": "مرّ {n}× · يظهر أحيانًا فجأة",
+        "stanLeeHint": "يظهر أحيانًا فجأة",
+        "snapFound": "الأحجار الستة كلها · عُثر عليها في {date}",
+        "footnote": "اجمع الأحجار الستة وستتمكن من الطقطقة مرة واحدة. لا تريد ذلك؟ أوقف الإضافات المخفية من الإعدادات.",
+        "settingsLink": "الإعدادات",
+        "off": "الإضافات المخفية متوقفة. يمكنك تشغيلها مجددًا من الإعدادات.",
+        "foundStatus": "عُثر عليه",
+        "notFoundStatus": "لم يُعثر عليه بعد",
+        "stones": {
+            "spotLabel": "حجر مخفي",
+            "space_stone": {
+                "name": "حجر الفضاء",
+                "short": "الفضاء",
+                "hint": "قرب استكشف"
+            },
+            "mind_stone": {
+                "name": "حجر العقل",
+                "short": "العقل",
+                "hint": "في مكان ما من الخط الزمني ثلاثي الأبعاد"
+            },
+            "reality_stone": {
+                "name": "حجر الواقع",
+                "short": "الواقع",
+                "hint": "بين العوالم"
+            },
+            "power_stone": {
+                "name": "حجر القوة",
+                "short": "القوة",
+                "hint": "حول كوكب ما"
+            },
+            "time_stone": {
+                "name": "حجر الزمن",
+                "short": "الزمن",
+                "hint": "على الأرض"
+            },
+            "soul_stone": {
+                "name": "حجر الروح",
+                "short": "الروح",
+                "hint": "حيث لا تنظر عادةً"
+            }
+        },
+        "moment": {
+            "stone": "وجدت {stone} · {n} من {total}",
+            "stanLee": "Excelsior! مرّ Stan Lee من هنا."
+        },
+        "watcher": {
+            "title": "لقد رآك أحدهم",
+            "body": "كان هناك من يراقب طوال الوقت. لقد وجدت The Watcher.",
+            "xp": "+{xp} XP",
+            "guest": "سجّل الدخول لتحصل على شارة The Watcher و{xp} XP.",
+            "continue": "تابع المشاهدة"
+        },
+        "snap": {
+            "title": "الأحجار الستة كلها",
+            "body": "طقطقت بأصابعك. يختفي نصف قائمتك للحظة… ويعود بعد 5 ثوانٍ. علاماتك محفوظة.",
+            "reduced": "مع تفعيل «تقليل الحركة» ترى هذه الرسالة فقط."
+        }
+    },
+    "multiverse": {
+        "title": "الأكوان المتعددة",
+        "intro": "أفلام خارج الخط الزمني الرئيسي لـ MCU. لا تُحتسب في تقدّمك.",
+        "universesHeading": "الأكوان · {n}",
+        "films": "لا أفلام | فيلم واحد | فيلمان | {n} أفلام | {n} فيلمًا | {n} فيلم",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · لا يُحتسب في تقدّمك",
+        "showAll": "عرض الكل ({n})",
+        "showLess": "عرض أقل",
+        "titles": "الأعمال في هذا الكون",
+        "open": "فتح {name}",
+        "notFound": "هذا الكون غير موجود.",
+        "back": "العودة إلى الأكوان المتعددة",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "أفلام X-Men الأصلية من 20th Century Fox، مع Wolverine وProfessor X وMagneto."
+            },
+            "sony-verse": {
+                "name": "Spider-Man من Sony",
+                "about": "عالم Spider-Man الخاص بـ Sony حول Venom وMorbius وKraven."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "ثلاثية Spider-Man للمخرج Sam Raimi من بطولة Tobey Maguire."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "فيلما Spider-Man للمخرج Marc Webb من بطولة Andrew Garfield."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "ثلاثية Blade من بطولة Wesley Snipes، صائد مصاصي الدماء من Marvel."
+            }
+        },
+        "branches": {
+            "heading": "التفرعات · {n}",
+            "intro": "لحظات ينقسم فيها الخط الزمني. المفتوح منها {unlocked} من {total}: يُفتح كل تفرع بعد العمل الذي يحدث فيه.",
+            "lockedPhase": "يُفتح بعد عمل من المرحلة {phase}",
+            "lockedOther": "يُفتح بعد عمل خارج المراحل الرئيسية",
+            "restMobile": "و{n} أخرى، في المرحلة {phases}",
+            "restDesktop": "+ {n} أخرى، في المرحلة {phases}",
+            "restNoPhase": "و{n} أخرى",
+            "restNoPhaseDesktop": "+ {n} أخرى",
+            "from": "يبدأ في {title}",
+            "unlockedLabel": "مفتوح",
+            "lockedLabel": "مقفل"
+        }
+    },
+    "easterEggs": {
+        "watcher": "The Watcher",
+        "stanLee": "Stan Lee",
+        "snap": "الطقطقة"
+    }
+}

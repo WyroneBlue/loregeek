@@ -1,0 +1,423 @@
+{
+    "profile": {
+        "pageTitle": "プロフィール",
+        "title": "プロフィール",
+        "settings": "設定",
+        "edit": "プロフィールを編集",
+        "editShort": "編集",
+        "watchingSince": "{date}から視聴中",
+        "guestName": "ゲスト",
+        "guestBody": "進捗はこの端末にのみ保存されています。アカウントを作成すると、どこでも保持できます。",
+        "guestAction": "アカウントを作成",
+        "level": "レベル{level}",
+        "xp": "{xp} XP",
+        "xpToNext": "レベル{level}まであと{xp} XP。映画は{movie} XP、シリーズは{series} XPです。",
+        "levelProgress": "レベル{level}",
+        "stats": {
+            "watched": "視聴した作品",
+            "hours": "視聴時間",
+            "remaining": "残り"
+        },
+        "perPhase": "フェーズ別",
+        "phase": "フェーズ{n}",
+        "phaseShort": "P{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "フェーズ{n}：{total}作品中{watched}作品",
+        "collection": "コレクション",
+        "countOf": "{total}作品中{count}作品",
+        "showAll": "{total}件すべて表示",
+        "showLess": "表示を減らす",
+        "collectionNote": "観た作品がここに表示されていきます。",
+        "posterWatched": "{title}、視聴済み",
+        "posterOpen": "{title}、未視聴",
+        "badges": "バッジ",
+        "community": "コミュニティ",
+        "communityMeta": "フレンドとランキング",
+        "friends": "フレンド",
+        "friendsMeta": "フレンドとリクエスト",
+        "ranking": "ランキング",
+        "rankingMeta": "フレンド内での順位",
+        "recent": "最近観た作品",
+        "recentEmpty": "まだ何も観ていません。タイムラインで作品にチェックを入れましょう。",
+        "watched": "視聴済み",
+        "journey": "メインストーリーを観終わりました",
+        "journeyMeta": "概要を見る",
+        "levelNames": {
+            "Recruit": "新兵",
+            "Agent": "エージェント",
+            "Avenger": "アベンジャー",
+            "Guardian": "ガーディアン",
+            "Eternal": "エターナル"
+        },
+        "allBadges": "全{total}個のバッジ",
+        "friendsCount": "フレンド{n}人 | フレンド{n}人",
+        "requestsCount": "リクエスト{n}件 | リクエスト{n}件",
+        "rankingPlace": "フレンド{total}人中{rank}位"
+    },
+    "profileEdit": {
+        "pageTitle": "プロフィールを編集",
+        "title": "プロフィールを編集",
+        "close": "閉じる",
+        "avatarHint": "タイムライン全体からポスターを選んでください。アバターはフレンドに表示されます。",
+        "avatarLegend": "アバター",
+        "avatarCurrent": "あなたのアバター",
+        "posterOption": "{title}のポスター",
+        "morePosters": "その他のポスター",
+        "displayName": "表示名",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "saved": "プロフィールを保存しました",
+        "saveFailed": "保存できませんでした。もう一度お試しください。"
+    },
+    "settings": {
+        "snap": "スナップ",
+        "free": "自由",
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "pageTitle": "設定",
+        "title": "設定",
+        "back": "プロフィールに戻る",
+        "sections": {
+            "spoilers": "ネタバレ",
+            "notifications": "通知",
+            "display": "表示",
+            "about": "情報",
+            "privacy": "プライバシー",
+            "account": "アカウント"
+        },
+        "hideSummaries": "あらすじを隠す",
+        "hideSummariesMeta": "まだ観ていない作品のあらすじ",
+        "androidOnly": "他のアプリでのネタバレブロックは Android でのみ使えます。設定はスマートフォンのアプリで行います。",
+        "language": "言語",
+        "languageChange": "言語を変更（現在：{language}）",
+        "reducedMotion": "モーションを減らす",
+        "reducedMotionMeta": "アニメーションをオフにします",
+        "hiddenExtras": "隠し要素",
+        "hiddenExtrasMeta": "インフィニティ・ストーン、ウォッチャー、スタン・リー",
+        "version": "バージョン",
+        "tmdbNotice": "この製品は TMDB API を使用していますが、TMDB による承認または認定を受けたものではありません。",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database（TMDB）、新しいウィンドウで開きます",
+        "terms": "利用規約",
+        "privacyPolicy": "プライバシーポリシー",
+        "rankingPublic": "全員のランキングに表示する",
+        "rankingPublicMeta": "オフの場合、順位はフレンドにのみ表示されます",
+        "shareProgress": "フレンドに進捗を公開",
+        "shareProgressMeta": "視聴した作品数と順位",
+        "privacySaveFailed": "保存できませんでした。もう一度お試しください。",
+        "email": "メール",
+        "download": "データをダウンロード",
+        "downloadMeta": "アカウント、進捗、レビュー、設定（JSON）",
+        "signOut": "ログアウト",
+        "signedOut": "ログアウトしました",
+        "deleteAccount": "アカウントを削除",
+        "deleteAccountMeta": "アカウントとすべての進捗を消去します",
+        "signIn": "ログイン",
+        "signInMeta": "すべての端末で進捗を保持",
+        "notifications": "通知",
+        "notificationsMeta": "新作、フレンド、リマインダー",
+        "signOutConfirm": {
+            "title": "ログアウトしますか？",
+            "unsaved": "保存されていない変更が{n}件あります | 保存されていない変更が{n}件あります",
+            "body": "変更はこの端末にのみあり、ログアウトすると失われます。保持するには、先にオンラインにしてください。",
+            "cancel": "ログインしたままにする",
+            "confirm": "それでもログアウト"
+        }
+    },
+    "language": {
+        "title": "言語",
+        "selected": "選択中",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "アラビア語 · 右から左",
+            "zh": "中国語",
+            "ja": "日本語"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "データをダウンロード",
+            "title": "あなたのデータ",
+            "intro": "Loregeek が保存しているあなたに関するすべての情報を、1つのファイル（JSON）で受け取れます：",
+            "itemAccount": "アカウント：メール、ユーザー名、設定",
+            "itemProgress": "進捗：視聴済み、視聴予定、スキップ（日付付き）",
+            "itemActivity": "レビュー、評価、クイズのスコア、バッジ、XP",
+            "itemFriends": "フレンドとリクエスト",
+            "download": "ダウンロード（JSON）",
+            "note": "スマートフォンのネタバレ対策は SpoilerGuard に保存されており、含まれません。",
+            "done": "データをダウンロードしました",
+            "failed": "ダウンロードできませんでした。もう一度お試しください。"
+        },
+        "delete": {
+            "pageTitle": "アカウントを削除",
+            "title": "アカウントを削除しますか？",
+            "intro": "以下が完全に消去されます：",
+            "itemAccount": "あなたのアカウント（{email}）",
+            "itemAccountNoEmail": "あなたのアカウント",
+            "itemProgress": "進捗、視聴予定、スキップした作品",
+            "itemSocial": "レビュー、評価、クイズの回答、バッジ、XP、フレンド、視聴プラン",
+            "itemSettings": "設定",
+            "irreversible": "この操作は取り消せません。",
+            "confirmUsername": "確認のため、ユーザー名 {name} を入力してください",
+            "confirmEmail": "確認のため、メールアドレスを入力してください",
+            "mismatch": "一致しません",
+            "confirm": "はい、アカウントを削除します",
+            "cancel": "キャンセル",
+            "failed": "アカウントを削除できませんでした。もう一度お試しください。",
+            "deleted": "アカウントを削除しました"
+        }
+    },
+    "journey": {
+        "pageTitle": "メインストーリー完了",
+        "title": "メインストーリーを観終わりました",
+        "body": "{count}作品、約{hours}時間。S.H.I.E.L.D. や Netflix シリーズに進むことも、これから公開される作品に備えることもできます。",
+        "continue": "「全作品」に進む · {count}作品",
+        "timeline": "タイムラインへ",
+        "upcoming": "近日公開の作品を見る"
+    },
+    "badgeNames": {
+        "caps_shield": "キャップの盾",
+        "mjolnir": "ムジョルニア",
+        "eye_of_agamotto": "アガモットの目",
+        "web_shooters": "ウェブシューター",
+        "heart_shaped_herb": "ハート型のハーブ",
+        "pym_particles": "ピム粒子",
+        "ten_rings": "テン・リングス",
+        "darkhold": "ダークホールド",
+        "tesseract": "四次元キューブ",
+        "infinity_gauntlet": "インフィニティ・ガントレット",
+        "first_watch": "最初の作品",
+        "watcher_found": "ウォッチャー",
+        "half_way": "折り返し地点",
+        "infinity_saga": "Infinity Saga",
+        "multiverse": "マルチバース",
+        "lore_master": "ロアマスター",
+        "completionist": "メインストーリー制覇"
+    },
+    "legal": {
+        "concept": "草案",
+        "conceptNote": "この文章は草案で、まだ承認されていません。内容は変更される可能性があります。",
+        "back": "戻る",
+        "contactPlaceholder": "[連絡先メールアドレス]",
+        "terms": {
+            "pageTitle": "利用規約",
+            "title": "利用規約",
+            "intro": "Loregeek をご利用いただきありがとうございます。以下はご利用にあたっての規約です。",
+            "sections": {
+                "about": {
+                    "title": "Loregeek について",
+                    "body": "Loregeek は、Marvel Cinematic Universe の映画やシリーズを、ネタバレなしで適切な順番で観るためのサービスです。Loregeek は独立したファンプロジェクトであり、Marvel、Disney、TMDB とは一切関係ありません。"
+                },
+                "account": {
+                    "title": "あなたのアカウント",
+                    "body": "Loregeek はアカウントなしでも利用できます。その場合、進捗はこの端末にのみ保存されます。アカウントがあれば、進捗はオンラインに保存されます。パスワードは他人に教えず、誰かを傷つけたり、なりすましたりしないユーザー名を選んでください。"
+                },
+                "conduct": {
+                    "title": "レビューと行動",
+                    "body": "レビューは公開前に確認されます。不快、差別的、または違法な内容を投稿しないでください。これらのルールに従わないレビューは拒否・削除し、アカウントをブロックすることがあります。"
+                },
+                "thirdParty": {
+                    "title": "第三者のコンテンツ",
+                    "body": "作品情報と画像は TMDB から提供されています。この製品は TMDB API を使用していますが、TMDB による承認または認定を受けたものではありません。名称、商標、画像はそれぞれの所有者に帰属します。"
+                },
+                "availability": {
+                    "title": "提供状況",
+                    "body": "最善を尽くしますが、Loregeek が常に動作すること、エラーがないこと、今後も存続することは保証できません。公開日や視聴順は変更されることがあります。"
+                },
+                "deletion": {
+                    "title": "アカウントの削除",
+                    "body": "設定 > アカウントを削除 から、いつでもご自身でアカウントを削除できます。アカウントと、それに関連するすべてのデータが消去されます。この操作は取り消せません。"
+                },
+                "changes": {
+                    "title": "変更",
+                    "body": "本規約が変更された場合は、アプリ内でお知らせします。その後も Loregeek を使い続けた場合、新しい規約が適用されます。"
+                },
+                "contact": {
+                    "title": "お問い合わせ",
+                    "body": "本規約についてのご質問は {email} までメールでお問い合わせください。"
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "プライバシーポリシー",
+            "title": "プライバシー",
+            "intro": "Loregeek は保存するデータをできるだけ少なくしています。ここでは、何を、なぜ保存するのか、そしてあなた自身ができることを説明します。",
+            "sections": {
+                "account": {
+                    "title": "アカウントがある場合",
+                    "body": "メールアドレス、ユーザー名、表示名、アバターとして選んだポスター、設定（視聴順、ネタバレフィルター、プライバシーの選択）。"
+                },
+                "progress": {
+                    "title": "あなたの進捗",
+                    "body": "視聴済み、視聴予定、スキップした作品とその日付。さらに、評価とレビュー、クイズの回答とスコア、バッジと XP、読んだおさらい、見つけた隠し要素、視聴プラン、フレンドとリクエスト、通知と通知設定。"
+                },
+                "device": {
+                    "title": "あなたの端末上",
+                    "body": "アカウントがない場合、進捗と設定（言語、視聴順、ネタバレフィルター、モーションの軽減）はブラウザまたはアプリのローカルストレージにのみ保存されます。そのデータが端末の外に出ることはありません。ログインすると、進捗はアカウントに移行されます。"
+                },
+                "purpose": {
+                    "title": "利用目的",
+                    "body": "Loregeek を機能させるためだけに使います：進捗の表示、ネタバレの非表示、バッジやランキングの管理。広告は表示せず、データを販売することもありません。"
+                },
+                "visibility": {
+                    "title": "誰に何が見えるか",
+                    "body": "メールアドレスは非公開です。フレンドにはユーザー名とアバター、オンにしている場合は進捗が表示されます。全員のランキングに表示されるのは、ご自身でオンにした場合のみです。承認されたレビューは表示名とともに公開されます。"
+                },
+                "services": {
+                    "title": "利用しているサービス",
+                    "body": "ログインと保存には Supabase を利用しています。作品情報と画像には TMDB を利用しており、画像はお使いの端末が TMDB から直接読み込みます。新しいレビューは、公開前に AI サービス（Anthropic）によって自動的に確認されます。"
+                },
+                "export": {
+                    "title": "データのダウンロード",
+                    "body": "設定 > データをダウンロード から、Loregeek が保存しているあなたに関するすべての情報を1つのファイル（JSON）で受け取れます。"
+                },
+                "deletion": {
+                    "title": "アカウントの削除",
+                    "body": "設定 > アカウントを削除 から、アカウントとそれに関連するすべてのデータを消去できます。Loregeek がこの端末に保存したデータも消去されます。この操作は取り消せません。"
+                },
+                "retention": {
+                    "title": "保存期間",
+                    "body": "データはアカウントが存在する間保存されます。削除後は直ちに消去されます。"
+                },
+                "contact": {
+                    "title": "お問い合わせとあなたの権利",
+                    "body": "あなたは自分のデータを閲覧、訂正、削除することができます。ご質問やご依頼は {email} までメールでお問い合わせください。"
+                }
+            }
+        }
+    },
+    "badges": {
+        "pageTitle": "バッジ",
+        "title": "バッジ · {total}個中{count}個",
+        "back": "プロフィールに戻る",
+        "intro": "バッジは1つにつき{xp} XPです。アイテムは、関連する作品を観ると獲得できます。",
+        "groups": {
+            "artifact": "アイテム · {total}個中{count}個",
+            "milestone": "マイルストーン · {total}個中{count}個"
+        },
+        "open": "{name}、{status}",
+        "earned": "獲得済み",
+        "earnedOn": "{date}に獲得",
+        "locked": "未獲得",
+        "xp": "+{xp} XP",
+        "progress": "{total}中{done}",
+        "progressNamed": {
+            "caps_shield": "{total}作品中{done}作品 · フェーズ1",
+            "mjolnir": "Thor {total}作品中{done}作品"
+        },
+        "progressUniverses": "他のユニバース {total}個中{done}個",
+        "progressRecaps": "おさらい {total}件中{done}件",
+        "progressWatched": "{total}作品中{done}作品視聴",
+        "progressAria": "{name}の進捗",
+        "found": "発見済み",
+        "notFound": "未発見",
+        "watchedList": "視聴済み：{titles}",
+        "next": "次へ：{title}",
+        "guestBody": "ログインするとバッジを保持できます。ゲストの場合は進捗のみ表示されます。",
+        "guestAction": "アカウントを作成",
+        "celebrate": {
+            "meta": "バッジ獲得 · +{xp} XP",
+            "continue": "視聴を続ける",
+            "all": "すべてのバッジ",
+            "share": "シェアする"
+        },
+        "howTo": {
+            "caps_shield": "フェーズ1の6作品をすべて観る。",
+            "mjolnir": "Thor の映画4作をすべて観る。",
+            "eye_of_agamotto": "Doctor Strange の映画2作を両方観る。",
+            "web_shooters": "MCU の Spider-Man 映画4作を観る。",
+            "heart_shaped_herb": "Black Panther の映画2作を両方観る。",
+            "pym_particles": "Ant-Man の映画3作をすべて観る。",
+            "ten_rings": "Shang-Chi and the Legend of the Ten Rings を観る。",
+            "darkhold": "この書物が登場する2作品を観る。",
+            "tesseract": "四次元キューブが重要な役割を果たす3作品を観る。",
+            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画2作を観る。",
+            "first_watch": "最初の作品を視聴済みにする。",
+            "watcher_found": "誰かが見ています。タイムラインで目を凝らしてください。",
+            "half_way": "メインストーリー61作品のうち31作品を観る。",
+            "infinity_saga": "Infinity Saga の24作品をすべて観る。",
+            "multiverse": "Earth-616 以外の3つのユニバースの作品を観る。",
+            "lore_master": "20件のおさらいをすべて読む。",
+            "completionist": "メインストーリー61作品をすべて観る。"
+        },
+        "done": {
+            "caps_shield": "フェーズ1の6作品をすべて観ました。",
+            "mjolnir": "Thor の映画4作をすべて観ました。",
+            "eye_of_agamotto": "Doctor Strange の映画2作を両方観ました。",
+            "web_shooters": "MCU の Spider-Man 映画4作を観ました。",
+            "heart_shaped_herb": "Black Panther の映画2作を両方観ました。",
+            "pym_particles": "Ant-Man の映画3作をすべて観ました。",
+            "ten_rings": "Shang-Chi and the Legend of the Ten Rings を観ました。",
+            "darkhold": "この書物が登場する2作品を両方観ました。",
+            "tesseract": "四次元キューブが重要な役割を果たす3作品を観ました。",
+            "infinity_gauntlet": "ガントレットが重要な役割を果たす映画2作を両方観ました。",
+            "first_watch": "最初の作品を視聴済みにしました。",
+            "watcher_found": "見守る者に気づきました。",
+            "half_way": "メインストーリー61作品のうち31作品を観ました。",
+            "infinity_saga": "Infinity Saga の24作品をすべて観ました。",
+            "multiverse": "Earth-616 以外の3つのユニバースの作品を観ました。",
+            "lore_master": "20件のおさらいをすべて読みました。",
+            "completionist": "メインストーリー61作品をすべて観ました。"
+        }
+    },
+    "notificationSettings": {
+        "pageTitle": "通知設定",
+        "title": "通知",
+        "back": "設定に戻る",
+        "loading": "通知設定を読み込み中",
+        "errorTitle": "設定を読み込めませんでした",
+        "errorBody": "接続を確認して、もう一度お試しください。",
+        "retry": "再試行",
+        "saveFailed": "保存できませんでした。もう一度お試しください。",
+        "sections": {
+            "push": "プッシュ通知",
+            "topics": "通知の内容",
+            "quiet": "サイレント"
+        },
+        "push": "この端末への通知",
+        "pushMeta": "スマートフォンの設定からオフにすることもできます",
+        "pushNote": "現在、通知はアプリ内に表示されます。スマートフォンへの配信は今後対応予定です。",
+        "types": {
+            "new_release": {
+                "title": "新作の公開",
+                "meta": "まもなく公開される作品"
+            },
+            "ticket_available": {
+                "title": "チケット発売",
+                "meta": "視聴予定の映画について"
+            },
+            "friend": {
+                "title": "フレンドリクエスト"
+            },
+            "badge_level": {
+                "title": "バッジとレベル"
+            },
+            "plan_reminder": {
+                "title": "視聴プランのリマインダー",
+                "meta": "プランで選んだ曜日に"
+            },
+            "quiz": {
+                "title": "新しいクイズ問題"
+            }
+        },
+        "quiet": "サイレント時間",
+        "quietMeta": "この時間帯は通知しません",
+        "quietRange": "{from}–{until}",
+        "quietNone": "オフ",
+        "quietFrom": "開始",
+        "quietUntil": "終了",
+        "quietSave": "保存",
+        "quietOff": "オフにする"
+    }
+}

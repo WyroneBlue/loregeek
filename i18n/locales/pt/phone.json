@@ -1,0 +1,111 @@
+{
+    "phoneProtection": {
+        "title": "Spoilers no seu celular",
+        "back": "Voltar às configurações",
+        "loading": "Verificando o SpoilerGuard",
+        "status": {
+            "active": {
+                "title": "O SpoilerGuard está ativado",
+                "body": "Posts sobre os títulos abaixo ficam cobertos nos apps que você escolheu no SpoilerGuard.",
+                "action": "Abrir o SpoilerGuard"
+            },
+            "off": {
+                "title": "O SpoilerGuard está desativado",
+                "body": "O serviço de acessibilidade foi desativado, por exemplo depois de uma atualização. Enquanto estiver desativado, nada é bloqueado.",
+                "action": "Ativar no SpoilerGuard"
+            },
+            "revoked": {
+                "title": "O Loregeek está desativado no SpoilerGuard",
+                "body": "Ative o Loregeek em Apps conectados no SpoilerGuard. Até lá, nenhum título novo é adicionado.",
+                "action": "Abrir o SpoilerGuard"
+            }
+        },
+        "install": {
+            "title": "Instale o SpoilerGuard primeiro",
+            "body": "O SpoilerGuard é o nosso app grátis para Android. Ele cobre posts sobre filmes que você ainda não viu em apps como YouTube, Reddit e WhatsApp.",
+            "steps": {
+                "download": "Baixe o SpoilerGuard",
+                "service": "Ative o serviço de acessibilidade (o app explica por quê)",
+                "back": "Volte aqui e escolha os títulos para bloquear"
+            },
+            "download": "Baixar o SpoilerGuard",
+            "notPublic": "Ainda não disponível ao público",
+            "note": "Grátis · Só Android · Sem acesso à internet",
+            "newWindow": "(abre no seu navegador)"
+        },
+        "outdated": {
+            "title": "Atualize o SpoilerGuard",
+            "body": "Esta versão do SpoilerGuard ainda não recebe títulos do Loregeek. Instale a versão mais recente e volte aqui.",
+            "download": "Baixar a versão mais recente"
+        },
+        "sections": {
+            "blocked": "Bloqueados",
+            "paused": "Pausados",
+            "auto": "Automático"
+        },
+        "row": {
+            "blockedUntil": "Totalmente bloqueado · até {date}",
+            "paused": "Pausado até você ativar o serviço",
+            "empty": "Nada bloqueado ainda. Abra um título e toque em Spoilers no seu celular."
+        },
+        "auto": {
+            "releases": "Bloquear novos lançamentos",
+            "releasesMeta": "Todo filme ou série que sai em breve é adicionado automaticamente.",
+            "stopOnWatched": "Parar quando eu marcar algo como assistido"
+        },
+        "settingsRow": {
+            "active": "Ativado",
+            "off": "O SpoilerGuard está desativado",
+            "notInstalled": "Instale o SpoilerGuard primeiro",
+            "outdated": "Atualize o SpoilerGuard",
+            "revoked": "O Loregeek está desativado no SpoilerGuard"
+        },
+        "sheet": {
+            "title": "Bloqueie spoilers no seu celular",
+            "body": "Quem faz isso é o SpoilerGuard, o nosso app grátis para Android. Ele cobre posts com estas palavras em apps como YouTube, Reddit e WhatsApp. Toque em uma palavra para desativá-la.",
+            "keywords": "Palavras que são cobertas",
+            "blocks": "Bloqueia",
+            "blocksValue": "A partir de agora",
+            "stops": "Para",
+            "stopsWatched": "Quando você marcar como assistido",
+            "stopsDate": "No último dia",
+            "until": "No máximo até",
+            "confirm": "Bloquear spoilers",
+            "remove": "Parar de bloquear",
+            "privacy": "Só Android. Nada vai para a internet.",
+            "allOff": "Ative pelo menos uma palavra para bloquear."
+        },
+        "titleRow": {
+            "title": "Spoilers no seu celular",
+            "sub": "Bloqueie este título em apps como YouTube e Reddit",
+            "blocked": "Bloqueado no seu celular",
+            "blockedSub": "Até você marcar como assistido · via SpoilerGuard",
+            "blockedSubUntil": "Até {date} · via SpoilerGuard",
+            "paused": "Pausado no seu celular",
+            "pausedSub": "Ative o serviço no SpoilerGuard",
+            "installSub": "Instale o SpoilerGuard primeiro"
+        },
+        "toast": {
+            "blocked": "{title} agora está bloqueado nos seus outros apps",
+            "unblocked": "{title} não está mais bloqueado"
+        },
+        "onboarding": {
+            "title": "Bloqueie spoilers também em outros apps",
+            "body": "Com o SpoilerGuard, o nosso app grátis para Android, posts sobre filmes que você ainda não viu ficam cobertos no YouTube, Reddit e WhatsApp.",
+            "note": "Só Android"
+        }
+    },
+    "widget": {
+        "next": "Assistir a seguir",
+        "daysOne": "dia para",
+        "daysOther": "dias para",
+        "today": "Hoje",
+        "allDone": "Tudo assistido",
+        "open": "Abrir o Loregeek"
+    },
+    "reminder": {
+        "title": "Hora do seu plano de maratona",
+        "body": "A seguir: {title}",
+        "bodyTarget": "Falta um passo: {title}"
+    }
+}

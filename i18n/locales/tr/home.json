@@ -1,0 +1,49 @@
+{
+    "home": {
+        "pageTitle": "Ana sayfa",
+        "loading": "Ana sayfa yükleniyor",
+        "nextUp": {
+            "label": "Sıradaki",
+            "positionMovie": "Sıradaki · {phase}, film {index}/{total}",
+            "positionTitle": "Sıradaki · {phase}, yapım {index}/{total}",
+            "markWatched": "İzlendi olarak işaretle",
+            "details": "Daha fazla bilgi",
+            "detailsLabel": "{title} hakkında daha fazla bilgi"
+        },
+        "releaseDay": {
+            "label": "Bugün sinemalarda",
+            "tickets": "Bilet al",
+            "continue": "{title} ile devam et"
+        },
+        "done": {
+            "title": "Her şeye yetiştin",
+            "body": "{mode} içindeki her şeyi izledin.",
+            "action": "Zaman çizelgesine git"
+        },
+        "countdown": {
+            "label": "Sinemalarda sıradaki",
+            "daysUntil": "gün kaldı | gün kaldı",
+            "days": "gün | gün",
+            "remaining": "{title} öncesi {n} yapım kaldı | {title} öncesi {n} yapım kaldı",
+            "ready": "{title} için hazırsın",
+            "comingSoon": "Yakında sinemalarda",
+            "dateIn": "{date} · {n} gün sonra | {date} · {n} gün sonra"
+        },
+        "phase": {
+            "summary": "{watched}/{total} izlendi · toplam {all}/{allTotal}",
+            "timeline": "Zaman çizelgesi",
+            "toTimeline": "Zaman çizelgesine git",
+            "posters": "{phase} yapımları"
+        },
+        "progress": {
+            "count": "{watched}/{total} izlendi",
+            "label": "İlerlemen"
+        },
+        "after": "Sonrasında",
+        "guest": {
+            "short": "İlerlemen sadece bu cihazda kayıtlı.",
+            "long": "İlerlemen sadece bu cihazda kayıtlı. Tüm cihazlarında görmek için giriş yap.",
+            "login": "Giriş yap"
+        }
+    }
+}

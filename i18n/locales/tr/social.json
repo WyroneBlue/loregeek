@@ -1,0 +1,132 @@
+{
+    "social": {
+        "notifications": {
+            "pageTitle": "Bildirimler",
+            "title": "Bildirimler",
+            "back": "Ana sayfaya dön",
+            "markAllRead": "Tümünü okundu yap",
+            "loading": "Bildirimler yükleniyor",
+            "emptyTitle": "Her şeye yetiştin",
+            "emptyBody": "Yeni çıkışlar, arkadaşlık istekleri ve rozetler gibi yeni bildirimler burada görünür.",
+            "settings": "Bildirim ayarları",
+            "errorTitle": "Bildirimler yüklenemedi",
+            "errorBody": "Bağlantını kontrol edip tekrar dene.",
+            "retry": "Tekrar dene",
+            "all": "Tüm bildirimler",
+            "unread": "Okunmamış",
+            "viewRequest": "İsteği gör",
+            "bellUnread": "Bildirimler, {n} okunmamış | Bildirimler, {n} okunmamış",
+            "groups": {
+                "today": "Bugün",
+                "week": "Bu hafta",
+                "earlier": "Daha önce"
+            },
+            "time": {
+                "justNow": "Az önce",
+                "minutes": "{n} dk önce | {n} dk önce",
+                "hours": "{n} saat önce | {n} saat önce",
+                "yesterday": "Dün"
+            },
+            "text": {
+                "newReleaseToday": "{title} artık yayında",
+                "newReleaseIn": "{title} {n} gün sonra çıkıyor | {title} {n} gün sonra çıkıyor",
+                "newReleaseUnknown": "Yeni bir yapım çıktı",
+                "tickets": "{title} biletleri satışta",
+                "ticketsUnknown": "Biletler satışta",
+                "badge": "Rozet kazanıldı: {badge} · +{xp} XP",
+                "badgeUnknown": "Rozet kazanıldı · +{xp} XP",
+                "levelUp": "Yeni seviye: {level}",
+                "levelUpNext": "Yeni seviye: {level} · Seviye {next} için {xp} XP",
+                "friendRequest": "{name} arkadaşın olmak istiyor",
+                "friendAccepted": "{name} arkadaşlık isteğini kabul etti",
+                "someone": "Biri",
+                "planReminder": "İzleme planı zamanı: {title} yolunda sıradaki yapım",
+                "planReminderUnknown": "İzleme planı zamanı",
+                "quiz": "Yeni quiz soruları"
+            }
+        },
+        "levelUp": {
+            "toast": "Seviye {level} · Seviye {next} için {xp} XP"
+        },
+        "friends": {
+            "pageTitle": "Arkadaşlar",
+            "title": "Arkadaşlar",
+            "usernameLabel": "Arkadaşının kullanıcı adı",
+            "usernamePlaceholder": "Kullanıcı adı",
+            "usernamePlaceholderLong": "Kullanıcı adıyla arkadaş ekle",
+            "add": "Ekle",
+            "loading": "Arkadaşlar yükleniyor",
+            "errorTitle": "Arkadaşlar yüklenemedi",
+            "errorBody": "Bağlantını kontrol edip tekrar dene.",
+            "retry": "Tekrar dene",
+            "requests": "İstekler · {n}",
+            "yours": "Arkadaşların · {n}",
+            "sent": "Gönderilen · {n}",
+            "wantsToAdd": "Arkadaşın olmak istiyor",
+            "waiting": "Cevap bekleniyor",
+            "accept": "Kabul et",
+            "acceptName": "Kabul et: {name}",
+            "decline": "Reddet",
+            "declineName": "Reddet: {name}",
+            "cancel": "İptal et",
+            "cancelName": "{name} kullanıcısına gönderilen isteği iptal et",
+            "removeName": "{name} kullanıcısını arkadaşlardan çıkar",
+            "removeTitle": "{name} çıkarılsın mı?",
+            "removeBody": "Artık birbirinizin ilerlemesini görmezsiniz. Daha sonra tekrar ekleyebilirsiniz.",
+            "remove": "Çıkar",
+            "keep": "Kalsın",
+            "accepted": "Artık arkadaşsınız",
+            "declined": "İstek reddedildi",
+            "cancelled": "İstek iptal edildi",
+            "removed": "Arkadaş çıkarıldı",
+            "failed": "Olmadı. Tekrar dene.",
+            "progress": "{watched}/{total}",
+            "progressAria": "İlerleme: {name}",
+            "meta": "{levelName} · seviye {level} · {gap}",
+            "ahead": "Senden {n} yapım önde | Senden {n} yapım önde",
+            "behind": "Senden {n} yapım geride | Senden {n} yapım geride",
+            "even": "seninle aynı yerde",
+            "private": "İlerlemesini paylaşmıyor",
+            "unknown": "Bilinmeyen kullanıcı",
+            "emptyTitle": "Henüz arkadaş yok",
+            "emptyBody": "Birini kullanıcı adıyla ekle ya da seninkini paylaş: {username}",
+            "emptyBodyNoName": "Birini kullanıcı adıyla ekle.",
+            "share": "Kullanıcı adımı paylaş",
+            "shareText": "Beni Loregeek'te ekle: {username}",
+            "copied": "Kullanıcı adı kopyalandı",
+            "result": {
+                "empty": "Bir kullanıcı adı gir",
+                "sent": "İstek gönderildi: {username}",
+                "not_found": "{username} adında kimse yok",
+                "self": "Bu senin kendi kullanıcı adın",
+                "exists": "{username} ile zaten arkadaşsın ya da açık bir istek var",
+                "error": "Olmadı. Tekrar dene."
+            }
+        },
+        "ranking": {
+            "pageTitle": "Sıralama",
+            "title": "Sıralama",
+            "scopeLabel": "Sıralamayı göster",
+            "friends": "Arkadaşlar",
+            "global": "Herkes",
+            "loading": "Sıralama yükleniyor",
+            "error": "Sıralama yüklenemedi. Daha sonra tekrar dene.",
+            "you": "Sen",
+            "level": "{levelName} · seviye {level}",
+            "xp": "{xp} XP",
+            "empty": {
+                "friends": "XP'ni karşılaştırmak için arkadaş ekle.",
+                "global": "Herkesin sıralamasında henüz kimse yok."
+            },
+            "note": "'Herkes' listesinde yalnızca Ayarlar → Gizlilik'ten bunu açarsan görünürsün.",
+            "optInTitle": "Bu listede değilsin",
+            "optInBody": "'Herkes' yalnızca bunu seçen kişileri gösterir. Katılmak için 'Beni herkesin sıralamasında göster'i aç.",
+            "optInAction": "Gizlilik ayarlarına git"
+        },
+        "community": {
+            "pageTitle": "Topluluk",
+            "title": "Topluluk",
+            "back": "Profil"
+        }
+    }
+}
