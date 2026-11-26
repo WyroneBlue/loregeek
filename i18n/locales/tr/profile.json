@@ -208,6 +208,7 @@
         "conceptNote": "Bu metin bir taslaktır ve henüz onaylanmadı. Her şey hâlâ değişebilir.",
         "back": "Geri",
         "contactPlaceholder": "[iletişim e-postası]",
+        "controllerPlaceholder": "[veri sorumlusunun adı]",
         "terms": {
             "pageTitle": "Kullanım koşulları",
             "title": "Kullanım koşulları",
@@ -219,11 +220,11 @@
                 },
                 "account": {
                     "title": "Hesabın",
-                    "body": "Loregeek'i hesapsız kullanabilirsin; bu durumda ilerlemen sadece bu cihazda kalır. Hesapla ilerlemen çevrimiçi kaydedilir. Şifreni kimseyle paylaşma ve kimseyi incitmeyen ya da kimsenin kimliğine bürünmeyen bir kullanıcı adı seç."
+                    "body": "Loregeek'i hesapsız kullanabilirsin; bu durumda ilerlemen sadece bu cihazda kalır. Hesapla ilerlemen çevrimiçi kaydedilir. Hesap açmak için 16 yaşında veya daha büyük olman ya da ebeveyninin veya vasinin izni gerekir. Şifreni kimseyle paylaşma ve kimseyi incitmeyen ya da kimsenin kimliğine bürünmeyen bir kullanıcı adı ve görünen ad seç."
                 },
                 "conduct": {
                     "title": "İncelemeler ve davranış",
-                    "body": "İncelemeler görünür olmadan önce kontrol edilir. Saldırgan, ayrımcı veya yasa dışı içerik paylaşma. Bu kurallara uymayan incelemeleri reddedebilir veya kaldırabilir, hesapları engelleyebiliriz."
+                    "body": "İncelemeler önce otomatik olarak, kısmen yapay zekâ ile kontrol edilir ve ancak sonra görünür olur. Saldırgan, ayrımcı veya yasa dışı içerik paylaşma ve spoiler içeren incelemeleri spoiler anahtarıyla işaretle. Bu kurallara uymayan incelemeleri reddedebilir veya kaldırabilir, hesapları engelleyebiliriz. İncelemenin yanlışlıkla reddedildiğini mi düşünüyorsun? {email} adresine e-posta gönder."
                 },
                 "thirdParty": {
                     "title": "Başkalarına ait içerik",
@@ -231,7 +232,7 @@
                 },
                 "availability": {
                     "title": "Erişilebilirlik",
-                    "body": "Elimizden geleni yapıyoruz ama Loregeek'in her zaman çalışacağını, hatasız olacağını veya hep var olacağını garanti edemeyiz. Çıkış tarihleri ve izleme sıraları değişebilir."
+                    "body": "Elimizden geleni yapıyoruz ama Loregeek'in her zaman çalışacağını, hatasız olacağını veya hep var olacağını garanti edemeyiz. Çıkış tarihleri ve izleme sıraları değişebilir, yapay zekâyla hazırlanan özetler de hata içerebilir."
                 },
                 "deletion": {
                     "title": "Hesabını silme",
@@ -250,47 +251,67 @@
         "privacy": {
             "pageTitle": "Gizlilik politikası",
             "title": "Gizlilik",
-            "intro": "Loregeek mümkün olduğunca az veri saklar. Neyi, neden sakladığımız ve senin neler yapabileceğin burada.",
+            "intro": "Loregeek mümkün olduğunca az veri saklar. Neyi, neden sakladığımız, kiminle paylaştığımız ve senin neler yapabileceğin burada.",
             "sections": {
+                "controller": {
+                    "title": "Sorumlu kim",
+                    "body": "Loregeek, {controller} tarafından yürütülen bağımsız bir hayran projesidir; GDPR kapsamında verilerinden o sorumludur. Bize {email} adresinden ulaşabilirsin."
+                },
                 "account": {
                     "title": "Hesapla",
-                    "body": "E-posta adresin, kullanıcı adın, görünen adın, avatar olarak seçtiğin poster ve ayarların (izleme sırası, 'Özetleri gizle' ve gizlilik tercihlerin)."
+                    "body": "E-posta adresin, kullanıcı adın, görünen adın, avatar olarak seçtiğin poster ve ayarların (izleme sırası, 'Özetleri gizle' ve gizlilik tercihlerin). Google veya Apple ile giriş yaparsan, onlardan e-posta adresini ve bazen adını alırız. Giriş yaptığında Supabase, oturumunu korumak için IP adresin ve tarayıcın gibi teknik verileri de kaydeder."
                 },
                 "progress": {
                     "title": "İlerlemen",
-                    "body": "Hangi yapımları izlediğin, sıraya eklediğin veya atladığın, tarihleriyle. Ayrıca puanların ve incelemelerin, quiz cevapların ve skorların, rozetlerin ve XP'n, okuduğun özetler, bulduğun sürprizler, izleme planları, arkadaşlar ve istekler, bildirimler ve bildirim tercihleri."
+                    "body": "Hangi yapımları izlediğin, izlemekte olduğun, sıraya eklediğin veya atladığın, tarihleriyle, ve izleme sırasında nerede olduğun. Ayrıca puanların ve incelemelerin, bildirdiğin incelemeler, quiz cevapların ve skorların, rozetlerin ve XP'n, okuduğun özetler, bulduğun sürprizler, izleme planları ve hatırlatıcılar, arkadaşlar ve istekler, bildirimler ve bildirim tercihleri."
                 },
                 "device": {
                     "title": "Cihazında",
-                    "body": "Hesap olmadan ilerlemeni ve ayarlarını (dil, izleme sırası, 'Özetleri gizle', azaltılmış hareket) sadece tarayıcının veya uygulamanın yerel depolamasında tutarız. Bu veriler cihazından asla çıkmaz. Giriş yaptığında ilerlemeni hesabına taşırız."
+                    "body": "Hesap olmadan ilerlemeni ve ayarlarını (dil, izleme sırası, 'Özetleri gizle', azaltılmış hareket) sadece tarayıcının veya uygulamanın yerel depolamasında tutarız; sunucularımıza gitmezler. Giriş yaptığında ilerlemeni hesabına taşırız. Hesapla uygulama, çevrimdışı da çalışabilmesi için ilerlemenin bir kopyasını cihazda tutar. Çıkış yaptığında bu kopyayı sileriz."
                 },
                 "purpose": {
-                    "title": "Ne için",
-                    "body": "Sadece Loregeek'in çalışması için: ilerlemeni göstermek, spoiler'ları gizlemek, rozetleri ve sıralamaları takip etmek. Reklam göstermeyiz ve veri satmayız."
+                    "title": "Ne için ve hangi dayanakla",
+                    "body": "Verilerini yalnızca Loregeek'in çalışması için kullanırız: ilerlemeni göstermek, spoiler'ları gizlemek, rozetleri, quiz'i ve sıralamaları takip etmek, incelemeleri göstermek ve hatırlatıcı göndermek. Bu, hesabınla kullandığın hizmet için gereklidir (sözleşmenin ifası). İncelemeleri kontrol etmek, sınırları uygulamak ve kötüye kullanımı önlemek, güvenli bir uygulamaya yönelik meşru menfaatimize dayanır. Herkesin sıralaması ve SpoilerGuard gibi özellikler yalnızca sen açarsan çalışır ve onları istediğin zaman kapatabilirsin. Reklam göstermeyiz, analiz aracı veya takip çerezi kullanmayız ve veri satmayız."
                 },
                 "visibility": {
                     "title": "Kim neyi görür",
-                    "body": "E-posta adresin gizlidir. Arkadaşların kullanıcı adını ve avatarını, bunu açarsan da ilerlemeni görür. Herkesin sıralamasında yalnızca bunu kendin açarsan görünürsün. Onaylanan incelemeler görünen adınla herkese açıktır."
+                    "body": "E-posta adresin gizlidir. Kullanıcı adını bilen biri sana arkadaşlık isteği gönderebilir ve o zaman kullanıcı adını, görünen adını ve avatarını görür. Arkadaşların ayrıca seviyeni, XP'ni ve hangi yapımları izlediğini görür; bu varsayılan olarak açıktır ve Ayarlar'dan kapatabilirsin. Herkesin sıralamasında adın, avatarın ve XP'nle yalnızca bunu kendin açarsan görünürsün. Onaylanan incelemeler görünen adın, kullanıcı adın, avatarın ve o yapıma verdiğin puanla herkese açıktır."
+                },
+                "ai": {
+                    "title": "Yapay zekâ",
+                    "body": "Yeni incelemeler Anthropic'in bir yapay zekâ modeli tarafından kontrol edilir. Bunun için yalnızca incelemenin metnini, yapımın adını ve dili göndeririz; adını veya e-posta adresini göndermeyiz. Model bir incelemeyi onaylayabilir, reddedebilir ya da bir insana iletebilir. Bir özet istediğinde, Anthropic'in bir yapay zekâ modeli bunu yapımların özetlerinden yazar; 'Bana özel' seçeneğinde bu yapımlardan hangilerini izlediğini de göndeririz, ama seni tanımlayan hiçbir şeyi göndermeyiz."
                 },
                 "services": {
-                    "title": "Kullandığımız hizmetler",
-                    "body": "Giriş ve depolama için Supabase. Yapım bilgileri ve görseller için TMDB: cihazın bu görselleri doğrudan TMDB'den yükler. Yeni incelemeler görünmeden önce bir yapay zekâ hizmeti (Anthropic) tarafından otomatik olarak kontrol edilir."
+                    "title": "Bizim için çalışan hizmetler",
+                    "body": "Supabase (giriş ve veritabanı), Vercel (uygulamanın ve sunucunun barındırılması) ve Anthropic (incelemeler ve özetler için yapay zekâ) verileri bizim adımıza işler. Vercel, IP adresin gibi teknik verileri görür; sunucumuz bunu yalnızca kısa süreliğine kötüye kullanımı sınırlamak için kullanır. Bu hizmetlerin bazıları Amerika Birleşik Devletleri'ndedir. AB dışına çıkan veriler, Avrupa Komisyonu'nun standart sözleşme maddeleri gibi uygun güvencelerle korunur."
+                },
+                "external": {
+                    "title": "Diğer taraflar",
+                    "body": "Cihazın posterleri ve arka planları doğrudan TMDB'den, fragmanı ise yalnızca oynat'a bastığında YouTube'dan (youtube-nocookie.com, Google'a ait) yükler. Google veya Apple ile giriş bu şirketler üzerinden yapılır. Onlar IP adresini görür ve kendi gizlilik politikalarına tabidir. Takvim ve bilet düğmeleri yalnızca bir bağlantı açar; seninle ilgili hiçbir veri göndermeyiz."
+                },
+                "android": {
+                    "title": "Android'de",
+                    "body": "'Telefonunda spoiler'lar' özelliğini açarsan Loregeek, korumak istediğin yapımları telefonundaki SpoilerGuard uygulamasına gönderir: yapımın adı, karakter adları gibi anahtar kelimeler, çıkış tarihi ve izleyip izlemediğin. Bu, sunucularımız üzerinden değil, doğrudan uygulamadan uygulamaya gider. Widget ve izleme hatırlatıcıları telefonunun kendisinde çalışır; widget yalnızca posteri TMDB'den indirir."
                 },
                 "export": {
                     "title": "Verilerini indirme",
-                    "body": "Ayarlar > Verilerini indir bölümünden Loregeek'in senin hakkında sakladığı her şeyi içeren tek bir dosya (JSON) alırsın."
+                    "body": "Ayarlar > Verilerini indir bölümünden Loregeek'in sunucusunda senin hakkında sakladığı her şeyi içeren tek bir dosya (JSON) alırsın."
                 },
                 "deletion": {
                     "title": "Hesabını silme",
-                    "body": "Ayarlar > Hesabı sil bölümünden hesabını ve ona bağlı tüm verileri silersin. Loregeek'in bu cihazda sakladığı her şey de silinir. Geri alınamaz."
+                    "body": "Ayarlar > Hesabı sil bölümünden hesabını ve incelemelerin dahil ona bağlı tüm verileri silersin. Loregeek'in bu cihazda sakladığı her şey de silinir. Geri alınamaz. SpoilerGuard'a gönderdiklerini o uygulamadan kaldırırsın."
                 },
                 "retention": {
                     "title": "Ne kadar süre",
-                    "body": "Verilerini hesabın var olduğu sürece saklarız. Silindikten sonra hemen yok olur."
+                    "body": "Verilerini hesabın var olduğu sürece saklarız. İncelemeler ve yapay zekâ özetleri için sınırlar nedeniyle ne zaman inceleme yayımladığını veya özet istediğini kaydederiz; bunu da hesabın var olduğu sürece saklarız. Silme işleminden sonra verilerin veritabanımızdan hemen kaldırılır. Supabase yedeklerinde kısa bir süre daha bulunabilirler."
+                },
+                "age": {
+                    "title": "Yaş",
+                    "body": "Loregeek 16 yaş ve üzeri kişiler içindir. Daha küçüksen, yalnızca ebeveyninin veya vasinin izniyle hesap aç."
                 },
                 "contact": {
                     "title": "İletişim ve hakların",
-                    "body": "Verilerini görüntüleyebilir, düzeltebilir veya silebilirsin. Soruların ya da taleplerin mi var? {email} adresine e-posta gönder."
+                    "body": "Verilerini görüntüleyebilir, düzeltebilir veya silebilir, kullanımını kısıtlayabilir veya itiraz edebilir ve verilerini yanında götürebilirsin (bunu indirme ile kendin de yapabilirsin). Soruların ya da taleplerin mi var? {email} adresine e-posta gönder; bir ay içinde yanıt veririz. Verilerinin işlenmesinden memnun değilsen, Hollanda'daki Autoriteit Persoonsgegevens veya kendi ülkendeki veri koruma otoritesi gibi bir kuruma şikâyette bulunabilirsin."
                 }
             }
         }

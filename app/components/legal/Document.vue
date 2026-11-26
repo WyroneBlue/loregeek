@@ -17,7 +17,7 @@
 
         <section v-for="key in sections" :key="key" class="flex flex-col gap-2" :aria-labelledby="`legal-${doc}-${key}`">
             <h2 :id="`legal-${doc}-${key}`" class="text-xl font-semibold text-fg">{{ $t(`legal.${doc}.sections.${key}.title`) }}</h2>
-            <p class="text-base leading-relaxed text-fg-2">{{ $t(`legal.${doc}.sections.${key}.body`, { email: $t('legal.contactPlaceholder') }) }}</p>
+            <p class="text-base leading-relaxed text-fg-2">{{ $t(`legal.${doc}.sections.${key}.body`, { email: $t('legal.contactPlaceholder'), controller: $t('legal.controllerPlaceholder') }) }}</p>
         </section>
         <!-- Hidden extra: the Soul Stone ("Waar je het minst kijkt"). -->
         <EasterEggsInfinityStone code="soul_stone" class="ms-auto" />
@@ -32,7 +32,10 @@ const props = defineProps<{ doc: 'terms' | 'privacy' }>()
 /** Section order per document (keys under legal.<doc>.sections in profile.json). */
 const SECTIONS = {
     terms: ['about', 'account', 'conduct', 'thirdParty', 'availability', 'deletion', 'changes', 'contact'],
-    privacy: ['account', 'progress', 'device', 'purpose', 'visibility', 'services', 'export', 'deletion', 'retention', 'contact'],
+    privacy: [
+        'controller', 'account', 'progress', 'device', 'purpose', 'visibility', 'ai', 'services',
+        'external', 'android', 'export', 'deletion', 'retention', 'age', 'contact',
+    ],
 } as const
 
 const sections = computed(() => SECTIONS[props.doc])

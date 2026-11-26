@@ -208,6 +208,7 @@
         "conceptNote": "Deze tekst is een concept en nog niet goedgekeurd. Er kan nog van alles veranderen.",
         "back": "Terug",
         "contactPlaceholder": "[contact e-mail]",
+        "controllerPlaceholder": "[naam verantwoordelijke]",
         "terms": {
             "pageTitle": "Voorwaarden",
             "title": "Voorwaarden",
@@ -219,11 +220,11 @@
                 },
                 "account": {
                     "title": "Je account",
-                    "body": "Je kunt Loregeek zonder account gebruiken; je voortgang staat dan alleen op dit apparaat. Met een account bewaar je je voortgang online. Houd je wachtwoord geheim en kies een gebruikersnaam die niemand kwetst of nadoet."
+                    "body": "Je kunt Loregeek zonder account gebruiken; je voortgang staat dan alleen op dit apparaat. Met een account bewaar je je voortgang online. Een account maken kan vanaf 16 jaar; ben je jonger, dan alleen met toestemming van je ouder of voogd. Houd je wachtwoord geheim en kies een gebruikersnaam en weergavenaam die niemand kwetst of nadoet."
                 },
                 "conduct": {
                     "title": "Reviews en gedrag",
-                    "body": "Reviews worden gecontroleerd voordat ze zichtbaar zijn. Plaats geen beledigende, discriminerende of onwettige inhoud. We mogen reviews weigeren of verwijderen en accounts blokkeren die zich hier niet aan houden."
+                    "body": "Reviews worden eerst automatisch gecontroleerd, deels door AI, en zijn pas daarna zichtbaar. Plaats geen beledigende, discriminerende of onwettige inhoud en markeer spoilers met de spoilerschakelaar. We mogen reviews weigeren of verwijderen en accounts blokkeren die zich hier niet aan houden. Is je review volgens jou onterecht geweigerd? Mail naar {email}."
                 },
                 "thirdParty": {
                     "title": "Inhoud van anderen",
@@ -231,7 +232,7 @@
                 },
                 "availability": {
                     "title": "Beschikbaarheid",
-                    "body": "We doen ons best, maar kunnen niet beloven dat Loregeek altijd werkt, foutloos is of altijd blijft bestaan. Releasedata en kijkvolgordes kunnen veranderen."
+                    "body": "We doen ons best, maar kunnen niet beloven dat Loregeek altijd werkt, foutloos is of altijd blijft bestaan. Releasedata en kijkvolgordes kunnen veranderen, en recaps die met AI zijn gemaakt kunnen fouten bevatten."
                 },
                 "deletion": {
                     "title": "Account verwijderen",
@@ -250,47 +251,67 @@
         "privacy": {
             "pageTitle": "Privacyverklaring",
             "title": "Privacy",
-            "intro": "Loregeek bewaart zo weinig mogelijk. Hier lees je wat we bewaren, waarom en wat je zelf kunt doen.",
+            "intro": "Loregeek bewaart zo weinig mogelijk. Hier lees je wat we bewaren, waarom, met wie we het delen en wat je zelf kunt doen.",
             "sections": {
+                "controller": {
+                    "title": "Wie is verantwoordelijk",
+                    "body": "Loregeek is een onafhankelijk fanproject van {controller}. Die is volgens de AVG verantwoordelijk voor je gegevens. Je bereikt ons via {email}."
+                },
                 "account": {
                     "title": "Met een account",
-                    "body": "Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, 'Verberg samenvattingen' en je privacykeuzes)."
+                    "body": "Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, 'Verberg samenvattingen' en je privacykeuzes). Log je in met Google of Apple, dan krijgen we van hen je e-mailadres en soms je naam. Bij het inloggen legt Supabase ook technische gegevens vast, zoals je IP-adres en browser, om je sessie te beveiligen."
                 },
                 "progress": {
                     "title": "Je voortgang",
-                    "body": "Welke titels je hebt gezien, in je wachtrij zet of overslaat, met de datum. Daarnaast je cijfers en reviews, quizantwoorden en -scores, badges en XP, gelezen recaps, gevonden extra's, kijkplannen, vrienden en verzoeken, meldingen en meldingsvoorkeuren."
+                    "body": "Welke titels je hebt gezien, aan het kijken bent, in je wachtrij zet of overslaat, met de datum, en waar je nu bent in je kijkvolgorde. Daarnaast je cijfers en reviews, reviews die je meldt, quizantwoorden en -scores, badges en XP, gelezen recaps, gevonden extra's, kijkplannen en herinneringen, vrienden en verzoeken, meldingen en meldingsvoorkeuren."
                 },
                 "device": {
                     "title": "Op je apparaat",
-                    "body": "Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, 'Verberg samenvattingen', minder beweging) alleen in de lokale opslag van je browser of app. Die gegevens verlaten je apparaat niet. Log je in, dan zetten we je voortgang over naar je account."
+                    "body": "Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, 'Verberg samenvattingen', minder beweging) alleen in de lokale opslag van je browser of app; ze gaan niet naar onze servers. Log je in, dan zetten we je voortgang over naar je account. Met een account bewaart de app een kopie van je voortgang op het apparaat, zodat hij ook offline werkt. Bij uitloggen wissen we die kopie."
                 },
                 "purpose": {
-                    "title": "Waarvoor",
-                    "body": "Alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges en ranglijsten bijhouden. We tonen geen advertenties en verkopen geen gegevens."
+                    "title": "Waarvoor en op welke grond",
+                    "body": "We gebruiken je gegevens alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges, quiz en ranglijsten bijhouden, reviews tonen en herinneringen sturen. Dat is nodig voor de dienst die je met je account gebruikt (uitvoering van de overeenkomst). Reviews controleren, limieten bewaken en misbruik tegengaan doen we op grond van ons gerechtvaardigd belang bij een veilige app. Functies zoals de ranglijst voor iedereen en SpoilerGuard staan alleen aan als jij ze aanzet, en je kunt ze altijd weer uitzetten. We tonen geen advertenties, gebruiken geen analytics of tracking-cookies en verkopen geen gegevens."
                 },
                 "visibility": {
                     "title": "Wie wat ziet",
-                    "body": "Je e-mailadres is privé. Vrienden zien je gebruikersnaam en avatar, en je voortgang als je dat aanzet. In de ranglijst voor iedereen sta je alleen als je dat zelf aanzet. Goedgekeurde reviews zijn openbaar, met je weergavenaam."
+                    "body": "Je e-mailadres is privé. Wie je gebruikersnaam kent, kan je een vriendschapsverzoek sturen en ziet dan je gebruikersnaam, weergavenaam en avatar. Vrienden zien daarnaast je level, XP en welke titels je hebt gezien; dat staat standaard aan en kun je in Instellingen uitzetten. In de ranglijst voor iedereen sta je, met je naam, avatar en XP, alleen als je dat zelf aanzet. Goedgekeurde reviews zijn openbaar, met je weergavenaam, gebruikersnaam, avatar en je cijfer voor die titel."
+                },
+                "ai": {
+                    "title": "AI",
+                    "body": "Nieuwe reviews worden gecontroleerd door een AI-model van Anthropic. Daarvoor sturen we alleen de tekst van je review, de titel en de taal, niet je naam of e-mailadres. Het model kan een review goedkeuren, weigeren of doorsturen naar een mens. Vraag je een recap aan, dan schrijft een AI-model van Anthropic die op basis van de samenvattingen van de titels; bij 'Voor mij' sturen we ook mee welke van die titels je al hebt gezien, maar niets waaraan je te herkennen bent."
                 },
                 "services": {
-                    "title": "Diensten die we gebruiken",
-                    "body": "Supabase voor inloggen en opslag. TMDB voor titelinformatie en afbeeldingen: je apparaat laadt die afbeeldingen rechtstreeks bij TMDB. Nieuwe reviews worden automatisch gecontroleerd door een AI-dienst (Anthropic) voordat ze verschijnen."
+                    "title": "Diensten die voor ons werken",
+                    "body": "Supabase (inloggen en database), Vercel (hosting van de app en de server) en Anthropic (AI voor reviews en recaps) verwerken gegevens in onze opdracht. Vercel ziet daarbij technische gegevens zoals je IP-adres; onze server gebruikt dat alleen kort om misbruik te beperken. Sommige van deze diensten zitten in de Verenigde Staten. Voor gegevens die de EU verlaten gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie."
+                },
+                "external": {
+                    "title": "Andere partijen",
+                    "body": "Je apparaat laadt posters en achtergronden rechtstreeks bij TMDB, en een trailer pas bij YouTube (youtube-nocookie.com, van Google) als je op afspelen drukt. Inloggen met Google of Apple loopt via die bedrijven. Zij zien dan je IP-adres en volgen hun eigen privacybeleid. Knoppen voor je agenda of kaartjes openen alleen een link; daarbij sturen we geen gegevens over jou mee."
+                },
+                "android": {
+                    "title": "Op Android",
+                    "body": "Zet je 'Spoilers op je telefoon' aan, dan stuurt Loregeek de titels die je wilt afschermen naar de app SpoilerGuard op je telefoon: de titelnaam, zoekwoorden zoals namen van personages, de releasedatum en of je de titel al hebt gezien. Dat gaat rechtstreeks van app naar app, niet via onze servers. De widget en kijkherinneringen werken op je telefoon zelf; de widget haalt alleen de poster op bij TMDB."
                 },
                 "export": {
                     "title": "Je gegevens downloaden",
-                    "body": "Via Instellingen > Download je gegevens krijg je één bestand (JSON) met alles wat Loregeek van je bewaart."
+                    "body": "Via Instellingen > Download je gegevens krijg je één bestand (JSON) met alles wat Loregeek op de server van je bewaart."
                 },
                 "deletion": {
                     "title": "Account verwijderen",
-                    "body": "Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt."
+                    "body": "Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen, ook je reviews. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt. Wat je naar SpoilerGuard hebt gestuurd, verwijder je in die app."
                 },
                 "retention": {
                     "title": "Hoe lang",
-                    "body": "We bewaren je gegevens zolang je account bestaat. Na verwijderen zijn ze direct weg."
+                    "body": "We bewaren je gegevens zolang je account bestaat. Voor de limieten op reviews en AI-recaps houden we bij wanneer je een review plaatste of een recap aanvroeg; ook dat bewaren we zolang je account bestaat. Na verwijderen zijn je gegevens direct uit onze database weg. Back-ups bij Supabase kunnen ze nog korte tijd bevatten."
+                },
+                "age": {
+                    "title": "Leeftijd",
+                    "body": "Loregeek is bedoeld voor iedereen vanaf 16 jaar. Ben je jonger, maak dan alleen een account met toestemming van je ouder of voogd."
                 },
                 "contact": {
                     "title": "Contact en je rechten",
-                    "body": "Je mag je gegevens inzien, laten verbeteren of laten verwijderen. Vragen of verzoeken? Mail naar {email}."
+                    "body": "Je mag je gegevens inzien, laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken en je gegevens meenemen (dat laatste kan ook zelf met de download). Vragen of verzoeken? Mail naar {email}; we reageren binnen een maand. Ben je niet tevreden, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens of bij de privacytoezichthouder in je eigen land."
                 }
             }
         }

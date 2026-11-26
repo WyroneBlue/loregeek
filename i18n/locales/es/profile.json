@@ -208,6 +208,7 @@
         "conceptNote": "Este texto es un borrador y aún no se ha aprobado. Todavía puede cambiar.",
         "back": "Atrás",
         "contactPlaceholder": "[correo de contacto]",
+        "controllerPlaceholder": "[nombre del responsable]",
         "terms": {
             "pageTitle": "Condiciones",
             "title": "Condiciones",
@@ -219,11 +220,11 @@
                 },
                 "account": {
                     "title": "Tu cuenta",
-                    "body": "Puedes usar Loregeek sin cuenta; tu progreso se queda entonces solo en este dispositivo. Con una cuenta, tu progreso se guarda online. No compartas tu contraseña y elige un nombre de usuario que no ofenda ni suplante a nadie."
+                    "body": "Puedes usar Loregeek sin cuenta; tu progreso se queda entonces solo en este dispositivo. Con una cuenta, tu progreso se guarda online. Para crear una cuenta debes tener 16 años o más, o contar con el permiso de tu madre, padre o tutor. No compartas tu contraseña y elige un nombre de usuario y un nombre visible que no ofendan ni suplanten a nadie."
                 },
                 "conduct": {
                     "title": "Reseñas y conducta",
-                    "body": "Las reseñas se revisan antes de hacerse visibles. No publiques contenido ofensivo, discriminatorio o ilegal. Podemos rechazar o eliminar reseñas y bloquear cuentas que no cumplan estas normas."
+                    "body": "Las reseñas se revisan primero de forma automática, en parte con IA, y solo después se hacen visibles. No publiques contenido ofensivo, discriminatorio o ilegal, y marca los spoilers con el interruptor de spoilers. Podemos rechazar o eliminar reseñas y bloquear cuentas que no cumplan estas normas. ¿Crees que tu reseña se rechazó por error? Escribe a {email}."
                 },
                 "thirdParty": {
                     "title": "Contenido de terceros",
@@ -231,7 +232,7 @@
                 },
                 "availability": {
                     "title": "Disponibilidad",
-                    "body": "Hacemos lo posible, pero no podemos prometer que Loregeek funcione siempre, no tenga errores o exista para siempre. Las fechas de estreno y los órdenes de visionado pueden cambiar."
+                    "body": "Hacemos lo posible, pero no podemos prometer que Loregeek funcione siempre, no tenga errores o exista para siempre. Las fechas de estreno y los órdenes de visionado pueden cambiar, y los repasos hechos con IA pueden contener errores."
                 },
                 "deletion": {
                     "title": "Eliminar tu cuenta",
@@ -250,47 +251,67 @@
         "privacy": {
             "pageTitle": "Política de privacidad",
             "title": "Privacidad",
-            "intro": "Loregeek guarda lo mínimo posible. Aquí tienes qué guardamos, por qué y qué puedes hacer tú.",
+            "intro": "Loregeek guarda lo mínimo posible. Aquí tienes qué guardamos, por qué, con quién lo compartimos y qué puedes hacer tú.",
             "sections": {
+                "controller": {
+                    "title": "Quién es responsable",
+                    "body": "Loregeek es un proyecto de fans independiente de {controller}, responsable de tus datos según el RGPD. Puedes contactarnos en {email}."
+                },
                 "account": {
                     "title": "Con una cuenta",
-                    "body": "Tu correo electrónico, nombre de usuario, nombre visible, el póster que elijas como avatar y tus ajustes (orden de visionado, 'Ocultar resúmenes' y tus opciones de privacidad)."
+                    "body": "Tu correo electrónico, nombre de usuario, nombre visible, el póster que elijas como avatar y tus ajustes (orden de visionado, 'Ocultar resúmenes' y tus opciones de privacidad). Si inicias sesión con Google o Apple, recibimos de ellos tu correo electrónico y a veces tu nombre. Al iniciar sesión, Supabase también registra datos técnicos, como tu dirección IP y tu navegador, para proteger tu sesión."
                 },
                 "progress": {
                     "title": "Tu progreso",
-                    "body": "Qué títulos has visto, tienes en cola u omitiste, con la fecha. También tus valoraciones y reseñas, respuestas y puntuaciones de quiz, insignias y XP, repasos leídos, extras encontrados, planes de visionado, amigos y solicitudes, notificaciones y preferencias de notificaciones."
+                    "body": "Qué títulos has visto, estás viendo, tienes en cola u omitiste, con la fecha, y en qué punto de tu orden de visionado estás. También tus valoraciones y reseñas, las reseñas que denuncias, respuestas y puntuaciones de quiz, insignias y XP, repasos leídos, extras encontrados, planes de visionado y recordatorios, amigos y solicitudes, notificaciones y preferencias de notificaciones."
                 },
                 "device": {
                     "title": "En tu dispositivo",
-                    "body": "Sin cuenta, guardamos tu progreso y tus ajustes (idioma, orden de visionado, 'Ocultar resúmenes', movimiento reducido) solo en el almacenamiento local de tu navegador o de la app. Esos datos nunca salen de tu dispositivo. Al iniciar sesión, trasladamos tu progreso a tu cuenta."
+                    "body": "Sin cuenta, guardamos tu progreso y tus ajustes (idioma, orden de visionado, 'Ocultar resúmenes', movimiento reducido) solo en el almacenamiento local de tu navegador o de la app; no van a nuestros servidores. Al iniciar sesión, trasladamos tu progreso a tu cuenta. Con una cuenta, la app guarda una copia de tu progreso en el dispositivo para que también funcione sin conexión. Al cerrar sesión borramos esa copia."
                 },
                 "purpose": {
-                    "title": "Para qué",
-                    "body": "Solo para que Loregeek funcione: mostrar tu progreso, ocultar spoilers y llevar el registro de insignias y clasificaciones. No mostramos anuncios ni vendemos datos."
+                    "title": "Para qué y con qué base",
+                    "body": "Solo usamos tus datos para que Loregeek funcione: mostrar tu progreso, ocultar spoilers, llevar el registro de insignias, el quiz y las clasificaciones, mostrar reseñas y enviar recordatorios. Es necesario para el servicio que usas con tu cuenta (ejecución de un contrato). Revisar reseñas, controlar los límites y evitar abusos se basa en nuestro interés legítimo en una app segura. Funciones como la clasificación general y SpoilerGuard solo están activas si tú las activas, y puedes desactivarlas cuando quieras. No mostramos anuncios, no usamos analítica ni cookies de seguimiento y no vendemos datos."
                 },
                 "visibility": {
                     "title": "Quién ve qué",
-                    "body": "Tu correo electrónico es privado. Tus amigos ven tu nombre de usuario y tu avatar, y tu progreso si lo activas. Solo apareces en la clasificación general si lo activas tú. Las reseñas aprobadas son públicas, con tu nombre visible."
+                    "body": "Tu correo electrónico es privado. Quien conozca tu nombre de usuario puede enviarte una solicitud de amistad y ve entonces tu nombre de usuario, tu nombre visible y tu avatar. Tus amigos ven además tu nivel, tu XP y qué títulos has visto; esto está activado por defecto y puedes desactivarlo en Ajustes. Solo apareces en la clasificación general, con tu nombre, avatar y XP, si lo activas tú. Las reseñas aprobadas son públicas, con tu nombre visible, nombre de usuario, avatar y tu valoración de ese título."
+                },
+                "ai": {
+                    "title": "IA",
+                    "body": "Las nuevas reseñas las revisa un modelo de IA de Anthropic. Para ello solo enviamos el texto de tu reseña, el título y el idioma, no tu nombre ni tu correo. El modelo puede aprobar una reseña, rechazarla o pasarla a una persona. Si pides un repaso, un modelo de IA de Anthropic lo escribe a partir de los resúmenes de los títulos; con 'Para mí' también enviamos cuáles de esos títulos ya has visto, pero nada que te identifique."
                 },
                 "services": {
-                    "title": "Servicios que usamos",
-                    "body": "Supabase para el inicio de sesión y el almacenamiento. TMDB para la información y las imágenes de los títulos: tu dispositivo carga esas imágenes directamente desde TMDB. Las nuevas reseñas las revisa automáticamente un servicio de IA (Anthropic) antes de que aparezcan."
+                    "title": "Servicios que trabajan para nosotros",
+                    "body": "Supabase (inicio de sesión y base de datos), Vercel (alojamiento de la app y del servidor) y Anthropic (IA para reseñas y repasos) tratan datos por encargo nuestro. Vercel ve datos técnicos como tu dirección IP; nuestro servidor solo la usa brevemente para limitar abusos. Algunos de estos servicios están en Estados Unidos. Los datos que salen de la UE están cubiertos por garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea."
+                },
+                "external": {
+                    "title": "Otras partes",
+                    "body": "Tu dispositivo carga los pósters y fondos directamente desde TMDB, y un tráiler desde YouTube (youtube-nocookie.com, de Google) solo cuando pulsas reproducir. Iniciar sesión con Google o Apple pasa por esas empresas. Ellas ven tu dirección IP y siguen su propia política de privacidad. Los botones de calendario y de entradas solo abren un enlace; no enviamos datos sobre ti."
+                },
+                "android": {
+                    "title": "En Android",
+                    "body": "Si activas 'Spoilers en tu teléfono', Loregeek envía los títulos que quieres proteger a la app SpoilerGuard de tu teléfono: el nombre del título, palabras clave como nombres de personajes, la fecha de estreno y si ya lo has visto. Esto va directamente de app a app, no a través de nuestros servidores. El widget y los recordatorios funcionan en el propio teléfono; el widget solo descarga el póster desde TMDB."
                 },
                 "export": {
                     "title": "Descargar tus datos",
-                    "body": "En Ajustes > Descargar tus datos recibes un archivo (JSON) con todo lo que Loregeek guarda sobre ti."
+                    "body": "En Ajustes > Descargar tus datos recibes un archivo (JSON) con todo lo que Loregeek guarda sobre ti en su servidor."
                 },
                 "deletion": {
                     "title": "Eliminar tu cuenta",
-                    "body": "En Ajustes > Eliminar cuenta borras tu cuenta y todos los datos vinculados a ella. También se borra lo que Loregeek haya guardado en este dispositivo. No se puede deshacer."
+                    "body": "En Ajustes > Eliminar cuenta borras tu cuenta y todos los datos vinculados a ella, también tus reseñas. También se borra lo que Loregeek haya guardado en este dispositivo. No se puede deshacer. Lo que enviaste a SpoilerGuard lo eliminas en esa app."
                 },
                 "retention": {
                     "title": "Cuánto tiempo",
-                    "body": "Guardamos tus datos mientras exista tu cuenta. Tras eliminarla, desaparecen de inmediato."
+                    "body": "Guardamos tus datos mientras exista tu cuenta. Para los límites de reseñas y repasos con IA registramos cuándo publicaste una reseña o pediste un repaso; eso también lo guardamos mientras exista tu cuenta. Tras eliminarla, tus datos desaparecen de inmediato de nuestra base de datos. Las copias de seguridad de Supabase pueden conservarlos durante poco tiempo."
+                },
+                "age": {
+                    "title": "Edad",
+                    "body": "Loregeek está pensado para personas de 16 años o más. Si eres menor, crea una cuenta solo con el permiso de tu madre, padre o tutor."
                 },
                 "contact": {
                     "title": "Contacto y tus derechos",
-                    "body": "Puedes consultar, corregir o eliminar tus datos. ¿Preguntas o solicitudes? Escribe a {email}."
+                    "body": "Puedes consultar, corregir o eliminar tus datos, limitar su uso u oponerte a él, y llevártelos (esto último también puedes hacerlo tú con la descarga). ¿Preguntas o solicitudes? Escribe a {email}; respondemos en el plazo de un mes. Si no estás conforme con cómo tratamos tus datos, puedes presentar una reclamación ante una autoridad de protección de datos, como la neerlandesa Autoriteit Persoonsgegevens o la de tu país."
                 }
             }
         }

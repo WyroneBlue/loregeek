@@ -208,6 +208,7 @@
         "conceptNote": "This text is a draft and has not been approved yet. Anything may still change.",
         "back": "Back",
         "contactPlaceholder": "[contact e-mail]",
+        "controllerPlaceholder": "[name of controller]",
         "terms": {
             "pageTitle": "Terms",
             "title": "Terms",
@@ -219,11 +220,11 @@
                 },
                 "account": {
                     "title": "Your account",
-                    "body": "You can use Loregeek without an account; your progress then stays on this device only. With an account your progress is saved online. Keep your password to yourself and pick a username that does not hurt or impersonate anyone."
+                    "body": "You can use Loregeek without an account; your progress then stays on this device only. With an account your progress is saved online. You need to be 16 or older to create an account, or have permission from a parent or guardian. Keep your password to yourself and pick a username and display name that do not hurt or impersonate anyone."
                 },
                 "conduct": {
                     "title": "Reviews and conduct",
-                    "body": "Reviews are checked before they become visible. Do not post offensive, discriminatory or unlawful content. We may refuse or remove reviews and block accounts that do not follow these rules."
+                    "body": "Reviews are checked automatically first, partly by AI, and only become visible after that. Do not post offensive, discriminatory or unlawful content, and mark spoilers with the spoiler switch. We may refuse or remove reviews and block accounts that do not follow these rules. Think your review was refused by mistake? Email {email}."
                 },
                 "thirdParty": {
                     "title": "Content from others",
@@ -231,7 +232,7 @@
                 },
                 "availability": {
                     "title": "Availability",
-                    "body": "We do our best, but cannot promise that Loregeek always works, is free of errors or will always exist. Release dates and watch orders can change."
+                    "body": "We do our best, but cannot promise that Loregeek always works, is free of errors or will always exist. Release dates and watch orders can change, and recaps made with AI can contain mistakes."
                 },
                 "deletion": {
                     "title": "Deleting your account",
@@ -250,47 +251,67 @@
         "privacy": {
             "pageTitle": "Privacy policy",
             "title": "Privacy",
-            "intro": "Loregeek stores as little as possible. Here is what we store, why, and what you can do yourself.",
+            "intro": "Loregeek stores as little as possible. Here is what we store, why, who we share it with, and what you can do yourself.",
             "sections": {
+                "controller": {
+                    "title": "Who is responsible",
+                    "body": "Loregeek is an independent fan project by {controller}, who is responsible for your data under the GDPR. You can reach us at {email}."
+                },
                 "account": {
                     "title": "With an account",
-                    "body": "Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, 'Hide summaries' and your privacy choices)."
+                    "body": "Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, 'Hide summaries' and your privacy choices). If you sign in with Google or Apple, we receive your email address and sometimes your name from them. When you sign in, Supabase also records technical data such as your IP address and browser to secure your session."
                 },
                 "progress": {
                     "title": "Your progress",
-                    "body": "Which titles you watched, queued or skipped, with the date. Also your ratings and reviews, quiz answers and scores, badges and XP, recaps read, extras found, watch plans, friends and requests, notifications and notification preferences."
+                    "body": "Which titles you watched, are watching, queued or skipped, with the date, and where you are in your watch order. Also your ratings and reviews, reviews you report, quiz answers and scores, badges and XP, recaps read, extras found, watch plans and reminders, friends and requests, notifications and notification preferences."
                 },
                 "device": {
                     "title": "On your device",
-                    "body": "Without an account we keep your progress and settings (language, watch order, 'Hide summaries', reduced motion) only in your browser's or app's local storage. That data never leaves your device. When you sign in, we move your progress into your account."
+                    "body": "Without an account we keep your progress and settings (language, watch order, 'Hide summaries', reduced motion) only in your browser's or app's local storage; they do not go to our servers. When you sign in, we move your progress into your account. With an account the app keeps a copy of your progress on the device so it also works offline. Signing out erases that copy."
                 },
                 "purpose": {
-                    "title": "What for",
-                    "body": "Only to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges and rankings. We show no ads and sell no data."
+                    "title": "What for, and on what basis",
+                    "body": "We only use your data to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges, the quiz and rankings, showing reviews and sending reminders. That is needed for the service you use with your account (performance of a contract). Checking reviews, enforcing limits and preventing abuse rest on our legitimate interest in a safe app. Features such as the ranking for everyone and SpoilerGuard are only on if you turn them on, and you can turn them off at any time. We show no ads, use no analytics or tracking cookies and sell no data."
                 },
                 "visibility": {
                     "title": "Who sees what",
-                    "body": "Your email address is private. Friends see your username and avatar, and your progress if you turn that on. You only appear in the ranking for everyone if you turn that on yourself. Approved reviews are public, with your display name."
+                    "body": "Your email address is private. Anyone who knows your username can send you a friend request and then sees your username, display name and avatar. Friends also see your level, XP and which titles you watched; this is on by default and you can turn it off in Settings. You only appear in the ranking for everyone, with your name, avatar and XP, if you turn that on yourself. Approved reviews are public, with your display name, username, avatar and your rating for that title."
+                },
+                "ai": {
+                    "title": "AI",
+                    "body": "New reviews are checked by an AI model from Anthropic. For that we only send the text of your review, the title and the language, not your name or email address. The model can approve a review, refuse it or pass it on to a person. When you ask for a recap, an AI model from Anthropic writes it from the summaries of the titles involved; with 'For me' we also send which of those titles you already watched, but nothing that identifies you."
                 },
                 "services": {
-                    "title": "Services we use",
-                    "body": "Supabase for sign-in and storage. TMDB for title information and images: your device loads those images directly from TMDB. New reviews are checked automatically by an AI service (Anthropic) before they appear."
+                    "title": "Services that work for us",
+                    "body": "Supabase (sign-in and database), Vercel (hosting of the app and server) and Anthropic (AI for reviews and recaps) process data on our behalf. Vercel sees technical data such as your IP address; our server only uses it briefly to limit abuse. Some of these services are based in the United States. Data that leaves the EU is covered by appropriate safeguards, such as the European Commission's standard contractual clauses."
+                },
+                "external": {
+                    "title": "Other parties",
+                    "body": "Your device loads posters and backdrops directly from TMDB, and a trailer from YouTube (youtube-nocookie.com, owned by Google) only when you press play. Signing in with Google or Apple goes through those companies. They see your IP address and follow their own privacy policies. Calendar and ticket buttons only open a link; we send no data about you with it."
+                },
+                "android": {
+                    "title": "On Android",
+                    "body": "If you turn on 'Spoilers on your phone', Loregeek sends the titles you want to shield to the SpoilerGuard app on your phone: the title name, keywords such as character names, the release date and whether you watched it. This goes straight from app to app, not through our servers. The widget and watch reminders work on your phone itself; the widget only fetches the poster from TMDB."
                 },
                 "export": {
                     "title": "Downloading your data",
-                    "body": "Under Settings > Download your data you get one file (JSON) with everything Loregeek stores about you."
+                    "body": "Under Settings > Download your data you get one file (JSON) with everything Loregeek stores about you on its server."
                 },
                 "deletion": {
                     "title": "Deleting your account",
-                    "body": "Under Settings > Delete account you erase your account and all data linked to it. Whatever Loregeek stored on this device is erased too. It cannot be undone."
+                    "body": "Under Settings > Delete account you erase your account and all data linked to it, including your reviews. Whatever Loregeek stored on this device is erased too. It cannot be undone. Anything you sent to SpoilerGuard you remove in that app."
                 },
                 "retention": {
                     "title": "How long",
-                    "body": "We keep your data as long as your account exists. After deletion it is gone right away."
+                    "body": "We keep your data as long as your account exists. For the limits on reviews and AI recaps we record when you posted a review or asked for a recap; we keep that as long as your account exists too. After deletion your data is gone from our database right away. Backups at Supabase may still contain it for a short time."
+                },
+                "age": {
+                    "title": "Age",
+                    "body": "Loregeek is meant for people aged 16 and over. If you are younger, only create an account with permission from a parent or guardian."
                 },
                 "contact": {
                     "title": "Contact and your rights",
-                    "body": "You may view, correct or delete your data. Questions or requests? Email {email}."
+                    "body": "You may view, correct or delete your data, restrict or object to its use, and take it with you (you can also do that yourself with the download). Questions or requests? Email {email}; we reply within one month. If you are not happy with how we handle your data, you can complain to a data protection authority, such as the Dutch Autoriteit Persoonsgegevens or the one in your country."
                 }
             }
         }

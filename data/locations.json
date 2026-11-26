@@ -24,7 +24,9 @@
       "secret-invasion", "echo", "agatha-all-along", "captain-america-brave-new-world",
       "daredevil-born-again", "thunderbolts", "ironheart",
       "daredevil-netflix", "jessica-jones", "luke-cage", "iron-fist", "the-defenders", "the-punisher",
-      "agents-of-shield", "agent-carter"
+      "agents-of-shield", "agent-carter",
+      "thor-the-dark-world", "the-marvels", "wonder-man", "daredevil-born-again-season-2",
+      "eyes-of-wakanda", "spider-man-brand-new-day"
     ],
     "lat": 0,
     "lng": 0
@@ -252,7 +254,7 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "An abandoned, flooded planet that was once home to an ancient civilization.",
-    "description": "Abandoned planet where Star-Lord found the Orb containing the Power Stone.",
+    "description": "Abandoned planet where Star-Lord found the Orb, with an Infinity Stone hidden inside.",
     "spoiler_after_slug": "guardians-of-the-galaxy",
     "color": "#718096",
     "position_3d": [14, -5, -16],
@@ -288,7 +290,7 @@
     "position_3d": [-18, 4, -14],
     "radius": 0.7,
     "parent_code": null,
-    "title_slugs": ["captain-marvel", "the-marvels", "guardians-of-the-galaxy"]
+    "title_slugs": ["captain-marvel", "the-marvels"]
   },
   {
     "id": "tarnax-iv",
@@ -312,7 +314,7 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A subatomic dimension that can only be reached by shrinking down.",
-    "description": "A subatomic dimension beyond time and space, accessible through Pym Particles. Home to Kang's domain and Chronopolis.",
+    "description": "A subatomic dimension beyond time and space, accessible through Pym Particles. Home to a hidden civilization and the place where Kang the Conqueror was exiled.",
     "spoiler_after_slug": "ant-man-and-the-wasp-quantumania",
     "color": "#63B3ED",
     "position_3d": [5, -10, 5],
@@ -416,7 +418,8 @@
     "parent_code": "earth",
     "title_slugs": [
       "black-panther", "avengers-infinity-war", "avengers-endgame",
-      "the-falcon-and-the-winter-soldier", "black-panther-wakanda-forever"
+      "the-falcon-and-the-winter-soldier", "black-panther-wakanda-forever",
+      "eyes-of-wakanda"
     ],
     "lat": -1.5,
     "lng": 29.5
@@ -454,7 +457,7 @@
     "position_3d": [-20, -6, -5],
     "radius": 0.6,
     "parent_code": null,
-    "title_slugs": ["loki", "loki-season-2"]
+    "title_slugs": ["loki", "loki-season-2", "deadpool-and-wolverine"]
   },
   {
     "id": "citadel-end-of-time",
@@ -503,7 +506,9 @@
       "the-avengers", "captain-america-the-first-avenger", "the-incredible-hulk",
       "spider-man-homecoming", "avengers-infinity-war", "spider-man-no-way-home",
       "hawkeye", "spider-man-far-from-home", "doctor-strange-in-the-multiverse-of-madness",
-      "thunderbolts"
+      "thunderbolts", "doctor-strange", "iron-man-2", "captain-america-civil-war",
+      "avengers-endgame", "the-falcon-and-the-winter-soldier", "daredevil-born-again",
+      "spider-man-brand-new-day"
     ],
     "lat": 40.71,
     "lng": -74.01
@@ -523,7 +528,8 @@
     "parent_code": "earth",
     "title_slugs": [
       "daredevil-netflix", "daredevil-born-again", "jessica-jones",
-      "luke-cage", "iron-fist", "the-defenders", "the-punisher"
+      "luke-cage", "iron-fist", "the-defenders", "the-punisher",
+      "daredevil-born-again-season-2"
     ],
     "lat": 40.76,
     "lng": -73.99
@@ -535,13 +541,13 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "Tony Stark's clifftop mansion overlooking the Pacific Ocean.",
-    "description": "Tony Stark's clifftop mansion overlooking the Pacific Ocean. Destroyed by the Mandarin's attack.",
+    "description": "Tony Stark's clifftop mansion overlooking the Pacific Ocean. Destroyed in an attack claimed by the Mandarin.",
     "spoiler_after_slug": "iron-man-3",
     "color": "#4FD1C5",
     "position_3d": [-4, 1, 3],
     "radius": 0.4,
     "parent_code": "earth",
-    "title_slugs": ["iron-man", "iron-man-3"],
+    "title_slugs": ["iron-man", "iron-man-2", "iron-man-3"],
     "lat": 34.03,
     "lng": -118.78
   },
@@ -552,13 +558,13 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A sprawling West Coast city with its share of heroes.",
-    "description": "West coast hub of MCU activity. Home to She-Hulk's law practice, Ironheart's workshop, and Agent Carter's SSR office.",
-    "spoiler_after_slug": "ironheart",
+    "description": "West Coast hub of MCU activity. Home to She-Hulk's law practice and, decades earlier, the SSR office where Peggy Carter worked.",
+    "spoiler_after_slug": "she-hulk-attorney-at-law",
     "color": "#F6AD55",
     "position_3d": [-4, 0.5, 3.5],
     "radius": 0.45,
     "parent_code": "earth",
-    "title_slugs": ["iron-man-2", "she-hulk-attorney-at-law", "ironheart", "agent-carter"],
+    "title_slugs": ["iron-man-2", "she-hulk-attorney-at-law", "agent-carter", "captain-marvel", "wonder-man"],
     "lat": 34.05,
     "lng": -118.24
   },
@@ -575,7 +581,7 @@
     "position_3d": [-3.5, 1, 2.5],
     "radius": 0.4,
     "parent_code": "earth",
-    "title_slugs": ["ant-man", "ant-man-and-the-wasp"],
+    "title_slugs": ["ant-man", "ant-man-and-the-wasp", "ant-man-and-the-wasp-quantumania"],
     "lat": 37.77,
     "lng": -122.42
   },
@@ -592,7 +598,7 @@
     "position_3d": [-1.5, 1, 4.5],
     "radius": 0.45,
     "parent_code": "earth",
-    "title_slugs": ["captain-america-the-winter-soldier", "captain-america-brave-new-world", "the-falcon-and-the-winter-soldier"],
+    "title_slugs": ["captain-america-the-winter-soldier", "captain-america-brave-new-world", "the-falcon-and-the-winter-soldier", "spider-man-homecoming"],
     "lat": 38.90,
     "lng": -77.04
   },
@@ -609,7 +615,7 @@
     "position_3d": [1, 1.5, 5],
     "radius": 0.4,
     "parent_code": "earth",
-    "title_slugs": ["thor", "moon-knight", "secret-invasion", "eternals"],
+    "title_slugs": ["thor-the-dark-world", "moon-knight", "secret-invasion", "eternals", "captain-america-the-first-avenger", "spider-man-far-from-home"],
     "lat": 51.51,
     "lng": -0.13
   },
@@ -626,7 +632,7 @@
     "position_3d": [2, 1, 5.5],
     "radius": 0.4,
     "parent_code": "earth",
-    "title_slugs": ["avengers-age-of-ultron"],
+    "title_slugs": ["avengers-age-of-ultron", "wandavision"],
     "lat": 43.0,
     "lng": 21.0
   },
@@ -637,7 +643,7 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A city behind a long-running private joke between Natasha Romanoff and Clint Barton.",
-    "description": "The city where Natasha Romanoff and Yelena Belova dismantled the Red Room. A running reference between Natasha and Clint.",
+    "description": "Where Natasha Romanoff and Clint Barton once struck at the head of the Red Room, a running reference between the two. Years later, Natasha reunites with Yelena Belova here.",
     "spoiler_after_slug": "black-widow",
     "color": "#FC8181",
     "position_3d": [2.5, 1, 5.2],
@@ -688,7 +694,7 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A glittering city of casinos and underground fight clubs.",
-    "description": "Where Shang-Chi was drawn back into the world of the Ten Rings through an underground fighting tournament.",
+    "description": "Where Shang-Chi tracks down his sister at her underground fight club, and the Ten Rings catch up with them.",
     "spoiler_after_slug": "shang-chi-and-the-legend-of-the-ten-rings",
     "color": "#F687B3",
     "position_3d": [5, 0.5, 4],
@@ -739,13 +745,13 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "Home of Kamala Khan, a teenager with big dreams.",
-    "description": "Home of Kamala Khan, the youngest Avenger. Where Ms. Marvel first discovered her cosmic powers.",
-    "spoiler_after_slug": "the-marvels",
+    "description": "Home of Kamala Khan and her family, where she learns to use her new powers and becomes the neighborhood's own hero, Ms. Marvel.",
+    "spoiler_after_slug": "ms-marvel",
     "color": "#38B2AC",
     "position_3d": [-1.8, 0.8, 4.1],
     "radius": 0.3,
     "parent_code": "earth",
-    "title_slugs": ["ms-marvel"],
+    "title_slugs": ["ms-marvel", "the-marvels"],
     "lat": 40.72,
     "lng": -74.05
   },
@@ -755,8 +761,8 @@
     "type": "region",
     "realm": null,
     "universe_code": "earth-616",
-    "description_safe": "An Oklahoma city at the heart of the Choctaw Nation.",
-    "description": "Oklahoma city where Maya Lopez reconnected with her Choctaw heritage and confronted the Kingpin's criminal empire.",
+    "description_safe": "A corner of Oklahoma with deep Native American roots.",
+    "description": "In Oklahoma, Maya Lopez reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire.",
     "spoiler_after_slug": "echo",
     "color": "#9F7AEA",
     "position_3d": [-3, 0.5, 4],
@@ -773,13 +779,13 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A Midwestern U.S. state.",
-    "description": "Birthplace of Peter Quill and where Ego first visited Earth. Also home to several Avengers facilities.",
+    "description": "Birthplace of Peter Quill, and where Ego came to Earth and met Quill's mother.",
     "spoiler_after_slug": "guardians-of-the-galaxy-vol-2",
     "color": "#4299E1",
     "position_3d": [-2.5, 0.5, 3.8],
     "radius": 0.3,
     "parent_code": "earth",
-    "title_slugs": ["captain-marvel", "agents-of-shield"],
+    "title_slugs": ["guardians-of-the-galaxy", "guardians-of-the-galaxy-vol-2"],
     "lat": 38.57,
     "lng": -92.17
   },
@@ -796,7 +802,7 @@
     "position_3d": [5.5, 1, 3.5],
     "radius": 0.3,
     "parent_code": "earth",
-    "title_slugs": ["avengers-age-of-ultron", "black-panther"],
+    "title_slugs": ["avengers-age-of-ultron"],
     "lat": 37.57,
     "lng": 126.98
   },
@@ -813,7 +819,7 @@
     "position_3d": [1.5, 1.2, 5.3],
     "radius": 0.3,
     "parent_code": "earth",
-    "title_slugs": ["captain-america-civil-war", "black-panther"],
+    "title_slugs": ["captain-america-civil-war"],
     "lat": 51.34,
     "lng": 12.38
   }

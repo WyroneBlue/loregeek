@@ -12,7 +12,7 @@
     "id": 2,
     "phase": "Phase 1",
     "title_slug": "iron-man",
-    "question": "In welke grot bouwt Tony Stark zijn eerste Iron Man-pak?",
+    "question": "Waar bouwt Tony Stark zijn eerste Iron Man-pak?",
     "options": ["Een Afghaanse grot", "Een bergbunker", "Een ondergrondse basis", "Een verlaten mijn"],
     "correct_index": 0,
     "difficulty": "easy"
@@ -40,7 +40,7 @@
     "phase": "Phase 1",
     "title_slug": "captain-america-the-first-avenger",
     "question": "Wie is de wetenschapper die het Super Soldier Serum creëert?",
-    "options": ["Howard Stark", "Arnim Zola", "Dr. Abraham Erskine", "Dr. Reinstein"],
+    "options": ["Howard Stark", "Arnim Zola", "Dr. Abraham Erskine", "Johann Schmidt"],
     "correct_index": 2,
     "difficulty": "medium"
   },
@@ -147,7 +147,7 @@
     "id": 17,
     "phase": "Phase 3",
     "title_slug": "black-panther",
-    "question": "Hoe heet het fictieve metaal waar Wakanda's technologie op gebaseerd is?",
+    "question": "Op welk metaal is de technologie van Wakanda gebaseerd?",
     "options": ["Titanium", "Vibranium", "Palladium", "Platina"],
     "correct_index": 1,
     "difficulty": "easy"
@@ -183,7 +183,7 @@
     "id": 21,
     "phase": "Phase 3",
     "title_slug": "avengers-endgame",
-    "question": "Wat zijn de laatste woorden van Tony Stark?",
+    "question": "Wat zegt Tony Stark vlak voordat hij in de eindstrijd met zijn vingers knipt?",
     "options": ["I am inevitable", "I love you 3000", "I am Iron Man", "Avengers, assemble"],
     "correct_index": 2,
     "difficulty": "medium"
@@ -237,7 +237,7 @@
     "id": 27,
     "phase": "Phase 5",
     "title_slug": "deadpool-and-wolverine",
-    "question": "Via welke organisatie reist Deadpool naar het MCU?",
+    "question": "Welke organisatie haalt Deadpool weg uit zijn eigen universum?",
     "options": ["S.H.I.E.L.D.", "De X-Men", "De TVA", "De Avengers"],
     "correct_index": 2,
     "difficulty": "easy"
@@ -282,7 +282,7 @@
     "id": 32,
     "phase": "Phase 1",
     "title_slug": "the-avengers",
-    "question": "Wie eet shawarma met de Avengers na de Slag om New York?",
+    "question": "Wie eten er shawarma in de scène na de aftiteling?",
     "options": ["Alleen Tony", "Het hele team", "Tony en Bruce", "Tony, Steve en Thor"],
     "correct_index": 1,
     "difficulty": "hard"
@@ -310,7 +310,7 @@
     "phase": "Phase 5",
     "title_slug": "loki-season-2",
     "question": "Wat wordt Loki aan het einde van seizoen 2?",
-    "options": ["Koning van Asgard", "De god die het multiversum bij elkaar houdt", "De nieuwe He Who Remains", "Een TVA-agent"],
+    "options": ["Koning van Asgard", "De god die het multiversum bij elkaar houdt", "Een gevangene in de Void", "Een TVA-agent"],
     "correct_index": 1,
     "difficulty": "medium"
   }

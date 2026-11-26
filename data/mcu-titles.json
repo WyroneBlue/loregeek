@@ -524,7 +524,7 @@
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 4,
-    "retcon_notes": "Netflix-serie, canon-status onduidelijk maar characters verschijnen in MCU",
+    "retcon_notes": "Netflix-serie; de canon-status binnen de MCU is onduidelijk.",
     "retcon_mention_slugs": [],
     "characters": [
       "Jessica Jones",
@@ -1209,8 +1209,10 @@
     "streaming_platform": "Disney+",
     "canon_level": "extended",
     "mcu_relevance_score": 5,
-    "retcon_notes": "Animatieserie; sommige elementen werden canon via multiverse-connecties",
-    "retcon_mention_slugs": [],
+    "retcon_notes": "Animatieserie over alternatieve werelden; Captain Carter duikt later op in Doctor Strange in the Multiverse of Madness.",
+    "retcon_mention_slugs": [
+      "doctor-strange-in-the-multiverse-of-madness"
+    ],
     "characters": [
       "The Watcher",
       "Captain Carter",
@@ -1443,7 +1445,7 @@
     "streaming_platform": "Disney+",
     "canon_level": "core",
     "mcu_relevance_score": 6,
-    "retcon_notes": "Kamala Khan's krachten oorsprong verschilt van comics (mutant-reveal in post-credits)",
+    "retcon_notes": "Kamala Khans krachten hebben een andere oorsprong dan in de comics; de finale hint dat ze een mutant is.",
     "retcon_mention_slugs": [],
     "characters": [
       "Kamala Khan / Ms. Marvel",
@@ -1915,7 +1917,7 @@
     "streaming_platform": "Disney+",
     "canon_level": "core",
     "mcu_relevance_score": 8,
-    "retcon_notes": "Soft reboot van Netflix Daredevil. Netflix-seizoenen nu officieel MCU-canon.",
+    "retcon_notes": "Vervolg op Daredevil (Netflix); de Netflix-seizoenen tellen nu officieel als MCU-canon.",
     "retcon_mention_slugs": [
       "daredevil-netflix"
     ],
@@ -2203,7 +2205,6 @@
     "characters": [
       "Peter Parker / Spider-Man",
       "Michelle Jones",
-      "Jean Grey",
       "Ned Leeds",
       "Frank Castle / Punisher",
       "Mac Gargan / Scorpion",
