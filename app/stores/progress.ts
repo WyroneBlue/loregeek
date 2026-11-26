@@ -6,8 +6,9 @@
  *   mapped from the slug by the remote, never here). The account's rows are
  *   cached under `loregeek:progress:<userId>` together with changes that could
  *   not be sent yet (offline); those are flushed on reconnect.
- * - Conflict rule between local and remote: watched wins, otherwise the most
- *   recent change (mergeProgressEntries).
+ * - Conflict rule on sync: pending (unsynced) local changes always win, as
+ *   the latest user intent. Watched-wins (mergeProgressEntries) applies only
+ *   to the one-time guest -> account merge.
  * - XP is awarded by DB triggers on `progress`; this store never writes XP.
  * - The guest -> account transfer on login (phase 4) is one call:
  *   mergeGuestIntoAccount().
@@ -171,16 +172,15 @@ export const useProgressStore = defineStore('progress', () => {
         try {
             const rows = await current.fetchAll()
             if (remote !== current) return
-            const remoteEntries: ProgressEntries = {}
-            for (const row of rows) remoteEntries[row.slug] = { status: row.status, at: row.updatedAt }
-            // Local unsynced changes (incl. un-watch) are newer than the server copy.
-            const local: ProgressEntries = {}
-            for (const [slug, entry] of Object.entries(entries.value)) {
-                if (pending.value[slug]) local[slug] = entry
-            }
-            let merged = mergeProgressEntries(remoteEntries, local)
+            let merged: ProgressEntries = {}
+            for (const row of rows) merged[row.slug] = { status: row.status, at: row.updatedAt }
+            // Pending local changes are the latest user intent and always win,
+            // including un-watch (open) over a watched server row; flushPending
+            // then sends them. Watched-wins is only for mergeGuestIntoAccount.
             for (const [slug, change] of Object.entries(pending.value)) {
-                if (change.status === 'open' && merged[slug]?.status !== 'watched') merged = omit(merged, slug)
+                merged = change.status === 'open'
+                    ? omit(merged, slug)
+                    : { ...merged, [slug]: { status: change.status, at: change.at } }
             }
             entries.value = merged
             persist()

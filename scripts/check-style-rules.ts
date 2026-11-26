@@ -38,6 +38,20 @@ export const SCOPED_FILES = [
     'app/components/timeline/HereMarker.vue',
     'app/components/timeline/PhaseHeader.vue',
     'app/components/timeline/TimelineProgress.vue',
+    'app/pages/index.vue',
+    'app/pages/title/[slug].vue',
+    'app/components/home',
+    'app/components/title/RecapSheet.vue',
+    'app/components/title/TrailerSheet.vue',
+    'app/components/title/TicketsSheet.vue',
+    'app/components/title/SeasonTabs.vue',
+    'app/components/title/RetconNote.vue',
+    'app/components/title/TitleFacts.vue',
+    'app/components/title/TitleHero.vue',
+    'app/components/title/TitleActions.vue',
+    'app/components/title/UpcomingPanel.vue',
+    'app/components/title/RelatedTitles.vue',
+    'app/components/title/StreamingLink.vue',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */
@@ -45,11 +59,8 @@ export const LEGACY_FILES = new Set([
     'app/components/ui/BadgeCard.vue', // phase 8
     'app/components/ui/CanonBadge.vue', // phase 2/3
     'app/components/ui/GlassCard.vue', // phase 15
-    'app/components/ui/NewReleaseBanner.vue', // phase 3
     'app/components/ui/PhaseTag.vue', // phase 2
-    'app/components/ui/RetconTag.vue', // phase 3
     'app/components/ui/SettingsPanel.vue', // phase 5
-    'app/components/ui/StatusBadge.vue', // phase 2
     'app/components/layout/AppHeader.vue', // phase 15 (replaced by Tablet/DesktopNav)
     'app/components/layout/MobileNav.vue', // phase 15 (replaced by BottomNav)
     'app/layouts/admin.vue', // phase 14

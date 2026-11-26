@@ -1,84 +1,58 @@
 <template>
-    <div ref="heroEl" class="relative -mt-16 overflow-hidden">
-        <!-- Backdrop -->
-        <div ref="backdropEl" class="absolute inset-0">
-            <img
-                v-if="backdropUrl"
-                :src="backdropUrl"
-                :alt="title"
-                class="w-full h-full object-cover"
-            />
-            <div v-else class="w-full h-full bg-gradient-to-br from-[color-mix(in_srgb,var(--theme-bg),white_8%)] to-[var(--theme-bg)]" />
+    <!-- Title heading. Mobile/tablet (Fg5Ht): full-bleed backdrop with scrim,
+         back button on top, label + hero title + meta at the bottom. Desktop
+         (QXBPz): the backdrop band sits above the columns (page), this block
+         shows the breadcrumb, title and meta. -->
+    <header
+        class="relative -mx-5 flex min-h-[28.75rem] flex-col justify-end px-5 pt-16 pb-2 tablet:-mx-gutter-d tablet:px-gutter-d desktop:mx-0 desktop:min-h-0 desktop:px-0 desktop:pt-2 desktop:pb-0"
+        data-testid="title-hero"
+    >
+        <div class="absolute inset-0 overflow-hidden bg-bg-raised desktop:hidden" aria-hidden="true">
+            <img v-if="backdrop" :src="backdrop" alt="" class="size-full object-cover" decoding="async" @error="hideBrokenImage">
+            <div class="scrim-hero absolute inset-0" />
         </div>
 
-        <!-- Gradient overlays -->
-        <div class="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)] via-[var(--theme-bg)]/60 to-transparent" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[var(--theme-bg)]/80 to-transparent" />
-
-        <!-- Content -->
-        <div class="relative pt-28 pb-8 px-4 sm:px-6 max-w-5xl mx-auto">
-            <div class="flex flex-col sm:flex-row gap-6 items-end sm:items-end">
-                <!-- Poster -->
-                <div ref="posterEl" class="shrink-0 -mb-16 z-10">
-                    <div class="w-36 sm:w-44 rounded-xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
-                        <div class="aspect-[2/3]">
-                            <img
-                                v-if="posterUrl"
-                                :src="posterUrl"
-                                :alt="title"
-                                class="w-full h-full object-cover"
-                            />
-                            <div v-else class="w-full h-full bg-white/5 flex items-center justify-center">
-                                <svg class="w-10 h-10 text-white/10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Title info -->
-                <div ref="infoEl" class="flex-1 pb-2">
-                    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl tracking-wider text-white leading-tight">
-                        {{ title }}
-                    </h1>
-                    <div class="flex flex-wrap items-center gap-3 mt-3 text-sm text-white/40">
-                        <span v-if="year">{{ year }}</span>
-                        <span v-if="runtime" class="flex items-center gap-1">
-                            <span class="w-1 h-1 rounded-full bg-white/20" />
-                            {{ runtime }}
-                        </span>
-                        <span class="flex items-center gap-1">
-                            <span class="w-1 h-1 rounded-full bg-white/20" />
-                            {{ type === 'series' ? 'Serie' : 'Film' }}
-                        </span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 mt-3">
-                        <slot name="tags" />
-                    </div>
-                </div>
-            </div>
+        <div class="absolute start-2 top-[max(0.75rem,env(safe-area-inset-top,0px))] desktop:hidden">
+            <button
+                type="button"
+                class="inline-flex size-11 items-center justify-center rounded-full bg-overlay text-fg transition-colors duration-150 hover:bg-bg-raised"
+                :aria-label="$t('titlePage.back')"
+                data-testid="title-back"
+                @click="$emit('back')"
+            >
+                <ArrowLeft class="size-5 rtl:-scale-x-100" aria-hidden="true" />
+            </button>
         </div>
-    </div>
+
+        <NuxtLink
+            to="/timeline"
+            class="mb-5 hidden min-h-11 items-center gap-1.5 self-start rounded-control-inner text-sm font-medium text-fg-2 hover:text-fg desktop:inline-flex"
+        >
+            <ArrowLeft class="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            {{ $t('titlePage.backToTimeline') }}
+        </NuxtLink>
+
+        <div class="relative flex flex-col gap-2 desktop:gap-2">
+            <p v-if="label" class="flex items-center gap-2 text-meta font-semibold text-accent desktop:hidden" data-testid="title-position">
+                <span class="h-0.5 w-5 shrink-0 bg-accent" aria-hidden="true" />
+                {{ label }}
+            </p>
+            <UiHeroTitle :text="title" class="mt-1 desktop:mt-0" data-testid="title-heading" />
+            <p class="mt-1.5 text-sm text-fg-2 desktop:mt-0 desktop:text-base desktop:text-fg-muted" data-testid="title-meta">{{ meta }}</p>
+        </div>
+    </header>
 </template>
 
 <script setup lang="ts">
+import { ArrowLeft } from 'lucide-vue-next'
+
 defineProps<{
     title: string
-    posterUrl?: string | null
-    backdropUrl?: string | null
-    year?: string
-    runtime?: string
-    type?: string
+    meta: string
+    backdrop?: string | null
+    /** "Fase 1 · film 4 van 6" (mobile only). */
+    label?: string | null
 }>()
 
-const heroEl = ref<HTMLElement | null>(null)
-const backdropEl = ref<HTMLElement | null>(null)
-const posterEl = ref<HTMLElement | null>(null)
-const infoEl = ref<HTMLElement | null>(null)
-
-const { useParallax, useFadeIn } = useScrollAnimation()
-useParallax(backdropEl, 0.2)
-useFadeIn(posterEl, { y: 20, duration: 0.8 })
-useFadeIn(infoEl, { y: 20, delay: 0.1 })
+defineEmits<{ back: [] }>()
 </script>

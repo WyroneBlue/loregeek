@@ -297,7 +297,7 @@
 
                     <!-- Previously On recap -->
                     <button
-                        v-if="selectedTitle && !showRecap"
+                        v-if="selectedTitle"
                         class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium bg-purple-500/10 hover:bg-purple-500/15 text-purple-400/80 border border-purple-500/10 hover:border-purple-500/20 transition-all duration-200 mb-4"
                         @click="showRecap = true"
                     >
@@ -306,13 +306,8 @@
                         </svg>
                         Previously On...
                     </button>
-                    <div v-if="showRecap && selectedTitle" class="mb-4">
-                        <TitlePreviouslyOn
-                            :current-title-id="selectedTitle.id"
-                            :current-title-slug="selectedTitle.slug"
-                            :watched-ids="watchedIds"
-                        />
-                    </div>
+                    <!-- Phase 3: the recap is the shared RecapSheet (this 3D view is reworked in phase 10). -->
+                    <TitleRecapSheet v-if="selectedTitle" v-model:open="showRecap" :slug="selectedTitle.slug" />
 
                     <div class="mt-auto flex flex-col gap-2">
                         <div class="flex items-center gap-2">
@@ -562,14 +557,6 @@ const hoveredTitle = computed(() => {
 const selectedStatus = computed(() => {
     if (!selectedId.value) return null
     return props.progressMap.get(selectedId.value) ?? null
-})
-
-const watchedIds = computed(() => {
-    const ids = new Set<number>()
-    for (const [id, status] of props.progressMap) {
-        if (status === 'watched') ids.add(id)
-    }
-    return ids
 })
 
 const showRecap = ref(false)

@@ -1,6 +1,15 @@
 <template>
     <!-- Desktop only (>= 1200): logo + wordmark, tabs, notifications, search field. -->
-    <header data-nav="desktop" class="sticky top-0 z-30 hidden h-16 border-b border-border bg-bg-raised desktop:block">
+    <!-- On pages with navOverlay (home, ygmiY) the bar floats over the hero
+         and turns solid once the page scrolls. -->
+    <header
+        data-nav="desktop"
+        :data-overlay="overlay ? 'true' : undefined"
+        :class="[
+            'sticky top-0 z-30 hidden h-16 border-b transition-colors duration-150 desktop:block',
+            overlay ? '-mb-16 border-transparent bg-transparent' : 'border-border bg-bg-raised',
+        ]"
+    >
         <div class="mx-auto flex h-full max-w-content items-center gap-6 px-gutter-d">
             <NuxtLink to="/" class="flex min-h-11 items-center gap-2.5 rounded-control-inner" :aria-label="$t('nav.homeLink', { app: appName })">
                 <UiLogo decorative class="h-8 w-auto" />
@@ -32,6 +41,19 @@
 import { Bell } from 'lucide-vue-next'
 
 const { tabs, isActive } = useNavTabs()
+const route = useRoute()
+const scrolled = ref(false)
+const overlay = computed(() => route.meta.navOverlay === true && !scrolled.value)
+
+function onScroll() {
+    scrolled.value = window.scrollY > 8
+}
+
+onMounted(() => {
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 const appName = useRuntimeConfig().public.appName as string
 const query = ref('')
 

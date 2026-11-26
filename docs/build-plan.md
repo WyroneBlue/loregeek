@@ -522,3 +522,9 @@
 ### SMALL
 6. The `correct_index` column grant makes `select('*')` on `quiz_questions` fail for clients: the quiz composable selects explicit columns, covered by a test.
 7. Phase 0 proceeds with content as drafts; do not report the quiz spoiler-term test as green on unapproved distractors without saying so.
+
+### Review decisions after phase 2
+- **Phase 10:** the List/3D toggle returns on /timeline per the approved frames ("Mobile · Tijdlijn 3D · Viewport galaxy", OJBCX/mqcvj "TIJDLIJN | Lijst | 3D"). The 3D timeline is a view of the timeline; Ontdek hosts worlds and earth.
+- **Phase 14:** DB overlay of the catalog together with admin; bundled data stays the offline fallback. Acceptance: an admin edit to a title shows in the app after reload.
+- **Phase 15 (if cheap):** the empty state names the active filter ("Geen series in Fase 1"), as in the frame.
+- **Sync rule:** pending local changes always win on sync (latest user intent); watched-wins applies only to the guest-to-account merge.

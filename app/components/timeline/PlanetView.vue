@@ -318,7 +318,6 @@
 
                             <!-- Previously On recap -->
                             <button
-                                v-if="!showRecap"
                                 class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium bg-purple-500/10 hover:bg-purple-500/15 text-purple-400/80 border border-purple-500/10 hover:border-purple-500/20 transition-all duration-200"
                                 @click="showRecap = true"
                             >
@@ -327,13 +326,8 @@
                                 </svg>
                                 Previously On...
                             </button>
-                            <div v-if="showRecap" class="mb-2">
-                                <TitlePreviouslyOn
-                                    :current-title-id="planetMode.selectedTitle.value.id"
-                                    :current-title-slug="planetMode.selectedTitle.value.slug"
-                                    :watched-ids="watchedIds"
-                                />
-                            </div>
+                            <!-- Phase 3: the recap is the shared RecapSheet (this 3D view is reworked in phase 10). -->
+                            <TitleRecapSheet v-model:open="showRecap" :slug="planetMode.selectedTitle.value.slug" />
 
                             <div class="flex items-center gap-2">
                                 <button
@@ -415,14 +409,6 @@ const focusedIndex = ref(0)
 const showDragHint = ref(true)
 const tooltipPos = ref({ x: 0, y: 0 })
 const prefersReducedMotion = ref(false)
-
-const watchedIds = computed(() => {
-    const ids = new Set<number>()
-    for (const [id, status] of props.progressMap) {
-        if (status === 'watched') ids.add(id)
-    }
-    return ids
-})
 
 const showRecap = ref(false)
 watch(() => planetMode.selectedTitle.value, () => { showRecap.value = false })

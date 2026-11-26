@@ -2,21 +2,28 @@
     <Teleport to="body">
         <dialog
             ref="dialogEl"
+            v-bind="$attrs"
             :aria-labelledby="titleId"
             :aria-describedby="description ? descriptionId : undefined"
-            class="m-auto w-[calc(100%-2rem)] max-w-md bg-transparent p-0 text-fg"
+            :class="['m-auto w-[calc(100%-2rem)] bg-transparent p-0 text-fg', SIZE[size]]"
             @close="handleClose"
             @cancel="handleCancel"
             @click="handleBackdropClick"
         >
-            <div class="flex flex-col gap-4 rounded-card border border-border bg-bg-raised p-6">
+            <div :class="['flex max-h-[calc(100dvh-4rem)] flex-col gap-4 overflow-y-auto border border-border bg-bg-raised', size === 'md' ? 'rounded-card p-6' : 'gap-5 rounded-sheet p-7']">
                 <div class="flex items-start justify-between gap-2">
-                    <h2 :id="titleId" class="type-display text-2xl text-fg">{{ title }}</h2>
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <h2 :id="titleId" :class="['type-display text-fg', size === 'md' ? 'text-2xl' : 'text-[1.8125rem] leading-tight']">{{ title }}</h2>
+                        <p v-if="description && size !== 'md'" :id="descriptionId" class="text-sm text-fg-muted">{{ description }}</p>
+                    </div>
                     <UiIconButton class="-me-3 -mt-2" :label="$t('common.close')" :icon="X" size="md" @click="close" />
                 </div>
-                <p v-if="description" :id="descriptionId" class="text-ui text-fg-2">{{ description }}</p>
+                <p v-if="description && size === 'md'" :id="descriptionId" class="text-ui text-fg-2">{{ description }}</p>
                 <slot />
-                <div v-if="$slots.actions" class="flex flex-wrap justify-end gap-3">
+                <div v-if="$slots.actions || $slots.note" class="flex flex-wrap items-center justify-end gap-3">
+                    <div v-if="$slots.note" class="me-auto min-w-0">
+                        <slot name="note" />
+                    </div>
                     <slot name="actions" :close="close" />
                 </div>
             </div>
@@ -27,11 +34,18 @@
 <script setup lang="ts">
 import { X } from 'lucide-vue-next'
 
-const props = defineProps<{
+// The root is a Teleport, so attributes (data-testid, ...) go on the <dialog>.
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(defineProps<{
     open: boolean
     title: string
     description?: string
-}>()
+    /** md = 448 (confirmations), lg = 480 (lists such as tickets), xl = 560 (recap). */
+    size?: 'md' | 'lg' | 'xl'
+}>(), { description: undefined, size: 'md' })
+
+const SIZE = { md: 'max-w-md', lg: 'max-w-[30rem]', xl: 'max-w-[35rem]' } as const
 
 const emit = defineEmits<{
     'update:open': [value: boolean]

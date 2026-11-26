@@ -1,34 +1,49 @@
 {
     "home": {
-        "tagline": "Keep the canon",
-        "subtitle": "Master every franchise. Track your watch journey, never miss a detail, and keep your canon straight.",
-        "watched": "Watched",
-        "complete": "Complete",
-        "goToTimeline": "Go to Timeline",
-        "myKeep": "My Keep",
-        "startJourney": "Start your journey",
-        "alreadyKeeper": "Already a Keeper?",
-        "chooseFranchise": "Choose Your Franchise",
-        "chooseFranchiseDesc": "Pick a universe to explore. More coming soon.",
-        "mcuTitle": "Marvel (MCU)",
-        "mcuDesc": "{count} titles across the Infinity Saga, Multiverse Saga, and beyond.",
-        "starWarsTitle": "Star Wars",
-        "starWarsDesc": "Films, series, and animated shows in one timeline.",
-        "wizardingTitle": "Wizarding World",
-        "wizardingDesc": "Harry Potter and Fantastic Beasts in chronological order.",
-        "fastFuriousTitle": "Fast & Furious",
-        "fastFuriousDesc": "The complete saga including spinoffs, in story order.",
-        "whyTitle": "Why Loregeek?",
-        "whyDesc": "Everything you need to navigate any franchise.",
-        "featureTimeline": "TIMELINE",
-        "featureTimelineDesc": "Scroll through the full canon in chronological order.",
-        "featureSpoiler": "SPOILER GUARD",
-        "featureSpoilerDesc": "Automatic protection for unwatched content.",
-        "featureKeeper": "KEEPER SCORE",
-        "featureKeeperDesc": "Earn XP, level up, and collect badges as you watch.",
-        "nextUp": "Next Up",
-        "upcomingReleases": "Upcoming Releases",
-        "titlesInMcu": "{count} titles in the MCU",
-        "disclaimer": "Loregeek is not affiliated with Marvel, Disney, or any franchise owner."
+        "pageTitle": "Home",
+        "loading": "Loading home",
+        "nextUp": {
+            "label": "Up next",
+            "positionMovie": "Up next · {phase}, film {index} of {total}",
+            "positionTitle": "Up next · {phase}, title {index} of {total}",
+            "markWatched": "Mark as watched",
+            "details": "More info",
+            "detailsLabel": "More info about {title}"
+        },
+        "releaseDay": {
+            "label": "In cinemas today",
+            "tickets": "Buy tickets",
+            "continue": "Continue with {title}"
+        },
+        "done": {
+            "title": "You're all caught up",
+            "body": "You've watched everything in {mode}.",
+            "action": "To timeline"
+        },
+        "countdown": {
+            "label": "Next in cinemas",
+            "daysUntil": "day until | days until",
+            "days": "day | days",
+            "remaining": "{n} title to go before {title} | {n} titles to go before {title}",
+            "ready": "Ready for {title}",
+            "comingSoon": "Coming soon to cinemas",
+            "dateIn": "{date} · in {n} day | {date} · in {n} days"
+        },
+        "phase": {
+            "summary": "{watched} of {total} watched · {all} of {allTotal} total",
+            "timeline": "Timeline",
+            "toTimeline": "To timeline",
+            "posters": "Titles in {phase}"
+        },
+        "progress": {
+            "count": "{watched} of {total} watched",
+            "label": "Your progress"
+        },
+        "after": "After that",
+        "guest": {
+            "short": "Your progress is only saved on this device.",
+            "long": "Your progress is only saved on this device. Sign in to see it on all your devices.",
+            "login": "Sign in"
+        }
     }
 }

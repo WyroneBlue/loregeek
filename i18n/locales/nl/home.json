@@ -1,34 +1,49 @@
 {
     "home": {
-        "tagline": "Bewaar de canon",
-        "subtitle": "Beheers elke franchise. Volg je kijktraject, mis geen enkel detail en houd je canon op orde.",
-        "watched": "Gezien",
-        "complete": "Voltooid",
-        "goToTimeline": "Naar de tijdlijn",
-        "myKeep": "Mijn Keep",
-        "startJourney": "Begin je reis",
-        "alreadyKeeper": "Al een Keeper?",
-        "chooseFranchise": "Kies je franchise",
-        "chooseFranchiseDesc": "Kies een universum om te verkennen. Meer volgt binnenkort.",
-        "mcuTitle": "Marvel (MCU)",
-        "mcuDesc": "{count} titels uit de Infinity Saga, Multiverse Saga en meer.",
-        "starWarsTitle": "Star Wars",
-        "starWarsDesc": "Films, series en animatie in één tijdlijn.",
-        "wizardingTitle": "Wizarding World",
-        "wizardingDesc": "Harry Potter en Fantastic Beasts in chronologische volgorde.",
-        "fastFuriousTitle": "Fast & Furious",
-        "fastFuriousDesc": "De complete saga inclusief spin-offs, op verhaallijn.",
-        "whyTitle": "Waarom Loregeek?",
-        "whyDesc": "Alles wat je nodig hebt om door elke franchise te navigeren.",
-        "featureTimeline": "TIJDLIJN",
-        "featureTimelineDesc": "Scroll door de volledige canon in chronologische volgorde.",
-        "featureSpoiler": "SPOILERBESCHERMING",
-        "featureSpoilerDesc": "Automatische bescherming voor content die je nog niet hebt gezien.",
-        "featureKeeper": "KEEPER SCORE",
-        "featureKeeperDesc": "Verdien XP, level op en verzamel badges terwijl je kijkt.",
-        "nextUp": "Volgende",
-        "upcomingReleases": "Aankomende releases",
-        "titlesInMcu": "{count} titels in het MCU",
-        "disclaimer": "Loregeek is niet verbonden aan Marvel, Disney of enige franchise-eigenaar."
+        "pageTitle": "Home",
+        "loading": "Home laden",
+        "nextUp": {
+            "label": "Kijk hierna",
+            "positionMovie": "Kijk hierna · {phase}, film {index} van {total}",
+            "positionTitle": "Kijk hierna · {phase}, titel {index} van {total}",
+            "markWatched": "Markeer als gezien",
+            "details": "Meer info",
+            "detailsLabel": "Meer info over {title}"
+        },
+        "releaseDay": {
+            "label": "Vandaag in de bioscoop",
+            "tickets": "Kaartjes kopen",
+            "continue": "Verder met {title}"
+        },
+        "done": {
+            "title": "Je bent helemaal bij",
+            "body": "Je hebt alles in {mode} gezien.",
+            "action": "Naar tijdlijn"
+        },
+        "countdown": {
+            "label": "Volgende in de bioscoop",
+            "daysUntil": "dag tot | dagen tot",
+            "days": "dag | dagen",
+            "remaining": "Nog {n} titel vóór {title} | Nog {n} titels vóór {title}",
+            "ready": "Klaar voor {title}",
+            "comingSoon": "Binnenkort in de bioscoop",
+            "dateIn": "{date} · over {n} dag | {date} · over {n} dagen"
+        },
+        "phase": {
+            "summary": "{watched} van {total} gezien · {all} van {allTotal} totaal",
+            "timeline": "Tijdlijn",
+            "toTimeline": "Naar tijdlijn",
+            "posters": "Titels in {phase}"
+        },
+        "progress": {
+            "count": "{watched} van {total} gezien",
+            "label": "Je voortgang"
+        },
+        "after": "Daarna",
+        "guest": {
+            "short": "Je voortgang staat alleen op dit apparaat.",
+            "long": "Je voortgang staat alleen op dit apparaat. Log in om hem op al je apparaten te zien.",
+            "login": "Inloggen"
+        }
     }
 }

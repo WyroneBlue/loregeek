@@ -1,5 +1,16 @@
+/**
+ * TMDB access. The API key is server-only (runtimeConfig.tmdbApiKey); the
+ * client only ever talks to /api/tmdb/*.
+ */
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3'
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p'
+
+/** Cast names shown on the title page ("Met"). */
+const CAST_LIMIT = 5
+/** Directors shown in the facts ("Regie"). */
+const DIRECTOR_LIMIT = 2
+
+export type TmdbTitleType = 'movie' | 'series'
 
 export function getTmdbApiKey(): string {
     const key = useRuntimeConfig().tmdbApiKey
@@ -7,29 +18,110 @@ export function getTmdbApiKey(): string {
     return key
 }
 
-export async function fetchTmdbTitle(tmdbId: number, type: 'movie' | 'series') {
-    const apiKey = getTmdbApiKey()
-    const mediaType = type === 'series' ? 'tv' : 'movie'
+/** Route params shared by the /api/tmdb/[tmdbId]/* handlers. */
+export function readTmdbParams(event: Parameters<typeof getRouterParam>[0]) {
+    const tmdbId = Number(getRouterParam(event, 'tmdbId'))
+    if (!Number.isInteger(tmdbId) || tmdbId <= 0) {
+        throw createError({ statusCode: 400, message: 'Invalid tmdbId' })
+    }
+    const query = getQuery(event)
+    const type: TmdbTitleType = query.type === 'series' ? 'series' : 'movie'
+    const seasonNumber = Number(query.season)
+    const season = type === 'series' && Number.isInteger(seasonNumber) && seasonNumber > 0 ? seasonNumber : null
+    return { tmdbId, type, season }
+}
 
-    const data = await $fetch<Record<string, any>>(`${TMDB_BASE_URL}/${mediaType}/${tmdbId}`, {
-        query: {
-            api_key: apiKey,
-            language: 'nl-NL',
-            append_to_response: 'credits',
-        },
+function tmdbFetch<T>(path: string, query: Record<string, string> = {}) {
+    return $fetch<T>(`${TMDB_BASE_URL}${path}`, { query: { api_key: getTmdbApiKey(), ...query } })
+}
+
+type Json = Record<string, unknown>
+
+function record(value: unknown): Json {
+    return typeof value === 'object' && value !== null ? value as Json : {}
+}
+
+function list(value: unknown): unknown[] {
+    return Array.isArray(value) ? value : []
+}
+
+export async function fetchTmdbTitle(tmdbId: number, type: TmdbTitleType) {
+    const mediaType = type === 'series' ? 'tv' : 'movie'
+    const data = await tmdbFetch<Json>(`/${mediaType}/${tmdbId}`, {
+        language: 'nl-NL',
+        append_to_response: 'credits',
     })
 
     return {
-        poster_path: data.poster_path,
-        backdrop_path: data.backdrop_path,
-        overview: data.overview,
-        runtime: type === 'movie' ? data.runtime : null,
-        cast: (data.credits?.cast || []).slice(0, 15).map((c: any) => ({
-            name: c.name,
-            character: c.character,
-            profile_path: c.profile_path,
-        })),
+        poster_path: typeof data.poster_path === 'string' ? data.poster_path : null,
+        backdrop_path: typeof data.backdrop_path === 'string' ? data.backdrop_path : null,
+        overview: typeof data.overview === 'string' ? data.overview : null,
+        runtime: type === 'movie' && typeof data.runtime === 'number' ? data.runtime : null,
+        cast: list(record(data.credits).cast).slice(0, 15).map((entry) => {
+            const person = record(entry)
+            return { name: person.name, character: person.character, profile_path: person.profile_path }
+        }),
     }
+}
+
+interface TmdbPerson {
+    name?: unknown
+    job?: unknown
+}
+
+function names(people: unknown, limit: number, job?: string): string[] {
+    if (!Array.isArray(people)) return []
+    const result: string[] = []
+    for (const person of people as TmdbPerson[]) {
+        if (job !== undefined && person?.job !== job) continue
+        if (typeof person?.name !== 'string' || !person.name.trim()) continue
+        if (!result.includes(person.name)) result.push(person.name)
+        if (result.length >= limit) break
+    }
+    return result
+}
+
+export interface TmdbCredits {
+    directors: string[]
+    cast: string[]
+    /** Episodes in the season (series with a season number), else null. */
+    episodeCount: number | null
+}
+
+/**
+ * Director(s) and main cast from TMDB credits (there is no director field in
+ * the data). Series seasons use the season endpoint: directors of its
+ * episodes, the season cast and the episode count; a series without a season
+ * uses its creators.
+ */
+export async function fetchTmdbCredits(tmdbId: number, type: TmdbTitleType, season: number | null): Promise<TmdbCredits> {
+    if (type === 'movie') {
+        const data = await tmdbFetch<Json>(`/movie/${tmdbId}/credits`)
+        return { directors: names(data.crew, DIRECTOR_LIMIT, 'Director'), cast: names(data.cast, CAST_LIMIT), episodeCount: null }
+    }
+    if (season !== null) {
+        const data = await tmdbFetch<Json>(`/tv/${tmdbId}/season/${season}`, { append_to_response: 'credits' })
+        const episodes = list(data.episodes)
+        const crew = episodes.flatMap(episode => list(record(episode).crew))
+        return {
+            directors: names(crew, DIRECTOR_LIMIT, 'Director'),
+            cast: names(record(data.credits).cast, CAST_LIMIT),
+            episodeCount: episodes.length || null,
+        }
+    }
+    const data = await tmdbFetch<Json>(`/tv/${tmdbId}`, { append_to_response: 'credits' })
+    return {
+        directors: names(data.created_by, DIRECTOR_LIMIT),
+        cast: names(record(data.credits).cast, CAST_LIMIT),
+        episodeCount: typeof data.number_of_episodes === 'number' ? data.number_of_episodes : null,
+    }
+}
+
+/** Raw video list (unfiltered); callers apply filterTrailerVideos. */
+export async function fetchTmdbVideos(tmdbId: number, type: TmdbTitleType): Promise<unknown> {
+    const mediaType = type === 'series' ? 'tv' : 'movie'
+    const data = await tmdbFetch<Json>(`/${mediaType}/${tmdbId}/videos`)
+    return data.results
 }
 
 export function posterUrl(path: string | null, size = 'w500'): string | null {

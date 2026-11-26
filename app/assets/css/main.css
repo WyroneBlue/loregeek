@@ -116,6 +116,15 @@
         text-transform: uppercase;
     }
 
+    /* Hero scrims (tokens.css): keep text on backdrops readable. */
+    .scrim-hero {
+        background-image: var(--lg-scrim-hero);
+    }
+
+    .scrim-backdrop {
+        background-image: var(--lg-scrim-backdrop);
+    }
+
     .pb-safe {
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }

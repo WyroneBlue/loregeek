@@ -1,322 +1,429 @@
 <template>
-    <div>
-        <!-- Loading -->
-        <div v-if="loading" class="flex items-center justify-center min-h-[60vh]">
-            <div class="w-6 h-6 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
-        </div>
-
-        <template v-else-if="title">
-            <!-- Hero -->
-            <TitleHero
-                :title="title.title"
-                :poster-url="title.poster_url"
-                :backdrop-url="title.backdrop_url"
-                :year="releaseYear"
-                :runtime="formattedRuntime"
-                :type="title.type"
-            >
-                <template #tags>
-                    <UiPhaseTag v-if="title.phase" :phase="title.phase" show-number />
-                    <UiCanonBadge
-                        v-if="title.canon_level"
-                        :canon-level="title.canon_level"
-                        :relevance-score="title.mcu_relevance_score"
-                        show-relevance
-                    />
-                </template>
-            </TitleHero>
-
-            <!-- Main content -->
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24 space-y-8">
-                <!-- Back link -->
-                <NuxtLink
-                    to="/timeline"
-                    class="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                    </svg>
-                    {{ $t('titlePage.backToTimeline') }}
-                </NuxtLink>
-
-                <!-- New release banner -->
-                <UiNewReleaseBanner
-                    v-if="title.release_status === 'upcoming' || title.release_status === 'announced'"
-                    :status="title.release_status as 'upcoming' | 'announced'"
-                    :release-date="title.release_date"
-                />
-
-                <!-- Actions -->
-                <TitleActions
-                    :status="currentStatus"
-                    @mark-watched="handleMarkWatched"
-                    @mark-skipped="handleMarkSkipped"
-                    @mark-queued="handleMarkQueued"
-                />
-
-                <!-- Rating -->
-                <TitleRating :title-id="title.id" @xp="handleRatingXp" />
-
-                <!-- XP Toast -->
-                <Transition name="float">
-                    <div v-if="showXpToast" class="fixed top-24 right-6 z-50 flex items-center gap-2 px-4 py-2 rounded-xl bg-green-500/20 border border-green-500/30 text-green-400 font-mono text-sm animate-float-up">
-                        +{{ xpAmount }} XP
-                    </div>
-                </Transition>
-
-                <!-- Previously On: personalized recap of the lead-up titles -->
-                <TitlePreviouslyOn
-                    :current-title-id="title.id"
-                    :current-title-slug="title.slug"
-                    :watched-ids="watchedIds"
-                />
-
-                <!-- Retcon info -->
-                <div v-if="retcons.causedBy.length > 0 || retcons.causes.length > 0" class="glass-card p-5 border-l-3 border-l-amber-500/50">
-                    <h3 class="font-display text-lg tracking-wider text-amber-400 mb-3 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z" />
-                        </svg>
-                        {{ $t('titlePage.retconInfo') }}
-                    </h3>
-                    <div v-if="retcons.causedBy.length > 0" class="space-y-2">
-                        <p v-for="r in retcons.causedBy" :key="r.id" class="text-sm text-white/50">
-                            {{ $t('titlePage.retconCausedBy', { source: r.source_title?.title, desc: r.description }) }}
-                        </p>
-                    </div>
-                    <div v-if="retcons.causes.length > 0" class="space-y-2 mt-3">
-                        <p v-for="r in retcons.causes" :key="r.id" class="text-sm text-white/50">
-                            {{ $t('titlePage.retconCauses', { affected: r.affected_title?.title, desc: r.description }) }}
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Synopsis: covered by the spoiler filter (not in the DOM) until watched or revealed. -->
-                <div ref="synopsisEl" class="glass-card p-6">
-                    <h3 class="font-display text-xl tracking-wider text-white mb-3">{{ $t('titlePage.synopsis') }}</h3>
-                    <UiSpoilerCover
-                        :covered="Boolean(title.overview) && isCovered(title.slug)"
-                        :reveal-label="$t('components.spoiler.reveal')"
-                        data-testid="synopsis-cover"
-                        @reveal="reveal(title.slug)"
-                    >
-                        <p class="text-white/50 leading-relaxed" data-testid="synopsis">
-                            {{ title.overview || $t('titlePage.noSynopsis') }}
-                        </p>
-                    </UiSpoilerCover>
-                </div>
-
-                <!-- Cast -->
-                <TitleCastCarousel :tmdb-id="title.tmdb_id" :type="title.type" />
-
-                <!-- Videos (trailers, clips, behind the scenes) -->
-                <div id="videos">
-                    <TitleVideos :tmdb-id="title.tmdb_id" :type="title.type" />
-                </div>
-
-                <!-- Metadata grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div class="glass-card p-4 text-center">
-                        <span class="text-xs text-white/30 uppercase tracking-wider block mb-1">{{ $t('titlePage.position') }}</span>
-                        <span class="font-display text-2xl text-white">{{ title.chronology_index }}</span>
-                    </div>
-                    <div class="glass-card p-4 text-center">
-                        <span class="text-xs text-white/30 uppercase tracking-wider block mb-1">{{ $t('titlePage.phaseLabel') }}</span>
-                        <span class="font-display text-2xl text-white">{{ phaseNumber || '—' }}</span>
-                    </div>
-                    <div class="glass-card p-4 text-center">
-                        <span class="text-xs text-white/30 uppercase tracking-wider block mb-1">{{ $t('titlePage.relevance') }}</span>
-                        <span class="font-display text-2xl text-white">{{ title.mcu_relevance_score || '—' }}<span class="text-sm text-white/30">/10</span></span>
-                    </div>
-                    <div class="glass-card p-4 text-center">
-                        <span class="text-xs text-white/30 uppercase tracking-wider block mb-1">{{ $t('titlePage.statusLabel') }}</span>
-                        <span class="font-display text-2xl" :class="statusColor">{{ statusLabel }}</span>
-                    </div>
-                </div>
-
-                <!-- Streaming -->
-                <TitleStreamingLink
-                    v-if="title.streaming_platform && title.release_status === 'released'"
-                    :platform="title.streaming_platform"
-                    :url="title.streaming_url"
-                />
-
-                <!-- Ticket links (upcoming titles) -->
-                <TitleTicketLinks
-                    v-if="title.release_status === 'upcoming'"
-                />
-
-                <!-- Related titles -->
-                <TitleRelatedTitles :titles="relatedTitles" />
-
-                <!-- Reviews -->
-                <TitleReviews :title-id="title.id" />
-
-                <!-- Retcon notes -->
-                <div v-if="title.retcon_notes" class="text-xs text-white/30 italic">
-                    {{ title.retcon_notes }}
-                </div>
+    <div data-testid="title-page" :data-slug="slug">
+        <!-- Unknown slug: offline -> error with retry (lZU4j), otherwise not found. -->
+        <div v-if="!title" class="mx-auto flex min-h-[70dvh] max-w-content flex-col px-5 tablet:px-gutter-d">
+            <div class="pt-8 desktop:hidden">
+                <UiIconButton :label="$t('titlePage.back')" :icon="ArrowLeft" class="-ms-3 text-fg" @click="goBack" />
             </div>
-        </template>
-
-        <!-- Not found -->
-        <div v-else class="flex flex-col items-center justify-center min-h-[60vh] text-center px-6">
-            <div class="font-display text-4xl text-white mb-2">404</div>
-            <p class="text-white/40 text-sm mb-6">{{ $t('titlePage.notFound') }}</p>
-            <NuxtLink to="/timeline" class="text-sm text-white/50 hover:text-white transition-colors">
-                {{ $t('titlePage.backToTimelineShort') }}
-            </NuxtLink>
+            <div class="flex flex-1 items-center justify-center">
+                <UiEmptyState
+                    v-if="!online"
+                    :icon="WifiOff"
+                    :title="$t('titlePage.error.title')"
+                    :body="$t('titlePage.error.body')"
+                    heading-tag="h1"
+                    data-testid="title-error"
+                >
+                    <template #action>
+                        <UiButton @click="retry">{{ $t('titlePage.error.retry') }}</UiButton>
+                    </template>
+                </UiEmptyState>
+                <UiEmptyState
+                    v-else
+                    :title="$t('titlePage.error.notFoundTitle')"
+                    :body="$t('titlePage.error.notFoundBody')"
+                    heading-tag="h1"
+                    data-testid="title-not-found"
+                >
+                    <template #action>
+                        <UiButton variant="secondary" to="/timeline">{{ $t('titlePage.backToTimeline') }}</UiButton>
+                    </template>
+                </UiEmptyState>
+            </div>
         </div>
+
+        <template v-else>
+            <!-- Desktop backdrop band (QXBPz). -->
+            <div class="relative hidden h-[22.5rem] overflow-hidden bg-bg-raised desktop:block" aria-hidden="true">
+                <img v-if="title.backdrop_url" :src="title.backdrop_url" alt="" class="size-full object-cover" decoding="async" @error="hideBrokenImage">
+                <div class="scrim-backdrop absolute inset-0" />
+            </div>
+
+            <div class="mx-auto max-w-content px-5 pb-9 tablet:px-gutter-d desktop:grid desktop:grid-cols-[minmax(0,1fr)_17.5rem] desktop:justify-between desktop:gap-12 min-[90rem]:grid-cols-[minmax(0,45rem)_21.25rem] desktop:pb-16">
+                <div class="flex min-w-0 flex-col gap-7 desktop:gap-5">
+                    <TitleHero
+                        :title="title.title"
+                        :meta="meta"
+                        :backdrop="title.backdrop_url"
+                        :label="positionLabel"
+                        @back="goBack"
+                    />
+
+                    <!-- Series: one tab per season; each season is a title of its own (u3tm0 / vAH07). -->
+                    <template v-if="title.season_number">
+                        <TitleSeasonTabs v-if="seasons.length > 1" :seasons="seasons" :current="title.slug" />
+                        <div class="-mb-2 flex flex-col gap-1 desktop:mb-0" data-testid="season-info">
+                            <h2 class="text-base font-semibold text-fg">{{ $t('titlePage.season.title', { n: title.season_number, year: title.release_date.slice(0, 4) }) }}</h2>
+                            <p class="text-sm text-fg-muted">{{ seasonMeta }}</p>
+                        </div>
+                    </template>
+
+                    <TitleUpcomingPanel
+                        v-if="isUpcoming"
+                        :short-name="shortName"
+                        :date-label="releaseDateLabel"
+                        :days="daysToRelease"
+                        :readiness="readiness"
+                        :chain="readinessChain"
+                        :queued="status === 'queued'"
+                        @toggle-queue="setStatus(status === 'queued' ? 'open' : 'queued')"
+                    />
+                    <TitleActions
+                        v-else
+                        :status="status"
+                        :watched-on="watchedOn"
+                        :season-number="title.season_number ?? null"
+                        :next="nextTitle"
+                        @set="setStatus"
+                    >
+                        <template v-if="linksInline" #inline>
+                            <span class="hidden h-7 w-px bg-border desktop:block" aria-hidden="true" />
+                            <div class="hidden items-center gap-3 desktop:flex">
+                                <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-ui font-semibold text-accent hover:text-accent-hover" data-testid="open-trailer" @click="trailerOpen = true">
+                                    <Play class="size-4.5 shrink-0" aria-hidden="true" />
+                                    {{ $t('titlePage.links.trailer') }}
+                                </button>
+                                <TitleStreamingLink v-if="title.streaming_platform" :platform="title.streaming_platform" />
+                            </div>
+                        </template>
+                    </TitleActions>
+
+                    <TitleRetconNote v-if="retconVisible && title.retcon_notes" :note="title.retcon_notes" />
+
+                    <!-- Trailer, watch, tickets, calendar (inline with the buttons on desktop for open titles). -->
+                    <nav :class="['-my-2 flex flex-wrap items-center gap-x-6', linksInline && 'desktop:hidden']" :aria-label="$t('titlePage.links.label')">
+                        <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-ui font-semibold text-accent hover:text-accent-hover" data-testid="open-trailer" @click="trailerOpen = true">
+                            <Play class="size-4.5 shrink-0" aria-hidden="true" />
+                            {{ $t('titlePage.links.trailer') }}
+                        </button>
+                        <TitleStreamingLink v-if="!isUpcoming && title.streaming_platform" :platform="title.streaming_platform" />
+                        <button v-if="isUpcoming && title.type === 'movie'" type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-ui font-semibold text-accent hover:text-accent-hover" data-testid="open-tickets" @click="ticketsOpen = true">
+                            <Ticket class="size-4.5 shrink-0" aria-hidden="true" />
+                            {{ $t('titlePage.links.tickets') }}
+                        </button>
+                        <a
+                            v-if="isUpcoming"
+                            :href="calendarUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-ui font-semibold text-accent hover:text-accent-hover"
+                        >
+                            <CalendarPlus class="size-4.5 shrink-0" aria-hidden="true" />
+                            {{ $t('titlePage.links.calendar') }}
+                            <span class="sr-only">{{ $t('titlePage.links.newWindow') }}</span>
+                        </a>
+                    </nav>
+
+                    <!-- "Wat vooraf ging" (not shown once the title is watched). -->
+                    <button
+                        v-if="status !== 'watched'"
+                        type="button"
+                        class="flex min-h-11 items-center gap-3.5 rounded-card bg-surface py-3.5 ps-4 pe-3 text-start transition-colors duration-150 hover:bg-surface-hover desktop:py-4 desktop:ps-4.5 desktop:pe-4"
+                        data-testid="open-recap"
+                        @click="recapOpen = true"
+                    >
+                        <History class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
+                        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <span class="text-ui font-semibold text-fg desktop:text-base">{{ $t('titlePage.recapRow.title') }}</span>
+                            <span class="text-meta text-fg-muted desktop:text-sm">{{ recapSub }}</span>
+                        </span>
+                        <ChevronRight class="size-5 shrink-0 text-fg-muted rtl:-scale-x-100" aria-hidden="true" />
+                    </button>
+
+                    <section class="flex flex-col gap-3" aria-labelledby="synopsis-heading">
+                        <h2 id="synopsis-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('titlePage.synopsis.heading') }}</h2>
+                        <p v-if="!title.overview" class="text-ui text-fg-muted desktop:text-base">
+                            {{ isUpcoming ? $t('titlePage.synopsis.upcoming') : $t('titlePage.synopsis.none') }}
+                        </p>
+                        <UiSpoilerCover
+                            v-else
+                            :covered="isCovered(title.slug)"
+                            :body="coverBody"
+                            data-testid="synopsis-cover"
+                            @reveal="reveal(title.slug)"
+                        >
+                            <div class="flex flex-col items-start gap-2">
+                                <p class="text-ui text-fg-2 desktop:text-base" data-testid="synopsis">{{ title.overview }}</p>
+                                <button
+                                    v-if="isRevealed(title.slug)"
+                                    type="button"
+                                    class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-sm font-semibold text-accent hover:text-accent-hover"
+                                    @click="conceal(title.slug)"
+                                >
+                                    <EyeOff class="size-4 shrink-0" aria-hidden="true" />
+                                    {{ $t('titlePage.synopsis.hide') }}
+                                </button>
+                            </div>
+                        </UiSpoilerCover>
+                    </section>
+
+                    <section v-if="credits?.cast.length" class="flex flex-col gap-2 desktop:order-last" aria-labelledby="cast-heading" data-testid="title-cast">
+                        <h2 id="cast-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('titlePage.cast.heading') }}</h2>
+                        <p class="text-ui text-fg-2 desktop:text-base">{{ credits.cast.join(', ') }}</p>
+                    </section>
+
+                    <TitleRelatedTitles :titles="related" />
+
+                    <TitleFacts class="desktop:hidden" :facts="facts" />
+                </div>
+
+                <aside class="hidden flex-col gap-6 pt-2 desktop:flex" :aria-label="$t('titlePage.facts.label')">
+                    <div class="w-55">
+                        <UiPoster :src="title.poster_url" :alt="title.title" size="fill" eager />
+                    </div>
+                    <TitleFacts :facts="facts" />
+                </aside>
+            </div>
+
+            <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" />
+            <TitleTrailerSheet
+                v-model:open="trailerOpen"
+                :title="title.title"
+                :tmdb-id="title.tmdb_id"
+                :type="title.type"
+                :backdrop="title.backdrop_url"
+                :fallback-url="title.trailer_url"
+            />
+            <TitleTicketsSheet v-if="isUpcoming" v-model:open="ticketsOpen" :title="title.title" :release-date="title.release_date" />
+        </template>
     </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false, layoutWidth: 'full' })
+import { ArrowLeft, CalendarPlus, ChevronRight, CircleCheck, EyeOff, History, Play, Ticket, WifiOff } from 'lucide-vue-next'
+import {
+    buildPrerequisiteIndex,
+    daysUntil,
+    isInMode,
+    isRetconVisible,
+    parseIsoDate,
+    phasePosition,
+    prerequisiteChain,
+    readinessCount,
+    relatedTitles,
+    selectHereSlug,
+    shortTitle,
+    sortTitles,
+} from '#shared/catalog'
+import type { AnyTitle, PhaseLabel } from '#shared/schemas'
+import type { TitleCredits } from '~/composables/useTMDB'
+import { contextSummaries, multiverseTitles } from '~/data/catalog'
 
-import type { Database } from '~/types/supabase'
+definePageMeta({ layoutWidth: 'full' })
 
-type Title = Database['public']['Tables']['titles']['Row']
+const prerequisiteIndex = buildPrerequisiteIndex(contextSummaries)
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
-const slug = computed(() => route.params.slug as string)
+const router = useRouter()
+const catalog = useCatalogStore()
+const settings = useSettingsStore()
+const progress = useProgressStore()
+const toast = useToast()
+const { online } = useOnlineStatus()
+const { formatRuntime, formatDate } = useFormat()
+const { isCovered, reveal, conceal, isRevealed } = useSpoilerFilter()
+const { fetchCredits } = useTMDB()
 
-const { getTitleBySlug, getRetconsForTitle, getRelatedTitles } = useTitles()
-const { getProgressForUser } = useProgress()
-const progressStore = useProgressStore()
-const { isCovered, reveal } = useSpoilerFilter()
-const user = useSupabaseUser()
+const slug = computed(() => String(route.params.slug ?? ''))
+const title = computed<AnyTitle | undefined>(() => catalog.title(slug.value) ?? multiverseTitles.find(entry => entry.slug === slug.value))
 
-const loading = ref(true)
-const title = ref<Title | null>(null)
-// Local-first status (guest and account) from the progress store, keyed by slug.
-const currentStatus = computed(() => {
-    if (!title.value) return null
-    const status = progressStore.statusOf(title.value.slug)
-    return status === 'open' ? null : status
-})
-const retcons = ref<{ causedBy: any[]; causes: any[] }>({ causedBy: [], causes: [] })
-const relatedTitles = ref<any[]>([])
-const showXpToast = ref(false)
-const xpAmount = ref(0)
-const skippedIds = ref<Set<number>>(new Set())
-const watchedIds = ref<Set<number>>(new Set())
+useHead({ title: () => title.value?.title ?? t('titlePage.error.notFoundTitle') })
 
-const releaseYear = computed(() => {
-    if (!title.value?.release_date) return ''
-    return new Date(title.value.release_date).getFullYear().toString()
+const recapOpen = ref(false)
+const trailerOpen = ref(false)
+const ticketsOpen = ref(false)
+
+watch(slug, () => {
+    recapOpen.value = false
+    trailerOpen.value = false
+    ticketsOpen.value = false
 })
 
-const { formatRuntime } = useFormat()
-const formattedRuntime = computed(() => formatRuntime(title.value?.runtime_minutes))
+const status = computed(() => progress.statusOf(slug.value))
+const isUpcoming = computed(() => title.value?.release_status !== 'released')
+/** Trailer and watch links sit next to the buttons on desktop while the title is still open. */
+const linksInline = computed(() => !isUpcoming.value && status.value !== 'watched')
 
-const phaseNumber = computed(() => {
-    const match = title.value?.phase?.match(/\d+/)
-    return match ? match[0] : null
+/** The active mode in release order; titles outside the mode fall back to "Alles". */
+const ordered = computed(() => {
+    const inMode = catalog.forMode(settings.mode)
+    const source = inMode.some(entry => entry.slug === slug.value) ? inMode : catalog.titles
+    return sortTitles(source, 'release')
 })
 
-const statusLabel = computed(() => {
-    const labels: Record<string, string> = {
-        queued: t('titlePage.statusQueued'),
-        watching: t('titlePage.statusWatching'),
-        watched: t('titlePage.statusWatched'),
-        skipped: t('titlePage.statusSkipped'),
+const watchedSet = computed(() => {
+    const set = new Set<string>()
+    for (const [key, value] of progress.statusMap) if (value === 'watched') set.add(key)
+    return set
+})
+
+const phaseName = (phase: PhaseLabel | null) => (phase ? t(phaseLabelKey(phase)) : '')
+
+const meta = computed(() => {
+    const entry = title.value
+    if (!entry) return ''
+    const type = t(typeLabelKey(entry.type))
+    if (entry.series_key) {
+        return [type, t('titlePage.seasons', seasons.value.length), entry.streaming_platform].filter(Boolean).join(' · ')
     }
-    return currentStatus.value ? labels[currentStatus.value] : '—'
+    if (isUpcoming.value) return [type, phaseName(entry.phase)].filter(Boolean).join(' · ')
+    return [entry.release_date.slice(0, 4), formatRuntime(entry.runtime_minutes), type, phaseName(entry.phase)].filter(Boolean).join(' · ')
 })
 
-const statusColor = computed(() => {
-    const colors: Record<string, string> = {
-        queued: 'text-gray-400',
-        watching: 'text-blue-400',
-        watched: 'text-green-400',
-        skipped: 'text-orange-400',
-    }
-    return currentStatus.value ? colors[currentStatus.value] : 'text-white/30'
+const positionLabel = computed(() => {
+    if (!title.value || isUpcoming.value || status.value === 'watched') return null
+    const position = phasePosition(title.value.slug, ordered.value)
+    if (!position) return null
+    return t(position.allMovies ? 'titlePage.position.movie' : 'titlePage.position.title', {
+        phase: phaseName(position.phase),
+        index: position.index,
+        total: position.total,
+    })
 })
 
-const synopsisEl = ref<HTMLElement | null>(null)
-const { useFadeIn } = useScrollAnimation()
-useFadeIn(synopsisEl, { y: 20 })
+const seasons = computed(() => {
+    const key = title.value?.series_key
+    if (!key) return []
+    return catalog.titles
+        .filter(entry => entry.series_key === key && entry.season_number)
+        .map(entry => ({ slug: entry.slug, season_number: entry.season_number as number }))
+        .sort((a, b) => a.season_number - b.season_number)
+})
 
-async function loadTitle() {
-    loading.value = true
-    try {
-        title.value = await getTitleBySlug(slug.value)
+const credits = ref<TitleCredits | null>(null)
+watch(title, async (entry) => {
+    credits.value = null
+    if (!entry) return
+    const current = entry.slug
+    const result = await fetchCredits({ tmdb_id: entry.tmdb_id, type: entry.type, season_number: entry.season_number })
+    if (title.value?.slug === current) credits.value = result
+}, { immediate: true })
 
-        if (user.value && title.value) {
-            try {
-                const progress = await getProgressForUser()
-                skippedIds.value = new Set(
-                    progress.filter(p => p.status === 'skipped').map(p => p.title_id)
-                )
-                watchedIds.value = new Set(
-                    progress.filter(p => p.status === 'watched').map(p => p.title_id)
-                )
-            } catch { /* no auth */ }
-        }
+const seasonMeta = computed(() => {
+    const entry = title.value
+    if (!entry) return ''
+    const parts: string[] = []
+    if (credits.value?.episodeCount) parts.push(t('titlePage.season.episodes', credits.value.episodeCount))
+    if (entry.runtime_minutes) parts.push(t('titlePage.season.hours', { h: Math.round(entry.runtime_minutes / 60) }))
+    if (entry.phase) parts.push(phaseName(entry.phase))
+    return parts.join(' · ')
+})
 
-        if (title.value) {
-            try {
-                retcons.value = await getRetconsForTitle(title.value.id)
-            } catch { /* retcons unavailable */ }
+const watchedOn = computed(() => {
+    const at = progress.entries[slug.value]?.at
+    return at ? formatDate(at, { day: 'numeric', month: 'long' }) : null
+})
 
-            try {
-                relatedTitles.value = await getRelatedTitles(title.value)
-            } catch { /* related unavailable */ }
-        }
-    } catch (e) {
-        console.error('Failed to load title:', e)
-        title.value = null
-    } finally {
-        loading.value = false
+const nextTitle = computed(() => {
+    const next = selectHereSlug(ordered.value, progress.watchStatusOf, slug.value)
+    const entry = next ? catalog.title(next) : undefined
+    return entry ? { slug: entry.slug, title: entry.title } : null
+})
+
+const retconVisible = computed(() => (title.value ? isRetconVisible(title.value, watchedSet.value) : false))
+const related = computed(() => (title.value ? relatedTitles(title.value, catalog.titles) : []))
+
+/** Released titles before this one that are neither watched nor skipped (spoiler cover copy). */
+const earlierOpen = computed(() => {
+    const index = ordered.value.findIndex(entry => entry.slug === slug.value)
+    if (index <= 0) return 0
+    return ordered.value.slice(0, index).filter((entry) => {
+        if (entry.release_status !== 'released') return false
+        const value = progress.watchStatusOf(entry.slug)
+        return value !== 'watched' && value !== 'skipped'
+    }).length
+})
+
+const coverBody = computed(() => (earlierOpen.value > 0
+    ? t('titlePage.synopsis.coverEarlier', earlierOpen.value)
+    : t('titlePage.synopsis.coverTitle', { title: title.value?.title ?? '' })))
+
+// Recap row: the default level's titles and reading time.
+const { defaultItems, defaultLevel, minutesFor } = useRecap(slug)
+const recapSub = computed(() => {
+    const shown = defaultItems.value.filter(item => item.summary)
+    if (shown.length === 0) return t(`recap.emptyTitle.${defaultLevel.value}`)
+    const names = shown.map(item => item.title?.title ?? item.slug)
+    const list = new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(names)
+    return t('titlePage.recapRow.sub', { min: minutesFor(shown), titles: list })
+})
+
+// Upcoming titles.
+const shortName = computed(() => shortTitle(title.value?.title ?? ''))
+const daysToRelease = computed(() => (title.value ? Math.max(0, daysUntil(title.value.release_date, new Date())) : 0))
+const releaseDateLabel = computed(() => (title.value ? formatDate(parseIsoDate(title.value.release_date), { day: 'numeric', month: 'long' }) : ''))
+const readiness = computed(() => readinessCount(slug.value, prerequisiteIndex, watchedSet.value))
+const readinessChain = computed(() => {
+    const order = new Map(sortTitles(catalog.titles, 'release').map((entry, index) => [entry.slug, index]))
+    return prerequisiteChain(slug.value, prerequisiteIndex, { order }).flatMap((key) => {
+        const entry = catalog.title(key)
+        if (!entry) return []
+        return [{
+            slug: entry.slug,
+            title: entry.title,
+            meta: [entry.release_date.slice(0, 4), t(typeLabelKey(entry.type))].join(' · '),
+            poster: entry.poster_url,
+            status: progress.statusOf(entry.slug),
+        }]
+    })
+})
+const calendarUrl = computed(() => (title.value ? googleCalendarUrl(title.value.title, title.value.release_date) : ''))
+
+const facts = computed(() => {
+    const entry = title.value
+    if (!entry) return []
+    const result: Array<{ key: string, label: string, value: string, desktopOnly?: boolean }> = []
+    const directors = credits.value?.directors ?? []
+    if (directors.length > 0) {
+        const value = directors.length === 2 ? t('titlePage.facts.and', { a: directors[0], b: directors[1] }) : directors[0]!
+        result.push({ key: 'director', label: t('titlePage.facts.director'), value })
     }
+    const setIn = entry.story_year === 'Onbekend' ? t('titlePage.facts.unknown') : entry.story_year.replace(/(\d)-(\d)/g, '$1–$2')
+    result.push({ key: 'setIn', label: t('titlePage.facts.setIn'), value: setIn })
+    result.push({
+        key: 'importance',
+        label: t('titlePage.facts.importance'),
+        value: isInMode(entry, 'in_depth') ? t('titlePage.facts.mainStory') : t('titlePage.facts.everything'),
+    })
+    const watchValue = isUpcoming.value && entry.type === 'movie' ? t('titlePage.facts.cinema') : entry.streaming_platform
+    if (watchValue) result.push({ key: 'watch', label: t('titlePage.facts.watch'), value: watchValue, desktopOnly: true })
+    return result
+})
+
+/** Optimistic status change with a 4 s undo toast (same pattern as the timeline). */
+function setStatus(next: TitleStatus) {
+    const entry = title.value
+    if (!entry) return
+    const change = progress.setStatus(entry.slug, next)
+    if (change.previous === change.next) return
+    const name = entry.title
+    const messages: Record<TitleStatus, string> = {
+        watched: t('timeline.toast.watched', { title: name }),
+        queued: t('titlePage.toast.queued', { title: name }),
+        skipped: t('titlePage.toast.skipped', { title: name }),
+        open: change.previous === 'queued'
+            ? t('titlePage.toast.unqueued', { title: name })
+            : change.previous === 'skipped'
+                ? t('titlePage.toast.unskipped', { title: name })
+                : t('timeline.toast.unwatched', { title: name }),
+    }
+    toast.show({
+        message: messages[next],
+        tone: next === 'watched' ? 'success' : 'neutral',
+        icon: next === 'watched' ? CircleCheck : undefined,
+        onUndo: () => {
+            progress.setStatus(change.slug, change.previous)
+        },
+    })
 }
 
-onMounted(async () => {
-    await loadTitle()
-    if (route.hash) {
-        await nextTick()
-        setTimeout(() => {
-            document.querySelector(route.hash)?.scrollIntoView({ behavior: 'smooth' })
-        }, 600)
-    }
-})
-
-watch(slug, () => loadTitle())
-
-// Status changes go through the progress store (optimistic, synced when signed
-// in). XP comes from the DB trigger on progress, never from the client.
-function handleMarkWatched() {
-    if (!title.value) return
-    progressStore.setStatus(title.value.slug, 'watched')
-    const id = title.value.id
-    skippedIds.value = new Set([...skippedIds.value].filter(other => other !== id))
-    watchedIds.value = new Set([...watchedIds.value, id])
+function goBack() {
+    if (window.history.state?.back) router.back()
+    else void navigateTo('/timeline')
 }
 
-function handleRatingXp(amount: number) {
-    xpAmount.value = amount
-    showXpToast.value = true
-    setTimeout(() => { showXpToast.value = false }, 2000)
-}
-
-function handleMarkSkipped() {
-    if (!title.value) return
-    progressStore.setStatus(title.value.slug, 'skipped')
-    const id = title.value.id
-    skippedIds.value = new Set([...skippedIds.value, id])
-    watchedIds.value = new Set([...watchedIds.value].filter(other => other !== id))
-}
-
-function handleMarkQueued() {
-    if (!title.value) return
-    progressStore.setStatus(title.value.slug, 'queued')
+function retry() {
+    window.location.reload()
 }
 </script>
-
-<style scoped>
-.float-enter-active {
-    animation: float-up 2s ease-out forwards;
-}
-</style>

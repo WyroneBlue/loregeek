@@ -1,58 +1,153 @@
 {
     "titlePage": {
+        "back": "Terug",
         "backToTimeline": "Terug naar tijdlijn",
-        "synopsis": "Synopsis",
-        "noSynopsis": "Geen synopsis beschikbaar voor deze titel.",
-        "markWatchedToReveal": "Markeer als gezien om de synopsis te onthullen",
-        "retconInfo": "Retcon-info",
-        "retconCausedBy": "{source} heeft een aspect van deze titel veranderd: {desc}",
-        "retconCauses": "Deze titel verandert {affected}: {desc}",
-        "position": "Positie",
-        "phaseLabel": "Phase",
-        "relevance": "Relevantie",
-        "statusLabel": "Status",
-        "statusQueued": "Wachtrij",
-        "statusWatching": "Aan het kijken",
-        "statusWatched": "Gezien",
-        "statusSkipped": "Overgeslagen",
-        "markWatched": "Markeer als gezien",
-        "skip": "Skip",
-        "inQueue": "In wachtrij",
-        "notFound": "Titel niet gevonden.",
-        "backToTimelineShort": "Terug naar tijdlijn"
+        "loading": "Titel laden",
+        "position": {
+            "movie": "{phase} · film {index} van {total}",
+            "title": "{phase} · titel {index} van {total}"
+        },
+        "seasons": "{n} seizoen | {n} seizoenen",
+        "season": {
+            "tabs": "Seizoenen",
+            "label": "Seizoen {n}",
+            "title": "Seizoen {n} · {year}",
+            "episodes": "{n} aflevering | {n} afleveringen",
+            "hours": "± {h} uur",
+            "markWatched": "Markeer seizoen {n} als gezien",
+            "hint": "Elk seizoen telt als 1 titel in je voortgang. Losse afleveringen afvinken kan nog niet."
+        },
+        "actions": {
+            "markWatched": "Markeer als gezien",
+            "queue": "Wachtrij",
+            "queued": "In wachtrij",
+            "skip": "Sla over",
+            "skipped": "Overgeslagen",
+            "skipHint": "Sla over = je kijkt hem niet. Hij telt dan niet mee in je voortgang.",
+            "watched": "Gezien",
+            "watchedOn": "Op {date}",
+            "unwatch": "Markeer als niet gezien",
+            "next": "Volgende: {title}"
+        },
+        "toast": {
+            "queued": "{title} staat in je wachtrij",
+            "unqueued": "{title} staat niet meer in je wachtrij",
+            "skipped": "{title} overgeslagen, telt niet mee",
+            "unskipped": "{title} telt weer mee"
+        },
+        "links": {
+            "label": "Kijken en meer",
+            "trailer": "Trailer",
+            "watchOn": "Kijk op {platform}",
+            "tickets": "Kaartjes kopen",
+            "calendar": "In agenda",
+            "newWindow": "(opent in een nieuw venster)"
+        },
+        "recapRow": {
+            "title": "Wat vooraf ging",
+            "sub": "Bijpraten in {min} min: {titles}"
+        },
+        "synopsis": {
+            "heading": "Samenvatting",
+            "coverTitle": "Je hebt {title} nog niet gezien. De samenvatting kan verklappen wat er gebeurt.",
+            "coverEarlier": "Je hebt {n} eerdere titel nog niet gezien. De samenvatting kan daar iets over verklappen. | Je hebt {n} eerdere titels nog niet gezien. De samenvatting kan daar iets over verklappen.",
+            "hide": "Verberg samenvatting",
+            "upcoming": "Er is nog geen samenvatting. Die verschijnt rond de release.",
+            "none": "Er is geen samenvatting voor deze titel."
+        },
+        "cast": {
+            "heading": "Met"
+        },
+        "related": {
+            "heading": "Hoort bij",
+            "reason": "Zelfde personages"
+        },
+        "facts": {
+            "label": "Gegevens",
+            "director": "Regie",
+            "setIn": "Speelt zich af in",
+            "unknown": "Nog onbekend",
+            "importance": "Belang voor het verhaal",
+            "mainStory": "Hoofdverhaal",
+            "everything": "Alleen in Alles",
+            "watch": "Kijken",
+            "cinema": "In de bioscoop",
+            "and": "{a} en {b}"
+        },
+        "retcon": {
+            "title": "Later aangepast"
+        },
+        "upcoming": {
+            "inCinemas": "In de bioscoop op {date}",
+            "inDays": "Over {n} dag | Over {n} dagen",
+            "inCinemasInDays": "In de bioscoop op {date} · over {n} dag | In de bioscoop op {date} · over {n} dagen",
+            "readyTitle": "Klaar voor {date}?",
+            "readyBody": "Deze titel helpt het meest om {title} te volgen. Je hebt er nu {watched} van gezien. | Deze {n} titels helpen het meest om {title} te volgen. Je hebt er nu {watched} van gezien.",
+            "readyDone": "Je hebt alle {n} titels gezien die helpen om {title} te volgen.",
+            "readyAction": "Bekijk de titel | Bekijk de {n} titels",
+            "readyHide": "Verberg de titels",
+            "readyList": "Titels om te kijken vóór {title}",
+            "queue": "Zet in wachtrij",
+            "queued": "In wachtrij"
+        },
+        "error": {
+            "title": "Deze titel kon niet laden",
+            "body": "Controleer je internetverbinding en probeer het opnieuw.",
+            "retry": "Opnieuw proberen",
+            "notFoundTitle": "Titel niet gevonden",
+            "notFoundBody": "Deze titel bestaat niet of is verplaatst."
+        }
     },
-    "beforeYouWatch": {
-        "title": "VOORDAT JE KIJKT",
-        "skippedCount": "Je hebt {count} titel(s) overgeslagen. Genereer een persoonlijke samenvatting.",
-        "perTitle": "Per film",
-        "flowingStory": "Het verhaal",
-        "generateSummary": "Samenvatting genereren",
-        "generating": "Samenvatting wordt gegenereerd...",
-        "skippedLabel": "Overgeslagen",
-        "storySoFar": "Het verhaal tot nu toe"
+    "recap": {
+        "title": "Wat vooraf ging",
+        "sub": "Wat je moet weten voor {title} · {min} min lezen",
+        "subEmpty": "Wat je moet weten voor {title}",
+        "levels": "Niveau van de recap",
+        "level": {
+            "for_me": "Voor mij",
+            "detailed": "Gedetailleerd",
+            "missed": "Alleen gemist · {n}"
+        },
+        "hint": "Voor mij: de laatste titels die jij zag. Gedetailleerd: alles wat deze titel nodig heeft. Alleen gemist: wat je oversloeg.",
+        "noteForMe": "Bevat alleen titels die je al hebt gezien.",
+        "noteUnwatched": "Bevat ook titels die je nog niet hebt gezien.",
+        "noRecap": "Nog geen recap voor deze titel.",
+        "notWatched": "Nog niet gezien",
+        "emptyTitle": {
+            "for_me": "Nog niets om op te frissen",
+            "detailed": "Geen voorkennis nodig",
+            "missed": "Niets gemist"
+        },
+        "empty": {
+            "for_me": "Je hebt vóór {title} nog niets met een recap gezien. Kies Gedetailleerd voor alles wat deze titel nodig heeft.",
+            "detailed": "{title} bouwt niet voort op eerdere titels. Je kunt meteen beginnen.",
+            "missed": "Je hebt niets gemist van wat {title} nodig heeft."
+        },
+        "done": "Klaar"
     },
-    "previouslyOn": {
-        "heading": "WAT VOORAF GING...",
-        "skippedIntro": "Je hebt deze titels geskipt. Hier is wat je moet weten.",
-        "characters": "Personages",
-        "keyEvents": "Belangrijke events",
-        "generateRecap": "Genereer recap",
-        "generating": "Recap wordt gegenereerd...",
-        "perTitle": "Per titel",
-        "flowingStory": "Eén verhaal",
-        "generationFailed": "Kon de recap niet genereren",
-        "cachedNote": "Eerder gegenereerde recap",
-        "spoilerHidden": "Spoilers verborgen",
-        "reveal": "Toon",
-        "levelDetailed": "Alles",
-        "levelForMe": "Voor mij",
-        "levelMissed": "Alleen gemist",
-        "missedOf": "{missed} van {total} voorafgaande titels niet gezien",
-        "caughtUp": "Je bent helemaal bij",
-        "caughtUpLong": "Je hebt alle voorafgaande titels gezien — niets in te halen. Kies \"Alles\" voor een volledige opfrisser.",
-        "loginToRecap": "Log in voor een persoonlijke recap",
-        "retry": "Opnieuw proberen",
-        "curatedNote": "Samengestelde samenvattingen (AI-recap niet beschikbaar)"
+    "trailer": {
+        "label": "Trailer van {title}",
+        "heading": "{title} · {type}",
+        "type": {
+            "Trailer": "Trailer",
+            "Teaser": "Teaser"
+        },
+        "official": "Officiële trailer",
+        "via": "via YouTube",
+        "play": "Speel {name} af",
+        "more": "Meer video's",
+        "loading": "Trailers laden",
+        "emptyTitle": "Geen trailer gevonden",
+        "emptyBody": "Er is nog geen trailer voor deze titel.",
+        "frameTitle": "{name} op YouTube"
+    },
+    "tickets": {
+        "title": "Kaartjes voor {title}",
+        "from": "In de bioscoop vanaf {date}",
+        "country": "Bioscopen in",
+        "note": "Je gaat naar de site van de bioscoop. {app} verkoopt zelf geen kaartjes.",
+        "empty": "Nog geen bioscopen voor dit land.",
+        "open": "{name}, {host} (opent in een nieuw venster)"
     },
     "ratings": {
         "yourRating": "Jouw beoordeling",

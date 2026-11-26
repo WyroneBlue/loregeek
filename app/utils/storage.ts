@@ -19,6 +19,8 @@ export const STORAGE_KEYS = {
     order: 'loregeek:order',
     spoilerFilter: 'loregeek:spoiler-filter',
     guestBar: 'loregeek:guest-bar',
+    /** Target slug of the last "Direct instappen" jump (phase 6 sets it; the recap reads it). */
+    jumpInTarget: 'loregeek:jump-in-target',
     /** Guest progress (only on this device). */
     progress: 'loregeek:progress',
     /** Per-account cache of synced progress plus unsynced changes. */

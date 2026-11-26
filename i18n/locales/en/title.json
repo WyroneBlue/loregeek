@@ -1,58 +1,153 @@
 {
     "titlePage": {
-        "backToTimeline": "Back to Timeline",
-        "synopsis": "Synopsis",
-        "noSynopsis": "No synopsis available for this title.",
-        "markWatchedToReveal": "Mark as watched to reveal synopsis",
-        "retconInfo": "Retcon Info",
-        "retconCausedBy": "{source} has changed an aspect of this title: {desc}",
-        "retconCauses": "This title changes {affected}: {desc}",
-        "position": "Position",
-        "phaseLabel": "Phase",
-        "relevance": "Relevance",
-        "statusLabel": "Status",
-        "statusQueued": "Queue",
-        "statusWatching": "Watching",
-        "statusWatched": "Watched",
-        "statusSkipped": "Skipped",
-        "markWatched": "Mark as watched",
-        "skip": "Skip",
-        "inQueue": "In queue",
-        "notFound": "Title not found.",
-        "backToTimelineShort": "Back to Timeline"
+        "back": "Back",
+        "backToTimeline": "Back to timeline",
+        "loading": "Loading title",
+        "position": {
+            "movie": "{phase} · film {index} of {total}",
+            "title": "{phase} · title {index} of {total}"
+        },
+        "seasons": "{n} season | {n} seasons",
+        "season": {
+            "tabs": "Seasons",
+            "label": "Season {n}",
+            "title": "Season {n} · {year}",
+            "episodes": "{n} episode | {n} episodes",
+            "hours": "± {h} hours",
+            "markWatched": "Mark season {n} as watched",
+            "hint": "Each season counts as 1 title in your progress. Ticking off single episodes isn't possible yet."
+        },
+        "actions": {
+            "markWatched": "Mark as watched",
+            "queue": "Queue",
+            "queued": "In queue",
+            "skip": "Skip",
+            "skipped": "Skipped",
+            "skipHint": "Skip = you won't watch it. It then doesn't count toward your progress.",
+            "watched": "Watched",
+            "watchedOn": "On {date}",
+            "unwatch": "Mark as not watched",
+            "next": "Next: {title}"
+        },
+        "toast": {
+            "queued": "{title} added to your queue",
+            "unqueued": "{title} removed from your queue",
+            "skipped": "{title} skipped; it doesn't count toward your progress",
+            "unskipped": "{title} counts again"
+        },
+        "links": {
+            "label": "Watch and more",
+            "trailer": "Trailer",
+            "watchOn": "Watch on {platform}",
+            "tickets": "Buy tickets",
+            "calendar": "Add to calendar",
+            "newWindow": "(opens in a new window)"
+        },
+        "recapRow": {
+            "title": "Previously",
+            "sub": "Catch up in {min} min: {titles}"
+        },
+        "synopsis": {
+            "heading": "Summary",
+            "coverTitle": "You haven't watched {title} yet. The summary may give away what happens.",
+            "coverEarlier": "You haven't watched {n} earlier title yet. The summary may give something away about it. | You haven't watched {n} earlier titles yet. The summary may give something away about them.",
+            "hide": "Hide summary",
+            "upcoming": "There's no summary yet. It will appear around the release.",
+            "none": "There is no summary for this title."
+        },
+        "cast": {
+            "heading": "Starring"
+        },
+        "related": {
+            "heading": "Related",
+            "reason": "Same characters"
+        },
+        "facts": {
+            "label": "Details",
+            "director": "Director",
+            "setIn": "Takes place in",
+            "unknown": "Not known yet",
+            "importance": "Importance to the story",
+            "mainStory": "Main story",
+            "everything": "Only in Everything",
+            "watch": "Watch",
+            "cinema": "In cinemas",
+            "and": "{a} and {b}"
+        },
+        "retcon": {
+            "title": "Changed later"
+        },
+        "upcoming": {
+            "inCinemas": "In cinemas on {date}",
+            "inDays": "In {n} day | In {n} days",
+            "inCinemasInDays": "In cinemas on {date} · in {n} day | In cinemas on {date} · in {n} days",
+            "readyTitle": "Ready for {date}?",
+            "readyBody": "This title helps most to follow {title}. You have watched {watched} of it. | These {n} titles help most to follow {title}. You have watched {watched} of them so far.",
+            "readyDone": "You've watched all {n} titles that help to follow {title}.",
+            "readyAction": "See the title | See the {n} titles",
+            "readyHide": "Hide the titles",
+            "readyList": "Titles to watch before {title}",
+            "queue": "Add to queue",
+            "queued": "In queue"
+        },
+        "error": {
+            "title": "This title couldn't load",
+            "body": "Check your internet connection and try again.",
+            "retry": "Try again",
+            "notFoundTitle": "Title not found",
+            "notFoundBody": "This title doesn't exist or has moved."
+        }
     },
-    "beforeYouWatch": {
-        "title": "BEFORE YOU WATCH",
-        "skippedCount": "You've skipped {count} title(s). Generate a personalized summary.",
-        "perTitle": "Per film",
-        "flowingStory": "The story",
-        "generateSummary": "Generate summary",
-        "generating": "Summary is being generated...",
-        "skippedLabel": "Skipped",
-        "storySoFar": "The story so far"
+    "recap": {
+        "title": "Previously",
+        "sub": "What you need to know before {title} · {min} min read",
+        "subEmpty": "What you need to know before {title}",
+        "levels": "Recap level",
+        "level": {
+            "for_me": "For me",
+            "detailed": "Detailed",
+            "missed": "Only missed · {n}"
+        },
+        "hint": "For me: the latest titles you watched. Detailed: everything this title builds on. Only missed: what you skipped.",
+        "noteForMe": "Only includes titles you've already watched.",
+        "noteUnwatched": "Also includes titles you haven't watched yet.",
+        "noRecap": "No recap for this title yet.",
+        "notWatched": "Not watched yet",
+        "emptyTitle": {
+            "for_me": "Nothing to refresh yet",
+            "detailed": "No prior knowledge needed",
+            "missed": "Nothing missed"
+        },
+        "empty": {
+            "for_me": "You haven't watched anything with a recap before {title} yet. Choose Detailed for everything this title builds on.",
+            "detailed": "{title} doesn't build on earlier titles. You can start right away.",
+            "missed": "You haven't missed anything {title} builds on."
+        },
+        "done": "Done"
     },
-    "previouslyOn": {
-        "heading": "PREVIOUSLY ON...",
-        "skippedIntro": "You've skipped these titles. Here's what you need to know.",
-        "characters": "Characters",
-        "keyEvents": "Key events",
-        "generateRecap": "Generate recap",
-        "generating": "Generating recap...",
-        "perTitle": "Per title",
-        "flowingStory": "One story",
-        "generationFailed": "Could not generate the recap",
-        "cachedNote": "Previously generated recap",
-        "spoilerHidden": "Spoilers hidden",
-        "reveal": "Reveal",
-        "levelDetailed": "Everything",
-        "levelForMe": "For me",
-        "levelMissed": "Missed only",
-        "missedOf": "{missed} of {total} lead-up titles not seen",
-        "caughtUp": "You're all caught up",
-        "caughtUpLong": "You've seen every lead-up title — nothing to catch up on. Pick \"Everything\" for a full refresher.",
-        "loginToRecap": "Sign in for a personal recap",
-        "retry": "Try again",
-        "curatedNote": "Curated summaries (AI recap unavailable)"
+    "trailer": {
+        "label": "Trailer for {title}",
+        "heading": "{title} · {type}",
+        "type": {
+            "Trailer": "Trailer",
+            "Teaser": "Teaser"
+        },
+        "official": "Official trailer",
+        "via": "via YouTube",
+        "play": "Play {name}",
+        "more": "More videos",
+        "loading": "Loading trailers",
+        "emptyTitle": "No trailer found",
+        "emptyBody": "There's no trailer for this title yet.",
+        "frameTitle": "{name} on YouTube"
+    },
+    "tickets": {
+        "title": "Tickets for {title}",
+        "from": "In cinemas from {date}",
+        "country": "Cinemas in",
+        "note": "You'll go to the cinema's website. {app} doesn't sell tickets itself.",
+        "empty": "No cinemas listed for this country yet.",
+        "open": "{name}, {host} (opens in a new window)"
     },
     "ratings": {
         "yourRating": "Your rating",

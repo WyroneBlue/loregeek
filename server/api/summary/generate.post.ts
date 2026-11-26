@@ -60,7 +60,8 @@ export default defineEventHandler(async (event) => {
 
     const titleId = Number(body?.title_id)
     const mode: Mode = body?.mode === 'per-title' ? 'per-title' : 'flowing-story'
-    const scope: Scope = body?.scope === 'detailed' || body?.scope === 'for-me' ? body.scope : 'missed-only'
+    // "Voor mij" is the default level (build note); never switch levels implicitly.
+    const scope: Scope = body?.scope === 'detailed' || body?.scope === 'missed-only' ? body.scope : 'for-me'
     const locale = typeof body?.locale === 'string' && LANGUAGE_NAMES[body.locale] ? body.locale : 'en'
 
     if (!Number.isInteger(titleId) || titleId <= 0) {

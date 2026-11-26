@@ -170,15 +170,47 @@ describe('progress store (signed in)', () => {
         expect(progress.pending).toEqual({})
     })
 
-    it('watched wins when the server copy and the local copy disagree', async () => {
+    it('on sync a pending local change wins over the server copy (latest user intent)', async () => {
         const { progress } = freshStores()
         const remote = new FakeRemote()
         await progress.attachAccount(remote)
         remote.failSaves = true
         progress.setStatus('thor', 'skipped')
-        remote.rows = [row('thor', 'watched', '2020-01-01T00:00:00.000Z')]
+        remote.rows = [row('thor', 'watched', '2030-01-01T00:00:00.000Z')]
+        remote.failSaves = false
         await progress.sync()
+        expect(progress.statusOf('thor')).toBe('skipped')
+        expect(remote.saved).toEqual([{ slug: 'thor', status: 'skipped' }])
+    })
+
+    it('remote watched + pending open: open after sync and a delete is sent', async () => {
+        const { progress } = freshStores()
+        const remote = new FakeRemote()
+        remote.rows = [row('thor', 'watched')]
+        await progress.attachAccount(remote)
         expect(progress.statusOf('thor')).toBe('watched')
+
+        remote.failSaves = true
+        progress.setStatus('thor', 'open')
+        await Promise.resolve()
+        expect(progress.pending.thor?.status).toBe('open')
+
+        remote.failSaves = false
+        await progress.sync()
+        expect(progress.statusOf('thor')).toBe('open')
+        expect(remote.saved).toEqual([{ slug: 'thor', status: 'open' }])
+        expect(progress.pending).toEqual({})
+    })
+
+    it('rows without a pending change follow the server copy', async () => {
+        const { progress } = freshStores()
+        const remote = new FakeRemote()
+        remote.rows = [row('thor', 'watched')]
+        await progress.attachAccount(remote)
+        remote.rows = [row('thor', 'queued', '2030-01-01T00:00:00.000Z')]
+        await progress.sync()
+        expect(progress.statusOf('thor')).toBe('queued')
+        expect(remote.saved).toEqual([])
     })
 
     it('mergeGuestIntoAccount moves guest progress into the account in one call (phase 4)', async () => {

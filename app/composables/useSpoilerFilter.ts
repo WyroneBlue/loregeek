@@ -25,6 +25,16 @@ export function useSpoilerFilter() {
         if (!revealed.value.includes(slug)) revealed.value = [...revealed.value, slug]
     }
 
+    /** Covers a title again after "Toch tonen" ("Verberg samenvatting"). */
+    function conceal(slug: string): void {
+        revealed.value = revealed.value.filter(other => other !== slug)
+    }
+
+    /** True when the title is shown only because the user revealed it this session. */
+    function isRevealed(slug: string): boolean {
+        return settings.spoilerFilter && progress.statusOf(slug) !== 'watched' && revealed.value.includes(slug)
+    }
+
     function setEnabled(on: boolean): void {
         settings.setSpoilerFilter(on)
     }
@@ -48,11 +58,12 @@ export function useSpoilerFilter() {
         enabled,
         isCovered,
         reveal,
+        conceal,
+        isRevealed,
         setEnabled,
         spoilerMode,
         toggleSpoilerMode,
         loadSpoilerPreference,
         canReveal,
-        isRevealed: canReveal,
     }
 }

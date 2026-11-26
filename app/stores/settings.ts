@@ -13,6 +13,7 @@ import {
     isSortOrder,
     migrateLegacyStorage,
     readJson,
+    removeKey,
     STORAGE_KEYS,
     writeJson,
     type KeyValueStorage,
@@ -39,6 +40,12 @@ export const useSettingsStore = defineStore('settings', () => {
     const order = ref<SortOrder>(DEFAULT_ORDER)
     const spoilerFilter = ref(true)
     const guestBarDismissedAtTick = ref<number | null>(null)
+    /**
+     * Target of the last "Direct instappen" jump (set by the jump-in flow in
+     * phase 6). That title's recap opens on "Alleen gemist" while it is also
+     * the "Hier ben je" anchor; everywhere else the recap opens on "Voor mij".
+     */
+    const jumpInTarget = ref<string | null>(null)
     const hydrated = ref(false)
 
     let storage: KeyValueStorage | null = null
@@ -53,6 +60,8 @@ export const useSettingsStore = defineStore('settings', () => {
         order.value = isSortOrder(storedOrder) ? storedOrder : DEFAULT_ORDER
         spoilerFilter.value = readJson<unknown>(storage, STORAGE_KEYS.spoilerFilter, true) !== false
         guestBarDismissedAtTick.value = readJson<GuestBarState>(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: null }).dismissedAtTick
+        const storedJump = readJson<unknown>(storage, STORAGE_KEYS.jumpInTarget, null)
+        jumpInTarget.value = typeof storedJump === 'string' && storedJump ? storedJump : null
         hydrated.value = true
     }
 
@@ -91,6 +100,12 @@ export const useSettingsStore = defineStore('settings', () => {
         }
     }
 
+    function setJumpInTarget(slug: string | null): void {
+        jumpInTarget.value = slug
+        if (slug) writeJson(storage, STORAGE_KEYS.jumpInTarget, slug)
+        else removeKey(storage, STORAGE_KEYS.jumpInTarget)
+    }
+
     function dismissGuestBar(tickCount: number): void {
         guestBarDismissedAtTick.value = tickCount
         writeJson(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: tickCount } satisfies GuestBarState)
@@ -107,6 +122,7 @@ export const useSettingsStore = defineStore('settings', () => {
         order,
         spoilerFilter,
         guestBarDismissedAtTick,
+        jumpInTarget,
         hydrated,
         hydrate,
         attachRemote,
@@ -114,6 +130,7 @@ export const useSettingsStore = defineStore('settings', () => {
         setOrder,
         setSpoilerFilter,
         applyAccount,
+        setJumpInTarget,
         dismissGuestBar,
         isGuestBarVisible,
     }

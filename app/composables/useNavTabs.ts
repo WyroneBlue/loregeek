@@ -23,6 +23,8 @@ export function useNavTabs() {
 
     function isActive(to: string): boolean {
         if (to === '/') return route.path === '/'
+        // Title pages belong to the timeline tab (design: Fg5Ht, QXBPz).
+        if (to === '/timeline' && route.path.startsWith('/title/')) return true
         return route.path === to || route.path.startsWith(`${to}/`)
     }
 

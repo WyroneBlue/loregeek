@@ -1,0 +1,56 @@
+<template>
+    <!-- Sheet below 1200 px, centred dialog from 1200 px (desktop). The content
+         slot is rendered only while open, so nothing reaches the DOM before. -->
+    <UiDialog
+        v-if="isDesktop"
+        :open="open"
+        :title="title"
+        :description="description"
+        :size="dialogSize"
+        data-variant="dialog"
+        @update:open="emit('update:open', $event)"
+    >
+        <slot v-if="open" />
+        <template v-if="$slots.note" #note>
+            <slot name="note" />
+        </template>
+        <template v-if="$slots.actions" #actions="{ close }">
+            <slot name="actions" :close="close" />
+        </template>
+    </UiDialog>
+    <UiSheet
+        v-else
+        :open="open"
+        data-variant="sheet"
+        @update:open="emit('update:open', $event)"
+    >
+        <template #header="{ titleId }">
+            <h2 :id="titleId" class="type-display text-[1.625rem] leading-tight text-fg">{{ title }}</h2>
+            <p v-if="description" class="mt-1 text-sm text-fg-muted">{{ description }}</p>
+        </template>
+        <slot v-if="open" />
+        <template v-if="$slots.note || $slots.actions" #footer="{ close }">
+            <div class="flex flex-col gap-4">
+                <slot name="note" />
+                <slot name="actions" :close="close" />
+            </div>
+        </template>
+    </UiSheet>
+</template>
+
+<script setup lang="ts">
+withDefaults(defineProps<{
+    open: boolean
+    title: string
+    description?: string
+    dialogSize?: 'md' | 'lg' | 'xl'
+}>(), { description: undefined, dialogSize: 'lg' })
+
+const emit = defineEmits<{
+    'update:open': [value: boolean]
+}>()
+
+const { width } = useViewport()
+/** Matches the `desktop` breakpoint (75rem) in main.css. */
+const isDesktop = computed(() => width.value >= 1200)
+</script>
