@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "Kijkplan",
+        "title": "Kijkplan",
+        "titleWithTarget": "Kijkplan · {title}",
+        "back": "Terug",
+        "goal": "Doel",
+        "goalMeta": "{n} titel · {hours} uur | {n} titels · {hours} uur",
+        "intro": "{title} bouwt voort op {n} titel die je nog niet zag. | {title} bouwt voort op {n} titels die je nog niet zag.",
+        "introNone": "Je hebt alles gezien waar {title} op voortbouwt.",
+        "scope": {
+            "label": "Welke titels",
+            "all": "Alles wat nodig is · {n}",
+            "direct": "Alleen de directe · {n}"
+        },
+        "list": {
+            "label": "Titels in je kijkplan, op volgorde",
+            "goal": "Doel: {title}"
+        },
+        "pace": {
+            "title": "Tempo",
+            "perWeek": "{n} per week",
+            "less": "Minder per week",
+            "more": "Meer per week",
+            "finish": "Klaar op {date}"
+        },
+        "reminder": {
+            "title": "Herinner me",
+            "summary": "{days} om {time}",
+            "off": "Geen herinneringen",
+            "toggle": "Herinner me",
+            "days": "Dagen",
+            "time": "Tijd",
+            "noDays": "Kies minstens één dag."
+        },
+        "start": "Start kijkplan",
+        "replaces": "Dit vervangt je kijkplan voor {title}.",
+        "started": "Kijkplan voor {title} gestart",
+        "stopped": "Kijkplan voor {title} gestopt",
+        "stop": "Stoppen",
+        "stopLabel": "Kijkplan voor {title} stoppen",
+        "notFound": {
+            "title": "Geen kijkplan mogelijk",
+            "body": "Deze titel bestaat niet of heeft geen titels die je eerst moet zien.",
+            "action": "Naar tijdlijn"
+        },
+        "card": {
+            "title": "Kijkplan · {title}",
+            "finish": "{title} op {date}",
+            "week": "Deze week",
+            "today": "{day}: vandaag gepland",
+            "planned": "{day}: gepland",
+            "past": "{day}: was gepland",
+            "none": "{day}: niets gepland"
+        },
+        "hero": "Kijk hierna · Kijkplan {title}, {index} van {total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "Instappen bij {title}",
+            "sub": "Bouwt voort op {n} titel die je nog niet zag | Bouwt voort op {n} titels die je nog niet zag"
+        },
+        "sheet": {
+            "title": "Hier instappen?",
+            "meta": "{title} · {phase}",
+            "body": "{title} bouwt voort op {n} titel die je nog niet zag. Met een kijkplan haal je die in je eigen tempo in. | {title} bouwt voort op {n} titels die je nog niet zag. Met een kijkplan haal je ze in je eigen tempo in.",
+            "plan": "Bekijk de titel | Bekijk de {n} titels",
+            "direct": "Direct instappen",
+            "notRecommended": "(niet aanbevolen)"
+        },
+        "confirm": {
+            "title": "Direct instappen?",
+            "body": "{title} bouwt voort op {n} titel die je nog niet zag. Je kunt het volgen, maar mist dan context. | {title} bouwt voort op {n} titels die je nog niet zag. Je kunt het volgen, maar mist dan context.",
+            "what": "Wat er gebeurt",
+            "here": "‘Hier ben je’ springt naar {title}",
+            "open": "Die titel blijft open in je lijst; hij telt niet als overgeslagen | De {n} titels blijven open in je lijst; ze tellen niet als overgeslagen",
+            "recap": "Bij {title} staat de recap op ‘Alleen gemist’",
+            "plan": "Toch een kijkplan maken",
+            "jump": "Ja, direct instappen"
+        },
+        "done": "Je stapt in bij {title}"
+    }
+}

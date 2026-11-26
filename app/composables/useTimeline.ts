@@ -49,7 +49,6 @@ export function useTimeline() {
     const catalog = useCatalogStore()
     const settings = useSettingsStore()
     const progress = useProgressStore()
-    const profile = useProfileStore()
     const toast = useToast()
 
     const filters = useState<TimelineFilters>('timeline-filters', emptyFilters)
@@ -67,7 +66,8 @@ export function useTimeline() {
         Object.fromEntries(EXPERIENCE_MODES.map(mode => [mode, catalog.forMode(mode).length])) as Record<ExperienceMode, number>,
     )
 
-    const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, profile.hereSlug))
+    const anchor = useHereAnchor()
+    const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, anchor.value))
     const hereIndex = computed(() => (hereSlug.value ? ordered.value.findIndex(title => title.slug === hereSlug.value) : -1))
     const orderIndex = computed(() => new Map(ordered.value.map((title, index) => [title.slug, index])))
 

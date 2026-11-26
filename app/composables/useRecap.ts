@@ -33,7 +33,7 @@ export function useRecap(slug: Ref<string>) {
     const catalog = useCatalogStore()
     const settings = useSettingsStore()
     const progress = useProgressStore()
-    const profile = useProfileStore()
+    const anchor = useHereAnchor()
 
     const watched = computed(() => {
         const set = new Set<string>()
@@ -63,7 +63,7 @@ export function useRecap(slug: Ref<string>) {
     const defaultLevel = computed<RecapLevel>(() => defaultRecapLevel({
         slug: slug.value,
         jumpInTarget: settings.jumpInTarget,
-        anchorSlug: progress.isGuest ? settings.jumpInTarget : profile.hereSlug,
+        anchorSlug: anchor.value,
     }))
 
     const defaultItems = computed(() => levels.value[defaultLevel.value])

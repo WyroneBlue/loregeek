@@ -85,8 +85,6 @@
             "readyBody": "Deze titel helpt het meest om {title} te volgen. Je hebt er nu {watched} van gezien. | Deze {n} titels helpen het meest om {title} te volgen. Je hebt er nu {watched} van gezien.",
             "readyDone": "Je hebt alle {n} titels gezien die helpen om {title} te volgen.",
             "readyAction": "Bekijk de titel | Bekijk de {n} titels",
-            "readyHide": "Verberg de titels",
-            "readyList": "Titels om te kijken vóór {title}",
             "queue": "Zet in wachtrij",
             "queued": "In wachtrij"
         },

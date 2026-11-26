@@ -64,7 +64,7 @@
                         :date-label="releaseDateLabel"
                         :days="daysToRelease"
                         :readiness="readiness"
-                        :chain="readinessChain"
+                        :plan-link="planLink"
                         :queued="status === 'queued'"
                         @toggle-queue="setStatus(status === 'queued' ? 'open' : 'queued')"
                     />
@@ -113,6 +113,23 @@
                             <span class="sr-only">{{ $t('titlePage.links.newWindow') }}</span>
                         </a>
                     </nav>
+
+                    <!-- "Instappen bij <titel>" (xUfE6): open prerequisites -> plan or jump in. Never a primary action. -->
+                    <button
+                        v-if="showJumpIn"
+                        type="button"
+                        class="flex min-h-11 items-center gap-3.5 rounded-card bg-surface py-3.5 ps-4 pe-3 text-start transition-colors duration-150 hover:bg-surface-hover desktop:py-4 desktop:ps-4.5 desktop:pe-4"
+                        aria-haspopup="dialog"
+                        data-testid="open-jump-in"
+                        @click="jumpInOpen = true"
+                    >
+                        <Route class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
+                        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <span class="text-ui font-semibold text-fg desktop:text-base">{{ $t('jumpIn.row.title', { title: title.title }) }}</span>
+                            <span class="text-meta text-fg-muted desktop:text-sm">{{ $t('jumpIn.row.sub', { n: openPrerequisites.length }, openPrerequisites.length) }}</span>
+                        </span>
+                        <ChevronRight class="size-5 shrink-0 text-fg-muted rtl:-scale-x-100" aria-hidden="true" />
+                    </button>
 
                     <!-- "Wat vooraf ging": only for a title with a published recap (d3TY0), not once watched. -->
                     <button
@@ -183,6 +200,7 @@
             </div>
 
             <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" />
+            <PlanJumpInSheet v-if="showJumpIn || jumpInOpen" v-model:open="jumpInOpen" :slug="title.slug" />
             <TitleTrailerSheet
                 v-model:open="trailerOpen"
                 :title="title.title"
@@ -197,7 +215,7 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowLeft, CalendarPlus, ChevronRight, CircleCheck, EyeOff, History, Play, Ticket, WifiOff } from 'lucide-vue-next'
+import { ArrowLeft, CalendarPlus, ChevronRight, CircleCheck, EyeOff, History, Play, Route, Ticket, WifiOff } from 'lucide-vue-next'
 import {
     buildPrerequisiteIndex,
     daysUntil,
@@ -206,7 +224,7 @@ import {
     isRetconVisible,
     parseIsoDate,
     phasePosition,
-    prerequisiteChain,
+    planChain,
     readinessCount,
     relatedTitles,
     selectHereSlug,
@@ -227,7 +245,6 @@ const router = useRouter()
 const catalog = useCatalogStore()
 const settings = useSettingsStore()
 const progress = useProgressStore()
-const profile = useProfileStore()
 const toast = useToast()
 const { online } = useOnlineStatus()
 const { formatRuntime, formatDate } = useFormat()
@@ -242,11 +259,13 @@ useHead({ title: () => title.value?.title ?? t('titlePage.error.notFoundTitle') 
 const recapOpen = ref(false)
 const trailerOpen = ref(false)
 const ticketsOpen = ref(false)
+const jumpInOpen = ref(false)
 
 watch(slug, () => {
     recapOpen.value = false
     trailerOpen.value = false
     ticketsOpen.value = false
+    jumpInOpen.value = false
 })
 
 const status = computed(() => progress.statusOf(slug.value))
@@ -344,8 +363,9 @@ const earlierOpen = computed(() => {
     }).length
 })
 
-/** "Hier ben je": the next-up title in the active mode (the profile anchor when signed in). */
-const hereSlug = computed(() => selectHereSlug(sortTitles(catalog.forMode(settings.mode), 'release'), progress.watchStatusOf, profile.hereSlug))
+/** "Hier ben je": the next-up title in the active mode (from the jump-in anchor, if any). */
+const anchor = useHereAnchor()
+const hereSlug = computed(() => selectHereSlug(sortTitles(catalog.forMode(settings.mode), 'release'), progress.watchStatusOf, anchor.value))
 const castVisible = computed(() => isCastVisible({
     spoilerFilterOn: settings.spoilerFilter,
     watched: status.value === 'watched',
@@ -383,20 +403,12 @@ const shortName = computed(() => shortTitle(title.value?.title ?? ''))
 const daysToRelease = computed(() => (title.value ? Math.max(0, daysUntil(title.value.release_date, new Date())) : 0))
 const releaseDateLabel = computed(() => (title.value ? formatDate(parseIsoDate(title.value.release_date), { day: 'numeric', month: 'long' }) : ''))
 const readiness = computed(() => readinessCount(slug.value, prerequisiteIndex, watchedSet.value))
-const readinessChain = computed(() => {
-    const order = new Map(sortTitles(catalog.titles, 'release').map((entry, index) => [entry.slug, index]))
-    return prerequisiteChain(slug.value, prerequisiteIndex, { order }).flatMap((key) => {
-        const entry = catalog.title(key)
-        if (!entry) return []
-        return [{
-            slug: entry.slug,
-            title: entry.title,
-            meta: [entry.release_date.slice(0, 4), t(typeLabelKey(entry.type))].join(' · '),
-            poster: entry.poster_url,
-            status: progress.statusOf(entry.slug),
-        }]
-    })
-})
+/** "Bekijk de N titels" on an upcoming title leads to the plan flow. */
+const planLink = computed(() => ({ path: '/plan/new', query: { target: slug.value } }))
+
+/** Prerequisites (recursive) not watched yet; drives the jump-in row. */
+const openPrerequisites = computed(() => planChain(slug.value, prerequisiteIndex, 'all', { watched: watchedSet.value }))
+const showJumpIn = computed(() => Boolean(catalog.title(slug.value)) && !isUpcoming.value && status.value !== 'watched' && openPrerequisites.value.length > 0)
 const calendarUrl = computed(() => (title.value ? googleCalendarUrl(title.value.title, title.value.release_date) : ''))
 
 const facts = computed(() => {

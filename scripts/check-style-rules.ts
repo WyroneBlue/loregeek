@@ -72,6 +72,8 @@ export const SCOPED_FILES = [
     'app/components/legal',
     'app/pages/search.vue',
     'app/components/search',
+    'app/pages/plan',
+    'app/components/plan',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

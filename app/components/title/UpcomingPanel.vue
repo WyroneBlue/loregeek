@@ -1,7 +1,7 @@
 <template>
     <!-- Upcoming title (d3TY0 / A6lU0): release date, readiness and queue.
-         Primary = "Bekijk de N titels" when the prerequisites are known,
-         otherwise "Zet in wachtrij". -->
+         Primary = "Bekijk de N titels" (to the watch plan) when the
+         prerequisites are known, otherwise "Zet in wachtrij". -->
     <div class="flex flex-col gap-7 desktop:gap-5" data-testid="upcoming-panel">
         <div class="flex items-center gap-3 rounded-card bg-surface px-4 py-3.5 desktop:bg-transparent desktop:p-0">
             <CalendarDays class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
@@ -28,25 +28,11 @@
                 <UiButton
                     v-if="readiness.remaining > 0"
                     block
-                    :aria-expanded="listOpen"
-                    :aria-controls="listId"
-                    data-testid="readiness-toggle"
-                    @click="listOpen = !listOpen"
+                    :to="planLink"
+                    data-testid="readiness-plan"
                 >
-                    {{ listOpen ? $t('titlePage.upcoming.readyHide') : $t('titlePage.upcoming.readyAction', { n: readiness.total }, readiness.total) }}
+                    {{ $t('titlePage.upcoming.readyAction', { n: readiness.remaining }, readiness.remaining) }}
                 </UiButton>
-                <ol v-if="listOpen" :id="listId" class="flex flex-col" :aria-label="$t('titlePage.upcoming.readyList', { title: shortName })">
-                    <li v-for="entry in chain" :key="entry.slug">
-                        <UiListRow :title="entry.title" :meta="entry.meta" :to="`/title/${entry.slug}`">
-                            <template #leading>
-                                <UiPoster :src="entry.poster" alt="" size="row" />
-                            </template>
-                            <template #trailing>
-                                <UiStatusCheck :status="entry.status" :title="entry.title" :interactive="false" />
-                            </template>
-                        </UiListRow>
-                    </li>
-                </ol>
             </section>
 
             <UiButton
@@ -65,6 +51,7 @@
 
 <script setup lang="ts">
 import { Bookmark, CalendarDays } from 'lucide-vue-next'
+import type { RouteLocationRaw } from 'vue-router'
 import type { ReadinessCount } from '#shared/catalog'
 
 const props = defineProps<{
@@ -72,7 +59,8 @@ const props = defineProps<{
     dateLabel: string
     days: number
     readiness: ReadinessCount
-    chain: ReadonlyArray<{ slug: string, title: string, meta: string, poster: string | null, status: TitleStatus }>
+    /** The watch plan for this title (/plan/new?target=...). */
+    planLink: RouteLocationRaw
     queued: boolean
 }>()
 
@@ -82,8 +70,6 @@ const { width } = useViewport()
 const isDesktop = computed(() => width.value >= 1200)
 const uid = useId()
 const readyId = `ready-${uid}`
-const listId = `ready-list-${uid}`
-const listOpen = ref(false)
 
 /** Without a readiness card (or when everything is watched) the queue button is the primary action. */
 const primaryQueue = computed(() => props.readiness.total === 0 || props.readiness.remaining === 0)

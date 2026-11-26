@@ -12,7 +12,8 @@
         >
             <div :class="['flex max-h-[calc(100dvh-4rem)] flex-col gap-4 overflow-y-auto border border-border bg-bg-raised', size === 'md' ? 'rounded-card p-6' : 'gap-5 rounded-sheet p-7']">
                 <div class="flex items-start justify-between gap-2">
-                    <div class="flex min-w-0 flex-col gap-1">
+                    <slot name="leading" />
+                    <div class="flex min-w-0 flex-1 flex-col gap-1">
                         <h2 :id="titleId" :class="['type-display text-fg', size === 'md' ? 'text-2xl' : 'text-[1.8125rem] leading-tight']">{{ title }}</h2>
                         <p v-if="description && size !== 'md'" :id="descriptionId" class="text-sm text-fg-muted">{{ description }}</p>
                     </div>

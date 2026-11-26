@@ -1,0 +1,83 @@
+{
+    "plan": {
+        "pageTitle": "Watch plan",
+        "title": "Watch plan",
+        "titleWithTarget": "Watch plan · {title}",
+        "back": "Back",
+        "goal": "Goal",
+        "goalMeta": "{n} title · {hours} hours | {n} titles · {hours} hours",
+        "intro": "{title} builds on {n} title you haven't watched yet. | {title} builds on {n} titles you haven't watched yet.",
+        "introNone": "You've watched everything {title} builds on.",
+        "scope": {
+            "label": "Which titles",
+            "all": "Everything it needs · {n}",
+            "direct": "Only the direct ones · {n}"
+        },
+        "list": {
+            "label": "Titles in your watch plan, in order",
+            "goal": "Goal: {title}"
+        },
+        "pace": {
+            "title": "Pace",
+            "perWeek": "{n} a week",
+            "less": "Fewer a week",
+            "more": "More a week",
+            "finish": "Done on {date}"
+        },
+        "reminder": {
+            "title": "Remind me",
+            "summary": "{days} at {time}",
+            "off": "No reminders",
+            "toggle": "Remind me",
+            "days": "Days",
+            "time": "Time",
+            "noDays": "Pick at least one day."
+        },
+        "start": "Start watch plan",
+        "replaces": "This replaces your watch plan for {title}.",
+        "started": "Watch plan for {title} started",
+        "stopped": "Watch plan for {title} stopped",
+        "stop": "Stop",
+        "stopLabel": "Stop the watch plan for {title}",
+        "notFound": {
+            "title": "No watch plan possible",
+            "body": "This title doesn't exist or has nothing you need to watch first.",
+            "action": "Go to timeline"
+        },
+        "card": {
+            "title": "Watch plan · {title}",
+            "finish": "{title} on {date}",
+            "week": "This week",
+            "today": "{day}: planned for today",
+            "planned": "{day}: planned",
+            "past": "{day}: was planned",
+            "none": "{day}: nothing planned"
+        },
+        "hero": "Up next · Watch plan {title}, {index} of {total}"
+    },
+    "jumpIn": {
+        "row": {
+            "title": "Start at {title}",
+            "sub": "Builds on {n} title you haven't watched yet | Builds on {n} titles you haven't watched yet"
+        },
+        "sheet": {
+            "title": "Start here?",
+            "meta": "{title} · {phase}",
+            "body": "{title} builds on {n} title you haven't watched yet. A watch plan helps you catch up at your own pace. | {title} builds on {n} titles you haven't watched yet. A watch plan helps you catch up at your own pace.",
+            "plan": "See the title | See the {n} titles",
+            "direct": "Jump straight in",
+            "notRecommended": "(not recommended)"
+        },
+        "confirm": {
+            "title": "Jump straight in?",
+            "body": "{title} builds on {n} title you haven't watched yet. You can follow it, but you'll miss some context. | {title} builds on {n} titles you haven't watched yet. You can follow it, but you'll miss some context.",
+            "what": "What happens",
+            "here": "“You are here” moves to {title}",
+            "open": "That title stays open in your list; it doesn't count as skipped | The {n} titles stay open in your list; they don't count as skipped",
+            "recap": "The recap for {title} opens on “Only missed”",
+            "plan": "Make a watch plan instead",
+            "jump": "Yes, jump straight in"
+        },
+        "done": "You start at {title}"
+    }
+}

@@ -1,6 +1,7 @@
 <template>
     <!-- Sheet below 1200 px, centred dialog from 1200 px (desktop). The content
-         slot is rendered only while open, so nothing reaches the DOM before. -->
+         slot is rendered only while open, so nothing reaches the DOM before.
+         Optional `leading` slot: media next to the heading (poster in JumpInSheet). -->
     <UiDialog
         v-if="isDesktop"
         :open="open"
@@ -10,6 +11,9 @@
         data-variant="dialog"
         @update:open="emit('update:open', $event)"
     >
+        <template v-if="$slots.leading" #leading>
+            <slot name="leading" />
+        </template>
         <slot v-if="open" />
         <template v-if="$slots.note" #note>
             <slot name="note" />
@@ -25,8 +29,13 @@
         @update:open="emit('update:open', $event)"
     >
         <template #header="{ titleId }">
-            <h2 :id="titleId" class="type-display text-[1.625rem] leading-tight text-fg">{{ title }}</h2>
-            <p v-if="description" class="mt-1 text-sm text-fg-muted">{{ description }}</p>
+            <div class="flex items-center gap-3.5">
+                <slot name="leading" />
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <h2 :id="titleId" class="type-display text-[1.625rem] leading-tight text-fg">{{ title }}</h2>
+                    <p v-if="description" class="mt-1 text-sm text-fg-muted">{{ description }}</p>
+                </div>
+            </div>
         </template>
         <slot v-if="open" />
         <template v-if="$slots.note || $slots.actions" #footer="{ close }">

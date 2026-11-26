@@ -2,12 +2,31 @@ import type { WatchStatus } from '#shared/catalog'
 import { WATCH_STATUSES } from '#shared/catalog'
 import type { ProgressRemote, RemoteProgressRow } from '~/stores/progress'
 import type { ProfileRemote, ProfileRow } from '~/stores/profile'
+import { parseWatchPlan, type WatchPlan, type WatchPlanRemote } from '~/stores/watchPlan'
 import { connectAccount, disconnectAccount, takeGuestMergeRequest } from '~/utils/accountSession'
 import { getStorage } from '~/utils/storage'
 import type { Database } from '~~/types/supabase'
 
 function isWatchStatus(value: string): value is WatchStatus {
     return (WATCH_STATUSES as readonly string[]).includes(value)
+}
+
+const PLAN_COLUMNS = 'id, target_slug, scope, per_week, reminder_days, reminder_time, timezone, status, created_at'
+
+type PlanRow = Pick<Database['public']['Tables']['watch_plans']['Row'], 'id' | 'target_slug' | 'scope' | 'per_week' | 'reminder_days' | 'reminder_time' | 'timezone' | 'status' | 'created_at'>
+
+function planFromRow(row: PlanRow): WatchPlan | null {
+    return parseWatchPlan({
+        id: row.id,
+        targetSlug: row.target_slug,
+        scope: row.scope,
+        perWeek: row.per_week,
+        reminderDays: row.reminder_days,
+        reminderTime: row.reminder_time,
+        timezone: row.timezone,
+        status: row.status,
+        createdAt: row.created_at,
+    })
 }
 
 const PROFILE_COLUMNS = 'id, experience_mode, spoiler_mode, here_title_id, username, display_name, avatar_url, show_in_global_ranking, share_progress_with_friends, xp_total, created_at'
@@ -26,10 +45,12 @@ export default defineNuxtPlugin(() => {
     const settings = useSettingsStore()
     const progress = useProgressStore()
     const profile = useProfileStore()
-    const stores = { settings, progress, profile }
+    const watchPlan = useWatchPlanStore()
+    const stores = { settings, progress, profile, watchPlan }
 
     if (!settings.hydrated) settings.hydrate()
     progress.hydrate()
+    watchPlan.hydrate()
 
     async function loadTitleIds() {
         await catalog.loadTitleIds(async () => {
@@ -63,6 +84,41 @@ export default defineNuxtPlugin(() => {
                             { user_id: userId, title_id: titleId, status, watched_at: status === 'watched' ? at : null },
                             { onConflict: 'user_id,title_id' },
                         )
+                if (error) throw error
+            },
+        }
+    }
+
+    function watchPlanRemote(userId: string): WatchPlanRemote {
+        return {
+            userId,
+            async fetchActive() {
+                const { data, error } = await client.from('watch_plans').select(PLAN_COLUMNS)
+                    .eq('user_id', userId).eq('status', 'active').maybeSingle()
+                if (error) throw error
+                return data ? planFromRow(data) : null
+            },
+            async replace(plan) {
+                // One active plan per user (partial unique index): cancel first, then insert.
+                const cancelled = await client.from('watch_plans').update({ status: 'cancelled' })
+                    .eq('user_id', userId).eq('status', 'active')
+                if (cancelled.error) throw cancelled.error
+                const { data, error } = await client.from('watch_plans').insert({
+                    user_id: userId,
+                    target_slug: plan.targetSlug,
+                    scope: plan.scope,
+                    per_week: plan.perWeek,
+                    reminder_days: plan.reminderDays,
+                    reminder_time: plan.reminderTime,
+                    timezone: plan.timezone,
+                    status: 'active',
+                    created_at: plan.createdAt,
+                }).select(PLAN_COLUMNS).single()
+                if (error) throw error
+                return planFromRow(data) ?? plan
+            },
+            async setStatus(id, status) {
+                const { error } = await client.from('watch_plans').update({ status }).eq('id', id).eq('user_id', userId)
                 if (error) throw error
             },
         }
@@ -108,9 +164,15 @@ export default defineNuxtPlugin(() => {
         void connectAccount(stores, {
             profile: profileRemote(userId),
             progress: progressRemote(userId),
+            watchPlan: watchPlanRemote(userId),
             prepare: loadTitleIds,
         }, { mergeGuest })
     }, { immediate: true, flush: 'sync' })
+
+    // The plan completes by itself once all its titles and the target are watched.
+    watch(() => progress.statusMap, () => {
+        void watchPlan.checkCompletion()
+    }, { immediate: true })
 
     window.addEventListener('online', () => {
         void progress.flushPending()

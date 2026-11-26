@@ -47,15 +47,16 @@
                     </template>
                 </HomeNextUpCard>
 
-                <!-- "Kijk hierna" (C44ko2 / e2k0Ij / ygmiY): one primary action, mark as watched. -->
+                <!-- "Kijk hierna" (C44ko2 / e2k0Ij / ygmiY), or the plan's next title (OtqhL): one primary action, mark as watched. -->
                 <HomeNextUpCard
-                    v-else-if="hereTitle"
+                    v-else-if="heroTitle"
                     variant="next"
-                    :title="hereTitle.title"
+                    :title="heroTitle.title"
                     :meta="hereMeta"
                     :label="hereLabel"
                     :heading="$t('home.nextUp.label')"
-                    :backdrop="hereTitle.backdrop_url"
+                    :backdrop="heroTitle.backdrop_url"
+                    :data-plan="plan ? plan.targetSlug : undefined"
                 >
                     <template #actions>
                         <UiButton class="flex-1 tablet:flex-none desktop:px-7" data-testid="next-up-watched" @click="markHereWatched">
@@ -64,8 +65,8 @@
                         <UiButton
                             variant="secondary"
                             class="border-border bg-overlay tablet:bg-surface-2 desktop:bg-overlay"
-                            :to="`/title/${hereTitle.slug}`"
-                            :aria-label="$t('home.nextUp.detailsLabel', { title: hereTitle.title })"
+                            :to="`/title/${heroTitle.slug}`"
+                            :aria-label="$t('home.nextUp.detailsLabel', { title: heroTitle.title })"
                             data-testid="next-up-details"
                         >
                             {{ $t('home.nextUp.details') }}
@@ -90,6 +91,17 @@
 
             <div class="mx-auto flex max-w-content flex-col gap-9 px-5 pt-2 pb-9 tablet:gap-9 tablet:px-gutter-d tablet:pt-9 tablet:pb-12 desktop:pt-4 desktop:pb-18">
                 <h1 class="sr-only">{{ $t('home.pageTitle') }}</h1>
+
+                <!-- Watch plan (OtqhL): above the countdown on every width. -->
+                <HomePlanCard
+                    v-if="plan"
+                    class="-mb-1 tablet:mb-0"
+                    :target-slug="plan.targetSlug"
+                    :target-title="plan.targetTitle"
+                    :days="plan.week"
+                    :finish="plan.finish"
+                    @stop="stopPlan"
+                />
 
                 <!-- Signed out (f4HOeX / I3AUo). -->
                 <UiInfoBar
@@ -192,6 +204,10 @@ const { formatRuntime, formatDate } = useFormat()
 const {
     loading,
     hereTitle,
+    heroTitle,
+    plan,
+    planShortTitle,
+    stopPlan,
     herePosition,
     releaseDay,
     releaseKeyArt,
@@ -209,6 +225,7 @@ const ticketsOpen = ref(false)
 const showGuestBar = computed(() => progress.isGuest && settings.isGuestBarVisible(progress.ticks))
 
 const hereLabel = computed(() => {
+    if (plan.value) return t('plan.hero', { title: planShortTitle.value, index: plan.value.position, total: plan.value.total })
     const position = herePosition.value
     if (!position) return t('home.nextUp.label')
     return t(position.allMovies ? 'home.nextUp.positionMovie' : 'home.nextUp.positionTitle', {
@@ -219,7 +236,7 @@ const hereLabel = computed(() => {
 })
 
 const hereMeta = computed(() => {
-    const title = hereTitle.value
+    const title = heroTitle.value
     if (!title) return ''
     return [title.release_date.slice(0, 4), formatRuntime(title.runtime_minutes), t(typeLabelKey(title.type)), title.streaming_platform]
         .filter(Boolean)

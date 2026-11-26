@@ -138,11 +138,14 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('mark-watched')).toHaveCount(0)
         await expect(page.getByText('There\'s no summary yet. It will appear around the release.')).toBeVisible()
 
-        await page.getByTestId('readiness-toggle').click()
-        await expect(page.getByTestId('readiness').getByRole('listitem')).toHaveCount(8)
-
         // d3TY0: no published recap for Doomsday, so no "What came before" row.
         await expect(page.getByTestId('open-recap')).toHaveCount(0)
+
+        // Phase 6: "See the 8 titles" leads to the watch plan with those 8 titles + the goal.
+        await page.getByTestId('readiness-plan').click()
+        await expect(page).toHaveURL(/\/plan\/new\?target=avengers-doomsday$/)
+        await expect(page.getByTestId('plan-item')).toHaveCount(8)
+        await expect(page.getByTestId('plan-goal')).toHaveAttribute('data-slug', 'avengers-doomsday')
 
         // The empty state stays reachable through the deep link.
         await page.goto('/title/avengers-doomsday?recap=1')

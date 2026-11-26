@@ -166,10 +166,15 @@ export const useProfileStore = defineStore('profile', () => {
         await remote.update({ spoiler_mode: on ? 'smart' : 'reveal_all' })
     }
 
-    /** Jump-in (phase 6) sets the anchor; null clears it. */
+    /**
+     * Jump-in (utils/jumpIn.ts) sets the anchor; null clears it. Throws when
+     * the slug has no database id yet (the slug <-> id map is not loaded), so
+     * an unknown slug never clears the anchor by accident.
+     */
     async function saveHereSlug(slug: string | null): Promise<void> {
         if (!remote || !profile.value) return
         const id = slug ? useCatalogStore().idBySlug.get(slug) ?? null : null
+        if (slug && id === null) throw new Error(`Unknown title: ${slug}`)
         profile.value = { ...profile.value, hereTitleId: id }
         await remote.update({ here_title_id: id })
     }

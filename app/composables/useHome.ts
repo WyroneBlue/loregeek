@@ -8,8 +8,11 @@ import {
     readinessCount,
     releasedToday,
     selectHereSlug,
+    shortTitle,
     sortTitles,
+    weekStrip,
     type ReadinessCount,
+    type WeekDay,
 } from '#shared/catalog'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import { contextSummaries } from '~/data/catalog'
@@ -22,6 +25,17 @@ export interface PhaseStripItem {
     here: boolean
 }
 
+export interface HomePlan {
+    targetSlug: string
+    targetTitle: string
+    /** Next title of the plan (an item, then the target). */
+    next: McuTitle
+    position: number
+    total: number
+    week: WeekDay[]
+    finish: Date
+}
+
 export interface HomeCountdown {
     title: McuTitle
     days: number
@@ -31,14 +45,16 @@ export interface HomeCountdown {
 /**
  * View model for the home screen (C44ko2 / e2k0Ij / ygmiY): "Kijk hierna",
  * the countdown to the next release, the current phase and the release-day
- * hero. Everything derives from the local-first stores, so it works for guests.
+ * hero. With an active watch plan (OtqhL) the hero follows the plan's next
+ * title and the plan card shows this week. Everything derives from the
+ * local-first stores, so it works for guests.
  */
 export function useHome() {
     const { t } = useI18n()
     const catalog = useCatalogStore()
     const settings = useSettingsStore()
     const progress = useProgressStore()
-    const profile = useProfileStore()
+    const watchPlan = useWatchPlanStore()
     const toast = useToast()
     const today = useState('home-today', () => new Date())
 
@@ -52,9 +68,30 @@ export function useHome() {
         return set
     })
 
-    const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, profile.hereSlug))
+    const anchor = useHereAnchor()
+    const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, anchor.value))
     const hereTitle = computed(() => (hereSlug.value ? catalog.title(hereSlug.value) ?? null : null))
     const herePosition = computed(() => (hereSlug.value ? phasePosition(hereSlug.value, ordered.value) : null))
+
+    const plan = computed<HomePlan | null>(() => {
+        const view = watchPlan.viewAt(today.value)
+        if (!view?.nextSlug) return null
+        const next = catalog.title(view.nextSlug)
+        const target = catalog.title(view.plan.targetSlug)
+        if (!next || !target) return null
+        return {
+            targetSlug: target.slug,
+            targetTitle: target.title,
+            next,
+            position: view.position,
+            total: view.total,
+            week: weekStrip(view.slots, today.value),
+            finish: view.finish,
+        }
+    })
+
+    /** The hero title: the plan's next title, otherwise "Hier ben je". */
+    const heroTitle = computed(() => plan.value?.next ?? hereTitle.value)
 
     /** A title that comes out today takes over the hero ("Vandaag in de bioscoop"). */
     const releaseDay = computed(() => releasedToday(catalog.titles, today.value))
@@ -93,7 +130,7 @@ export function useHome() {
     })
 
     function markHereWatched(): void {
-        const title = hereTitle.value
+        const title = heroTitle.value
         if (!title) return
         const change = progress.setStatus(title.slug, 'watched')
         toast.show({
@@ -106,9 +143,25 @@ export function useHome() {
         })
     }
 
+    async function stopPlan(): Promise<void> {
+        const stopped = await watchPlan.cancel()
+        if (!stopped) return
+        const target = catalog.title(stopped.targetSlug)
+        toast.show({
+            message: t('plan.stopped', { title: target?.title ?? stopped.targetSlug }),
+            onUndo: () => {
+                void watchPlan.restore(stopped)
+            },
+        })
+    }
+
     return {
         loading,
         hereTitle,
+        heroTitle,
+        plan,
+        planShortTitle: computed(() => (plan.value ? shortTitle(plan.value.targetTitle) : '')),
+        stopPlan,
         herePosition,
         releaseDay,
         releaseKeyArt,

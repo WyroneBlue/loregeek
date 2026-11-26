@@ -86,6 +86,8 @@ const I18N_STRICT_FILES = [
     'app/components/settings/*.vue',
     'app/components/profile/*.vue',
     'app/components/legal/*.vue',
+    'app/pages/plan/*.vue',
+    'app/components/plan/*.vue',
 ]
 
 export default withNuxt(

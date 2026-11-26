@@ -10,23 +10,30 @@
  *   profile (profiles.experience_mode / spoiler_mode), instead of letting the
  *   account values overwrite them;
  * - moves guest progress into the account (progress.mergeGuestIntoAccount,
- *   watched wins) and clears the guest copy.
+ *   watched wins) and clears the guest copy;
+ * - moves the guest watch plan into the account when it is newer than the
+ *   account's active plan (watchPlan.attachAccount) and clears the guest copy;
+ * - carries a guest "Direct instappen" anchor (settings.jumpInTarget) into
+ *   profiles.here_title_id when the account has none yet.
  * A restored session (page reload) has no request, so the account values win.
  */
 import type { ProfileRemote, ProfileSnapshot, useProfileStore } from '~/stores/profile'
 import type { ProgressRemote, useProgressStore } from '~/stores/progress'
 import type { useSettingsStore } from '~/stores/settings'
+import type { useWatchPlanStore, WatchPlanRemote } from '~/stores/watchPlan'
 import { readJson, removeKey, STORAGE_KEYS, writeJson, type KeyValueStorage } from './storage'
 
 export interface AccountStores {
     settings: ReturnType<typeof useSettingsStore>
     profile: ReturnType<typeof useProfileStore>
     progress: ReturnType<typeof useProgressStore>
+    watchPlan?: ReturnType<typeof useWatchPlanStore>
 }
 
 export interface AccountRemotes {
     profile: ProfileRemote
     progress: ProgressRemote
+    watchPlan?: WatchPlanRemote
     /** Runs alongside the profile load and before progress sync (loads the slug <-> id map). */
     prepare?: () => Promise<void>
 }
@@ -38,6 +45,8 @@ export interface ConnectResult {
     /** The guest's mode / spoiler choice was written to the profile. */
     mergedMode: boolean
     mergedSpoilerFilter: boolean
+    /** The guest's jump-in target became profiles.here_title_id. */
+    mergedHere: boolean
 }
 
 /** Marks the next sign-in as an explicit login/sign-up: guest data moves into the account. */
@@ -65,6 +74,7 @@ export async function connectAccount(
     // Captured before anything async: the guest's own choices.
     const guestMode = options.mergeGuest && settings.modeExplicit ? settings.mode : null
     const guestSpoiler = options.mergeGuest && settings.spoilerFilterExplicit ? settings.spoilerFilter : null
+    const guestJump = options.mergeGuest ? settings.jumpInTarget : null
 
     // profile.load() flips status to 'loading' synchronously, which route
     // middleware (username.global.ts) waits on.
@@ -72,6 +82,7 @@ export async function connectAccount(
 
     let mergedMode = false
     let mergedSpoilerFilter = false
+    let mergedHere = false
     if (snapshot) {
         settings.applyAccount({
             mode: guestMode ?? snapshot.experienceMode,
@@ -86,6 +97,10 @@ export async function connectAccount(
             mergedSpoilerFilter = true
             if (guestSpoiler !== snapshot.spoilerFilter) writes.push(profile.saveSpoilerFilter(guestSpoiler))
         }
+        if (guestJump && snapshot.hereTitleId === null) {
+            mergedHere = true
+            writes.push(profile.saveHereSlug(guestJump))
+        }
         // A failed profile write keeps the local value; the next change retries.
         await Promise.all(writes.map(write => write.catch(() => {})))
     }
@@ -97,8 +112,11 @@ export async function connectAccount(
 
     await progress.attachAccount(remotes.progress)
     const mergedTitles = options.mergeGuest ? await progress.mergeGuestIntoAccount() : 0
+    if (stores.watchPlan && remotes.watchPlan) {
+        await stores.watchPlan.attachAccount(remotes.watchPlan, { mergeGuest: options.mergeGuest })
+    }
 
-    return { profile: snapshot, mergedTitles, mergedMode, mergedSpoilerFilter }
+    return { profile: snapshot, mergedTitles, mergedMode, mergedSpoilerFilter, mergedHere }
 }
 
 /** Back to guest state after sign-out. */
@@ -106,4 +124,5 @@ export function disconnectAccount(stores: AccountStores): void {
     stores.settings.attachRemote(null)
     stores.profile.clear()
     stores.progress.detachAccount()
+    stores.watchPlan?.detachAccount()
 }

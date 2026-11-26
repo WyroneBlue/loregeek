@@ -19,8 +19,16 @@ export const STORAGE_KEYS = {
     order: 'loregeek:order',
     spoilerFilter: 'loregeek:spoiler-filter',
     guestBar: 'loregeek:guest-bar',
-    /** Target slug of the last "Direct instappen" jump (phase 6 sets it; the recap reads it). */
+    /**
+     * Target slug of the last "Direct instappen" jump (utils/jumpIn.ts). For
+     * guests it is also the "Hier ben je" anchor; the recap of that title
+     * opens on "Alleen gemist".
+     */
     jumpInTarget: 'loregeek:jump-in-target',
+    /** Guest watch plan (stores/watchPlan.ts); moved into the account on login. */
+    plan: 'loregeek:plan',
+    /** Per-account cache of the active watch plan (plus whether it still has to be sent). */
+    accountPlan: (userId: string) => `loregeek:plan:${userId}`,
     /** Guest progress (only on this device). */
     progress: 'loregeek:progress',
     /** Per-account cache of synced progress plus unsynced changes. */
