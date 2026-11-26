@@ -82,6 +82,11 @@ export const SCOPED_FILES = [
     'app/components/badges',
     'app/components/notifications',
     'app/components/community',
+    'app/pages/quiz',
+    'app/components/title/Reviews.vue',
+    'app/components/title/ReviewCard.vue',
+    'app/components/title/ReviewSheet.vue',
+    'app/components/title/TitleRating.vue',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

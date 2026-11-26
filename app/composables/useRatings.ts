@@ -1,5 +1,10 @@
-import type { Database } from '~/types/supabase'
+import type { Database } from '~~/types/supabase'
 
+/**
+ * The signed-in user's own star rating (ratings rows are own-only under RLS).
+ * The first rating's 25 XP comes from the trg_ratings_xp trigger; the
+ * community average comes from title_rating_stats through GET /api/reviews.
+ */
 export function useRatings() {
     const client = useSupabaseClient<Database>()
     const user = useSupabaseUser()
@@ -16,23 +21,12 @@ export function useRatings() {
         return data?.rating ?? null
     }
 
-    async function setRating(titleId: number, rating: number): Promise<{ isFirst: boolean }> {
-        if (!user.value) return { isFirst: false }
-
-        const existing = await getMyRating(titleId)
-        const isFirst = existing === null
-
+    async function setRating(titleId: number, rating: number): Promise<void> {
+        if (!user.value) return
         const { error } = await client
             .from('ratings')
-            .upsert({
-                user_id: user.value.id,
-                title_id: titleId,
-                rating,
-            }, { onConflict: 'user_id,title_id' })
+            .upsert({ user_id: user.value.id, title_id: titleId, rating }, { onConflict: 'user_id,title_id' })
         if (error) throw error
-
-        // The first rating's 25 XP comes from the trg_ratings_xp trigger.
-        return { isFirst }
     }
 
     async function clearRating(titleId: number): Promise<void> {
@@ -45,21 +39,5 @@ export function useRatings() {
         if (error) throw error
     }
 
-    async function getStats(titleId: number): Promise<{ avg: number; count: number } | null> {
-        const { data, error } = await client
-            .from('title_rating_stats')
-            .select('avg_rating, rating_count')
-            .eq('title_id', titleId)
-            .maybeSingle()
-        if (error) throw error
-        if (!data) return null
-        return { avg: Number(data.avg_rating), count: Number(data.rating_count) }
-    }
-
-    return {
-        getMyRating,
-        setRating,
-        clearRating,
-        getStats,
-    }
+    return { getMyRating, setRating, clearRating }
 }

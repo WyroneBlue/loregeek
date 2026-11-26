@@ -19,7 +19,7 @@
             </span>
         </span>
         <figcaption v-if="size === 'md'" class="flex w-full flex-col gap-0.5">
-            <span :class="['font-poster text-base font-extrabold uppercase leading-tight break-words', earned ? 'text-fg' : 'text-fg-muted']">{{ name }}</span>
+            <span :class="['font-poster text-base font-extrabold uppercase leading-tight break-normal hyphens-auto', earned ? 'text-fg' : 'text-fg-muted']">{{ name }}</span>
             <span v-if="sub" class="text-xs text-fg-muted">{{ sub }}</span>
             <span class="sr-only">{{ earned ? $t('components.badge.earned') : $t('components.badge.locked') }}</span>
         </figcaption>

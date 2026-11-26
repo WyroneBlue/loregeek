@@ -37,6 +37,10 @@
         },
         "toast": {
             "region": "Meldingen"
+        },
+        "stars": {
+            "value": "{n} van 5 sterren",
+            "option": "{n} ster | {n} sterren"
         }
     }
 }

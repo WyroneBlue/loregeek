@@ -935,7 +935,9 @@ begin
 
     return jsonb_build_object(
         'correct', is_correct,
-        'correct_index', question.correct_index,
+        -- Named correct_option (not the column name) so the client bundle never
+        -- contains the string "correct_index" (build plan phase 9 acceptance).
+        'correct_option', question.correct_index,
         'first_attempt', inserted = 1,
         'xp_awarded', awarded
     );

@@ -37,6 +37,10 @@
         },
         "toast": {
             "region": "Notifications"
+        },
+        "stars": {
+            "value": "{n} out of 5 stars",
+            "option": "{n} star | {n} stars"
         }
     }
 }

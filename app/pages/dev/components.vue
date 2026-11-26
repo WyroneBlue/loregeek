@@ -218,8 +218,8 @@
         <!-- Rating + XP -->
         <section class="flex flex-col gap-4" aria-labelledby="sec-rating">
             <h2 id="sec-rating" class="text-meta font-medium text-fg-muted">{{ t('dev.sections.rating') }}</h2>
-            <UiStarRating v-model="rating" @clear="rating = null" />
-            <UiStarRating :model-value="null" :avg="4.2" :count="128" readonly size="sm" />
+            <UiStarInput v-model="rating" :label="t('dev.sections.rating')" size="lg" />
+            <UiStarInput :model-value="4" readonly size="sm" />
             <div class="max-w-80">
                 <UiXPBar :xp="1240" :level="3" :level-name="t('dev.sample.levelName')" />
             </div>

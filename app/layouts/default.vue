@@ -16,14 +16,14 @@
             :class="[
                 'focus:outline-none',
                 fullWidth ? 'w-full' : 'mx-auto w-full max-w-content px-gutter-m tablet:px-gutter-d',
-                focusMode ? '' : 'pb-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:pb-8',
+                focusMode || hideBottomNav ? '' : 'pb-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:pb-8',
             ]"
         >
             <slot />
         </main>
 
-        <LayoutBottomNav v-if="!focusMode" />
-        <LayoutToastRegion :with-bottom-nav="!focusMode" />
+        <LayoutBottomNav v-if="!focusMode && !hideBottomNav" />
+        <LayoutToastRegion :with-bottom-nav="!focusMode && !hideBottomNav" />
         <!-- DXUky: celebration when the server awarded a new badge. -->
         <BadgesBadgeEarned />
 
@@ -41,4 +41,5 @@ const route = useRoute()
 // Pages opt out of the 1124px content column with definePageMeta({ layoutWidth: 'full' })
 // (legacy full-bleed pages such as the 3D timeline).
 const fullWidth = computed(() => route.meta.layoutWidth === 'full')
+const hideBottomNav = computed(() => route.meta.hideBottomNav === true)
 </script>

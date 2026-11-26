@@ -43,3 +43,26 @@ export function formatRelativeDaysIntl(
     const days = calendarDaysBetween(now, value)
     return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(days, 'day')
 }
+
+const TIME_AGO_UNITS: ReadonlyArray<[Intl.RelativeTimeFormatUnit, number]> = [
+    ['year', 365 * DAY_MS],
+    ['month', 30 * DAY_MS],
+    ['week', 7 * DAY_MS],
+    ['day', DAY_MS],
+    ['hour', 3_600_000],
+    ['minute', 60_000],
+]
+
+/** "2 weken geleden", "1 month ago": the largest whole unit, at least minutes. */
+export function formatTimeAgoIntl(
+    value: Date | string | number,
+    locale: string,
+    now: Date | string | number = new Date(),
+): string {
+    const diff = toDate(now).getTime() - toDate(value).getTime()
+    const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'always' })
+    for (const [unit, ms] of TIME_AGO_UNITS) {
+        if (Math.abs(diff) >= ms) return rtf.format(-Math.floor(diff / ms), unit)
+    }
+    return rtf.format(0, 'minute')
+}

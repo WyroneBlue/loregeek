@@ -2,6 +2,7 @@ import {
     calendarDaysBetween,
     formatDateIntl,
     formatRelativeDaysIntl,
+    formatTimeAgoIntl,
     splitRuntime,
 } from '~/utils/format'
 
@@ -29,5 +30,13 @@ export function useFormat() {
         return formatRelativeDaysIntl(value, locale.value, now)
     }
 
-    return { formatRuntime, formatDate, formatRelativeDays, daysBetween: calendarDaysBetween }
+    function formatTimeAgo(value: Date | string | number, now?: Date | string | number): string {
+        return formatTimeAgoIntl(value, locale.value, now)
+    }
+
+    function formatNumber(value: number, options?: Intl.NumberFormatOptions): string {
+        return new Intl.NumberFormat(locale.value, options).format(value)
+    }
+
+    return { formatRuntime, formatDate, formatRelativeDays, formatTimeAgo, formatNumber, daysBetween: calendarDaysBetween }
 }

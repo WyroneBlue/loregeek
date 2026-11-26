@@ -1,235 +1,343 @@
 <template>
-    <div class="glass-card p-6">
-        <h3 class="font-display text-xl tracking-wider text-white mb-4">{{ $t('reviews.title') }}</h3>
+    <!-- "Cijfer en reviews" block of the title page (Jka4F, i4WEV): the own
+         rating card, then the reviews with one secondary "Schrijf een review".
+         Spoiler reviews collapse per shared/catalog/spoilers (shouldCollapseReview). -->
+    <section class="flex flex-col gap-5" :aria-labelledby="headingId" data-testid="title-reviews">
+        <TitleRating
+            :title="title"
+            :rating="myRating"
+            :stats="stats"
+            :signed-in="signedIn"
+            :saving="ratingSaving"
+            :sign-in-link="signInLink"
+            @rate="rate"
+        />
 
-        <!-- Write / edit form (authenticated) -->
-        <div v-if="user" class="mb-6">
-            <!-- My review status chip -->
-            <div v-if="myReview && myReview.status !== 'approved'" class="mb-3">
-                <span
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border"
-                    :class="statusChipClass"
+        <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-3">
+                <h2 :id="headingId" class="type-display text-[1.375rem] leading-none text-fg" data-testid="reviews-heading">
+                    {{ total > 0 ? $t('reviews.heading', { count: formatNumber(total) }) : $t('reviews.headingEmpty') }}
+                </h2>
+                <UiButton
+                    variant="secondary"
+                    size="sm"
+                    :to="signedIn ? undefined : signInLink"
+                    data-testid="reviews-write"
+                    @click="signedIn && openSheet()"
                 >
-                    <span class="w-1.5 h-1.5 rounded-full bg-current" />
-                    {{ statusChipLabel }}
-                </span>
+                    {{ myReview ? $t('reviews.edit') : $t('reviews.write') }}
+                </UiButton>
             </div>
 
-            <label class="text-xs text-white/30 uppercase tracking-wider block mb-2">
-                {{ $t('reviews.writeReview') }}
-            </label>
-            <textarea
-                v-model="draft"
-                :placeholder="$t('reviews.placeholder')"
-                rows="4"
-                maxlength="2000"
-                class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/25 focus:outline-none focus:border-white/30 transition-colors resize-y"
-            />
-            <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
-                <span class="text-xs font-mono" :class="draft.length > 0 && draft.trim().length < 10 ? 'text-orange-400/70' : 'text-white/30'">
-                    {{ $t('reviews.charCount', { count: draft.length, max: 2000 }) }}
-                </span>
-                <div class="flex items-center gap-3">
-                    <button
-                        v-if="myReview"
-                        type="button"
-                        class="text-xs text-white/30 hover:text-red-400 transition-colors"
-                        :disabled="submitting"
-                        @click="handleDelete"
-                    >
-                        {{ $t('reviews.deleteMine') }}
-                    </button>
-                    <button
-                        type="button"
-                        class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-sm text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                        :disabled="submitting || draft.trim().length < 10 || draft.trim().length > 2000"
-                        @click="handleSubmit"
-                    >
-                        {{ submitting ? '…' : $t('reviews.submit') }}
-                    </button>
-                </div>
+            <div v-if="loading" class="flex flex-col gap-3 py-3.5" :aria-label="$t('reviews.headingEmpty')" aria-busy="true">
+                <UiSkeleton class="h-16 w-full" />
+                <UiSkeleton class="h-16 w-full" />
             </div>
-
-            <!-- Feedback after submit -->
-            <p v-if="feedback" class="mt-2 text-sm" :class="feedbackClass">
-                {{ feedback }}
-            </p>
+            <p v-else-if="loadError" class="py-3.5 text-sm text-fg-muted" data-testid="reviews-error">{{ $t('reviews.loadError') }}</p>
+            <template v-else>
+                <ul v-if="items.length > 0" data-testid="reviews-list">
+                    <TitleReviewCard
+                        v-for="item in visibleItems"
+                        :key="item.review.id"
+                        :review="item.review"
+                        :own="item.own"
+                        :status="item.status"
+                        :collapsed="isCollapsed(item.review)"
+                        :reportable="signedIn && !item.own && !reported.has(item.review.id)"
+                        @reveal="revealed.add(item.review.id)"
+                        @report="reportTarget = item.review.id"
+                    />
+                </ul>
+                <p v-else class="py-3.5 text-sm text-fg-muted" data-testid="reviews-empty">{{ $t('reviews.empty') }}</p>
+                <button
+                    v-if="!showAll && items.length > PREVIEW_COUNT"
+                    type="button"
+                    class="inline-flex min-h-11 items-center self-start rounded-control-inner text-sm font-semibold text-accent hover:text-accent-hover"
+                    data-testid="reviews-show-all"
+                    @click="showAll = true"
+                >
+                    {{ $t('reviews.showAll', { count: formatNumber(total) }) }}
+                </button>
+            </template>
         </div>
 
-        <!-- Login CTA -->
-        <p v-else class="mb-6 text-sm text-white/40">
-            <NuxtLink to="/login" class="hover:text-white transition-colors underline underline-offset-2">
-                {{ $t('reviews.loginToReview') }}
-            </NuxtLink>
-        </p>
+        <TitleReviewSheet
+            v-if="signedIn"
+            v-model:open="sheetOpen"
+            :title="title"
+            :initial="draft"
+            :existing="Boolean(myReview)"
+            :submitting="submitting"
+            :message="sheetMessage"
+            :message-tone="sheetTone"
+            @submit="submit"
+            @delete="remove"
+        />
 
-        <!-- Approved reviews -->
-        <div v-if="loading" class="flex justify-center py-6">
-            <div class="w-5 h-5 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
-        </div>
-
-        <p v-else-if="reviews.length === 0" class="text-sm text-white/30 italic">
-            {{ $t('reviews.empty') }}
-        </p>
-
-        <ul v-else class="space-y-4">
-            <li v-for="review in reviews" :key="review.id" class="rounded-xl bg-white/5 border border-white/5 p-4">
-                <div class="flex items-center justify-between gap-3 mb-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <img
-                            v-if="review.profiles?.avatar_url"
-                            :src="review.profiles.avatar_url"
-                            alt=""
-                            class="w-6 h-6 rounded-full object-cover shrink-0"
-                        >
-                        <span class="text-sm text-white/70 truncate">
-                            {{ review.profiles?.username || '—' }}
-                        </span>
-                        <span class="text-xs text-white/25 shrink-0">{{ relativeDate(review.created_at) }}</span>
-                        <span v-if="review.updated_at !== review.created_at" class="text-xs text-white/20 shrink-0">
-                            {{ $t('reviews.edited') }}
-                        </span>
-                    </div>
-                    <button
-                        v-if="user && review.user_id !== user.id"
-                        type="button"
-                        class="text-xs shrink-0 transition-colors"
-                        :class="reportedIds.has(review.id) ? 'text-white/20 cursor-default' : 'text-white/30 hover:text-orange-400'"
-                        :disabled="reportedIds.has(review.id)"
-                        @click="handleReport(review.id)"
-                    >
-                        {{ reportedIds.has(review.id) ? $t('reviews.reported') : $t('reviews.report') }}
-                    </button>
-                </div>
-                <p class="text-sm text-white/50 leading-relaxed whitespace-pre-line">{{ review.body }}</p>
-            </li>
-        </ul>
-    </div>
+        <UiDialog
+            :open="reportTarget !== null"
+            :title="$t('reviews.reportTitle')"
+            :description="$t('reviews.reportBody')"
+            data-testid="review-report-dialog"
+            @update:open="reportTarget = $event ? reportTarget : null"
+        >
+            <template #actions="{ close }">
+                <UiButton variant="ghost" @click="close">{{ $t('reviews.cancel') }}</UiButton>
+                <UiButton data-testid="review-report-confirm" @click="report">{{ $t('reviews.reportConfirm') }}</UiButton>
+            </template>
+        </UiDialog>
+    </section>
 </template>
 
 <script setup lang="ts">
-import type { ApprovedReview, MyReview } from '~/composables/useReviews'
+import { CircleCheck } from 'lucide-vue-next'
+import { shouldCollapseReview, sortTitles } from '#shared/catalog'
+import type { PublicReview, RatingStats } from '#shared/reviews'
+import type { MyReview } from '~/composables/useReviews'
+import type { ReviewCardItem, ReviewDraft } from '~/types/reviews'
 
 const props = defineProps<{
-    titleId: number
+    slug: string
+    title: string
 }>()
 
+/** Reviews shown before "Toon alle N reviews". */
+const PREVIEW_COUNT = 3
+
 const { t, locale } = useI18n()
+const route = useRoute()
 const user = useSupabaseUser()
-const { getApprovedReviews, getMyReview, submitReview, reportReview, deleteMyReview } = useReviews()
+const catalog = useCatalogStore()
+const settings = useSettingsStore()
+const progress = useProgressStore()
+const toast = useToast()
+const rewards = useRewardsSyncRequest()
+const { formatNumber } = useFormat()
+const { getReviews, getMyReview, submitReview, reportReview, deleteMyReview } = useReviews()
+const { getMyRating, setRating } = useRatings()
+
+const headingId = `reviews-${useId()}`
+const signedIn = computed(() => Boolean(user.value))
+const signInLink = computed(() => ({ path: '/login', query: { redirect: route.fullPath } }))
 
 const loading = ref(true)
-const submitting = ref(false)
-const reviews = ref<ApprovedReview[]>([])
+const loadError = ref(false)
+const titleId = ref<number | null>(null)
+const reviews = ref<PublicReview[]>([])
+const total = ref(0)
+const stats = ref<RatingStats | null>(null)
 const myReview = ref<MyReview | null>(null)
-const draft = ref('')
-const feedback = ref('')
-const feedbackClass = ref('text-white/40')
-const reportedIds = ref<Set<number>>(new Set())
+const myRating = ref<number | null>(null)
+const ratingSaving = ref(false)
+const showAll = ref(false)
+const revealed = reactive(new Set<number>())
+const reported = reactive(new Set<number>())
+const reportTarget = ref<number | null>(null)
 
-const statusChipLabel = computed(() => {
-    if (!myReview.value) return ''
-    if (myReview.value.status === 'rejected') return t('reviews.rejected')
-    return t('reviews.pendingBadge')
-})
+const sheetOpen = ref(false)
+const submitting = ref(false)
+const sheetMessage = ref<string | null>(null)
+const sheetTone = ref<'error' | 'info'>('info')
 
-const statusChipClass = computed(() => {
-    if (myReview.value?.status === 'rejected') return 'border-red-500/30 bg-red-500/10 text-red-400'
-    return 'border-amber-500/30 bg-amber-500/10 text-amber-400'
-})
+interface ListItem {
+    review: ReviewCardItem
+    own: boolean
+    status: 'pending' | 'rejected' | null
+}
 
-function relativeDate(iso: string): string {
-    const diffMs = new Date(iso).getTime() - Date.now()
-    const rtf = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' })
-    const units: [Intl.RelativeTimeFormatUnit, number][] = [
-        ['year', 1000 * 60 * 60 * 24 * 365],
-        ['month', 1000 * 60 * 60 * 24 * 30],
-        ['week', 1000 * 60 * 60 * 24 * 7],
-        ['day', 1000 * 60 * 60 * 24],
-        ['hour', 1000 * 60 * 60],
-        ['minute', 1000 * 60],
-    ]
-    for (const [unit, ms] of units) {
-        if (Math.abs(diffMs) >= ms) {
-            return rtf.format(Math.round(diffMs / ms), unit)
-        }
+/** Own review first (also while pending or rejected, visible only to its author), then the rest. */
+const items = computed<ListItem[]>(() => {
+    const mine = myReview.value
+    const list: ListItem[] = reviews.value
+        .filter(review => review.id !== mine?.id)
+        .map(review => ({ review, own: false, status: null }))
+    if (mine) {
+        const fromServer = reviews.value.find(review => review.id === mine.id)
+        const status = mine.status === 'approved' ? null : mine.status === 'rejected' ? 'rejected' : 'pending'
+        list.unshift({
+            own: true,
+            status,
+            review: fromServer ?? {
+                id: mine.id,
+                body: mine.body,
+                created_at: mine.created_at,
+                rating: myRating.value,
+                contains_spoilers: mine.contains_spoilers,
+                reviewer: { display_name: null, username: null, avatar_url: null },
+            },
+        })
     }
-    return rtf.format(0, 'minute')
+    return list
+})
+const visibleItems = computed(() => (showAll.value ? items.value : items.value.slice(0, PREVIEW_COUNT)))
+
+/** Released titles of the active mode in viewing order (the collapse rule's "later" titles). */
+const orderedSlugs = computed(() => sortTitles(catalog.forMode(settings.mode), 'release')
+    .filter(entry => entry.release_status === 'released')
+    .map(entry => entry.slug))
+const watched = computed(() => {
+    const set = new Set<string>()
+    for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)
+    return set
+})
+
+/** The own review never collapses; spoiler filter off shows everything (as for synopses). */
+function isCollapsed(review: { id: number, contains_spoilers: boolean }): boolean {
+    if (revealed.has(review.id) || review.id === myReview.value?.id) return false
+    if (!settings.spoilerFilter) return false
+    return shouldCollapseReview(
+        { title_slug: props.slug, contains_spoilers: review.contains_spoilers },
+        { watched: watched.value, orderedSlugs: orderedSlugs.value },
+    )
+}
+
+const draft = computed<ReviewDraft>(() => ({
+    body: myReview.value?.body ?? '',
+    rating: myRating.value,
+    containsSpoilers: myReview.value?.contains_spoilers ?? false,
+}))
+
+async function loadList() {
+    const list = await getReviews(props.slug)
+    titleId.value = list.title_id
+    reviews.value = list.reviews
+    total.value = list.total
+    stats.value = list.stats
+}
+
+async function loadOwn() {
+    if (!user.value || titleId.value === null) {
+        myReview.value = null
+        myRating.value = null
+        return
+    }
+    const [review, rating] = await Promise.all([
+        getMyReview(titleId.value).catch(() => null),
+        getMyRating(titleId.value).catch(() => null),
+    ])
+    myReview.value = review
+    myRating.value = rating
 }
 
 async function load() {
     loading.value = true
+    loadError.value = false
+    showAll.value = false
+    revealed.clear()
     try {
-        reviews.value = await getApprovedReviews(props.titleId)
-    } catch { /* reviews unavailable */ }
-
-    if (user.value) {
-        try {
-            myReview.value = await getMyReview(props.titleId)
-            if (myReview.value) draft.value = myReview.value.body
-        } catch { /* my review unavailable */ }
+        await loadList()
+        await loadOwn()
     }
-    loading.value = false
+    catch {
+        loadError.value = true
+    }
+    finally {
+        loading.value = false
+    }
 }
 
 onMounted(load)
-watch(() => props.titleId, load)
+watch(() => props.slug, load)
+watch(() => user.value?.id ?? null, () => void loadOwn())
 
-async function handleSubmit() {
-    if (submitting.value) return
-    feedback.value = ''
-    submitting.value = true
+async function saveRating(value: number): Promise<boolean> {
+    if (titleId.value === null || value === myRating.value) return true
+    const wasFirst = myRating.value === null
+    const previous = myRating.value
+    myRating.value = value
     try {
-        const { review, status } = await submitReview(props.titleId, draft.value.trim(), locale.value)
+        await setRating(titleId.value, value)
+        // The first rating's XP comes from a trigger: refetch XP (level-up toast).
+        if (wasFirst) rewards.value++
+        return true
+    }
+    catch {
+        myRating.value = previous
+        return false
+    }
+}
+
+async function rate(value: number) {
+    ratingSaving.value = true
+    const ok = await saveRating(value)
+    ratingSaving.value = false
+    if (!ok) {
+        toast.show({ message: t('ratings.saveError'), tone: 'neutral' })
+        return
+    }
+    try {
+        await loadList()
+    }
+    catch { /* stats refresh failed; the own rating is saved */ }
+}
+
+function openSheet() {
+    sheetMessage.value = null
+    sheetOpen.value = true
+}
+
+async function submit(input: ReviewDraft) {
+    submitting.value = true
+    sheetMessage.value = null
+    try {
+        if (input.rating !== null) await saveRating(input.rating)
+        const { review, status } = await submitReview({ slug: props.slug, body: input.body, locale: locale.value, containsSpoilers: input.containsSpoilers })
         myReview.value = review
-
-        if (status === 'approved') {
-            feedback.value = t('reviews.submitted')
-            feedbackClass.value = 'text-green-400/80'
-        } else if (status === 'rejected') {
-            feedback.value = t('reviews.rejected')
-            feedbackClass.value = 'text-red-400/80'
-        } else {
-            feedback.value = t('reviews.heldForModeration')
-            feedbackClass.value = 'text-amber-400/80'
+        if (status === 'rejected') {
+            sheetTone.value = 'error'
+            sheetMessage.value = t('reviews.sheet.rejected')
+            return
         }
-
-        try {
-            reviews.value = await getApprovedReviews(props.titleId)
-        } catch { /* list refresh failed */ }
-    } catch (e) {
-        const err = e as { statusCode?: number, status?: number, data?: { message?: string }, message?: string }
-        if (err?.statusCode === 429 || err?.status === 429) {
-            feedback.value = t('reviews.rateLimited')
-        } else {
-            feedback.value = err?.data?.message || err?.message || t('reviews.rateLimited')
-        }
-        feedbackClass.value = 'text-red-400/80'
-    } finally {
+        sheetOpen.value = false
+        if (status === 'approved') rewards.value++
+        toast.show({
+            message: status === 'approved' ? t('reviews.sheet.posted') : t('reviews.sheet.held'),
+            tone: status === 'approved' ? 'success' : 'neutral',
+            icon: status === 'approved' ? CircleCheck : undefined,
+        })
+        await loadList().catch(() => undefined)
+    }
+    catch (error) {
+        const status = (error as { statusCode?: number, status?: number })?.statusCode ?? (error as { status?: number })?.status
+        sheetTone.value = 'error'
+        sheetMessage.value = status === 429 ? t('reviews.sheet.rateLimited') : t('reviews.sheet.error')
+    }
+    finally {
         submitting.value = false
     }
 }
 
-async function handleDelete() {
-    if (!myReview.value) return
+async function remove() {
+    const mine = myReview.value
+    if (!mine) return
     submitting.value = true
     try {
-        await deleteMyReview(myReview.value.id)
+        await deleteMyReview(mine.id)
         myReview.value = null
-        draft.value = ''
-        feedback.value = ''
-        reviews.value = await getApprovedReviews(props.titleId)
-    } catch { /* delete failed */ } finally {
+        sheetOpen.value = false
+        toast.show({ message: t('reviews.sheet.deleted'), tone: 'neutral' })
+        await loadList().catch(() => undefined)
+    }
+    catch {
+        sheetTone.value = 'error'
+        sheetMessage.value = t('reviews.sheet.error')
+    }
+    finally {
         submitting.value = false
     }
 }
 
-async function handleReport(id: number) {
-    if (reportedIds.value.has(id)) return
-    if (!confirm(t('reviews.reportConfirm'))) return
+async function report() {
+    const id = reportTarget.value
+    reportTarget.value = null
+    if (id === null) return
+    reported.add(id)
     try {
         await reportReview(id)
-        reportedIds.value = new Set([...reportedIds.value, id])
-    } catch { /* report failed */ }
+        toast.show({ message: t('reviews.reported'), tone: 'neutral' })
+    }
+    catch {
+        reported.delete(id)
+    }
 }
 </script>

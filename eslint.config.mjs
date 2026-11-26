@@ -12,7 +12,7 @@ const I18N_STRICT_FILES = [
     'app/layouts/default.vue',
     'app/layouts/auth.vue',
     'app/pages/dev/**/*.vue',
-    'app/pages/quiz/index.vue',
+    'app/pages/quiz/*.vue',
     'app/pages/timeline.vue',
     'app/components/timeline/TitleRow.vue',
     'app/components/timeline/FilterFields.vue',
@@ -60,7 +60,6 @@ const I18N_STRICT_FILES = [
     'app/components/ui/Sheet.vue',
     'app/components/ui/Skeleton.vue',
     'app/components/ui/SpoilerCover.vue',
-    'app/components/ui/StarRating.vue',
     'app/components/ui/StatusCheck.vue',
     'app/components/ui/Toast.vue',
     'app/components/ui/ToggleSwitch.vue',
@@ -97,6 +96,11 @@ const I18N_STRICT_FILES = [
     'app/components/badges/*.vue',
     'app/components/notifications/*.vue',
     'app/components/community/*.vue',
+    'app/components/title/Reviews.vue',
+    'app/components/title/ReviewCard.vue',
+    'app/components/title/ReviewSheet.vue',
+    'app/components/title/TitleRating.vue',
+    'app/components/ui/StarInput.vue',
 ]
 
 export default withNuxt(

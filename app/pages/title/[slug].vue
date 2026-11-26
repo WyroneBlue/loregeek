@@ -90,6 +90,9 @@
 
                     <TitleRetconNote v-if="retconVisible && title.retcon_notes" :note="title.retcon_notes" />
 
+                    <!-- Rating and reviews (Jka4F): right below the status for a watched title. -->
+                    <TitleReviews v-if="reviewsPlacement === 'top'" :slug="title.slug" :title="shortName" />
+
                     <!-- Trailer, watch, tickets, calendar (inline with the buttons on desktop for open titles). -->
                     <nav :class="['-my-2 flex flex-wrap items-center gap-x-6', linksInline && 'desktop:hidden']" :aria-label="$t('titlePage.links.label')">
                         <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-control-inner text-ui font-semibold text-accent hover:text-accent-hover" data-testid="open-trailer" @click="trailerOpen = true">
@@ -185,6 +188,9 @@
                             <p class="text-ui text-fg-2 desktop:text-base" data-testid="title-cast">{{ credits.cast.join(', ') }}</p>
                         </UiSpoilerCover>
                     </section>
+
+                    <!-- Not watched yet: reviews after the synopsis, so the page still opens on the story. -->
+                    <TitleReviews v-if="reviewsPlacement === 'bottom'" :slug="title.slug" :title="shortName" />
 
                     <TitleRelatedTitles :titles="related" />
 
@@ -348,6 +354,12 @@ const nextTitle = computed(() => {
     const next = selectHereSlug(ordered.value, progress.watchStatusOf, slug.value)
     const entry = next ? catalog.title(next) : undefined
     return entry ? { slug: entry.slug, title: entry.title } : null
+})
+
+/** Reviews only for released titles; their position depends on the watch status. */
+const reviewsPlacement = computed<'top' | 'bottom' | null>(() => {
+    if (!title.value || isUpcoming.value) return null
+    return status.value === 'watched' ? 'top' : 'bottom'
 })
 
 const retconVisible = computed(() => (title.value ? isRetconVisible(title.value, watchedSet.value) : false))

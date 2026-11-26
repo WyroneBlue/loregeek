@@ -7,6 +7,8 @@ declare module '#app' {
         navOverlay?: boolean
         /** Auth layout: where the back arrow goes without history; false hides it. */
         authBack?: string | false
+        /** Hides the mobile bottom nav (quiz questions: lcvex / qTbjQ / huoq6 have none). */
+        hideBottomNav?: boolean
     }
 }
 
@@ -15,6 +17,7 @@ declare module 'vue-router' {
         layoutWidth?: 'content' | 'full'
         navOverlay?: boolean
         authBack?: string | false
+        hideBottomNav?: boolean
     }
 }
 

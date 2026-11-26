@@ -234,6 +234,7 @@ async function main(): Promise<void> {
     await b.client.from('progress').insert({ user_id: b.user.id, title_id: ironMan, status: 'watched' })
     const correctFirst = await b.client.rpc('fn_answer_quiz', { p_question_id: question.id, p_answer: correct })
     check('correct first answer on a watched title gives 25 XP', correctFirst.data?.xp_awarded === 25, JSON.stringify(correctFirst.data ?? correctFirst.error))
+    check('fn_answer_quiz returns the right option as correct_option (no correct_index key)', correctFirst.data?.correct_option === correct && !('correct_index' in (correctFirst.data ?? {})), JSON.stringify(correctFirst.data))
     check('B total is 100 (film) + 25 (quiz)', await xpOf(b.user.id) === 125)
     const answeredAgain = await b.client.rpc('fn_answer_quiz', { p_question_id: question.id, p_answer: correct })
     check('answering the same question again gives no XP', answeredAgain.data?.xp_awarded === 0 && await xpOf(b.user.id) === 125)

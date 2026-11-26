@@ -1,23 +1,31 @@
+import { resolveContainsSpoilers } from '../../../shared/catalog/spoilers'
+import { REVIEW_MAX_LENGTH, REVIEW_MIN_LENGTH } from '../../../shared/reviews'
+
+/** Max review submissions per user per hour (append-only review_submissions log). */
+const SUBMISSIONS_PER_HOUR = 3
+
 export default defineEventHandler(async (event) => {
     const user = await requireUser(event)
     const db = adminClient()
 
-    const body = await readBody<{ title_id?: number, body?: string, locale?: string }>(event)
+    const body = await readBody<{ title_id?: number, slug?: string, body?: string, locale?: string, contains_spoilers?: unknown }>(event)
 
-    const titleId = Number(body?.title_id)
     const text = typeof body?.body === 'string' ? body.body.trim() : ''
     const locale = typeof body?.locale === 'string' && /^[a-z]{2}$/.test(body.locale) ? body.locale : 'en'
+    const markedByAuthor = body?.contains_spoilers === true
 
-    if (!Number.isInteger(titleId) || titleId <= 0) {
-        throw createError({ statusCode: 400, message: 'Invalid title_id' })
-    }
-    if (text.length < 10 || text.length > 2000) {
+    if (text.length < REVIEW_MIN_LENGTH || text.length > REVIEW_MAX_LENGTH) {
         throw createError({ statusCode: 400, message: 'Review must be between 10 and 2000 characters' })
     }
 
-    // Rate limit: max 3 submissions per user per hour, counted from the append-only
-    // review_submissions log (deleting your own review does not reset it). Every
-    // attempt that reaches moderation (one AI call) is logged first.
+    const titleId = await resolveTitleId(db, { slug: body?.slug, title_id: body?.title_id })
+    const { data: title, error: titleError } = await db.from('titles').select('id, title').eq('id', titleId).maybeSingle()
+    if (titleError) throw createError({ statusCode: 500, message: titleError.message })
+    if (!title) throw createError({ statusCode: 404, message: 'Title not found' })
+
+    // Rate limit: counted from the append-only review_submissions log, so
+    // deleting your own review does not reset it. Every attempt that reaches
+    // moderation (up to two AI calls) is logged first.
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
     const { count: recentCount, error: countError } = await db
         .from('review_submissions')
@@ -26,14 +34,15 @@ export default defineEventHandler(async (event) => {
         .gte('created_at', oneHourAgo)
 
     if (countError) throw createError({ statusCode: 500, message: countError.message })
-    if ((recentCount ?? 0) >= 3) {
+    if ((recentCount ?? 0) >= SUBMISSIONS_PER_HOUR) {
         throw createError({ statusCode: 429, message: 'Too many reviews, try again later' })
     }
 
     const { error: logError } = await db.from('review_submissions').insert({ user_id: user.id, title_id: titleId })
     if (logError) throw createError({ statusCode: 500, message: logError.message })
 
-    const moderation = await moderateReview(text, locale)
+    const moderation = await moderateReview(text, locale, { titleName: title.title })
+    const containsSpoilers = resolveContainsSpoilers(markedByAuthor, moderation.spoilerEstimate)
 
     const { data: review, error } = await db
         .from('reviews')
@@ -43,13 +52,16 @@ export default defineEventHandler(async (event) => {
             body: text,
             locale,
             status: moderation.status,
+            contains_spoilers: containsSpoilers,
             moderation: {
                 source: moderation.source,
                 reason: moderation.reason,
+                spoilers_marked_by_author: markedByAuthor,
+                spoiler_estimate: moderation.spoilerEstimate,
                 moderated_at: new Date().toISOString(),
             },
         }, { onConflict: 'user_id,title_id' })
-        .select()
+        .select('id, title_id, body, locale, status, contains_spoilers, created_at, updated_at')
         .single()
 
     if (error) throw createError({ statusCode: 400, message: error.message })

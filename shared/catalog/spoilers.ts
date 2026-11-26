@@ -82,3 +82,12 @@ export interface CastViewer {
 export function isCastVisible(viewer: CastViewer): boolean {
     return !viewer.spoilerFilterOn || viewer.watched || viewer.isHere || viewer.revealed
 }
+
+/**
+ * contains_spoilers for a new review: the author's "Bevat spoilers" switch OR
+ * the classifier's estimate. The estimate can only add the flag, never clear
+ * the author's choice, and a missing estimate (no classifier) changes nothing.
+ */
+export function resolveContainsSpoilers(markedByAuthor: boolean, classifierEstimate: boolean | null): boolean {
+    return markedByAuthor || classifierEstimate === true
+}

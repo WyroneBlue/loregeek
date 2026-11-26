@@ -16,6 +16,9 @@ const LANE = process.env.E2E_LANE ?? 'phase0'
 const PORT = Number(process.env.E2E_PORT ?? 4310)
 const BASE_URL = `http://127.0.0.1:${PORT}`
 
+/** Static build output of this lane (checked by tests/e2e/bundle.spec.ts). */
+export const E2E_OUTPUT_DIR = `.output-e2e-${LANE}`
+
 /** Fake Supabase host baked into the E2E build; every request to it is stubbed. */
 export const SUPABASE_STUB_URL = 'http://supabase.e2e.test'
 
@@ -44,7 +47,7 @@ export default defineConfig({
         stdout: 'pipe',
         env: {
             NUXT_BUILD_DIR: `.nuxt-e2e-${LANE}`,
-            NUXT_OUTPUT_DIR: `.output-e2e-${LANE}`,
+            NUXT_OUTPUT_DIR: E2E_OUTPUT_DIR,
             E2E_PORT: String(PORT),
             E2E_SKIP_BUILD: process.env.E2E_SKIP_BUILD ?? '',
             LOREGEEK_DEV_PAGES: '1',
