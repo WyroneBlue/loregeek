@@ -35,11 +35,11 @@
             "approxHours": "± {h}"
         },
         "error": {
-            "notFoundTitle": "Page not found",
-            "notFoundBody": "This page doesn't exist or has moved.",
+            "notFoundTitle": "This page doesn't exist",
+            "notFoundBody": "The link may be old or mistyped.",
             "genericTitle": "Something went wrong",
             "genericBody": "Try again in a moment.",
-            "backHome": "Back to home"
+            "backHome": "Go home"
         },
         "meta": {
             "description": "Watch the MCU in the right order, without spoilers."

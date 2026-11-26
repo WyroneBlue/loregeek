@@ -33,14 +33,14 @@ function writeMisses(n: number) {
 }
 
 export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
-    const { settings } = useSettings()
+    const settings = useSettingsStore()
     const { isDiscovered } = useEasterEggs()
     const route = useRoute()
 
     const watcherPosition = ref<[number, number, number] | null>(null)
 
     function roll() {
-        if (!settings.showEasterEggs) {
+        if (!settings.hiddenExtras) {
             watcherPosition.value = null
             return
         }
@@ -64,7 +64,7 @@ export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
         }
     }
 
-    watch(() => settings.showEasterEggs, roll, { immediate: true })
+    watch(() => settings.hiddenExtras, roll, { immediate: true })
 
     return { watcherPosition }
 }

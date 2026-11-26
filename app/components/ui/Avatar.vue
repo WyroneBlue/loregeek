@@ -28,9 +28,9 @@ withDefaults(defineProps<{
     /** Poster image (the user's chosen favourite poster). */
     src?: string | null
     alt: string
-    size?: 'sm' | 'md' | 'lg'
+    size?: 'sm' | 'md' | 'lg' | 'xl'
 }>(), { src: null, size: 'md' })
 
-const SIZE = { sm: 'size-8', md: 'size-11', lg: 'size-20' } as const
+const SIZE = { sm: 'size-8', md: 'size-11', lg: 'size-20', xl: 'size-24' } as const
 const failed = ref(false)
 </script>

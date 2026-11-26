@@ -66,4 +66,14 @@ describe('safeRedirect', () => {
         expect(safeRedirect('https://evil.example')).toBeNull()
         expect(safeRedirect(undefined)).toBeNull()
     })
+
+    it('rejects control characters that normalize into another origin', () => {
+        expect(safeRedirect('/\t/evil.com')).toBeNull()
+        expect(safeRedirect('/\n/evil.com')).toBeNull()
+        expect(safeRedirect('/\r\n/evil.com')).toBeNull()
+        expect(safeRedirect('/\u0000/evil.com')).toBeNull()
+        expect(safeRedirect('/timeline\u007F')).toBeNull()
+        // Sanity: the URL parser really turns the tab variant into another host.
+        expect(new URL('/\t/evil.com', 'https://app.example').host).toBe('evil.com')
+    })
 })

@@ -26,14 +26,14 @@
         <LayoutToastRegion :with-bottom-nav="!focusMode" />
 
         <!-- Legacy extras, reworked in phase 11. -->
-        <EasterEggsSnapEffect v-if="settings.showEasterEggs" />
-        <EasterEggsStanLeeCameo v-if="settings.showEasterEggs" />
+        <EasterEggsSnapEffect v-if="settings.hiddenExtras" />
+        <EasterEggsStanLeeCameo v-if="settings.hiddenExtras" />
     </div>
 </template>
 
 <script setup lang="ts">
 const { focusMode } = useFocusMode()
-const { settings } = useSettings()
+const settings = useSettingsStore()
 const route = useRoute()
 
 // Pages opt out of the 1124px content column with definePageMeta({ layoutWidth: 'full' })

@@ -1,13 +1,15 @@
 /**
  * The signed-in user's profile fields the app needs now: experience mode,
- * spoiler filter, the "Hier ben je" anchor (profiles.here_title_id) and the
- * identity chosen after sign-up (username, display_name).
+ * spoiler filter, the "Hier ben je" anchor (profiles.here_title_id), the
+ * identity chosen after sign-up (username, display_name), the avatar poster
+ * path, the two privacy flags, XP and the account start date.
  * Supabase access goes through an attached remote, so the store itself stays
  * free of Nuxt composables (unit-testable).
  */
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import type { ExperienceMode } from '#shared/catalog'
+import { isAvatarPath } from '#shared/account'
 import { isExperienceMode } from '~/utils/storage'
 import { useCatalogStore } from './catalog'
 
@@ -18,6 +20,13 @@ export interface ProfileSnapshot {
     hereTitleId: number | null
     username: string | null
     displayName: string | null
+    /** TMDB poster path ("/abc.jpg"), see shared/account.ts. */
+    avatarPath: string | null
+    showInGlobalRanking: boolean
+    shareProgressWithFriends: boolean
+    /** profiles.xp_total, kept by DB triggers (never written by the client). */
+    xpTotal: number
+    createdAt: string | null
 }
 
 export interface ProfileRow {
@@ -27,9 +36,28 @@ export interface ProfileRow {
     here_title_id: number | null
     username: string | null
     display_name: string | null
+    avatar_url?: string | null
+    show_in_global_ranking?: boolean
+    share_progress_with_friends?: boolean
+    xp_total?: number | null
+    created_at?: string | null
 }
 
-export type ProfilePatch = Partial<Pick<ProfileRow, 'experience_mode' | 'spoiler_mode' | 'here_title_id' | 'username' | 'display_name'>>
+/** Only columns the `authenticated` role may update (column grants in the phase 1 migration). */
+export type ProfilePatch = Partial<Pick<ProfileRow,
+    'experience_mode' | 'spoiler_mode' | 'here_title_id' | 'username' | 'display_name'
+    | 'avatar_url' | 'show_in_global_ranking' | 'share_progress_with_friends'>>
+
+export interface ProfileEdit {
+    username: string
+    displayName: string | null
+    avatarPath: string | null
+}
+
+export interface PrivacySettings {
+    showInGlobalRanking: boolean
+    shareProgressWithFriends: boolean
+}
 
 export interface ProfileRemote {
     /** The own row (created with only `id` when missing); null when it cannot be read. */
@@ -51,6 +79,12 @@ export function profileFromRow(row: ProfileRow): ProfileSnapshot {
         hereTitleId: row.here_title_id,
         username: row.username ?? null,
         displayName: row.display_name ?? null,
+        avatarPath: isAvatarPath(row.avatar_url) ? row.avatar_url : null,
+        // Column defaults: hidden from the global ranking, visible to friends.
+        showInGlobalRanking: row.show_in_global_ranking === true,
+        shareProgressWithFriends: row.share_progress_with_friends !== false,
+        xpTotal: typeof row.xp_total === 'number' && row.xp_total > 0 ? row.xp_total : 0,
+        createdAt: row.created_at ?? null,
     }
 }
 
@@ -153,6 +187,37 @@ export const useProfileStore = defineStore('profile', () => {
         }
     }
 
+    /** Profile edit (Q1PAu): values already normalized and validated. Throws the remote error (23505 = taken). */
+    async function saveProfile(edit: ProfileEdit): Promise<void> {
+        if (!remote || !profile.value) throw new Error('Not signed in')
+        if (edit.avatarPath !== null && !isAvatarPath(edit.avatarPath)) throw new Error('Invalid avatar path')
+        await remote.update({ username: edit.username, display_name: edit.displayName, avatar_url: edit.avatarPath })
+        profile.value = { ...profile.value, username: edit.username, displayName: edit.displayName, avatarPath: edit.avatarPath }
+    }
+
+    /** Settings privacy toggles; optimistic, rolled back when the write fails. */
+    async function savePrivacy(patch: Partial<PrivacySettings>): Promise<void> {
+        if (!remote || !profile.value) throw new Error('Not signed in')
+        const before = profile.value
+        profile.value = { ...before, ...patch }
+        const row: ProfilePatch = {}
+        if (patch.showInGlobalRanking !== undefined) row.show_in_global_ranking = patch.showInGlobalRanking
+        if (patch.shareProgressWithFriends !== undefined) row.share_progress_with_friends = patch.shareProgressWithFriends
+        try {
+            await remote.update(row)
+        }
+        catch (error) {
+            if (profile.value) {
+                profile.value = {
+                    ...profile.value,
+                    showInGlobalRanking: before.showInGlobalRanking,
+                    shareProgressWithFriends: before.shareProgressWithFriends,
+                }
+            }
+            throw error
+        }
+    }
+
     async function isUsernameAvailable(username: string): Promise<boolean> {
         if (!remote) throw new Error('Not signed in')
         return remote.isUsernameAvailable(username)
@@ -170,6 +235,8 @@ export const useProfileStore = defineStore('profile', () => {
         saveSpoilerFilter,
         saveHereSlug,
         saveIdentity,
+        saveProfile,
+        savePrivacy,
         isUsernameAvailable,
     }
 })

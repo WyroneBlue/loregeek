@@ -31,7 +31,7 @@
                     @update:focused-index="focusedIndex = $event"
                 />
                 <component
-                    v-if="settings.showEasterEggs && watcherPosition"
+                    v-if="appSettings.hiddenExtras && watcherPosition"
                     :is="TheWatcher"
                     :position="watcherPosition"
                     @found="onWatcherFound"
@@ -407,7 +407,9 @@ export type { UniverseLayout } from '~/types/universe'
 
 const { focusMode, toggleFocusMode } = useFocusMode()
 const { discoverEasterEgg } = useEasterEggs()
-const { settings, currentTheme, getFavoriteCharacter } = useSettings()
+const { settings, sceneColors: currentTheme } = useSettings()
+const appSettings = useSettingsStore()
+const { reduced: reducedMotion } = useReducedMotion()
 const { showFps } = useRenderStats()
 
 if (import.meta.dev) {
@@ -480,18 +482,8 @@ watch(() => props.titles, (newTitles) => {
 })
 
 onMounted(() => {
-    prefersReducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches || settings.reducedMotion
+    prefersReducedMotion.value = reducedMotion.value
     setTimeout(() => { showDragHint.value = false }, 5000)
-
-    // Start at favorite character's first title
-    const favChar = getFavoriteCharacter()
-    if (favChar?.startFromSlug) {
-        const idx = sortedTitles.value.findIndex(t => t.slug === favChar.startFromSlug)
-        if (idx >= 0) {
-            focusedIndex.value = idx
-            selectedId.value = sortedTitles.value[idx].id
-        }
-    }
 
     const onKeydown = (e: KeyboardEvent) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return

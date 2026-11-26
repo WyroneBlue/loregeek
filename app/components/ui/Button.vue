@@ -35,7 +35,8 @@ import type { RouteLocationRaw } from 'vue-router'
 import { NuxtLink } from '#components'
 
 const props = withDefaults(defineProps<{
-    variant?: 'primary' | 'secondary' | 'ghost'
+    /** danger = the one confirming button of a destructive flow (delete account). */
+    variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
     size?: 'md' | 'sm'
     type?: 'button' | 'submit' | 'reset'
     to?: RouteLocationRaw
@@ -60,6 +61,7 @@ const isDisabled = computed(() => props.disabled || props.loading)
 const VARIANT_CLASSES = {
     primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-pressed data-[force=hover]:bg-accent-hover data-[force=pressed]:bg-accent-pressed',
     secondary: 'border border-border bg-surface-2 text-fg hover:bg-surface-hover active:bg-surface data-[force=hover]:bg-surface-hover data-[force=pressed]:bg-surface',
+    danger: 'bg-danger text-bg hover:bg-danger/90 active:bg-danger/80 data-[force=hover]:bg-danger/90 data-[force=pressed]:bg-danger/80',
     ghost: 'bg-transparent text-fg-2 hover:bg-surface-2/50 active:bg-surface-2 data-[force=hover]:bg-surface-2/50 data-[force=pressed]:bg-surface-2',
 } as const
 

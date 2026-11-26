@@ -34,7 +34,98 @@ export const STORAGE_KEYS = {
     authRedirect: 'loregeek:auth-redirect',
     /** E-mail address the last link was sent to (check-email page, resend). */
     pendingEmail: 'loregeek:pending-email',
+    /** Interface language (one of APP_LOCALES). */
+    locale: 'loregeek:locale',
+    /** "Minder beweging": true/false overrides the OS preference; absent = follow the OS. */
+    reducedMotion: 'loregeek:reduced-motion',
+    /** "Verborgen extra's": easter eggs on or off. */
+    hiddenExtras: 'loregeek:hidden-extras',
+    /** The journey-complete screen was shown once (shared/catalog/journey.ts). */
+    journeyShown: 'loregeek:journey-complete-shown',
+    /** Legacy 3D view settings (composables/useSettings.ts, reworked in phase 10). */
+    view3d: 'loregeek:view-3d',
 } as const
+
+/** The nine interface languages; `ar` is right-to-left. */
+export const APP_LOCALES = ['nl', 'en', 'es', 'pt', 'it', 'tr', 'ar', 'zh', 'ja'] as const
+export type AppLocale = (typeof APP_LOCALES)[number]
+
+export function isAppLocale(value: unknown): value is AppLocale {
+    return typeof value === 'string' && (APP_LOCALES as readonly string[]).includes(value)
+}
+
+/** Pre-rebuild settings blob (language, reducedMotion, showEasterEggs and 3D view options). */
+export const LEGACY_SETTINGS_KEY = 'lorely:settings'
+
+export interface LegacySettingsMigration {
+    locale?: AppLocale
+    reducedMotion?: boolean
+    hiddenExtras?: boolean
+}
+
+/**
+ * Moves the old `lorely:settings` blob into `loregeek:*` keys: language,
+ * reduced motion (only an explicit "on") and easter eggs fill empty keys, the
+ * 3D view options go to `loregeek:view-3d`. The old key is removed.
+ */
+export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySettingsMigration {
+    if (!storage) return {}
+    try {
+        const raw = storage.getItem(LEGACY_SETTINGS_KEY)
+        if (raw === null) return {}
+        storage.removeItem(LEGACY_SETTINGS_KEY)
+        const old = JSON.parse(raw) as Record<string, unknown>
+        if (!old || typeof old !== 'object') return {}
+        const result: LegacySettingsMigration = {}
+        if (isAppLocale(old.language) && storage.getItem(STORAGE_KEYS.locale) === null) {
+            storage.setItem(STORAGE_KEYS.locale, JSON.stringify(old.language))
+            result.locale = old.language
+        }
+        if (old.reducedMotion === true && storage.getItem(STORAGE_KEYS.reducedMotion) === null) {
+            storage.setItem(STORAGE_KEYS.reducedMotion, 'true')
+            result.reducedMotion = true
+        }
+        if (typeof old.showEasterEggs === 'boolean' && storage.getItem(STORAGE_KEYS.hiddenExtras) === null) {
+            storage.setItem(STORAGE_KEYS.hiddenExtras, JSON.stringify(old.showEasterEggs))
+            result.hiddenExtras = old.showEasterEggs
+        }
+        const VIEW_KEYS = ['scrollBehavior', 'scrollToNextEnabled', 'cameraAutoReset', 'invertGlobeDrag', 'particleDensity', 'layoutDrift', 'watcherStyle']
+        const view = Object.fromEntries(VIEW_KEYS.filter(key => key in old).map(key => [key, old[key]]))
+        if (Object.keys(view).length > 0 && storage.getItem(STORAGE_KEYS.view3d) === null) {
+            storage.setItem(STORAGE_KEYS.view3d, JSON.stringify(view))
+        }
+        return result
+    }
+    catch {
+        return {}
+    }
+}
+
+/** Storage that can list its keys (window.localStorage / sessionStorage). */
+export interface ListableStorage extends KeyValueStorage {
+    readonly length: number
+    key(index: number): string | null
+}
+
+/**
+ * Removes every `loregeek:*` key (after deleting the account). Returns the
+ * removed keys. Other origins' or libraries' keys are left alone.
+ */
+export function clearAppStorage(storage: ListableStorage | null): string[] {
+    if (!storage) return []
+    const keys: string[] = []
+    try {
+        for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i)
+            if (key && (key.startsWith('loregeek:') || key === LEGACY_SETTINGS_KEY)) keys.push(key)
+        }
+        for (const key of keys) storage.removeItem(key)
+    }
+    catch {
+        // Storage became unavailable: nothing more to clear.
+    }
+    return keys
+}
 
 /** Pre-rebuild keys, read once and then deleted. */
 export const LEGACY_KEYS = ['ck:mode', 'experience_mode', 'ck:sortBy', 'ck:viewMode'] as const

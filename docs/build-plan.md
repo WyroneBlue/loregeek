@@ -528,3 +528,10 @@
 - **Phase 14:** DB overlay of the catalog together with admin; bundled data stays the offline fallback. Acceptance: an admin edit to a title shows in the app after reload.
 - **Phase 15 (if cheap):** the empty state names the active filter ("Geen series in Fase 1"), as in the frame.
 - **Sync rule:** pending local changes always win on sync (latest user intent); watched-wins applies only to the guest-to-account merge.
+
+### Decisions in phase 5
+- **Journey complete (G9cbK / S1ndWV):** complete = all 61 Hoofdverhaal (`in_depth`) titles watched, whatever mode is active; skipped titles do not count. The screen opens once, right after the tick that completes it on this device (`app/plugins/journey-complete.client.ts`, rule in `shared/catalog/journey.ts`, flag `loregeek:journey-complete-shown`); a sync or reload with a finished journey never opens it. The profile links to `/journey-complete` while the journey is complete.
+- **Delete account:** the frame's single button is kept, but it stays disabled until the user types their username (e-mail when there is none); the server checks the same rule (`shared/account.ts`) before deleting the auth user. ON DELETE CASCADE removes every user row; the client then signs out locally and clears all `loregeek:*` keys.
+- **Privacy toggles** live in Settings (as in zJDEI / FXCI5), not in profile edit.
+- **Settings and data/delete are pages** (`/settings/data`, `/settings/delete-account`) instead of sheets, so they have a URL and work with the back button.
+- **Deferred:** notification settings row (phase 8), "Spoilers op je telefoon" row (phase 13, Android only; web shows the Android-only note), badge earned dates and "Alle 17 badges" link (phase 8), community counts (phase 8).

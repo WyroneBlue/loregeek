@@ -62,15 +62,20 @@ export const SCOPED_FILES = [
     'app/pages/onboarding.vue',
     'app/components/auth',
     'app/components/onboarding',
+    'app/pages/settings',
+    'app/pages/profile',
+    'app/pages/journey-complete.vue',
+    'app/pages/terms.vue',
+    'app/pages/privacy.vue',
+    'app/components/settings',
+    'app/components/profile',
+    'app/components/legal',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */
 export const LEGACY_FILES = new Set([
-    'app/components/ui/BadgeCard.vue', // phase 8
     'app/components/ui/CanonBadge.vue', // phase 2/3
-    'app/components/ui/GlassCard.vue', // phase 15
     'app/components/ui/PhaseTag.vue', // phase 2
-    'app/components/ui/SettingsPanel.vue', // phase 5
     'app/components/layout/AppHeader.vue', // phase 15 (replaced by Tablet/DesktopNav)
     'app/components/layout/MobileNav.vue', // phase 15 (replaced by BottomNav)
     'app/layouts/admin.vue', // phase 14

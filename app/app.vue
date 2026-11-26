@@ -22,7 +22,4 @@
 const { t } = useI18n()
 const appName = useRuntimeConfig().public.appName as string
 const description = computed(() => t('common.meta.description'))
-
-// Legacy pages still read the --theme-* variables (removed in phase 5).
-useThemeVariables()
 </script>

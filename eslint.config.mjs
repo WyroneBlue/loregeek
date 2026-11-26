@@ -76,6 +76,14 @@ const I18N_STRICT_FILES = [
     'app/pages/onboarding.vue',
     'app/components/auth/*.vue',
     'app/components/onboarding/*.vue',
+    'app/pages/settings/*.vue',
+    'app/pages/profile/*.vue',
+    'app/pages/journey-complete.vue',
+    'app/pages/terms.vue',
+    'app/pages/privacy.vue',
+    'app/components/settings/*.vue',
+    'app/components/profile/*.vue',
+    'app/components/legal/*.vue',
 ]
 
 export default withNuxt(

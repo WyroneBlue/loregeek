@@ -11,7 +11,7 @@
             'hover:bg-surface-2/50 hover:text-fg active:bg-surface-2 disabled:pointer-events-none disabled:opacity-40',
         ]"
     >
-        <component :is="icon" :class="iconSize" aria-hidden="true" />
+        <component :is="icon" :class="[iconSize, mirror && 'rtl:-scale-x-100']" aria-hidden="true" />
         <span v-if="dot" class="absolute end-2.5 top-2.5 size-2.5 rounded-full border-2 border-bg-raised bg-accent" aria-hidden="true" />
     </component>
 </template>
@@ -30,6 +30,8 @@ const props = withDefaults(defineProps<{
     disabled?: boolean
     /** Small accent dot (e.g. unread notifications). */
     dot?: boolean
+    /** Flip the icon in right-to-left locales (back arrows). */
+    mirror?: boolean
 }>(), { to: undefined, size: 'lg' })
 
 const iconSize = computed(() => ({ sm: 'size-4.5', md: 'size-5', lg: 'size-5.5' })[props.size])

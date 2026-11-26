@@ -11,6 +11,7 @@
                 :autocomplete="autocomplete"
                 :inputmode="inputmode"
                 :required="required"
+                :maxlength="maxlength"
                 :disabled="disabled"
                 :aria-invalid="error ? 'true' : undefined"
                 :aria-describedby="describedBy"
@@ -59,6 +60,7 @@ const props = withDefaults(defineProps<{
     inputmode?: 'text' | 'email' | 'search' | 'url' | 'tel' | 'numeric'
     required?: boolean
     disabled?: boolean
+    maxlength?: number
     id?: string
     /** Gallery only: render the hover state statically. */
     forceState?: 'hover'
@@ -71,6 +73,7 @@ const props = withDefaults(defineProps<{
     autocomplete: undefined,
     inputmode: undefined,
     id: undefined,
+    maxlength: undefined,
     forceState: undefined,
 })
 

@@ -1,4 +1,4 @@
-# Content drafts (phase 0)
+# Content drafts (phase 0, block 8 from phase 5)
 
 Every editorial text written during phase 0 is a **DRAFT** until you approve it. Approve or change per block; each block names the file and field it lives in.
 
@@ -217,6 +217,75 @@ File `data/badges-seed.json`: 17 badges, 200 XP each, mode-independent fixed lis
 - Milestones (7): `first_watch` (any title), `watcher_found` (easter egg `the_watcher`), `half_way` (31 of the 61 Hoofdverhaal titles), `infinity_saga` (all 24), `multiverse` (a title from 3 of the 5 universes in `multiverse-titles.json`), `lore_master` (all 20 published recaps read), `completionist` (all 61).
 - Icon keys (no emoji): shield, hammer, eye, web, herb, atom, rings, book, cube, gauntlet, play, watcher, half, infinity, orbit, scroll, trophy.
 - The old "Nano Gauntlet" description ("the snap that brought everyone back") was an Endgame spoiler and is gone.
+
+## 8. Legal pages: terms and privacy (phase 5)
+
+Files: `i18n/locales/{nl,en}/profile.json` under `legal.*`, shown on `/terms` and `/privacy` (`app/components/legal/Document.vue`). Both pages carry a visible **Concept** label (`legal.concept`) and a draft note until you approve this block; remove the label and note in `Document.vue` after approval.
+
+- The contact address is a placeholder: `[contact e-mail]` (`legal.contactPlaceholder`). Replace it with the real address yourself; no address was invented.
+- Services named: Supabase (sign-in, storage), TMDB (title data and images, loaded directly from TMDB) and Anthropic (automatic review moderation, `server/utils/moderation.ts`). Check that this list is complete before publishing.
+- The TMDB sentence follows the required TMDB attribution wording (en: "This product uses the TMDB API but is not endorsed or certified by TMDB.").
+- Not legal advice: have the final text checked for GDPR/AVG before launch.
+
+### Terms / Voorwaarden
+
+#### Voorwaarden (nl)
+
+Fijn dat je Loregeek gebruikt. Dit zijn de afspraken die daarbij horen.
+
+- **Over Loregeek.** Loregeek helpt je de films en series van het Marvel Cinematic Universe in een logische volgorde te kijken, zonder spoilers. Loregeek is een onafhankelijk fanproject en is niet verbonden aan Marvel, Disney of TMDB.
+- **Je account.** Je kunt Loregeek zonder account gebruiken; je voortgang staat dan alleen op dit apparaat. Met een account bewaar je je voortgang online. Houd je wachtwoord geheim en kies een gebruikersnaam die niemand kwetst of nadoet.
+- **Reviews en gedrag.** Reviews worden gecontroleerd voordat ze zichtbaar zijn. Plaats geen beledigende, discriminerende of onwettige inhoud. We mogen reviews weigeren of verwijderen en accounts blokkeren die zich hier niet aan houden.
+- **Inhoud van anderen.** Titelinformatie en afbeeldingen komen van TMDB. Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB. Namen, merken en afbeeldingen zijn van hun eigenaars.
+- **Beschikbaarheid.** We doen ons best, maar kunnen niet beloven dat Loregeek altijd werkt, foutloos is of altijd blijft bestaan. Releasedata en kijkvolgordes kunnen veranderen.
+- **Account verwijderen.** Je kunt je account altijd zelf verwijderen via Instellingen > Account verwijderen. Daarmee wissen we je account en alle gegevens die eraan hangen. Dat kan niet ongedaan worden gemaakt.
+- **Wijzigingen.** Als deze voorwaarden veranderen, laten we dat in de app weten. Gebruik je Loregeek daarna nog, dan gelden de nieuwe voorwaarden.
+- **Contact.** Vragen over deze voorwaarden? Mail naar [contact e-mail].
+
+#### Terms (en)
+
+Thanks for using Loregeek. These are the terms that come with it.
+
+- **About Loregeek.** Loregeek helps you watch the films and series of the Marvel Cinematic Universe in a sensible order, without spoilers. Loregeek is an independent fan project and is not affiliated with Marvel, Disney or TMDB.
+- **Your account.** You can use Loregeek without an account; your progress then stays on this device only. With an account your progress is saved online. Keep your password to yourself and pick a username that does not hurt or impersonate anyone.
+- **Reviews and conduct.** Reviews are checked before they become visible. Do not post offensive, discriminatory or unlawful content. We may refuse or remove reviews and block accounts that do not follow these rules.
+- **Content from others.** Title information and images come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Names, trademarks and images belong to their owners.
+- **Availability.** We do our best, but cannot promise that Loregeek always works, is free of errors or will always exist. Release dates and watch orders can change.
+- **Deleting your account.** You can delete your account yourself at any time under Settings > Delete account. This erases your account and all data linked to it. It cannot be undone.
+- **Changes.** If these terms change, we will let you know in the app. If you keep using Loregeek after that, the new terms apply.
+- **Contact.** Questions about these terms? Email [contact e-mail].
+
+### Privacy
+
+#### Privacy (nl)
+
+Loregeek bewaart zo weinig mogelijk. Hier lees je wat we bewaren, waarom en wat je zelf kunt doen.
+
+- **Met een account.** Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, spoilerfilter en je privacykeuzes).
+- **Je voortgang.** Welke titels je hebt gezien, in je wachtrij zet of overslaat, met de datum. Daarnaast je cijfers en reviews, quizantwoorden en -scores, badges en XP, gelezen recaps, gevonden extra's, kijkplannen, vrienden en verzoeken, meldingen en meldingsvoorkeuren.
+- **Op je apparaat.** Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, spoilerfilter, minder beweging) alleen in de lokale opslag van je browser of app. Die gegevens verlaten je apparaat niet. Log je in, dan zetten we je voortgang over naar je account.
+- **Waarvoor.** Alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges en ranglijsten bijhouden. We tonen geen advertenties en verkopen geen gegevens.
+- **Wie wat ziet.** Je e-mailadres is privé. Vrienden zien je gebruikersnaam en avatar, en je voortgang als je dat aanzet. In de ranglijst voor iedereen sta je alleen als je dat zelf aanzet. Goedgekeurde reviews zijn openbaar, met je weergavenaam.
+- **Diensten die we gebruiken.** Supabase voor inloggen en opslag. TMDB voor titelinformatie en afbeeldingen: je apparaat laadt die afbeeldingen rechtstreeks bij TMDB. Nieuwe reviews worden automatisch gecontroleerd door een AI-dienst (Anthropic) voordat ze verschijnen.
+- **Je gegevens downloaden.** Via Instellingen > Download je gegevens krijg je één bestand (JSON) met alles wat Loregeek van je bewaart.
+- **Account verwijderen.** Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt.
+- **Hoe lang.** We bewaren je gegevens zolang je account bestaat. Na verwijderen zijn ze direct weg.
+- **Contact en je rechten.** Je mag je gegevens inzien, laten verbeteren of laten verwijderen. Vragen of verzoeken? Mail naar [contact e-mail].
+
+#### Privacy (en)
+
+Loregeek stores as little as possible. Here is what we store, why, and what you can do yourself.
+
+- **With an account.** Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, spoiler filter and your privacy choices).
+- **Your progress.** Which titles you watched, queued or skipped, with the date. Also your ratings and reviews, quiz answers and scores, badges and XP, recaps read, extras found, watch plans, friends and requests, notifications and notification preferences.
+- **On your device.** Without an account we keep your progress and settings (language, watch order, spoiler filter, reduced motion) only in your browser's or app's local storage. That data never leaves your device. When you sign in, we move your progress into your account.
+- **What for.** Only to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges and rankings. We show no ads and sell no data.
+- **Who sees what.** Your email address is private. Friends see your username and avatar, and your progress if you turn that on. You only appear in the ranking for everyone if you turn that on yourself. Approved reviews are public, with your display name.
+- **Services we use.** Supabase for sign-in and storage. TMDB for title information and images: your device loads those images directly from TMDB. New reviews are checked automatically by an AI service (Anthropic) before they appear.
+- **Downloading your data.** Under Settings > Download your data you get one file (JSON) with everything Loregeek stores about you.
+- **Deleting your account.** Under Settings > Delete account you erase your account and all data linked to it. Whatever Loregeek stored on this device is erased too. It cannot be undone.
+- **How long.** We keep your data as long as your account exists. After deletion it is gone right away.
+- **Contact and your rights.** You may view, correct or delete your data. Questions or requests? Email [contact e-mail].
 
 ## Appendix: retcon mention lists (block 3)
 

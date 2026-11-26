@@ -1,91 +1,289 @@
 {
     "profile": {
-        "watched": "Gezien",
-        "watchTime": "Kijktijd",
-        "streak": "Reeks",
-        "badges": "Badges",
-        "progress": "Voortgang",
-        "recentActivity": "Recente activiteit",
+        "pageTitle": "Profiel",
+        "title": "Profiel",
         "settings": "Instellingen",
-        "spoilerProtection": "Spoilerbescherming",
-        "spoilerSmart": "Verbergt details van ongeziene titels",
-        "spoilerOff": "Alles is zichtbaar",
-        "spoilerSmartLabel": "Slim",
-        "spoilerShowAll": "Alles tonen",
-        "signOut": "Uitloggen",
-        "user": "Gebruiker",
-        "titleWatched": "{title} gezien",
-        "watchedTitle": "Titel gezien",
-        "quizCorrect": "Quizvraag correct",
-        "badgeEarned": "Badge verdiend",
-        "streakBonus": "Reeksbonus",
-        "xpEarned": "XP verdiend",
-        "lvl": "Lvl",
-        "timeMinutes": "{n}m",
-        "timeHours": "{n}u",
-        "timeAgoMinutes": "{n}m",
-        "timeAgoHours": "{n}u",
-        "timeAgoDays": "{n}d",
-        "timeAgoWeeks": "{n}w"
+        "edit": "Profiel bewerken",
+        "editShort": "Bewerken",
+        "watchingSince": "Kijkt sinds {date}",
+        "guestName": "Gast",
+        "guestBody": "Je voortgang staat alleen op dit apparaat. Maak een account om hem overal te bewaren.",
+        "guestAction": "Account maken",
+        "level": "level {level}",
+        "xp": "{xp} XP",
+        "xpToNext": "Nog {xp} XP tot level {level}. Een film is {movie} XP, een serie {series}.",
+        "levelProgress": "Level {level}",
+        "stats": {
+            "watched": "titels gezien",
+            "hours": "uur gekeken",
+            "remaining": "nog te gaan"
+        },
+        "perPhase": "Per fase",
+        "phase": "Fase {n}",
+        "phaseShort": "F{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "Fase {n}: {watched} van {total}",
+        "collection": "Je collectie",
+        "countOf": "{count} van {total}",
+        "showAll": "Toon alle {total}",
+        "showLess": "Toon minder",
+        "collectionNote": "Elke titel die je ziet, kleurt hier in.",
+        "posterWatched": "{title}, gezien",
+        "posterOpen": "{title}, nog niet gezien",
+        "badges": "Badges",
+        "badgeProgress": "{done} van {total}",
+        "badgeUniverses": "{done} van {total} andere universums",
+        "badgeRecaps": "{done} van {total} recaps",
+        "badgeEarned": "Verdiend",
+        "community": "Community",
+        "communityMeta": "Vrienden en ranglijst",
+        "friends": "Vrienden",
+        "friendsMeta": "Je vrienden en verzoeken",
+        "ranking": "Ranglijst",
+        "rankingMeta": "Je plek tussen je vrienden",
+        "recent": "Laatst gezien",
+        "recentEmpty": "Nog niets gezien. Vink een titel af op de tijdlijn.",
+        "watched": "Gezien",
+        "journey": "Je hebt het Hoofdverhaal uit",
+        "journeyMeta": "Bekijk je overzicht",
+        "levelNames": {
+            "Recruit": "Recruit",
+            "Agent": "Agent",
+            "Avenger": "Avenger",
+            "Guardian": "Guardian",
+            "Eternal": "Eternal"
+        }
     },
-    "badges": {
-        "firstWatch": "Eerste titel gezien",
-        "firstWatchDesc": "Je eerste titel gekeken",
-        "halfway": "Halverwege",
-        "halfwayDesc": "50% voltooid",
-        "weekStreak": "Weekreeks",
-        "weekStreakDesc": "7 dagen op rij",
-        "bingeMaster": "Binge Master",
-        "bingeMasterDesc": "5 titels in 7 dagen",
-        "completionist": "Completionist",
-        "completionistDesc": "Alles gezien"
-    },
-    "themes": {
-        "deepSpace": "Klassieke donkere ruimte met subtiele sterren",
-        "sacredTimeline": "TVA gouden gloed met amberkleurige energie",
-        "quantumRealm": "Subatomaire chaos met neonkleuren",
-        "darkDimension": "Dormammu's domein met rood/paars vuur",
-        "asgard": "Gouden Bifrost regenbogen en noorderlicht",
-        "theVoid": "TVA gesnoeid tijdlijn, groen met glitch-effecten"
+    "profileEdit": {
+        "pageTitle": "Profiel bewerken",
+        "title": "Profiel bewerken",
+        "close": "Sluiten",
+        "avatarHint": "Kies een poster uit de hele tijdlijn. Je avatar is zichtbaar voor je vrienden.",
+        "avatarLegend": "Avatar",
+        "avatarCurrent": "Je avatar",
+        "posterOption": "Poster van {title}",
+        "morePosters": "Meer posters",
+        "displayName": "Weergavenaam",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "saved": "Profiel opgeslagen",
+        "saveFailed": "Opslaan lukte niet. Probeer het opnieuw."
     },
     "settings": {
-        "navigation": "Navigatie",
-        "scrollBehavior": "Scrollgedrag",
-        "scrollSnap": "Springt naar de volgende titel per scroll",
-        "scrollFree": "Vrij scrollen door de tijdlijn",
         "snap": "Snap",
         "free": "Vrij",
-        "navButtons": "Vorige/volgende knoppen",
-        "navButtonsDesc": "Toon navigatieknoppen onderaan de Universum-weergave",
-        "cardSize": "Kaartgrootte",
-        "cardSizeDesc": "Grootte van titelkaarten in 3D-weergaven",
-        "small": "Klein",
-        "medium": "Middel",
-        "large": "Groot",
-        "phaseLabels": "Phase-labels",
-        "phaseLabelsDesc": "Toon phase-indicatoren in de tijdlijn",
-        "theme": "Thema",
-        "favoriteCharacter": "Favoriete personage",
-        "favoriteCharacterDesc": "De tijdlijn begint bij de eerste titel van je favoriete personage",
-        "visualEffects": "Visuele effecten",
-        "particleDensity": "Deeltjesdichtheid",
-        "particleDensityDesc": "Meer deeltjes = mooier maar zwaarder",
         "low": "Laag",
+        "medium": "Middel",
         "high": "Hoog",
-        "reducedMotion": "Verminderde beweging",
-        "reducedMotionDesc": "Minder beweging voor gevoelige gebruikers",
-        "autoplayTrailers": "Trailers automatisch afspelen",
-        "autoplayTrailersDesc": "Speel trailers automatisch af op titelpagina's",
-        "off": "Uit",
-        "wifi": "Wi-Fi",
-        "always": "Altijd",
-        "easterEggs": "Easter eggs",
-        "easterEggsDesc": "Verborgen verrassingen en verzamelobjecten",
-        "watcherStyle": "The Watcher-stijl",
-        "watcherSprite": "Getekend silhouet (scherper)",
-        "watcher3d": "3D geometrisch model",
-        "sprite": "Sprite",
+        "pageTitle": "Instellingen",
+        "title": "Instellingen",
+        "back": "Terug naar profiel",
+        "sections": {
+            "spoilers": "Spoilers",
+            "display": "Weergave",
+            "about": "Over",
+            "privacy": "Privacy",
+            "account": "Account"
+        },
+        "hideSummaries": "Verberg samenvattingen",
+        "hideSummariesMeta": "Van titels die je nog niet hebt gezien",
+        "androidOnly": "Spoilers in andere apps blokkeren kan alleen op Android. Dat stel je in via de app op je telefoon.",
         "language": "Taal",
-        "resetAll": "Alle instellingen resetten"
+        "languageChange": "Taal wijzigen, nu {language}",
+        "reducedMotion": "Minder beweging",
+        "reducedMotionMeta": "Zet animaties uit",
+        "hiddenExtras": "Verborgen extra's",
+        "hiddenExtrasMeta": "Infinity Stones, De Watcher en Stan Lee",
+        "version": "Versie",
+        "tmdbNotice": "Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB.",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database (TMDB), opent in een nieuw venster",
+        "terms": "Voorwaarden",
+        "privacyPolicy": "Privacyverklaring",
+        "rankingPublic": "Toon mij in de ranglijst voor iedereen",
+        "rankingPublicMeta": "Anders zien alleen je vrienden je plek",
+        "shareProgress": "Vrienden zien mijn voortgang",
+        "shareProgressMeta": "Hoeveel titels je hebt gezien en je rang",
+        "privacySaveFailed": "Opslaan lukte niet. Probeer het opnieuw.",
+        "email": "E-mail",
+        "download": "Download je gegevens",
+        "downloadMeta": "Account, voortgang, reviews en instellingen (JSON)",
+        "signOut": "Uitloggen",
+        "signedOut": "Je bent uitgelogd",
+        "deleteAccount": "Account verwijderen",
+        "deleteAccountMeta": "Wist je account en al je voortgang",
+        "signIn": "Inloggen",
+        "signInMeta": "Bewaar je voortgang op al je apparaten"
+    },
+    "language": {
+        "title": "Taal",
+        "selected": "Gekozen",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "Arabisch · rechts naar links",
+            "zh": "Chinees",
+            "ja": "Japans"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "Gegevens downloaden",
+            "title": "Je gegevens",
+            "intro": "Je krijgt één bestand (JSON) met alles wat Loregeek van je bewaart:",
+            "itemAccount": "Account: e-mail, gebruikersnaam, instellingen",
+            "itemProgress": "Voortgang: gezien, wachtrij, overgeslagen, met datum",
+            "itemActivity": "Reviews, cijfers, quizscores, badges en XP",
+            "itemFriends": "Vrienden en verzoeken",
+            "download": "Download (JSON)",
+            "note": "Spoilers op je telefoon staan in SpoilerGuard en zitten hier niet in.",
+            "done": "Je gegevens zijn gedownload",
+            "failed": "Downloaden lukte niet. Probeer het opnieuw."
+        },
+        "delete": {
+            "pageTitle": "Account verwijderen",
+            "title": "Account verwijderen?",
+            "intro": "Dit wist voorgoed:",
+            "itemAccount": "Je account ({email})",
+            "itemAccountNoEmail": "Je account",
+            "itemProgress": "Je voortgang, je wachtrij en wat je oversloeg",
+            "itemSettings": "Je instellingen",
+            "irreversible": "Dit kun je niet terugdraaien.",
+            "confirmUsername": "Typ je gebruikersnaam {name} om te bevestigen",
+            "confirmEmail": "Typ je e-mailadres om te bevestigen",
+            "mismatch": "Dit komt niet overeen",
+            "confirm": "Ja, verwijder mijn account",
+            "cancel": "Annuleren",
+            "failed": "Verwijderen lukte niet. Probeer het opnieuw.",
+            "deleted": "Je account is verwijderd"
+        }
+    },
+    "journey": {
+        "pageTitle": "Hoofdverhaal uit",
+        "title": "Je hebt het Hoofdverhaal uit",
+        "body": "{count} titels en zo’n {hours} uur. Je kunt verder met S.H.I.E.L.D. en de Netflix-series, of klaarstaan voor wat er nog komt.",
+        "continue": "Ga verder met Alles · {count} titels",
+        "timeline": "Naar de tijdlijn",
+        "upcoming": "Bekijk wat er binnenkort uitkomt"
+    },
+    "badgeNames": {
+        "caps_shield": "Het schild van Cap",
+        "mjolnir": "Mjolnir",
+        "eye_of_agamotto": "Eye of Agamotto",
+        "web_shooters": "Web-shooters",
+        "heart_shaped_herb": "Hartvormig kruid",
+        "pym_particles": "Pym-deeltjes",
+        "ten_rings": "Ten Rings",
+        "darkhold": "Darkhold",
+        "tesseract": "Tesseract",
+        "infinity_gauntlet": "Infinity Gauntlet",
+        "first_watch": "Eerste titel",
+        "watcher_found": "De Watcher",
+        "half_way": "Halverwege",
+        "infinity_saga": "Infinity Saga",
+        "multiverse": "Multiverse",
+        "lore_master": "Kenner",
+        "completionist": "Hoofdverhaal uit"
+    },
+    "legal": {
+        "concept": "Concept",
+        "conceptNote": "Deze tekst is een concept en nog niet goedgekeurd. Er kan nog van alles veranderen.",
+        "back": "Terug",
+        "contactPlaceholder": "[contact e-mail]",
+        "terms": {
+            "pageTitle": "Voorwaarden",
+            "title": "Voorwaarden",
+            "intro": "Fijn dat je Loregeek gebruikt. Dit zijn de afspraken die daarbij horen.",
+            "sections": {
+                "about": {
+                    "title": "Over Loregeek",
+                    "body": "Loregeek helpt je de films en series van het Marvel Cinematic Universe in een logische volgorde te kijken, zonder spoilers. Loregeek is een onafhankelijk fanproject en is niet verbonden aan Marvel, Disney of TMDB."
+                },
+                "account": {
+                    "title": "Je account",
+                    "body": "Je kunt Loregeek zonder account gebruiken; je voortgang staat dan alleen op dit apparaat. Met een account bewaar je je voortgang online. Houd je wachtwoord geheim en kies een gebruikersnaam die niemand kwetst of nadoet."
+                },
+                "conduct": {
+                    "title": "Reviews en gedrag",
+                    "body": "Reviews worden gecontroleerd voordat ze zichtbaar zijn. Plaats geen beledigende, discriminerende of onwettige inhoud. We mogen reviews weigeren of verwijderen en accounts blokkeren die zich hier niet aan houden."
+                },
+                "thirdParty": {
+                    "title": "Inhoud van anderen",
+                    "body": "Titelinformatie en afbeeldingen komen van TMDB. Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB. Namen, merken en afbeeldingen zijn van hun eigenaars."
+                },
+                "availability": {
+                    "title": "Beschikbaarheid",
+                    "body": "We doen ons best, maar kunnen niet beloven dat Loregeek altijd werkt, foutloos is of altijd blijft bestaan. Releasedata en kijkvolgordes kunnen veranderen."
+                },
+                "deletion": {
+                    "title": "Account verwijderen",
+                    "body": "Je kunt je account altijd zelf verwijderen via Instellingen > Account verwijderen. Daarmee wissen we je account en alle gegevens die eraan hangen. Dat kan niet ongedaan worden gemaakt."
+                },
+                "changes": {
+                    "title": "Wijzigingen",
+                    "body": "Als deze voorwaarden veranderen, laten we dat in de app weten. Gebruik je Loregeek daarna nog, dan gelden de nieuwe voorwaarden."
+                },
+                "contact": {
+                    "title": "Contact",
+                    "body": "Vragen over deze voorwaarden? Mail naar {email}."
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "Privacyverklaring",
+            "title": "Privacy",
+            "intro": "Loregeek bewaart zo weinig mogelijk. Hier lees je wat we bewaren, waarom en wat je zelf kunt doen.",
+            "sections": {
+                "account": {
+                    "title": "Met een account",
+                    "body": "Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, spoilerfilter en je privacykeuzes)."
+                },
+                "progress": {
+                    "title": "Je voortgang",
+                    "body": "Welke titels je hebt gezien, in je wachtrij zet of overslaat, met de datum. Daarnaast je cijfers en reviews, quizantwoorden en -scores, badges en XP, gelezen recaps, gevonden extra's, kijkplannen, vrienden en verzoeken, meldingen en meldingsvoorkeuren."
+                },
+                "device": {
+                    "title": "Op je apparaat",
+                    "body": "Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, spoilerfilter, minder beweging) alleen in de lokale opslag van je browser of app. Die gegevens verlaten je apparaat niet. Log je in, dan zetten we je voortgang over naar je account."
+                },
+                "purpose": {
+                    "title": "Waarvoor",
+                    "body": "Alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges en ranglijsten bijhouden. We tonen geen advertenties en verkopen geen gegevens."
+                },
+                "visibility": {
+                    "title": "Wie wat ziet",
+                    "body": "Je e-mailadres is privé. Vrienden zien je gebruikersnaam en avatar, en je voortgang als je dat aanzet. In de ranglijst voor iedereen sta je alleen als je dat zelf aanzet. Goedgekeurde reviews zijn openbaar, met je weergavenaam."
+                },
+                "services": {
+                    "title": "Diensten die we gebruiken",
+                    "body": "Supabase voor inloggen en opslag. TMDB voor titelinformatie en afbeeldingen: je apparaat laadt die afbeeldingen rechtstreeks bij TMDB. Nieuwe reviews worden automatisch gecontroleerd door een AI-dienst (Anthropic) voordat ze verschijnen."
+                },
+                "export": {
+                    "title": "Je gegevens downloaden",
+                    "body": "Via Instellingen > Download je gegevens krijg je één bestand (JSON) met alles wat Loregeek van je bewaart."
+                },
+                "deletion": {
+                    "title": "Account verwijderen",
+                    "body": "Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt."
+                },
+                "retention": {
+                    "title": "Hoe lang",
+                    "body": "We bewaren je gegevens zolang je account bestaat. Na verwijderen zijn ze direct weg."
+                },
+                "contact": {
+                    "title": "Contact en je rechten",
+                    "body": "Je mag je gegevens inzien, laten verbeteren of laten verwijderen. Vragen of verzoeken? Mail naar {email}."
+                }
+            }
+        }
     }
 }

@@ -1,13 +1,14 @@
 /**
- * Mirrors the in-app "reduced motion" setting onto <html data-reduced-motion>.
- * When the setting is off the attribute is removed, so the OS preference
- * (prefers-reduced-motion) applies. See main.css.
+ * Mirrors "Minder beweging" onto <html data-reduced-motion="true|false">.
+ * An explicit choice overrides the OS preference in both directions; without
+ * one the attribute is absent and prefers-reduced-motion applies (main.css).
  */
 export default defineNuxtPlugin(() => {
-    const { settings } = useSettings()
+    const settings = useSettingsStore()
+    if (!settings.hydrated) settings.hydrate()
     watchEffect(() => {
         const root = document.documentElement
-        if (settings.reducedMotion) root.dataset.reducedMotion = 'true'
-        else delete root.dataset.reducedMotion
+        if (settings.reducedMotion === null) delete root.dataset.reducedMotion
+        else root.dataset.reducedMotion = String(settings.reducedMotion)
     })
 })

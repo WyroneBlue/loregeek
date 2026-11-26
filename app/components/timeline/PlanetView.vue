@@ -388,7 +388,8 @@ defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { settings, currentTheme } = useSettings()
+const { sceneColors: currentTheme } = useSettings()
+const { reduced: reducedMotion } = useReducedMotion()
 const titlesRef = computed(() => props.titles)
 const planetMode = usePlanetMode(titlesRef)
 const { layout, layouts } = usePlanetLayout()
@@ -550,7 +551,7 @@ function flashAndSwap() {
 function onSelect(code: string | null) {
     if (code === 'earth') {
         showDragHint.value = false
-        if (prefersReducedMotion.value || settings.reducedMotion || !solarRef.value) {
+        if (prefersReducedMotion.value || reducedMotion.value || !solarRef.value) {
             cameFromDive.value = false
             planetMode.enterEarth()
             return
@@ -616,7 +617,7 @@ function onEarthPinSelect(code: string | null) {
 
 function onExitEarth() {
     if (returning.value) return
-    if (prefersReducedMotion.value || settings.reducedMotion || !earthRef.value) {
+    if (prefersReducedMotion.value || reducedMotion.value || !earthRef.value) {
         cameFromDive.value = false
         returnFromEarth.value = false
         planetMode.exitEarth()
@@ -670,7 +671,7 @@ function stepNav(delta: number) {
 
     const wantsEarth = stop.location.id === 'earth'
     const onEarth = isEarthDetail.value
-    const instant = prefersReducedMotion.value || settings.reducedMotion
+    const instant = prefersReducedMotion.value || reducedMotion.value
 
     // The journey crosses between the two scenes on its own: Earth-bound
     // titles zoom into the globe, off-world ones pull back out to the system.

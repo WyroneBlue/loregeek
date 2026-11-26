@@ -1,91 +1,289 @@
 {
     "profile": {
-        "watched": "Watched",
-        "watchTime": "Watch time",
-        "streak": "Streak",
-        "badges": "Badges",
-        "progress": "Progress",
-        "recentActivity": "Recent Activity",
+        "pageTitle": "Profile",
+        "title": "Profile",
         "settings": "Settings",
-        "spoilerProtection": "Spoiler Protection",
-        "spoilerSmart": "Hides details of unwatched titles",
-        "spoilerOff": "Everything is visible",
-        "spoilerSmartLabel": "Smart",
-        "spoilerShowAll": "Show All",
-        "signOut": "Sign out",
-        "user": "User",
-        "titleWatched": "{title} watched",
-        "watchedTitle": "Title watched",
-        "quizCorrect": "Quiz question correct",
-        "badgeEarned": "Badge earned",
-        "streakBonus": "Streak bonus",
-        "xpEarned": "XP earned",
-        "lvl": "Lvl",
-        "timeMinutes": "{n}m",
-        "timeHours": "{n}h",
-        "timeAgoMinutes": "{n}m",
-        "timeAgoHours": "{n}h",
-        "timeAgoDays": "{n}d",
-        "timeAgoWeeks": "{n}w"
+        "edit": "Edit profile",
+        "editShort": "Edit",
+        "watchingSince": "Watching since {date}",
+        "guestName": "Guest",
+        "guestBody": "Your progress is only on this device. Create an account to keep it everywhere.",
+        "guestAction": "Create account",
+        "level": "level {level}",
+        "xp": "{xp} XP",
+        "xpToNext": "{xp} XP to level {level}. A film is {movie} XP, a series {series}.",
+        "levelProgress": "Level {level}",
+        "stats": {
+            "watched": "titles watched",
+            "hours": "hours watched",
+            "remaining": "still to go"
+        },
+        "perPhase": "Per phase",
+        "phase": "Phase {n}",
+        "phaseShort": "P{n}",
+        "phaseCount": "{watched}/{total}",
+        "phaseAria": "Phase {n}: {watched} of {total}",
+        "collection": "Your collection",
+        "countOf": "{count} of {total}",
+        "showAll": "Show all {total}",
+        "showLess": "Show less",
+        "collectionNote": "Every title you watch lights up here.",
+        "posterWatched": "{title}, watched",
+        "posterOpen": "{title}, not watched yet",
+        "badges": "Badges",
+        "badgeProgress": "{done} of {total}",
+        "badgeUniverses": "{done} of {total} other universes",
+        "badgeRecaps": "{done} of {total} recaps",
+        "badgeEarned": "Earned",
+        "community": "Community",
+        "communityMeta": "Friends and ranking",
+        "friends": "Friends",
+        "friendsMeta": "Your friends and requests",
+        "ranking": "Ranking",
+        "rankingMeta": "Your place among your friends",
+        "recent": "Last watched",
+        "recentEmpty": "Nothing watched yet. Tick a title on the timeline.",
+        "watched": "Watched",
+        "journey": "You finished the main story",
+        "journeyMeta": "See your overview",
+        "levelNames": {
+            "Recruit": "Recruit",
+            "Agent": "Agent",
+            "Avenger": "Avenger",
+            "Guardian": "Guardian",
+            "Eternal": "Eternal"
+        }
     },
-    "badges": {
-        "firstWatch": "First title watched",
-        "firstWatchDesc": "Watched your first title",
-        "halfway": "Halfway",
-        "halfwayDesc": "50% completed",
-        "weekStreak": "Week Streak",
-        "weekStreakDesc": "7 days in a row",
-        "bingeMaster": "Binge Master",
-        "bingeMasterDesc": "5 titles in 7 days",
-        "completionist": "Completionist",
-        "completionistDesc": "Everything watched"
-    },
-    "themes": {
-        "deepSpace": "Classic dark space with subtle stars",
-        "sacredTimeline": "TVA golden glow with amber energy",
-        "quantumRealm": "Subatomic chaos with neon colors",
-        "darkDimension": "Dormammu's domain with red/purple fire",
-        "asgard": "Golden Bifrost rainbows and nordic light",
-        "theVoid": "TVA pruned timeline, green with glitch effects"
+    "profileEdit": {
+        "pageTitle": "Edit profile",
+        "title": "Edit profile",
+        "close": "Close",
+        "avatarHint": "Pick a poster from the whole timeline. Your friends can see your avatar.",
+        "avatarLegend": "Avatar",
+        "avatarCurrent": "Your avatar",
+        "posterOption": "Poster of {title}",
+        "morePosters": "More posters",
+        "displayName": "Display name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "saved": "Profile saved",
+        "saveFailed": "Couldn't save. Please try again."
     },
     "settings": {
-        "navigation": "Navigation",
-        "scrollBehavior": "Scroll behavior",
-        "scrollSnap": "Snaps to the next title per scroll",
-        "scrollFree": "Free scrolling through the timeline",
         "snap": "Snap",
         "free": "Free",
-        "navButtons": "Next/previous buttons",
-        "navButtonsDesc": "Show navigation buttons at the bottom of Universe view",
-        "cardSize": "Card size",
-        "cardSizeDesc": "Size of title cards in 3D views",
-        "small": "Small",
-        "medium": "Medium",
-        "large": "Large",
-        "phaseLabels": "Phase labels",
-        "phaseLabelsDesc": "Show phase indicators in the timeline",
-        "theme": "Theme",
-        "favoriteCharacter": "Favorite Character",
-        "favoriteCharacterDesc": "The timeline starts at the first title of your favorite character",
-        "visualEffects": "Visual Effects",
-        "particleDensity": "Particle density",
-        "particleDensityDesc": "More particles = prettier but heavier",
         "low": "Low",
+        "medium": "Medium",
         "high": "High",
-        "reducedMotion": "Reduced motion",
-        "reducedMotionDesc": "Less motion for sensitive users",
-        "autoplayTrailers": "Autoplay trailers",
-        "autoplayTrailersDesc": "Automatically play trailers on title pages",
-        "off": "Off",
-        "wifi": "Wi-Fi",
-        "always": "Always",
-        "easterEggs": "Easter eggs",
-        "easterEggsDesc": "Hidden surprises and collectibles",
-        "watcherStyle": "The Watcher style",
-        "watcherSprite": "Drawn silhouette (sharper)",
-        "watcher3d": "3D geometric model",
-        "sprite": "Sprite",
+        "pageTitle": "Settings",
+        "title": "Settings",
+        "back": "Back to profile",
+        "sections": {
+            "spoilers": "Spoilers",
+            "display": "Display",
+            "about": "About",
+            "privacy": "Privacy",
+            "account": "Account"
+        },
+        "hideSummaries": "Hide summaries",
+        "hideSummariesMeta": "Of titles you haven't watched yet",
+        "androidOnly": "Blocking spoilers in other apps only works on Android. You set that up in the app on your phone.",
         "language": "Language",
-        "resetAll": "Reset all settings"
+        "languageChange": "Change language, now {language}",
+        "reducedMotion": "Reduce motion",
+        "reducedMotionMeta": "Turns animations off",
+        "hiddenExtras": "Hidden extras",
+        "hiddenExtrasMeta": "Infinity Stones, The Watcher and Stan Lee",
+        "version": "Version",
+        "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+        "tmdbLogo": "TMDB",
+        "tmdbLink": "The Movie Database (TMDB), opens in a new window",
+        "terms": "Terms",
+        "privacyPolicy": "Privacy policy",
+        "rankingPublic": "Show me in the ranking for everyone",
+        "rankingPublicMeta": "Otherwise only your friends see your place",
+        "shareProgress": "Friends see my progress",
+        "shareProgressMeta": "How many titles you watched and your rank",
+        "privacySaveFailed": "Couldn't save. Please try again.",
+        "email": "Email",
+        "download": "Download your data",
+        "downloadMeta": "Account, progress, reviews and settings (JSON)",
+        "signOut": "Sign out",
+        "signedOut": "You are signed out",
+        "deleteAccount": "Delete account",
+        "deleteAccountMeta": "Erases your account and all your progress",
+        "signIn": "Sign in",
+        "signInMeta": "Keep your progress on all your devices"
+    },
+    "language": {
+        "title": "Language",
+        "selected": "Selected",
+        "native": {
+            "nl": "Nederlands",
+            "en": "English",
+            "es": "Español",
+            "pt": "Português",
+            "it": "Italiano",
+            "tr": "Türkçe",
+            "ar": "العربية",
+            "zh": "中文",
+            "ja": "日本語"
+        },
+        "hint": {
+            "ar": "Arabic · right to left",
+            "zh": "Chinese",
+            "ja": "Japanese"
+        }
+    },
+    "account": {
+        "data": {
+            "pageTitle": "Download your data",
+            "title": "Your data",
+            "intro": "You get one file (JSON) with everything Loregeek stores about you:",
+            "itemAccount": "Account: email, username, settings",
+            "itemProgress": "Progress: watched, queued, skipped, with date",
+            "itemActivity": "Reviews, ratings, quiz scores, badges and XP",
+            "itemFriends": "Friends and requests",
+            "download": "Download (JSON)",
+            "note": "Spoilers on your phone live in SpoilerGuard and are not included.",
+            "done": "Your data has been downloaded",
+            "failed": "Couldn't download. Please try again."
+        },
+        "delete": {
+            "pageTitle": "Delete account",
+            "title": "Delete account?",
+            "intro": "This permanently erases:",
+            "itemAccount": "Your account ({email})",
+            "itemAccountNoEmail": "Your account",
+            "itemProgress": "Your progress, your queue and what you skipped",
+            "itemSettings": "Your settings",
+            "irreversible": "You can't undo this.",
+            "confirmUsername": "Type your username {name} to confirm",
+            "confirmEmail": "Type your email address to confirm",
+            "mismatch": "That doesn't match",
+            "confirm": "Yes, delete my account",
+            "cancel": "Cancel",
+            "failed": "Couldn't delete your account. Please try again.",
+            "deleted": "Your account has been deleted"
+        }
+    },
+    "journey": {
+        "pageTitle": "Main story finished",
+        "title": "You finished the main story",
+        "body": "{count} titles and about {hours} hours. You can go on with S.H.I.E.L.D. and the Netflix series, or get ready for what's still coming.",
+        "continue": "Continue with Everything · {count} titles",
+        "timeline": "Go to the timeline",
+        "upcoming": "See what's coming soon"
+    },
+    "badgeNames": {
+        "caps_shield": "Cap's shield",
+        "mjolnir": "Mjolnir",
+        "eye_of_agamotto": "Eye of Agamotto",
+        "web_shooters": "Web-shooters",
+        "heart_shaped_herb": "Heart-shaped herb",
+        "pym_particles": "Pym particles",
+        "ten_rings": "Ten Rings",
+        "darkhold": "Darkhold",
+        "tesseract": "Tesseract",
+        "infinity_gauntlet": "Infinity Gauntlet",
+        "first_watch": "First title",
+        "watcher_found": "The Watcher",
+        "half_way": "Halfway",
+        "infinity_saga": "Infinity Saga",
+        "multiverse": "Multiverse",
+        "lore_master": "Lore master",
+        "completionist": "Main story done"
+    },
+    "legal": {
+        "concept": "Draft",
+        "conceptNote": "This text is a draft and has not been approved yet. Anything may still change.",
+        "back": "Back",
+        "contactPlaceholder": "[contact e-mail]",
+        "terms": {
+            "pageTitle": "Terms",
+            "title": "Terms",
+            "intro": "Thanks for using Loregeek. These are the terms that come with it.",
+            "sections": {
+                "about": {
+                    "title": "About Loregeek",
+                    "body": "Loregeek helps you watch the films and series of the Marvel Cinematic Universe in a sensible order, without spoilers. Loregeek is an independent fan project and is not affiliated with Marvel, Disney or TMDB."
+                },
+                "account": {
+                    "title": "Your account",
+                    "body": "You can use Loregeek without an account; your progress then stays on this device only. With an account your progress is saved online. Keep your password to yourself and pick a username that does not hurt or impersonate anyone."
+                },
+                "conduct": {
+                    "title": "Reviews and conduct",
+                    "body": "Reviews are checked before they become visible. Do not post offensive, discriminatory or unlawful content. We may refuse or remove reviews and block accounts that do not follow these rules."
+                },
+                "thirdParty": {
+                    "title": "Content from others",
+                    "body": "Title information and images come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Names, trademarks and images belong to their owners."
+                },
+                "availability": {
+                    "title": "Availability",
+                    "body": "We do our best, but cannot promise that Loregeek always works, is free of errors or will always exist. Release dates and watch orders can change."
+                },
+                "deletion": {
+                    "title": "Deleting your account",
+                    "body": "You can delete your account yourself at any time under Settings > Delete account. This erases your account and all data linked to it. It cannot be undone."
+                },
+                "changes": {
+                    "title": "Changes",
+                    "body": "If these terms change, we will let you know in the app. If you keep using Loregeek after that, the new terms apply."
+                },
+                "contact": {
+                    "title": "Contact",
+                    "body": "Questions about these terms? Email {email}."
+                }
+            }
+        },
+        "privacy": {
+            "pageTitle": "Privacy policy",
+            "title": "Privacy",
+            "intro": "Loregeek stores as little as possible. Here is what we store, why, and what you can do yourself.",
+            "sections": {
+                "account": {
+                    "title": "With an account",
+                    "body": "Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, spoiler filter and your privacy choices)."
+                },
+                "progress": {
+                    "title": "Your progress",
+                    "body": "Which titles you watched, queued or skipped, with the date. Also your ratings and reviews, quiz answers and scores, badges and XP, recaps read, extras found, watch plans, friends and requests, notifications and notification preferences."
+                },
+                "device": {
+                    "title": "On your device",
+                    "body": "Without an account we keep your progress and settings (language, watch order, spoiler filter, reduced motion) only in your browser's or app's local storage. That data never leaves your device. When you sign in, we move your progress into your account."
+                },
+                "purpose": {
+                    "title": "What for",
+                    "body": "Only to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges and rankings. We show no ads and sell no data."
+                },
+                "visibility": {
+                    "title": "Who sees what",
+                    "body": "Your email address is private. Friends see your username and avatar, and your progress if you turn that on. You only appear in the ranking for everyone if you turn that on yourself. Approved reviews are public, with your display name."
+                },
+                "services": {
+                    "title": "Services we use",
+                    "body": "Supabase for sign-in and storage. TMDB for title information and images: your device loads those images directly from TMDB. New reviews are checked automatically by an AI service (Anthropic) before they appear."
+                },
+                "export": {
+                    "title": "Downloading your data",
+                    "body": "Under Settings > Download your data you get one file (JSON) with everything Loregeek stores about you."
+                },
+                "deletion": {
+                    "title": "Deleting your account",
+                    "body": "Under Settings > Delete account you erase your account and all data linked to it. Whatever Loregeek stored on this device is erased too. It cannot be undone."
+                },
+                "retention": {
+                    "title": "How long",
+                    "body": "We keep your data as long as your account exists. After deletion it is gone right away."
+                },
+                "contact": {
+                    "title": "Contact and your rights",
+                    "body": "You may view, correct or delete your data. Questions or requests? Email {email}."
+                }
+            }
+        }
     }
 }

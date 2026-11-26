@@ -106,15 +106,17 @@
     }
 }
 
+/* Display headings: font, weight, style and tracking all follow the theme.
+   An @utility (not a plain class) so variants work: desktop:type-display. */
+@utility type-display {
+    font-family: var(--lg-font-display);
+    font-weight: var(--lg-display-weight);
+    font-style: var(--lg-display-style);
+    letter-spacing: var(--lg-display-tracking);
+    text-transform: uppercase;
+}
+
 @layer utilities {
-    /* Display headings: font, weight, style and tracking all follow the theme. */
-    .type-display {
-        font-family: var(--lg-font-display);
-        font-weight: var(--lg-display-weight);
-        font-style: var(--lg-display-style);
-        letter-spacing: var(--lg-display-tracking);
-        text-transform: uppercase;
-    }
 
     /* Hero scrims (tokens.css): keep text on backdrops readable. */
     .scrim-hero {

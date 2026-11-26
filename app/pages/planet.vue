@@ -61,7 +61,7 @@
                     @update:focused-index="focusedIndex = $event"
                 />
                 <component
-                    v-if="settings.showEasterEggs && watcherPosition"
+                    v-if="appSettings.hiddenExtras && watcherPosition"
                     :is="TheWatcher"
                     :position="watcherPosition"
                     @found="onWatcherFound"
@@ -145,7 +145,8 @@ import locationsJson from '../../data/locations.json'
 definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 const { t } = useI18n()
-const { settings, currentTheme } = useSettings()
+const { sceneColors: currentTheme } = useSettings()
+const appSettings = useSettingsStore()
 const { discoverEasterEgg, isDiscovered } = useEasterEggs()
 const { awardBadge } = useBadges()
 

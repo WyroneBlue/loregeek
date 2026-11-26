@@ -78,7 +78,7 @@ definePageMeta({ ssr: false, layoutWidth: 'full' })
 import mcuTitlesJson from '../../data/mcu-titles.json'
 
 const { t, locale } = useI18n()
-const { currentTheme } = useSettings()
+const { sceneColors: currentTheme } = useSettings()
 const notifications = ref<any[]>([])
 
 const upcomingReleases = computed(() => {

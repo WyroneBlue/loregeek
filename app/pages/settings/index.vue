@@ -1,0 +1,150 @@
+<template>
+    <!-- zJDEI (mobile) / FXCI5 (desktop). No primary button on this screen:
+         every row is one setting; destructive rows (sign out, delete) sit at
+         the bottom of Account, delete behind its own confirmation page. -->
+    <div class="mx-auto flex w-full max-w-[45rem] flex-col gap-8 pt-4 pb-10 desktop:gap-10 desktop:pt-12" data-testid="settings-page">
+        <header class="flex items-center gap-2">
+            <UiIconButton class="-ms-3 desktop:hidden" to="/profile" :label="$t('settings.back')" :icon="ArrowLeft" mirror data-testid="settings-back" />
+            <h1 class="type-display text-title leading-none text-fg desktop:text-[3.5rem]">{{ $t('settings.title') }}</h1>
+        </header>
+
+        <SettingsSection :title="$t('settings.sections.spoilers')">
+            <SettingsToggleRow
+                :title="$t('settings.hideSummaries')"
+                :meta="$t('settings.hideSummariesMeta')"
+                :model-value="settings.spoilerFilter"
+                testid="toggle-spoiler-filter"
+                @update:model-value="settings.setSpoilerFilter($event)"
+            />
+            <!-- "Spoilers op je telefoon" (SpoilerGuard) is Android-only: phase 13. -->
+            <template #note>{{ $t('settings.androidOnly') }}</template>
+        </SettingsSection>
+
+        <!-- "Meldingen" (notification settings) arrives with phase 8. -->
+
+        <SettingsSection :title="$t('settings.sections.display')">
+            <div class="flex min-h-16 items-center gap-3 px-5 py-2">
+                <span :id="languageLabelId" class="min-w-0 flex-1 text-[1.0625rem] text-fg desktop:text-base">{{ $t('settings.language') }}</span>
+                <button
+                    type="button"
+                    :aria-label="$t('settings.languageChange', { language: currentLanguage })"
+                    aria-haspopup="dialog"
+                    class="-me-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-[1.0625rem] text-fg-2 desktop:text-base hover:text-fg desktop:me-0 desktop:border desktop:border-border-strong desktop:px-4 desktop:text-fg"
+                    data-testid="language-open"
+                    @click="languageOpen = true"
+                >
+                    <span :lang="settings.locale" dir="auto">{{ currentLanguage }}</span>
+                    <ChevronRight class="size-4.5 text-fg-muted desktop:hidden rtl:-scale-x-100" aria-hidden="true" />
+                    <ChevronDown class="hidden size-4.5 text-fg-2 desktop:block" aria-hidden="true" />
+                </button>
+            </div>
+            <SettingsToggleRow
+                :title="$t('settings.reducedMotion')"
+                :meta="$t('settings.reducedMotionMeta')"
+                :model-value="reducedMotion"
+                testid="toggle-reduced-motion"
+                @update:model-value="settings.setReducedMotion($event)"
+            />
+            <SettingsToggleRow
+                :title="$t('settings.hiddenExtras')"
+                :meta="$t('settings.hiddenExtrasMeta')"
+                :model-value="settings.hiddenExtras"
+                testid="toggle-hidden-extras"
+                @update:model-value="settings.setHiddenExtras($event)"
+            />
+        </SettingsSection>
+
+        <SettingsSection :title="$t('settings.sections.about')">
+            <SettingsRow :title="$t('settings.version')" :value="APP_VERSION" />
+            <div class="flex items-start gap-4 px-5 py-4 desktop:items-center">
+                <a
+                    :href="TMDB_URL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    :aria-label="$t('settings.tmdbLink')"
+                    class="inline-flex min-h-11 shrink-0 items-center rounded-control-inner border border-border-strong px-3 text-sm font-bold text-fg-2 hover:text-fg"
+                    data-testid="tmdb-link"
+                >{{ $t('settings.tmdbLogo') }}</a>
+                <p class="text-sm text-fg-2 desktop:text-ui" data-testid="tmdb-notice">{{ $t('settings.tmdbNotice') }}</p>
+            </div>
+            <SettingsRow :title="$t('settings.terms')" to="/terms" />
+            <SettingsRow :title="$t('settings.privacyPolicy')" to="/privacy" />
+        </SettingsSection>
+
+        <template v-if="signedIn">
+            <SettingsSection :title="$t('settings.sections.privacy')">
+                <SettingsToggleRow
+                    :title="$t('settings.rankingPublic')"
+                    :meta="$t('settings.rankingPublicMeta')"
+                    :model-value="profile.profile?.showInGlobalRanking ?? false"
+                    :disabled="!profile.profile"
+                    testid="toggle-ranking-public"
+                    @update:model-value="savePrivacy({ showInGlobalRanking: $event })"
+                />
+                <SettingsToggleRow
+                    :title="$t('settings.shareProgress')"
+                    :meta="$t('settings.shareProgressMeta')"
+                    :model-value="profile.profile?.shareProgressWithFriends ?? true"
+                    :disabled="!profile.profile"
+                    testid="toggle-share-progress"
+                    @update:model-value="savePrivacy({ shareProgressWithFriends: $event })"
+                />
+            </SettingsSection>
+
+            <SettingsSection :title="$t('settings.sections.account')">
+                <SettingsRow :title="$t('settings.email')" :value="email" />
+                <SettingsRow :title="$t('settings.download')" :meta="$t('settings.downloadMeta')" to="/settings/data" data-testid="settings-download" />
+                <SettingsRow :title="$t('settings.signOut')" tone="danger" button data-testid="settings-sign-out" @click="signOut" />
+                <SettingsRow
+                    :title="$t('settings.deleteAccount')"
+                    :meta="$t('settings.deleteAccountMeta')"
+                    tone="danger"
+                    to="/settings/delete-account"
+                    data-testid="settings-delete-account"
+                />
+            </SettingsSection>
+        </template>
+
+        <SettingsSection v-else :title="$t('settings.sections.account')">
+            <SettingsRow :title="$t('settings.signIn')" :meta="$t('settings.signInMeta')" :to="{ path: '/login', query: { redirect: '/settings' } }" data-testid="settings-sign-in" />
+        </SettingsSection>
+
+        <SettingsLanguageSheet v-model:open="languageOpen" />
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ArrowLeft, ChevronDown, ChevronRight } from 'lucide-vue-next'
+import type { PrivacySettings } from '~/stores/profile'
+import { APP_VERSION, TMDB_URL } from '~/utils/appInfo'
+
+const { t } = useI18n()
+const settings = useSettingsStore()
+const profile = useProfileStore()
+const { user, signOut: authSignOut } = useAuth()
+const toast = useToast()
+const { reduced: reducedMotion } = useReducedMotion()
+
+useHead({ title: () => t('settings.pageTitle') })
+
+const languageOpen = ref(false)
+const languageLabelId = `language-label-${useId()}`
+
+const signedIn = computed(() => !!user.value)
+const email = computed(() => user.value?.email ?? '')
+const currentLanguage = computed(() => t(`language.native.${settings.locale}`))
+
+async function savePrivacy(patch: Partial<PrivacySettings>) {
+    try {
+        await profile.savePrivacy(patch)
+    }
+    catch {
+        toast.show({ message: t('settings.privacySaveFailed'), tone: 'danger' })
+    }
+}
+
+async function signOut() {
+    await authSignOut()
+    toast.show({ message: t('settings.signedOut') })
+}
+</script>

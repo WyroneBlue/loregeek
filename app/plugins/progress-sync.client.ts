@@ -10,7 +10,7 @@ function isWatchStatus(value: string): value is WatchStatus {
     return (WATCH_STATUSES as readonly string[]).includes(value)
 }
 
-const PROFILE_COLUMNS = 'id, experience_mode, spoiler_mode, here_title_id, username, display_name'
+const PROFILE_COLUMNS = 'id, experience_mode, spoiler_mode, here_title_id, username, display_name, avatar_url, show_in_global_ranking, share_progress_with_friends, xp_total, created_at'
 
 /**
  * Hydrates the local-first stores and wires them to Supabase while a user is
@@ -28,7 +28,7 @@ export default defineNuxtPlugin(() => {
     const profile = useProfileStore()
     const stores = { settings, progress, profile }
 
-    settings.hydrate()
+    if (!settings.hydrated) settings.hydrate()
     progress.hydrate()
 
     async function loadTitleIds() {

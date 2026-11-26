@@ -104,14 +104,6 @@
                     <span class="text-[10px] text-white/30 group-hover:text-white/50 transition-colors">{{ $t('viewSettings.layoutDrift') }}</span>
                     <UiToggleSwitch v-model="settings.layoutDrift" />
                 </label>
-                <label class="flex items-center justify-between cursor-pointer group">
-                    <span class="text-[10px] text-white/30 group-hover:text-white/50 transition-colors">{{ $t('settings.reducedMotion') }}</span>
-                    <UiToggleSwitch v-model="settings.reducedMotion" />
-                </label>
-                <label class="flex items-center justify-between cursor-pointer group">
-                    <span class="text-[10px] text-white/30 group-hover:text-white/50 transition-colors">{{ $t('settings.easterEggs') }}</span>
-                    <UiToggleSwitch v-model="settings.showEasterEggs" />
-                </label>
             </div>
         </Transition>
     </div>

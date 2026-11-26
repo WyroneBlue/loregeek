@@ -35,8 +35,8 @@
             "approxHours": "± {h}"
         },
         "error": {
-            "notFoundTitle": "Pagina niet gevonden",
-            "notFoundBody": "Deze pagina bestaat niet of is verplaatst.",
+            "notFoundTitle": "Deze pagina bestaat niet",
+            "notFoundBody": "Misschien is de link oud of verkeerd overgetypt.",
             "genericTitle": "Er ging iets mis",
             "genericBody": "Probeer het zo nog eens.",
             "backHome": "Naar home"

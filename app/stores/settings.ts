@@ -1,6 +1,8 @@
 /**
  * Viewing settings that work without an account: experience mode (one stored
- * mode, `loregeek:mode`), order, the spoiler filter and the guest info bar.
+ * mode, `loregeek:mode`), order, the spoiler filter, the guest info bar, and
+ * the device settings from /settings (language, "Minder beweging",
+ * "Verborgen extra's").
  * When signed in, mode and spoiler filter are mirrored to the profile through
  * an attached remote (see plugins/progress-sync.client.ts).
  */
@@ -9,7 +11,10 @@ import { ref } from 'vue'
 import type { ExperienceMode, SortOrder } from '#shared/catalog'
 import {
     getStorage,
+    isAppLocale,
     isExperienceMode,
+    migrateLegacySettings,
+    type AppLocale,
     isSortOrder,
     migrateLegacyStorage,
     readJson,
@@ -21,6 +26,8 @@ import {
 
 export const DEFAULT_MODE: ExperienceMode = 'in_depth'
 export const DEFAULT_ORDER: SortOrder = 'release'
+/** Matches i18n defaultLocale in nuxt.config.ts. */
+export const DEFAULT_LOCALE: AppLocale = 'en'
 
 /** The guest info bar comes back after this many ticks once dismissed. */
 export const GUEST_BAR_RETURN_TICKS = 5
@@ -53,6 +60,15 @@ export const useSettingsStore = defineStore('settings', () => {
      */
     const modeExplicit = ref(false)
     const spoilerFilterExplicit = ref(false)
+    /** Interface language; applied by plugins/i18n-sync.client.ts. */
+    const locale = ref<AppLocale>(DEFAULT_LOCALE)
+    /**
+     * "Minder beweging": true/false overrides the OS preference, null follows
+     * it. Mirrored onto <html data-reduced-motion> (plugins/reduced-motion.client.ts).
+     */
+    const reducedMotion = ref<boolean | null>(null)
+    /** "Verborgen extra's": easter eggs (Infinity Stones, The Watcher, Stan Lee). */
+    const hiddenExtras = ref(true)
     const hydrated = ref(false)
 
     let storage: KeyValueStorage | null = null
@@ -61,6 +77,7 @@ export const useSettingsStore = defineStore('settings', () => {
     function hydrate(target: KeyValueStorage | null = getStorage()): void {
         storage = target
         migrateLegacyStorage(storage)
+        migrateLegacySettings(storage)
         const storedMode = readJson<unknown>(storage, STORAGE_KEYS.mode, null)
         const storedOrder = readJson<unknown>(storage, STORAGE_KEYS.order, null)
         mode.value = isExperienceMode(storedMode) ? storedMode : DEFAULT_MODE
@@ -72,6 +89,11 @@ export const useSettingsStore = defineStore('settings', () => {
         guestBarDismissedAtTick.value = readJson<GuestBarState>(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: null }).dismissedAtTick
         const storedJump = readJson<unknown>(storage, STORAGE_KEYS.jumpInTarget, null)
         jumpInTarget.value = typeof storedJump === 'string' && storedJump ? storedJump : null
+        const storedLocale = readJson<unknown>(storage, STORAGE_KEYS.locale, null)
+        locale.value = isAppLocale(storedLocale) ? storedLocale : DEFAULT_LOCALE
+        const storedMotion = readJson<unknown>(storage, STORAGE_KEYS.reducedMotion, null)
+        reducedMotion.value = typeof storedMotion === 'boolean' ? storedMotion : null
+        hiddenExtras.value = readJson<unknown>(storage, STORAGE_KEYS.hiddenExtras, true) !== false
         hydrated.value = true
     }
 
@@ -120,6 +142,22 @@ export const useSettingsStore = defineStore('settings', () => {
         else removeKey(storage, STORAGE_KEYS.jumpInTarget)
     }
 
+    function setLocale(next: AppLocale): void {
+        locale.value = next
+        writeJson(storage, STORAGE_KEYS.locale, next)
+    }
+
+    /** Explicit choice from the settings toggle; it overrides the OS preference. */
+    function setReducedMotion(on: boolean): void {
+        reducedMotion.value = on
+        writeJson(storage, STORAGE_KEYS.reducedMotion, on)
+    }
+
+    function setHiddenExtras(on: boolean): void {
+        hiddenExtras.value = on
+        writeJson(storage, STORAGE_KEYS.hiddenExtras, on)
+    }
+
     function dismissGuestBar(tickCount: number): void {
         guestBarDismissedAtTick.value = tickCount
         writeJson(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: tickCount } satisfies GuestBarState)
@@ -139,6 +177,9 @@ export const useSettingsStore = defineStore('settings', () => {
         jumpInTarget,
         modeExplicit,
         spoilerFilterExplicit,
+        locale,
+        reducedMotion,
+        hiddenExtras,
         hydrated,
         hydrate,
         attachRemote,
@@ -147,6 +188,9 @@ export const useSettingsStore = defineStore('settings', () => {
         setSpoilerFilter,
         applyAccount,
         setJumpInTarget,
+        setLocale,
+        setReducedMotion,
+        setHiddenExtras,
         dismissGuestBar,
         isGuestBarVisible,
     }

@@ -100,10 +100,18 @@ export function authErrorMessageKey(failure: Pick<AuthFailure, 'key'>): string {
     return `auth.errors.${failure.key}`
 }
 
-/** Internal path to return to after signing in; anything else (other origins, "//host") is dropped. */
+/**
+ * ASCII control characters and DEL. The URL parser strips tab and newlines,
+ * so "/\t/evil.com" would normalize to "//evil.com" (another origin).
+ */
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\u0000-\u001F\u007F]/
+
+/** Internal path to return to after signing in; anything else (other origins, "//host", control characters) is dropped. */
 export function safeRedirect(value: unknown): string | null {
     const path = Array.isArray(value) ? value[0] : value
     if (typeof path !== 'string' || !path.startsWith('/')) return null
+    if (CONTROL_CHARS.test(path)) return null
     if (path.startsWith('//') || path.startsWith('/\\')) return null
     return path
 }
