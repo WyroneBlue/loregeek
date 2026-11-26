@@ -1,19 +1,6 @@
 import { createHash } from 'node:crypto'
 import Anthropic from '@anthropic-ai/sdk'
-
-const MODEL = 'claude-sonnet-5'
-
-const LANGUAGE_NAMES: Record<string, string> = {
-    en: 'English',
-    nl: 'Dutch',
-    es: 'Spanish',
-    pt: 'Portuguese',
-    it: 'Italian',
-    tr: 'Turkish',
-    ar: 'Arabic',
-    zh: 'Simplified Chinese',
-    ja: 'Japanese',
-}
+import { RECAP_LANGUAGE_NAMES as LANGUAGE_NAMES, RECAP_MODEL as MODEL, writeRecapText } from '../../utils/recapAi'
 
 const PER_TITLE_SCHEMA = {
     type: 'object',
@@ -260,15 +247,7 @@ Return ONLY the story text as plain text, no JSON and no markdown headers.`
             content = { summaries: parsed.summaries }
         }
         else {
-            const response = await anthropic.messages.create({
-                model: MODEL,
-                max_tokens: 1500,
-                thinking: { type: 'disabled' },
-                system: systemPrompt,
-                messages: [{ role: 'user', content: userPrompt }],
-            })
-            const text = response.content.find(b => b.type === 'text')?.text ?? ''
-            content = { story: text.trim() }
+            content = { story: await writeRecapText({ apiKey, system: systemPrompt, prompt: userPrompt }) }
         }
 
         await db

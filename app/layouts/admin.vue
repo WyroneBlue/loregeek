@@ -1,65 +1,116 @@
 <template>
-    <div class="min-h-screen bg-gray-950 text-white">
-        <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-14">
-                    <div class="flex items-center gap-4">
-                        <NuxtLink to="/admin" class="text-lg font-bold tracking-tight">
-                            Loregeek <span class="text-red-500">Admin</span>
-                        </NuxtLink>
-                        <nav class="hidden md:flex items-center gap-1">
-                            <NuxtLink
-v-for="item in nav" :key="item.to" :to="item.to"
-                                class="px-3 py-1.5 rounded-md text-sm transition-colors"
-                                :class="isActive(item.to) ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800/50'">
-                                {{ item.label }}
-                            </NuxtLink>
-                        </nav>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <span v-if="user" class="text-sm text-gray-400">{{ user.email }}</span>
-                        <button
-v-if="user" class="text-sm text-gray-500 hover:text-gray-300 transition-colors"
-                            @click="logout">
-                            Uitloggen
-                        </button>
-                        <NuxtLink to="/" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">
-                            Terug naar app
-                        </NuxtLink>
-                    </div>
-                </div>
-            </div>
-        </header>
+    <!-- Admin shell (v3Uh2X and siblings): sidebar with the eight sections
+         and their counts, "Terug naar de app" at the bottom. Below 768 the
+         sidebar becomes a wrapping top bar. Until the server has granted
+         access (route middleware) only a bare shell renders, so the error
+         page for a non-admin never shows the admin navigation. -->
+    <div class="min-h-dvh bg-bg text-fg tablet:flex">
+        <a
+            href="#admin-main"
+            class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-control focus:bg-accent focus:px-4 focus:font-semibold focus:text-on-accent"
+        >{{ $t('nav.skipToContent') }}</a>
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <slot />
+        <aside
+            v-if="granted"
+            class="border-b border-border bg-bg-raised tablet:w-56 tablet:shrink-0 tablet:border-e tablet:border-b-0 desktop:w-62"
+            data-testid="admin-sidebar"
+        >
+            <div class="flex flex-col gap-4 px-4 py-4 tablet:sticky tablet:top-0 tablet:h-dvh tablet:gap-6 tablet:py-6">
+                <NuxtLink to="/admin" class="flex w-fit flex-col gap-0.5 rounded-control-inner px-2" :aria-label="$t('admin.nav.home')">
+                    <UiWordmark size="sm" />
+                    <span class="text-meta font-semibold text-accent">{{ $t('admin.nav.badge') }}</span>
+                </NuxtLink>
+
+                <nav :aria-label="$t('admin.nav.label')" class="tablet:flex-1">
+                    <ul class="flex flex-wrap gap-1 tablet:flex-col">
+                        <li v-for="item in items" :key="item.to">
+                            <NuxtLink
+                                :to="item.to"
+                                :aria-current="isActive(item.to) ? 'page' : undefined"
+                                :class="[
+                                    'flex min-h-11 items-center gap-3 rounded-control px-2.5 text-ui transition-colors duration-150',
+                                    isActive(item.to) ? 'bg-surface font-semibold text-fg' : 'text-fg-2 hover:bg-surface/60 hover:text-fg',
+                                ]"
+                                :data-testid="`admin-nav-${item.key}`"
+                            >
+                                <component :is="item.icon" :class="['size-4.5 shrink-0', isActive(item.to) ? 'text-accent' : 'text-fg-2']" aria-hidden="true" />
+                                <span class="min-w-0 flex-1">{{ $t(`admin.nav.${item.key}`) }}</span>
+                                <span
+                                    v-if="item.count !== undefined"
+                                    :class="['text-meta tabular-nums', item.highlight ? 'font-semibold text-accent' : 'text-fg-muted']"
+                                >
+                                    <span class="sr-only">{{ $t('admin.nav.countLabel', { count: item.count }) }}</span>
+                                    <span aria-hidden="true">{{ item.count }}</span>
+                                </span>
+                            </NuxtLink>
+                        </li>
+                    </ul>
+                </nav>
+
+                <NuxtLink to="/" class="flex min-h-11 w-fit items-center gap-2 rounded-control px-2 text-sm text-fg-2 hover:text-fg" data-testid="admin-back-to-app">
+                    <ArrowLeft class="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                    {{ $t('admin.nav.backToApp') }}
+                </NuxtLink>
+            </div>
+        </aside>
+
+        <main id="admin-main" tabindex="-1" class="min-w-0 flex-1 px-4 py-6 focus:outline-none tablet:px-8 tablet:py-8 desktop:px-10">
+            <div class="mx-auto w-full max-w-[70rem]">
+                <slot />
+            </div>
         </main>
+
+        <LayoutToastRegion :with-bottom-nav="false" />
     </div>
 </template>
 
 <script setup lang="ts">
+import {
+    ArrowLeft,
+    Award,
+    Brain,
+    Clapperboard,
+    History,
+    LayoutDashboard,
+    MessageSquare,
+    Settings,
+    Ticket,
+} from 'lucide-vue-next'
+import type { Component } from 'vue'
+
+interface NavItem {
+    key: string
+    to: string
+    icon: Component
+    count?: number
+    highlight?: boolean
+}
+
 const route = useRoute()
-const user = useSupabaseUser()
-const client = useSupabaseClient()
+const { granted, overview, loadOverview } = useAdmin()
 
-async function logout() {
-    await client.auth.signOut()
-    navigateTo('/admin')
+watch(granted, (value) => {
+    if (value && !overview.value) loadOverview()
+}, { immediate: true })
+
+const items = computed<NavItem[]>(() => {
+    const counts = overview.value?.counts
+    return [
+        { key: 'overview', to: '/admin', icon: LayoutDashboard },
+        { key: 'titles', to: '/admin/titles', icon: Clapperboard, count: counts?.titles },
+        { key: 'reviews', to: '/admin/reviews', icon: MessageSquare, count: counts?.reviewsToCheck, highlight: (counts?.reviewsToCheck ?? 0) > 0 },
+        { key: 'quizzes', to: '/admin/quizzes', icon: Brain, count: counts?.quizQuestions },
+        { key: 'recaps', to: '/admin/recaps', icon: History },
+        { key: 'badges', to: '/admin/badges', icon: Award, count: counts?.badges },
+        { key: 'providers', to: '/admin/providers', icon: Ticket },
+        { key: 'settings', to: '/admin/settings', icon: Settings },
+    ]
+})
+
+function isActive(to: string): boolean {
+    if (to === '/admin') return route.path === '/admin' || route.path === '/admin/'
+    return route.path === to || route.path.startsWith(`${to}/`)
 }
 
-function isActive(to: string) {
-    if (to === '/admin') return route.path === '/admin'
-    return route.path.startsWith(to)
-}
-
-const nav = [
-    { to: '/admin', label: 'Dashboard' },
-    { to: '/admin/titles', label: 'Titles' },
-    { to: '/admin/quizzes', label: 'Quizzes' },
-    { to: '/admin/badges', label: 'Badges' },
-    { to: '/admin/providers', label: 'Providers' },
-    { to: '/admin/summaries', label: 'Summaries' },
-    { to: '/admin/reviews', label: 'Reviews' },
-    { to: '/admin/config', label: 'Config' },
-]
+useHead({ titleTemplate: title => (title ? `${title} · Loregeek` : 'Loregeek') })
 </script>

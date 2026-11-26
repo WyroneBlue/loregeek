@@ -167,6 +167,43 @@ const adminSummaryShape = z.object({
 export const adminSummaryCreateSchema = adminSummaryShape
 export const adminSummaryUpdateSchema = nonEmptyUpdate(adminSummaryShape.extend({ status: z.enum(SUMMARY_STATUSES) }))
 
+/**
+ * "Concept laten schrijven": the AI result is always stored as a draft. The
+ * status field only accepts 'draft', so a client can never publish this way.
+ */
+export const adminRecapDraftSchema = z.object({
+    title_id: positiveId,
+    status: z.literal('draft').default('draft'),
+    locale: z.enum(['nl', 'en']).default('nl'),
+})
+
+/** Publishing a draft replaces the published recap of the same title. */
+export const adminRecapPublishSchema = z.object({
+    id: positiveId,
+})
+
+// ---------- quiz spoiler check (warning only) ----------
+
+export const adminQuizCheckSchema = z.object({
+    title_id: positiveId,
+    question: z.string().max(500),
+    options: z.array(z.string().max(200)).max(6),
+})
+
+export interface AdminQuizSpoilerWarning {
+    term: string
+    /** Slug and name of the later title that introduces the term. */
+    introducedBy: string
+    introducedByTitle: string
+}
+
+// ---------- TMDB enrich ----------
+
+/** Without a title_id every title without a poster is enriched. */
+export const adminEnrichSchema = z.object({
+    title_id: positiveId.optional(),
+})
+
 // ---------- app config ----------
 
 /** Known keys get a value schema; other keys accept any JSON value. */
@@ -197,3 +234,37 @@ export type AdminQuizCreate = z.infer<typeof adminQuizCreateSchema>
 export type AdminBadgeCreate = z.infer<typeof adminBadgeCreateSchema>
 export type AdminProviderCreate = z.infer<typeof adminProviderCreateSchema>
 export type AdminSummaryCreate = z.infer<typeof adminSummaryCreateSchema>
+export type AdminRecapDraft = z.infer<typeof adminRecapDraftSchema>
+
+// ---------- overview (response shape of GET /api/admin/overview) ----------
+
+export interface AdminOverview {
+    counts: {
+        titles: number
+        mcuTitles: number
+        multiverseTitles: number
+        reviewsToCheck: number
+        quizQuestions: number
+        badges: number
+        providers: number
+    }
+    attention: {
+        reviewsFlaggedByAi: number
+        reviewsReported: number
+        titlesWithoutPoster: number
+        mcuTitlesWithoutPoster: number
+        multiverseTitlesWithoutPoster: number
+        mcuTitlesWithRecap: number
+        mcuTitlesWithoutRecap: number
+        locationsWithoutSafeText: number
+    }
+    recentChanges: Array<{
+        id: number
+        entity: string
+        entityId: string | null
+        action: 'create' | 'update' | 'delete'
+        summary: string | null
+        createdAt: string
+        admin: string | null
+    }>
+}

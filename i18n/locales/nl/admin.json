@@ -1,0 +1,423 @@
+{
+    "admin": {
+        "nav": {
+            "label": "Beheer",
+            "home": "Loregeek beheer, naar overzicht",
+            "badge": "Beheer",
+            "overview": "Overzicht",
+            "titles": "Titels",
+            "reviews": "Reviews",
+            "quizzes": "Quizvragen",
+            "recaps": "Recaps",
+            "badges": "Badges",
+            "providers": "Ticketaanbieders",
+            "settings": "App-instellingen",
+            "countLabel": "{count} items",
+            "backToApp": "Terug naar de app"
+        },
+        "common": {
+            "actions": "Acties",
+            "loadError": "Laden is niet gelukt.",
+            "retry": "Opnieuw proberen",
+            "saved": "Opgeslagen",
+            "savedWithWarnings": "Opgeslagen met {count} waarschuwing | Opgeslagen met {count} waarschuwingen",
+            "saveError": "Opslaan is niet gelukt. Probeer het opnieuw."
+        },
+        "errors": {
+            "required": "Verplicht veld",
+            "invalid": "Ongeldige waarde",
+            "number": "Vul een getal in",
+            "integer": "Vul een heel getal in",
+            "tooShort": "Minimaal {limit} tekens",
+            "tooLong": "Maximaal {limit} tekens",
+            "tooSmall": "Minimaal {limit}",
+            "tooBig": "Maximaal {limit}",
+            "tooFewItems": "Minimaal {limit} items",
+            "tooManyItems": "Maximaal {limit} items",
+            "httpsUrl": "Gebruik een https://-link",
+            "date": "Gebruik een geldige datum",
+            "format": "Ongeldig formaat",
+            "enum": "Kies een van de opties",
+            "slug": "Alleen kleine letters, cijfers en streepjes (bijv. agent-carter)",
+            "code": "Alleen kleine letters, cijfers en underscores (bijv. caps_shield)",
+            "iconKey": "Kies een icoonsleutel, geen emoji",
+            "country": "Landcodes van twee hoofdletters (bijv. NL, BE)",
+            "seriesPair": "Serie-sleutel en seizoensnummer horen samen",
+            "answerIndex": "Markeer een van de opties als juist antwoord",
+            "optionsUnique": "Elke optie moet anders zijn",
+            "nothingToUpdate": "Er is niets gewijzigd",
+            "json": "Geen geldige JSON",
+            "server": "De server keurde deze waarde af"
+        },
+        "warnings": {
+            "phaseReleaseYearMismatch": "Release in {year} valt meestal in {expected} · afwijking is toegestaan",
+            "phaseReleaseYearOutside": "Release in {year} past niet bij {phase} · afwijking is toegestaan",
+            "sagaPhaseMismatch": "{phase} hoort meestal bij {expected} · afwijking is toegestaan",
+            "multiverseWithPhase": "Titels buiten Earth-616 hebben meestal geen fase of saga",
+            "generic": "Controleer dit veld; je kunt toch opslaan"
+        },
+        "labels": {
+            "none": "Geen",
+            "phaseName": "Fase {n}",
+            "type": {
+                "movie": "Film",
+                "series": "Serie",
+                "special": "Special",
+                "short": "Kortfilm"
+            },
+            "canon": {
+                "core": "Hoofdverhaal",
+                "extended": "Uitgebreid",
+                "adjacent": "Zijlijn",
+                "standalone": "Losstaand"
+            },
+            "releaseStatus": {
+                "released": "Uitgebracht",
+                "upcoming": "Binnenkort",
+                "announced": "Aangekondigd"
+            },
+            "universe": {
+                "earth-616": "Earth-616 (MCU)",
+                "fox-verse": "Fox",
+                "sony-verse": "Sony",
+                "raimi-verse": "Raimi",
+                "webb-verse": "Webb",
+                "blade-verse": "Blade"
+            },
+            "difficulty": {
+                "easy": "Makkelijk",
+                "medium": "Gemiddeld",
+                "hard": "Moeilijk"
+            },
+            "spoilerLevel": {
+                "safe": "Veilig",
+                "mild": "Mild",
+                "heavy": "Zwaar"
+            },
+            "badgeCategory": {
+                "artifact": "Voorwerp",
+                "milestone": "Mijlpaal"
+            }
+        },
+        "overview": {
+            "title": "Overzicht",
+            "subtitle": "Wat aandacht nodig heeft",
+            "reviewsTitle": "Geen reviews wachten op controle | {count} review wacht op controle | {count} reviews wachten op controle",
+            "reviewsMeta": "{ai} gemarkeerd door de AI-check, {reported} gemeld door een gebruiker",
+            "reviewsAction": "Bekijk reviews",
+            "postersTitle": "Alle titels hebben een poster | {count} titel zonder poster | {count} titels zonder poster",
+            "postersMeta": "{mcu} MCU-titels + {other} uit andere universums · ophalen via hun TMDB-id",
+            "titlesAction": "Bekijk titels",
+            "recapsTitle": "Alle titels hebben een recap | {count} titel zonder recap | {count} titels zonder recap",
+            "recapsMeta": "{done} van de {total} hebben er een · nodig voor 'Wat vooraf ging'",
+            "recapsAction": "Bekijk recaps",
+            "locationsTitle": "Alle locaties hebben een spoilervrije tekst | {count} locatie zonder spoilervrije tekst | {count} locaties zonder spoilervrije tekst",
+            "locationsMeta": "Nieuw veld · invullen via de data-bestanden (nog geen beheerscherm)",
+            "recentTitle": "Laatste wijzigingen",
+            "recentEmpty": "Nog geen wijzigingen.",
+            "unknownAdmin": "admin",
+            "action": {
+                "create": "{entity} toegevoegd",
+                "update": "{entity} aangepast",
+                "delete": "{entity} verwijderd"
+            }
+        },
+        "titles": {
+            "title": "Titels",
+            "subtitle": "{mcu} MCU-titels + {other} in andere universums",
+            "new": "Nieuwe titel",
+            "searchLabel": "Zoek titels",
+            "searchPlaceholder": "Zoek op titel of slug",
+            "filters": {
+                "universe": "Universum",
+                "allUniverses": "Alle universums",
+                "noPoster": "Zonder poster · {count}",
+                "phase": "Fase",
+                "allPhases": "Fase",
+                "type": "Type",
+                "allTypes": "Type"
+            },
+            "columns": {
+                "poster": "Poster",
+                "title": "Titel",
+                "type": "Type",
+                "phase": "Fase",
+                "release": "Release",
+                "canon": "Canon",
+                "status": "Status"
+            },
+            "status": {
+                "complete": "Compleet",
+                "phaseMismatch": "Fase klopt niet",
+                "check": "Controleren",
+                "upcoming": "Binnenkort",
+                "noPoster": "Geen poster"
+            },
+            "edit": "{title} bewerken",
+            "empty": "Geen titels gevonden met deze filters.",
+            "pagination": "Pagina's",
+            "range": "{from}–{to} van {total}",
+            "previous": "Vorige",
+            "next": "Volgende"
+        },
+        "titleEdit": {
+            "title": "Titel bewerken",
+            "newTitle": "Nieuwe titel",
+            "tmdbMeta": "TMDB {id}",
+            "warningBanner": "{count} waarschuwing. Controleer het veld; je kunt toch opslaan. | {count} waarschuwingen. Controleer de velden; je kunt toch opslaan.",
+            "errorBanner": "{count} veld klopt niet. Pas het aan om op te slaan. | {count} velden kloppen niet. Pas ze aan om op te slaan.",
+            "fields": {
+                "title": "Titel",
+                "type": "Type",
+                "releaseDate": "Release",
+                "runtime": "Speelduur (min)",
+                "phase": "Fase",
+                "saga": "Saga",
+                "canon": "Canon",
+                "overview": "Samenvatting (spoilervrij)",
+                "slug": "Slug",
+                "tmdbId": "TMDB-id",
+                "releaseStatus": "Releasestatus",
+                "universe": "Universum",
+                "chronologyIndex": "Volgorde in tijdlijn",
+                "storyOrder": "Verhaalvolgorde",
+                "storyYear": "Verhaaljaar",
+                "seriesKey": "Serie-sleutel",
+                "seasonNumber": "Seizoen",
+                "relevance": "MCU-relevantie (1-10)",
+                "streamingPlatform": "Streamingdienst",
+                "streamingUrl": "Streaminglink",
+                "posterUrl": "Poster-URL",
+                "backdropUrl": "Achtergrond-URL",
+                "trailerUrl": "Trailer-URL",
+                "retconNotes": "Retcon-notitie"
+            },
+            "overviewHint": "Wordt getoond achter het spoilerfilter. Noem niets uit latere titels.",
+            "posterLabel": "Poster",
+            "posterAlt": "Poster van {title}",
+            "fetchTmdb": "Ophalen van TMDB",
+            "fetched": "Gegevens opgehaald van TMDB",
+            "fetchError": "Ophalen van TMDB is niet gelukt",
+            "detailsLegend": "Details",
+            "delete": "Titel verwijderen",
+            "deleteTitle": "{title} verwijderen?",
+            "deleteBody": "De titel verdwijnt uit de app, samen met de voortgang, reviews en quizvragen die eraan hangen. Dit kun je niet ongedaan maken.",
+            "deleteConfirm": "Ja, verwijderen",
+            "deleted": "{title} is verwijderd"
+        },
+        "reviews": {
+            "title": "Reviews",
+            "subtitle": "Eerst controleren, dan pas zichtbaar",
+            "tabsLabel": "Reviews filteren",
+            "tabs": {
+                "toCheck": "Te controleren",
+                "reported": "Gemeld",
+                "approved": "Goedgekeurd",
+                "rejected": "Afgewezen"
+            },
+            "tabWithCount": "{label} · {count}",
+            "about": "over {title}",
+            "containsSpoilers": "Bevat spoilers",
+            "aiFlag": "AI-check twijfelde · {reason}",
+            "ruleFlag": "Automatische check · {reason}",
+            "reported": "Gemeld door {count} gebruiker | Gemeld door {count} gebruikers",
+            "reject": "Afwijzen",
+            "approve": "Goedkeuren",
+            "approved": "Review goedgekeurd",
+            "rejected": "Review afgewezen",
+            "empty": "Geen reviews in deze lijst."
+        },
+        "quizzes": {
+            "title": "Quizvragen",
+            "subtitle": "{count} vragen · gekoppeld aan een titel, dus nooit spoilers voor wie die titel nog niet zag",
+            "new": "Nieuwe vraag",
+            "newTitle": "Nieuwe vraag",
+            "editTitle": "Vraag bewerken",
+            "edit": "Vraag bewerken",
+            "columns": {
+                "question": "Vraag",
+                "title": "Titel",
+                "phase": "Fase",
+                "difficulty": "Moeilijkheid"
+            },
+            "fields": {
+                "title": "Titel",
+                "question": "Vraag",
+                "options": "Antwoorden",
+                "difficulty": "Moeilijkheid"
+            },
+            "chooseTitle": "Kies een titel",
+            "markCorrect": "Antwoord {n} is juist",
+            "optionLabel": "Antwoord {n}",
+            "removeOption": "Antwoord {n} verwijderen",
+            "addOption": "Antwoord toevoegen",
+            "optionsHint": "2 tot 6 antwoorden; kies het juiste met het rondje.",
+            "spoilerTitle": "Mogelijke spoiler",
+            "spoilerTerm": "'{term}' komt pas voor in {title}, na deze titel. Opslaan mag, maar controleer het.",
+            "delete": "Vraag verwijderen",
+            "deleteTitle": "Vraag verwijderen?",
+            "deleteBody": "De vraag en de antwoorden die spelers erop gaven verdwijnen. Dit kun je niet ongedaan maken.",
+            "deleteConfirm": "Ja, verwijderen",
+            "deleted": "Vraag verwijderd",
+            "empty": "Nog geen quizvragen."
+        },
+        "recaps": {
+            "title": "Recaps",
+            "subtitle": "{done} van {total} titels hebben een recap · gebruikt door 'Wat vooraf ging'",
+            "new": "Nieuwe recap",
+            "listLabel": "Titels",
+            "status": {
+                "published": "Gepubliceerd",
+                "draft": "Concept",
+                "missing": "Ontbreekt"
+            },
+            "writeDraft": "Concept laten schrijven",
+            "editingDraft": "Je bewerkt het concept. De gepubliceerde versie blijft zichtbaar tot je publiceert.",
+            "fields": {
+                "prerequisites": "Nodig vóór deze titel",
+                "summary": "Samenvatting",
+                "keyEvents": "Belangrijke gebeurtenissen",
+                "spoilerLevel": "Spoilerniveau"
+            },
+            "noPrerequisites": "Geen · {title} kun je zonder voorkennis kijken",
+            "addPrerequisite": "Titel toevoegen",
+            "removePrerequisite": "{title} weghalen",
+            "summaryHint": "Alleen wat in deze titel zelf gebeurt. Geen verwijzingen naar latere titels.",
+            "keyEventsHint": "Eén gebeurtenis per regel.",
+            "draftInfo": "Een concept van de AI komt altijd als 'Concept' binnen en is pas zichtbaar na jouw controle en 'Publiceren'.",
+            "saveDraft": "Opslaan als concept",
+            "publish": "Publiceren",
+            "published": "Recap gepubliceerd",
+            "draftSaved": "Concept opgeslagen",
+            "draftWritten": "Concept geschreven. Controleer het en publiceer als het klopt.",
+            "draftFallback": "Geen AI beschikbaar; het concept begint met de huidige tekst.",
+            "draftError": "Concept schrijven is niet gelukt"
+        },
+        "badges": {
+            "title": "Badges",
+            "subtitle": "{total} badges · {artifacts} voorwerpen, {milestones} mijlpalen",
+            "new": "Nieuwe badge",
+            "newTitle": "Nieuwe badge",
+            "editTitle": "Badge bewerken",
+            "edit": "{name} bewerken",
+            "columns": {
+                "icon": "Icoon",
+                "name": "Naam",
+                "code": "Code",
+                "category": "Soort",
+                "rule": "Voorwaarde"
+            },
+            "fields": {
+                "name": "Naam",
+                "code": "Code",
+                "category": "Soort",
+                "icon": "Icoon",
+                "sortOrder": "Volgorde",
+                "xp": "XP",
+                "description": "Omschrijving",
+                "rule": "Voorwaarde (JSON)"
+            },
+            "ruleHint": "Types: watch_all, watch_count, watch_any, universe_count, recap_read_all, easter_egg.",
+            "ruleFieldError": "{path}: {message}",
+            "rules": {
+                "watchAll": "Alle {count} titels gezien",
+                "watchCount": "{count} van {total} titels gezien",
+                "watchAny": "Eerste titel gezien | {count} titels gezien",
+                "universeCount": "{count} universums buiten Earth-616",
+                "recapReadAll": "Alle {count} recaps gelezen",
+                "easterEgg": "Easter egg: {code}",
+                "invalid": "Ongeldige voorwaarde"
+            },
+            "delete": "Badge verwijderen",
+            "deleteTitle": "{name} verwijderen?",
+            "deleteBody": "Gebruikers die deze badge hebben verliezen hem. Dit kun je niet ongedaan maken.",
+            "deleteConfirm": "Ja, verwijderen",
+            "deleted": "Badge verwijderd",
+            "empty": "Nog geen badges."
+        },
+        "providers": {
+            "title": "Ticketaanbieders",
+            "subtitle": "{count} aanbieders in {countries} landen · getoond op titels die nog in de bioscoop draaien",
+            "new": "Nieuwe aanbieder",
+            "newTitle": "Nieuwe aanbieder",
+            "editTitle": "Aanbieder bewerken",
+            "edit": "{name} bewerken",
+            "columns": {
+                "name": "Naam",
+                "countries": "Landen",
+                "website": "Website",
+                "active": "Actief"
+            },
+            "activeLabel": "{name} actief",
+            "activated": "{name} staat aan",
+            "deactivated": "{name} staat uit",
+            "fields": {
+                "name": "Naam",
+                "code": "Code",
+                "baseUrl": "Website",
+                "logoUrl": "Logo-URL",
+                "countries": "Landen"
+            },
+            "countriesHint": "Landcodes, gescheiden door komma's (bijv. NL, BE).",
+            "delete": "Aanbieder verwijderen",
+            "deleteTitle": "{name} verwijderen?",
+            "deleteBody": "De aanbieder verdwijnt bij alle titels. Uitzetten met de schakelaar kan ook. Dit kun je niet ongedaan maken.",
+            "deleteConfirm": "Ja, verwijderen",
+            "deleted": "Aanbieder verwijderd",
+            "empty": "Nog geen ticketaanbieders."
+        },
+        "settings": {
+            "title": "App-instellingen",
+            "subtitle": "Wijzigingen gelden direct voor alle gebruikers",
+            "features": "Functies",
+            "featuresNote": "Uitzetten vraagt eerst om bevestiging; het geldt direct voor iedereen.",
+            "flags": {
+                "quizzes_enabled": {
+                    "label": "Quiz",
+                    "offBody": "Gebruikers zien de quiz dan niet meer in Ontdek. Scores en verdiende XP blijven bewaard; je kunt hem later weer aanzetten."
+                },
+                "leaderboard_enabled": {
+                    "label": "Ranglijst",
+                    "offBody": "Gebruikers zien de ranglijst dan niet meer. XP blijft bewaard; je kunt hem later weer aanzetten."
+                },
+                "friends_enabled": {
+                    "label": "Vrienden",
+                    "offBody": "Gebruikers kunnen dan geen vrienden meer toevoegen of bekijken. Bestaande vriendschappen blijven bewaard."
+                },
+                "tickets_enabled": {
+                    "label": "Kaartjes",
+                    "offBody": "Titels in de bioscoop tonen dan geen kaartjeslinks meer. Je kunt het later weer aanzetten."
+                },
+                "notifications_enabled": {
+                    "label": "Meldingen",
+                    "offBody": "Gebruikers krijgen dan geen nieuwe meldingen meer. Bestaande meldingen blijven bewaard."
+                }
+            },
+            "flagOffTitle": "{label} uitzetten voor iedereen?",
+            "flagOffBody": "Deze functie verdwijnt dan direct voor alle gebruikers. Je kunt hem later weer aanzetten.",
+            "flagOffConfirm": "Ja, uitzetten",
+            "flagOn": "{label} staat aan voor iedereen",
+            "flagOff": "{label} staat uit voor iedereen",
+            "modes": "Kijkmodi",
+            "edit": "Bewerken",
+            "modeTitle": "Kijkmodus {key}",
+            "modeLabel": "Naam",
+            "modeDescription": "Omschrijving",
+            "spoilerguard": "SpoilerGuard",
+            "downloadLink": "Downloadlink",
+            "downloadLinkMeta": "spoilerguard_download_url · leeg = 'Nog niet openbaar beschikbaar'",
+            "downloadLinkPlaceholder": "https://...",
+            "legacy": "Verouderd",
+            "legacyReason": {
+                "theme": "Vervangen door de design-tokens in de app",
+                "badge_icons": "Badges gebruiken nu iconen, geen emoji"
+            },
+            "canGo": "Kan weg",
+            "remove": "Verwijderen",
+            "removeTitle": "{key} verwijderen?",
+            "removeBody": "De app gebruikt deze instelling niet meer. Dit kun je niet ongedaan maken.",
+            "removeConfirm": "Ja, verwijderen",
+            "removed": "Instelling verwijderd"
+        }
+    }
+}
