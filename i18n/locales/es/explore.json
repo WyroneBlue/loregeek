@@ -5,9 +5,7 @@
         "worlds": {
             "title": "Mundos",
             "body": "Viaja a {n} lugares del MCU, de Asgard a Nueva York, y descubre qué películas transcurren allí.",
-            "open": "Abrir en 3D",
-            "hint": "Arrastra para girar · desplaza para hacer zoom · haz clic en un mundo",
-            "hintTouch": "Arrastra para girar · pellizca para hacer zoom · toca un mundo"
+            "open": "Abrir en 3D"
         },
         "earth": {
             "title": "Tierra",
@@ -100,13 +98,11 @@
             "prevNext": "Botones anterior/siguiente",
             "posterTitles": "Títulos en los pósteres",
             "reducedMotion": "Con 'Reducir movimiento' activado, la cámara salta en lugar de volar y las estrellas y nebulosas se quedan quietas. Lo configuras en Ajustes → Pantalla.",
-            "reducedMotionShort": "Con 'Reducir movimiento' la cámara salta y las estrellas y nebulosas se quedan quietas.",
             "close": "Cerrar"
         }
     },
     "extras": {
         "title": "Extras ocultos",
-        "back": "Volver a Explorar",
         "breadcrumb": "Explorar",
         "intro": "Pequeñas sorpresas que encuentras por el camino. No hay prisa y nada caduca.",
         "stonesHeading": "Gemas del Infinito",
@@ -122,7 +118,6 @@
         "footnote": "Encuentra las seis gemas y podrás chasquear los dedos una vez. ¿Prefieres que no? Desactiva los extras ocultos en Ajustes.",
         "settingsLink": "Ajustes",
         "off": "Los extras ocultos están desactivados. Puedes volver a activarlos en Ajustes.",
-        "foundStatus": "Encontrado",
         "notFoundStatus": "Aún no encontrado",
         "stones": {
             "spotLabel": "Una gema oculta",
@@ -185,7 +180,6 @@
         "showAll": "Mostrar los {n}",
         "showLess": "Mostrar menos",
         "titles": "Títulos de este universo",
-        "open": "Abrir {name}",
         "notFound": "Este universo no existe.",
         "back": "Volver al Multiverso",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} más, en la Fase {phases}",
             "restNoPhase": "Y {n} más",
             "restNoPhaseDesktop": "+ {n} más",
-            "from": "Empieza en {title}",
-            "unlockedLabel": "Desbloqueada",
-            "lockedLabel": "Bloqueada"
+            "from": "Empieza en {title}"
         }
     },
     "easterEggs": {

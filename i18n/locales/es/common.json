@@ -1,28 +1,13 @@
 {
     "common": {
         "login": "Iniciar sesión",
-        "back": "Atrás",
-        "next": "Siguiente",
         "loading": "Cargando...",
         "save": "Guardar",
         "cancel": "Cancelar",
-        "delete": "Eliminar",
         "remove": "Quitar",
-        "reset": "Restablecer",
-        "send": "Enviar",
-        "accept": "Aceptar",
-        "decline": "Rechazar",
-        "or": "o",
         "xp": "XP",
         "lvl": "Nvl",
-        "soon": "PRONTO",
-        "live": "EN VIVO",
-        "explore": "Explorar",
-        "phase": "Fase",
-        "dateTBA": "Fecha por confirmar",
-        "dateUnknown": "Fecha desconocida",
         "anonymous": "Anónimo",
-        "all": "Todo",
         "close": "Cerrar",
         "show": "Mostrar",
         "hide": "Ocultar",
@@ -31,8 +16,7 @@
         "format": {
             "runtime": "{h} h {m} min",
             "runtimeHours": "{h} h",
-            "runtimeMinutes": "{m} min",
-            "approxHours": "± {h}"
+            "runtimeMinutes": "{m} min"
         },
         "error": {
             "notFoundTitle": "Esta página no existe",
@@ -44,11 +28,5 @@
         "meta": {
             "description": "Mira el MCU en el orden correcto, sin spoilers."
         }
-    },
-    "spoiler": {
-        "modeOn": "Modo sin spoilers activado",
-        "modeOff": "Todos los spoilers visibles",
-        "spoilersOff": "Spoilers desactivados",
-        "spoilersOn": "Spoilers activados"
     }
 }

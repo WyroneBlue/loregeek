@@ -1,28 +1,13 @@
 {
     "common": {
         "login": "تسجيل الدخول",
-        "back": "رجوع",
-        "next": "التالي",
         "loading": "جارٍ التحميل...",
         "save": "حفظ",
         "cancel": "إلغاء",
-        "delete": "حذف",
         "remove": "إزالة",
-        "reset": "إعادة ضبط",
-        "send": "إرسال",
-        "accept": "قبول",
-        "decline": "رفض",
-        "or": "أو",
         "xp": "XP",
         "lvl": "مستوى",
-        "soon": "قريبًا",
-        "live": "مباشر",
-        "explore": "استكشف",
-        "phase": "المرحلة",
-        "dateTBA": "الموعد لم يُحدَّد بعد",
-        "dateUnknown": "التاريخ غير معروف",
         "anonymous": "مجهول",
-        "all": "الكل",
         "close": "إغلاق",
         "show": "إظهار",
         "hide": "إخفاء",
@@ -31,8 +16,7 @@
         "format": {
             "runtime": "{h} س {m} د",
             "runtimeHours": "{h} س",
-            "runtimeMinutes": "{m} د",
-            "approxHours": "± {h}"
+            "runtimeMinutes": "{m} د"
         },
         "error": {
             "notFoundTitle": "هذه الصفحة غير موجودة",
@@ -44,11 +28,5 @@
         "meta": {
             "description": "شاهد MCU بالترتيب الصحيح، دون حرق للأحداث."
         }
-    },
-    "spoiler": {
-        "modeOn": "وضع بلا حرق مفعّل",
-        "modeOff": "كل الأحداث ظاهرة",
-        "spoilersOff": "الحرق مخفي",
-        "spoilersOn": "الحرق ظاهر"
     }
 }

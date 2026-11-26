@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "戻る",
         "backToTimeline": "タイムラインに戻る",
-        "loading": "作品を読み込み中",
         "position": {
             "movie": "{phase} · 映画 {index}/{total}",
             "title": "{phase} · 作品 {index}/{total}"

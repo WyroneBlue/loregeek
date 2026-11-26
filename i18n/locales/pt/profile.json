@@ -4,7 +4,6 @@
         "title": "Perfil",
         "settings": "Configurações",
         "edit": "Editar perfil",
-        "editShort": "Editar",
         "watchingSince": "Assistindo desde {date}",
         "guestName": "Visitante",
         "guestBody": "Seu progresso está só neste aparelho. Crie uma conta para tê-lo em qualquer lugar.",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}, ainda não assistido",
         "badges": "Insígnias",
         "community": "Comunidade",
-        "communityMeta": "Amigos e ranking",
         "friends": "Amigos",
         "friendsMeta": "Seus amigos e pedidos",
         "ranking": "Ranking",
@@ -98,7 +96,7 @@
         "version": "Versão",
         "tmdbNotice": "Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB), abre em uma nova janela",
+        "tmdbLink": "TMDB: The Movie Database, abre em uma nova janela",
         "terms": "Termos de uso",
         "privacyPolicy": "Política de privacidade",
         "rankingPublic": "Mostrar meu nome no ranking geral",
@@ -306,7 +304,6 @@
             "artifact": "Objetos · {count} de {total}",
             "milestone": "Marcos · {count} de {total}"
         },
-        "open": "{name}, {status}",
         "earned": "Conquistada",
         "earnedOn": "Conquistada em {date}",
         "locked": "Bloqueada",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "Insígnia conquistada · +{xp} XP",
             "continue": "Continuar assistindo",
-            "all": "Todas as insígnias",
             "share": "Compartilhar"
         },
         "howTo": {

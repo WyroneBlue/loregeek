@@ -5,9 +5,7 @@
         "worlds": {
             "title": "世界",
             "body": "游历 MCU 中的 {n} 个地点，从阿斯加德到纽约，看看哪些电影的故事发生在那里。",
-            "open": "在 3D 中打开",
-            "hint": "拖动旋转 · 滚动缩放 · 点击一个世界",
-            "hintTouch": "拖动旋转 · 双指缩放 · 点按一个世界"
+            "open": "在 3D 中打开"
         },
         "earth": {
             "title": "地球",
@@ -100,13 +98,11 @@
             "prevNext": "上一部/下一部按钮",
             "posterTitles": "海报上显示作品名",
             "reducedMotion": "开启“减弱动态效果”后，镜头会直接跳转而不是飞行，星星和星云也会静止。可在“设置 → 显示”中设置。",
-            "reducedMotionShort": "开启“减弱动态效果”后，镜头会直接跳转，星星和星云也会静止。",
             "close": "关闭"
         }
     },
     "extras": {
         "title": "隐藏彩蛋",
-        "back": "返回探索",
         "breadcrumb": "探索",
         "intro": "沿途偶遇的小惊喜。不用着急，也不会过期。",
         "stonesHeading": "无限宝石",
@@ -122,7 +118,6 @@
         "footnote": "集齐六颗宝石，就能打一次响指。不想要？可在“设置”中关闭隐藏彩蛋。",
         "settingsLink": "设置",
         "off": "隐藏彩蛋已关闭。可在“设置”中重新开启。",
-        "foundStatus": "已发现",
         "notFoundStatus": "尚未发现",
         "stones": {
             "spotLabel": "一颗隐藏的宝石",
@@ -185,7 +180,6 @@
         "showAll": "显示全部 {n} 部",
         "showLess": "收起",
         "titles": "此宇宙中的作品",
-        "open": "打开 {name}",
         "notFound": "此宇宙不存在。",
         "back": "返回多元宇宙",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} 个，在 Phase {phases}",
             "restNoPhase": "还有 {n} 个",
             "restNoPhaseDesktop": "+ {n} 个",
-            "from": "始于《{title}》",
-            "unlockedLabel": "已解锁",
-            "lockedLabel": "未解锁"
+            "from": "始于《{title}》"
         }
     },
     "easterEggs": {

@@ -4,7 +4,6 @@
         "title": "Profil",
         "settings": "Ayarlar",
         "edit": "Profili düzenle",
-        "editShort": "Düzenle",
         "watchingSince": "{date} tarihinden beri izliyor",
         "guestName": "Misafir",
         "guestBody": "İlerlemen sadece bu cihazda. Her yerde saklamak için bir hesap oluştur.",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}, henüz izlenmedi",
         "badges": "Rozetler",
         "community": "Topluluk",
-        "communityMeta": "Arkadaşlar ve sıralama",
         "friends": "Arkadaşlar",
         "friendsMeta": "Arkadaşların ve istekler",
         "ranking": "Sıralama",
@@ -98,7 +96,7 @@
         "version": "Sürüm",
         "tmdbNotice": "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB), yeni pencerede açılır",
+        "tmdbLink": "TMDB: The Movie Database, yeni pencerede açılır",
         "terms": "Kullanım koşulları",
         "privacyPolicy": "Gizlilik politikası",
         "rankingPublic": "Beni herkesin sıralamasında göster",
@@ -306,7 +304,6 @@
             "artifact": "Nesneler · {count}/{total}",
             "milestone": "Kilometre taşları · {count}/{total}"
         },
-        "open": "{name}, {status}",
         "earned": "Kazanıldı",
         "earnedOn": "Kazanıldı: {date}",
         "locked": "Kilitli",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "Rozet kazanıldı · +{xp} XP",
             "continue": "İzlemeye devam et",
-            "all": "Tüm rozetler",
             "share": "Paylaş"
         },
         "howTo": {

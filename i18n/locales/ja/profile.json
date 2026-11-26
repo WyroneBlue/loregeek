@@ -4,7 +4,6 @@
         "title": "プロフィール",
         "settings": "設定",
         "edit": "プロフィールを編集",
-        "editShort": "編集",
         "watchingSince": "{date}から視聴中",
         "guestName": "ゲスト",
         "guestBody": "進捗はこの端末にのみ保存されています。アカウントを作成すると、どこでも保持できます。",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}、未視聴",
         "badges": "バッジ",
         "community": "コミュニティ",
-        "communityMeta": "フレンドとランキング",
         "friends": "フレンド",
         "friendsMeta": "フレンドとリクエスト",
         "ranking": "ランキング",
@@ -98,7 +96,7 @@
         "version": "バージョン",
         "tmdbNotice": "この製品は TMDB API を使用していますが、TMDB による承認または認定を受けたものではありません。",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database（TMDB）、新しいウィンドウで開きます",
+        "tmdbLink": "TMDB：The Movie Database、新しいウィンドウで開きます",
         "terms": "利用規約",
         "privacyPolicy": "プライバシーポリシー",
         "rankingPublic": "全員のランキングに表示する",
@@ -306,7 +304,6 @@
             "artifact": "アイテム · {total}個中{count}個",
             "milestone": "マイルストーン · {total}個中{count}個"
         },
-        "open": "{name}、{status}",
         "earned": "獲得済み",
         "earnedOn": "{date}に獲得",
         "locked": "未獲得",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "バッジ獲得 · +{xp} XP",
             "continue": "視聴を続ける",
-            "all": "すべてのバッジ",
             "share": "シェアする"
         },
         "howTo": {

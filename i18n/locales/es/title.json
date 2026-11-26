@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "Atrás",
         "backToTimeline": "Volver a la línea temporal",
-        "loading": "Cargando título",
         "position": {
             "movie": "{phase} · película {index} de {total}",
             "title": "{phase} · título {index} de {total}"

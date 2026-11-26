@@ -1,12 +1,7 @@
 {
     "nav": {
         "timeline": "时间线",
-        "quiz": "测验",
-        "friends": "好友",
-        "leaderboard": "排行榜",
         "profile": "个人资料",
-        "planet": "星球",
-        "multiverse": "多元宇宙",
         "home": "首页",
         "explore": "探索",
         "search": "搜索",

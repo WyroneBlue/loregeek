@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "رجوع",
         "backToTimeline": "العودة إلى الخط الزمني",
-        "loading": "جارٍ تحميل العمل",
         "position": {
             "movie": "{phase} · الفيلم {index} من {total}",
             "title": "{phase} · العمل {index} من {total}"

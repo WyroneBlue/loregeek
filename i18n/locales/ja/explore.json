@@ -5,9 +5,7 @@
         "worlds": {
             "title": "ワールド",
             "body": "アスガルドからニューヨークまで、MCUの{n}か所を旅して、どの映画の舞台なのかを見てみましょう。",
-            "open": "3Dで開く",
-            "hint": "ドラッグで回転 · スクロールでズーム · ワールドをクリック",
-            "hintTouch": "ドラッグで回転 · ピンチでズーム · ワールドをタップ"
+            "open": "3Dで開く"
         },
         "earth": {
             "title": "地球",
@@ -100,13 +98,11 @@
             "prevNext": "前へ/次へボタン",
             "posterTitles": "ポスターに作品名を表示",
             "reducedMotion": "「モーションを減らす」がオンの場合、カメラは飛ばずにジャンプし、星や星雲は静止します。設定 → 表示で変更できます。",
-            "reducedMotionShort": "「モーションを減らす」がオンの場合、カメラはジャンプし、星や星雲は静止します。",
             "close": "閉じる"
         }
     },
     "extras": {
         "title": "隠し要素",
-        "back": "探索に戻る",
         "breadcrumb": "探索",
         "intro": "進むうちに出会える小さなサプライズです。急ぐ必要はなく、期限もありません。",
         "stonesHeading": "インフィニティ・ストーン",
@@ -122,7 +118,6 @@
         "footnote": "6つのストーンをすべて見つけると、1回だけ指を鳴らせます。不要な場合は、設定で隠し要素をオフにしてください。",
         "settingsLink": "設定",
         "off": "隠し要素はオフです。設定からオンに戻せます。",
-        "foundStatus": "発見済み",
         "notFoundStatus": "未発見",
         "stones": {
             "spotLabel": "隠されたストーン",
@@ -185,7 +180,6 @@
         "showAll": "{n}件すべて表示",
         "showLess": "表示を減らす",
         "titles": "このユニバースの作品",
-        "open": "{name}を開く",
         "notFound": "このユニバースは存在しません。",
         "back": "マルチバースに戻る",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ ほか{n}個、フェーズ{phases}",
             "restNoPhase": "ほか{n}個",
             "restNoPhaseDesktop": "+ ほか{n}個",
-            "from": "{title}から始まる",
-            "unlockedLabel": "解放済み",
-            "lockedLabel": "ロック中"
+            "from": "{title}から始まる"
         }
     },
     "easterEggs": {

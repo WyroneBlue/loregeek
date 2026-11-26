@@ -32,9 +32,6 @@
         "logo": {
             "label": "{app} 标志"
         },
-        "starRating": {
-            "star": "{n} 星（满分 5 星）"
-        },
         "toast": {
             "region": "通知"
         },

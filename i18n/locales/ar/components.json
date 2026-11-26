@@ -32,9 +32,6 @@
         "logo": {
             "label": "شعار {app}"
         },
-        "starRating": {
-            "star": "{n} من 5 نجوم"
-        },
         "toast": {
             "region": "الإشعارات"
         },

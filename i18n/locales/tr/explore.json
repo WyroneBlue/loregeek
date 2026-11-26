@@ -5,9 +5,7 @@
         "worlds": {
             "title": "Dünyalar",
             "body": "Asgard'dan New York'a MCU'daki {n} yeri gez ve hangi filmlerin orada geçtiğini gör.",
-            "open": "3D'de aç",
-            "hint": "Döndürmek için sürükle · yakınlaştırmak için kaydır · bir dünyaya tıkla",
-            "hintTouch": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir dünyaya dokun"
+            "open": "3D'de aç"
         },
         "earth": {
             "title": "Dünya",
@@ -100,13 +98,11 @@
             "prevNext": "Önceki/sonraki düğmeleri",
             "posterTitles": "Posterlerde yapım adları",
             "reducedMotion": "'Hareketi azalt' açıkken kamera uçmak yerine atlar, yıldızlar ve bulutsular sabit durur. Bunu Ayarlar → Ekran'dan ayarlarsın.",
-            "reducedMotionShort": "'Hareketi azalt' ile kamera atlar, yıldızlar ve bulutsular sabit durur.",
             "close": "Kapat"
         }
     },
     "extras": {
         "title": "Gizli sürprizler",
-        "back": "Keşfet'e dön",
         "breadcrumb": "Keşfet",
         "intro": "Yol boyunca karşına çıkan küçük sürprizler. Acelesi yok, hiçbir şeyin süresi dolmaz.",
         "stonesHeading": "Sonsuzluk Taşları",
@@ -122,7 +118,6 @@
         "footnote": "Altı taşın hepsini bul, bir kez şıklatma hakkı kazan. İstemiyor musun? Gizli sürprizleri Ayarlar'dan kapat.",
         "settingsLink": "Ayarlar",
         "off": "Gizli sürprizler kapalı. Ayarlar'dan tekrar açabilirsin.",
-        "foundStatus": "Bulundu",
         "notFoundStatus": "Henüz bulunmadı",
         "stones": {
             "spotLabel": "Gizli bir taş",
@@ -185,7 +180,6 @@
         "showAll": "Tümünü göster ({n})",
         "showLess": "Daha az göster",
         "titles": "Bu evrendeki yapımlar",
-        "open": "Aç: {name}",
         "notFound": "Bu evren yok.",
         "back": "Çoklu Evren'e dön",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} tane daha, Phase {phases} içinde",
             "restNoPhase": "Ve {n} tane daha",
             "restNoPhaseDesktop": "+ {n} tane daha",
-            "from": "Başladığı yer: {title}",
-            "unlockedLabel": "Açık",
-            "lockedLabel": "Kilitli"
+            "from": "Başladığı yer: {title}"
         }
     },
     "easterEggs": {

@@ -32,9 +32,6 @@
         "logo": {
             "label": "Logo do {app}"
         },
-        "starRating": {
-            "star": "{n} de 5 estrelas"
-        },
         "toast": {
             "region": "Notificações"
         },

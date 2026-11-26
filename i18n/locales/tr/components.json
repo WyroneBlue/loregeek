@@ -32,9 +32,6 @@
         "logo": {
             "label": "{app} logosu"
         },
-        "starRating": {
-            "star": "5 üzerinden {n} yıldız"
-        },
         "toast": {
             "region": "Bildirimler"
         },

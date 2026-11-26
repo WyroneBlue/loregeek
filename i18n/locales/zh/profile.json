@@ -4,7 +4,6 @@
         "title": "个人资料",
         "settings": "设置",
         "edit": "编辑个人资料",
-        "editShort": "编辑",
         "watchingSince": "{date} 开始观看",
         "guestName": "访客",
         "guestBody": "你的进度仅保存在此设备上。创建账户即可随处同步。",
@@ -32,7 +31,6 @@
         "posterOpen": "《{title}》，尚未观看",
         "badges": "徽章",
         "community": "社区",
-        "communityMeta": "好友和排行榜",
         "friends": "好友",
         "friendsMeta": "你的好友和请求",
         "ranking": "排行榜",
@@ -98,7 +96,7 @@
         "version": "版本",
         "tmdbNotice": "本产品使用 TMDB API，但未经 TMDB 认可或认证。",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB)，在新窗口中打开",
+        "tmdbLink": "TMDB：The Movie Database，在新窗口中打开",
         "terms": "服务条款",
         "privacyPolicy": "隐私政策",
         "rankingPublic": "在所有人排行榜中显示我",
@@ -306,7 +304,6 @@
             "artifact": "物品 · {count}/{total}",
             "milestone": "里程碑 · {count}/{total}"
         },
-        "open": "{name}，{status}",
         "earned": "已获得",
         "earnedOn": "{date} 获得",
         "locked": "未解锁",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "获得徽章 · +{xp} XP",
             "continue": "继续观看",
-            "all": "全部徽章",
             "share": "分享"
         },
         "howTo": {

@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "Geri",
         "backToTimeline": "Zaman çizelgesine dön",
-        "loading": "Yapım yükleniyor",
         "position": {
             "movie": "{phase} · film {index}/{total}",
             "title": "{phase} · yapım {index}/{total}"

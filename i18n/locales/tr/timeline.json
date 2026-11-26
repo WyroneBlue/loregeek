@@ -89,7 +89,20 @@
         "empty": {
             "title": "Bu filtrelerle yapım yok",
             "body": "Tüm filtrelerine uyan bir yapım yok. Daha fazlasını görmek için bir filtreyi kaldır.",
-            "mode": "Bu modda yapım yok."
+            "mode": "Bu modda yapım yok.",
+            "named": {
+                "any": "{what} yok",
+                "queued": "Sıranda {what} yok",
+                "watched": "Henüz izlediğin {what} yok",
+                "unwatched": "İzlenecek {what} kalmadı"
+            },
+            "subject": {
+                "movie": "filmler",
+                "series": "diziler",
+                "special": "özel bölümler",
+                "titles": "yapımlar"
+            },
+            "inSaga": "{saga} içindeki {what}"
         },
         "guest": {
             "body": "İlerlemen sadece bu cihazda kayıtlı.",

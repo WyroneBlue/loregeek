@@ -5,9 +5,7 @@
         "worlds": {
             "title": "Mundos",
             "body": "Viaje por {n} lugares do MCU, de Asgard a Nova York, e veja quais filmes se passam lá.",
-            "open": "Abrir em 3D",
-            "hint": "Arraste para girar · role para dar zoom · clique em um mundo",
-            "hintTouch": "Arraste para girar · faça pinça para dar zoom · toque em um mundo"
+            "open": "Abrir em 3D"
         },
         "earth": {
             "title": "Terra",
@@ -100,13 +98,11 @@
             "prevNext": "Botões anterior/próximo",
             "posterTitles": "Títulos nos pôsteres",
             "reducedMotion": "Com 'Reduzir movimento' ativado, a câmera pula em vez de voar e as estrelas e nebulosas ficam paradas. Isso é configurado em Configurações → Exibição.",
-            "reducedMotionShort": "Com 'Reduzir movimento', a câmera pula e as estrelas e nebulosas ficam paradas.",
             "close": "Fechar"
         }
     },
     "extras": {
         "title": "Extras escondidos",
-        "back": "Voltar para Explorar",
         "breadcrumb": "Explorar",
         "intro": "Pequenas surpresas que você encontra pelo caminho. Não tem pressa e nada expira.",
         "stonesHeading": "Joias do Infinito",
@@ -122,7 +118,6 @@
         "footnote": "Encontre as seis joias e você pode estalar os dedos uma vez. Prefere não? Desative os extras escondidos em Configurações.",
         "settingsLink": "Configurações",
         "off": "Os extras escondidos estão desativados. Você pode reativá-los em Configurações.",
-        "foundStatus": "Encontrado",
         "notFoundStatus": "Ainda não encontrado",
         "stones": {
             "spotLabel": "Uma joia escondida",
@@ -185,7 +180,6 @@
         "showAll": "Mostrar todos os {n}",
         "showLess": "Mostrar menos",
         "titles": "Títulos neste universo",
-        "open": "Abrir {name}",
         "notFound": "Este universo não existe.",
         "back": "Voltar ao Multiverso",
         "universe": {
@@ -219,9 +213,7 @@
             "restDesktop": "+ {n} a mais, na Fase {phases}",
             "restNoPhase": "E mais {n}",
             "restNoPhaseDesktop": "+ {n} a mais",
-            "from": "Começa em {title}",
-            "unlockedLabel": "Liberada",
-            "lockedLabel": "Bloqueada"
+            "from": "Começa em {title}"
         }
     },
     "easterEggs": {

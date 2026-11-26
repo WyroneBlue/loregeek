@@ -89,7 +89,20 @@
         "empty": {
             "title": "Nenhum título com esses filtros",
             "body": "Nenhum título combina com todos os seus filtros. Remova um filtro para ver mais.",
-            "mode": "Nenhum título neste modo."
+            "mode": "Nenhum título neste modo.",
+            "named": {
+                "any": "Sem {what}",
+                "queued": "Você não tem {what} na fila",
+                "watched": "Você ainda não assistiu a {what}",
+                "unwatched": "Não há {what} para assistir"
+            },
+            "subject": {
+                "movie": "filmes",
+                "series": "séries",
+                "special": "especiais",
+                "titles": "títulos"
+            },
+            "inSaga": "{what} na {saga}"
         },
         "guest": {
             "body": "Seu progresso fica salvo só neste aparelho.",

@@ -32,9 +32,6 @@
         "logo": {
             "label": "{app}のロゴ"
         },
-        "starRating": {
-            "star": "5つ星中{n}"
-        },
         "toast": {
             "region": "通知"
         },

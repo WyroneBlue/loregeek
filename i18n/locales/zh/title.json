@@ -2,7 +2,6 @@
     "titlePage": {
         "back": "返回",
         "backToTimeline": "返回时间线",
-        "loading": "正在加载作品",
         "position": {
             "movie": "{phase} · 第 {index} 部电影（共 {total} 部）",
             "title": "{phase} · 第 {index} 部作品（共 {total} 部）"

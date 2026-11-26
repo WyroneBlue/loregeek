@@ -4,7 +4,6 @@
         "title": "Profilo",
         "settings": "Impostazioni",
         "edit": "Modifica profilo",
-        "editShort": "Modifica",
         "watchingSince": "Guarda dal {date}",
         "guestName": "Ospite",
         "guestBody": "I tuoi progressi sono solo su questo dispositivo. Crea un account per averli ovunque.",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}, non ancora visto",
         "badges": "Badge",
         "community": "Community",
-        "communityMeta": "Amici e classifica",
         "friends": "Amici",
         "friendsMeta": "I tuoi amici e le richieste",
         "ranking": "Classifica",
@@ -98,7 +96,7 @@
         "version": "Versione",
         "tmdbNotice": "Questo prodotto usa l'API di TMDB ma non è approvato né certificato da TMDB.",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB), si apre in una nuova finestra",
+        "tmdbLink": "TMDB: The Movie Database, si apre in una nuova finestra",
         "terms": "Termini",
         "privacyPolicy": "Informativa sulla privacy",
         "rankingPublic": "Mostrami nella classifica di tutti",
@@ -306,7 +304,6 @@
             "artifact": "Oggetti · {count} di {total}",
             "milestone": "Traguardi · {count} di {total}"
         },
-        "open": "{name}, {status}",
         "earned": "Ottenuto",
         "earnedOn": "Ottenuto il {date}",
         "locked": "Bloccato",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "Badge ottenuto · +{xp} XP",
             "continue": "Continua a guardare",
-            "all": "Tutti i badge",
             "share": "Condividi"
         },
         "howTo": {

@@ -4,7 +4,6 @@
         "title": "الملف الشخصي",
         "settings": "الإعدادات",
         "edit": "تعديل الملف الشخصي",
-        "editShort": "تعديل",
         "watchingSince": "يشاهد منذ {date}",
         "guestName": "ضيف",
         "guestBody": "تقدّمك موجود على هذا الجهاز فقط. أنشئ حسابًا لتحتفظ به في كل مكان.",
@@ -32,7 +31,6 @@
         "posterOpen": "{title}، لم تشاهده بعد",
         "badges": "الشارات",
         "community": "المجتمع",
-        "communityMeta": "الأصدقاء والترتيب",
         "friends": "الأصدقاء",
         "friendsMeta": "أصدقاؤك وطلباتك",
         "ranking": "الترتيب",
@@ -98,7 +96,7 @@
         "version": "الإصدار",
         "tmdbNotice": "يستخدم هذا المنتج واجهة TMDB API لكنه غير معتمد أو مصادق عليه من TMDB.",
         "tmdbLogo": "TMDB",
-        "tmdbLink": "The Movie Database (TMDB)، يُفتح في نافذة جديدة",
+        "tmdbLink": "TMDB: The Movie Database، يُفتح في نافذة جديدة",
         "terms": "الشروط",
         "privacyPolicy": "سياسة الخصوصية",
         "rankingPublic": "أظهرني في ترتيب الجميع",
@@ -306,7 +304,6 @@
             "artifact": "المقتنيات · {count} من {total}",
             "milestone": "الإنجازات · {count} من {total}"
         },
-        "open": "{name}، {status}",
         "earned": "مكتسبة",
         "earnedOn": "اكتُسبت في {date}",
         "locked": "مقفلة",
@@ -329,7 +326,6 @@
         "celebrate": {
             "meta": "شارة جديدة · +{xp} XP",
             "continue": "تابع المشاهدة",
-            "all": "كل الشارات",
             "share": "شارك هذا"
         },
         "howTo": {

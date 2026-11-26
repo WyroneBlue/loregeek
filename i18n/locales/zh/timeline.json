@@ -89,7 +89,20 @@
         "empty": {
             "title": "没有符合筛选条件的作品",
             "body": "没有作品符合你的全部筛选条件。移除一个筛选条件以查看更多。",
-            "mode": "此模式下没有作品。"
+            "mode": "此模式下没有作品。",
+            "named": {
+                "any": "没有{what}",
+                "queued": "你的待看列表中没有{what}",
+                "watched": "你还没看过{what}",
+                "unwatched": "没有未看的{what}"
+            },
+            "subject": {
+                "movie": "电影",
+                "series": "剧集",
+                "special": "特别篇",
+                "titles": "作品"
+            },
+            "inSaga": "{saga}中的{what}"
         },
         "guest": {
             "body": "你的进度仅保存在此设备上。",
