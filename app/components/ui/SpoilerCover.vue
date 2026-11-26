@@ -2,6 +2,7 @@
     <!-- While covered the slot is NOT rendered, so spoilers never reach the DOM. -->
     <section
         v-if="covered"
+        v-bind="$attrs"
         class="flex flex-col items-start gap-3 rounded-card bg-surface-2 p-4"
         :aria-labelledby="headingId"
     >
@@ -19,6 +20,9 @@
 
 <script setup lang="ts">
 import { EyeOff } from 'lucide-vue-next'
+
+// Attributes (e.g. data-testid) belong on the cover itself; the revealed slot renders without a wrapper.
+defineOptions({ inheritAttrs: false })
 
 withDefaults(defineProps<{
     covered: boolean
