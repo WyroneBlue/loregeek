@@ -568,3 +568,7 @@
 - **Error bodies:** public routes return `{ statusCode, message, data: { code } }` with codes from `server/utils/errors.ts`; raw database messages only go to the server log.
 - **TMDB proxy:** only tmdb ids from the bundled catalogue (`server/utils/tmdbCatalog.ts`); `TMDB_READ_TOKEN` as Bearer, `TMDB_API_KEY` only as fallback; errors never carry the URL. `GET /api/tmdb/:id` was unused and is removed.
 - **CORS on `/api/*`:** allowlist `https://localhost`, `capacitor://localhost`, `NUXT_WEB_ORIGIN` (and the origin of `NUXT_PUBLIC_API_BASE`); preflights 204/403; `/api/poster/*` keeps `*`.
+
+### Review decision after hardening 2
+- **SpoilerGuard sync record on sign-out:** `loregeek:spoilerguard-synced` is kept until its title list is empty. Sign-out wipes the account's watched state but keeps the list of synced titles, so the next sync resends everything and removes what is no longer wanted. Hard-deleting it would orphan blocks in SpoilerGuard, because the sync only sends changes. The kept data is the list of synced titles, not the watch history.
+- **Unknown API paths** return a 404 JSON error (`server/api/[...].ts`) instead of the SPA page.
