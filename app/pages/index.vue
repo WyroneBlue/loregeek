@@ -6,10 +6,10 @@
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none" :style="{ backgroundColor: currentTheme.accentColor + '0D' }" />
 
             <div class="relative z-10">
-                <img src="~/assets/logo/ck-shield.svg" alt="Canonkeeper" class="w-20 h-20 mx-auto mb-6" />
+                <img src="~/assets/logo/ck-shield.svg" alt="Loregeek" class="w-20 h-20 mx-auto mb-6" />
 
                 <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-3">
-                    CANONKEEPER
+                    LOREGEEK
                 </h1>
                 <p class="text-sm font-display font-medium tracking-widest uppercase mb-6" :style="{ color: currentTheme.accentColor }">
                     {{ $t('home.tagline') }}
@@ -253,7 +253,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 import mcuTitlesJson from '../../data/mcu-titles.json'
 

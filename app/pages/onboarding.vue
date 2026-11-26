@@ -14,9 +14,9 @@
 
         <!-- Step 1: Welcome -->
         <div v-if="step === 1" class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-            <img src="~/assets/logo/ck-shield.svg" alt="Canonkeeper" class="w-16 h-16 mx-auto mb-4" />
+            <img src="~/assets/logo/ck-shield.svg" alt="Loregeek" class="w-16 h-16 mx-auto mb-4" />
             <div class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
-                CANONKEEPER
+                LOREGEEK
             </div>
             <p class="text-white/40 text-sm sm:text-base max-w-md leading-relaxed mb-2">
                 {{ $t('onboarding.welcome') }}

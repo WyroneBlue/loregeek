@@ -1,0 +1,22 @@
+{
+    "nav": {
+        "timeline": "Tijdlijn",
+        "quiz": "Quiz",
+        "friends": "Vrienden",
+        "leaderboard": "Ranglijst",
+        "profile": "Profiel",
+        "planet": "Planeet",
+        "multiverse": "Multiverse",
+        "home": "Home",
+        "explore": "Ontdek",
+        "search": "Zoeken",
+        "notifications": "Meldingen",
+        "primary": "Hoofdnavigatie",
+        "skipToContent": "Naar de inhoud",
+        "homeLink": "{app}, home"
+    },
+    "mobileNav": {
+        "home": "Home",
+        "notifications": "Meldingen"
+    }
+}

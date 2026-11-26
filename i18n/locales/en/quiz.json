@@ -1,0 +1,26 @@
+{
+    "quiz": {
+        "title": "MCU QUIZ",
+        "subtitle": "Test your knowledge of the Marvel Cinematic Universe.",
+        "answered": "Answered",
+        "correct": "Correct",
+        "score": "Score",
+        "chooseQuiz": "CHOOSE A QUIZ",
+        "allPhases": "All Phases",
+        "questionsFromAll": "{count} questions from the entire MCU",
+        "questionsCount": "{count} questions",
+        "stop": "Stop",
+        "correctXP": "Correct! +25 XP",
+        "wrong": "Wrong, unfortunately",
+        "nextQuestion": "Next",
+        "viewResult": "View result",
+        "xpEarned": "+{xp} XP earned",
+        "tryAgain": "Try again",
+        "backToOverview": "Back to overview",
+        "resultPerfect": "Perfect! You know the MCU inside and out.",
+        "resultExcellent": "Excellent! You're a true MCU fan.",
+        "resultGood": "Well done! You know quite a lot.",
+        "resultOkay": "Not bad, but there's still some to learn.",
+        "resultLow": "Time to watch some movies!"
+    }
+}

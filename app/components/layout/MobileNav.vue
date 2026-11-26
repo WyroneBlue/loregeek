@@ -13,8 +13,8 @@
                 class="fixed top-0 right-0 bottom-0 z-[61] w-72 bg-[#141825] border-l border-white/5 p-6 flex flex-col"
             >
                 <div class="flex items-center justify-between mb-8">
-                    <img src="~/assets/logo/ck-shield.svg" alt="Canonkeeper" class="w-6 h-6" />
-                    <span class="font-display text-lg font-bold tracking-wide text-white">CANONKEEPER</span>
+                    <img src="~/assets/logo/ck-shield.svg" alt="Loregeek" class="w-6 h-6" >
+                    <span class="font-display text-lg font-bold tracking-wide text-white">LOREGEEK</span>
                     <button
                         class="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 transition-colors"
                         @click="$emit('close')"

@@ -44,7 +44,7 @@
     "wizardingDesc": "Harry Potter ve Fantastik Canavarlar kronolojik sırayla.",
     "fastFuriousTitle": "Fast & Furious",
     "fastFuriousDesc": "Spin-off'lar dahil tam saga, hikaye sırasıyla.",
-    "whyTitle": "Neden Canonkeeper?",
+    "whyTitle": "Neden Loregeek?",
     "whyDesc": "Herhangi bir evrende gezinmek için ihtiyacın olan her şey.",
     "featureTimeline": "ZAMAN ÇİZELGESİ",
     "featureTimelineDesc": "Tüm kanonu kronolojik sırayla kaydır.",
@@ -55,7 +55,7 @@
     "nextUp": "Sıradaki",
     "upcomingReleases": "Yaklaşan çıkışlar",
     "titlesInMcu": "MCU'da {count} yapım",
-    "disclaimer": "Canonkeeper; Marvel, Disney veya herhangi bir franchise sahibiyle bağlantılı değildir."
+    "disclaimer": "Loregeek; Marvel, Disney veya herhangi bir franchise sahibiyle bağlantılı değildir."
   },
   "login": {
     "subtitle": "Kanonu koru. Başlamak için giriş yap.",
@@ -92,7 +92,7 @@
     "selectPhase": "Tüm Phase'i seç",
     "clearSelection": "Seçimi temizle",
     "spoilerTitle": "SPOİLER KORUMASI",
-    "spoilerDesc": "Canonkeeper henüz izlemediğin yapımların detaylarını otomatik olarak gizler. Her zaman değiştirebilirsin.",
+    "spoilerDesc": "Loregeek henüz izlemediğin yapımların detaylarını otomatik olarak gizler. Her zaman değiştirebilirsin.",
     "smart": "AKILLI",
     "smartDesc": "İzlemediğin yapımların detaylarını otomatik olarak gizle.",
     "revealAll": "HEPSİNİ GÖSTER",

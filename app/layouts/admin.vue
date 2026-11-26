@@ -5,10 +5,11 @@
                 <div class="flex items-center justify-between h-14">
                     <div class="flex items-center gap-4">
                         <NuxtLink to="/admin" class="text-lg font-bold tracking-tight">
-                            Canonkeeper <span class="text-red-500">Admin</span>
+                            Loregeek <span class="text-red-500">Admin</span>
                         </NuxtLink>
                         <nav class="hidden md:flex items-center gap-1">
-                            <NuxtLink v-for="item in nav" :key="item.to" :to="item.to"
+                            <NuxtLink
+v-for="item in nav" :key="item.to" :to="item.to"
                                 class="px-3 py-1.5 rounded-md text-sm transition-colors"
                                 :class="isActive(item.to) ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800/50'">
                                 {{ item.label }}
@@ -17,8 +18,9 @@
                     </div>
                     <div class="flex items-center gap-4">
                         <span v-if="user" class="text-sm text-gray-400">{{ user.email }}</span>
-                        <button v-if="user" @click="logout"
-                            class="text-sm text-gray-500 hover:text-gray-300 transition-colors">
+                        <button
+v-if="user" class="text-sm text-gray-500 hover:text-gray-300 transition-colors"
+                            @click="logout">
                             Uitloggen
                         </button>
                         <NuxtLink to="/" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">

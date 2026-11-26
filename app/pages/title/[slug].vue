@@ -173,7 +173,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 import type { Database } from '~/types/supabase'
 
@@ -205,13 +205,8 @@ const releaseYear = computed(() => {
     return new Date(title.value.release_date).getFullYear().toString()
 })
 
-const formattedRuntime = computed(() => {
-    const mins = title.value?.runtime_minutes
-    if (!mins) return ''
-    const h = Math.floor(mins / 60)
-    const m = mins % 60
-    return h > 0 ? `${h}u ${m}m` : `${m}m`
-})
+const { formatRuntime } = useFormat()
+const formattedRuntime = computed(() => formatRuntime(title.value?.runtime_minutes))
 
 const phaseNumber = computed(() => {
     const match = title.value?.phase?.match(/\d+/)

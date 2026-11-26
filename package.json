@@ -1,5 +1,5 @@
 {
-  "name": "canonkeeper",
+  "name": "loregeek",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,9 +15,10 @@
     "cap:android": "cap run android",
     "cap:sync": "cap sync",
     "typecheck": "nuxt typecheck",
-    "lint": "eslint . && tsx scripts/check-style-rules.ts",
+    "lint": "eslint app/components/ui app/components/layout app/layouts app/pages/dev app/theme app/utils app/data app/error.vue shared tests scripts/check-style-rules.ts playwright.config.ts && tsx scripts/check-style-rules.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lint:all": "eslint ."
   },
   "devDependencies": {
     "@capacitor/android": "^7.4.3",
@@ -48,6 +49,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.1",
+    "@fontsource-variable/big-shoulders": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
     "@nuxtjs/i18n": "^10.3.0",
     "@supabase/supabase-js": "^2.45.4",
     "@tailwindcss/postcss": "^4.1.13",

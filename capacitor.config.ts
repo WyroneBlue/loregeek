@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-    appId: 'app.canonkeeper.mcu',
-    appName: 'Canonkeeper',
+    appId: 'com.loregeek.mcu',
+    appName: 'Loregeek',
     webDir: 'dist',
     server: {
         androidScheme: 'https'

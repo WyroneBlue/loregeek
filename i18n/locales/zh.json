@@ -44,7 +44,7 @@
     "wizardingDesc": "哈利·波特和神奇动物按时间顺序排列。",
     "fastFuriousTitle": "Fast & Furious",
     "fastFuriousDesc": "包含衍生作品的完整传奇，按故事顺序排列。",
-    "whyTitle": "为什么选择 Canonkeeper？",
+    "whyTitle": "为什么选择 Loregeek？",
     "whyDesc": "浏览任何系列所需的一切。",
     "featureTimeline": "时间线",
     "featureTimelineDesc": "按时间顺序浏览完整正典。",
@@ -55,7 +55,7 @@
     "nextUp": "下一个",
     "upcomingReleases": "即将上映",
     "titlesInMcu": "MCU 中有 {count} 部作品",
-    "disclaimer": "Canonkeeper 与 Marvel、Disney 或任何系列版权方无关。"
+    "disclaimer": "Loregeek 与 Marvel、Disney 或任何系列版权方无关。"
   },
   "login": {
     "subtitle": "守护正典。登录以开始。",
@@ -92,7 +92,7 @@
     "selectPhase": "选择整个 Phase",
     "clearSelection": "清除选择",
     "spoilerTitle": "剧透防护",
-    "spoilerDesc": "Canonkeeper 会自动隐藏你尚未观看的作品细节。你可以随时调整。",
+    "spoilerDesc": "Loregeek 会自动隐藏你尚未观看的作品细节。你可以随时调整。",
     "smart": "智能",
     "smartDesc": "自动隐藏你尚未观看的作品细节。",
     "revealAll": "全部显示",

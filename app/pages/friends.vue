@@ -118,7 +118,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 import type { Database } from '~/types/supabase'
 

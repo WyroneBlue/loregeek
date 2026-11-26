@@ -1,0 +1,26 @@
+{
+    "quiz": {
+        "title": "MCU QUIZ",
+        "subtitle": "Test je kennis van het Marvel Cinematic Universe.",
+        "answered": "Beantwoord",
+        "correct": "Correct",
+        "score": "Score",
+        "chooseQuiz": "KIES EEN QUIZ",
+        "allPhases": "Alle Phases",
+        "questionsFromAll": "{count} vragen uit het hele MCU",
+        "questionsCount": "{count} vragen",
+        "stop": "Stoppen",
+        "correctXP": "Correct! +25 XP",
+        "wrong": "Helaas fout",
+        "nextQuestion": "Volgende",
+        "viewResult": "Resultaat bekijken",
+        "xpEarned": "+{xp} XP verdiend",
+        "tryAgain": "Opnieuw proberen",
+        "backToOverview": "Terug naar overzicht",
+        "resultPerfect": "Perfect! Je kent het MCU van binnen en buiten.",
+        "resultExcellent": "Uitstekend! Je bent een echte MCU-fan.",
+        "resultGood": "Goed gedaan! Je weet behoorlijk veel.",
+        "resultOkay": "Niet slecht, maar er valt nog wat te leren.",
+        "resultLow": "Tijd om wat films te kijken!"
+    }
+}

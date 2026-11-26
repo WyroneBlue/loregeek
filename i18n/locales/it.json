@@ -44,7 +44,7 @@
     "wizardingDesc": "Harry Potter e Animali Fantastici in ordine cronologico.",
     "fastFuriousTitle": "Fast & Furious",
     "fastFuriousDesc": "La saga completa inclusi gli spin-off, in ordine narrativo.",
-    "whyTitle": "Perché Canonkeeper?",
+    "whyTitle": "Perché Loregeek?",
     "whyDesc": "Tutto il necessario per navigare qualsiasi franchise.",
     "featureTimeline": "TIMELINE",
     "featureTimelineDesc": "Scorri il canone completo in ordine cronologico.",
@@ -55,7 +55,7 @@
     "nextUp": "Prossimo",
     "upcomingReleases": "Prossime uscite",
     "titlesInMcu": "{count} titoli nel MCU",
-    "disclaimer": "Canonkeeper non è affiliato con Marvel, Disney o alcun proprietario di franchise."
+    "disclaimer": "Loregeek non è affiliato con Marvel, Disney o alcun proprietario di franchise."
   },
   "login": {
     "subtitle": "Custodisci il canone. Accedi per iniziare.",
@@ -92,7 +92,7 @@
     "selectPhase": "Seleziona intera Phase",
     "clearSelection": "Cancella selezione",
     "spoilerTitle": "PROTEZIONE SPOILER",
-    "spoilerDesc": "Canonkeeper nasconde automaticamente i dettagli dei titoli non visti. Puoi sempre modificarlo.",
+    "spoilerDesc": "Loregeek nasconde automaticamente i dettagli dei titoli non visti. Puoi sempre modificarlo.",
     "smart": "INTELLIGENTE",
     "smartDesc": "Nascondi automaticamente i dettagli dei titoli che non hai visto.",
     "revealAll": "MOSTRA TUTTO",

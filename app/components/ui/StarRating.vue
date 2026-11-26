@@ -5,7 +5,7 @@
             <svg
                 v-for="star in 5"
                 :key="star"
-                :class="[starSize, star <= Math.round(avg || 0) ? 'text-amber-400' : 'text-white/15']"
+                :class="[starSize, star <= Math.round(avg || 0) ? 'text-accent' : 'text-border-strong']"
                 :fill="star <= Math.round(avg || 0) ? 'currentColor' : 'none'"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -14,7 +14,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.5c.16-.4.88-.4 1.04 0l2.13 5.11 5.52.44c.44.04.62.58.29.86l-4.2 3.6 1.28 5.38c.1.43-.36.76-.74.53L12 16.55l-4.8 2.87c-.38.23-.84-.1-.74-.53l1.28-5.38-4.2-3.6c-.33-.28-.15-.82.29-.86l5.52-.44 2.13-5.1z" />
             </svg>
         </div>
-        <span v-if="avg != null" class="text-xs text-white/40 font-mono">
+        <span v-if="avg != null" class="text-xs tabular-nums text-fg-muted">
             {{ avg.toFixed(1) }}<template v-if="count != null"> ({{ count }})</template>
         </span>
     </div>
@@ -24,7 +24,7 @@
         v-else
         role="radiogroup"
         :aria-label="$t('ratings.rateThis')"
-        class="flex items-center gap-0.5"
+        class="flex items-center"
         @keydown.left.prevent="nudge(-1)"
         @keydown.down.prevent="nudge(-1)"
         @keydown.right.prevent="nudge(1)"
@@ -37,16 +37,16 @@
             type="button"
             role="radio"
             :aria-checked="modelValue === star"
-            :aria-label="`${star}/5`"
+            :aria-label="$t('components.starRating.star', { n: star })"
             :tabindex="star === (modelValue || 1) ? 0 : -1"
-            class="rounded-lg p-0.5 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-1 focus-visible:outline-amber-400/60"
+            class="inline-flex size-11 items-center justify-center rounded-control-inner"
             @mouseenter="hovered = star"
             @focus="hovered = star"
             @blur="hovered = null"
             @click="select(star)"
         >
             <svg
-                :class="[starSize, 'transition-colors', star <= displayValue ? 'text-amber-400' : 'text-white/20 hover:text-white/40']"
+                :class="[starSize, 'transition-colors', star <= displayValue ? 'text-accent' : 'text-border-strong hover:text-fg-muted']"
                 :fill="star <= displayValue ? 'currentColor' : 'none'"
                 stroke="currentColor"
                 stroke-width="1.5"

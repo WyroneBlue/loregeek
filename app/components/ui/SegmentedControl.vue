@@ -1,16 +1,25 @@
 <template>
-    <div class="flex gap-1">
+    <div
+        ref="groupEl"
+        role="radiogroup"
+        :aria-label="label"
+        class="flex w-full gap-0.5 rounded-control bg-surface-2 p-0.75"
+        @keydown="onKeydown"
+    >
         <button
             v-for="opt in options"
             :key="opt.value"
             type="button"
+            role="radio"
+            :aria-checked="modelValue === opt.value"
+            :tabindex="opt.value === focusValue ? 0 : -1"
             :class="[
-                'flex-1 px-2 py-1.5 rounded-md text-[10px] font-medium transition-all duration-200 whitespace-nowrap',
+                'h-11 min-w-11 flex-1 rounded-control-inner border px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 modelValue === opt.value
-                    ? 'bg-white/10 text-white/80'
-                    : 'text-white/30 hover:text-white/50 hover:bg-white/[0.03]',
+                    ? 'border-border bg-surface text-fg'
+                    : 'border-transparent text-fg-muted hover:text-fg-2',
             ]"
-            @click="$emit('update:modelValue', opt.value)"
+            @click="select(opt.value)"
         >
             {{ opt.label }}
         </button>
@@ -18,12 +27,48 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
     modelValue: string
-    options: { value: string; label: string }[]
+    options: { value: string, label: string }[]
+    /** Accessible name of the group. */
+    label?: string
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
     'update:modelValue': [value: string]
 }>()
+
+const groupEl = ref<HTMLElement | null>(null)
+
+// Roving tabindex: the checked option (or the first) is the Tab stop.
+const focusValue = computed(() =>
+    props.options.some(o => o.value === props.modelValue) ? props.modelValue : props.options[0]?.value,
+)
+
+function select(value: string) {
+    if (value !== props.modelValue) emit('update:modelValue', value)
+}
+
+function onKeydown(event: KeyboardEvent) {
+    const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End']
+    if (!keys.includes(event.key)) return
+    event.preventDefault()
+    const count = props.options.length
+    if (!count) return
+    const current = Math.max(0, props.options.findIndex(o => o.value === focusValue.value))
+    const rtl = getComputedStyle(groupEl.value ?? document.documentElement).direction === 'rtl'
+    const forward = event.key === 'ArrowDown' || event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')
+    const backward = event.key === 'ArrowUp' || event.key === (rtl ? 'ArrowRight' : 'ArrowLeft')
+    let next = current
+    if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = count - 1
+    else if (forward) next = (current + 1) % count
+    else if (backward) next = (current - 1 + count) % count
+    const option = props.options[next]
+    if (!option) return
+    select(option.value)
+    nextTick(() => {
+        groupEl.value?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus()
+    })
+}
 </script>

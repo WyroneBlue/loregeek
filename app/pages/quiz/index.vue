@@ -175,7 +175,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 import quizData from '../../../data/quiz-questions.json'
 

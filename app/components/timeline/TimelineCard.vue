@@ -241,11 +241,7 @@ const releaseYear = computed(() => {
     return new Date(props.title.release_date).getFullYear()
 })
 
-function formatRuntime(minutes: number) {
-    const h = Math.floor(minutes / 60)
-    const m = minutes % 60
-    return h > 0 ? `${h}u ${m}m` : `${m}m`
-}
+const { formatRuntime } = useFormat()
 
 const { useFadeIn, gsap, ScrollTrigger, prefersReducedMotion } = useScrollAnimation()
 useFadeIn(cardEl, { y: 30 })

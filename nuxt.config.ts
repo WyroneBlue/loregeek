@@ -1,12 +1,39 @@
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+// E2E builds (see playwright.config.ts) use their own build and output dirs so
+// a running dev server and its .nuxt are never touched.
+const e2eBuildDir = process.env.NUXT_BUILD_DIR
+const e2eOutputDir = process.env.NUXT_OUTPUT_DIR
+const isE2E = Boolean(e2eBuildDir)
+// /dev/* pages (component gallery) exist only in dev and E2E builds.
+const enableDevPages = process.env.LOREGEEK_DEV_PAGES === '1'
+
+// Per-feature locale files: i18n/locales/<code>/<feature>.json (en and nl).
+const FEATURE_LOCALE_FILES = [
+    'common', 'nav', 'components', 'home', 'auth', 'onboarding', 'timeline',
+    'social', 'profile', 'title', 'quiz', 'explore',
+]
+const featureFiles = (code: string, dev: boolean) =>
+    [...FEATURE_LOCALE_FILES, ...(dev ? ['dev'] : [])].map(f => `${code}/${f}.json`)
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
 
+    ...(e2eBuildDir ? { buildDir: e2eBuildDir } : {}),
+
     modules: [
+        // Strip /dev/* routes from production builds.
+        (_options, nuxt) => {
+            nuxt.hook('pages:extend', (pages) => {
+                if (nuxt.options.dev || enableDevPages) return
+                for (let i = pages.length - 1; i >= 0; i--) {
+                    if (pages[i]!.path.startsWith('/dev')) pages.splice(i, 1)
+                }
+            })
+        },
         '@nuxt/eslint',
         '@nuxt/image',
         '@nuxt/scripts',
@@ -20,8 +47,10 @@ export default defineNuxtConfig({
     i18n: {
         langDir: 'locales',
         locales: [
-            { code: 'en', name: 'English', file: 'en.json' },
-            { code: 'nl', name: 'Nederlands', file: 'nl.json' },
+            { code: 'en', name: 'English', files: featureFiles('en', enableDevPages || process.env.NODE_ENV !== 'production') },
+            { code: 'nl', name: 'Nederlands', files: featureFiles('nl', enableDevPages || process.env.NODE_ENV !== 'production') },
+            // The other locales still use one legacy file each and fall back to
+            // en for missing keys until phase 15.
             { code: 'es', name: 'Español', file: 'es.json' },
             { code: 'pt', name: 'Português', file: 'pt.json' },
             { code: 'it', name: 'Italiano', file: 'it.json' },
@@ -41,7 +70,11 @@ export default defineNuxtConfig({
         vueI18n: 'i18n.config.ts',
     },
 
-    css: ['~/assets/css/main.css'],
+    css: [
+        '@fontsource-variable/inter',
+        '@fontsource-variable/big-shoulders',
+        '~/assets/css/main.css',
+    ],
 
     runtimeConfig: {
         tmdbApiKey: process.env.TMDB_API_KEY,
@@ -50,7 +83,7 @@ export default defineNuxtConfig({
             serviceKey: process.env.SUPABASE_SERVICE_KEY
         },
         public: {
-            appName: 'Canonkeeper',
+            appName: 'Loregeek',
             supabase: {
                 url: process.env.SUPABASE_URL,
                 key: process.env.SUPABASE_KEY
@@ -60,6 +93,7 @@ export default defineNuxtConfig({
 
     app: {
         head: {
+            htmlAttrs: { 'data-franchise': 'mcu' },
             link: [
                 { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -80,15 +114,16 @@ export default defineNuxtConfig({
     },
 
     pwa: {
+        disable: isE2E,
         registerType: 'autoUpdate',
         manifest: {
-            name: 'Canonkeeper — Keep the Canon',
-            short_name: 'Canonkeeper',
-            description: 'Master every franchise. Track your watch journey through the MCU and beyond.',
-            theme_color: '#0A0E1A',
-            background_color: '#0A0E1A',
+            name: 'Loregeek',
+            short_name: 'Loregeek',
+            description: 'Watch the MCU in the right order, without spoilers.',
+            theme_color: '#070A12',
+            background_color: '#070A12',
             display: 'standalone',
-            orientation: 'portrait',
+            orientation: 'any',
             start_url: '/',
             icons: [
                 { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -104,7 +139,11 @@ export default defineNuxtConfig({
         },
     },
 
+    ...(e2eOutputDir ? { nitro: { output: { dir: e2eOutputDir } } } : {}),
+
     vite: {
+        // Keep the E2E build's Vite cache apart from the dev server's.
+        ...(e2eBuildDir ? { cacheDir: `node_modules/.cache/vite-${e2eBuildDir.replace(/^\./, '')}` } : {}),
         plugins: [
             tailwindcss(),
             tsconfigPaths()

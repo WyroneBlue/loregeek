@@ -44,7 +44,7 @@
     "wizardingDesc": "هاري بوتر والوحوش المذهلة بالترتيب الزمني.",
     "fastFuriousTitle": "Fast & Furious",
     "fastFuriousDesc": "الملحمة الكاملة بما في ذلك الأعمال الجانبية، بترتيب القصة.",
-    "whyTitle": "لماذا Canonkeeper؟",
+    "whyTitle": "لماذا Loregeek؟",
     "whyDesc": "كل ما تحتاجه للتنقل في أي سلسلة.",
     "featureTimeline": "الخط الزمني",
     "featureTimelineDesc": "تصفّح الكانون الكامل بالترتيب الزمني.",
@@ -55,7 +55,7 @@
     "nextUp": "التالي",
     "upcomingReleases": "إصدارات قادمة",
     "titlesInMcu": "{count} عمل في MCU",
-    "disclaimer": "Canonkeeper غير تابع لـ Marvel أو Disney أو أي مالك سلسلة."
+    "disclaimer": "Loregeek غير تابع لـ Marvel أو Disney أو أي مالك سلسلة."
   },
   "login": {
     "subtitle": "احفظ الكانون. سجّل دخولك للبدء.",
@@ -92,7 +92,7 @@
     "selectPhase": "تحديد Phase بالكامل",
     "clearSelection": "مسح التحديد",
     "spoilerTitle": "حماية الحرق",
-    "spoilerDesc": "يخفي Canonkeeper تلقائياً تفاصيل الأعمال التي لم تشاهدها بعد. يمكنك تعديل هذا في أي وقت.",
+    "spoilerDesc": "يخفي Loregeek تلقائياً تفاصيل الأعمال التي لم تشاهدها بعد. يمكنك تعديل هذا في أي وقت.",
     "smart": "ذكي",
     "smartDesc": "إخفاء تفاصيل الأعمال التي لم تشاهدها تلقائياً.",
     "revealAll": "كشف الكل",

@@ -1,32 +1,39 @@
 <template>
+    <!-- 48x28 track inside a 48x44 touch target. Name it with `label`, a
+         wrapping <label>, or aria-labelledby. -->
     <button
         type="button"
         role="switch"
         :aria-checked="modelValue"
-        :class="[
-            'relative rounded-full transition-colors duration-200 shrink-0',
-            size === 'md' ? 'w-11 h-6' : 'w-7 h-4',
-            modelValue ? 'bg-white/20' : 'bg-white/[0.06]',
-        ]"
+        :aria-label="label"
+        :disabled="disabled"
+        class="group inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-full disabled:pointer-events-none disabled:opacity-40"
         @click="$emit('update:modelValue', !modelValue)"
     >
         <span
             :class="[
-                'absolute top-0.5 rounded-full transition-all duration-200',
-                size === 'md' ? 'w-5 h-5' : 'w-3 h-3',
-                modelValue
-                    ? (size === 'md' ? 'left-[1.375rem] bg-white/80' : 'left-3.5 bg-white/80')
-                    : 'left-0.5 bg-white/30',
+                'flex h-7 w-12 items-center rounded-full border p-0.5 transition-colors duration-200',
+                modelValue ? 'justify-end border-accent bg-accent' : 'justify-start border-border-strong bg-surface-2',
             ]"
-        />
+        >
+            <span
+                :class="[
+                    'size-5.5 rounded-full transition-colors duration-200',
+                    modelValue ? 'bg-on-accent' : 'bg-fg-muted group-hover:bg-fg-2',
+                ]"
+            />
+        </span>
     </button>
 </template>
 
 <script setup lang="ts">
 withDefaults(defineProps<{
     modelValue: boolean
+    label?: string
+    disabled?: boolean
+    /** Kept for legacy callers; both sizes render the design's 48x28 switch. */
     size?: 'sm' | 'md'
-}>(), { size: 'sm' })
+}>(), { label: undefined, size: 'md' })
 
 defineEmits<{
     'update:modelValue': [value: boolean]

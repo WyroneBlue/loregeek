@@ -115,7 +115,7 @@
         </div>
 
         <!-- Settings bottom sheet (mobile) -->
-        <UiBottomSheet
+        <UiSheet
             v-if="isMobile"
             :open="controlsOpen"
             :title="$t('viewSettings.title')"
@@ -128,7 +128,7 @@
                 show-prev-next
                 @update:layout="layout = $event as UniverseLayout"
             />
-        </UiBottomSheet>
+        </UiSheet>
 
         <!-- Navigation controls (Prev / Next) — buttons fixed, title centered between
              them. Re-centers within the visible scene when the detail panel is open. -->
@@ -247,7 +247,7 @@
                         <span>{{ selectedTitle.release_date?.slice(0, 4) }}</span>
                         <template v-if="selectedTitle.runtime_minutes">
                             <span class="w-0.5 h-0.5 rounded-full bg-white/15" />
-                            <span>{{ Math.floor(selectedTitle.runtime_minutes / 60) }}h {{ selectedTitle.runtime_minutes % 60 }}m</span>
+                            <span>{{ formatRuntime(selectedTitle.runtime_minutes) }}</span>
                         </template>
                         <span class="w-0.5 h-0.5 rounded-full bg-white/15" />
                         <span>{{ selectedTitle.type === 'series' ? 'Serie' : 'Film' }}</span>
@@ -393,6 +393,8 @@ import TheWatcher from '../easter-eggs/TheWatcher.vue'
 
 type Title = Database['public']['Tables']['titles']['Row']
 type ProgressStatus = 'queued' | 'watching' | 'watched' | 'skipped'
+
+const { formatRuntime } = useFormat()
 
 const props = withDefaults(defineProps<{
     titles: Title[]

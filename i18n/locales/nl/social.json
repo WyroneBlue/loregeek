@@ -1,0 +1,39 @@
+{
+    "friends": {
+        "title": "VRIENDEN",
+        "subtitle": "Vergelijk je voortgang met andere MCU-fans.",
+        "loginPrompt": "Log in om vrienden toe te voegen.",
+        "addFriend": "VRIEND TOEVOEGEN",
+        "username": "Gebruikersnaam",
+        "requests": "VERZOEKEN",
+        "wantsToAdd": "Wil je toevoegen",
+        "requestSent": "Verzoek verzonden",
+        "waiting": "Wachten...",
+        "myFriends": "MIJN VRIENDEN",
+        "noFriends": "Nog geen vrienden.",
+        "addByUsername": "Voeg vrienden toe via hun gebruikersnaam.",
+        "userNotFound": "Gebruiker niet gevonden.",
+        "cantAddSelf": "Je kunt jezelf niet toevoegen.",
+        "alreadySent": "Verzoek al verzonden.",
+        "somethingWrong": "Er is iets misgegaan.",
+        "requestSentTo": "Verzoek verzonden naar {username}.",
+        "couldNotSend": "Verzoek kon niet worden verzonden."
+    },
+    "leaderboard": {
+        "title": "RANGLIJST",
+        "subtitle": "Bekijk hoe je scoort ten opzichte van andere MCU-fans.",
+        "noPlayers": "Nog geen spelers op de ranglijst.",
+        "earnXP": "Verdien XP door titels te kijken en quizzen te doen."
+    },
+    "notifications": {
+        "title": "MELDINGEN",
+        "subtitle": "Updates over nieuwe releases en je voortgang.",
+        "upcoming": "AANKOMENDE RELEASES",
+        "announced": "Aangekondigd",
+        "comingSoon": "Binnenkort beschikbaar",
+        "alerts": "MELDINGEN",
+        "noAlerts": "Geen meldingen",
+        "alertsDesc": "Je wordt op de hoogte gehouden van nieuwe MCU-releases en achievements.",
+        "markAllRead": "Alles als gelezen markeren"
+    }
+}

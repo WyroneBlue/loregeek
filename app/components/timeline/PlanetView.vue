@@ -125,7 +125,7 @@
         </div>
 
         <!-- Settings bottom sheet (mobile) -->
-        <UiBottomSheet
+        <UiSheet
             v-if="isMobile"
             :open="controlsOpen"
             :title="$t('viewSettings.title')"
@@ -136,7 +136,7 @@
                 :layout-options="layouts"
                 @update:layout="layout = $event as PlanetLayout"
             />
-        </UiBottomSheet>
+        </UiSheet>
 
         <!-- Type legend -->
         <div v-if="planetMode.viewState.value !== 'earth-detail'" class="absolute top-4 right-4 z-10 flex flex-col gap-1.5 p-3 rounded-xl bg-black/40 border border-white/[0.06] backdrop-blur-xl">

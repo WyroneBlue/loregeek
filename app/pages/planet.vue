@@ -142,7 +142,7 @@ import PlanetSceneComponent from '~/components/planet/PlanetScene.vue'
 import TheWatcher from '~/components/easter-eggs/TheWatcher.vue'
 import locationsJson from '../../data/locations.json'
 
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 const { t } = useI18n()
 const { settings, currentTheme } = useSettings()

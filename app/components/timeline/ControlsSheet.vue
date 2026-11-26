@@ -27,7 +27,7 @@
         </button>
 
         <!-- Bottom sheet -->
-        <UiBottomSheet :open="isOpen" :title="$t('controls.title')" @update:open="isOpen = $event">
+        <UiSheet :open="isOpen" :title="$t('controls.title')" @update:open="isOpen = $event">
                         <!-- Mode -->
                         <div class="mb-5">
                             <span class="block text-[11px] uppercase tracking-wider text-white/30 mb-2">{{ $t('controls.mode') }}</span>
@@ -129,7 +129,7 @@
                                 </div>
                             </Transition>
                         </div>
-        </UiBottomSheet>
+        </UiSheet>
     </div>
 </template>
 

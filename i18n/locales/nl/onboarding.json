@@ -1,0 +1,29 @@
+{
+    "onboarding": {
+        "welcome": "Bewaar de canon. Beheers elke franchise.",
+        "welcomeDesc": "Houd bij wat je hebt gezien, ontdek de perfecte kijkvolgorde en mis geen enkel detail.",
+        "startJourney": "Begin je reis",
+        "chooseLevel": "KIES JE NIVEAU",
+        "chooseLevelDesc": "Hoe diep wil je gaan?",
+        "simple": "SIMPEL",
+        "simpleSubtitle": "Perfect voor beginners",
+        "simpleDesc": "Alleen de essentiële MCU-films voor de hoofdverhaallijn.",
+        "inDepth": "UITGEBREID",
+        "inDepthSubtitle": "Voor echte fans",
+        "inDepthDesc": "MCU-films en Disney+ series. Alle kern- en uitgebreide content.",
+        "extreme": "EXTREEM",
+        "extremeSubtitle": "Voor de ultieme expert",
+        "extremeDesc": "Alles: Netflix, Sony, Fox — het complete multiverse.",
+        "titles": "titels",
+        "whatSeen": "WAT HEB JE AL GEZIEN?",
+        "whatSeenDesc": "Tik om titels als gezien te markeren. Je kunt dit later altijd aanpassen.",
+        "selectPhase": "Selecteer hele phase",
+        "clearSelection": "Selectie wissen",
+        "spoilerTitle": "SPOILERBESCHERMING",
+        "spoilerDesc": "Loregeek verbergt automatisch details van titels die je nog niet hebt gezien. Je kunt dit altijd aanpassen.",
+        "smart": "SLIM",
+        "smartDesc": "Verberg automatisch details van titels die je nog niet hebt gezien.",
+        "revealAll": "ALLES TONEN",
+        "revealAllDesc": "Toon alles — ik geef niet om spoilers of heb alles al gezien."
+    }
+}

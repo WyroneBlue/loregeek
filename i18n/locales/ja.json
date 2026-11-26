@@ -44,7 +44,7 @@
     "wizardingDesc": "ハリー・ポッターとファンタスティック・ビーストを時系列順で。",
     "fastFuriousTitle": "Fast & Furious",
     "fastFuriousDesc": "スピンオフを含む完全版サーガ、ストーリー順。",
-    "whyTitle": "なぜCanonkeeper？",
+    "whyTitle": "なぜLoregeek？",
     "whyDesc": "あらゆるフランチャイズをナビゲートするために必要なすべて。",
     "featureTimeline": "タイムライン",
     "featureTimelineDesc": "完全なカノンを時系列順にスクロール。",
@@ -55,7 +55,7 @@
     "nextUp": "次の作品",
     "upcomingReleases": "公開予定",
     "titlesInMcu": "MCU全 {count} 作品",
-    "disclaimer": "CanonkeeperはMarvel、Disney、その他のフランチャイズ所有者とは一切関係ありません。"
+    "disclaimer": "LoregeekはMarvel、Disney、その他のフランチャイズ所有者とは一切関係ありません。"
   },
   "login": {
     "subtitle": "カノンを守れ。ログインして始めよう。",
@@ -92,7 +92,7 @@
     "selectPhase": "Phase全体を選択",
     "clearSelection": "選択をクリア",
     "spoilerTitle": "ネタバレ防止",
-    "spoilerDesc": "Canonkeeperは未視聴作品の詳細を自動的に隠します。いつでも変更できます。",
+    "spoilerDesc": "Loregeekは未視聴作品の詳細を自動的に隠します。いつでも変更できます。",
     "smart": "スマート",
     "smartDesc": "未視聴作品の詳細を自動的に隠す。",
     "revealAll": "すべて表示",

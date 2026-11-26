@@ -1,0 +1,54 @@
+{
+    "common": {
+        "login": "Sign in",
+        "back": "Back",
+        "next": "Next",
+        "loading": "Loading...",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "remove": "Remove",
+        "reset": "Reset",
+        "send": "Send",
+        "accept": "Accept",
+        "decline": "Decline",
+        "or": "or",
+        "xp": "XP",
+        "lvl": "Lvl",
+        "soon": "SOON",
+        "live": "LIVE",
+        "explore": "Explore",
+        "phase": "Phase",
+        "dateTBA": "Date TBA",
+        "dateUnknown": "Date unknown",
+        "anonymous": "Anonymous",
+        "all": "All",
+        "close": "Close",
+        "show": "Show",
+        "hide": "Hide",
+        "undo": "Undo",
+        "dismiss": "Dismiss",
+        "format": {
+            "runtime": "{h}h {m}m",
+            "runtimeHours": "{h}h",
+            "runtimeMinutes": "{m}m",
+            "approxHours": "± {h}"
+        },
+        "error": {
+            "notFoundTitle": "Page not found",
+            "notFoundBody": "This page doesn't exist or has moved.",
+            "genericTitle": "Something went wrong",
+            "genericBody": "Try again in a moment.",
+            "backHome": "Back to home"
+        },
+        "meta": {
+            "description": "Watch the MCU in the right order, without spoilers."
+        }
+    },
+    "spoiler": {
+        "modeOn": "Spoiler-free mode on",
+        "modeOff": "All spoilers visible",
+        "spoilersOff": "Spoilers off",
+        "spoilersOn": "Spoilers on"
+    }
+}

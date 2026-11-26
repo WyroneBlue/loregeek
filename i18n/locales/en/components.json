@@ -1,0 +1,42 @@
+{
+    "components": {
+        "button": {
+            "loading": "Loading"
+        },
+        "statusCheck": {
+            "open": "Not watched yet",
+            "watched": "Watched",
+            "queued": "In queue",
+            "skipped": "Skipped",
+            "label": "{title}: {status}"
+        },
+        "input": {
+            "showPassword": "Show password",
+            "hidePassword": "Hide password"
+        },
+        "search": {
+            "label": "Search",
+            "placeholder": "Search for a title"
+        },
+        "spoiler": {
+            "title": "Summary hidden",
+            "reveal": "Show anyway"
+        },
+        "progress": {
+            "valueText": "{value} of {max}"
+        },
+        "badge": {
+            "earned": "Earned",
+            "locked": "Locked"
+        },
+        "logo": {
+            "label": "{app} logo"
+        },
+        "starRating": {
+            "star": "{n} of 5 stars"
+        },
+        "toast": {
+            "region": "Notifications"
+        }
+    }
+}

@@ -1,107 +1,268 @@
-/* Canonkeeper — Cinematic Design System */
+/* Loregeek: global styles. Fonts are self-hosted via @fontsource (see nuxt.config.ts css). */
+@import "tailwindcss";
+@import "./tokens.css";
 
-/* ============================================================
-   ANIMATION KEYFRAMES
-   ============================================================ */
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+/* Breakpoints: mobile < 768, tablet 768-1199, desktop >= 1200. */
+@theme {
+    --breakpoint-tablet: 48rem;
+    --breakpoint-desktop: 75rem;
 }
 
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+/* Map Tailwind utilities onto the themed --lg-* variables. */
+@theme inline {
+    --color-bg: var(--lg-bg);
+    --color-bg-raised: var(--lg-bg-raised);
+    --color-surface: var(--lg-surface);
+    --color-surface-2: var(--lg-surface-2);
+    --color-surface-hover: var(--lg-surface-hover);
+    --color-border: var(--lg-border);
+    --color-border-strong: var(--lg-border-strong);
+    --color-border-hover: var(--lg-border-hover);
+    --color-fg: var(--lg-text);
+    --color-fg-2: var(--lg-text-2);
+    --color-fg-muted: var(--lg-text-muted);
+    --color-accent: var(--lg-accent);
+    --color-accent-hover: var(--lg-accent-hover);
+    --color-accent-pressed: var(--lg-accent-pressed);
+    --color-accent-ring-soft: var(--lg-accent-ring-soft);
+    --color-on-accent: var(--lg-on-accent);
+    --color-accent-soft: var(--lg-accent-soft);
+    --color-watched: var(--lg-watched);
+    --color-queued: var(--lg-queued);
+    --color-skipped: var(--lg-skipped);
+    --color-danger: var(--lg-danger);
+    --color-scrim-top: var(--lg-scrim-top);
+    --color-scrim-clear: var(--lg-scrim-clear);
+    --color-scrim-strong: var(--lg-scrim-strong);
+    --color-overlay: var(--lg-overlay);
+
+    --font-sans: var(--lg-font-body);
+    --font-body: var(--lg-font-body);
+    --font-meta: var(--lg-font-meta);
+    --font-display: var(--lg-font-display);
+    --font-poster: var(--lg-font-poster);
+    --font-brand: var(--lg-font-brand);
+
+    --text-hero: var(--lg-fs-hero);
+    --text-title: var(--lg-fs-title);
+    --text-section: var(--lg-fs-section);
+    --text-stat: var(--lg-fs-stat);
+    --text-ui: 0.9375rem;   /* 15: buttons, body copy */
+    --text-meta: 0.8125rem; /* 13: meta lines, chips */
+
+    --tracking-display: var(--lg-display-tracking);
+    --tracking-brand: var(--lg-tracking-brand);
+
+    --radius-poster: var(--lg-r-poster);
+    --radius-poster-top: var(--lg-r-poster-top);
+    --radius-control: var(--lg-r-control);
+    --radius-control-inner: var(--lg-r-control-inner);
+    --radius-card: var(--lg-r-card);
+    --radius-sheet: var(--lg-r-sheet);
+
+    --spacing-gutter-m: var(--lg-gutter-m);
+    --spacing-gutter-d: var(--lg-gutter-d);
+    --spacing-nav: var(--lg-nav-height);
+    --container-content: var(--lg-content-max);
+
+    --shadow-raised: var(--lg-shadow-raised);
 }
 
-@keyframes slideInRight {
-    from { opacity: 0; transform: translateX(30px); }
-    to { opacity: 1; transform: translateX(0); }
+@layer base {
+    html {
+        background-color: var(--lg-bg);
+        color: var(--lg-text);
+        font-family: var(--lg-font-body);
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--lg-bg);
+        min-height: 100dvh;
+    }
+
+    /* Focus = 2px accent outline, offset 2px, on everything reachable with Tab.
+       The default outline colour is the accent too, so `transition-colors`
+       never fades the ring in from currentColor. */
+    *,
+    ::before,
+    ::after {
+        outline-color: var(--lg-accent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--lg-accent);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: var(--lg-accent-soft);
+        color: var(--lg-text);
+    }
+
+    dialog::backdrop {
+        background-color: var(--lg-overlay);
+    }
 }
 
-@keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px -5px var(--phase-current-primary); }
-    50% { box-shadow: 0 0 40px -5px var(--phase-current-primary); }
+@layer utilities {
+    /* Display headings: font, weight, style and tracking all follow the theme. */
+    .type-display {
+        font-family: var(--lg-font-display);
+        font-weight: var(--lg-display-weight);
+        font-style: var(--lg-display-style);
+        letter-spacing: var(--lg-display-tracking);
+        text-transform: uppercase;
+    }
+
+    .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .text-balance {
+        text-wrap: balance;
+    }
 }
 
-@keyframes float-up {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-60px); }
-}
-
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
-
-/* ============================================================
-   ANIMATION CLASSES
-   ============================================================ */
-
-.animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-}
-
-.animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-}
-
-.animate-slide-in-right {
-    animation: slideInRight 0.5s ease-out forwards;
-}
-
-.animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-}
-
-.animate-float-up {
-    animation: float-up 1.5s ease-out forwards;
-}
-
-.skeleton {
-    background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.03) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.03) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    border-radius: 8px;
-}
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
-
+/* Reduced motion: follows the OS setting unless the app overrides it via
+   <html data-reduced-motion="true|false"> (settings: "Minder beweging"). */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    :root:not([data-reduced-motion="false"]) *,
+    :root:not([data-reduced-motion="false"]) *::before,
+    :root:not([data-reduced-motion="false"]) *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-
-    .spoiler-blur {
-        filter: none;
-        opacity: 0.3;
-    }
 }
 
-/* ============================================================
-   CANON LEVEL COLORS
-   ============================================================ */
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
 
-.canon-core { --canon-color: #48BB78; }
-.canon-extended { --canon-color: #4299E1; }
-.canon-adjacent { --canon-color: #ED8936; }
-.canon-standalone { --canon-color: #A0AEC0; }
+/* ==========================================================================
+   LEGACY (pre-rebuild). Used only by pages and components that later phases
+   rewrite (timeline, title, profile, quiz, friends, admin, ...). Do not use
+   in new code; delete each rule once its last user is gone (phase 15 at the
+   latest). Moved here from app.vue and the old main.css.
+   ========================================================================== */
 
-/* ============================================================
-   STATUS COLORS
-   ============================================================ */
+:root {
+    --theme-bg: #050508;
+    --theme-accent: #8B5CF6;
+    --theme-particle: #ffffff;
+    --theme-glow: #8B5CF6;
+    --theme-nebula-1: #1a0533;
+    --theme-nebula-2: #0a1628;
 
-.status-watched { --status-color: #48BB78; }
-.status-watching { --status-color: #4299E1; }
-.status-queued { --status-color: #A0AEC0; }
-.status-skipped { --status-color: #ED8936; }
+    --phase-1-primary: #E53E3E;
+    --phase-1-accent: #D69E2E;
+    --phase-2-primary: #E53E3E;
+    --phase-2-accent: #D69E2E;
+    --phase-3-primary: #E53E3E;
+    --phase-3-accent: #D69E2E;
+    --phase-4-primary: #805AD5;
+    --phase-4-accent: #B794F4;
+    --phase-5-primary: #805AD5;
+    --phase-5-accent: #B794F4;
+    --phase-6-primary: #38B2AC;
+    --phase-6-accent: #4299E1;
+    --phase-current-primary: var(--phase-1-primary);
+    --phase-current-accent: var(--phase-1-accent);
+}
+
+@layer components {
+    .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-card:hover {
+        border-color: rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card-accent {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        border-left: 3px solid var(--phase-current-primary);
+    }
+
+    .cinematic-text {
+        font-family: var(--lg-font-display);
+        letter-spacing: 0.05em;
+    }
+
+    .phase-accent-text { color: var(--phase-current-primary); }
+    .phase-accent-bg { background-color: var(--phase-current-primary); }
+    .phase-accent-border { border-color: var(--phase-current-primary); }
+    .phase-glow { box-shadow: 0 0 30px -5px var(--phase-current-primary); }
+
+    .spoiler-blur {
+        filter: blur(8px);
+        user-select: none;
+        transition: filter 0.4s ease;
+        position: relative;
+    }
+
+    .spoiler-blur::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 10, 15, 0.3);
+        border-radius: inherit;
+        cursor: pointer;
+    }
+
+    .spoiler-revealed { filter: blur(0); }
+
+    .gradient-fade-bottom { background: linear-gradient(to bottom, transparent, var(--theme-bg)); }
+    .gradient-fade-top { background: linear-gradient(to top, transparent, var(--theme-bg)); }
+
+    .skeleton {
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 100%);
+        background-size: 200% 100%;
+        animation: legacy-shimmer 1.5s infinite;
+        border-radius: 8px;
+    }
+
+    .animate-fade-in { animation: legacy-fade-in 0.5s ease-out forwards; }
+    .animate-fade-in-up { animation: legacy-fade-in-up 0.6s ease-out forwards; }
+    .animate-slide-in-right { animation: legacy-slide-in-right 0.5s ease-out forwards; }
+    .animate-pulse-glow { animation: legacy-pulse-glow 3s ease-in-out infinite; }
+    .animate-float-up { animation: legacy-float-up 1.5s ease-out forwards; }
+
+    .canon-core { --canon-color: #48BB78; }
+    .canon-extended { --canon-color: #4299E1; }
+    .canon-adjacent { --canon-color: #ED8936; }
+    .canon-standalone { --canon-color: #A0AEC0; }
+
+    .status-watched { --status-color: #48BB78; }
+    .status-watching { --status-color: #4299E1; }
+    .status-queued { --status-color: #A0AEC0; }
+    .status-skipped { --status-color: #ED8936; }
+}
+
+@keyframes legacy-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes legacy-fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes legacy-slide-in-right { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes legacy-pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px -5px var(--phase-current-primary); }
+    50% { box-shadow: 0 0 40px -5px var(--phase-current-primary); }
+}
+@keyframes legacy-float-up { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-60px); } }
+@keyframes legacy-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }

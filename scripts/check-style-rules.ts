@@ -1,0 +1,105 @@
+/**
+ * Style guard for the rebuilt UI (run by `npm run lint`).
+ *
+ * Components must take colours, fonts and radii from the theme tokens
+ * (app/assets/css/tokens.css via the Tailwind utilities in main.css), and the
+ * no-slop rule bans blur, glow and decorative gradients. This script fails on:
+ *   - hex colours
+ *   - pixel radii (rounded-[12px], border-radius: 12px)
+ *   - font-family names / arbitrary font utilities
+ *   - blur / backdrop-blur
+ *   - glow / shadow-glow
+ *   - gradient utilities and CSS gradients
+ *
+ * Scope: SCOPED_DIRS below. Legacy files inside those dirs that later phases
+ * rewrite or delete are listed in LEGACY_FILES; remove entries as they go.
+ */
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+
+const ROOT = resolve(import.meta.dirname, '..')
+
+export const SCOPED_DIRS = [
+    'app/components/ui',
+    'app/components/layout',
+    'app/layouts',
+    'app/pages/dev',
+    'app/theme',
+]
+
+export const SCOPED_FILES = ['app/error.vue']
+
+/** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */
+export const LEGACY_FILES = new Set([
+    'app/components/ui/BadgeCard.vue', // phase 8
+    'app/components/ui/CanonBadge.vue', // phase 2/3
+    'app/components/ui/GlassCard.vue', // phase 15
+    'app/components/ui/NewReleaseBanner.vue', // phase 3
+    'app/components/ui/PhaseTag.vue', // phase 2
+    'app/components/ui/RetconTag.vue', // phase 3
+    'app/components/ui/SettingsPanel.vue', // phase 5
+    'app/components/ui/SpoilerGuard.vue', // phase 2 (replaced by SpoilerCover)
+    'app/components/ui/StatusBadge.vue', // phase 2
+    'app/components/layout/AppHeader.vue', // phase 15 (replaced by Tablet/DesktopNav)
+    'app/components/layout/MobileNav.vue', // phase 15 (replaced by BottomNav)
+    'app/components/layout/SpoilerToggle.vue', // phase 2
+    'app/layouts/admin.vue', // phase 14
+])
+
+interface Rule {
+    name: string
+    pattern: RegExp
+}
+
+const RULES: Rule[] = [
+    { name: 'hex colour', pattern: /(?<![\w&-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g },
+    { name: 'pixel radius', pattern: /rounded(?:-[a-z]+)*-\[[\d.]+px\]|border(?:-[a-z]+)*-radius\s*:\s*[\d.]+px/g },
+    { name: 'font family', pattern: /font-family\s*:\s*(?!var\(|inherit)|font-\[[^\]]+\]|\b(?:Inter|Big Shoulders|Space Grotesk|JetBrains Mono|Roboto|Helvetica|Arial)\b/g },
+    { name: 'blur', pattern: /(?<![@.\w])(?:backdrop-)?blur(?:-[\w[\]./]+)?(?=[\s"'`:]|$)|blur\(/g },
+    { name: 'glow', pattern: /glow/gi },
+    { name: 'gradient', pattern: /\bbg-(?:gradient|linear|radial|conic)-|(?:linear|radial|conic)-gradient\(/g },
+]
+
+const EXTENSIONS = ['.vue', '.ts', '.css']
+
+function collect(path: string, out: string[]) {
+    let stat
+    try {
+        stat = statSync(path)
+    }
+    catch {
+        return
+    }
+    if (stat.isDirectory()) {
+        for (const entry of readdirSync(path)) collect(join(path, entry), out)
+    }
+    else if (EXTENSIONS.some(ext => path.endsWith(ext))) {
+        out.push(path)
+    }
+}
+
+function lineOf(text: string, index: number) {
+    return text.slice(0, index).split('\n').length
+}
+
+const files: string[] = []
+for (const dir of SCOPED_DIRS) collect(join(ROOT, dir), files)
+for (const file of SCOPED_FILES) collect(join(ROOT, file), files)
+
+const problems: string[] = []
+for (const file of files) {
+    const rel = relative(ROOT, file)
+    if (LEGACY_FILES.has(rel)) continue
+    const text = readFileSync(file, 'utf8')
+    for (const rule of RULES) {
+        for (const match of text.matchAll(rule.pattern)) {
+            problems.push(`${rel}:${lineOf(text, match.index ?? 0)}  ${rule.name}: "${match[0]}"`)
+        }
+    }
+}
+
+if (problems.length) {
+    console.error(`check-style-rules: ${problems.length} problem(s)\n${problems.join('\n')}`)
+    process.exit(1)
+}
+console.log(`check-style-rules: ${files.length - [...LEGACY_FILES].filter(f => files.includes(join(ROOT, f))).length} files clean`)

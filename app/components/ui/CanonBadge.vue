@@ -1,5 +1,6 @@
 <template>
-    <span :class="[
+    <span
+:class="[
         'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider',
         canonClasses[canonLevel],
     ]">

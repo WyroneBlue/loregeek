@@ -1,0 +1,42 @@
+{
+    "components": {
+        "button": {
+            "loading": "Bezig met laden"
+        },
+        "statusCheck": {
+            "open": "Nog niet gezien",
+            "watched": "Gezien",
+            "queued": "In wachtrij",
+            "skipped": "Overgeslagen",
+            "label": "{title}: {status}"
+        },
+        "input": {
+            "showPassword": "Toon wachtwoord",
+            "hidePassword": "Verberg wachtwoord"
+        },
+        "search": {
+            "label": "Zoeken",
+            "placeholder": "Zoek een titel"
+        },
+        "spoiler": {
+            "title": "Samenvatting verborgen",
+            "reveal": "Toch tonen"
+        },
+        "progress": {
+            "valueText": "{value} van {max}"
+        },
+        "badge": {
+            "earned": "Verdiend",
+            "locked": "Op slot"
+        },
+        "logo": {
+            "label": "{app}-logo"
+        },
+        "starRating": {
+            "star": "{n} van 5 sterren"
+        },
+        "toast": {
+            "region": "Meldingen"
+        }
+    }
+}

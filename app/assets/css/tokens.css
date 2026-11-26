@@ -1,0 +1,76 @@
+/*
+ * Loregeek design tokens.
+ *
+ * The theme axis is `franchise`: every franchise environment (one per
+ * subdomain) overrides the variables below on <html data-franchise="...">.
+ * Only the MCU column is built; other franchises are out of scope until the
+ * motifs are approved. Components never hard-code colours, fonts or radii:
+ * they use these variables through the Tailwind utilities in main.css.
+ */
+
+/* Brand font: the wordmark never switches with the theme. */
+:root {
+    --lg-font-brand: 'Big Shoulders Variable', 'Big Shoulders', system-ui, sans-serif;
+    --lg-tracking-brand: 0.04em;
+
+    /* Shared layout tokens (not themed). */
+    --lg-gutter-m: 1rem;
+    --lg-gutter-d: 2rem;
+    --lg-content-max: 70.25rem; /* 1124px */
+    --lg-nav-height: 4rem;
+}
+
+:root,
+[data-franchise="mcu"] {
+    /* Colours */
+    --lg-bg: #070A12;
+    --lg-bg-raised: #0E1320;
+    --lg-surface: #151B2B;
+    --lg-surface-2: #1E2538;
+    --lg-border: #2A3247;
+    --lg-border-strong: #6B7794;
+    --lg-text: #F2F4F8;
+    --lg-text-2: #B6BECD;
+    --lg-text-muted: #8E97AA;
+    --lg-accent: #F5A623;
+    --lg-accent-hover: #FFB84D;
+    --lg-on-accent: #1A1204;
+    --lg-accent-soft: #2A2010;
+    --lg-watched: #34D399;
+    --lg-queued: #60A5FA;
+    --lg-skipped: #9AA5B8;
+    --lg-danger: #FF8A8A;
+    --lg-scrim-top: #070A12B3;
+    --lg-scrim-clear: #070A1200;
+    --lg-scrim-strong: #070A12E6;
+    --lg-overlay: #0E1320B3;
+
+    /* Interaction states, taken from the Component-states spec (PUfB2). */
+    --lg-accent-pressed: #DB9418;
+    --lg-surface-hover: #262E44;
+    --lg-border-hover: #8A95B0;
+    --lg-accent-ring-soft: #F5A62366;
+    --lg-shadow-raised: 0 8px 24px #00000066;
+
+    /* Typography */
+    --lg-font-display: 'Big Shoulders Variable', 'Big Shoulders', system-ui, sans-serif;
+    --lg-font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    --lg-font-meta: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    --lg-font-poster: 'Big Shoulders Variable', 'Big Shoulders', system-ui, sans-serif;
+    --lg-display-weight: 800;
+    --lg-display-style: normal;
+    --lg-display-tracking: 1px;
+
+    --lg-fs-hero: 5.5rem;    /* 88 */
+    --lg-fs-title: 2.125rem; /* 34 */
+    --lg-fs-section: 1.875rem; /* 30 */
+    --lg-fs-stat: 3rem;      /* 48 */
+
+    /* Radii */
+    --lg-r-poster: 6px;
+    --lg-r-poster-top: 6px;
+    --lg-r-control: 10px;
+    --lg-r-control-inner: 8px;
+    --lg-r-card: 14px;
+    --lg-r-sheet: 20px;
+}

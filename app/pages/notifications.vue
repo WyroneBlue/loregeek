@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ ssr: false })
+definePageMeta({ ssr: false, layoutWidth: 'full' })
 
 import mcuTitlesJson from '../../data/mcu-titles.json'
 

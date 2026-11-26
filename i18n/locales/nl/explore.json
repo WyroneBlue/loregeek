@@ -1,0 +1,29 @@
+{
+    "location": {
+        "noTitles": "Geen titels op deze locatie",
+        "filmsAndSeries": "Films & Series",
+        "titles": "titels",
+        "type_planet": "Planeet",
+        "type_realm": "Rijk",
+        "type_dimension": "Dimensie",
+        "type_construct": "Construct",
+        "type_region": "Regio",
+        "type_planets": "Planeten",
+        "type_realms": "Rijken",
+        "type_dimensions": "Dimensies",
+        "type_constructs": "Constructen",
+        "type_regions": "Regio's",
+        "resetCamera": "Camera resetten",
+        "dragToExplore": "Sleep om te verkennen",
+        "clickLocation": "Klik op een locatie",
+        "types": "Types",
+        "scrollToZoom": "Scroll om te zoomen",
+        "clickTitle": "Klik op een titel",
+        "clickPlanet": "Klik op een planeet"
+    },
+    "easterEggs": {
+        "watcherName": "The Watcher",
+        "watcherQuote": "Ik ben The Watcher. Ik aanschouw alles wat hier geschiedt.",
+        "discovered": "Easter egg ontdekt"
+    }
+}

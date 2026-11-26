@@ -1,5 +1,6 @@
 <template>
-    <div :class="[
+    <div
+:class="[
         'flex flex-col items-center gap-2 p-4 rounded-xl text-center transition-all duration-300',
         earned
             ? 'glass-card animate-pulse-glow'

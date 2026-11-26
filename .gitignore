@@ -24,4 +24,15 @@ logs
 !.env.example
 
 .playwright*
-playwright*
+/playwright/
+
+# E2E builds and reports (see playwright.config.ts)
+.nuxt-e2e-*
+.output-e2e-*
+test-results/
+playwright-report/
+
+# Local design assets and agent worktrees
+/design/*
+!/design/canon-keeper.pen
+/.claude/worktrees/

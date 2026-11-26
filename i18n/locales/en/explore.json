@@ -1,0 +1,29 @@
+{
+    "location": {
+        "noTitles": "No titles at this location",
+        "filmsAndSeries": "Films & Series",
+        "titles": "titles",
+        "type_planet": "Planet",
+        "type_realm": "Realm",
+        "type_dimension": "Dimension",
+        "type_construct": "Construct",
+        "type_region": "Region",
+        "type_planets": "Planets",
+        "type_realms": "Realms",
+        "type_dimensions": "Dimensions",
+        "type_constructs": "Constructs",
+        "type_regions": "Regions",
+        "resetCamera": "Reset camera",
+        "dragToExplore": "Drag to explore",
+        "clickLocation": "Click a location",
+        "types": "Types",
+        "scrollToZoom": "Scroll to zoom",
+        "clickTitle": "Click a title",
+        "clickPlanet": "Click a planet"
+    },
+    "easterEggs": {
+        "watcherName": "The Watcher",
+        "watcherQuote": "I am The Watcher. I observe all that transpires here.",
+        "discovered": "Easter egg discovered"
+    }
+}

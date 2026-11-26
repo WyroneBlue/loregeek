@@ -3,8 +3,8 @@
         <div class="w-full max-w-sm space-y-8">
             <!-- Logo -->
             <div class="text-center">
-                <img src="~/assets/logo/ck-shield.svg" alt="Canonkeeper" class="w-14 h-14 mx-auto mb-3" />
-                <div class="font-display text-3xl font-bold tracking-wide text-white mb-2">CANONKEEPER</div>
+                <img src="~/assets/logo/ck-shield.svg" alt="Loregeek" class="w-14 h-14 mx-auto mb-3" />
+                <div class="font-display text-3xl font-bold tracking-wide text-white mb-2">LOREGEEK</div>
                 <p class="text-white/30 text-sm">{{ $t('login.subtitle') }}</p>
             </div>
 

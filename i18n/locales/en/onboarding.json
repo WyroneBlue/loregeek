@@ -1,0 +1,29 @@
+{
+    "onboarding": {
+        "welcome": "Keep the canon. Master every franchise.",
+        "welcomeDesc": "Track what you've watched, discover the perfect watch order, and never miss a detail.",
+        "startJourney": "Start your journey",
+        "chooseLevel": "CHOOSE YOUR LEVEL",
+        "chooseLevelDesc": "How deep do you want to go?",
+        "simple": "SIMPLE",
+        "simpleSubtitle": "Perfect for beginners",
+        "simpleDesc": "Only the essential MCU films for the main storyline.",
+        "inDepth": "IN DEPTH",
+        "inDepthSubtitle": "For true fans",
+        "inDepthDesc": "MCU films and Disney+ series. All core and extended content.",
+        "extreme": "EXTREME",
+        "extremeSubtitle": "For the ultimate expert",
+        "extremeDesc": "Everything: Netflix, Sony, Fox — the complete multiverse.",
+        "titles": "titles",
+        "whatSeen": "WHAT HAVE YOU ALREADY SEEN?",
+        "whatSeenDesc": "Tap to mark titles as watched. You can always adjust this later.",
+        "selectPhase": "Select entire phase",
+        "clearSelection": "Clear selection",
+        "spoilerTitle": "SPOILER PROTECTION",
+        "spoilerDesc": "Loregeek automatically hides details of titles you haven't seen yet. You can always adjust this.",
+        "smart": "SMART",
+        "smartDesc": "Automatically hide details of titles you haven't seen yet.",
+        "revealAll": "REVEAL ALL",
+        "revealAllDesc": "Show everything — I don't care about spoilers or have seen it all."
+    }
+}
