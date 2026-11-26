@@ -5,16 +5,18 @@
  * with the service role. The DB trigger then adds 200 XP and a badge
  * notification. Badges never depend on the experience mode.
  *
- * - Account: earned badges (with dates), recaps read and extras found come
- *   from the database and are cached under `loregeek:badges:<userId>`.
+ * - Account: earned badges (with dates) and recaps read come from the
+ *   database and are cached under `loregeek:badges:<userId>`; extras found
+ *   come from the extras store.
  * - Guest: progress only (nothing is awarded); extras found come from the
- *   local easter-egg state. The badge screens invite guests to sign in.
+ *   extras store (stores/extras.ts). The badge screens invite guests to sign in.
  * - Newly awarded codes are queued in `celebrate` for BadgeEarned (DXUky).
  */
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { evaluateBadges, type BadgeContext, type BadgeEvaluation } from '#shared/catalog'
 import { badges as bundledBadges } from '~/data/catalog'
+import { useExtrasStore } from '~/stores/extras'
 import { getStorage, readJson, STORAGE_KEYS, writeJson, type KeyValueStorage } from '~/utils/storage'
 
 export interface EarnedBadge {
@@ -35,35 +37,19 @@ export interface BadgesRemote {
     fetchEarned(): Promise<EarnedBadge[]>
     /** Slugs of titles whose recap was read (recap_reads). */
     fetchRecapReads(): Promise<string[]>
-    /** easter_egg_discoveries codes. */
-    fetchEasterEggs(): Promise<string[]>
     /** POST /api/badges/evaluate. */
     evaluate(): Promise<EvaluateResult>
-    /** Inserts an easter_egg_discoveries row (ignores duplicates). */
-    recordEasterEgg(code: string): Promise<void>
 }
 
 interface StoredBadges {
     v: 1
     earned: Record<string, string>
     recaps: string[]
-    eggs: string[]
-}
-
-/** Pre-rebuild easter-egg state (composables/useEasterEggs.ts, reworked in phase 11). */
-const LEGACY_EGGS_KEY = 'lorely:easter-eggs'
-
-/** Local discoveries for guests: 'the-watcher' -> 'the_watcher'. */
-export function guestEasterEggs(storage: KeyValueStorage | null): string[] {
-    const state = readJson<{ discoveredEggs?: unknown }>(storage, LEGACY_EGGS_KEY, {})
-    const list = Array.isArray(state.discoveredEggs) ? state.discoveredEggs : []
-    return list.filter((id): id is string => typeof id === 'string').map(id => id.replace(/-/g, '_'))
 }
 
 export const useBadgesStore = defineStore('badges', () => {
     const earned = ref<Record<string, string>>({})
     const recapsRead = ref<string[]>([])
-    const eggsFound = ref<string[]>([])
     const owner = ref<string | null>(null)
     /** Newly awarded badge codes waiting for the BadgeEarned celebration. */
     const celebrate = ref<string[]>([])
@@ -73,14 +59,13 @@ export const useBadgesStore = defineStore('badges', () => {
 
     function persist(): void {
         if (!owner.value) return
-        const data: StoredBadges = { v: 1, earned: earned.value, recaps: recapsRead.value, eggs: eggsFound.value }
+        const data: StoredBadges = { v: 1, earned: earned.value, recaps: recapsRead.value }
         writeJson(storage, STORAGE_KEYS.accountBadges(owner.value), data)
     }
 
     function loadGuest(): void {
         earned.value = {}
         recapsRead.value = []
-        eggsFound.value = guestEasterEggs(storage)
     }
 
     function hydrate(target: KeyValueStorage | null = getStorage()): void {
@@ -102,15 +87,13 @@ export const useBadgesStore = defineStore('badges', () => {
         const cached = readJson<Partial<StoredBadges>>(storage, STORAGE_KEYS.accountBadges(next.userId), {})
         earned.value = cached.earned && typeof cached.earned === 'object' ? { ...cached.earned } : {}
         recapsRead.value = Array.isArray(cached.recaps) ? [...cached.recaps] : []
-        eggsFound.value = Array.isArray(cached.eggs) ? [...cached.eggs] : []
-        const [held, recaps, eggs] = await Promise.allSettled([next.fetchEarned(), next.fetchRecapReads(), next.fetchEasterEggs()])
+        const [held, recaps] = await Promise.allSettled([next.fetchEarned(), next.fetchRecapReads()])
         if (remote !== next) return
         if (held.status === 'fulfilled') {
             earned.value = {}
             applyEarned(held.value)
         }
         if (recaps.status === 'fulfilled') recapsRead.value = [...new Set(recaps.value)]
-        if (eggs.status === 'fulfilled') eggsFound.value = [...new Set(eggs.value)]
         persist()
     }
 
@@ -150,27 +133,12 @@ export const useBadgesStore = defineStore('badges', () => {
         persist()
     }
 
-    /** An extra was found (The Watcher, ...). Accounts record it; the rewards sync then evaluates. */
-    async function recordEasterEgg(code: string): Promise<void> {
-        if (!eggsFound.value.includes(code)) {
-            eggsFound.value = [...eggsFound.value, code]
-            persist()
-        }
-        if (!remote) return
-        try {
-            await remote.recordEasterEgg(code)
-        }
-        catch {
-            // Offline: the cached discovery keeps the progress; phase 11 syncs extras.
-        }
-    }
-
     function dismissCelebration(): void {
         celebrate.value = celebrate.value.slice(1)
     }
 
     function context(watched: ReadonlySet<string>): BadgeContext {
-        return { watched, recapsRead: new Set(recapsRead.value), easterEggsFound: new Set(eggsFound.value) }
+        return { watched, recapsRead: new Set(recapsRead.value), easterEggsFound: new Set<string>(useExtrasStore().codes) }
     }
 
     /** All 17 badges with progress, for a set of watched slugs. */
@@ -183,7 +151,6 @@ export const useBadgesStore = defineStore('badges', () => {
     return {
         earned,
         recapsRead,
-        eggsFound,
         owner,
         celebrate,
         isGuest,
@@ -192,7 +159,6 @@ export const useBadgesStore = defineStore('badges', () => {
         detachAccount,
         evaluate,
         addRecapReads,
-        recordEasterEgg,
         dismissCelebration,
         context,
         evaluations,

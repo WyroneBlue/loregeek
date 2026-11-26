@@ -29,10 +29,6 @@
             "body": "Easter eggs die je onderweg vindt",
             "meta": "{found} van {total}"
         },
-        "soon": {
-            "title": "Binnenkort",
-            "body": "Hier wordt nog aan gebouwd. Kijk later nog eens."
-        },
         "scope": {
             "label": "Ruimte of aarde",
             "space": "Ruimte",
@@ -63,18 +59,14 @@
         "watched": "{n} gezien",
         "meta": "{type} · {titles} · {watched}",
         "sceneLabel": "{titles} · {type}",
-        "hiddenMore": "Meer info verborgen tot je {title} hebt gezien",
+        "hiddenMore": "Meer info komt vrij na een titel in Fase {phase}",
         "reveal": "Toch tonen",
         "showAll": "Toon alle {n}",
         "showLess": "Toon minder",
         "close": "Sluiten",
         "posters": "Titels op deze plek",
-        "noTitles": "Geen titels op deze plek"
-    },
-    "easterEggs": {
-        "watcherName": "The Watcher",
-        "watcherQuote": "Ik ben The Watcher. Ik aanschouw alles wat hier geschiedt.",
-        "discovered": "Easter egg ontdekt"
+        "noTitles": "Geen titels op deze plek",
+        "hiddenMoreOther": "Meer info komt vrij na een volgende titel"
     },
     "three": {
         "loading": "3D laden",
@@ -110,5 +102,130 @@
             "reducedMotionShort": "Bij 'Minder beweging' springt de camera en staan sterren en nevels stil.",
             "close": "Sluiten"
         }
+    },
+    "extras": {
+        "title": "Verborgen extra's",
+        "back": "Terug naar Ontdek",
+        "breadcrumb": "Ontdek",
+        "intro": "Kleine verrassingen die je onderweg tegenkomt. Er is geen haast en niets verloopt.",
+        "stonesHeading": "Infinity Stones",
+        "stonesCount": "{found} van {total}",
+        "foundOn": "Gevonden {date}",
+        "unknownName": "?",
+        "othersHeading": "Ook gevonden",
+        "watcherFound": "Gevonden in Werelden · badge + 200 XP",
+        "watcherHint": "Hij kijkt mee vanuit de verte, ergens in de 3D-weergaves",
+        "stanLeeFound": "Kwam {n}× langs · hij duikt soms zomaar op",
+        "stanLeeHint": "Hij duikt soms zomaar even op",
+        "snapFound": "Alle zes de stenen · gevonden {date}",
+        "footnote": "Vind je alle zes stenen, dan mag je één keer knippen. Liever niet? Zet verborgen extra's uit in Instellingen.",
+        "settingsLink": "Instellingen",
+        "off": "Verborgen extra's staan uit. Je kunt ze weer aanzetten in Instellingen.",
+        "foundStatus": "Gevonden",
+        "notFoundStatus": "Nog niet gevonden",
+        "stones": {
+            "spotLabel": "Een verborgen steen",
+            "space_stone": {
+                "name": "Space Stone",
+                "short": "SPACE",
+                "hint": "Bij Ontdek"
+            },
+            "mind_stone": {
+                "name": "Mind Stone",
+                "short": "MIND",
+                "hint": "Ergens in de 3D-tijdlijn"
+            },
+            "reality_stone": {
+                "name": "Reality Stone",
+                "short": "REALITY",
+                "hint": "Tussen de werelden"
+            },
+            "power_stone": {
+                "name": "Power Stone",
+                "short": "POWER",
+                "hint": "Rond een planeet"
+            },
+            "time_stone": {
+                "name": "Time Stone",
+                "short": "TIME",
+                "hint": "Op aarde"
+            },
+            "soul_stone": {
+                "name": "Soul Stone",
+                "short": "SOUL",
+                "hint": "Waar je het minst kijkt"
+            }
+        },
+        "moment": {
+            "stone": "Je vond de {stone} · {n} van {total}",
+            "stanLee": "Excelsior! Stan Lee kwam even langs."
+        },
+        "watcher": {
+            "title": "Je bent gezien",
+            "body": "Iemand keek al die tijd mee. Je vond De Watcher.",
+            "xp": "+{xp} XP",
+            "guest": "Log in om de badge De Watcher en {xp} XP te krijgen.",
+            "continue": "Verder kijken"
+        },
+        "snap": {
+            "title": "Alle zes stenen",
+            "body": "Je knipte met je vingers. De helft van je lijst verdwijnt even… en komt over 5 seconden terug. Je vinkjes blijven bewaard.",
+            "reduced": "Bij 'Minder beweging' zie je alleen deze melding."
+        }
+    },
+    "multiverse": {
+        "title": "Multiverse",
+        "intro": "Films buiten de Heilige Tijdlijn. Ze tellen niet mee in je voortgang.",
+        "universesHeading": "Universums · {n}",
+        "films": "{n} film | {n} films",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · telt niet mee in je voortgang",
+        "showAll": "Toon alle {n}",
+        "showLess": "Toon minder",
+        "titles": "Titels in dit universum",
+        "open": "Open {name}",
+        "notFound": "Dit universum bestaat niet.",
+        "back": "Terug naar Multiverse",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "De oorspronkelijke X-Men-films van 20th Century Fox, met Wolverine, Professor X en Magneto."
+            },
+            "sony-verse": {
+                "name": "Sony's Spider-Man",
+                "about": "Sony's eigen Spider-Man-universum rond Venom, Morbius en Kraven."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "De Spider-Man-trilogie van Sam Raimi met Tobey Maguire."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "De twee Spider-Man-films van Marc Webb met Andrew Garfield."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "De Blade-trilogie met Wesley Snipes, de vampierjager van Marvel."
+            }
+        },
+        "branches": {
+            "heading": "Vertakkingen · {n}",
+            "intro": "Momenten waarop de tijdlijn splitst. {unlocked} van {total} vrijgespeeld: ze komen vrij na de titel waarin ze gebeuren.",
+            "lockedPhase": "Vrij na een titel in Fase {phase}",
+            "lockedOther": "Vrij na een titel buiten de hoofdfases",
+            "restMobile": "En nog {n}, in Fase {phases}",
+            "restDesktop": "+ {n} andere, in Fase {phases}",
+            "restNoPhase": "En nog {n}",
+            "restNoPhaseDesktop": "+ {n} andere",
+            "from": "Ontstaat in {title}",
+            "unlockedLabel": "Vrijgespeeld",
+            "lockedLabel": "Vergrendeld"
+        }
+    },
+    "easterEggs": {
+        "watcher": "De Watcher",
+        "stanLee": "Stan Lee",
+        "snap": "De Snap"
     }
 }

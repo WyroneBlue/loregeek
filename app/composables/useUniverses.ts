@@ -1,99 +1,49 @@
-import type { Database } from '~/types/supabase'
-import type { UniverseJson, TimelineBranchJson } from '~/types/multiverse'
-import universesJson from '../../data/universes.json'
-import branchesJson from '../../data/timeline-branches.json'
+import {
+    branchViews,
+    isMultiverseCode,
+    summarizeBranches,
+    universeSummaries,
+    phaseNumber,
+    type MultiverseCode,
+    type UniverseSummary,
+} from '#shared/catalog'
+import { multiverseTitles, timelineBranches } from '~/data/catalog'
 
-type Universe = Database['public']['Tables']['universes']['Row']
-type TimelineBranch = Database['public']['Tables']['timeline_branches']['Row']
+/** The five universes outside Earth-616, counted from multiverse-titles.json (bundled data). */
+const SUMMARIES: readonly UniverseSummary[] = universeSummaries(multiverseTitles)
 
-function localUniverses(): Universe[] {
-    return (universesJson as UniverseJson[]).map((u, i) => ({
-        id: i + 1,
-        code: u.code,
-        name: u.name,
-        designation: u.designation,
-        description: u.description,
-        color: u.color,
-        is_sacred: u.is_sacred,
-        branch_from_code: u.branch_from,
-    })) as Universe[]
-}
-
-function localBranches(): TimelineBranch[] {
-    return (branchesJson as TimelineBranchJson[]).map((b, i) => ({
-        id: i + 1,
-        event_name: b.event_name,
-        source_title_id: null,
-        chronology_point: b.chronology_point,
-        branch_universe_code: b.branch_universe_code,
-        description: b.description,
-        is_nexus_event: b.is_nexus_event,
-        is_pruned: b.is_pruned,
-        color: b.color,
-    })) as TimelineBranch[]
-}
-
+/**
+ * Multiverse page state (phase 11). Multiverse titles can be ticked, but they
+ * are not part of any main progress count (those only look at Earth-616 titles).
+ */
 export function useUniverses() {
-    const client = useSupabaseClient<Database>()
+    const catalog = useCatalogStore()
+    const progress = useProgressStore()
 
-    async function getUniverses(): Promise<Universe[]> {
-        try {
-            const { data, error } = await client
-                .from('universes')
-                .select('*')
-                .order('name')
-            if (error) throw error
-            if (data && data.length > 0) return data as Universe[]
-        } catch {
-            // fallback
-        }
-        return localUniverses()
+    const universes = SUMMARIES
+
+    function universe(code: string): UniverseSummary | null {
+        return isMultiverseCode(code) ? (SUMMARIES.find(summary => summary.code === code) ?? null) : null
     }
 
-    async function getUniverseByCode(code: string): Promise<Universe | null> {
-        try {
-            const { data, error } = await client
-                .from('universes')
-                .select('*')
-                .eq('code', code)
-                .single()
-            if (error) throw error
-            return data as Universe
-        } catch {
-            return localUniverses().find(u => u.code === code) ?? null
-        }
+    const watched = computed(() => {
+        const set = new Set<string>()
+        for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)
+        return set
+    })
+
+    /** Branches in display order, unlocked ones named, locked ones reduced to a phase. */
+    const branches = computed(() => branchViews(timelineBranches, watched.value, slug => phaseNumber(catalog.title(slug)?.phase ?? null)))
+    const branchSummary = computed(() => summarizeBranches(branches.value))
+
+    function watchedIn(code: MultiverseCode): number {
+        return universe(code)?.titles.filter(title => watched.value.has(title.slug)).length ?? 0
     }
 
-    async function getTimelineBranches(): Promise<TimelineBranch[]> {
-        try {
-            const { data, error } = await client
-                .from('timeline_branches')
-                .select('*')
-                .order('chronology_point')
-            if (error) throw error
-            if (data && data.length > 0) return data as TimelineBranch[]
-        } catch {
-            // fallback
-        }
-        return localBranches()
+    /** Name of a branch's source title; only ever called for unlocked branches. */
+    function sourceTitleName(slug: string): string {
+        return catalog.title(slug)?.title ?? multiverseTitles.find(title => title.slug === slug)?.title ?? slug
     }
 
-    function getTitleSlugsForUniverse(universeCode: string): string[] {
-        const universe = (universesJson as UniverseJson[]).find(u => u.code === universeCode)
-        return universe?.title_slugs ?? []
-    }
-
-    function getBranchesForTitle(titleSlug: string): TimelineBranchJson[] {
-        return (branchesJson as TimelineBranchJson[]).filter(
-            b => b.source_title_slug === titleSlug
-        )
-    }
-
-    return {
-        getUniverses,
-        getUniverseByCode,
-        getTimelineBranches,
-        getTitleSlugsForUniverse,
-        getBranchesForTitle,
-    }
+    return { universes, universe, branches, branchSummary, watched, watchedIn, sourceTitleName }
 }

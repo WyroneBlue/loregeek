@@ -1,56 +1,36 @@
 <template>
-    <Teleport to="body">
-        <Transition name="watcher-reveal">
-            <div v-if="show" class="fixed inset-0 z-[9998] pointer-events-none flex items-center justify-center">
-                <div class="watcher-vignette absolute inset-0" />
-                <div class="relative text-center px-8 max-w-md">
-                    <div class="watcher-eye text-5xl mb-5">👁️</div>
-                    <p class="font-display text-xl sm:text-2xl text-blue-100/90 tracking-wide leading-relaxed mb-3">
-                        “{{ $t('easterEggs.watcherQuote') }}”
-                    </p>
-                    <p class="text-xs uppercase tracking-[0.25em] text-white/40">
-                        {{ $t('easterEggs.discovered') }} · {{ $t('easterEggs.watcherName') }}
-                    </p>
-                </div>
+    <!-- LYouF: "Je bent gezien". A sheet with the eye, one line, the badge reward
+         (accounts only; guests are told how to get it) and one primary action. -->
+    <UiSheet :open="moment === 'the_watcher'" data-testid="watcher-moment" @update:open="onOpen">
+        <template #header="{ titleId }">
+            <div class="flex flex-col items-center gap-4 pt-4 text-center">
+                <span class="flex size-30 items-center justify-center rounded-full border-2 border-accent bg-accent-soft">
+                    <Eye class="size-14 text-accent" aria-hidden="true" />
+                </span>
+                <h2 :id="titleId" class="type-display text-[2.75rem] leading-[0.95] text-fg text-balance">{{ $t('extras.watcher.title') }}</h2>
             </div>
-        </Transition>
-    </Teleport>
+        </template>
+        <div class="flex flex-col items-center gap-4 text-center">
+            <p class="text-base text-fg-2">{{ $t('extras.watcher.body') }}</p>
+            <UiBadgeMedal v-if="signedIn" :name="badgeName('watcher_found')" :sub="$t('extras.watcher.xp', { xp: XP_VALUES.badge })" earned :icon="Eye" data-testid="watcher-reward" />
+            <p v-else class="text-meta text-fg-muted" data-testid="watcher-guest-note">{{ $t('extras.watcher.guest', { xp: XP_VALUES.badge }) }}</p>
+        </div>
+        <template #footer="{ close }">
+            <UiButton block @click="close">{{ $t('extras.watcher.continue') }}</UiButton>
+        </template>
+    </UiSheet>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-    show: boolean
-}>()
+import { Eye } from 'lucide-vue-next'
+import { XP_VALUES } from '#shared/xp'
+
+const moment = useExtraMoment()
+const badges = useBadgesStore()
+const { name: badgeName } = useBadges()
+const signedIn = computed(() => !badges.isGuest)
+
+function onOpen(open: boolean) {
+    if (!open && moment.value === 'the_watcher') moment.value = null
+}
 </script>
-
-<style scoped>
-.watcher-vignette {
-    background: radial-gradient(ellipse at center, rgba(30, 50, 120, 0.35) 0%, rgba(5, 8, 25, 0.75) 70%, rgba(0, 0, 0, 0.85) 100%);
-}
-
-.watcher-eye {
-    animation: watcher-blink 3.2s ease-in-out infinite;
-}
-
-@keyframes watcher-blink {
-    0%, 42%, 50%, 100% { transform: scaleY(1); }
-    46% { transform: scaleY(0.08); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .watcher-eye {
-        animation: none;
-    }
-}
-
-.watcher-reveal-enter-active {
-    transition: opacity 0.6s ease;
-}
-.watcher-reveal-leave-active {
-    transition: opacity 0.8s ease;
-}
-.watcher-reveal-enter-from,
-.watcher-reveal-leave-to {
-    opacity: 0;
-}
-</style>

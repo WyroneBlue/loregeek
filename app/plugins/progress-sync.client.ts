@@ -1,7 +1,8 @@
 import type { WatchStatus } from '#shared/catalog'
-import { WATCH_STATUSES } from '#shared/catalog'
+import { sanitizeDiscoveries, WATCH_STATUSES } from '#shared/catalog'
 import type { ProgressRemote, RemoteProgressRow } from '~/stores/progress'
 import type { ProfileRemote, ProfileRow } from '~/stores/profile'
+import type { ExtrasRemote } from '~/stores/extras'
 import { parseWatchPlan, type WatchPlan, type WatchPlanRemote } from '~/stores/watchPlan'
 import { OVERLAY_SELECT } from '~/stores/catalog'
 import { connectAccount, disconnectAccount, takeGuestMergeRequest } from '~/utils/accountSession'
@@ -47,11 +48,13 @@ export default defineNuxtPlugin(() => {
     const progress = useProgressStore()
     const profile = useProfileStore()
     const watchPlan = useWatchPlanStore()
-    const stores = { settings, progress, profile, watchPlan }
+    const extras = useExtrasStore()
+    const stores = { settings, progress, profile, watchPlan, extras }
 
     if (!settings.hydrated) settings.hydrate()
     progress.hydrate()
     watchPlan.hydrate()
+    extras.hydrate()
 
     async function loadTitleIds() {
         await catalog.loadTitleIds(async () => {
@@ -134,6 +137,24 @@ export default defineNuxtPlugin(() => {
         }
     }
 
+    function extrasRemote(userId: string): ExtrasRemote {
+        return {
+            userId,
+            async fetchAll() {
+                const { data, error } = await client.from('easter_egg_discoveries').select('code, found_at, count').eq('user_id', userId)
+                if (error) throw error
+                const raw: Record<string, { foundAt: string, count: number }> = {}
+                for (const row of data ?? []) raw[row.code] = { foundAt: row.found_at, count: row.count }
+                return sanitizeDiscoveries(raw)
+            },
+            async save(code, discovery) {
+                const { error } = await client.from('easter_egg_discoveries')
+                    .upsert({ user_id: userId, code, found_at: discovery.foundAt, count: discovery.count }, { onConflict: 'user_id,code' })
+                if (error) throw error
+            },
+        }
+    }
+
     function profileRemote(userId: string): ProfileRemote {
         async function select(): Promise<ProfileRow | null> {
             const { data, error } = await client.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle()
@@ -175,6 +196,7 @@ export default defineNuxtPlugin(() => {
             profile: profileRemote(userId),
             progress: progressRemote(userId),
             watchPlan: watchPlanRemote(userId),
+            extras: extrasRemote(userId),
             prepare: loadTitleIds,
         }, { mergeGuest })
     }, { immediate: true, flush: 'sync' })

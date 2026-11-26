@@ -27,15 +27,14 @@
         <!-- DXUky: celebration when the server awarded a new badge. -->
         <BadgesBadgeEarned />
 
-        <!-- Legacy extras, reworked in phase 11. -->
-        <EasterEggsSnapEffect v-if="settings.hiddenExtras" />
-        <EasterEggsStanLeeCameo v-if="settings.hiddenExtras" />
+        <!-- Hidden-extra moments: De Watcher (LYouF) and the Snap (kStpo). -->
+        <EasterEggsWatcherDiscovery />
+        <EasterEggsSnapEffect />
     </div>
 </template>
 
 <script setup lang="ts">
 const { focusMode } = useFocusMode()
-const settings = useSettingsStore()
 const route = useRoute()
 
 // Pages opt out of the 1124px content column with definePageMeta({ layoutWidth: 'full' })

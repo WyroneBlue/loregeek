@@ -3,11 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-    Group, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture,
-    AdditiveBlending, Color as ThreeColor, SRGBColorSpace,
-    BufferGeometry, Float32BufferAttribute, Points, ShaderMaterial,
-} from 'three'
+import { Group, Mesh, PlaneGeometry, CanvasTexture, SRGBColorSpace, ShaderMaterial } from 'three'
 import { useRenderLoop, useTres } from '@tresjs/core'
 
 const props = withDefaults(defineProps<{
@@ -92,15 +88,6 @@ function createWatcherTexture(): CanvasTexture {
     ctx.fillStyle = headGrad
     ctx.fill()
 
-    // Rim light
-    const rimGrad = ctx.createLinearGradient(headCx, headCy - headRy, headCx, headCy)
-    rimGrad.addColorStop(0, 'rgba(60, 70, 140, 0.15)')
-    rimGrad.addColorStop(1, 'rgba(60, 70, 140, 0.0)')
-    ctx.beginPath()
-    ctx.ellipse(headCx, headCy - headRy * 0.15, headRx * 0.9, headRy * 0.6, 0, Math.PI, Math.PI * 2)
-    ctx.fillStyle = rimGrad
-    ctx.fill()
-
     // -- BROW RIDGE --
     ctx.beginPath()
     ctx.moveTo(headCx - headRx * 0.75, headCy + headRy * 0.1)
@@ -115,24 +102,6 @@ function createWatcherTexture(): CanvasTexture {
 
     for (const side of [-1, 1]) {
         const eyeX = headCx + side * eyeSpacing
-
-        const glowGrad = ctx.createRadialGradient(eyeX, eyeY, 0, eyeX, eyeY, 18)
-        glowGrad.addColorStop(0, 'rgba(160, 210, 255, 0.7)')
-        glowGrad.addColorStop(0.4, 'rgba(100, 170, 255, 0.3)')
-        glowGrad.addColorStop(1, 'rgba(60, 120, 255, 0.0)')
-        ctx.beginPath()
-        ctx.arc(eyeX, eyeY, 18, 0, Math.PI * 2)
-        ctx.fillStyle = glowGrad
-        ctx.fill()
-
-        const midGrad = ctx.createRadialGradient(eyeX, eyeY, 0, eyeX, eyeY, 10)
-        midGrad.addColorStop(0, 'rgba(200, 230, 255, 0.9)')
-        midGrad.addColorStop(0.5, 'rgba(140, 190, 255, 0.5)')
-        midGrad.addColorStop(1, 'rgba(80, 150, 255, 0.0)')
-        ctx.beginPath()
-        ctx.arc(eyeX, eyeY, 10, 0, Math.PI * 2)
-        ctx.fillStyle = midGrad
-        ctx.fill()
 
         ctx.beginPath()
         ctx.ellipse(eyeX, eyeY, 6, 3.5, side * 0.15, 0, Math.PI * 2)
@@ -196,29 +165,6 @@ const billboard = new Mesh(planeGeo, planeMat)
 billboard.position.y = 2.0
 group.add(billboard)
 
-// Subtle particles
-const particleCount = 10
-const pGeo = new BufferGeometry()
-const pPositions = new Float32Array(particleCount * 3)
-for (let i = 0; i < particleCount; i++) {
-    const angle = Math.random() * Math.PI * 2
-    const radius = 0.6 + Math.random() * 1.0
-    const height = 0.5 + Math.random() * 3.5
-    pPositions[i * 3] = Math.cos(angle) * radius
-    pPositions[i * 3 + 1] = height
-    pPositions[i * 3 + 2] = Math.sin(angle) * radius
-}
-pGeo.setAttribute('position', new Float32BufferAttribute(pPositions, 3))
-const pMat = new MeshBasicMaterial({
-    color: new ThreeColor(0.3, 0.4, 0.8),
-    transparent: true,
-    opacity: o * 0.06,
-    blending: AdditiveBlending,
-    depthWrite: false,
-})
-const particles = new Points(pGeo, pMat)
-group.add(particles)
-
 const { camera } = useTres()
 const { onLoop } = useRenderLoop()
 let elapsed = 0
@@ -235,11 +181,9 @@ onLoop(({ delta }) => {
         group.rotation.y = Math.atan2(dx, dz)
     }
 
-    particles.rotation.y = elapsed * 0.06
 })
 
 onUnmounted(() => {
     texture.dispose(); planeGeo.dispose(); planeMat.dispose()
-    pGeo.dispose(); pMat.dispose()
 })
 </script>

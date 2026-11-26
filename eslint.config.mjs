@@ -109,6 +109,7 @@ const I18N_STRICT_FILES = [
     'app/components/timeline/Universe.vue',
     'app/components/timeline/ViewToggle.vue',
     'app/components/planet/LocationPanel.vue',
+    'app/components/easter-eggs/*.vue',
 ]
 
 export default withNuxt(

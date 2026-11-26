@@ -58,12 +58,15 @@
                         :icon="Sparkles"
                         :title="$t('explore.extras.title')"
                         :body="$t('explore.extras.body')"
-                        :meta="$t('explore.extras.meta', { found: collectedStoneCount, total: STONE_COUNT })"
+                        :meta="$t('explore.extras.meta', { found: extras.counts.stonesFound, total: extras.counts.stonesTotal })"
                         testid="hub-extras"
                     />
                 </li>
             </ul>
         </div>
+
+        <!-- Hidden extra: the Space Stone. -->
+        <EasterEggsInfinityStone code="space_stone" class="mt-6 ms-auto" />
     </div>
 </template>
 
@@ -76,12 +79,9 @@ import { locations } from '~/data/catalog'
 const { t } = useI18n()
 useHead({ title: () => t('explore.title') })
 
-/** The six Infinity Stones are the counted extras (kYhDT); phase 11 syncs them. */
-const STONE_COUNT = 6
-
 const uid = useId()
 const progress = useProgressStore()
-const { collectedStoneCount } = useEasterEggs()
+const extras = useExtrasStore()
 const { fetchIndex } = useQuiz()
 const { online } = useOnlineStatus()
 

@@ -20,6 +20,9 @@
                 />
             </div>
 
+            <!-- Hidden extra: the Mind Stone ("Ergens in de 3D-tijdlijn"). -->
+            <EasterEggsInfinityStone code="mind_stone" class="absolute end-[10%] top-[46%] z-10" />
+
             <!-- Mobile and tablet (LRGUI, OJBCX). -->
             <div
                 class="pointer-events-none absolute inset-0 flex flex-col pb-[calc(var(--lg-nav-height)+0.5rem+env(safe-area-inset-bottom,0px))] tablet:pt-16 tablet:pb-4 desktop:hidden"
@@ -232,7 +235,6 @@
                 <ThreeView3dSettings />
             </UiSheet>
 
-            <EasterEggsWatcherDiscovery :show="watcherDiscoveryVisible" />
             <DevFpsOverlay v-if="showFps" />
         </div>
 
@@ -387,22 +389,11 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
-// The Watcher easter egg hides in the background now and then (phase 11 reworks extras).
+// The Watcher hides in the background now and then.
 const { watcherPosition } = useWatcherSpawn('universe')
-const { discoverEasterEgg, isDiscovered } = useEasterEggs()
-const badgesStore = useBadgesStore()
-const watcherDiscoveryVisible = ref(false)
-let watcherTimeout: ReturnType<typeof setTimeout> | null = null
+const { discover } = useEasterEggs()
 
 function onWatcherFound() {
-    if (isDiscovered('the-watcher')) return
-    discoverEasterEgg('the-watcher')
-    watcherDiscoveryVisible.value = true
-    watcherTimeout = setTimeout(() => { watcherDiscoveryVisible.value = false }, 3500)
-    void badgesStore.recordEasterEgg('the_watcher')
+    void discover('the_watcher')
 }
-
-onUnmounted(() => {
-    if (watcherTimeout) clearTimeout(watcherTimeout)
-})
 </script>

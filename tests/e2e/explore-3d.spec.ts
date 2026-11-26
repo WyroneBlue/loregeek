@@ -63,10 +63,10 @@ test.describe('Ontdek hub', () => {
         await expect(page.getByTestId('hub-extras')).toHaveAttribute('href', '/explore/extras')
         await expect(page.getByTestId('hub-extras')).toContainText('van 6')
 
-        // The placeholders lead back to the hub.
+        // The Multiverse page leads back to the hub.
         await page.getByTestId('hub-multiverse').click()
-        await expect(page.getByTestId('explore-soon')).toBeVisible()
-        await page.getByTestId('explore-soon').getByRole('link', { name: 'Terug naar Ontdek' }).last().click()
+        await expect(page.getByTestId('multiverse-page')).toBeVisible()
+        await page.getByTestId('multiverse-breadcrumb').click()
         await expect(page).toHaveURL(/\/explore$/)
     })
 
@@ -195,7 +195,7 @@ test.describe('with WebGL (only when the headless browser has it)', () => {
         await expect(panel.getByRole('heading', { name: 'Asgard' })).toBeFocused()
         await expect(panel.getByTestId('location-safe')).not.toBeEmpty()
         await expect(panel.getByTestId('location-extended')).toHaveCount(0)
-        await expect(panel.getByTestId('location-hidden')).toContainText('Meer info verborgen tot je')
+        await expect(panel.getByTestId('location-hidden')).toContainText('Meer info komt vrij na een titel in Fase 3')
         await panel.getByTestId('location-reveal').click()
         await expect(panel.getByTestId('location-extended')).toBeVisible()
         await page.keyboard.press('Escape')

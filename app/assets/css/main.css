@@ -31,6 +31,12 @@
     --color-queued: var(--lg-queued);
     --color-skipped: var(--lg-skipped);
     --color-danger: var(--lg-danger);
+    --color-stone-space: var(--lg-stone-space);
+    --color-stone-mind: var(--lg-stone-mind);
+    --color-stone-reality: var(--lg-stone-reality);
+    --color-stone-power: var(--lg-stone-power);
+    --color-stone-time: var(--lg-stone-time);
+    --color-stone-soul: var(--lg-stone-soul);
     --color-scrim-top: var(--lg-scrim-top);
     --color-scrim-clear: var(--lg-scrim-clear);
     --color-scrim-strong: var(--lg-scrim-strong);
@@ -170,6 +176,17 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+}
+
+/* The Snap (kStpo): half of the title rows fade out for a few seconds while
+   <html data-snap="active"> is set (components/easter-eggs/SnapEffect.vue).
+   The attribute is never set with "Minder beweging" on. */
+[data-testid="title-row"] {
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+:root[data-snap="active"] [data-testid="title-row"]:nth-child(even) {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
 }
 
 /* Badge earned (DXUky): the medal pops in once. Reduced motion (above)

@@ -101,6 +101,12 @@ export const SCOPED_FILES = [
     'app/components/timeline/Universe.vue',
     'app/components/timeline/ViewToggle.vue',
     'app/components/planet/LocationPanel.vue',
+    // Phase 11: hidden extras and the multiverse.
+    'app/components/easter-eggs',
+    'app/composables/useEasterEggs.ts',
+    'app/composables/useUniverses.ts',
+    'app/composables/useWatcherSpawn.ts',
+    'app/plugins/stan-lee.client.ts',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

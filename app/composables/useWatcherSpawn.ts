@@ -1,8 +1,8 @@
 // Spawn logic for The Watcher easter egg. He no longer appears on every
 // visit: 15% chance before discovery (with a pity guarantee on the 6th miss)
-// and 20% afterwards — he still watches, rarely. Dev override: ?watcher=1.
+// and 20% afterwards, so he still watches, rarely. Dev override: ?watcher=1.
+import { STORAGE_KEYS } from '~/utils/storage'
 
-const MISS_KEY = 'lorely:watcher-misses'
 
 const SPAWN_SPOTS: Record<'universe' | 'planet', [number, number, number][]> = {
     universe: [
@@ -25,16 +25,16 @@ const SPAWN_SPOTS: Record<'universe' | 'planet', [number, number, number][]> = {
 
 function readMisses(): number {
     if (typeof localStorage === 'undefined') return 0
-    return Number(localStorage.getItem(MISS_KEY) ?? '0') || 0
+    return Number(localStorage.getItem(STORAGE_KEYS.watcherMisses) ?? '0') || 0
 }
 
 function writeMisses(n: number) {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(MISS_KEY, String(n))
+    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEYS.watcherMisses, String(n))
 }
 
 export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
     const settings = useSettingsStore()
-    const { isDiscovered } = useEasterEggs()
+    const extras = useExtrasStore()
     const route = useRoute()
 
     const watcherPosition = ref<[number, number, number] | null>(null)
@@ -50,7 +50,7 @@ export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
         let spawn: boolean
         if (forced) {
             spawn = true
-        } else if (isDiscovered('the-watcher')) {
+        } else if (extras.has('the_watcher')) {
             spawn = Math.random() < 0.2
         } else {
             const misses = readMisses()

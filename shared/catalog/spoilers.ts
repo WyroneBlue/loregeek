@@ -1,3 +1,6 @@
+import { phaseNumber } from './phases'
+import type { PhaseLabel } from '../schemas/title'
+
 export interface RetconTitle {
     slug: string
     retcon_notes: string | null
@@ -39,6 +42,19 @@ export function locationTexts(location: SpoilerLocation, viewer: SpoilerViewer):
         safe: location.description_safe,
         extended: isLocationExtendedVisible(location, viewer) ? location.description : null,
     }
+}
+
+/**
+ * What the lock line may say about the title that unlocks a location: only its
+ * main phase ("Meer info komt vrij na een titel in Fase 3"), never its name.
+ * Null when there is no such title or it has no numbered phase.
+ */
+export function locationLockPhase(
+    location: Pick<SpoilerLocation, 'spoiler_after_slug'>,
+    phaseOf: (slug: string) => PhaseLabel | null | undefined,
+): number | null {
+    if (location.spoiler_after_slug === null) return null
+    return phaseNumber(phaseOf(location.spoiler_after_slug) ?? null)
 }
 
 export interface SpoilerReview {

@@ -7,8 +7,6 @@ import { Raycaster, Vector2, Vector3 } from 'three'
 import { useTres } from '@tresjs/core'
 import TheWatcherSprite from './TheWatcherSprite.vue'
 
-// The 3D-model variant (TheWatcher3D, watcherStyle setting) left with the old
-// view settings in phase 10; phase 11 decides whether to delete that file.
 const props = withDefaults(defineProps<{
     position: [number, number, number]
     scale?: number

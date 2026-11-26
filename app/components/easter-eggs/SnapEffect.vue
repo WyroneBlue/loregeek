@@ -1,56 +1,56 @@
 <template>
+    <!-- kStpo: the Snap. A card names the moment; unless "Minder beweging" is on,
+         half of the title rows fade out for 5 seconds (data-snap on <html>, see
+         main.css) and come back. With reduced motion only the message shows. -->
     <Teleport to="body">
-        <Transition name="snap">
-            <div v-if="snapTriggered" class="fixed inset-0 z-[9998] pointer-events-none">
-                <div class="absolute inset-0 snap-flash" />
-                <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="snap-text text-4xl sm:text-6xl font-display tracking-[0.3em] uppercase text-white/80">
-                        SNAP
-                    </div>
+        <div v-if="moment === 'snap'" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center px-6" data-testid="snap-moment">
+            <div role="status" class="flex w-full max-w-[21.375rem] flex-col items-center gap-3 rounded-sheet border border-accent bg-bg-raised p-6 text-center">
+                <div class="flex gap-2" aria-hidden="true">
+                    <Gem v-for="code in STONE_CODES" :key="code" :class="['size-5.5', STONE_STYLE[code].text]" />
                 </div>
-                <div class="absolute inset-0 snap-particles" />
+                <p class="type-display text-[2rem] leading-[0.95] text-fg">{{ $t('extras.snap.title') }}</p>
+                <p class="text-sm text-fg-2" data-testid="snap-text">{{ $t('extras.snap.body') }}</p>
+                <p v-if="reduced" class="text-xs text-fg-muted" data-testid="snap-reduced-note">{{ $t('extras.snap.reduced') }}</p>
             </div>
-        </Transition>
+        </div>
     </Teleport>
 </template>
 
 <script setup lang="ts">
-import { useEasterEggs } from '~/composables/useEasterEggs'
+import { Gem } from 'lucide-vue-next'
+import { STONE_CODES } from '#shared/catalog'
+import { STONE_STYLE } from '~/composables/useEasterEggs'
 
-const { snapTriggered, resetSnap } = useEasterEggs()
+/** How long the list stays thinned out, and how long the card stays. */
+const SNAP_MS = 5000
+const CARD_MS = 6000
 
-watch(snapTriggered, (v) => {
-    if (v) {
-        setTimeout(() => resetSnap(), 3000)
+const moment = useExtraMoment()
+const { reduced } = useReducedMotion()
+let cardTimer: ReturnType<typeof setTimeout> | undefined
+let snapTimer: ReturnType<typeof setTimeout> | undefined
+
+function clearSnap() {
+    if (snapTimer) clearTimeout(snapTimer)
+    snapTimer = undefined
+    delete document.documentElement.dataset.snap
+}
+
+watch(moment, (value) => {
+    if (value !== 'snap') return
+    clearSnap()
+    if (!reduced.value) {
+        document.documentElement.dataset.snap = 'active'
+        snapTimer = setTimeout(clearSnap, SNAP_MS)
     }
+    if (cardTimer) clearTimeout(cardTimer)
+    cardTimer = setTimeout(() => {
+        if (moment.value === 'snap') moment.value = null
+    }, CARD_MS)
+})
+
+onBeforeUnmount(() => {
+    if (cardTimer) clearTimeout(cardTimer)
+    clearSnap()
 })
 </script>
-
-<style scoped>
-.snap-flash {
-    animation: snapFlash 3s ease-out forwards;
-    background: radial-gradient(circle at center, rgba(237, 137, 54, 0.6), transparent 70%);
-}
-
-@keyframes snapFlash {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    30% { opacity: 0.8; background: radial-gradient(circle at center, rgba(237, 137, 54, 0.8), transparent 60%); }
-    100% { opacity: 0; }
-}
-
-.snap-text {
-    animation: snapTextAnim 3s ease-out forwards;
-}
-
-@keyframes snapTextAnim {
-    0% { opacity: 0; transform: scale(0.5); }
-    15% { opacity: 1; transform: scale(1.1); }
-    30% { opacity: 0.9; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.5); }
-}
-
-.snap-enter-active { transition: opacity 0.3s ease; }
-.snap-leave-active { transition: opacity 0.5s ease; }
-.snap-enter-from, .snap-leave-to { opacity: 0; }
-</style>

@@ -33,6 +33,9 @@
                 <p class="text-meta text-fg-muted">{{ $t('explore.earth.hint', { n: earthPlaces.length }) }}</p>
             </aside>
 
+            <!-- Hidden extra: the Time Stone ("Op aarde"). -->
+            <EasterEggsInfinityStone code="time_stone" class="absolute start-[45%] top-[22%] z-10" />
+
             <!-- Keyboard and screen-reader access to every place (the canvas is pointer-only). -->
             <nav class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:start-4 focus-within:top-20 focus-within:z-20 focus-within:max-h-[60dvh] focus-within:overflow-y-auto focus-within:rounded-card focus-within:bg-bg-raised focus-within:p-2 desktop:focus-within:start-90 desktop:focus-within:top-25" :aria-label="$t('explore.earth.title')">
                 <ul>

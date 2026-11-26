@@ -58,6 +58,13 @@
     --lg-surface-hover: #262E44;
     --lg-border-hover: #8A95B0;
     --lg-accent-ring-soft: #F5A62366;
+    /* Infinity Stones (hidden extras, frames kYhDT / xO0Xm); the only place these hues are defined. */
+    --lg-stone-space: #4F8CFF;
+    --lg-stone-mind: #F5D90A;
+    --lg-stone-reality: #FF5A5A;
+    --lg-stone-power: #A970FF;
+    --lg-stone-time: #34D399;
+    --lg-stone-soul: #FF8A3D;
     --lg-shadow-raised: 0 8px 24px #00000066;
 
     /* Typography */

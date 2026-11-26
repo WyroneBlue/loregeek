@@ -36,6 +36,14 @@ export const STORAGE_KEYS = {
     accountProgress: (userId: string) => `loregeek:progress:${userId}`,
     /** Per-account cache of earned badges (with dates), recaps read and extras found. */
     accountBadges: (userId: string) => `loregeek:badges:${userId}`,
+    /** Guest discoveries of hidden extras (stores/extras.ts); moved into the account on sign-in. */
+    extras: 'loregeek:extras',
+    /** Per-account cache of discoveries plus the ones not sent yet. */
+    accountExtras: (userId: string) => `loregeek:extras:${userId}`,
+    /** Pre-rebuild extras state; read once by the extras store, then removed. */
+    legacyEasterEggs: 'lorely:easter-eggs',
+    /** Consecutive scenes without The Watcher (pity counter, composables/useWatcherSpawn.ts). */
+    watcherMisses: 'loregeek:watcher-misses',
     migrated: 'loregeek:migrated',
     /** Onboarding step and whether it was finished (utils/onboarding.ts). */
     onboarding: 'loregeek:onboarding',

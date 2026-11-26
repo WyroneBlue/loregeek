@@ -3,7 +3,8 @@
          viewport behind the navigation; three.js loads lazily. -->
     <ThreeStage>
         <div class="fixed inset-0 z-0 bg-bg" data-testid="explore-worlds">
-            <div class="absolute inset-0" aria-hidden="true">
+            <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
+            <div class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true">
                 <WorldsCanvas
                     :worlds="worlds"
                     :labels="sceneLabels"
@@ -59,6 +60,10 @@
                 </div>
             </aside>
 
+            <!-- Hidden extras: the Reality Stone sits between the worlds, the Power Stone shows up around a planet. -->
+            <EasterEggsInfinityStone code="reality_stone" class="absolute start-[10%] top-[74%] z-10" />
+            <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" class="absolute start-[45%] top-[24%] z-10" />
+
             <!-- Keyboard and screen-reader access to every world (the canvas is pointer-only). -->
             <nav class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:start-4 focus-within:top-20 focus-within:z-20 focus-within:max-h-[60dvh] focus-within:overflow-y-auto focus-within:rounded-card focus-within:bg-bg-raised focus-within:p-2 desktop:focus-within:start-90 desktop:focus-within:top-25" :aria-label="$t('explore.worlds.title')">
                 <ul>
@@ -79,7 +84,6 @@
                 @close="selectedCode = null"
             />
 
-            <EasterEggsWatcherDiscovery :show="watcherDiscoveryVisible" />
         </div>
 
         <template #fallback>
@@ -167,22 +171,11 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
-// The Watcher easter egg (phase 11 reworks extras).
+// The Watcher hides in the background now and then.
 const { watcherPosition } = useWatcherSpawn('planet')
-const { discoverEasterEgg, isDiscovered } = useEasterEggs()
-const badgesStore = useBadgesStore()
-const watcherDiscoveryVisible = ref(false)
-let watcherTimeout: ReturnType<typeof setTimeout> | null = null
+const { discover } = useEasterEggs()
 
 function onWatcherFound() {
-    if (isDiscovered('the-watcher')) return
-    discoverEasterEgg('the-watcher')
-    watcherDiscoveryVisible.value = true
-    watcherTimeout = setTimeout(() => { watcherDiscoveryVisible.value = false }, 3500)
-    void badgesStore.recordEasterEgg('the_watcher')
+    void discover('the_watcher')
 }
-
-onUnmounted(() => {
-    if (watcherTimeout) clearTimeout(watcherTimeout)
-})
 </script>

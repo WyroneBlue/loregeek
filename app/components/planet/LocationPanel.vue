@@ -25,7 +25,7 @@
         <p v-if="extended" class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-extended">{{ extended }}</p>
         <div v-else-if="hiddenBy" class="flex items-center gap-2" data-testid="location-hidden">
             <EyeOff class="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
-            <p class="flex-1 text-meta text-fg-muted">{{ $t('location.hiddenMore', { title: hiddenBy }) }}</p>
+            <p class="flex-1 text-meta text-fg-muted" data-testid="location-hidden-text">{{ lockText }}</p>
             <button
                 type="button"
                 class="-my-2 inline-flex min-h-11 items-center text-meta font-semibold text-accent hover:text-accent-hover"
@@ -70,9 +70,8 @@
 
 <script setup lang="ts">
 import { EyeOff, X } from 'lucide-vue-next'
-import { locationTexts } from '#shared/catalog'
+import { locationLockPhase, locationTexts } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
-import { multiverseTitles } from '~/data/catalog'
 
 const props = withDefaults(defineProps<{
     location: Location
@@ -106,11 +105,12 @@ const watched = computed(() => {
 const texts = computed(() => locationTexts(props.location, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter }))
 const extended = computed(() => texts.value.extended ?? (revealed.value ? props.location.description : null))
 
-function titleName(slug: string): string {
-    return catalog.title(slug)?.title ?? multiverseTitles.find(title => title.slug === slug)?.title ?? slug
-}
-
-const hiddenBy = computed(() => (props.location.spoiler_after_slug ? titleName(props.location.spoiler_after_slug) : null))
+// The lock never names the title that unlocks the text, only its phase.
+const hiddenBy = computed(() => props.location.spoiler_after_slug)
+const lockPhase = computed(() => locationLockPhase(props.location, slug => catalog.title(slug)?.phase ?? null))
+const lockText = computed(() => (lockPhase.value === null
+    ? t('location.hiddenMoreOther')
+    : t('location.hiddenMore', { phase: lockPhase.value })))
 
 /** Earth-616 titles at this place, in story order (multiverse titles are not in the catalogue). */
 const titles = computed<McuTitle[]>(() =>

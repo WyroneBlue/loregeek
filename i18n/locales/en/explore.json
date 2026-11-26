@@ -29,10 +29,6 @@
             "body": "Easter eggs you find along the way",
             "meta": "{found} of {total}"
         },
-        "soon": {
-            "title": "Coming soon",
-            "body": "This page is still being built. Check back later."
-        },
         "scope": {
             "label": "Space or Earth",
             "space": "Space",
@@ -63,18 +59,14 @@
         "watched": "{n} watched",
         "meta": "{type} · {titles} · {watched}",
         "sceneLabel": "{titles} · {type}",
-        "hiddenMore": "More info hidden until you have watched {title}",
+        "hiddenMore": "More info unlocks after a title in Phase {phase}",
         "reveal": "Show anyway",
         "showAll": "Show all {n}",
         "showLess": "Show less",
         "close": "Close",
         "posters": "Titles at this place",
-        "noTitles": "No titles at this place"
-    },
-    "easterEggs": {
-        "watcherName": "The Watcher",
-        "watcherQuote": "I am The Watcher. I observe all that transpires here.",
-        "discovered": "Easter egg discovered"
+        "noTitles": "No titles at this place",
+        "hiddenMoreOther": "More info unlocks after a later title"
     },
     "three": {
         "loading": "Loading 3D",
@@ -110,5 +102,130 @@
             "reducedMotionShort": "With 'Reduce motion' the camera jumps and stars and nebulae stand still.",
             "close": "Close"
         }
+    },
+    "extras": {
+        "title": "Hidden extras",
+        "back": "Back to Explore",
+        "breadcrumb": "Explore",
+        "intro": "Small surprises you run into along the way. There is no hurry and nothing expires.",
+        "stonesHeading": "Infinity Stones",
+        "stonesCount": "{found} of {total}",
+        "foundOn": "Found {date}",
+        "unknownName": "?",
+        "othersHeading": "Also found",
+        "watcherFound": "Found in Worlds · badge + 200 XP",
+        "watcherHint": "He watches from the distance, somewhere in the 3D views",
+        "stanLeeFound": "Dropped by {n}× · he sometimes just shows up",
+        "stanLeeHint": "He sometimes just shows up",
+        "snapFound": "All six stones · found {date}",
+        "footnote": "Find all six stones and you get to snap once. Rather not? Turn hidden extras off in Settings.",
+        "settingsLink": "Settings",
+        "off": "Hidden extras are off. You can turn them back on in Settings.",
+        "foundStatus": "Found",
+        "notFoundStatus": "Not found yet",
+        "stones": {
+            "spotLabel": "A hidden stone",
+            "space_stone": {
+                "name": "Space Stone",
+                "short": "SPACE",
+                "hint": "Near Explore"
+            },
+            "mind_stone": {
+                "name": "Mind Stone",
+                "short": "MIND",
+                "hint": "Somewhere in the 3D timeline"
+            },
+            "reality_stone": {
+                "name": "Reality Stone",
+                "short": "REALITY",
+                "hint": "Between the worlds"
+            },
+            "power_stone": {
+                "name": "Power Stone",
+                "short": "POWER",
+                "hint": "Around a planet"
+            },
+            "time_stone": {
+                "name": "Time Stone",
+                "short": "TIME",
+                "hint": "On Earth"
+            },
+            "soul_stone": {
+                "name": "Soul Stone",
+                "short": "SOUL",
+                "hint": "Where you look least"
+            }
+        },
+        "moment": {
+            "stone": "You found the {stone} · {n} of {total}",
+            "stanLee": "Excelsior! Stan Lee dropped by."
+        },
+        "watcher": {
+            "title": "You have been seen",
+            "body": "Someone was watching all along. You found The Watcher.",
+            "xp": "+{xp} XP",
+            "guest": "Sign in to get The Watcher badge and {xp} XP.",
+            "continue": "Keep watching"
+        },
+        "snap": {
+            "title": "All six stones",
+            "body": "You snapped your fingers. Half of your list disappears for a moment… and comes back in 5 seconds. Your ticks are kept.",
+            "reduced": "With 'Reduce motion' on you only see this message."
+        }
+    },
+    "multiverse": {
+        "title": "Multiverse",
+        "intro": "Films outside the Sacred Timeline. They do not count toward your progress.",
+        "universesHeading": "Universes · {n}",
+        "films": "{n} film | {n} films",
+        "years": "{from}–{to}",
+        "universeMeta": "{films} · {years}",
+        "detailMeta": "{films} · {years} · does not count toward your progress",
+        "showAll": "Show all {n}",
+        "showLess": "Show less",
+        "titles": "Titles in this universe",
+        "open": "Open {name}",
+        "notFound": "This universe does not exist.",
+        "back": "Back to Multiverse",
+        "universe": {
+            "fox-verse": {
+                "name": "Fox X-Men",
+                "about": "The original X-Men films from 20th Century Fox, with Wolverine, Professor X and Magneto."
+            },
+            "sony-verse": {
+                "name": "Sony's Spider-Man",
+                "about": "Sony's own Spider-Man universe around Venom, Morbius and Kraven."
+            },
+            "raimi-verse": {
+                "name": "Spider-Man (Raimi)",
+                "about": "Sam Raimi's Spider-Man trilogy with Tobey Maguire."
+            },
+            "webb-verse": {
+                "name": "The Amazing Spider-Man",
+                "about": "Marc Webb's two Spider-Man films with Andrew Garfield."
+            },
+            "blade-verse": {
+                "name": "Blade",
+                "about": "The Blade trilogy with Wesley Snipes, Marvel's vampire hunter."
+            }
+        },
+        "branches": {
+            "heading": "Branches · {n}",
+            "intro": "Moments where the timeline splits. {unlocked} of {total} unlocked: they unlock after the title they happen in.",
+            "lockedPhase": "Unlocks after a title in Phase {phase}",
+            "lockedOther": "Unlocks after a title outside the main phases",
+            "restMobile": "And {n} more, in Phase {phases}",
+            "restDesktop": "+ {n} more, in Phase {phases}",
+            "restNoPhase": "And {n} more",
+            "restNoPhaseDesktop": "+ {n} more",
+            "from": "Starts in {title}",
+            "unlockedLabel": "Unlocked",
+            "lockedLabel": "Locked"
+        }
+    },
+    "easterEggs": {
+        "watcher": "The Watcher",
+        "stanLee": "Stan Lee",
+        "snap": "The Snap"
     }
 }

@@ -19,6 +19,8 @@
             <h2 :id="`legal-${doc}-${key}`" class="text-xl font-semibold text-fg">{{ $t(`legal.${doc}.sections.${key}.title`) }}</h2>
             <p class="text-base leading-relaxed text-fg-2">{{ $t(`legal.${doc}.sections.${key}.body`, { email: $t('legal.contactPlaceholder') }) }}</p>
         </section>
+        <!-- Hidden extra: the Soul Stone ("Waar je het minst kijkt"). -->
+        <EasterEggsInfinityStone code="soul_stone" class="ms-auto" />
     </article>
 </template>
 

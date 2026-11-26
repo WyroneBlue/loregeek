@@ -26,6 +26,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     const progress = useProgressStore()
     const profile = useProfileStore()
     const badges = useBadgesStore()
+    const extras = useExtrasStore()
     const notifications = useNotificationsStore()
     const friends = useFriendsStore()
     const toast = useToast()
@@ -57,19 +58,8 @@ export default defineNuxtPlugin((nuxtApp) => {
                 if (error) throw error
                 return (data ?? []).map(row => slugOf(row.titles)).filter((slug): slug is string => !!slug)
             },
-            async fetchEasterEggs() {
-                const { data, error } = await client.from('easter_egg_discoveries').select('code').eq('user_id', userId)
-                if (error) throw error
-                return (data ?? []).map(row => row.code)
-            },
             evaluate() {
                 return api<EvaluateResult>('/api/badges/evaluate', { method: 'POST', auth: 'required' })
-            },
-            async recordEasterEgg(code) {
-                const { error } = await client.from('easter_egg_discoveries')
-                    .upsert({ user_id: userId, code }, { onConflict: 'user_id,code', ignoreDuplicates: true })
-                if (error) throw error
-                request.value++
             },
         }
     }
@@ -217,4 +207,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     watch(() => progress.sentSeq, scheduleRewards)
     watch(request, scheduleRewards)
+    // A discovery reached the account (De Watcher badge): award it right away.
+    watch(() => extras.savedRevision, scheduleRewards)
 })

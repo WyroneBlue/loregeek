@@ -15,9 +15,12 @@
  *   account's active plan (watchPlan.attachAccount) and clears the guest copy;
  * - carries a guest "Direct instappen" anchor (settings.jumpInTarget) into
  *   profiles.here_title_id when the account has none yet (queued like
- *   progress, so it also lands after an offline sign-in).
+ *   progress, so it also lands after an offline sign-in);
+ * - merges guest discoveries of hidden extras into easter_egg_discoveries
+ *   (extras.attachAccount: earliest date, counts add up) and clears the guest copy.
  * A restored session (page reload) has no request, so the account values win.
  */
+import type { ExtrasRemote, useExtrasStore } from '~/stores/extras'
 import type { ProfileRemote, ProfileSnapshot, useProfileStore } from '~/stores/profile'
 import type { ProgressRemote, useProgressStore } from '~/stores/progress'
 import type { useSettingsStore } from '~/stores/settings'
@@ -29,12 +32,14 @@ export interface AccountStores {
     profile: ReturnType<typeof useProfileStore>
     progress: ReturnType<typeof useProgressStore>
     watchPlan?: ReturnType<typeof useWatchPlanStore>
+    extras?: ReturnType<typeof useExtrasStore>
 }
 
 export interface AccountRemotes {
     profile: ProfileRemote
     progress: ProgressRemote
     watchPlan?: WatchPlanRemote
+    extras?: ExtrasRemote
     /** Runs alongside the profile load and before progress sync (loads the slug <-> id map). */
     prepare?: () => Promise<void>
 }
@@ -121,6 +126,9 @@ export async function connectAccount(
     if (stores.watchPlan && remotes.watchPlan) {
         await stores.watchPlan.attachAccount(remotes.watchPlan, { mergeGuest: options.mergeGuest })
     }
+    if (stores.extras && remotes.extras) {
+        await stores.extras.attachAccount(remotes.extras, { mergeGuest: options.mergeGuest })
+    }
 
     return { profile: snapshot, mergedTitles, mergedMode, mergedSpoilerFilter, mergedHere }
 }
@@ -131,4 +139,5 @@ export function disconnectAccount(stores: AccountStores): void {
     stores.profile.clear()
     stores.progress.detachAccount()
     stores.watchPlan?.detachAccount()
+    stores.extras?.detachAccount()
 }
