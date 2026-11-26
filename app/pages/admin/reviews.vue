@@ -1,129 +1,156 @@
 <template>
-    <div>
-        <NuxtLayout name="admin">
-            <AdminAuthGuard>
-                <div class="flex items-center justify-between mb-6">
-                    <h1 class="text-2xl font-bold">Reviews</h1>
-                </div>
+    <!-- pbjJL: moderation tabs + review cards with Afwijzen / Goedkeuren.
+         Rejecting is reversible (Afgewezen tab), so it needs no confirmation. -->
+    <div class="flex flex-col gap-6" data-testid="admin-reviews">
+        <AdminPageHeader :title="$t('admin.reviews.title')" :subtitle="$t('admin.reviews.subtitle')" />
 
-                <div class="flex gap-2 mb-6">
-                    <button v-for="tab in tabs" :key="tab.value" @click="setTab(tab.value)"
-                        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-                        :class="activeTab === tab.value ? 'bg-red-600 text-white' : 'bg-gray-900 text-gray-400 hover:text-white border border-gray-800'">
-                        {{ tab.label }}
-                        <span v-if="counts[tab.value] !== undefined" class="ml-1 text-xs opacity-70">({{ counts[tab.value] }})</span>
-                    </button>
-                </div>
+        <div role="tablist" :aria-label="$t('admin.reviews.tabsLabel')" class="flex gap-1 overflow-x-auto border-b border-border">
+            <button
+                v-for="tab in tabs"
+                :key="tab.key"
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === tab.key"
+                :class="[
+                    '-mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 px-3.5 text-ui transition-colors duration-150',
+                    activeTab === tab.key ? 'border-accent font-semibold text-fg' : 'border-transparent text-fg-2 hover:text-fg',
+                ]"
+                :data-testid="`admin-reviews-tab-${tab.key}`"
+                @click="activeTab = tab.key"
+            >
+                {{ tab.count !== undefined ? $t('admin.reviews.tabWithCount', { label: $t(`admin.reviews.tabs.${tab.key}`), count: tab.count }) : $t(`admin.reviews.tabs.${tab.key}`) }}
+            </button>
+        </div>
 
-                <div v-if="loading" class="text-center py-12 text-gray-400">Laden...</div>
-
-                <div v-else-if="items.length === 0" class="text-center py-12 text-gray-500">
-                    Geen reviews gevonden.
-                </div>
-
-                <div v-else class="space-y-4">
-                    <div v-for="item in items" :key="item.id"
-                        class="p-5 rounded-xl bg-gray-900 border border-gray-800">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="font-semibold">{{ item.titles?.title || `Title #${item.title_id}` }}</h3>
-                                    <span class="text-sm text-gray-400">— {{ item.profiles?.username || item.user_id }}</span>
-                                    <span class="px-2 py-0.5 rounded text-xs" :class="statusClass(item.status)">
-                                        {{ item.status }}
-                                    </span>
-                                    <span v-if="item.report_count > 0" class="px-2 py-0.5 rounded text-xs bg-orange-900/50 text-orange-300">
-                                        {{ item.report_count }} report{{ item.report_count === 1 ? '' : 's' }}
-                                    </span>
-                                    <span class="text-xs text-gray-500">{{ item.locale }}</span>
-                                </div>
-                                <p class="text-sm text-gray-300 mt-2 whitespace-pre-line">{{ item.body }}</p>
-                                <p v-if="item.moderation?.reason" class="text-xs text-gray-500 mt-2">
-                                    Moderatie ({{ item.moderation.source }}): {{ item.moderation.reason }}
-                                </p>
-                                <p class="text-xs text-gray-600 mt-1">{{ new Date(item.created_at).toLocaleString() }}</p>
-                            </div>
-                            <div class="flex gap-2 ml-4 shrink-0">
-                                <button v-if="item.status !== 'approved'" @click="setStatus(item.id, 'approved')"
-                                    class="text-green-400 hover:text-green-300 text-sm">Approve</button>
-                                <button v-if="item.status !== 'rejected'" @click="setStatus(item.id, 'rejected')"
-                                    class="text-yellow-400 hover:text-yellow-300 text-sm">Reject</button>
-                                <button @click="deleteItem(item.id)"
-                                    class="text-red-400 hover:text-red-300 text-sm">Verwijder</button>
+        <AdminLoadState :loading="loading" :error="failed" :empty="visible.length === 0" :empty-text="$t('admin.reviews.empty')" @retry="load">
+            <ul class="flex flex-col gap-4">
+                <li
+                    v-for="review in visible"
+                    :key="review.id"
+                    class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 tablet:flex-row tablet:items-start"
+                    :data-testid="`admin-review-${review.id}`"
+                >
+                    <div class="flex min-w-0 flex-1 gap-3.5">
+                        <UiAvatar alt="" size="md" />
+                        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                            <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                <span class="text-base font-semibold text-fg">{{ reviewer(review) }}</span>
+                                <span class="text-meta text-fg-2">{{ $t('admin.reviews.about', { title: review.titles?.title ?? '' }) }}</span>
+                            </p>
+                            <p class="text-ui whitespace-pre-line text-fg">{{ review.body }}</p>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                                <span v-if="review.contains_spoilers" class="inline-flex items-center gap-1.5 text-meta text-accent" data-testid="admin-review-spoilers">
+                                    <EyeOff class="size-4" aria-hidden="true" />{{ $t('admin.reviews.containsSpoilers') }}
+                                </span>
+                                <span v-if="review.moderation?.source === 'ai' && review.moderation.reason" :class="['inline-flex items-center gap-1.5 text-meta', review.status === 'flagged' ? 'text-accent' : 'text-fg-2']">
+                                    <Flag class="size-4" aria-hidden="true" />{{ $t('admin.reviews.aiFlag', { reason: review.moderation.reason }) }}
+                                </span>
+                                <span v-else-if="review.moderation?.reason" class="inline-flex items-center gap-1.5 text-meta text-fg-2">
+                                    <Flag class="size-4" aria-hidden="true" />{{ $t('admin.reviews.ruleFlag', { reason: review.moderation.reason }) }}
+                                </span>
+                                <span v-if="review.report_count > 0" class="inline-flex items-center gap-1.5 text-meta text-danger">
+                                    <Flag class="size-4" aria-hidden="true" />{{ $t('admin.reviews.reported', { count: review.report_count }, review.report_count) }}
+                                </span>
                             </div>
                         </div>
                     </div>
-                </div>
-            </AdminAuthGuard>
-        </NuxtLayout>
+                    <div class="flex shrink-0 gap-3 tablet:ps-0 ps-14">
+                        <UiButton
+                            v-if="review.status !== 'rejected'"
+                            variant="secondary"
+                            size="sm"
+                            :loading="busyId === review.id && busyStatus === 'rejected'"
+                            :disabled="busyId === review.id"
+                            :data-testid="`admin-review-reject-${review.id}`"
+                            @click="setStatus(review, 'rejected')"
+                        >
+                            {{ $t('admin.reviews.reject') }}
+                        </UiButton>
+                        <UiButton
+                            v-if="review.status !== 'approved'"
+                            size="sm"
+                            :loading="busyId === review.id && busyStatus === 'approved'"
+                            :disabled="busyId === review.id"
+                            :data-testid="`admin-review-approve-${review.id}`"
+                            @click="setStatus(review, 'approved')"
+                        >
+                            {{ $t('admin.reviews.approve') }}
+                        </UiButton>
+                    </div>
+                </li>
+            </ul>
+        </AdminLoadState>
     </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: false })
+import { EyeOff, Flag } from 'lucide-vue-next'
+import type { AdminReviewRow, AdminWriteResponse } from '~/utils/adminTypes'
 
-interface AdminReview {
-    id: number
-    user_id: string
-    title_id: number
-    body: string
-    locale: string
-    status: string
-    moderation: { source?: string, reason?: string } | null
-    report_count: number
-    created_at: string
-    titles: { title: string } | null
-    profiles: { username: string | null } | null
-}
+definePageMeta({ layout: 'admin', middleware: 'admin' })
 
-const { adminFetch } = useAdmin()
-const items = ref<AdminReview[]>([])
-const loading = ref(false)
-const activeTab = ref<string>('flagged')
-const counts = reactive<Record<string, number>>({})
+type TabKey = 'toCheck' | 'reported' | 'approved' | 'rejected'
 
-const tabs = [
-    { value: 'flagged', label: 'Flagged' },
-    { value: 'pending', label: 'Pending' },
-    { value: 'all', label: 'All' },
-]
+const { t } = useI18n()
+const toast = useToast()
+const { request, loadOverview } = useAdmin()
+useHead({ title: () => t('admin.reviews.title') })
 
-function statusClass(status: string) {
-    const classes: Record<string, string> = {
-        approved: 'bg-green-900/50 text-green-300',
-        pending: 'bg-amber-900/50 text-amber-300',
-        flagged: 'bg-orange-900/50 text-orange-300',
-        rejected: 'bg-red-900/50 text-red-300',
-    }
-    return classes[status] || 'bg-gray-800 text-gray-300'
-}
+const reviews = ref<AdminReviewRow[]>([])
+const loading = ref(true)
+const failed = ref(false)
+const activeTab = ref<TabKey>('toCheck')
+const busyId = ref<number | null>(null)
+const busyStatus = ref<'approved' | 'rejected' | null>(null)
 
 async function load() {
     loading.value = true
+    failed.value = false
     try {
-        const query = activeTab.value === 'all' ? '' : `?status=${activeTab.value}`
-        items.value = await adminFetch(`/api/admin/reviews${query}`)
-        counts[activeTab.value] = items.value.length
-    } finally {
+        reviews.value = await request<AdminReviewRow[]>('/api/admin/reviews')
+    }
+    catch {
+        failed.value = true
+    }
+    finally {
         loading.value = false
     }
 }
-
-function setTab(tab: string) {
-    activeTab.value = tab
-    load()
-}
-
-async function setStatus(id: number, status: 'approved' | 'rejected') {
-    await adminFetch(`/api/admin/reviews/${id}`, { method: 'PUT', body: { status } })
-    await load()
-}
-
-async function deleteItem(id: number) {
-    if (!confirm('Weet je zeker dat je deze review wilt verwijderen?')) return
-    await adminFetch(`/api/admin/reviews/${id}`, { method: 'DELETE' })
-    await load()
-}
-
 onMounted(load)
+
+const FILTERS: Record<TabKey, (review: AdminReviewRow) => boolean> = {
+    toCheck: review => review.status === 'pending' || review.status === 'flagged',
+    reported: review => review.report_count > 0 && review.status !== 'rejected',
+    approved: review => review.status === 'approved',
+    rejected: review => review.status === 'rejected',
+}
+
+const tabs = computed(() => (['toCheck', 'reported', 'approved', 'rejected'] as const).map(key => ({
+    key,
+    count: key === 'toCheck' || key === 'reported' ? reviews.value.filter(FILTERS[key]).length : undefined,
+})))
+
+const visible = computed(() => reviews.value.filter(FILTERS[activeTab.value]))
+
+function reviewer(review: AdminReviewRow): string {
+    return review.profiles?.display_name ?? review.profiles?.username ?? t('common.anonymous')
+}
+
+async function setStatus(review: AdminReviewRow, status: 'approved' | 'rejected') {
+    busyId.value = review.id
+    busyStatus.value = status
+    try {
+        const result = await request<AdminWriteResponse<AdminReviewRow>>(`/api/admin/reviews/${review.id}`, { method: 'PUT', body: { status } })
+        review.status = result.data.status
+        toast.show({ tone: 'success', message: t(status === 'approved' ? 'admin.reviews.approved' : 'admin.reviews.rejected') })
+        loadOverview()
+    }
+    catch {
+        toast.show({ tone: 'danger', message: t('admin.common.saveError') })
+    }
+    finally {
+        busyId.value = null
+        busyStatus.value = null
+    }
+}
 </script>

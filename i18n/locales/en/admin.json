@@ -1,0 +1,423 @@
+{
+    "admin": {
+        "nav": {
+            "label": "Admin",
+            "home": "Loregeek admin, go to overview",
+            "badge": "Admin",
+            "overview": "Overview",
+            "titles": "Titles",
+            "reviews": "Reviews",
+            "quizzes": "Quiz questions",
+            "recaps": "Recaps",
+            "badges": "Badges",
+            "providers": "Ticket providers",
+            "settings": "App settings",
+            "countLabel": "{count} items",
+            "backToApp": "Back to the app"
+        },
+        "common": {
+            "actions": "Actions",
+            "loadError": "Couldn't load this.",
+            "retry": "Try again",
+            "saved": "Saved",
+            "savedWithWarnings": "Saved with {count} warning | Saved with {count} warnings",
+            "saveError": "Couldn't save. Try again."
+        },
+        "errors": {
+            "required": "Required",
+            "invalid": "Invalid value",
+            "number": "Enter a number",
+            "integer": "Enter a whole number",
+            "tooShort": "At least {limit} characters",
+            "tooLong": "At most {limit} characters",
+            "tooSmall": "At least {limit}",
+            "tooBig": "At most {limit}",
+            "tooFewItems": "At least {limit} items",
+            "tooManyItems": "At most {limit} items",
+            "httpsUrl": "Use an https:// link",
+            "date": "Use a valid date",
+            "format": "Invalid format",
+            "enum": "Pick one of the options",
+            "slug": "Lowercase letters, digits and dashes only (e.g. agent-carter)",
+            "code": "Lowercase letters, digits and underscores only (e.g. caps_shield)",
+            "iconKey": "Pick an icon key, not an emoji",
+            "country": "Two-letter uppercase country codes (e.g. NL, BE)",
+            "seriesPair": "Series key and season number go together",
+            "answerIndex": "Mark one of the options as the right answer",
+            "optionsUnique": "Every option must be different",
+            "nothingToUpdate": "Nothing changed",
+            "json": "Not valid JSON",
+            "server": "The server rejected this value"
+        },
+        "warnings": {
+            "phaseReleaseYearMismatch": "A {year} release usually falls in {expected} · exceptions are allowed",
+            "phaseReleaseYearOutside": "A {year} release doesn't fit {phase} · exceptions are allowed",
+            "sagaPhaseMismatch": "{phase} usually belongs to {expected} · exceptions are allowed",
+            "multiverseWithPhase": "Titles outside Earth-616 usually have no phase or saga",
+            "generic": "Check this field; you can still save"
+        },
+        "labels": {
+            "none": "None",
+            "phaseName": "Phase {n}",
+            "type": {
+                "movie": "Movie",
+                "series": "Series",
+                "special": "Special",
+                "short": "Short"
+            },
+            "canon": {
+                "core": "Main story",
+                "extended": "Extended",
+                "adjacent": "Adjacent",
+                "standalone": "Standalone"
+            },
+            "releaseStatus": {
+                "released": "Released",
+                "upcoming": "Upcoming",
+                "announced": "Announced"
+            },
+            "universe": {
+                "earth-616": "Earth-616 (MCU)",
+                "fox-verse": "Fox",
+                "sony-verse": "Sony",
+                "raimi-verse": "Raimi",
+                "webb-verse": "Webb",
+                "blade-verse": "Blade"
+            },
+            "difficulty": {
+                "easy": "Easy",
+                "medium": "Medium",
+                "hard": "Hard"
+            },
+            "spoilerLevel": {
+                "safe": "Safe",
+                "mild": "Mild",
+                "heavy": "Heavy"
+            },
+            "badgeCategory": {
+                "artifact": "Artifact",
+                "milestone": "Milestone"
+            }
+        },
+        "overview": {
+            "title": "Overview",
+            "subtitle": "What needs attention",
+            "reviewsTitle": "No reviews waiting for a check | {count} review waiting for a check | {count} reviews waiting for a check",
+            "reviewsMeta": "{ai} flagged by the AI check, {reported} reported by a user",
+            "reviewsAction": "View reviews",
+            "postersTitle": "Every title has a poster | {count} title without a poster | {count} titles without a poster",
+            "postersMeta": "{mcu} MCU titles + {other} from other universes · fetch via their TMDB id",
+            "titlesAction": "View titles",
+            "recapsTitle": "Every title has a recap | {count} title without a recap | {count} titles without a recap",
+            "recapsMeta": "{done} of {total} have one · needed for 'Previously on'",
+            "recapsAction": "View recaps",
+            "locationsTitle": "Every location has a spoiler-free text | {count} location without a spoiler-free text | {count} locations without a spoiler-free text",
+            "locationsMeta": "New field · filled in through the data files (no admin screen yet)",
+            "recentTitle": "Latest changes",
+            "recentEmpty": "No changes yet.",
+            "unknownAdmin": "admin",
+            "action": {
+                "create": "{entity} added",
+                "update": "{entity} changed",
+                "delete": "{entity} deleted"
+            }
+        },
+        "titles": {
+            "title": "Titles",
+            "subtitle": "{mcu} MCU titles + {other} in other universes",
+            "new": "New title",
+            "searchLabel": "Search titles",
+            "searchPlaceholder": "Search by title or slug",
+            "filters": {
+                "universe": "Universe",
+                "allUniverses": "All universes",
+                "noPoster": "No poster · {count}",
+                "phase": "Phase",
+                "allPhases": "Phase",
+                "type": "Type",
+                "allTypes": "Type"
+            },
+            "columns": {
+                "poster": "Poster",
+                "title": "Title",
+                "type": "Type",
+                "phase": "Phase",
+                "release": "Release",
+                "canon": "Canon",
+                "status": "Status"
+            },
+            "status": {
+                "complete": "Complete",
+                "phaseMismatch": "Phase mismatch",
+                "check": "Check",
+                "upcoming": "Upcoming",
+                "noPoster": "No poster"
+            },
+            "edit": "Edit {title}",
+            "empty": "No titles match these filters.",
+            "pagination": "Pages",
+            "range": "{from}–{to} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "titleEdit": {
+            "title": "Edit title",
+            "newTitle": "New title",
+            "tmdbMeta": "TMDB {id}",
+            "warningBanner": "{count} warning. Check the field; you can still save. | {count} warnings. Check the fields; you can still save.",
+            "errorBanner": "{count} field is invalid. Fix it to save. | {count} fields are invalid. Fix them to save.",
+            "fields": {
+                "title": "Title",
+                "type": "Type",
+                "releaseDate": "Release",
+                "runtime": "Runtime (min)",
+                "phase": "Phase",
+                "saga": "Saga",
+                "canon": "Canon",
+                "overview": "Summary (spoiler-free)",
+                "slug": "Slug",
+                "tmdbId": "TMDB id",
+                "releaseStatus": "Release status",
+                "universe": "Universe",
+                "chronologyIndex": "Timeline order",
+                "storyOrder": "Story order",
+                "storyYear": "Story year",
+                "seriesKey": "Series key",
+                "seasonNumber": "Season",
+                "relevance": "MCU relevance (1-10)",
+                "streamingPlatform": "Streaming service",
+                "streamingUrl": "Streaming link",
+                "posterUrl": "Poster URL",
+                "backdropUrl": "Backdrop URL",
+                "trailerUrl": "Trailer URL",
+                "retconNotes": "Retcon note"
+            },
+            "overviewHint": "Shown behind the spoiler filter. Mention nothing from later titles.",
+            "posterLabel": "Poster",
+            "posterAlt": "Poster of {title}",
+            "fetchTmdb": "Fetch from TMDB",
+            "fetched": "Fetched from TMDB",
+            "fetchError": "Couldn't fetch from TMDB",
+            "detailsLegend": "Details",
+            "delete": "Delete title",
+            "deleteTitle": "Delete {title}?",
+            "deleteBody": "The title disappears from the app, together with the progress, reviews and quiz questions attached to it. This can't be undone.",
+            "deleteConfirm": "Yes, delete",
+            "deleted": "{title} was deleted"
+        },
+        "reviews": {
+            "title": "Reviews",
+            "subtitle": "Checked first, visible after",
+            "tabsLabel": "Filter reviews",
+            "tabs": {
+                "toCheck": "To check",
+                "reported": "Reported",
+                "approved": "Approved",
+                "rejected": "Rejected"
+            },
+            "tabWithCount": "{label} · {count}",
+            "about": "on {title}",
+            "containsSpoilers": "Contains spoilers",
+            "aiFlag": "AI check unsure · {reason}",
+            "ruleFlag": "Automatic check · {reason}",
+            "reported": "Reported by {count} user | Reported by {count} users",
+            "reject": "Reject",
+            "approve": "Approve",
+            "approved": "Review approved",
+            "rejected": "Review rejected",
+            "empty": "No reviews in this list."
+        },
+        "quizzes": {
+            "title": "Quiz questions",
+            "subtitle": "{count} questions · tied to a title, so never a spoiler for anyone who hasn't seen it",
+            "new": "New question",
+            "newTitle": "New question",
+            "editTitle": "Edit question",
+            "edit": "Edit question",
+            "columns": {
+                "question": "Question",
+                "title": "Title",
+                "phase": "Phase",
+                "difficulty": "Difficulty"
+            },
+            "fields": {
+                "title": "Title",
+                "question": "Question",
+                "options": "Answers",
+                "difficulty": "Difficulty"
+            },
+            "chooseTitle": "Pick a title",
+            "markCorrect": "Answer {n} is correct",
+            "optionLabel": "Answer {n}",
+            "removeOption": "Remove answer {n}",
+            "addOption": "Add answer",
+            "optionsHint": "2 to 6 answers; pick the right one with the circle.",
+            "spoilerTitle": "Possible spoiler",
+            "spoilerTerm": "'{term}' first appears in {title}, after this title. You can save, but check it.",
+            "delete": "Delete question",
+            "deleteTitle": "Delete question?",
+            "deleteBody": "The question and the answers players gave disappear. This can't be undone.",
+            "deleteConfirm": "Yes, delete",
+            "deleted": "Question deleted",
+            "empty": "No quiz questions yet."
+        },
+        "recaps": {
+            "title": "Recaps",
+            "subtitle": "{done} of {total} titles have a recap · used by 'Previously on'",
+            "new": "New recap",
+            "listLabel": "Titles",
+            "status": {
+                "published": "Published",
+                "draft": "Draft",
+                "missing": "Missing"
+            },
+            "writeDraft": "Write a draft",
+            "editingDraft": "You're editing the draft. The published version stays visible until you publish.",
+            "fields": {
+                "prerequisites": "Needed before this title",
+                "summary": "Summary",
+                "keyEvents": "Key events",
+                "spoilerLevel": "Spoiler level"
+            },
+            "noPrerequisites": "None · {title} works without prior knowledge",
+            "addPrerequisite": "Add title",
+            "removePrerequisite": "Remove {title}",
+            "summaryHint": "Only what happens in this title itself. No references to later titles.",
+            "keyEventsHint": "One event per line.",
+            "draftInfo": "An AI draft always arrives as a 'Draft' and only becomes visible after your check and 'Publish'.",
+            "saveDraft": "Save as draft",
+            "publish": "Publish",
+            "published": "Recap published",
+            "draftSaved": "Draft saved",
+            "draftWritten": "Draft written. Check it and publish when it's right.",
+            "draftFallback": "No AI available; the draft starts from the current text.",
+            "draftError": "Couldn't write a draft"
+        },
+        "badges": {
+            "title": "Badges",
+            "subtitle": "{total} badges · {artifacts} artifacts, {milestones} milestones",
+            "new": "New badge",
+            "newTitle": "New badge",
+            "editTitle": "Edit badge",
+            "edit": "Edit {name}",
+            "columns": {
+                "icon": "Icon",
+                "name": "Name",
+                "code": "Code",
+                "category": "Kind",
+                "rule": "Rule"
+            },
+            "fields": {
+                "name": "Name",
+                "code": "Code",
+                "category": "Kind",
+                "icon": "Icon",
+                "sortOrder": "Order",
+                "xp": "XP",
+                "description": "Description",
+                "rule": "Rule (JSON)"
+            },
+            "ruleHint": "Types: watch_all, watch_count, watch_any, universe_count, recap_read_all, easter_egg.",
+            "ruleFieldError": "{path}: {message}",
+            "rules": {
+                "watchAll": "All {count} titles watched",
+                "watchCount": "{count} of {total} titles watched",
+                "watchAny": "First title watched | {count} titles watched",
+                "universeCount": "{count} universes outside Earth-616",
+                "recapReadAll": "All {count} recaps read",
+                "easterEgg": "Easter egg: {code}",
+                "invalid": "Invalid rule"
+            },
+            "delete": "Delete badge",
+            "deleteTitle": "Delete {name}?",
+            "deleteBody": "Users who earned this badge lose it. This can't be undone.",
+            "deleteConfirm": "Yes, delete",
+            "deleted": "Badge deleted",
+            "empty": "No badges yet."
+        },
+        "providers": {
+            "title": "Ticket providers",
+            "subtitle": "{count} providers in {countries} countries · shown on titles still in cinemas",
+            "new": "New provider",
+            "newTitle": "New provider",
+            "editTitle": "Edit provider",
+            "edit": "Edit {name}",
+            "columns": {
+                "name": "Name",
+                "countries": "Countries",
+                "website": "Website",
+                "active": "Active"
+            },
+            "activeLabel": "{name} active",
+            "activated": "{name} is on",
+            "deactivated": "{name} is off",
+            "fields": {
+                "name": "Name",
+                "code": "Code",
+                "baseUrl": "Website",
+                "logoUrl": "Logo URL",
+                "countries": "Countries"
+            },
+            "countriesHint": "Country codes, separated by commas (e.g. NL, BE).",
+            "delete": "Delete provider",
+            "deleteTitle": "Delete {name}?",
+            "deleteBody": "The provider disappears from every title. You can also switch it off instead. This can't be undone.",
+            "deleteConfirm": "Yes, delete",
+            "deleted": "Provider deleted",
+            "empty": "No ticket providers yet."
+        },
+        "settings": {
+            "title": "App settings",
+            "subtitle": "Changes apply to every user right away",
+            "features": "Features",
+            "featuresNote": "Turning a feature off asks for confirmation first; it applies to everyone right away.",
+            "flags": {
+                "quizzes_enabled": {
+                    "label": "Quiz",
+                    "offBody": "Users no longer see the quiz in Explore. Scores and earned XP are kept; you can turn it back on later."
+                },
+                "leaderboard_enabled": {
+                    "label": "Leaderboard",
+                    "offBody": "Users no longer see the leaderboard. XP is kept; you can turn it back on later."
+                },
+                "friends_enabled": {
+                    "label": "Friends",
+                    "offBody": "Users can no longer add or view friends. Existing friendships are kept."
+                },
+                "tickets_enabled": {
+                    "label": "Tickets",
+                    "offBody": "Titles in cinemas no longer show ticket links. You can turn it back on later."
+                },
+                "notifications_enabled": {
+                    "label": "Notifications",
+                    "offBody": "Users no longer get new notifications. Existing notifications are kept."
+                }
+            },
+            "flagOffTitle": "Turn off {label} for everyone?",
+            "flagOffBody": "This feature disappears for every user right away. You can turn it back on later.",
+            "flagOffConfirm": "Yes, turn off",
+            "flagOn": "{label} is on for everyone",
+            "flagOff": "{label} is off for everyone",
+            "modes": "Viewing modes",
+            "edit": "Edit",
+            "modeTitle": "Viewing mode {key}",
+            "modeLabel": "Name",
+            "modeDescription": "Description",
+            "spoilerguard": "SpoilerGuard",
+            "downloadLink": "Download link",
+            "downloadLinkMeta": "spoilerguard_download_url · empty = 'Not publicly available yet'",
+            "downloadLinkPlaceholder": "https://...",
+            "legacy": "Outdated",
+            "legacyReason": {
+                "theme": "Replaced by the design tokens in the app",
+                "badge_icons": "Badges now use icons, not emoji"
+            },
+            "canGo": "Can go",
+            "remove": "Remove",
+            "removeTitle": "Remove {key}?",
+            "removeBody": "The app no longer uses this setting. This can't be undone.",
+            "removeConfirm": "Yes, remove",
+            "removed": "Setting removed"
+        }
+    }
+}

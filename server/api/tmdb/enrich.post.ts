@@ -1,19 +1,25 @@
+import { adminEnrichSchema } from '../../../shared/schemas'
 import { adminWrite } from '../../utils/adminCrud'
+import { readZodBody } from '../../utils/validate'
 
 export default defineEventHandler(async (event) => {
     // Admin-only: a signed-in admin's bearer token (no shared service key over the wire).
     const admin = await requireAdmin(event)
     const supabase = adminClient()
+    // { title_id } refreshes that one title ("Ophalen van TMDB" on the edit page), poster or not.
+    const { title_id: titleId } = await readZodBody(event, adminEnrichSchema)
 
-    const { data: titles, error: fetchError } = await supabase
+    let query = supabase
         .from('titles')
         .select('id, tmdb_id, type, poster_url')
         .not('tmdb_id', 'is', null)
+    if (titleId !== undefined) query = query.eq('id', titleId)
+    const { data: titles, error: fetchError } = await query
 
     if (fetchError) throw createError({ statusCode: 500, message: fetchError.message })
     if (!titles || titles.length === 0) return { enriched: 0 }
 
-    const toEnrich = titles.filter(t => !t.poster_url && t.tmdb_id)
+    const toEnrich = titles.filter(t => t.tmdb_id && (titleId !== undefined || !t.poster_url))
     const ctx = { event, db: supabase, admin }
     let enriched = 0
     const failed: number[] = []

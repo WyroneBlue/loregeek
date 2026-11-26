@@ -88,6 +88,9 @@ const I18N_STRICT_FILES = [
     'app/components/legal/*.vue',
     'app/pages/plan/*.vue',
     'app/components/plan/*.vue',
+    'app/layouts/admin.vue',
+    'app/pages/admin/**/*.vue',
+    'app/components/admin/*.vue',
 ]
 
 export default withNuxt(
