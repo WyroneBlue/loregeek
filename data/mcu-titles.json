@@ -1,203 +1,5 @@
 [
   {
-    "tmdb_id": 36657,
-    "type": "movie",
-    "title": "X-Men",
-    "slug": "x-men-fox",
-    "release_date": "2000-07-14",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 104,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 3,
-    "retcon_notes": null,
-    "characters": [
-      "Logan / Wolverine",
-      "Charles Xavier / Professor X",
-      "Erik Lehnsherr / Magneto",
-      "Rogue",
-      "Jean Grey",
-      "Scott Summers / Cyclops",
-      "Storm"
-    ],
-    "teams": [
-      "X-Men",
-      "Brotherhood of Mutants"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/hRLgrr0jOsQHGKEe10b7CwdQGtt.jpg",
-    "backdrop_url": null,
-    "overview": "In een wereld waar mutanten — mensen geboren met buitengewone krachten — bestaan en gediscrimineerd worden, verenigen twee facties zich: Professor X's X-Men die vrede nastreven, en Magneto's Broederschap die de mensheid wil domineren.",
-    "trailer_url": "https://www.youtube.com/watch?v=gbLmku5QACQ",
-    "story_year": "2000",
-    "story_order": 9,
-    "chronology_index": 1
-  },
-  {
-    "tmdb_id": 557,
-    "type": "movie",
-    "title": "Spider-Man",
-    "slug": "spider-man-raimi",
-    "release_date": "2002-05-03",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Raimi Spider-Man Universe",
-    "runtime_minutes": 121,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 5,
-    "retcon_notes": "Tobey Maguire's Spider-Man verschijnt in MCU via Spider-Man: No Way Home",
-    "characters": [
-      "Peter Parker / Spider-Man",
-      "Norman Osborn / Green Goblin",
-      "Mary Jane Watson",
-      "Harry Osborn",
-      "May Parker"
-    ],
-    "teams": [],
-    "franchise": "Spider-Man (Raimi)",
-    "poster_url": "https://image.tmdb.org/t/p/w500/gh4cZbhZxyTbgxQPxD0dOudNPTn.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/sWvxBXNtCObisPjEHMHGbTMrSuL.jpg",
-    "overview": "Peter Parker is een verlegen tiener die wordt gebeten door een genetisch gemanipuleerde spin. Hij krijgt bovenmenselijke krachten en besluit deze te gebruiken om misdaad te bestrijden als Spider-Man. Maar wanneer de vader van zijn beste vriend verandert in de kwaadaardige Green Goblin, moet Peter alles op het spel zetten.",
-    "trailer_url": "https://www.youtube.com/watch?v=t06RUxPbp_c",
-    "story_year": "2002",
-    "story_order": 10,
-    "chronology_index": 2
-  },
-  {
-    "tmdb_id": 36658,
-    "type": "movie",
-    "title": "X2: X-Men United",
-    "slug": "x2-x-men-united-fox",
-    "release_date": "2003-05-02",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 134,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 3,
-    "retcon_notes": null,
-    "characters": [
-      "Logan / Wolverine",
-      "Charles Xavier / Professor X",
-      "Erik Lehnsherr / Magneto",
-      "Jean Grey",
-      "Storm",
-      "Nightcrawler",
-      "William Stryker"
-    ],
-    "teams": [
-      "X-Men"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/rtTZQzEwuVvXgNjLqhIoNGmlXjL.jpg",
-    "backdrop_url": null,
-    "overview": "De X-Men moeten samenwerken met hun aartsrivaal Magneto wanneer een militaristische anti-mutant-operatie onder leiding van kolonel William Stryker dreigt alle mutanten uit te roeien.",
-    "trailer_url": "https://www.youtube.com/watch?v=GcJGF4GKazI",
-    "story_year": "2003",
-    "story_order": 11,
-    "chronology_index": 3
-  },
-  {
-    "tmdb_id": 558,
-    "type": "movie",
-    "title": "Spider-Man 2",
-    "slug": "spider-man-2-raimi",
-    "release_date": "2004-06-30",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Raimi Spider-Man Universe",
-    "runtime_minutes": 127,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 5,
-    "retcon_notes": "Doc Ock verschijnt in MCU via Spider-Man: No Way Home",
-    "characters": [
-      "Peter Parker / Spider-Man",
-      "Otto Octavius / Doc Ock",
-      "Mary Jane Watson",
-      "Harry Osborn"
-    ],
-    "teams": [],
-    "franchise": "Spider-Man (Raimi)",
-    "poster_url": "https://image.tmdb.org/t/p/w500/olxpyq9kJAZ2NU1siLshhhXEPR2.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/jCmOcITT5kbMtNPDRayDBdkmch9.jpg",
-    "overview": "Peter Parker worstelt met zijn dubbelleven als Spider-Man. Zijn relaties, studie en werk lijden eronder. Wanneer de briljante wetenschapper Otto Octavius verandert in de gevaarlijke Doctor Octopus na een mislukt experiment, moet Spider-Man opnieuw in actie komen.",
-    "trailer_url": "https://www.youtube.com/watch?v=1s9Yln0YwGw",
-    "story_year": "2004",
-    "story_order": 13,
-    "chronology_index": 4
-  },
-  {
-    "tmdb_id": 36668,
-    "type": "movie",
-    "title": "X-Men: The Last Stand",
-    "slug": "x-men-the-last-stand-fox",
-    "release_date": "2006-05-26",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 104,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": "Gedeeltelijk geretconned door Days of Future Past",
-    "characters": [
-      "Logan / Wolverine",
-      "Charles Xavier / Professor X",
-      "Erik Lehnsherr / Magneto",
-      "Jean Grey / Phoenix",
-      "Storm",
-      "Beast"
-    ],
-    "teams": [
-      "X-Men",
-      "Brotherhood of Mutants"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qULSMCT1CEOv2ZIPS1U0cYdLlqH.jpg",
-    "backdrop_url": null,
-    "overview": "Wanneer een 'cure' voor mutaties wordt ontdekt, staan de X-Men voor een moreel dilemma. Ondertussen ontwaakt de duistere Phoenix-kracht in Jean Grey, met verwoestende gevolgen.",
-    "trailer_url": "https://www.youtube.com/watch?v=dliSn_F49qs",
-    "story_year": "2006",
-    "story_order": 14,
-    "chronology_index": 5
-  },
-  {
-    "tmdb_id": 559,
-    "type": "movie",
-    "title": "Spider-Man 3",
-    "slug": "spider-man-3-raimi",
-    "release_date": "2007-05-04",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Raimi Spider-Man Universe",
-    "runtime_minutes": 139,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 4,
-    "retcon_notes": "Sandman verschijnt in MCU via Spider-Man: No Way Home",
-    "characters": [
-      "Peter Parker / Spider-Man",
-      "Sandman / Flint Marko",
-      "Eddie Brock / Venom",
-      "Harry Osborn / New Goblin",
-      "Mary Jane Watson"
-    ],
-    "teams": [],
-    "franchise": "Spider-Man (Raimi)",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/5miizMga4k3cDPySv5b0hSfKbkw.jpg",
-    "overview": "Peter Parker staat op het hoogtepunt van zijn leven: hij is populair als Spider-Man en zijn relatie met Mary Jane bloeit. Maar wanneer een buitenaards symbioot zijn pak infecteert en zijn donkere kant versterkt, en nieuwe vijanden als Sandman en Venom opduiken, dreigt alles uiteen te vallen.",
-    "trailer_url": "https://www.youtube.com/watch?v=_IiPRyQGO7k",
-    "story_year": "2007",
-    "story_order": 15,
-    "chronology_index": 6
-  },
-  {
     "tmdb_id": 1726,
     "type": "movie",
     "title": "Iron Man",
@@ -244,6 +46,9 @@
     "canon_level": "core",
     "mcu_relevance_score": 5,
     "retcon_notes": "Edward Norton vervangen door Mark Ruffalo als Hulk vanaf The Avengers",
+    "retcon_mention_slugs": [
+      "the-avengers"
+    ],
     "characters": [
       "Bruce Banner / Hulk",
       "Betty Ross",
@@ -258,39 +63,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=dz6eBeW19Lg",
     "story_year": "2011",
     "story_order": 18
-  },
-  {
-    "tmdb_id": 2080,
-    "type": "movie",
-    "title": "X-Men Origins: Wolverine",
-    "slug": "x-men-origins-wolverine-fox",
-    "release_date": "2009-05-01",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 107,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": "Deadpool-portrayal volledig geretconned",
-    "characters": [
-      "Logan / Wolverine",
-      "Victor Creed / Sabretooth",
-      "Wade Wilson",
-      "William Stryker",
-      "Gambit"
-    ],
-    "teams": [
-      "Team X"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/yj8LbTju1MI1GaeCFEcFqLOUYJi.jpg",
-    "backdrop_url": null,
-    "overview": "Het verhaal van Logan's verleden onthult hoe hij van soldaat in de Burgeroorlog veranderde in het wapen Wolverine, met een adamantium-skelet en gewist geheugen.",
-    "trailer_url": "https://www.youtube.com/watch?v=A2o7e6xWVBU",
-    "story_year": "1845–1979",
-    "story_order": 1,
-    "chronology_index": 9
   },
   {
     "tmdb_id": 10138,
@@ -357,40 +129,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=uHBnrJowBZE",
     "story_year": "2011",
     "story_order": 19
-  },
-  {
-    "tmdb_id": 49538,
-    "type": "movie",
-    "title": "X-Men: First Class",
-    "slug": "x-men-first-class-fox",
-    "release_date": "2011-06-01",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 131,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 3,
-    "retcon_notes": null,
-    "characters": [
-      "Charles Xavier",
-      "Erik Lehnsherr",
-      "Raven / Mystique",
-      "Sebastian Shaw",
-      "Moira MacTaggert"
-    ],
-    "teams": [
-      "X-Men",
-      "Hellfire Club"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/vkPtvRGJVYUO7dSaNvKuBHOeEhh.jpg",
-    "backdrop_url": null,
-    "overview": "In 1962, tijdens de Cubacrisis, ontmoeten de jonge Charles Xavier en Erik Lehnsherr elkaar en richten de eerste X-Men op — voordat hun ideologische breuk hen tot vijanden maakt.",
-    "trailer_url": "https://www.youtube.com/watch?v=UrbHSUvlhMU",
-    "story_year": "1962",
-    "story_order": 4,
-    "chronology_index": 12
   },
   {
     "tmdb_id": 1771,
@@ -464,36 +202,6 @@
     "story_order": 20
   },
   {
-    "tmdb_id": 1930,
-    "type": "movie",
-    "title": "The Amazing Spider-Man",
-    "slug": "the-amazing-spider-man",
-    "release_date": "2012-07-03",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Amazing Spider-Man Universe",
-    "runtime_minutes": 136,
-    "streaming_platform": null,
-    "canon_level": "standalone",
-    "mcu_relevance_score": 4,
-    "retcon_notes": "Andrew Garfield's Spider-Man en Lizard verschijnen in MCU via Spider-Man: No Way Home",
-    "characters": [
-      "Peter Parker / Spider-Man",
-      "Gwen Stacy",
-      "Dr. Curt Connors / Lizard",
-      "Captain George Stacy"
-    ],
-    "teams": [],
-    "franchise": "Spider-Man (Webb)",
-    "poster_url": "https://image.tmdb.org/t/p/w500/fSbqPbqXa7ePo8bcnZYN9AHv6WA.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/jHZFDJrKoVjVljY6KfJAihUPFOi.jpg",
-    "overview": "Peter Parker vindt een mysterieuze koffer die toebehoorde aan zijn vader. De sporen leiden hem naar het laboratorium van Dr. Curt Connors, zijn vaders voormalige partner. Als Spider-Man moet Peter een ongemakkelijke keuze maken: het monster opsporen dat New York terroriseert, of het mysterie van zijn ouders ontrafelen.",
-    "trailer_url": "https://www.youtube.com/watch?v=-tnxzJ0SSOw",
-    "story_year": "2012",
-    "story_order": 21,
-    "chronology_index": 15
-  },
-  {
     "tmdb_id": 68721,
     "type": "movie",
     "title": "Iron Man 3",
@@ -524,37 +232,6 @@
     "story_order": 22
   },
   {
-    "tmdb_id": 76170,
-    "type": "movie",
-    "title": "The Wolverine",
-    "slug": "the-wolverine-fox",
-    "release_date": "2013-07-26",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 126,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": null,
-    "characters": [
-      "Logan / Wolverine",
-      "Mariko Yashida",
-      "Yukio",
-      "Viper",
-      "Silver Samurai"
-    ],
-    "teams": [],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/2W4ZvACrwrQs7nNorgzrGBPpnDV.jpg",
-    "backdrop_url": null,
-    "overview": "Logan reist naar Japan waar hij wordt geconfronteerd met zijn onsterfelijkheid, een verloren liefde en een samurai-erfgenaam. Voor het eerst wordt zijn healing factor bedreigd.",
-    "trailer_url": "https://www.youtube.com/watch?v=bQ4y5jfRL1U",
-    "story_year": "2013",
-    "story_order": 23,
-    "chronology_index": 17
-  },
-  {
     "tmdb_id": 1403,
     "type": "series",
     "title": "Agents of S.H.I.E.L.D.",
@@ -569,6 +246,7 @@
     "canon_level": "adjacent",
     "mcu_relevance_score": 4,
     "retcon_notes": "Begon als MCU-canon maar divergeerde door tijdreizen. Canon-status is onduidelijk.",
+    "retcon_mention_slugs": [],
     "characters": [
       "Phil Coulson",
       "Daisy Johnson / Quake",
@@ -658,70 +336,6 @@
     "story_order": 26
   },
   {
-    "tmdb_id": 102382,
-    "type": "movie",
-    "title": "The Amazing Spider-Man 2",
-    "slug": "the-amazing-spider-man-2",
-    "release_date": "2014-04-18",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Amazing Spider-Man Universe",
-    "runtime_minutes": 142,
-    "streaming_platform": null,
-    "canon_level": "standalone",
-    "mcu_relevance_score": 4,
-    "retcon_notes": "Electro verschijnt in MCU via Spider-Man: No Way Home",
-    "characters": [
-      "Peter Parker / Spider-Man",
-      "Gwen Stacy",
-      "Max Dillon / Electro",
-      "Harry Osborn / Green Goblin"
-    ],
-    "teams": [],
-    "franchise": "Spider-Man (Webb)",
-    "poster_url": "https://image.tmdb.org/t/p/w500/c3e9e18SSlvFd1cQaGmUhsselE.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/ky3jWNKZqlUbIrMWRTuhLPLuskV.jpg",
-    "overview": "Peter Parker geniet van zijn leven als Spider-Man, maar wordt geconfronteerd met een krachtige nieuwe vijand: Electro. Wanneer ook zijn oude vriend Harry Osborn terugkeert met duistere bedoelingen, moet Spider-Man zijn dierbaren beschermen tegen gevaren die groter zijn dan hij ooit heeft meegemaakt.",
-    "trailer_url": "https://www.youtube.com/watch?v=nbp3Ra3Yp74",
-    "story_year": "2014",
-    "story_order": 27,
-    "chronology_index": 21
-  },
-  {
-    "tmdb_id": 127585,
-    "type": "movie",
-    "title": "X-Men: Days of Future Past",
-    "slug": "x-men-days-of-future-past",
-    "release_date": "2014-05-23",
-    "release_status": "released",
-    "chronology_index": 22,
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 132,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 3,
-    "retcon_notes": "Fox-universum. Wordt relevant door Deadpool & Wolverine multiverse-connectie.",
-    "characters": [
-      "Wolverine / Logan",
-      "Charles Xavier / Professor X",
-      "Erik Lehnsherr / Magneto",
-      "Mystique",
-      "Hank McCoy / Beast",
-      "Bolivar Trask"
-    ],
-    "teams": [
-      "X-Men"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/tYfijzolzgoMOtegh1Y7j2Enorg.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/3czpqXzFy5UcNuD1AubecRLWkwD.jpg",
-    "overview": "De film speelt zich af in een alternatieve toekomst waarin Magneto’s Brotherhood een belangrijke senator vermoordt. Als gevolg daarvan wordt de jacht op mutanten geopend en is het aan de X-Men uit het verleden en de X-Men uit de toekomst om samen te werken.",
-    "trailer_url": "https://www.youtube.com/watch?v=gsjtg7m1MMM",
-    "story_year": "1973/2023",
-    "story_order": 5
-  },
-  {
     "tmdb_id": 118340,
     "type": "movie",
     "title": "Guardians of the Galaxy",
@@ -764,13 +378,16 @@
     "release_date": "2015-01-06",
     "release_status": "released",
     "chronology_index": 24,
-    "phase": "Pre-Phase 1",
-    "saga": "ABC Saga",
+    "phase": "Phase 2",
+    "saga": "Infinity Saga",
     "runtime_minutes": 540,
     "streaming_platform": "Disney+",
     "canon_level": "extended",
     "mcu_relevance_score": 5,
     "retcon_notes": "Peggy Carter's verhaal na WWII. Sluit aan op Captain America: The First Avenger.",
+    "retcon_mention_slugs": [
+      "captain-america-the-first-avenger"
+    ],
     "characters": [
       "Peggy Carter",
       "Edwin Jarvis",
@@ -804,6 +421,9 @@
     "canon_level": "adjacent",
     "mcu_relevance_score": 7,
     "retcon_notes": "Oorspronkelijk los van MCU, nu retroactief canon verklaard via Daredevil: Born Again",
+    "retcon_mention_slugs": [
+      "daredevil-born-again"
+    ],
     "characters": [
       "Matt Murdock / Daredevil",
       "Kingpin / Wilson Fisk",
@@ -905,6 +525,7 @@
     "canon_level": "adjacent",
     "mcu_relevance_score": 4,
     "retcon_notes": "Netflix-serie, canon-status onduidelijk maar characters verschijnen in MCU",
+    "retcon_mention_slugs": [],
     "characters": [
       "Jessica Jones",
       "Kilgrave / Purple Man",
@@ -920,40 +541,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=nWHUjuJ8zxE",
     "story_year": "2015-2019",
     "story_order": 33
-  },
-  {
-    "tmdb_id": 293660,
-    "type": "movie",
-    "title": "Deadpool",
-    "slug": "deadpool",
-    "release_date": "2016-02-12",
-    "release_status": "released",
-    "chronology_index": 29,
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 108,
-    "streaming_platform": "Disney+",
-    "canon_level": "adjacent",
-    "mcu_relevance_score": 6,
-    "retcon_notes": "Oorspronkelijk Fox-universum, nu MCU-adjacent door Deadpool & Wolverine",
-    "characters": [
-      "Wade Wilson / Deadpool",
-      "Vanessa",
-      "Colossus",
-      "Negasonic Teenage Warhead",
-      "Ajax / Francis",
-      "Weasel"
-    ],
-    "teams": [
-      "X-Men"
-    ],
-    "franchise": "Deadpool",
-    "poster_url": "https://image.tmdb.org/t/p/w500/jnaahY4s4ThMpCzBE6u0ZXAN8Xy.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/en971MEXui9diirXlogOrPKmsEn.jpg",
-    "overview": "Wade Wilson is een speciale agent van de overheid die, nadat hij onderworpen is aan een behandeling die hem bovenmenselijke genezende krachten heeft gegeven, een alter-ego in de vorm van 'Deadpool' aanneemt.",
-    "trailer_url": "https://www.youtube.com/watch?v=9vN6DHB6bJc",
-    "story_year": "2016",
-    "story_order": 40
   },
   {
     "tmdb_id": 271110,
@@ -993,41 +580,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=dKrVegVI0Us",
     "story_year": "2016",
     "story_order": 34
-  },
-  {
-    "tmdb_id": 246655,
-    "type": "movie",
-    "title": "X-Men: Apocalypse",
-    "slug": "x-men-apocalypse-fox",
-    "release_date": "2016-05-27",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 144,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": null,
-    "characters": [
-      "Charles Xavier",
-      "Erik Lehnsherr / Magneto",
-      "Raven / Mystique",
-      "En Sabah Nur / Apocalypse",
-      "Jean Grey",
-      "Scott Summers"
-    ],
-    "teams": [
-      "X-Men",
-      "Four Horsemen"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/2ex2beA4TFaZOOIJBiJpHxiIqiM.jpg",
-    "backdrop_url": null,
-    "overview": "De eerste en machtigste mutant ooit, Apocalypse, ontwaakt na millennia en wil de beschaving vernietigen om een nieuwe wereldorde te creëren. De X-Men moeten hem stoppen.",
-    "trailer_url": "https://www.youtube.com/watch?v=COvnHv42T-A",
-    "story_year": "1983",
-    "story_order": 6,
-    "chronology_index": 31
   },
   {
     "tmdb_id": 62126,
@@ -1092,38 +644,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=HSzx-zryEgM",
     "story_year": "2016-2017",
     "story_order": 38
-  },
-  {
-    "tmdb_id": 263115,
-    "type": "movie",
-    "title": "Logan",
-    "slug": "logan",
-    "release_date": "2017-03-03",
-    "release_status": "released",
-    "chronology_index": 34,
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 137,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 4,
-    "retcon_notes": "Wolverine's verhaal in Fox-universum. Relevant context voor Deadpool & Wolverine.",
-    "characters": [
-      "Wolverine / Logan",
-      "Charles Xavier / Professor X",
-      "X-23 / Laura",
-      "Donald Pierce"
-    ],
-    "teams": [
-      "X-Men"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/4DZxWNSAyksN6N3JkvpJ53Yq6zU.jpg",
-    "overview": "In 2029 is de mutant bevolking aanzienlijk geslonken en de X-Men zijn ontbonden. Logan zijn vermogen om zichzelf te genezen is slinkende en hij ontfermt zich nu samen met de mutant Caliban  over de zieke Professor X in een schuilplaats op de grens met Mexico.",
-    "trailer_url": "https://www.youtube.com/watch?v=XaE_9pfybL4",
-    "story_year": "2029",
-    "story_order": 78
   },
   {
     "tmdb_id": 62127,
@@ -1405,42 +925,6 @@
     "story_order": 46
   },
   {
-    "tmdb_id": 383498,
-    "type": "movie",
-    "title": "Deadpool 2",
-    "slug": "deadpool-2",
-    "release_date": "2018-05-18",
-    "release_status": "released",
-    "chronology_index": 43,
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 119,
-    "streaming_platform": "Disney+",
-    "canon_level": "adjacent",
-    "mcu_relevance_score": 6,
-    "retcon_notes": "Zie Deadpool. Cable en andere characters relevant voor MCU via multiverse.",
-    "characters": [
-      "Wade Wilson / Deadpool",
-      "Cable",
-      "Domino",
-      "Colossus",
-      "Negasonic Teenage Warhead",
-      "Russell / Firefist",
-      "Vanessa"
-    ],
-    "teams": [
-      "X-Force",
-      "X-Men"
-    ],
-    "franchise": "Deadpool",
-    "poster_url": "https://image.tmdb.org/t/p/w500/to0spRl1CMDvyUbOnbb4fTk3VAd.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
-    "overview": "Wade Wilson werkt al twee jaar als de gemaskerde held Deadpool. Op een dag verliest hij echter alles waar hij van houdt. Hij geeft zichzelf hiervan de schuld. Alles wat hij overhoudt aan de tijd met zijn geliefde Vanessa, is een Skee-Ball-munt.",
-    "trailer_url": "https://www.youtube.com/watch?v=20bpjtCbCz0",
-    "story_year": "2018",
-    "story_order": 49
-  },
-  {
     "tmdb_id": 363088,
     "type": "movie",
     "title": "Ant-Man and the Wasp",
@@ -1470,34 +954,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=UUkn-enk2RU",
     "story_year": "2018",
     "story_order": 45
-  },
-  {
-    "tmdb_id": 335983,
-    "type": "movie",
-    "title": "Venom",
-    "slug": "venom",
-    "release_date": "2018-10-05",
-    "release_status": "released",
-    "chronology_index": 45,
-    "phase": null,
-    "saga": "Sony Spider-Man Universe",
-    "runtime_minutes": 112,
-    "streaming_platform": "Netflix",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": "Sony-universum. Post-credits in Let There Be Carnage en No Way Home suggereren multiverse-connectie.",
-    "characters": [
-      "Eddie Brock / Venom",
-      "Carlton Drake / Riot"
-    ],
-    "teams": [],
-    "franchise": "Venom",
-    "poster_url": "https://image.tmdb.org/t/p/w500/6H7WSV1ecBWauj0XqWYl8BiGQ2L.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/hNsYUryiwxcdeTMkaBcPF3iEg0p.jpg",
-    "overview": "Het verhaal volgt de fotojournalist Eddie Brock, die verbonden raakt met een symbiont, ofwel een buitenaardse levensvorm. Samen staan ze beter bekend onder de naam 'Venom'. Al snel groeit Eddie onder deze naam uit tot een antiheld die de onschuldigen probeert te beschermen.",
-    "trailer_url": "https://www.youtube.com/watch?v=xLCn88bfW1o",
-    "story_year": "2018",
-    "story_order": 48
   },
   {
     "tmdb_id": 299537,
@@ -1573,39 +1029,6 @@
     "story_order": 47
   },
   {
-    "tmdb_id": 320288,
-    "type": "movie",
-    "title": "Dark Phoenix",
-    "slug": "dark-phoenix-fox",
-    "release_date": "2019-06-07",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 114,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 1,
-    "retcon_notes": null,
-    "characters": [
-      "Jean Grey / Phoenix",
-      "Charles Xavier",
-      "Erik Lehnsherr / Magneto",
-      "Raven / Mystique",
-      "Vuk"
-    ],
-    "teams": [
-      "X-Men"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/cCTJPelKGLhALq3r51A9uMonxKj.jpg",
-    "backdrop_url": null,
-    "overview": "Tijdens een reddingsmissie in de ruimte wordt Jean Grey getroffen door een kosmische kracht die haar oneindig machtig maar ook dodelijk instabiel maakt — de Phoenix is ontwaakt.",
-    "trailer_url": "https://www.youtube.com/watch?v=1-q8C_c-nlE",
-    "story_year": "1992",
-    "story_order": 7,
-    "chronology_index": 48
-  },
-  {
     "tmdb_id": 429617,
     "type": "movie",
     "title": "Spider-Man: Far From Home",
@@ -1636,39 +1059,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=LFoz8ZJWmPs",
     "story_year": "2024",
     "story_order": 56
-  },
-  {
-    "tmdb_id": 340102,
-    "type": "movie",
-    "title": "The New Mutants",
-    "slug": "the-new-mutants-fox",
-    "release_date": "2020-08-28",
-    "release_status": "released",
-    "phase": null,
-    "saga": "Fox X-Men Universe",
-    "runtime_minutes": 94,
-    "streaming_platform": "Disney+",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 1,
-    "retcon_notes": null,
-    "characters": [
-      "Danielle Moonstar",
-      "Rahne Sinclair / Wolfsbane",
-      "Sam Guthrie / Cannonball",
-      "Roberto da Costa / Sunspot",
-      "Illyana Rasputin / Magik"
-    ],
-    "teams": [
-      "New Mutants"
-    ],
-    "franchise": "X-Men",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xZNw9xxtwbEf25NYoz52KdbXHPM.jpg",
-    "backdrop_url": null,
-    "overview": "Vijf jonge mutanten ontdekken hun krachten terwijl ze gevangen zitten in een geheim instituut. Terwijl ze hun verleden onder ogen zien, moeten ze ontsnappen aan de duistere kracht die het gebouw controleert.",
-    "trailer_url": "https://www.youtube.com/watch?v=Wy_tsp7V6cU",
-    "story_year": "2020",
-    "story_order": 50,
-    "chronology_index": 50
   },
   {
     "tmdb_id": 85271,
@@ -1741,6 +1131,8 @@
     "type": "series",
     "title": "Loki",
     "slug": "loki",
+    "series_key": "loki",
+    "season_number": 1,
     "release_date": "2021-06-09",
     "release_status": "released",
     "chronology_index": 53,
@@ -1818,6 +1210,7 @@
     "canon_level": "extended",
     "mcu_relevance_score": 5,
     "retcon_notes": "Animatieserie; sommige elementen werden canon via multiverse-connecties",
+    "retcon_mention_slugs": [],
     "characters": [
       "The Watcher",
       "Captain Carter",
@@ -1867,35 +1260,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=8YjFbMbfXaQ",
     "story_year": "2024",
     "story_order": 57
-  },
-  {
-    "tmdb_id": 580489,
-    "type": "movie",
-    "title": "Venom: Let There Be Carnage",
-    "slug": "venom-let-there-be-carnage",
-    "release_date": "2021-10-01",
-    "release_status": "released",
-    "chronology_index": 57,
-    "phase": null,
-    "saga": "Sony Spider-Man Universe",
-    "runtime_minutes": 97,
-    "streaming_platform": "Netflix",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 3,
-    "retcon_notes": "Post-credits scene toont Venom die kort in MCU-universum terechtkomt",
-    "characters": [
-      "Eddie Brock / Venom",
-      "Cletus Kasady / Carnage",
-      "Shriek"
-    ],
-    "teams": [],
-    "franchise": "Venom",
-    "poster_url": "https://image.tmdb.org/t/p/w500/llKbKViMrfXsHGOB2GBAmYxtE5L.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/eENEf62tMXbhyVvdcXlnQz2wcuT.jpg",
-    "overview": "Eddie Brock probeert zijn dagelijkse leven en carrière als journalist weer op te pakken. De symbiont daarentegen wil alleen maar de rol van dodelijke beschermer spelen; bad guys in elkaar slaan en zijn bodemloze honger stillen. Daarnaast heeft een sadistische moordenaar, Carnage genaamd, het op Eddie gemunt en lijkt een confrontatie onvermijdelijk.",
-    "trailer_url": "https://www.youtube.com/watch?v=GVwq2HlKYpE",
-    "story_year": "2021",
-    "story_order": 51
   },
   {
     "tmdb_id": 524434,
@@ -1981,6 +1345,7 @@
     "canon_level": "core",
     "mcu_relevance_score": 10,
     "retcon_notes": "Brengt Tobey Maguire en Andrew Garfield Spider-Man universa in MCU-canon via multiverse",
+    "retcon_mention_slugs": [],
     "characters": [
       "Peter Parker / Spider-Man",
       "Stephen Strange / Doctor Strange",
@@ -2031,34 +1396,6 @@
     "story_order": 63
   },
   {
-    "tmdb_id": 526896,
-    "type": "movie",
-    "title": "Morbius",
-    "slug": "morbius",
-    "release_date": "2022-04-01",
-    "release_status": "released",
-    "chronology_index": 62,
-    "phase": null,
-    "saga": "Sony Spider-Man Universe",
-    "runtime_minutes": 104,
-    "streaming_platform": "Netflix",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 1,
-    "retcon_notes": null,
-    "characters": [
-      "Michael Morbius",
-      "Milo / Lucian"
-    ],
-    "teams": [],
-    "franchise": "Morbius",
-    "poster_url": "https://image.tmdb.org/t/p/w500/rfMwV6rCQ2RMKnk6xsSyDgFnqYl.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/jzWT0zd8U77fqWg5WgUfYaMzSFz.jpg",
-    "overview": "In plaats van zichzelf te redden van een zeldzame bloedziekte, verandert biochemicus Michael Morbius zichzelf in een soort van vampier, met de bijbehorende dorst naar bloed. Morbius walgt van zijn eigen bloedlust, en daarom gaat hij op zoek naar criminelen waarvan hij vindt dat ze onwaardig leven. In de wereld van Spider-Man.",
-    "trailer_url": "https://www.youtube.com/watch?v=wG2TjtueeSU",
-    "story_year": "2022",
-    "story_order": 52
-  },
-  {
     "tmdb_id": 453395,
     "type": "movie",
     "title": "Doctor Strange in the Multiverse of Madness",
@@ -2107,6 +1444,7 @@
     "canon_level": "core",
     "mcu_relevance_score": 6,
     "retcon_notes": "Kamala Khan's krachten oorsprong verschilt van comics (mutant-reveal in post-credits)",
+    "retcon_mention_slugs": [],
     "characters": [
       "Kamala Khan / Ms. Marvel",
       "Bruno Carrelli",
@@ -2334,6 +1672,8 @@
     "type": "series",
     "title": "Loki Season 2",
     "slug": "loki-season-2",
+    "series_key": "loki",
+    "season_number": 2,
     "release_date": "2023-10-06",
     "release_status": "released",
     "chronology_index": 71,
@@ -2411,6 +1751,7 @@
     "canon_level": "extended",
     "mcu_relevance_score": 4,
     "retcon_notes": "Eerste Marvel Spotlight serie; losser verbonden met MCU-hoofdlijn",
+    "retcon_mention_slugs": [],
     "characters": [
       "Echo / Maya Lopez",
       "Kingpin / Wilson Fisk"
@@ -2423,37 +1764,6 @@
     "trailer_url": "https://www.youtube.com/watch?v=g0f1o-KGWPM",
     "story_year": "2025",
     "story_order": 71
-  },
-  {
-    "tmdb_id": 634492,
-    "type": "movie",
-    "title": "Madame Web",
-    "slug": "madame-web",
-    "release_date": "2024-02-14",
-    "release_status": "released",
-    "chronology_index": 74,
-    "phase": null,
-    "saga": "Sony Spider-Man Universe",
-    "runtime_minutes": 116,
-    "streaming_platform": "Netflix",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 1,
-    "retcon_notes": null,
-    "characters": [
-      "Cassandra Webb / Madame Web",
-      "Julia Cornwall",
-      "Mattie Franklin",
-      "Anya Corazon",
-      "Ezekiel Sims"
-    ],
-    "teams": [],
-    "franchise": "Madame Web",
-    "poster_url": "https://image.tmdb.org/t/p/w500/1FC91fGkpPwltrqSzvOwC3YLLng.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/pwGmXVKUgKN13psUjlhC9zBcq1o.jpg",
-    "overview": "Cassandra Webb is een paramedicus uit New York die tekenen van helderziendheid begint te vertonen. Gedwongen om openbaringen over haar verleden aan te vechten, moet ze drie jonge vrouwen beschermen tegen een dodelijke tegenstander die hen wil vernietigen.",
-    "trailer_url": "https://www.youtube.com/watch?v=s_76M4c4LTo",
-    "story_year": "2003",
-    "story_order": 12
   },
   {
     "tmdb_id": 533535,
@@ -2470,6 +1780,7 @@
     "canon_level": "core",
     "mcu_relevance_score": 9,
     "retcon_notes": "Brengt Fox X-Men universum officieel in MCU-canon via multiverse. Deadpool en Wolverine nu MCU-characters.",
+    "retcon_mention_slugs": [],
     "characters": [
       "Wade Wilson / Deadpool",
       "Logan / Wolverine",
@@ -2526,34 +1837,6 @@
     "story_order": 54
   },
   {
-    "tmdb_id": 912649,
-    "type": "movie",
-    "title": "Venom: The Last Dance",
-    "slug": "venom-the-last-dance",
-    "release_date": "2024-10-25",
-    "release_status": "released",
-    "chronology_index": 77,
-    "phase": null,
-    "saga": "Sony Spider-Man Universe",
-    "runtime_minutes": 109,
-    "streaming_platform": "Netflix",
-    "canon_level": "standalone",
-    "mcu_relevance_score": 2,
-    "retcon_notes": null,
-    "characters": [
-      "Eddie Brock / Venom",
-      "Knull"
-    ],
-    "teams": [],
-    "franchise": "Venom",
-    "poster_url": "https://image.tmdb.org/t/p/w500/swi9bJvi1aoyMpW7PpURR9JgOrF.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg",
-    "overview": "Eddie en Venom worden gezochte vluchtelingen. Opgejaagd door hun beide werelden en met het net dat zich sluit, wordt het duo gedwongen tot een verwoestende beslissing die het lot van hun partnerschap en zelfs hun leven zal bepalen.",
-    "trailer_url": "https://www.youtube.com/watch?v=FKBN1qAzW3s",
-    "story_year": "2024",
-    "story_order": 62
-  },
-  {
     "tmdb_id": 138503,
     "type": "series",
     "title": "Your Friendly Neighborhood Spider-Man",
@@ -2567,6 +1850,7 @@
     "canon_level": "core",
     "mcu_relevance_score": 5,
     "retcon_notes": "Geanimeerde serie in een alternatieve MCU-tijdlijn waar Norman Osborn Peter Parkers mentor wordt in plaats van Tony Stark",
+    "retcon_mention_slugs": [],
     "characters": [
       "Peter Parker / Spider-Man",
       "Norman Osborn",
@@ -2620,6 +1904,8 @@
     "type": "series",
     "title": "Daredevil: Born Again",
     "slug": "daredevil-born-again",
+    "series_key": "daredevil-born-again",
+    "season_number": 1,
     "release_date": "2025-03-04",
     "release_status": "released",
     "chronology_index": 80,
@@ -2630,6 +1916,9 @@
     "canon_level": "core",
     "mcu_relevance_score": 8,
     "retcon_notes": "Soft reboot van Netflix Daredevil. Netflix-seizoenen nu officieel MCU-canon.",
+    "retcon_mention_slugs": [
+      "daredevil-netflix"
+    ],
     "characters": [
       "Matt Murdock / Daredevil",
       "Kingpin / Wilson Fisk",
@@ -2786,6 +2075,9 @@
     "canon_level": "core",
     "mcu_relevance_score": 4,
     "retcon_notes": "Vervolg op de What If...? zombie-aflevering",
+    "retcon_mention_slugs": [
+      "what-if"
+    ],
     "characters": [
       "Shang-Chi",
       "Kate Bishop",
@@ -2836,6 +2128,8 @@
     "type": "series",
     "title": "Daredevil: Born Again Season 2",
     "slug": "daredevil-born-again-season-2",
+    "series_key": "daredevil-born-again",
+    "season_number": 2,
     "release_date": "2026-03-24",
     "release_status": "released",
     "phase": "Phase 6",
@@ -2902,7 +2196,10 @@
     "streaming_platform": "Disney+",
     "canon_level": "core",
     "mcu_relevance_score": 9,
-    "retcon_notes": "Introduceert Jean Grey / X-Men in de MCU",
+    "retcon_notes": "Bouwt voort op het einde van Spider-Man: No Way Home: de wereld weet niet meer wie Peter Parker is.",
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
     "characters": [
       "Peter Parker / Spider-Man",
       "Michelle Jones",
