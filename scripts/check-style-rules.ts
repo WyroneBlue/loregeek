@@ -62,6 +62,8 @@ export const SCOPED_FILES = [
     'app/pages/onboarding.vue',
     'app/components/auth',
     'app/components/onboarding',
+    'app/pages/search.vue',
+    'app/components/search',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

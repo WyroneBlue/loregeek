@@ -75,6 +75,8 @@ const I18N_STRICT_FILES = [
     'app/pages/confirm.vue',
     'app/pages/onboarding.vue',
     'app/components/auth/*.vue',
+    'app/pages/search.vue',
+    'app/components/search/*.vue',
     'app/components/onboarding/*.vue',
 ]
 

@@ -12,7 +12,7 @@ const enableDevPages = process.env.LOREGEEK_DEV_PAGES === '1'
 // Per-feature locale files: i18n/locales/<code>/<feature>.json (en and nl).
 const FEATURE_LOCALE_FILES = [
     'common', 'nav', 'components', 'home', 'auth', 'onboarding', 'timeline',
-    'social', 'profile', 'title', 'quiz', 'explore',
+    'social', 'profile', 'title', 'quiz', 'explore', 'search',
 ]
 const featureFiles = (code: string, dev: boolean) =>
     [...FEATURE_LOCALE_FILES, ...(dev ? ['dev'] : [])].map(f => `${code}/${f}.json`)

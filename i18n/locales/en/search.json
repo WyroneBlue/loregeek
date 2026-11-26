@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "Search",
+        "label": "Search",
+        "placeholder": "Search for a title",
+        "back": "Back",
+        "prompt": "Search for a film or series in {mode}.",
+        "resultsHeading": "Titles · {n}",
+        "empty": {
+            "title": "Nothing found for “{query}”",
+            "body": "Check the spelling or try another title.",
+            "status": "No results",
+            "didYouMean": "Did you mean '{title}'?",
+            "otherMode": "Also in {mode}: {titles}",
+            "switchMode": "Switch to {mode}",
+            "multiverse": "Also in Multiverse: {titles}",
+            "and": " and "
+        },
+        "dropdown": {
+            "none": "Nothing found for “{query}”",
+            "seeAll": "See all results",
+            "keys": "↑↓ to choose · Enter to open · Esc to close"
+        }
+    }
+}
