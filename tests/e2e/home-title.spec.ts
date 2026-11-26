@@ -129,7 +129,7 @@ test.describe('mobile 390', () => {
         expect(errors).toEqual([])
     })
 
-    test('Doomsday: upcoming state, and the recap shows an empty state, never a blank sheet', async ({ page }) => {
+    test('Doomsday: upcoming state, no recap row; the deep-linked recap shows an empty state, never a blank sheet', async ({ page }) => {
         await seed(page, {})
         await page.goto('/title/avengers-doomsday')
         await expect(page.getByTestId('upcoming-panel')).toContainText('In cinemas on December 18')
@@ -141,7 +141,11 @@ test.describe('mobile 390', () => {
         await page.getByTestId('readiness-toggle').click()
         await expect(page.getByTestId('readiness').getByRole('listitem')).toHaveCount(8)
 
-        await page.getByTestId('open-recap').click()
+        // d3TY0: no published recap for Doomsday, so no "What came before" row.
+        await expect(page.getByTestId('open-recap')).toHaveCount(0)
+
+        // The empty state stays reachable through the deep link.
+        await page.goto('/title/avengers-doomsday?recap=1')
         const sheet = openDialog(page)
         await expect(sheet.getByRole('radio', { name: 'For me' })).toHaveAttribute('aria-checked', 'true')
         await expect(sheet.getByTestId('recap-empty')).toContainText('Nothing to refresh yet')
@@ -160,6 +164,29 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('synopsis')).toBeVisible()
         await page.getByRole('button', { name: 'Hide summary' }).click()
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
+    })
+
+    test('cast: not in the DOM for a later unwatched title until the synopsis is revealed; director stays', async ({ page }) => {
+        await seed(page, {})
+        await stubTmdb(page)
+        await page.goto('/title/avengers-endgame')
+        // Credits have loaded once the director shows.
+        await expect(visible(page, 'title-facts')).toContainText('Kenneth Branagh')
+        await expect(page.getByTestId('synopsis-cover')).toBeVisible()
+        await expect(page.getByTestId('title-cast')).toHaveCount(0)
+        expect(await page.content()).not.toContain('Chris Hemsworth')
+        // One reveal opens synopsis and cast together.
+        await page.getByRole('button', { name: 'Show anyway' }).click()
+        await expect(page.getByTestId('synopsis')).toBeVisible()
+        await expect(page.getByTestId('title-cast')).toContainText('Chris Hemsworth')
+    })
+
+    test('cast: visible on the next-up ("You are here") title even with the filter on', async ({ page }) => {
+        await seed(page, THREE_WATCHED)
+        await stubTmdb(page)
+        await page.goto('/title/thor')
+        await expect(page.getByTestId('synopsis-cover')).toBeVisible()
+        await expect(page.getByTestId('title-cast')).toContainText('Chris Hemsworth')
     })
 
     test('retcon block: absent until the title and the mentioned titles are watched', async ({ page }) => {

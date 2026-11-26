@@ -93,7 +93,7 @@
         },
         "guest": {
             "body": "Your progress is only saved on this device.",
-            "login": "Log in"
+            "login": "Sign in"
         },
         "offline": "You're offline. Your ticks are saved and synced later.",
         "toast": {

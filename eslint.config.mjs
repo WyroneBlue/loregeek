@@ -66,6 +66,16 @@ const I18N_STRICT_FILES = [
     'app/components/ui/ToggleSwitch.vue',
     'app/components/ui/Wordmark.vue',
     'app/components/ui/XPBar.vue',
+    'app/pages/login.vue',
+    'app/pages/signup.vue',
+    'app/pages/forgot-password.vue',
+    'app/pages/check-email.vue',
+    'app/pages/reset-password.vue',
+    'app/pages/choose-username.vue',
+    'app/pages/confirm.vue',
+    'app/pages/onboarding.vue',
+    'app/components/auth/*.vue',
+    'app/components/onboarding/*.vue',
 ]
 
 export default withNuxt(

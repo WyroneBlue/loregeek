@@ -48,6 +48,10 @@
        Built only from the scrim tokens above; not decoration. */
     --lg-scrim-hero: linear-gradient(180deg, var(--lg-scrim-top) 0%, var(--lg-scrim-clear) 22%, var(--lg-scrim-clear) 42%, var(--lg-scrim-strong) 75%, var(--lg-bg) 100%);
     --lg-scrim-backdrop: linear-gradient(180deg, var(--lg-scrim-clear) 55%, var(--lg-bg) 100%);
+    /* Auth image side (YYJP7) and the desktop welcome step (G4Cat). */
+    --lg-scrim-auth: linear-gradient(180deg, var(--lg-scrim-clear) 35%, var(--lg-scrim-strong) 100%);
+    --lg-scrim-welcome: linear-gradient(180deg, var(--lg-scrim-clear) 15%, var(--lg-scrim-strong) 50%, var(--lg-bg) 72%);
+    --lg-scrim-welcome-mobile: linear-gradient(180deg, var(--lg-scrim-clear) 45%, var(--lg-bg) 100%);
 
     /* Interaction states, taken from the Component-states spec (PUfB2). */
     --lg-accent-pressed: #DB9418;

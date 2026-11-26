@@ -5,6 +5,8 @@ declare module '#app' {
         layoutWidth?: 'content' | 'full'
         /** Desktop nav floats transparently over a full-bleed hero (home). */
         navOverlay?: boolean
+        /** Auth layout: where the back arrow goes without history; false hides it. */
+        authBack?: string | false
     }
 }
 
@@ -12,6 +14,7 @@ declare module 'vue-router' {
     interface RouteMeta {
         layoutWidth?: 'content' | 'full'
         navOverlay?: boolean
+        authBack?: string | false
     }
 }
 

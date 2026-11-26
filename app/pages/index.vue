@@ -168,8 +168,19 @@
 <script setup lang="ts">
 import { ArrowRight, Bell, CloudOff, PartyPopper } from 'lucide-vue-next'
 import { parseIsoDate } from '#shared/catalog'
+import { isFirstLaunch } from '~/utils/onboarding'
+import { getStorage } from '~/utils/storage'
 
-definePageMeta({ layoutWidth: 'full', navOverlay: true })
+definePageMeta({
+    layoutWidth: 'full',
+    navOverlay: true,
+    // First launch on this device (nothing stored, not signed in): start with onboarding.
+    middleware: [async () => {
+        if (import.meta.server || !isFirstLaunch(getStorage())) return
+        if (await useAuth().currentUser()) return
+        return navigateTo('/onboarding', { replace: true })
+    }],
+})
 
 const { t } = useI18n()
 useHead({ title: () => t('home.pageTitle') })

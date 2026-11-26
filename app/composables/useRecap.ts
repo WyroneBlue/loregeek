@@ -3,6 +3,7 @@ import {
     buildPrerequisiteIndex,
     buildRecapLevels,
     defaultRecapLevel,
+    hasPublishedRecap,
     readingMinutes,
     sortTitles,
     type RecapItem,
@@ -71,7 +72,10 @@ export function useRecap(slug: Ref<string>) {
         return readingMinutes(items)
     }
 
-    return { levels, defaultLevel, defaultItems, minutesFor }
+    /** Title page row only for a title with a published recap (d3TY0). */
+    const hasRecap = computed(() => hasPublishedRecap(slug.value, recapTexts))
+
+    return { levels, defaultLevel, defaultItems, minutesFor, hasRecap }
 }
 
 /**

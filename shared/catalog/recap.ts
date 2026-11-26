@@ -82,3 +82,12 @@ export function readingMinutes(items: readonly RecapItem[], wordsPerMinute = 100
     const words = items.reduce((sum, entry) => sum + (entry.summary?.split(/\s+/).filter(Boolean).length ?? 0), 0)
     return Math.max(1, Math.ceil(words / wordsPerMinute))
 }
+
+/**
+ * The "Wat vooraf ging" row on the title page shows only for a title with a
+ * published recap (d3TY0: Doomsday has none, so no row). The RecapSheet empty
+ * state stays reachable through the deep link (?recap=1).
+ */
+export function hasPublishedRecap(slug: string, summaries: ReadonlyMap<string, string>): boolean {
+    return Boolean(summaries.get(slug))
+}

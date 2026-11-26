@@ -52,6 +52,16 @@ export const SCOPED_FILES = [
     'app/components/title/UpcomingPanel.vue',
     'app/components/title/RelatedTitles.vue',
     'app/components/title/StreamingLink.vue',
+    'app/pages/login.vue',
+    'app/pages/signup.vue',
+    'app/pages/forgot-password.vue',
+    'app/pages/check-email.vue',
+    'app/pages/reset-password.vue',
+    'app/pages/choose-username.vue',
+    'app/pages/confirm.vue',
+    'app/pages/onboarding.vue',
+    'app/components/auth',
+    'app/components/onboarding',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

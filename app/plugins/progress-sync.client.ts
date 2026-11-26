@@ -1,17 +1,23 @@
 import type { WatchStatus } from '#shared/catalog'
 import { WATCH_STATUSES } from '#shared/catalog'
 import type { ProgressRemote, RemoteProgressRow } from '~/stores/progress'
-import type { ProfileRemote } from '~/stores/profile'
+import type { ProfileRemote, ProfileRow } from '~/stores/profile'
+import { connectAccount, disconnectAccount, takeGuestMergeRequest } from '~/utils/accountSession'
+import { getStorage } from '~/utils/storage'
 import type { Database } from '~~/types/supabase'
 
 function isWatchStatus(value: string): value is WatchStatus {
     return (WATCH_STATUSES as readonly string[]).includes(value)
 }
 
+const PROFILE_COLUMNS = 'id, experience_mode, spoiler_mode, here_title_id, username, display_name'
+
 /**
  * Hydrates the local-first stores and wires them to Supabase while a user is
- * signed in. title_id only exists here, at the DB boundary: rows are mapped
- * from and to slugs with the catalogue's slug <-> id map.
+ * signed in (utils/accountSession.ts: connectAccount, including the guest ->
+ * account merge after an explicit login or sign-up). title_id only exists
+ * here, at the DB boundary: rows are mapped from and to slugs with the
+ * catalogue's slug <-> id map.
  */
 export default defineNuxtPlugin(() => {
     const client = useSupabaseClient<Database>()
@@ -20,6 +26,7 @@ export default defineNuxtPlugin(() => {
     const settings = useSettingsStore()
     const progress = useProgressStore()
     const profile = useProfileStore()
+    const stores = { settings, progress, profile }
 
     settings.hydrate()
     progress.hydrate()
@@ -62,39 +69,48 @@ export default defineNuxtPlugin(() => {
     }
 
     function profileRemote(userId: string): ProfileRemote {
+        async function select(): Promise<ProfileRow | null> {
+            const { data, error } = await client.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle()
+            if (error) throw error
+            return data
+        }
         return {
             async fetch() {
-                const { data, error } = await client
-                    .from('profiles')
-                    .select('id, experience_mode, spoiler_mode, here_title_id')
-                    .eq('id', userId)
-                    .maybeSingle()
+                const row = await select()
+                if (row) return row
+                // New account: create the row with only its id. The username is
+                // chosen on /choose-username and never derived from the email or
+                // OAuth profile (it must match ^[a-z0-9_]{3,20}$).
+                const { error } = await client.from('profiles').upsert({ id: userId }, { onConflict: 'id', ignoreDuplicates: true })
                 if (error) throw error
-                return data
+                return select()
             },
             async update(patch) {
                 const { error } = await client.from('profiles').update(patch).eq('id', userId)
                 if (error) throw error
             },
+            async isUsernameAvailable(username) {
+                const { data, error } = await client.rpc('fn_username_available', { p_username: username })
+                if (error) throw error
+                return data === true
+            },
         }
     }
 
-    watch(() => user.value?.id ?? null, async (userId) => {
+    // flush: 'sync' starts the profile load in the same tick as the sign-in,
+    // so route middleware right after a login sees status 'loading'.
+    watch(() => user.value?.id ?? null, (userId) => {
         if (!userId) {
-            settings.attachRemote(null)
-            profile.clear()
-            progress.detachAccount()
+            disconnectAccount(stores)
             return
         }
-        await loadTitleIds()
-        const snapshot = await profile.load(profileRemote(userId))
-        if (snapshot) settings.applyAccount({ mode: snapshot.experienceMode, spoilerFilter: snapshot.spoilerFilter })
-        settings.attachRemote({
-            saveMode: mode => profile.saveExperienceMode(mode),
-            saveSpoilerFilter: on => profile.saveSpoilerFilter(on),
-        })
-        await progress.attachAccount(progressRemote(userId))
-    }, { immediate: true })
+        const mergeGuest = takeGuestMergeRequest(getStorage())
+        void connectAccount(stores, {
+            profile: profileRemote(userId),
+            progress: progressRemote(userId),
+            prepare: loadTitleIds,
+        }, { mergeGuest })
+    }, { immediate: true, flush: 'sync' })
 
     window.addEventListener('online', () => {
         void progress.flushPending()

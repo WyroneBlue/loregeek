@@ -46,6 +46,13 @@ export const useSettingsStore = defineStore('settings', () => {
      * the "Hier ben je" anchor; everywhere else the recap opens on "Voor mij".
      */
     const jumpInTarget = ref<string | null>(null)
+    /**
+     * True once this device holds a mode / spoiler choice of its own (picked
+     * in onboarding or settings, or copied from an account). Only explicit
+     * guest choices are carried into an account on sign-in.
+     */
+    const modeExplicit = ref(false)
+    const spoilerFilterExplicit = ref(false)
     const hydrated = ref(false)
 
     let storage: KeyValueStorage | null = null
@@ -57,8 +64,11 @@ export const useSettingsStore = defineStore('settings', () => {
         const storedMode = readJson<unknown>(storage, STORAGE_KEYS.mode, null)
         const storedOrder = readJson<unknown>(storage, STORAGE_KEYS.order, null)
         mode.value = isExperienceMode(storedMode) ? storedMode : DEFAULT_MODE
+        modeExplicit.value = isExperienceMode(storedMode)
         order.value = isSortOrder(storedOrder) ? storedOrder : DEFAULT_ORDER
-        spoilerFilter.value = readJson<unknown>(storage, STORAGE_KEYS.spoilerFilter, true) !== false
+        const storedSpoiler = readJson<unknown>(storage, STORAGE_KEYS.spoilerFilter, null)
+        spoilerFilter.value = storedSpoiler !== false
+        spoilerFilterExplicit.value = typeof storedSpoiler === 'boolean'
         guestBarDismissedAtTick.value = readJson<GuestBarState>(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: null }).dismissedAtTick
         const storedJump = readJson<unknown>(storage, STORAGE_KEYS.jumpInTarget, null)
         jumpInTarget.value = typeof storedJump === 'string' && storedJump ? storedJump : null
@@ -70,8 +80,9 @@ export const useSettingsStore = defineStore('settings', () => {
     }
 
     function setMode(next: ExperienceMode): void {
-        if (next === mode.value) return
+        if (next === mode.value && modeExplicit.value) return
         mode.value = next
+        modeExplicit.value = true
         writeJson(storage, STORAGE_KEYS.mode, next)
         remote?.saveMode(next).catch(() => {})
     }
@@ -82,20 +93,23 @@ export const useSettingsStore = defineStore('settings', () => {
     }
 
     function setSpoilerFilter(on: boolean): void {
-        if (on === spoilerFilter.value) return
+        if (on === spoilerFilter.value && spoilerFilterExplicit.value) return
         spoilerFilter.value = on
+        spoilerFilterExplicit.value = true
         writeJson(storage, STORAGE_KEYS.spoilerFilter, on)
         remote?.saveSpoilerFilter(on).catch(() => {})
     }
 
     /** Account values win on sign-in (the profile is the stored mode for that account). */
     function applyAccount(values: { mode?: ExperienceMode, spoilerFilter?: boolean }): void {
-        if (values.mode && values.mode !== mode.value) {
+        if (values.mode) {
             mode.value = values.mode
+            modeExplicit.value = true
             writeJson(storage, STORAGE_KEYS.mode, values.mode)
         }
-        if (values.spoilerFilter !== undefined && values.spoilerFilter !== spoilerFilter.value) {
+        if (values.spoilerFilter !== undefined) {
             spoilerFilter.value = values.spoilerFilter
+            spoilerFilterExplicit.value = true
             writeJson(storage, STORAGE_KEYS.spoilerFilter, values.spoilerFilter)
         }
     }
@@ -123,6 +137,8 @@ export const useSettingsStore = defineStore('settings', () => {
         spoilerFilter,
         guestBarDismissedAtTick,
         jumpInTarget,
+        modeExplicit,
+        spoilerFilterExplicit,
         hydrated,
         hydrate,
         attachRemote,

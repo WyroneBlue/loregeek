@@ -1,29 +1,65 @@
 {
     "onboarding": {
-        "welcome": "Keep the canon. Master every franchise.",
-        "welcomeDesc": "Track what you've watched, discover the perfect watch order, and never miss a detail.",
-        "startJourney": "Start your journey",
-        "chooseLevel": "CHOOSE YOUR LEVEL",
-        "chooseLevelDesc": "How deep do you want to go?",
-        "simple": "SIMPLE",
-        "simpleSubtitle": "Perfect for beginners",
-        "simpleDesc": "Only the essential MCU films for the main storyline.",
-        "inDepth": "IN DEPTH",
-        "inDepthSubtitle": "For true fans",
-        "inDepthDesc": "MCU films and Disney+ series. All core and extended content.",
-        "extreme": "EXTREME",
-        "extremeSubtitle": "For the ultimate expert",
-        "extremeDesc": "Everything: Netflix, Sony, Fox — the complete multiverse.",
-        "titles": "titles",
-        "whatSeen": "WHAT HAVE YOU ALREADY SEEN?",
-        "whatSeenDesc": "Tap to mark titles as watched. You can always adjust this later.",
-        "selectPhase": "Select entire phase",
-        "clearSelection": "Clear selection",
-        "spoilerTitle": "SPOILER PROTECTION",
-        "spoilerDesc": "Loregeek automatically hides details of titles you haven't seen yet. You can always adjust this.",
-        "smart": "SMART",
-        "smartDesc": "Automatically hide details of titles you haven't seen yet.",
-        "revealAll": "REVEAL ALL",
-        "revealAllDesc": "Show everything — I don't care about spoilers or have seen it all."
+        "pageTitle": "Get started",
+        "stepOf": "Step {step} of {total}",
+        "skip": "Skip",
+        "next": "Next",
+        "back": "Back",
+        "recommended": "Recommended",
+        "welcome": {
+            "title": "Watch the MCU in the right order",
+            "body": "Tick off what you've seen, see right away what to watch next and read nothing about what you still have to see.",
+            "start": "Start",
+            "hasAccount": "I already have an account"
+        },
+        "mode": {
+            "title": "How much do you want to watch?",
+            "body": "You can always change this later.",
+            "label": "How much do you want to watch?",
+            "meta": "{n} title · {hours} hours | {n} titles · {hours} hours",
+            "simple": {
+                "name": "Core films",
+                "desc": "Only the films that tell the big story."
+            },
+            "in_depth": {
+                "name": "Main story",
+                "desc": "The films plus the series that matter."
+            },
+            "extreme": {
+                "name": "Everything",
+                "desc": "Also Agents of S.H.I.E.L.D. and the Netflix series like Daredevil."
+            }
+        },
+        "watched": {
+            "title": "What have you already seen?",
+            "bodyTouch": "Tap everything you've seen. You can always change it later.",
+            "bodyPointer": "Click everything you've seen. You can always change it later.",
+            "phases": "Phase",
+            "count": "{picked} of {total} picked",
+            "selectAll": "Tick everything in {phase}",
+            "clearAll": "Untick everything in {phase}",
+            "titles": "Titles in {phase}",
+            "saved": "Nothing picked yet | {n} picked · saved on this device | {n} picked · saved on this device"
+        },
+        "spoilers": {
+            "title": "How do you handle spoilers?",
+            "label": "How do you handle spoilers?",
+            "hide": {
+                "name": "Hide what I haven't seen",
+                "desc": "Summaries of titles you haven't seen stay closed until you open them."
+            },
+            "show": {
+                "name": "Show everything",
+                "desc": "You see the full summary everywhere."
+            },
+            "androidNote": "On Android you can also block spoilers in other apps with SpoilerGuard. You set that up in the app on your phone."
+        },
+        "account": {
+            "title": "Save your progress",
+            "body": "With a free account your list is on all your devices.",
+            "bodyPicks": "With a free account your list is on all your devices. We'll bring your picked title along. | With a free account your list is on all your devices. We'll bring your {n} picked titles along.",
+            "later": "Later",
+            "laterNote": "Your choices then stay saved on this device."
+        }
     }
 }

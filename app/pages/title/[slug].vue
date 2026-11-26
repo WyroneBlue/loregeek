@@ -114,9 +114,9 @@
                         </a>
                     </nav>
 
-                    <!-- "Wat vooraf ging" (not shown once the title is watched). -->
+                    <!-- "Wat vooraf ging": only for a title with a published recap (d3TY0), not once watched. -->
                     <button
-                        v-if="status !== 'watched'"
+                        v-if="status !== 'watched' && hasRecap"
                         type="button"
                         class="flex min-h-11 items-center gap-3.5 rounded-card bg-surface py-3.5 ps-4 pe-3 text-start transition-colors duration-150 hover:bg-surface-hover desktop:py-4 desktop:ps-4.5 desktop:pe-4"
                         data-testid="open-recap"
@@ -157,9 +157,16 @@
                         </UiSpoilerCover>
                     </section>
 
-                    <section v-if="credits?.cast.length" class="flex flex-col gap-2 desktop:order-last" aria-labelledby="cast-heading" data-testid="title-cast">
+                    <!--
+                        Cast: shown for watched titles and the "Hier ben je" title. For a later
+                        unwatched title it is not rendered until the synopsis cover is revealed
+                        (one reveal for both); without a synopsis the cast gets its own cover.
+                    -->
+                    <section v-if="credits?.cast.length && (castVisible || !title.overview)" class="flex flex-col gap-2 desktop:order-last" aria-labelledby="cast-heading" data-testid="cast-section">
                         <h2 id="cast-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('titlePage.cast.heading') }}</h2>
-                        <p class="text-ui text-fg-2 desktop:text-base">{{ credits.cast.join(', ') }}</p>
+                        <UiSpoilerCover :covered="!castVisible" :body="coverBody" data-testid="cast-cover" @reveal="reveal(title.slug)">
+                            <p class="text-ui text-fg-2 desktop:text-base" data-testid="title-cast">{{ credits.cast.join(', ') }}</p>
+                        </UiSpoilerCover>
                     </section>
 
                     <TitleRelatedTitles :titles="related" />
@@ -195,6 +202,7 @@ import {
     buildPrerequisiteIndex,
     daysUntil,
     isInMode,
+    isCastVisible,
     isRetconVisible,
     parseIsoDate,
     phasePosition,
@@ -219,6 +227,7 @@ const router = useRouter()
 const catalog = useCatalogStore()
 const settings = useSettingsStore()
 const progress = useProgressStore()
+const profile = useProfileStore()
 const toast = useToast()
 const { online } = useOnlineStatus()
 const { formatRuntime, formatDate } = useFormat()
@@ -335,12 +344,32 @@ const earlierOpen = computed(() => {
     }).length
 })
 
+/** "Hier ben je": the next-up title in the active mode (the profile anchor when signed in). */
+const hereSlug = computed(() => selectHereSlug(sortTitles(catalog.forMode(settings.mode), 'release'), progress.watchStatusOf, profile.hereSlug))
+const castVisible = computed(() => isCastVisible({
+    spoilerFilterOn: settings.spoilerFilter,
+    watched: status.value === 'watched',
+    isHere: hereSlug.value === slug.value,
+    revealed: !isCovered(slug.value),
+}))
+
 const coverBody = computed(() => (earlierOpen.value > 0
     ? t('titlePage.synopsis.coverEarlier', earlierOpen.value)
     : t('titlePage.synopsis.coverTitle', { title: title.value?.title ?? '' })))
 
 // Recap row: the default level's titles and reading time.
-const { defaultItems, defaultLevel, minutesFor } = useRecap(slug)
+const { defaultItems, defaultLevel, minutesFor, hasRecap } = useRecap(slug)
+
+// Deep link (?recap=1) opens the sheet directly, also for a title without a recap (empty state).
+onMounted(() => {
+    if (route.query.recap !== undefined) recapOpen.value = true
+})
+watch(recapOpen, (open) => {
+    if (!open && route.query.recap !== undefined) {
+        const { recap: _recap, ...query } = route.query
+        void router.replace({ query })
+    }
+})
 const recapSub = computed(() => {
     const shown = defaultItems.value.filter(item => item.summary)
     if (shown.length === 0) return t(`recap.emptyTitle.${defaultLevel.value}`)

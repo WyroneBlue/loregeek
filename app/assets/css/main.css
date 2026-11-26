@@ -125,6 +125,20 @@
         background-image: var(--lg-scrim-backdrop);
     }
 
+    .scrim-auth {
+        background-image: var(--lg-scrim-auth);
+    }
+
+    .scrim-welcome {
+        background-image: var(--lg-scrim-welcome-mobile);
+    }
+
+    @media (width >= 75rem) {
+        .scrim-welcome {
+            background-image: var(--lg-scrim-welcome);
+        }
+    }
+
     .pb-safe {
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }

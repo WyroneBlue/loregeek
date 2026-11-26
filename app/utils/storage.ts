@@ -26,6 +26,14 @@ export const STORAGE_KEYS = {
     /** Per-account cache of synced progress plus unsynced changes. */
     accountProgress: (userId: string) => `loregeek:progress:${userId}`,
     migrated: 'loregeek:migrated',
+    /** Onboarding step and whether it was finished (utils/onboarding.ts). */
+    onboarding: 'loregeek:onboarding',
+    /** Set right before a sign-in/sign-up attempt: the next sign-in merges guest data (utils/accountSession.ts). */
+    mergeGuest: 'loregeek:merge-guest',
+    /** Internal path to return to after an OAuth or email-link round trip. */
+    authRedirect: 'loregeek:auth-redirect',
+    /** E-mail address the last link was sent to (check-email page, resend). */
+    pendingEmail: 'loregeek:pending-email',
 } as const
 
 /** Pre-rebuild keys, read once and then deleted. */

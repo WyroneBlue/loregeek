@@ -63,3 +63,22 @@ export function shouldCollapseReview(review: SpoilerReview, viewer: ReviewViewer
     if (position === -1) return false
     return viewer.orderedSlugs.slice(position + 1).some(slug => !viewer.watched.has(slug))
 }
+
+export interface CastViewer {
+    spoilerFilterOn: boolean
+    /** This title is watched. */
+    watched: boolean
+    /** This title is the "Hier ben je" (next-up) title. */
+    isHere: boolean
+    /** The user tapped "Toon toch" for this title this session (reveals synopsis and cast together). */
+    revealed: boolean
+}
+
+/**
+ * Cast list on the title page: always for watched titles and the next-up
+ * title; for a later unwatched title it sits under the same spoiler cover as
+ * the synopsis (one reveal for both). The director is never covered.
+ */
+export function isCastVisible(viewer: CastViewer): boolean {
+    return !viewer.spoilerFilterOn || viewer.watched || viewer.isHere || viewer.revealed
+}

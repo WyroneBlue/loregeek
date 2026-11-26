@@ -1,29 +1,65 @@
 {
     "onboarding": {
-        "welcome": "Bewaar de canon. Beheers elke franchise.",
-        "welcomeDesc": "Houd bij wat je hebt gezien, ontdek de perfecte kijkvolgorde en mis geen enkel detail.",
-        "startJourney": "Begin je reis",
-        "chooseLevel": "KIES JE NIVEAU",
-        "chooseLevelDesc": "Hoe diep wil je gaan?",
-        "simple": "SIMPEL",
-        "simpleSubtitle": "Perfect voor beginners",
-        "simpleDesc": "Alleen de essentiële MCU-films voor de hoofdverhaallijn.",
-        "inDepth": "UITGEBREID",
-        "inDepthSubtitle": "Voor echte fans",
-        "inDepthDesc": "MCU-films en Disney+ series. Alle kern- en uitgebreide content.",
-        "extreme": "EXTREEM",
-        "extremeSubtitle": "Voor de ultieme expert",
-        "extremeDesc": "Alles: Netflix, Sony, Fox — het complete multiverse.",
-        "titles": "titels",
-        "whatSeen": "WAT HEB JE AL GEZIEN?",
-        "whatSeenDesc": "Tik om titels als gezien te markeren. Je kunt dit later altijd aanpassen.",
-        "selectPhase": "Selecteer hele phase",
-        "clearSelection": "Selectie wissen",
-        "spoilerTitle": "SPOILERBESCHERMING",
-        "spoilerDesc": "Loregeek verbergt automatisch details van titels die je nog niet hebt gezien. Je kunt dit altijd aanpassen.",
-        "smart": "SLIM",
-        "smartDesc": "Verberg automatisch details van titels die je nog niet hebt gezien.",
-        "revealAll": "ALLES TONEN",
-        "revealAllDesc": "Toon alles — ik geef niet om spoilers of heb alles al gezien."
+        "pageTitle": "Aan de slag",
+        "stepOf": "Stap {step} van {total}",
+        "skip": "Overslaan",
+        "next": "Verder",
+        "back": "Terug",
+        "recommended": "Aanbevolen",
+        "welcome": {
+            "title": "Kijk het MCU in de juiste volgorde",
+            "body": "Vink af wat je gezien hebt, zie meteen wat je hierna kijkt en lees niets over wat je nog moet zien.",
+            "start": "Begin",
+            "hasAccount": "Ik heb al een account"
+        },
+        "mode": {
+            "title": "Hoeveel wil je kijken?",
+            "body": "Je kunt dit later altijd wijzigen.",
+            "label": "Hoeveel wil je kijken?",
+            "meta": "{n} titel · {hours} uur | {n} titels · {hours} uur",
+            "simple": {
+                "name": "Kernfilms",
+                "desc": "Alleen de films die het grote verhaal vertellen."
+            },
+            "in_depth": {
+                "name": "Hoofdverhaal",
+                "desc": "De films plus de series die ertoe doen."
+            },
+            "extreme": {
+                "name": "Alles",
+                "desc": "Ook Agents of S.H.I.E.L.D. en de Netflix-series zoals Daredevil."
+            }
+        },
+        "watched": {
+            "title": "Wat heb je al gezien?",
+            "bodyTouch": "Tik op alles wat je gezien hebt. Je kunt het later altijd nog aanpassen.",
+            "bodyPointer": "Klik op alles wat je gezien hebt. Je kunt het later altijd nog aanpassen.",
+            "phases": "Fase",
+            "count": "{picked} van {total} gekozen",
+            "selectAll": "Alles in {phase} aanvinken",
+            "clearAll": "Alles in {phase} uitvinken",
+            "titles": "Titels in {phase}",
+            "saved": "Nog niets gekozen | {n} gekozen · bewaard op dit apparaat | {n} gekozen · bewaard op dit apparaat"
+        },
+        "spoilers": {
+            "title": "Hoe ga je om met spoilers?",
+            "label": "Hoe ga je om met spoilers?",
+            "hide": {
+                "name": "Verberg wat ik nog niet zag",
+                "desc": "Samenvattingen van titels die je nog niet hebt gezien blijven dicht tot je ze opent."
+            },
+            "show": {
+                "name": "Laat alles zien",
+                "desc": "Je ziet overal de volledige samenvatting."
+            },
+            "androidNote": "Op Android kun je ook spoilers in andere apps blokkeren met SpoilerGuard. Dat stel je in via de app op je telefoon."
+        },
+        "account": {
+            "title": "Bewaar je voortgang",
+            "body": "Met een gratis account staat je lijst op al je apparaten.",
+            "bodyPicks": "Met een gratis account staat je lijst op al je apparaten. Je gekozen titel nemen we mee. | Met een gratis account staat je lijst op al je apparaten. Je {n} gekozen titels nemen we mee.",
+            "later": "Later",
+            "laterNote": "Je keuzes blijven dan op dit apparaat bewaard."
+        }
     }
 }
