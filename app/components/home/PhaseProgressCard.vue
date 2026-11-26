@@ -53,6 +53,17 @@
         </ol>
 
         <UiProgressBar class="desktop:hidden" :value="watched" :max="Math.max(total, 1)" :label="phaseLabel" />
+
+        <!-- Phase finished: offer the share card (U7KkSB). -->
+        <ShareButton
+            v-if="sharePhase && total > 0 && watched === total"
+            variant="ghost"
+            size="sm"
+            class="self-start"
+            :milestone="{ kind: 'phase', n: sharePhase }"
+            data-testid="phase-share"
+        />
+
     </section>
 </template>
 
@@ -68,6 +79,8 @@ defineProps<{
     allWatched: number
     allTotal: number
     timelineLink: string
+    /** Number of the main phase (1-6), for the share card when it is finished. */
+    sharePhase?: number
 }>()
 
 const headingId = `phase-progress-${useId()}`

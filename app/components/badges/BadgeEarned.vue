@@ -1,7 +1,7 @@
 <template>
     <!-- DXUky: celebration for a newly awarded badge (one at a time, queued
          in the badges store). The medal pops in once; with reduced motion it
-         simply appears. One primary action. Sharing arrives in phase 12. -->
+         simply appears. One primary action; "Deel dit" (ghost) opens the share card. -->
     <UiDialog
         v-if="isDesktop && code"
         :open="!!code"
@@ -15,7 +15,7 @@
             <p class="text-ui text-fg-2">{{ earnedLine(code) }}</p>
         </div>
         <template #actions="{ close }">
-            <UiButton variant="ghost" to="/profile/badges" @click="close">{{ $t('badges.celebrate.all') }}</UiButton>
+            <ShareButton variant="ghost" :milestone="{ kind: 'badge', code }" data-testid="badge-share">{{ $t('badges.celebrate.share') }}</ShareButton>
             <UiButton @click="close">{{ $t('badges.celebrate.continue') }}</UiButton>
         </template>
     </UiDialog>
@@ -38,7 +38,7 @@
         <template #footer="{ close }">
             <div class="flex flex-col gap-2">
                 <UiButton block @click="close">{{ $t('badges.celebrate.continue') }}</UiButton>
-                <UiButton variant="ghost" block to="/profile/badges" @click="close">{{ $t('badges.celebrate.all') }}</UiButton>
+                <ShareButton variant="ghost" block :milestone="{ kind: 'badge', code }" data-testid="badge-share">{{ $t('badges.celebrate.share') }}</ShareButton>
             </div>
         </template>
     </UiSheet>

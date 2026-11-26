@@ -56,6 +56,8 @@ export const STORAGE_KEYS = {
     catalogOverlay: 'loregeek:catalog-overlay',
     /** Legacy 3D view settings (composables/useSettings.ts, reworked in phase 10). */
     view3d: 'loregeek:view-3d',
+    /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
+    installDismissed: 'loregeek:install-dismissed',
 } as const
 
 /** The nine interface languages; `ar` is right-to-left. */

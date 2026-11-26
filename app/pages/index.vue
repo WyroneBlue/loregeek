@@ -93,6 +93,9 @@
             <div class="mx-auto flex max-w-content flex-col gap-9 px-5 pt-2 pb-9 tablet:gap-9 tablet:px-gutter-d tablet:pt-9 tablet:pb-12 desktop:pt-4 desktop:pb-18">
                 <h1 class="sr-only">{{ $t('home.pageTitle') }}</h1>
 
+                <!-- Install prompt (cErMu): floats above the bottom nav on mobile. -->
+                <HomeInstallCard />
+
                 <!-- Watch plan (OtqhL): above the countdown on every width. -->
                 <HomePlanCard
                     v-if="plan"
@@ -164,6 +167,7 @@
                         :all-watched="overall.watched"
                         :all-total="overall.total"
                         :timeline-link="`/timeline#phase-${phaseKey(currentPhase)}`"
+                        :share-phase="phaseNumber(currentPhase) ?? undefined"
                     />
                 </div>
             </div>
@@ -180,7 +184,7 @@
 
 <script setup lang="ts">
 import { ArrowRight, Bell, CloudOff, PartyPopper } from 'lucide-vue-next'
-import { parseIsoDate } from '#shared/catalog'
+import { parseIsoDate, phaseNumber } from '#shared/catalog'
 import { isFirstLaunch } from '~/utils/onboarding'
 import { getStorage } from '~/utils/storage'
 

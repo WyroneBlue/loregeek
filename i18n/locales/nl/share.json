@@ -1,0 +1,52 @@
+{
+    "share": {
+        "open": "Delen",
+        "title": "Deel je voortgang",
+        "share": "Delen",
+        "download": "Afbeelding bewaren",
+        "downloaded": "Afbeelding bewaard",
+        "failed": "De afbeelding maken lukte niet. Probeer het opnieuw.",
+        "note": "Toont alleen titels die jij al zag, nooit wat daarna komt.",
+        "previewAlt": "Voorbeeld van je deelafbeelding",
+        "format": {
+            "label": "Afbeeldingsformaat",
+            "story": "Story",
+            "square": "Vierkant"
+        },
+        "hours": "{n} uur",
+        "phase": {
+            "headline": "Ik heb Fase {n} uit",
+            "titles": "{n} titel | {n} titels",
+            "badge": "badge {name}"
+        },
+        "journey": {
+            "headline": "Ik heb het hoofdverhaal uit",
+            "titles": "{n} titel | {n} titels"
+        },
+        "progress": {
+            "headline": "Mijn MCU-reis",
+            "count": "{watched} van {total} titels gezien"
+        }
+    },
+    "calendar": {
+        "open": "Zet in je agenda",
+        "title": "Zet in je agenda",
+        "when": "{date} · hele dag",
+        "reminder": "Herinnering 1 dag van tevoren",
+        "google": "Google Agenda",
+        "apple": "Apple Agenda",
+        "outlook": "Outlook",
+        "file": "Agendabestand (.ics)",
+        "note": "In de agenda staat alleen de titel en de datum, geen samenvatting."
+    },
+    "install": {
+        "title": "Zet {app} op je beginscherm",
+        "body": "Werkt dan ook offline",
+        "action": "Installeren",
+        "how": "Hoe?",
+        "stepsTitle": "Zet op beginscherm",
+        "step1": "Tik op Deel in de werkbalk van Safari",
+        "step2": "Kies \"Zet op beginscherm\"",
+        "step3": "Tik op \"Voeg toe\""
+    }
+}

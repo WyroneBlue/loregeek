@@ -45,14 +45,26 @@
                 <Bookmark v-if="queued" class="size-4.5" aria-hidden="true" />
                 {{ queued ? $t('titlePage.upcoming.queued') : $t('titlePage.upcoming.queue') }}
             </UiButton>
+
+            <UiButton
+                variant="ghost"
+                :block="!isDesktop"
+                :icon="CalendarPlus"
+                data-testid="calendar-open"
+                @click="calendarOpen = true"
+            >
+                {{ $t('calendar.open') }}
+            </UiButton>
+            <TitleCalendarSheet v-model:open="calendarOpen" :event="event" />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { Bookmark, CalendarDays } from 'lucide-vue-next'
+import { Bookmark, CalendarDays, CalendarPlus } from 'lucide-vue-next'
 import type { RouteLocationRaw } from 'vue-router'
 import type { ReadinessCount } from '#shared/catalog'
+import type { CalendarEvent } from '#shared/ics'
 
 const props = defineProps<{
     shortName: string
@@ -62,12 +74,15 @@ const props = defineProps<{
     /** The watch plan for this title (/plan/new?target=...). */
     planLink: RouteLocationRaw
     queued: boolean
+    /** Title and release date for the calendar entry (nothing else). */
+    event: CalendarEvent
 }>()
 
 defineEmits<{ toggleQueue: [] }>()
 
 const { width } = useViewport()
 const isDesktop = computed(() => width.value >= 1200)
+const calendarOpen = ref(false)
 const uid = useId()
 const readyId = `ready-${uid}`
 

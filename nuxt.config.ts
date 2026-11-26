@@ -5,14 +5,13 @@ import tsconfigPaths from "vite-tsconfig-paths";
 // a running dev server and its .nuxt are never touched.
 const e2eBuildDir = process.env.NUXT_BUILD_DIR
 const e2eOutputDir = process.env.NUXT_OUTPUT_DIR
-const isE2E = Boolean(e2eBuildDir)
 // /dev/* pages (component gallery) exist only in dev and E2E builds.
 const enableDevPages = process.env.LOREGEEK_DEV_PAGES === '1'
 
 // Per-feature locale files: i18n/locales/<code>/<feature>.json (en and nl).
 const FEATURE_LOCALE_FILES = [
     'common', 'nav', 'components', 'home', 'auth', 'onboarding', 'timeline',
-    'social', 'profile', 'title', 'quiz', 'explore', 'search', 'plan', 'admin',
+    'social', 'profile', 'title', 'quiz', 'explore', 'search', 'plan', 'admin', 'share',
 ]
 const featureFiles = (code: string, dev: boolean) =>
     [...FEATURE_LOCALE_FILES, ...(dev ? ['dev'] : [])].map(f => `${code}/${f}.json`)
@@ -116,9 +115,11 @@ export default defineNuxtConfig({
     },
 
     pwa: {
-        disable: isE2E,
+        // Also active in E2E builds so the offline test can use the service worker
+        // (Playwright blocks service workers by default, see playwright.config.ts).
         registerType: 'autoUpdate',
         manifest: {
+            id: '/',
             name: 'Loregeek',
             short_name: 'Loregeek',
             description: 'Watch the MCU in the right order, without spoilers.',
@@ -127,17 +128,42 @@ export default defineNuxtConfig({
             display: 'standalone',
             orientation: 'any',
             start_url: '/',
+            scope: '/',
             icons: [
                 { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
                 { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-                { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-                { src: '/icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-                { src: '/icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
+                { src: '/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+                { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
             ],
         },
         workbox: {
             navigateFallback: '/',
-            globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+            // Never answer API calls (or the auth callback) with the app shell.
+            navigateFallbackDenylist: [/^\/api\//],
+            globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+            cleanupOutdatedCaches: true,
+            runtimeCaching: [
+                {
+                    // Posters through our same-origin proxy (and TMDB images used directly).
+                    urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/api/poster/') || url.hostname === 'image.tmdb.org',
+                    handler: 'CacheFirst',
+                    options: {
+                        cacheName: 'loregeek-posters',
+                        expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                        cacheableResponse: { statuses: [0, 200] },
+                    },
+                },
+                {
+                    // Self-hosted fonts (also precached; this covers any not in the manifest).
+                    urlPattern: ({ url }: { url: URL }) => url.pathname.endsWith('.woff2'),
+                    handler: 'CacheFirst',
+                    options: {
+                        cacheName: 'loregeek-fonts',
+                        expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+                        cacheableResponse: { statuses: [0, 200] },
+                    },
+                },
+            ],
         },
     },
 
