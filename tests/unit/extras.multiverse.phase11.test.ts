@@ -14,6 +14,7 @@ import {
     phaseNumber,
     recordDiscovery,
     shouldSnap,
+    splitLocationTitles,
     STONE_CODES,
     summarizeBranches,
     titlesForMode,
@@ -338,5 +339,27 @@ describe('extras store', () => {
         // Signing out brings the guest copy back.
         extras.detachAccount()
         expect(extras.has('space_stone')).toBe(true)
+    })
+})
+
+describe('location title list (no later titles by name)', () => {
+    const asgard = locations.find(location => location.id === 'asgard')
+    const titles = (asgard?.title_slugs ?? []).map(slug => mcuTitles.find(title => title.slug === slug)).filter((title): title is NonNullable<typeof title> => Boolean(title))
+
+    it('a guest with the filter on sees watched titles and the next-up title; the rest is a count', () => {
+        expect(titles.length).toBe(7)
+        const none = splitLocationTitles(titles, { watched: new Set(), spoilerFilterOn: true, hereSlug: null })
+        expect(none).toEqual({ visible: [], hidden: 7 })
+        const some = splitLocationTitles(titles, { watched: new Set([titles[0]!.slug]), spoilerFilterOn: true, hereSlug: titles[2]!.slug })
+        expect(some.visible.map(title => title.slug)).toEqual([titles[0]!.slug, titles[2]!.slug])
+        expect(some.hidden).toBe(5)
+    })
+
+    it('with the spoiler filter off everything is listed', () => {
+        expect(splitLocationTitles(titles, { watched: new Set(), spoilerFilterOn: false, hereSlug: null })).toMatchObject({ hidden: 0 })
+    })
+
+    it('the plural copy names no title', () => {
+        expect(nl.location.laterTitles).toBe('+{n} latere titel | +{n} latere titels')
     })
 })

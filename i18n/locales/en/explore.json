@@ -66,7 +66,8 @@
         "close": "Close",
         "posters": "Titles at this place",
         "noTitles": "No titles at this place",
-        "hiddenMoreOther": "More info unlocks after a later title"
+        "hiddenMoreOther": "More info unlocks after a later title",
+        "laterTitles": "+{n} later title | +{n} later titles"
     },
     "three": {
         "loading": "Loading 3D",
@@ -175,7 +176,7 @@
     },
     "multiverse": {
         "title": "Multiverse",
-        "intro": "Films outside the Sacred Timeline. They do not count toward your progress.",
+        "intro": "Films outside the main MCU timeline. They don't count toward your progress.",
         "universesHeading": "Universes · {n}",
         "films": "{n} film | {n} films",
         "years": "{from}–{to}",

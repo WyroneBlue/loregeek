@@ -109,3 +109,21 @@ export function isCastVisible(viewer: CastViewer): boolean {
 export function resolveContainsSpoilers(markedByAuthor: boolean, classifierEstimate: boolean | null): boolean {
     return markedByAuthor || classifierEstimate === true
 }
+
+export interface LocationTitleViewer {
+    watched: ReadonlySet<string>
+    spoilerFilterOn: boolean
+    /** The "Hier ben je" (next up) title, if any. */
+    hereSlug: string | null
+}
+
+/**
+ * Titles of a place the viewer may see by name and poster: the watched ones and
+ * the "Hier ben je" title. Later titles are only counted ("+N latere titels").
+ * With the spoiler filter off everything is visible.
+ */
+export function splitLocationTitles<T extends { slug: string }>(titles: readonly T[], viewer: LocationTitleViewer): { visible: T[], hidden: number } {
+    if (!viewer.spoilerFilterOn) return { visible: [...titles], hidden: 0 }
+    const visible = titles.filter(title => viewer.watched.has(title.slug) || title.slug === viewer.hereSlug)
+    return { visible, hidden: titles.length - visible.length }
+}

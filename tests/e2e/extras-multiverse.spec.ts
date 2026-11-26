@@ -231,6 +231,24 @@ test.describe('location lock names no title (WebGL only)', () => {
             const html = await panel.evaluate(el => el.outerHTML)
             expect(html).not.toContain('Thor')
         })
+
+        test(`Asgard at ${name}: later titles are a count, not names or posters`, async ({ page }) => {
+            await page.setViewportSize(size)
+            await seed(page)
+            await page.goto('/explore')
+            test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+            await page.goto('/explore/worlds')
+            await expect(page.getByTestId('explore-worlds')).toBeVisible()
+            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
+            await page.keyboard.press('Enter')
+            const panel = page.getByTestId('location-panel')
+            await expect(panel).toBeVisible()
+            await expect(panel).toContainText('7 titels')
+            await expect(panel.getByTestId('location-later')).toHaveText('+7 latere titels')
+            await expect(panel.getByRole('link')).toHaveCount(0)
+            const html = await panel.evaluate(el => el.outerHTML)
+            for (const name of ['Avengers: Endgame', 'Thor: Love and Thunder', 'Thor: Ragnarok']) expect(html).not.toContain(name)
+        })
     }
 })
 

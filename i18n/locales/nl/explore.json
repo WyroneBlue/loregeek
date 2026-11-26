@@ -66,7 +66,8 @@
         "close": "Sluiten",
         "posters": "Titels op deze plek",
         "noTitles": "Geen titels op deze plek",
-        "hiddenMoreOther": "Meer info komt vrij na een volgende titel"
+        "hiddenMoreOther": "Meer info komt vrij na een volgende titel",
+        "laterTitles": "+{n} latere titel | +{n} latere titels"
     },
     "three": {
         "loading": "3D laden",
@@ -175,7 +176,7 @@
     },
     "multiverse": {
         "title": "Multiverse",
-        "intro": "Films buiten de Heilige Tijdlijn. Ze tellen niet mee in je voortgang.",
+        "intro": "Films buiten de MCU-hoofdtijdlijn. Ze tellen niet mee in je voortgang.",
         "universesHeading": "Universums · {n}",
         "films": "{n} film | {n} films",
         "years": "{from}–{to}",

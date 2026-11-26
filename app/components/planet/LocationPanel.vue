@@ -64,13 +64,16 @@
             </UiButton>
         </template>
 
-        <p v-else-if="titles.length === 0" class="text-meta text-fg-muted">{{ $t('location.noTitles') }}</p>
+        <p v-else-if="allTitles.length === 0" class="text-meta text-fg-muted">{{ $t('location.noTitles') }}</p>
+
+        <!-- Later titles are only counted, never named (no names, no posters). -->
+        <p v-if="hiddenCount > 0" class="text-meta text-fg-muted" data-testid="location-later">{{ $t('location.laterTitles', { n: hiddenCount }, hiddenCount) }}</p>
     </section>
 </template>
 
 <script setup lang="ts">
 import { EyeOff, X } from 'lucide-vue-next'
-import { locationLockPhase, locationTexts } from '#shared/catalog'
+import { locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
 
 const props = withDefaults(defineProps<{
@@ -113,18 +116,24 @@ const lockText = computed(() => (lockPhase.value === null
     : t('location.hiddenMore', { phase: lockPhase.value })))
 
 /** Earth-616 titles at this place, in story order (multiverse titles are not in the catalogue). */
-const titles = computed<McuTitle[]>(() =>
+const allTitles = computed<McuTitle[]>(() =>
     props.location.title_slugs
         .map(slug => catalog.title(slug))
         .filter((title): title is McuTitle => Boolean(title))
         .sort((a, b) => a.chronology_index - b.chronology_index),
 )
 
-const watchedCount = computed(() => titles.value.filter(title => watched.value.has(title.slug)).length)
+const here = useHereAnchor()
+const split = computed(() => splitLocationTitles(allTitles.value, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter, hereSlug: here.value }))
+/** Titles shown by name and poster; the rest is just "+N latere titels". */
+const titles = computed(() => split.value.visible)
+const hiddenCount = computed(() => split.value.hidden)
+
+const watchedCount = computed(() => allTitles.value.filter(title => watched.value.has(title.slug)).length)
 
 const meta = computed(() => t('location.meta', {
     type: t(`location.type_${props.location.type}`),
-    titles: t('location.titles', { n: titles.value.length }, titles.value.length),
+    titles: t('location.titles', { n: allTitles.value.length }, allTitles.value.length),
     watched: t('location.watched', { n: watchedCount.value }),
 }))
 
