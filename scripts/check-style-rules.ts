@@ -93,6 +93,14 @@ export const SCOPED_FILES = [
     'app/composables/useShareMilestones.ts',
     'app/composables/useInstallPrompt.ts',
     'app/utils/installPrompt.ts',
+    // Phase 10: the HTML around the 3D scenes. The WebGL scene files
+    // (*Scene.vue, *Canvas.vue) draw with fixed colours and stay out.
+    'app/pages/explore',
+    'app/components/explore',
+    'app/components/three',
+    'app/components/timeline/Universe.vue',
+    'app/components/timeline/ViewToggle.vue',
+    'app/components/planet/LocationPanel.vue',
 ]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */

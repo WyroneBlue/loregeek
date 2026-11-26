@@ -152,10 +152,10 @@ function createWatcherTexture(): CanvasTexture {
     const imageData = ctx.getImageData(0, 0, w, h)
     const d = imageData.data
     for (let i = 0; i < d.length; i += 4) {
-        const a = d[i + 3] / 255
-        d[i] = d[i] * a
-        d[i + 1] = d[i + 1] * a
-        d[i + 2] = d[i + 2] * a
+        const a = (d[i + 3] ?? 0) / 255
+        d[i] = (d[i] ?? 0) * a
+        d[i + 1] = (d[i + 1] ?? 0) * a
+        d[i + 2] = (d[i + 2] ?? 0) * a
     }
     ctx.putImageData(imageData, 0, 0)
 

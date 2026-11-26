@@ -60,7 +60,7 @@ export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
 
         if (spawn) {
             const spots = SPAWN_SPOTS[sceneKey]
-            watcherPosition.value = spots[Math.floor(Math.random() * spots.length)]
+            watcherPosition.value = spots[Math.floor(Math.random() * spots.length)] ?? null
         }
     }
 

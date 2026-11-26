@@ -142,11 +142,13 @@ export function createEarthTexture(width = 1024, height = 512): CanvasTexture {
     }
 
     for (const continent of CONTINENTS) {
+        const [start, ...rest] = continent
+        if (!start) continue
         ctx.beginPath()
-        const [sx, sy] = latLngToCanvas(continent[0][1], continent[0][0], width, height)
+        const [sx, sy] = latLngToCanvas(start[1], start[0], width, height)
         ctx.moveTo(sx, sy)
-        for (let i = 1; i < continent.length; i++) {
-            const [cx, cy] = latLngToCanvas(continent[i][1], continent[i][0], width, height)
+        for (const point of rest) {
+            const [cx, cy] = latLngToCanvas(point[1], point[0], width, height)
             ctx.lineTo(cx, cy)
         }
         ctx.closePath()
@@ -182,7 +184,8 @@ export function createPinGlowTexture(color: string): CanvasTexture {
     return tex
 }
 
-export function createPinLabelTexture(name: string, color: string, titleCount: number): CanvasTexture {
+/** Pin label: the place name plus a translated second line ("10 titels"). */
+export function createPinLabelTexture(name: string, color: string, sublabel: string): CanvasTexture {
     const w = 256
     const h = 64
     const canvas = document.createElement('canvas')
@@ -204,7 +207,7 @@ export function createPinLabelTexture(name: string, color: string, titleCount: n
     ctx.globalAlpha = 0.5
     ctx.font = '13px system-ui'
     ctx.fillStyle = '#ffffff'
-    ctx.fillText(`${titleCount} titles`, w / 2, h / 2 + 14)
+    ctx.fillText(sublabel, w / 2, h / 2 + 14)
     ctx.globalAlpha = 1.0
 
     const tex = new CanvasTexture(canvas)

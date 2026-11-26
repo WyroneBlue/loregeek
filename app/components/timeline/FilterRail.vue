@@ -7,6 +7,9 @@
             <TimelineProgress :watched="watched" :total="total" :hours="hours" :loading="loading" variant="bar" />
         </div>
 
+        <!-- List | 3D toggle (phase 10). -->
+        <slot name="view" />
+
         <div class="flex flex-col gap-3" role="group" :aria-labelledby="orderId">
             <p :id="orderId" class="text-sm font-semibold text-fg-2">{{ $t('timeline.order.label') }}</p>
             <UiSegmentedControl

@@ -1,17 +1,20 @@
-// Curated universe layouts. The original 25 included many variants of the
-// same shape or layouts that scrambled chronology (i % n interleaving); the
-// nine below each earn their place visually and keep the timeline readable.
-export type UniverseLayout =
-    | 'phase'
-    | 'galaxy'
-    | 'spiral'
-    | 'helix'
-    | 'grid'
-    | 'sphere'
-    | 'ring'
-    | 'zigzag'
-    | 'vortex'
+import type { PhaseLabel } from '#shared/schemas'
+import type { TitleStatus } from '~/utils/titleStatus'
 
-export const UNIVERSE_LAYOUTS: UniverseLayout[] = [
-    'phase', 'galaxy', 'spiral', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex',
-]
+/** One poster in the 3D timeline (same order as the timeline list). */
+export interface UniverseItem {
+    slug: string
+    title: string
+    posterUrl: string | null
+    phase: PhaseLabel | null
+    status: TitleStatus
+}
+
+/**
+ * One-shot camera instruction from the overlay buttons. `at` makes every
+ * press a new value, so pressing Reset twice resets twice.
+ */
+export interface CameraCommand {
+    kind: 'reset' | 'zoomIn' | 'zoomOut'
+    at: number
+}

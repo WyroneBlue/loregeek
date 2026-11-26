@@ -188,11 +188,12 @@ describe('journey complete (Hoofdverhaal, 61 titles)', () => {
 describe('local storage: legacy settings and clearing after delete', () => {
     it('moves lorely:settings into loregeek:* keys once', () => {
         const storage = new MemoryStorage()
-        storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ language: 'ar', reducedMotion: true, showEasterEggs: false, theme: 'asgard', layoutDrift: true }))
+        storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ language: 'ar', reducedMotion: true, showEasterEggs: false, theme: 'asgard', layoutDrift: true, scrollBehavior: 'free', particleDensity: 'high' }))
         expect(migrateLegacySettings(storage)).toEqual({ locale: 'ar', reducedMotion: true, hiddenExtras: false })
         expect(storage.getItem(LEGACY_SETTINGS_KEY)).toBeNull()
         expect(storage.getItem(STORAGE_KEYS.locale)).toBe('"ar"')
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.view3d)!)).toEqual({ layoutDrift: true })
+        // Only the 3D options that still exist move over (layoutDrift is gone).
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ movement: 'free', quality: 'high' })
         expect(migrateLegacySettings(storage)).toEqual({})
     })
 

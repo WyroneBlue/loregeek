@@ -3,51 +3,49 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * Werelden (o782P / gdXg9): the worlds of the MCU as planets, realms,
+ * dimensions and constructs on orbital rings. Loaded lazily through
+ * WorldsCanvas; never import this from a page.
+ *
+ * Labels come in translated (`labels`); the type filter hides the other
+ * worlds. Under reduced motion the camera jumps and nothing drifts, spins or
+ * twinkles.
+ */
 import {
     Group, Mesh, SphereGeometry, PlaneGeometry, BufferGeometry,
     Float32BufferAttribute, Points, ShaderMaterial, MeshBasicMaterial,
     AdditiveBlending, Color, Vector3, Raycaster, Vector2,
-    CatmullRomCurve3, TubeGeometry, DoubleSide, CanvasTexture,
-    LinearFilter, FrontSide, IcosahedronGeometry
+    DoubleSide, CanvasTexture, LinearFilter, FrontSide, IcosahedronGeometry,
 } from 'three'
 import { useRenderLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
-import type { Database } from '~/types/supabase'
-import type { LocationJson } from '~/types/multiverse'
-import type { PlanetLayout } from '~/composables/usePlanetLayout'
-import { computeLayout } from '~/composables/usePlanetLayout'
-import { orderLocationsByChronology } from '~/composables/usePlanetMode'
-import locationsJson from '../../../data/locations.json'
+import type { Location, LocationType } from '#shared/schemas'
+import type { CameraCommand } from '~/types/universe'
+import { flightDuration, type QualityPreset, type SceneMotion } from '~/utils/view3d'
+import { orbitalLayout } from '~/composables/usePlanetLayout'
+import { createPlanetSurfaceTexture } from '~/composables/usePlanetSurface'
 
-type Title = Database['public']['Tables']['titles']['Row']
-type ProgressStatus = 'queued' | 'watching' | 'watched' | 'skipped'
-
-const props = withDefaults(defineProps<{
-    titles: Title[]
-    progressMap: Map<number, ProgressStatus>
+const props = defineProps<{
+    worlds: Location[]
+    /** Second label line per world id ("7 titels · Rijk"). */
+    labels: Record<string, string>
+    /** World ids that still have unwatched titles (soft pulse). */
+    unwatched: string[]
     hoveredCode: string | null
     selectedCode: string | null
-    focusedIndex: number
-    layout: PlanetLayout
-    entryFromEarth?: boolean
-}>(), { entryFromEarth: false })
+    filterType: LocationType | null
+    motion: SceneMotion
+    preset: QualityPreset
+    command: CameraCommand | null
+}>()
 
 const emit = defineEmits<{
     hover: [code: string | null]
     select: [code: string | null]
-    'update:focusedIndex': [index: number]
 }>()
 
-// Same story ordering as usePlanetMode.solarSystemLocations — the two lists are
-// indexed by the shared focusedIndex, so they must not diverge.
-const locations = computed(() =>
-    orderLocationsByChronology(
-        (locationsJson as LocationJson[]).filter(l => l.parent_code === null),
-        props.titles,
-    )
-)
-
-const typeColors: Record<string, string> = {
+const TYPE_COLORS: Record<string, string> = {
     planet: '#4299E1',
     realm: '#D69E2E',
     dimension: '#9F7AEA',
@@ -55,56 +53,53 @@ const typeColors: Record<string, string> = {
     region: '#48BB78',
 }
 
-function hexToRgb(hex: string) {
+function rgbOf(hex: string) {
     const c = new Color(hex)
     return { r: Math.round(c.r * 255), g: Math.round(c.g * 255), b: Math.round(c.b * 255) }
 }
 
-function createGlowTexture(color: string): CanvasTexture {
+function createHaloTexture(color: string): CanvasTexture {
     const size = 256
     const canvas = document.createElement('canvas')
     canvas.width = size
     canvas.height = size
-    const ctx = canvas.getContext('2d')!
-    const { r, g, b } = hexToRgb(color)
-    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
-    grad.addColorStop(0, `rgba(${r},${g},${b},0.7)`)
-    grad.addColorStop(0.15, `rgba(${r},${g},${b},0.3)`)
-    grad.addColorStop(0.4, `rgba(${r},${g},${b},0.08)`)
-    grad.addColorStop(0.7, `rgba(${r},${g},${b},0.02)`)
-    grad.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = grad
-    ctx.fillRect(0, 0, size, size)
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+        const { r, g, b } = rgbOf(color)
+        const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+        grad.addColorStop(0, `rgba(${r},${g},${b},0.7)`)
+        grad.addColorStop(0.15, `rgba(${r},${g},${b},0.3)`)
+        grad.addColorStop(0.4, `rgba(${r},${g},${b},0.08)`)
+        grad.addColorStop(0.7, `rgba(${r},${g},${b},0.02)`)
+        grad.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.fillStyle = grad
+        ctx.fillRect(0, 0, size, size)
+    }
     const tex = new CanvasTexture(canvas)
     tex.minFilter = LinearFilter
     return tex
 }
 
-function createLabelTexture(name: string, color: string, titleCount: number, type: string): CanvasTexture {
+function createLabelTexture(name: string, color: string, sublabel: string): CanvasTexture {
     const w = 256
     const h = 72
     const canvas = document.createElement('canvas')
     canvas.width = w
     canvas.height = h
-    const ctx = canvas.getContext('2d')!
-    ctx.clearRect(0, 0, w, h)
-
-    ctx.font = 'bold 20px system-ui'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-
-    ctx.fillStyle = 'rgba(0,0,0,0.5)'
-    ctx.fillText(name.toUpperCase(), w / 2 + 1, h / 2 - 8 + 1)
-    ctx.fillStyle = color
-    ctx.globalAlpha = 0.95
-    ctx.fillText(name.toUpperCase(), w / 2, h / 2 - 8)
-
-    ctx.globalAlpha = 0.4
-    ctx.font = '13px system-ui'
-    ctx.fillStyle = '#ffffff'
-    ctx.fillText(`${titleCount} titles · ${type}`, w / 2, h / 2 + 14)
-    ctx.globalAlpha = 1.0
-
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+        ctx.font = 'bold 20px system-ui'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillStyle = 'rgba(0,0,0,0.5)'
+        ctx.fillText(name.toUpperCase(), w / 2 + 1, h / 2 - 7, w - 8)
+        ctx.fillStyle = color
+        ctx.fillText(name.toUpperCase(), w / 2, h / 2 - 8, w - 8)
+        ctx.globalAlpha = 0.6
+        ctx.font = '13px system-ui'
+        ctx.fillStyle = '#ffffff'
+        ctx.fillText(sublabel, w / 2, h / 2 + 14, w - 8)
+    }
     const tex = new CanvasTexture(canvas)
     tex.minFilter = LinearFilter
     return tex
@@ -309,35 +304,38 @@ function getFragmentShader(type: string): string {
 function getGeometry(type: string, radius: number): SphereGeometry | IcosahedronGeometry {
     if (type === 'dimension') return new IcosahedronGeometry(radius, 4)
     if (type === 'construct') return new IcosahedronGeometry(radius, 3)
-    return new SphereGeometry(radius, 32, 32)
+    return new SphereGeometry(radius, props.preset.sphereSegments, props.preset.sphereSegments)
+}
+
+type Uniforms = Record<string, { value: unknown }>
+
+function uniform(material: ShaderMaterial, name: string): { value: number } {
+    return (material.uniforms as Uniforms)[name] as { value: number }
 }
 
 // --- Scene setup ---
 
 const scene = new Group()
 const raycaster = new Raycaster()
+const pointerVec = new Vector2()
 
 interface LocationEntry {
     sphere: Mesh
     atmosphere: Mesh
-    glow: Mesh
+    halo: Mesh
     label: Mesh
     code: string
-    type: string
+    type: LocationType
     basePos: Vector3
-    color: string
     radius: number
-    titleCount: number
     index: number
-    hasUnwatched: boolean
 }
 
 const locationMeshes: LocationEntry[] = []
 const disposables: { dispose: () => void }[] = []
-let isTransitioning = false
 
-// Stars
-const starCount = 2500
+// Stars (count capped by the quality preset).
+const starCount = props.preset.stars
 const starGeo = new BufferGeometry()
 const starPositions = new Float32Array(starCount * 3)
 const starSizes = new Float32Array(starCount)
@@ -359,6 +357,7 @@ starGeo.setAttribute('position', new Float32BufferAttribute(starPositions, 3))
 starGeo.setAttribute('aSize', new Float32BufferAttribute(starSizes, 1))
 starGeo.setAttribute('aColor', new Float32BufferAttribute(starColors, 3))
 
+const starTime = { value: 0 }
 const starMat = new ShaderMaterial({
     vertexShader: `
         attribute float aSize;
@@ -382,12 +381,12 @@ const starMat = new ShaderMaterial({
             float d = length(gl_PointCoord - vec2(0.5));
             if (d > 0.5) discard;
             float core = 1.0 - smoothstep(0.0, 0.1, d);
-            float glow = 1.0 - smoothstep(0.0, 0.5, d);
+            float soft = 1.0 - smoothstep(0.0, 0.5, d);
             vec3 col = mix(vColor, vec3(1.0), core * 0.6);
-            gl_FragColor = vec4(col, (glow * 0.5 + core * 0.5) * vAlpha);
+            gl_FragColor = vec4(col, (soft * 0.5 + core * 0.5) * vAlpha);
         }
     `,
-    uniforms: { uTime: { value: 0 } },
+    uniforms: { uTime: starTime },
     transparent: true,
     blending: AdditiveBlending,
     depthWrite: false,
@@ -395,85 +394,71 @@ const starMat = new ShaderMaterial({
 const stars = new Points(starGeo, starMat)
 scene.add(stars)
 
-// Nebulae
+// Nebulae (count capped by the quality preset).
 const nebulaGroup = new Group()
 scene.add(nebulaGroup)
+const staticDisposables: { dispose: () => void }[] = [starGeo, starMat]
 
-function addNebula(x: number, y: number, z: number, color: string, size: number) {
-    const tex = createGlowTexture(color)
-    disposables.push(tex)
+const NEBULAE: Array<[number, number, number, string, number]> = [
+    [0, 8, -15, '#D69E2E', 40],
+    [-12, -8, 5, '#9F7AEA', 35],
+    [15, -5, -18, '#4299E1', 45],
+    [-18, -3, -10, '#ED8936', 30],
+    [8, -10, 5, '#48BB78', 32],
+]
+for (const [x, y, z, color, size] of NEBULAE.slice(0, props.preset.nebulae)) {
+    const tex = createHaloTexture(color)
     const geo = new PlaneGeometry(size, size)
-    disposables.push(geo)
-    const mat = new MeshBasicMaterial({
-        map: tex, transparent: true, opacity: 0.06,
-        blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
-    })
-    disposables.push(mat)
+    const mat = new MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.06, blending: AdditiveBlending, depthWrite: false, side: DoubleSide })
+    staticDisposables.push(tex, geo, mat)
     const m = new Mesh(geo, mat)
     m.position.set(x, y, z)
     m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0)
     nebulaGroup.add(m)
 }
 
-addNebula(0, 8, -15, '#D69E2E', 40)
-addNebula(-12, -8, 5, '#9F7AEA', 35)
-addNebula(15, -5, -18, '#4299E1', 45)
-addNebula(-18, -3, -10, '#ED8936', 30)
-addNebula(8, -10, 5, '#48BB78', 32)
-
-const connectionGroup = new Group()
-scene.add(connectionGroup)
-
 const locationGroup = new Group()
 scene.add(locationGroup)
 
-function hasUnwatchedTitles(titleSlugs: string[]): boolean {
-    const slugSet = new Set(titleSlugs)
-    for (const title of props.titles) {
-        if (slugSet.has(title.slug)) {
-            const status = props.progressMap.get(title.id)
-            if (!status || (status !== 'watched' && status !== 'skipped')) return true
-        }
+function clearLocations() {
+    while (locationGroup.children.length > 0) {
+        const child = locationGroup.children[0]
+        if (child) locationGroup.remove(child)
     }
-    return false
-}
-
-function buildLocations() {
-    while (locationGroup.children.length > 0) locationGroup.remove(locationGroup.children[0])
-    while (connectionGroup.children.length > 0) connectionGroup.remove(connectionGroup.children[0])
     locationMeshes.length = 0
     disposables.forEach(d => d.dispose())
     disposables.length = 0
+}
 
-    const locs = locations.value
-    const layoutPositions = computeLayout(props.layout, locs, props.titles)
+function buildLocations() {
+    clearLocations()
+    const worlds = props.worlds
+    const layout = orbitalLayout(worlds)
+    const unwatched = new Set(props.unwatched)
 
-    locs.forEach((loc, index) => {
-        const color = loc.color || typeColors[loc.type] || '#ffffff'
+    worlds.forEach((loc, index) => {
+        const color = loc.color || TYPE_COLORS[loc.type] || '#ffffff'
         const titleCount = loc.title_slugs.length
         const baseRadius = Math.max(0.3, loc.radius * (0.6 + titleCount * 0.04))
-        const pos = layoutPositions[index] ?? new Vector3(loc.position_3d[0], loc.position_3d[1], loc.position_3d[2])
-        const unwatched = hasUnwatchedTitles(loc.title_slugs)
+        const [x, y, z] = layout[index] ?? loc.position_3d
+        const pos = new Vector3(x, y, z)
 
-        // Main sphere — planets and realms get a solid, film-themed surface;
-        // dimensions and constructs stay abstract energy forms.
+        // Planets and realms get a solid, film-themed surface; dimensions and
+        // constructs stay abstract energy forms.
         const textured = loc.type === 'planet' || loc.type === 'realm'
         const sphereGeo = getGeometry(loc.type, baseRadius)
-        disposables.push(sphereGeo)
-
-        const uniforms: Record<string, { value: unknown }> = {
+        const uniforms: Uniforms = {
             uColor: { value: new Color(color) },
             uTime: { value: 0 },
             uHover: { value: 0 },
             uSelected: { value: 0 },
-            uHasUnwatched: { value: unwatched ? 1.0 : 0.0 },
+            uHasUnwatched: { value: unwatched.has(loc.id) ? 1.0 : 0.0 },
         }
         if (textured) {
             const surfaceTex = createPlanetSurfaceTexture(loc.id, color)
             disposables.push(surfaceTex)
             uniforms.uMap = { value: surfaceTex }
         }
-
         const sphereMat = new ShaderMaterial({
             vertexShader: planetVertexShader,
             fragmentShader: textured ? texturedPlanetFragmentShader : getFragmentShader(loc.type),
@@ -482,16 +467,14 @@ function buildLocations() {
             depthWrite: true,
             side: FrontSide,
         })
-        disposables.push(sphereMat)
-
         const sphere = new Mesh(sphereGeo, sphereMat)
         sphere.position.copy(pos)
         sphere.renderOrder = 1
+        sphere.userData.code = loc.id
         locationGroup.add(sphere)
 
-        // Atmosphere ring (outer glow shell)
+        // Atmosphere: soft fresnel shell.
         const atmosGeo = new SphereGeometry(baseRadius * 1.3, 24, 24)
-        disposables.push(atmosGeo)
         const atmosMat = new ShaderMaterial({
             vertexShader: `
                 varying vec3 vNormal;
@@ -515,185 +498,52 @@ function buildLocations() {
                     gl_FragColor = vec4(uColor, intensity * 0.5);
                 }
             `,
-            uniforms: {
-                uColor: { value: new Color(color) },
-                uHover: { value: 0 },
-                uSelected: { value: 0 },
-            },
+            uniforms: { uColor: { value: new Color(color) }, uHover: { value: 0 }, uSelected: { value: 0 } },
             transparent: true,
             depthWrite: false,
             side: FrontSide,
         })
-        disposables.push(atmosMat)
         const atmosphere = new Mesh(atmosGeo, atmosMat)
         atmosphere.position.copy(pos)
         atmosphere.renderOrder = 2
         locationGroup.add(atmosphere)
 
-        // Glow plane
-        const glowTex = createGlowTexture(color)
-        disposables.push(glowTex)
-        const glowGeo = new PlaneGeometry(baseRadius * 6, baseRadius * 6)
-        disposables.push(glowGeo)
-        const glowMat = new MeshBasicMaterial({
-            map: glowTex, transparent: true, opacity: 0.25,
-            blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
-        })
-        disposables.push(glowMat)
-        const glow = new Mesh(glowGeo, glowMat)
-        glow.position.copy(pos)
-        glow.renderOrder = 3
-        locationGroup.add(glow)
+        const haloTex = createHaloTexture(color)
+        const haloGeo = new PlaneGeometry(baseRadius * 6, baseRadius * 6)
+        const haloMat = new MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.25, blending: AdditiveBlending, depthWrite: false, side: DoubleSide })
+        const halo = new Mesh(haloGeo, haloMat)
+        halo.position.copy(pos)
+        halo.renderOrder = 3
+        locationGroup.add(halo)
 
-        // Label
-        const labelTex = createLabelTexture(loc.name, color, titleCount, loc.type)
-        disposables.push(labelTex)
+        const labelTex = createLabelTexture(loc.name, color, props.labels[loc.id] ?? '')
         const labelGeo = new PlaneGeometry(3.5, 1.0)
-        disposables.push(labelGeo)
-        const labelMat = new MeshBasicMaterial({
-            map: labelTex, transparent: true, opacity: 0.7,
-            depthWrite: false, side: DoubleSide,
-        })
-        disposables.push(labelMat)
+        const labelMat = new MeshBasicMaterial({ map: labelTex, transparent: true, opacity: 0.7, depthWrite: false, side: DoubleSide })
         const label = new Mesh(labelGeo, labelMat)
         label.position.set(pos.x, pos.y + baseRadius + 1.0, pos.z)
         label.renderOrder = 4
         locationGroup.add(label)
 
-        locationMeshes.push({
-            sphere, atmosphere, glow, label,
-            code: loc.id, type: loc.type,
-            basePos: pos.clone(),
-            color, radius: baseRadius,
-            titleCount, index,
-            hasUnwatched: unwatched,
-        })
+        disposables.push(sphereGeo, sphereMat, atmosGeo, atmosMat, haloTex, haloGeo, haloMat, labelTex, labelGeo, labelMat)
+        locationMeshes.push({ sphere, atmosphere, halo, label, code: loc.id, type: loc.type, basePos: pos, radius: baseRadius, index })
     })
-
-    buildConnections(locs)
+    applyFilter()
 }
 
-function buildConnections(locs: LocationJson[]) {
-    const locMap = new Map<string, LocationJson>()
-    locs.forEach(l => locMap.set(l.id, l))
-
-    const posMap = new Map<string, Vector3>()
+function applyFilter() {
     for (const entry of locationMeshes) {
-        posMap.set(entry.code, entry.basePos)
-    }
-
-    const connections = new Set<string>()
-    for (const loc of locs) {
-        if (loc.parent_code && locMap.has(loc.parent_code)) {
-            const key = [loc.id, loc.parent_code].sort().join('|')
-            if (!connections.has(key)) {
-                connections.add(key)
-                const start = posMap.get(loc.id) ?? new Vector3(...loc.position_3d)
-                const end = posMap.get(loc.parent_code) ?? new Vector3(...locMap.get(loc.parent_code)!.position_3d)
-                const mid = new Vector3().addVectors(start, end).multiplyScalar(0.5)
-                mid.y += 2
-
-                const curve = new CatmullRomCurve3([start, mid, end])
-                const tubeGeo = new TubeGeometry(curve, 32, 0.03, 8, false)
-                disposables.push(tubeGeo)
-                const tubeMat = new ShaderMaterial({
-                    vertexShader: `
-                        varying vec2 vUv;
-                        void main() {
-                            vUv = uv;
-                            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                        }
-                    `,
-                    fragmentShader: `
-                        uniform float uTime;
-                        uniform vec3 uColor;
-                        varying vec2 vUv;
-                        void main() {
-                            float energy = sin(vUv.x * 30.0 - uTime * 2.0) * 0.5 + 0.5;
-                            float alpha = 0.04 + energy * 0.12;
-                            gl_FragColor = vec4(uColor, alpha);
-                        }
-                    `,
-                    uniforms: {
-                        uTime: { value: 0 },
-                        uColor: { value: new Color(loc.color || '#ffffff') },
-                    },
-                    transparent: true,
-                    blending: AdditiveBlending,
-                    depthWrite: false,
-                })
-                disposables.push(tubeMat)
-                const tube = new Mesh(tubeGeo, tubeMat)
-                connectionGroup.add(tube)
-            }
-        }
+        const visible = props.filterType === null || entry.type === props.filterType
+        entry.sphere.visible = visible
+        entry.atmosphere.visible = visible
+        entry.halo.visible = visible
+        entry.label.visible = visible
     }
 }
 
 buildLocations()
 
-// A mode or filter change reorders the story-sorted locations; the meshes carry
-// the index focusedIndex addresses, so they have to be rebuilt in step.
-watch(() => locations.value.map(l => l.id).join(','), (next, prev) => {
-    if (next !== prev) buildLocations()
-})
-
-watch(() => props.layout, (newLayout) => {
-    const locs = locations.value
-    const newPositions = computeLayout(newLayout, locs, props.titles)
-    isTransitioning = true
-
-    for (const entry of locationMeshes) {
-        const newPos = newPositions[entry.index]
-        if (!newPos) continue
-
-        entry.basePos.copy(newPos)
-
-        const targets = [entry.sphere, entry.atmosphere, entry.glow]
-        for (const mesh of targets) {
-            gsap.to(mesh.position, {
-                x: newPos.x,
-                y: newPos.y,
-                z: newPos.z,
-                duration: 1.4,
-                ease: 'power3.inOut',
-            })
-        }
-
-        gsap.to(entry.label.position, {
-            x: newPos.x,
-            y: newPos.y + entry.radius + 1.0,
-            z: newPos.z,
-            duration: 1.4,
-            ease: 'power3.inOut',
-        })
-    }
-
-    const selectedEntry = props.selectedCode
-        ? locationMeshes.find(e => e.code === props.selectedCode)
-        : locationMeshes[props.focusedIndex]
-
-    if (selectedEntry) {
-        const newPos = newPositions[selectedEntry.index]
-        if (newPos) {
-            gsap.to(cameraGoal.target, {
-                x: newPos.x,
-                y: newPos.y,
-                z: newPos.z,
-                duration: 1.4,
-                ease: 'power3.inOut',
-            })
-        }
-    } else {
-        gsap.to(cameraGoal.target, { x: 0, y: 0, z: 0, duration: 1.4, ease: 'power3.inOut' })
-    }
-
-    while (connectionGroup.children.length > 0) connectionGroup.remove(connectionGroup.children[0])
-    setTimeout(() => {
-        isTransitioning = false
-        buildConnections(locs)
-    }, 1500)
-})
+watch(() => [props.worlds.map(w => w.id).join(','), JSON.stringify(props.labels), props.unwatched.join(',')], buildLocations)
+watch(() => props.filterType, applyFilter)
 
 // --- Camera ---
 
@@ -701,16 +551,9 @@ const { camera, renderer } = useTres()
 const canvasEl = computed(() => renderer.value?.domElement ?? null)
 const gesture = usePointerGesture(canvasEl)
 
-const cameraState = reactive({
-    angle: { x: 0.15, y: 0 },
-    distance: 35,
-    target: new Vector3(0, 0, 0),
-})
-const cameraGoal = reactive({
-    angle: { x: 0.15, y: 0 },
-    distance: 35,
-    target: new Vector3(0, 0, 0),
-})
+const OVERVIEW_DISTANCE = 35
+const cameraState = { angleX: 0.15, angleY: 0, distance: OVERVIEW_DISTANCE, target: new Vector3() }
+const cameraGoal = { angleX: 0.15, angleY: 0, distance: OVERVIEW_DISTANCE, target: new Vector3() }
 let idleTime = 0
 const momentum = { x: 0, y: 0 }
 let wasDragging = false
@@ -719,133 +562,80 @@ function damp(factor: number, dt: number) {
     return 1 - Math.pow(1 - factor, dt * 60)
 }
 
-// Cinematic dive toward earth: flies the camera into the planet and fires
-// onPeak at closest approach so the parent can swap to the earth scene there.
-// Writes only cameraGoal — never camera.position — so it can't fight the loop.
-let isDiving = false
+function killFlights() {
+    gsap.killTweensOf(cameraGoal.target)
+    gsap.killTweensOf(cameraGoal)
+}
 
-function diveToEarth(onPeak: () => void) {
-    const entry = locationMeshes.find(e => e.code === 'earth')
-    if (!entry) {
-        onPeak()
+/** Moves the camera goal; under reduced motion the camera jumps there. */
+function flyGoal(target: Vector3, distance: number, seconds: number) {
+    killFlights()
+    idleTime = 0
+    const duration = flightDuration(props.motion, seconds)
+    if (duration === 0) {
+        cameraGoal.target.copy(target)
+        cameraGoal.distance = distance
+        cameraState.target.copy(target)
+        cameraState.distance = distance
         return
     }
-    isDiving = true
-    gsap.killTweensOf(cameraGoal.target)
-    gsap.killTweensOf(cameraGoal)
-    gsap.to(cameraGoal.target, {
-        x: entry.basePos.x,
-        y: entry.basePos.y,
-        z: entry.basePos.z,
-        duration: 0.65,
-        ease: 'power2.in',
-    })
-    gsap.to(cameraGoal, {
-        distance: Math.max(1.2, entry.radius * 1.6),
-        duration: 0.65,
-        ease: 'power2.in',
-        onComplete: () => {
-            isDiving = false
-            onPeak()
-        },
-    })
+    gsap.to(cameraGoal.target, { x: target.x, y: target.y, z: target.z, duration, ease: 'power3.inOut' })
+    gsap.to(cameraGoal, { distance, duration, ease: 'power3.inOut' })
 }
 
-function cancelDive() {
-    if (!isDiving) return
-    isDiving = false
-    gsap.killTweensOf(cameraGoal.target)
-    gsap.killTweensOf(cameraGoal)
+function flyToOverview() {
+    flyGoal(new Vector3(0, 0, 0), OVERVIEW_DISTANCE, 1.0)
 }
-
-defineExpose({ diveToEarth, cancelDive })
-
-function flyToLocation(index: number) {
-    const entry = locationMeshes[index]
-    if (!entry) return
-
-    gsap.to(cameraGoal.target, {
-        x: entry.basePos.x,
-        y: entry.basePos.y,
-        z: entry.basePos.z,
-        duration: 1.2,
-        ease: 'power3.inOut',
-    })
-    gsap.to(cameraGoal, {
-        distance: Math.max(8, entry.radius * 12),
-        duration: 1.2,
-        ease: 'power3.inOut',
-    })
-    gsap.to(cameraGoal.angle, {
-        y: cameraState.angle.y,
-        duration: 1.2,
-        ease: 'power3.inOut',
-    })
-    idleTime = 0
-}
-
-watch(() => props.focusedIndex, (idx) => {
-    if (settings.cameraAutoReset && idx >= 0 && idx < locationMeshes.length) flyToLocation(idx)
-})
 
 watch(() => props.selectedCode, (code) => {
-    if (code) {
-        const idx = locationMeshes.findIndex(e => e.code === code)
-        if (idx >= 0) {
-            emit('update:focusedIndex', idx)
-            flyToLocation(idx)
-            gsap.to(cameraGoal, {
-                distance: Math.max(6, locationMeshes[idx].radius * 8),
-                duration: 1.2,
-                ease: 'power3.inOut',
-            })
-        }
-    } else {
-        gsap.to(cameraGoal.target, { x: 0, y: 0, z: 0, duration: 1.0, ease: 'power2.inOut' })
-        gsap.to(cameraGoal, { distance: 35, duration: 1.0, ease: 'power2.inOut' })
-    }
+    const entry = code ? locationMeshes.find(e => e.code === code) : undefined
+    if (entry) flyGoal(entry.basePos, Math.max(6, entry.radius * 8), 1.2)
+    else flyToOverview()
 })
 
-// --- Pointer input via gesture composable (replaces window event listeners) ---
-
-onMounted(() => {
-    if (props.entryFromEarth) {
-        const earth = locationMeshes.find(e => e.code === 'earth')
-        if (earth) {
-            cameraState.target.copy(earth.basePos)
-            cameraGoal.target.copy(earth.basePos)
-            cameraState.distance = Math.max(2, earth.radius * 2.2)
-            cameraGoal.distance = cameraState.distance
-            gsap.to(cameraGoal.target, { x: 0, y: 0, z: 0, duration: 1.1, ease: 'power3.out' })
-            gsap.to(cameraGoal, { distance: 35, duration: 1.1, ease: 'power3.out' })
-        }
+watch(() => props.command, (command) => {
+    if (!command) return
+    if (command.kind === 'reset') {
+        flyToOverview()
+        return
     }
+    killFlights()
+    const factor = command.kind === 'zoomIn' ? 0.75 : 1.33
+    cameraGoal.distance = Math.max(5, Math.min(80, cameraGoal.distance * factor))
 })
+
+function pick(): string | null {
+    if (!camera.value) return null
+    pointerVec.set(gesture.pointer.x, gesture.pointer.y)
+    raycaster.setFromCamera(pointerVec, camera.value)
+    const targets = locationMeshes.filter(e => e.sphere.visible).map(e => e.sphere)
+    const hit = raycaster.intersectObjects(targets, false)[0]
+    return hit ? (hit.object.userData.code as string) : null
+}
 
 // --- Render loop ---
 
-const { settings } = useSettings()
 const { onLoop } = useRenderLoop()
 let elapsed = 0
 
 onLoop(({ delta }) => {
-    elapsed += delta
+    const animate = props.motion.animateBackground
+    if (animate) elapsed += delta
     idleTime += delta
-    starMat.uniforms.uTime.value = elapsed
+    starTime.value = elapsed
 
-    const isTouch = gesture.pointerType.value === 'touch'
-    const sens = 0.005 * (isTouch ? 1.5 : 1)
+    const sens = 0.005 * (gesture.pointerType.value === 'touch' ? 1.5 : 1)
 
-    // Process gesture input
     if (gesture.isDragging.value) {
         const drag = gesture.consumeDrag()
-        cameraGoal.angle.y -= drag.x * sens
-        cameraGoal.angle.x = Math.max(-0.5, Math.min(0.8, cameraGoal.angle.x + drag.y * sens))
+        cameraGoal.angleY -= drag.x * sens
+        cameraGoal.angleX = Math.max(-0.5, Math.min(0.8, cameraGoal.angleX + drag.y * sens))
         idleTime = 0
     }
 
     const wheel = gesture.consumeWheel()
     if (wheel.delta !== 0) {
+        killFlights()
         const speed = wheel.ctrl ? 0.003 : 0.015
         cameraGoal.distance = Math.max(5, Math.min(80, cameraGoal.distance + wheel.delta * speed))
         idleTime = 0
@@ -853,11 +643,11 @@ onLoop(({ delta }) => {
 
     const pinch = gesture.consumePinch()
     if (pinch !== 0) {
+        killFlights()
         cameraGoal.distance = Math.max(5, Math.min(80, cameraGoal.distance * (1 - pinch)))
         idleTime = 0
     }
 
-    // Momentum capture on release
     if (!gesture.isDragging.value && wasDragging) {
         const vel = gesture.getVelocity()
         momentum.x = vel.x
@@ -865,159 +655,101 @@ onLoop(({ delta }) => {
     }
     wasDragging = gesture.isDragging.value
 
-    // Apply momentum
     if (!gesture.isDragging.value && (Math.abs(momentum.x) > 0.0001 || Math.abs(momentum.y) > 0.0001)) {
-        cameraGoal.angle.y -= momentum.x * sens
-        cameraGoal.angle.x = Math.max(-0.5, Math.min(0.8, cameraGoal.angle.x + momentum.y * sens))
+        cameraGoal.angleY -= momentum.x * sens
+        cameraGoal.angleX = Math.max(-0.5, Math.min(0.8, cameraGoal.angleX + momentum.y * sens))
         const decay = Math.pow(0.92, delta * 60)
         momentum.x *= decay
         momentum.y *= decay
     }
 
-    // Raycasting for hover
-    if (gesture.isPointerDirty() && camera.value) {
-        const pt = gesture.pointer
-        raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
-        const spheres = locationMeshes.map(e => e.sphere)
-        const intersects = raycaster.intersectObjects(spheres, false)
-        if (intersects.length > 0) {
-            const hit = locationMeshes.find(e => e.sphere === intersects[0].object)
-            emit('hover', hit?.code ?? null)
-        } else {
-            emit('hover', null)
-        }
+    if (gesture.isPointerDirty()) {
         gesture.clearPointerDirty()
+        const code = pick()
+        if (code !== props.hoveredCode) emit('hover', code)
     }
 
-    // Tap detection for click
-    if (gesture.consumeTap() && camera.value && !isDiving) {
-        const pt = gesture.pointer
-        raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
-        const spheres = locationMeshes.map(e => e.sphere)
-        const intersects = raycaster.intersectObjects(spheres, false)
-        if (intersects.length > 0) {
-            const hit = locationMeshes.find(e => e.sphere === intersects[0].object)
-            if (hit) emit('select', hit.code)
-        } else {
-            emit('select', null)
-        }
+    if (gesture.consumeTap()) emit('select', pick())
+
+    // Slow idle rotation (never under reduced motion).
+    if (animate && idleTime > 3.0 && !gesture.isDragging.value && !props.selectedCode) {
+        cameraGoal.angleY += delta * 0.04
     }
 
-    // Auto-rotate when idle
-    if (idleTime > 3.0 && !gesture.isDragging.value && !props.selectedCode) {
-        cameraGoal.angle.y += delta * 0.04
-    }
-
-    connectionGroup.children.forEach(child => {
-        const mat = (child as Mesh).material as ShaderMaterial
-        if (mat.uniforms?.uTime) mat.uniforms.uTime.value = elapsed
-    })
-
-    nebulaGroup.children.forEach(child => {
-        child.rotation.z += delta * 0.006
-        const mat = (child as Mesh).material as MeshBasicMaterial
-        mat.opacity = 0.06 + Math.sin(elapsed * 0.3 + child.position.x) * 0.02
-    })
-
-    // Frame-rate independent camera interpolation
     if (camera.value) {
-        const baseFactor = isDiving ? 0.22 : 0.08
-        const af = damp(baseFactor, delta)
-        cameraState.angle.x += (cameraGoal.angle.x - cameraState.angle.x) * af
-        cameraState.angle.y += (cameraGoal.angle.y - cameraState.angle.y) * af
+        const reduced = !props.motion.animateCamera
+        const af = reduced ? 1 : damp(0.08, delta)
+        cameraState.angleX += (cameraGoal.angleX - cameraState.angleX) * af
+        cameraState.angleY += (cameraGoal.angleY - cameraState.angleY) * af
         cameraState.distance += (cameraGoal.distance - cameraState.distance) * af
-        cameraState.target.lerp(cameraGoal.target, damp(0.06, delta))
-
+        cameraState.target.lerp(cameraGoal.target, reduced ? 1 : damp(0.06, delta))
         const d = cameraState.distance
         camera.value.position.set(
-            cameraState.target.x + Math.sin(cameraState.angle.y) * Math.cos(cameraState.angle.x) * d,
-            cameraState.target.y + Math.sin(cameraState.angle.x) * d,
-            cameraState.target.z + Math.cos(cameraState.angle.y) * Math.cos(cameraState.angle.x) * d,
+            cameraState.target.x + Math.sin(cameraState.angleY) * Math.cos(cameraState.angleX) * d,
+            cameraState.target.y + Math.sin(cameraState.angleX) * d,
+            cameraState.target.z + Math.cos(cameraState.angleY) * Math.cos(cameraState.angleX) * d,
         )
         camera.value.lookAt(cameraState.target)
     }
 
-    // Update location meshes
+    if (animate) {
+        nebulaGroup.children.forEach((child) => {
+            child.rotation.z += delta * 0.006
+            const mat = (child as Mesh).material as MeshBasicMaterial
+            mat.opacity = 0.06 + Math.sin(elapsed * 0.3 + child.position.x) * 0.02
+        })
+    }
+
     for (const entry of locationMeshes) {
         const isHovered = entry.code === props.hoveredCode
         const isSelected = entry.code === props.selectedCode
-        const isFocused = entry.index === props.focusedIndex && props.selectedCode !== null
 
         const sphereMat = entry.sphere.material as ShaderMaterial
-        sphereMat.uniforms.uTime.value = elapsed
-        sphereMat.uniforms.uHover.value += ((isHovered ? 1.0 : 0.0) - sphereMat.uniforms.uHover.value) * 0.1
-        sphereMat.uniforms.uSelected.value += (((isSelected || isFocused) ? 1.0 : 0.0) - sphereMat.uniforms.uSelected.value) * 0.1
-
+        const hover = uniform(sphereMat, 'uHover')
+        const selected = uniform(sphereMat, 'uSelected')
+        uniform(sphereMat, 'uTime').value = elapsed
+        hover.value += ((isHovered ? 1 : 0) - hover.value) * 0.1
+        selected.value += ((isSelected ? 1 : 0) - selected.value) * 0.1
         const atmosMat = entry.atmosphere.material as ShaderMaterial
-        atmosMat.uniforms.uHover.value = sphereMat.uniforms.uHover.value
-        atmosMat.uniforms.uSelected.value = sphereMat.uniforms.uSelected.value
+        uniform(atmosMat, 'uHover').value = hover.value
+        uniform(atmosMat, 'uSelected').value = selected.value
 
-        if (!isTransitioning) {
-            let driftX = 0, driftY = 0, driftZ = 0
-            if (settings.layoutDrift) {
-                const driftSpeed = 0.1
-                const driftAmp = 0.8
-                const phase = entry.index * 0.7
-                driftX = Math.sin(elapsed * driftSpeed + phase) * driftAmp * Math.cos(entry.index * 0.3)
-                driftY = Math.cos(elapsed * driftSpeed * 0.7 + phase * 1.3) * driftAmp * 0.4
-                driftZ = Math.sin(elapsed * driftSpeed * 0.5 + phase * 0.9) * driftAmp * Math.sin(entry.index * 0.5)
+        const bob = animate ? Math.sin(elapsed * (0.3 + (entry.index % 5) * 0.06) + entry.basePos.x * 0.2 + entry.index * 0.9) * (0.06 + (entry.index % 3) * 0.02) : 0
+        entry.sphere.position.set(entry.basePos.x, entry.basePos.y + bob, entry.basePos.z)
+        entry.atmosphere.position.copy(entry.sphere.position)
+        entry.halo.position.copy(entry.sphere.position)
+        entry.label.position.set(entry.basePos.x, entry.basePos.y + entry.radius + 1.0 + bob, entry.basePos.z)
+
+        if (animate) {
+            if (entry.type === 'dimension') {
+                entry.sphere.rotation.y += delta * 0.15
+                entry.sphere.rotation.x += delta * 0.05
             }
-
-            const bobSpeed = 0.3 + (entry.index % 5) * 0.06
-            const bobAmp = 0.06 + (entry.index % 3) * 0.02
-            const bob = Math.sin(elapsed * bobSpeed + entry.basePos.x * 0.2 + entry.index * 0.9) * bobAmp
-            entry.sphere.position.x = entry.basePos.x + driftX
-            entry.sphere.position.y = entry.basePos.y + bob + driftY
-            entry.sphere.position.z = entry.basePos.z + driftZ
-            entry.atmosphere.position.x = entry.basePos.x + driftX
-            entry.atmosphere.position.y = entry.basePos.y + bob + driftY
-            entry.atmosphere.position.z = entry.basePos.z + driftZ
-            entry.glow.position.x = entry.basePos.x + driftX
-            entry.glow.position.y = entry.basePos.y + bob + driftY
-            entry.glow.position.z = entry.basePos.z + driftZ
-            entry.label.position.x = entry.basePos.x + driftX
-            entry.label.position.y = entry.basePos.y + entry.radius + 1.0 + bob + driftY
-            entry.label.position.z = entry.basePos.z + driftZ
+            else if (entry.type === 'planet' || entry.type === 'realm') {
+                entry.sphere.rotation.y += delta * 0.05
+            }
         }
 
-        // Slow rotation: dimensions tumble, textured planets/realms spin
-        if (entry.type === 'dimension') {
-            entry.sphere.rotation.y += delta * 0.15
-            entry.sphere.rotation.x += delta * 0.05
-        } else if (entry.type === 'planet' || entry.type === 'realm') {
-            entry.sphere.rotation.y += delta * 0.05
-        }
+        const targetScale = isSelected ? 1.35 : isHovered ? 1.15 : 1.0
+        const scale = entry.sphere.scale.x + (targetScale - entry.sphere.scale.x) * 0.08
+        entry.sphere.scale.setScalar(scale)
+        entry.atmosphere.scale.setScalar(scale)
 
-        // Scale
-        const targetScale = isSelected ? 1.35 : isHovered ? 1.15 : isFocused ? 1.1 : 1.0
-        const currentScale = entry.sphere.scale.x
-        const newScale = currentScale + (targetScale - currentScale) * 0.08
-        entry.sphere.scale.setScalar(newScale)
-        entry.atmosphere.scale.setScalar(newScale)
+        const haloMat = entry.halo.material as MeshBasicMaterial
+        const pulse = isSelected && animate ? Math.sin(elapsed * 2.0) * 0.06 : 0
+        haloMat.opacity = (isSelected ? 0.45 : isHovered ? 0.35 : 0.2) + pulse
 
-        // Glow
-        const glowMat = entry.glow.material as MeshBasicMaterial
-        const glowPulse = isSelected || isFocused ? Math.sin(elapsed * 2.0) * 0.06 : 0
-        glowMat.opacity = (isSelected ? 0.45 : isHovered ? 0.35 : isFocused ? 0.3 : 0.2) + glowPulse
-
-        // Billboard
         if (camera.value) {
-            entry.glow.quaternion.copy(camera.value.quaternion)
+            entry.halo.quaternion.copy(camera.value.quaternion)
             entry.label.quaternion.copy(camera.value.quaternion)
         }
-
-        // Label opacity
-        const labelMat = entry.label.material as MeshBasicMaterial
-        labelMat.opacity = isSelected || isHovered || isFocused ? 0.95 : 0.55
+        ;(entry.label.material as MeshBasicMaterial).opacity = isSelected || isHovered ? 0.95 : 0.6
     }
 })
 
 onUnmounted(() => {
-    gsap.killTweensOf(cameraGoal.target)
-    gsap.killTweensOf(cameraGoal)
-    gsap.killTweensOf(cameraGoal.angle)
-    disposables.forEach(d => d.dispose())
-    starGeo.dispose()
-    starMat.dispose()
+    killFlights()
+    clearLocations()
+    staticDisposables.forEach(d => d.dispose())
 })
 </script>

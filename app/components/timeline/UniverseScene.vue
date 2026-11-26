@@ -3,365 +3,269 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * The 3D timeline (LRGUI / nPwc3): one poster per title along a spiral or a
+ * helix, in the timeline's own order, with a softly lit path between them.
+ * Loaded lazily through UniverseCanvas; never import this from a page.
+ *
+ * Quality caps the star, nebula and sparkle counts (the canvas remounts the
+ * scene when it changes). Under reduced motion the camera jumps instead of
+ * flying and stars, nebulae and posters stand still.
+ */
 import {
     Group, Mesh, PlaneGeometry, MeshBasicMaterial, BufferGeometry,
     Float32BufferAttribute, Points, ShaderMaterial, AdditiveBlending,
     Color, Vector3, Raycaster, Vector2, CatmullRomCurve3,
     TubeGeometry, DoubleSide, CanvasTexture, SRGBColorSpace,
-    LinearFilter, FrontSide
+    LinearFilter, FrontSide,
 } from 'three'
 import { gsap } from 'gsap'
 import { useRenderLoop, useTres } from '@tresjs/core'
-import type { Database } from '~/types/supabase'
-import type { UniverseLayout } from '~/types/universe'
+import type { PhaseLabel } from '#shared/schemas'
+import { boundsOf, overviewDistance, stepIndex, timelinePositions } from '~/utils/timelineLayout'
+import { flightDuration, type QualityPreset, type SceneMotion, type View3dMovement, type View3dShape } from '~/utils/view3d'
+import type { CameraCommand, UniverseItem } from '~/types/universe'
 
-type Title = Database['public']['Tables']['titles']['Row']
-type ProgressStatus = 'queued' | 'watching' | 'watched' | 'skipped'
-
-const props = withDefaults(defineProps<{
-    titles: Title[]
-    progressMap: Map<number, ProgressStatus>
-    hoveredId: number | null
-    selectedId: number | null
+const props = defineProps<{
+    items: UniverseItem[]
     focusedIndex: number
-    themeBg?: string
-    layout?: UniverseLayout
-}>(), { themeBg: '#050508', layout: 'phase' })
+    hoveredSlug: string | null
+    shape: View3dShape
+    movement: View3dMovement
+    posterTitles: boolean
+    motion: SceneMotion
+    preset: QualityPreset
+    command: CameraCommand | null
+    bgColor: string
+}>()
 
 const emit = defineEmits<{
-    hover: [id: number | null]
-    select: [id: number | null]
+    hover: [slug: string | null]
+    select: [index: number]
     'update:focusedIndex': [index: number]
 }>()
 
-const { settings } = useSettings()
 const { showFps, sample } = useRenderStats()
 
-const phaseColors: Record<number, { primary: string; accent: string; bg: string; dark: string }> = {
-    1: { primary: '#EF4444', accent: '#FCA5A5', bg: '#3a1218', dark: '#1e0a0e' },
-    2: { primary: '#F97316', accent: '#FDBA74', bg: '#3a1e0c', dark: '#1e1006' },
-    3: { primary: '#EAB308', accent: '#FDE047', bg: '#3a2e0a', dark: '#1e1805' },
-    4: { primary: '#8B5CF6', accent: '#C4B5FD', bg: '#28186a', dark: '#160e38' },
-    5: { primary: '#A78BFA', accent: '#DDD6FE', bg: '#2c1468', dark: '#180c38' },
-    6: { primary: '#14B8A6', accent: '#5EEAD4', bg: '#0a3a38', dark: '#061e1d' },
-    100: { primary: '#6B7280', accent: '#D1D5DB', bg: '#1e2028', dark: '#13141a' },
-    101: { primary: '#B45309', accent: '#FCD34D', bg: '#2e1a06', dark: '#1a0e03' },
-    102: { primary: '#DC2626', accent: '#FCA5A5', bg: '#2e0a0a', dark: '#1a0505' },
-    103: { primary: '#6366F1', accent: '#A5B4FC', bg: '#1e1e3a', dark: '#10101e' },
+interface PhaseColors { primary: string, bg: string, dark: string }
+
+const NEUTRAL: PhaseColors = { primary: '#6B7280', bg: '#1e2028', dark: '#13141a' }
+const PHASE_COLORS: Partial<Record<PhaseLabel, PhaseColors>> = {
+    'Phase 1': { primary: '#EF4444', bg: '#3a1218', dark: '#1e0a0e' },
+    'Phase 2': { primary: '#F97316', bg: '#3a1e0c', dark: '#1e1006' },
+    'Phase 3': { primary: '#EAB308', bg: '#3a2e0a', dark: '#1e1805' },
+    'Phase 4': { primary: '#8B5CF6', bg: '#28186a', dark: '#160e38' },
+    'Phase 5': { primary: '#A78BFA', bg: '#2c1468', dark: '#180c38' },
+    'Phase 6': { primary: '#14B8A6', bg: '#0a3a38', dark: '#061e1d' },
+    'Pre-Phase 1': { primary: '#B45309', bg: '#2e1a06', dark: '#1a0e03' },
+    'Pre-Phase 4': { primary: '#DC2626', bg: '#2e0a0a', dark: '#1a0505' },
+    'Phase 1-5': { primary: '#6366F1', bg: '#1e1e3a', dark: '#10101e' },
 }
 
-function getPhaseNumber(phase: string | null): number {
-    if (!phase) return 100
-    if (phase.includes('Pre-Phase 1')) return 101
-    if (phase.includes('Pre-Phase')) return 102
-    if (phase.includes('1-5') || phase.includes('1-3') || phase.includes('spanning')) return 103
-    const match = phase.match(/Phase\s+(\d+)/)
-    return match ? parseInt(match[1]) : 100
+function phaseColors(phase: PhaseLabel | null): PhaseColors {
+    return (phase && PHASE_COLORS[phase]) || NEUTRAL
 }
 
-function getPhaseColors(phase: string | null) {
-    return phaseColors[getPhaseNumber(phase)] ?? phaseColors[100]
-}
-
-function hexToRgb(hex: string) {
+function rgbOf(hex: string) {
     const c = new Color(hex)
     return { r: Math.round(c.r * 255), g: Math.round(c.g * 255), b: Math.round(c.b * 255) }
 }
 
 const posterImageCache = new Map<string, HTMLImageElement>()
 
+/** TMDB images go through the same-origin proxy so the canvas stays untainted. */
 function posterProxyUrl(tmdbUrl: string): string {
     const match = tmdbUrl.match(/\/t\/p\/(w\d+\/.+\.jpg)/)
-    if (match) return `/api/poster/${match[1]}`
-    return tmdbUrl
+    return match ? `/api/poster/${match[1]}` : tmdbUrl
 }
 
 function loadPosterImage(url: string): Promise<HTMLImageElement> {
     const proxyUrl = posterProxyUrl(url)
-    if (posterImageCache.has(proxyUrl)) return Promise.resolve(posterImageCache.get(proxyUrl)!)
+    const cached = posterImageCache.get(proxyUrl)
+    if (cached) return Promise.resolve(cached)
     return new Promise((resolve, reject) => {
         const img = new Image()
-        img.onload = () => { posterImageCache.set(proxyUrl, img); resolve(img) }
+        img.onload = () => {
+            posterImageCache.set(proxyUrl, img)
+            resolve(img)
+        }
         img.onerror = reject
         img.src = proxyUrl
     })
 }
 
-function createPosterTexture(title: Title, status: ProgressStatus | undefined, posterImg?: HTMLImageElement): CanvasTexture {
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+    const lines: string[] = []
+    let current = ''
+    for (const word of text.split(' ')) {
+        const candidate = current ? `${current} ${word}` : word
+        if (ctx.measureText(candidate).width > maxWidth && current) {
+            lines.push(current)
+            current = word
+        }
+        else {
+            current = candidate
+        }
+    }
+    if (current) lines.push(current)
+    return lines
+}
+
+function drawWatchedMark(ctx: CanvasRenderingContext2D, w: number) {
+    ctx.fillStyle = 'rgba(52,211,153,0.9)'
+    ctx.beginPath()
+    ctx.arc(w - 18, 18, 10, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#070A12'
+    ctx.lineWidth = 2.5
+    ctx.beginPath()
+    ctx.moveTo(w - 23, 18)
+    ctx.lineTo(w - 19.5, 21.5)
+    ctx.lineTo(w - 13, 14.5)
+    ctx.stroke()
+}
+
+function createPosterTexture(item: UniverseItem, img?: HTMLImageElement): CanvasTexture {
     const w = 280
     const h = 400
     const canvas = document.createElement('canvas')
     canvas.width = w
     canvas.height = h
-    const ctx = canvas.getContext('2d')!
-    const colors = getPhaseColors(title.phase)
-    const rgb = hexToRgb(colors.primary)
-
-    if (posterImg) {
-        const imgAspect = posterImg.width / posterImg.height
-        const canvasAspect = w / h
-        let sx = 0, sy = 0, sw = posterImg.width, sh = posterImg.height
-        if (imgAspect > canvasAspect) {
-            sw = posterImg.height * canvasAspect
-            sx = (posterImg.width - sw) / 2
-        } else {
-            sh = posterImg.width / canvasAspect
-            sy = (posterImg.height - sh) / 2
-        }
-        ctx.drawImage(posterImg, sx, sy, sw, sh, 0, 0, w, h)
-
-        const bottomGrad = ctx.createLinearGradient(0, h * 0.55, 0, h)
-        bottomGrad.addColorStop(0, 'rgba(0,0,0,0)')
-        bottomGrad.addColorStop(0.4, 'rgba(0,0,0,0.6)')
-        bottomGrad.addColorStop(1, 'rgba(0,0,0,0.92)')
-        ctx.fillStyle = bottomGrad
-        ctx.fillRect(0, h * 0.55, w, h * 0.45)
-
-        const topGrad = ctx.createLinearGradient(0, 0, 0, h * 0.15)
-        topGrad.addColorStop(0, 'rgba(0,0,0,0.5)')
-        topGrad.addColorStop(1, 'rgba(0,0,0,0)')
-        ctx.fillStyle = topGrad
-        ctx.fillRect(0, 0, w, h * 0.15)
-
-        ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},0.4)`
-        ctx.lineWidth = 2
-        ctx.beginPath()
-        ctx.roundRect(1, 1, w - 2, h - 2, 6)
-        ctx.stroke()
-
-        const titleText = title.title.toUpperCase()
-        ctx.font = 'bold 16px system-ui'
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'bottom'
-        const maxWidth = w - 30
-        const words = titleText.split(' ')
-        const lines: string[] = []
-        let currentLine = ''
-        for (const word of words) {
-            const test = currentLine ? `${currentLine} ${word}` : word
-            if (ctx.measureText(test).width > maxWidth && currentLine) {
-                lines.push(currentLine)
-                currentLine = word
-            } else {
-                currentLine = test
-            }
-        }
-        if (currentLine) lines.push(currentLine)
-
-        const lineHeight = 20
-        const bottomY = h - 14
-        const displayLines = lines.slice(0, 2)
-        displayLines.forEach((line, i) => {
-            const y = bottomY - (displayLines.length - 1 - i) * lineHeight
-            ctx.fillStyle = 'rgba(0,0,0,0.7)'
-            ctx.fillText(line, w / 2 + 1, y + 1, maxWidth)
-            ctx.fillStyle = '#ffffff'
-            ctx.globalAlpha = 0.95
-            ctx.fillText(line, w / 2, y, maxWidth)
-        })
-        ctx.globalAlpha = 1
-
-        if (status === 'watched') {
-            ctx.fillStyle = 'rgba(34,197,94,0.8)'
-            ctx.beginPath()
-            ctx.arc(w - 18, 18, 10, 0, Math.PI * 2)
-            ctx.fill()
-            ctx.font = 'bold 11px system-ui'
-            ctx.textAlign = 'center'
-            ctx.textBaseline = 'middle'
-            ctx.fillStyle = '#ffffff'
-            ctx.fillText('✓', w - 18, 18)
-        }
-
-        const bottomAccent = ctx.createLinearGradient(0, h - 4, w, h - 4)
-        bottomAccent.addColorStop(0, 'transparent')
-        bottomAccent.addColorStop(0.2, `rgba(${rgb.r},${rgb.g},${rgb.b},0.5)`)
-        bottomAccent.addColorStop(0.8, `rgba(${rgb.r},${rgb.g},${rgb.b},0.5)`)
-        bottomAccent.addColorStop(1, 'transparent')
-        ctx.fillStyle = bottomAccent
-        ctx.fillRect(0, h - 3, w, 3)
-    } else {
-        const grad = ctx.createLinearGradient(0, 0, 0, h)
-        grad.addColorStop(0, colors.bg)
-        grad.addColorStop(0.35, colors.dark)
-        grad.addColorStop(0.65, colors.dark)
-        grad.addColorStop(1, colors.bg)
-        ctx.fillStyle = grad
-        ctx.fillRect(0, 0, w, h)
-
-        ctx.save()
-        ctx.globalAlpha = 0.04
-        for (let y = 0; y < h; y += 2) {
-            for (let x = 0; x < w; x += 2) {
-                if (Math.random() > 0.5) {
-                    ctx.fillStyle = '#ffffff'
-                    ctx.fillRect(x, y, 1, 1)
-                }
-            }
-        }
-        ctx.restore()
-
-        ctx.save()
-        const topGlow = ctx.createRadialGradient(w / 2, -10, 0, w / 2, -10, w * 0.9)
-        topGlow.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},0.25)`)
-        topGlow.addColorStop(0.5, `rgba(${rgb.r},${rgb.g},${rgb.b},0.06)`)
-        topGlow.addColorStop(1, 'transparent')
-        ctx.fillStyle = topGlow
-        ctx.fillRect(0, 0, w, h * 0.6)
-        ctx.restore()
-
-        ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},0.6)`
-        ctx.lineWidth = 2
-        ctx.beginPath()
-        ctx.roundRect(1, 1, w - 2, h - 2, 6)
-        ctx.stroke()
-
-        const titleText = title.title.toUpperCase()
-        ctx.fillStyle = '#ffffff'
-        ctx.font = 'bold 18px system-ui'
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'top'
-        const maxWidth = w - 40
-        const words = titleText.split(' ')
-        const lines: string[] = []
-        let currentLine = ''
-        for (const word of words) {
-            const test = currentLine ? `${currentLine} ${word}` : word
-            if (ctx.measureText(test).width > maxWidth && currentLine) {
-                lines.push(currentLine)
-                currentLine = word
-            } else {
-                currentLine = test
-            }
-        }
-        if (currentLine) lines.push(currentLine)
-
-        const lineHeight = 23
-        const titleStartY = h / 2 - (lines.length * lineHeight) / 2
-        lines.slice(0, 3).forEach((line, i) => {
-            ctx.fillStyle = 'rgba(0,0,0,0.5)'
-            ctx.fillText(line, w / 2 + 1, titleStartY + i * lineHeight + 1, maxWidth)
-            ctx.fillStyle = '#ffffff'
-            ctx.globalAlpha = 0.95
-            ctx.fillText(line, w / 2, titleStartY + i * lineHeight, maxWidth)
-        })
-        ctx.globalAlpha = 1
-
-        if (status === 'watched') {
-            const badgeY = h - 42
-            ctx.fillStyle = 'rgba(34,197,94,0.12)'
-            ctx.beginPath()
-            ctx.roundRect(w / 2 - 40, badgeY, 80, 20, 10)
-            ctx.fill()
-            ctx.fillStyle = '#4ADE80'
-            ctx.font = 'bold 9px system-ui'
-            ctx.textBaseline = 'middle'
-            ctx.fillText('✓  WATCHED', w / 2, badgeY + 10)
-        }
-
-        const bottomAccent = ctx.createLinearGradient(0, h - 6, w, h - 6)
-        bottomAccent.addColorStop(0, 'transparent')
-        bottomAccent.addColorStop(0.2, `rgba(${rgb.r},${rgb.g},${rgb.b},0.4)`)
-        bottomAccent.addColorStop(0.8, `rgba(${rgb.r},${rgb.g},${rgb.b},0.4)`)
-        bottomAccent.addColorStop(1, 'transparent')
-        ctx.fillStyle = bottomAccent
-        ctx.fillRect(0, h - 3, w, 2)
-    }
-
+    const ctx = canvas.getContext('2d')
     const tex = new CanvasTexture(canvas)
     tex.colorSpace = SRGBColorSpace
     tex.minFilter = LinearFilter
     tex.magFilter = LinearFilter
+    if (!ctx) return tex
+
+    const colors = phaseColors(item.phase)
+    const rgb = rgbOf(colors.primary)
+    const name = item.title.toUpperCase()
+
+    if (img) {
+        const imgAspect = img.width / img.height
+        const canvasAspect = w / h
+        let sx = 0, sy = 0, sw = img.width, sh = img.height
+        if (imgAspect > canvasAspect) {
+            sw = img.height * canvasAspect
+            sx = (img.width - sw) / 2
+        }
+        else {
+            sh = img.width / canvasAspect
+            sy = (img.height - sh) / 2
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h)
+
+        if (props.posterTitles) {
+            const shade = ctx.createLinearGradient(0, h * 0.55, 0, h)
+            shade.addColorStop(0, 'rgba(0,0,0,0)')
+            shade.addColorStop(0.4, 'rgba(0,0,0,0.6)')
+            shade.addColorStop(1, 'rgba(0,0,0,0.92)')
+            ctx.fillStyle = shade
+            ctx.fillRect(0, h * 0.55, w, h * 0.45)
+            ctx.font = 'bold 16px system-ui'
+            ctx.textAlign = 'center'
+            ctx.textBaseline = 'bottom'
+            const lines = wrapLines(ctx, name, w - 30).slice(0, 2)
+            lines.forEach((line, i) => {
+                const y = h - 14 - (lines.length - 1 - i) * 20
+                ctx.fillStyle = '#ffffff'
+                ctx.fillText(line, w / 2, y, w - 30)
+            })
+        }
+    }
+    else {
+        // No image (offline, blocked or missing): a phase-tinted card that
+        // always carries the title, otherwise it could not be told apart.
+        const fill = ctx.createLinearGradient(0, 0, 0, h)
+        fill.addColorStop(0, colors.bg)
+        fill.addColorStop(0.5, colors.dark)
+        fill.addColorStop(1, colors.bg)
+        ctx.fillStyle = fill
+        ctx.fillRect(0, 0, w, h)
+        ctx.font = 'bold 18px system-ui'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'top'
+        const lines = wrapLines(ctx, name, w - 40).slice(0, 3)
+        const top = h / 2 - (lines.length * 23) / 2
+        lines.forEach((line, i) => {
+            ctx.fillStyle = '#ffffff'
+            ctx.fillText(line, w / 2, top + i * 23, w - 40)
+        })
+    }
+
+    ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},0.5)`
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.roundRect(1, 1, w - 2, h - 2, 6)
+    ctx.stroke()
+    if (item.status === 'watched') drawWatchedMark(ctx, w)
+    tex.needsUpdate = true
     return tex
 }
 
-// Poster textures are cached per (title, watched-state, has-image); only the
-// watched badge changes the drawing, so other statuses share one texture.
+// Textures are cached per (title, watched, has-image); only the watched mark
+// changes the drawing, so the other statuses share one texture.
 const posterTexCache = new Map<string, CanvasTexture>()
 
-function getPosterTexture(title: Title, status: ProgressStatus | undefined, img?: HTMLImageElement): CanvasTexture {
-    const key = `${title.id}:${status === 'watched' ? 'w' : 'o'}:${img ? 'img' : 'flat'}`
+function posterTexture(item: UniverseItem, img?: HTMLImageElement): CanvasTexture {
+    const key = `${item.slug}:${item.status === 'watched' ? 'w' : 'o'}:${img ? 'img' : 'flat'}`
     let tex = posterTexCache.get(key)
     if (!tex) {
-        tex = createPosterTexture(title, status, img)
+        tex = createPosterTexture(item, img)
         posterTexCache.set(key, tex)
     }
     return tex
 }
 
-// One white radial-gradient texture shared by every halo and nebula; the
-// per-mesh tint comes from MeshBasicMaterial.color (multiplies the map).
-function createWhiteGlowTexture(): CanvasTexture {
+// One white radial texture shared by every halo and nebula; the tint comes
+// from MeshBasicMaterial.color.
+function createSoftDiscTexture(): CanvasTexture {
     const size = 256
     const canvas = document.createElement('canvas')
     canvas.width = size
     canvas.height = size
-    const ctx = canvas.getContext('2d')!
-    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
-    grad.addColorStop(0, 'rgba(255,255,255,0.6)')
-    grad.addColorStop(0.2, 'rgba(255,255,255,0.25)')
-    grad.addColorStop(0.5, 'rgba(255,255,255,0.06)')
-    grad.addColorStop(0.8, 'rgba(255,255,255,0.01)')
-    grad.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = grad
-    ctx.fillRect(0, 0, size, size)
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+        const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+        grad.addColorStop(0, 'rgba(255,255,255,0.6)')
+        grad.addColorStop(0.2, 'rgba(255,255,255,0.25)')
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.06)')
+        grad.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.fillStyle = grad
+        ctx.fillRect(0, 0, size, size)
+    }
     const tex = new CanvasTexture(canvas)
     tex.minFilter = LinearFilter
     return tex
 }
 
-// Phase-specific camera presets: each phase group occupies a different region of 3D space
-const phaseLayouts: Record<number, {
-    center: Vector3
-    cameraOffset: Vector3
-    cardSpacing: number
-    arcRadius: number
-    arcAngle: number
-    yOffset: number
-}> = {
-    1: { center: new Vector3(0, 0, 0), cameraOffset: new Vector3(0, 3, 12), cardSpacing: 4.5, arcRadius: 12, arcAngle: Math.PI * 0.6, yOffset: 0 },
-    2: { center: new Vector3(25, 3, -8), cameraOffset: new Vector3(3, 5, 10), cardSpacing: 5, arcRadius: 10, arcAngle: Math.PI * 0.5, yOffset: 3 },
-    3: { center: new Vector3(50, -2, 5), cameraOffset: new Vector3(-2, 4, 11), cardSpacing: 4.5, arcRadius: 11, arcAngle: Math.PI * 0.55, yOffset: -2 },
-    4: { center: new Vector3(15, 6, -25), cameraOffset: new Vector3(2, 3, 13), cardSpacing: 4, arcRadius: 14, arcAngle: Math.PI * 0.7, yOffset: 6 },
-    5: { center: new Vector3(-20, -1, -18), cameraOffset: new Vector3(-3, 5, 12), cardSpacing: 3.5, arcRadius: 13, arcAngle: Math.PI * 0.65, yOffset: -1 },
-    6: { center: new Vector3(40, 4, -35), cameraOffset: new Vector3(0, 4, 10), cardSpacing: 5, arcRadius: 8, arcAngle: Math.PI * 0.4, yOffset: 4 },
-    100: { center: new Vector3(-35, -5, 15), cameraOffset: new Vector3(-2, 3, 10), cardSpacing: 4, arcRadius: 10, arcAngle: Math.PI * 0.5, yOffset: -5 },
-    101: { center: new Vector3(-45, 2, -10), cameraOffset: new Vector3(-3, 4, 9), cardSpacing: 5, arcRadius: 6, arcAngle: Math.PI * 0.3, yOffset: 2 },
-    102: { center: new Vector3(-30, 8, -30), cameraOffset: new Vector3(-2, 5, 11), cardSpacing: 4, arcRadius: 10, arcAngle: Math.PI * 0.5, yOffset: 8 },
-    103: { center: new Vector3(60, 0, 15), cameraOffset: new Vector3(3, 3, 10), cardSpacing: 5, arcRadius: 7, arcAngle: Math.PI * 0.35, yOffset: 0 },
-}
-
-function getLayoutForPhase(phaseNum: number) {
-    return phaseLayouts[phaseNum] ?? phaseLayouts[1]
-}
-
 const scene = new Group()
 const raycaster = new Raycaster()
+const pointerVec = new Vector2()
 
 interface CardEntry {
     card: Mesh
     halo: Mesh
-    titleId: number
+    slug: string
     basePos: Vector3
-    phaseNum: number
     index: number
 }
 
 const cardMeshes: CardEntry[] = []
 let clickTargets: Mesh[] = []
-let sortedTitles: Title[] = []
+let positions: Vector3[] = []
 
-// Shared GPU resources (created once, disposed on unmount)
 const CARD_W = 2.2
 const CARD_H = 3.15
 const FOV = 55
 const cardGeo = new PlaneGeometry(CARD_W, CARD_H)
 const haloGeo = new PlaneGeometry(CARD_W * 3, CARD_H * 2.8)
 const nebulaGeo = new PlaneGeometry(1, 1)
-const sharedGlowTex = createWhiteGlowTexture()
+const softDiscTex = createSoftDiscTexture()
 
-// Stars
-const starCount = 3000
+// Stars (count capped by the quality preset).
+const starCount = props.preset.stars
 const starGeo = new BufferGeometry()
 const starPositions = new Float32Array(starCount * 3)
 const starSizes = new Float32Array(starCount)
@@ -383,6 +287,7 @@ starGeo.setAttribute('position', new Float32BufferAttribute(starPositions, 3))
 starGeo.setAttribute('aSize', new Float32BufferAttribute(starSizes, 1))
 starGeo.setAttribute('aColor', new Float32BufferAttribute(starColors, 3))
 
+const starTime = { value: 0 }
 const starMat = new ShaderMaterial({
     vertexShader: `
         attribute float aSize;
@@ -406,12 +311,12 @@ const starMat = new ShaderMaterial({
             float d = length(gl_PointCoord - vec2(0.5));
             if (d > 0.5) discard;
             float core = 1.0 - smoothstep(0.0, 0.1, d);
-            float glow = 1.0 - smoothstep(0.0, 0.5, d);
+            float halo = 1.0 - smoothstep(0.0, 0.5, d);
             vec3 col = mix(vColor, vec3(1.0), core * 0.7);
-            gl_FragColor = vec4(col, (glow * 0.55 + core * 0.55) * vAlpha);
+            gl_FragColor = vec4(col, (halo * 0.55 + core * 0.55) * vAlpha);
         }
     `,
-    uniforms: { uTime: { value: 0 } },
+    uniforms: { uTime: starTime },
     transparent: true,
     blending: AdditiveBlending,
     depthWrite: false,
@@ -422,11 +327,23 @@ scene.add(stars)
 const nebulaGroup = new Group()
 scene.add(nebulaGroup)
 
-const staticDisposables: { dispose: () => void }[] = [starGeo, starMat, sharedGlowTex, cardGeo, haloGeo, nebulaGeo]
+const staticDisposables: { dispose: () => void }[] = [starGeo, starMat, softDiscTex, cardGeo, haloGeo, nebulaGeo]
 
-function addNebula(x: number, y: number, z: number, color: string, size: number) {
+const NEBULAE: Array<[number, number, number, string, number]> = [
+    [0, 2, -15, '#EF4444', 40],
+    [25, 5, -20, '#F97316', 35],
+    [-20, 2, -28, '#A78BFA', 40],
+    [40, 6, -45, '#14B8A6', 35],
+    [15, 10, -35, '#805AD5', 55],
+    [50, 0, -10, '#EAB308', 45],
+    [-35, -3, 5, '#6B7280', 30],
+    [-45, 4, -18, '#B45309', 25],
+    [-30, 10, -38, '#DC2626', 30],
+    [60, 2, 5, '#6366F1', 28],
+]
+for (const [x, y, z, color, size] of NEBULAE.slice(0, props.preset.nebulae)) {
     const mat = new MeshBasicMaterial({
-        map: sharedGlowTex, color, transparent: true, opacity: 0.12,
+        map: softDiscTex, color, transparent: true, opacity: 0.12,
         blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
     })
     staticDisposables.push(mat)
@@ -437,193 +354,36 @@ function addNebula(x: number, y: number, z: number, color: string, size: number)
     nebulaGroup.add(m)
 }
 
-// Place nebulae near each phase cluster
-addNebula(0, 2, -15, '#EF4444', 40)
-addNebula(25, 5, -20, '#F97316', 35)
-addNebula(50, 0, -10, '#EAB308', 45)
-addNebula(15, 10, -35, '#805AD5', 55)
-addNebula(-20, 2, -28, '#A78BFA', 40)
-addNebula(40, 6, -45, '#14B8A6', 35)
-addNebula(-35, -3, 5, '#6B7280', 30)
-addNebula(-45, 4, -18, '#B45309', 25)
-addNebula(-30, 10, -38, '#DC2626', 30)
-addNebula(60, 2, 5, '#6366F1', 28)
-
 const pathGroup = new Group()
 scene.add(pathGroup)
-
 const cardGroup = new Group()
 scene.add(cardGroup)
 
-let currentLayout: UniverseLayout | null = null
 const cardDisposables: { dispose: () => void }[] = []
 const pathDisposables: { dispose: () => void }[] = []
 const pathOpacity = { value: 1 }
+const pathTime = { value: 0 }
+const pathOpacityUniform = { value: 1 }
 
-function computePositions(titles: Title[], layoutType: UniverseLayout): Vector3[] {
-    const count = titles.length
-    if (count === 0) return []
-
-    if (layoutType === 'spiral') {
-        // Constant arc-length stepping: equal gaps between neighbours from the
-        // centre out, instead of cramming the inner turns.
-        const spacing = 4.6
-        const startRadius = 5
-        const growthPerRadian = 1.1
-        let angle = 0
-        return titles.map(() => {
-            const r = startRadius + growthPerRadian * angle
-            const p = new Vector3(Math.cos(angle) * r, Math.sin(angle * 0.9) * 1.2, Math.sin(angle) * r)
-            angle += spacing / r
-            return p
-        })
-    }
-
-    if (layoutType === 'zigzag') {
-        const spacing = 4.5
-        const amplitude = 8
-        const depthAmp = 6
-        const totalLength = (count - 1) * spacing
-        const startX = -totalLength / 2
-        return titles.map((_, i) => {
-            const x = startX + i * spacing
-            const side = i % 2 === 0 ? 1 : -1
-            const progress = count > 1 ? i / (count - 1) : 0.5
-            const y = side * amplitude * 0.5
-            const z = Math.sin(progress * Math.PI) * -depthAmp
-            return new Vector3(x, y, z)
-        })
-    }
-
-    if (layoutType === 'grid') {
-        const cols = Math.ceil(Math.sqrt(count * 1.5))
-        const spacingX = 5
-        const spacingZ = 6
-        const totalW = (cols - 1) * spacingX
-        const rows = Math.ceil(count / cols)
-        const totalD = (rows - 1) * spacingZ
-        return titles.map((_, i) => {
-            const col = i % cols
-            const row = Math.floor(i / cols)
-            const x = col * spacingX - totalW / 2
-            const z = row * spacingZ - totalD / 2
-            const y = Math.sin(col * 0.8) * Math.cos(row * 0.8) * 1.5
-            return new Vector3(x, y, z)
-        })
-    }
-
-    if (layoutType === 'helix') {
-        // Single continuous helix: chronology flows along one strand and the
-        // height stays within what the camera pitch clamp can actually see.
-        const turns = 2.5
-        const heightRange = 28
-        const radius = 13
-        return titles.map((_, i) => {
-            const t = i / (count - 1 || 1)
-            const angle = t * Math.PI * 2 * turns
-            return new Vector3(
-                Math.cos(angle) * radius,
-                t * heightRange - heightRange / 2,
-                Math.sin(angle) * radius,
-            )
-        })
-    }
-
-    if (layoutType === 'galaxy') {
-        // Contiguous chronological runs per arm (no i % arms interleaving, so
-        // the connecting path never zigzags through the core) and sqrt-radius
-        // for even density instead of a crammed centre.
-        const arms = 3
-        const perArm = Math.ceil(count / arms)
-        return titles.map((_, i) => {
-            const arm = Math.floor(i / perArm)
-            const k = i - arm * perArm
-            const t = k / (perArm - 1 || 1)
-            const armOffset = (arm / arms) * Math.PI * 2
-            const angle = armOffset + t * Math.PI * 1.7
-            const r = 6 + Math.sqrt(t) * 32
-            const y = Math.sin(i * 2.7) * 1.2 * (1 - t) + Math.sin(angle) * 1.5 * t
-            return new Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r)
-        })
-    }
-
-    if (layoutType === 'ring') {
-        const radius = 25
-        return titles.map((_, i) => {
-            const angle = (i / count) * Math.PI * 2
-            const wobbleY = Math.sin(angle * 3) * 3
-            const wobbleR = Math.cos(angle * 5) * 2
-            return new Vector3(
-                Math.cos(angle) * (radius + wobbleR),
-                wobbleY,
-                Math.sin(angle) * (radius + wobbleR),
-            )
-        })
-    }
-
-    if (layoutType === 'sphere') {
-        const radius = 22
-        const goldenAngle = Math.PI * (3 - Math.sqrt(5))
-        return titles.map((_, i) => {
-            const y = 1 - (i / (count - 1 || 1)) * 2
-            const radiusAtY = Math.sqrt(1 - y * y)
-            const theta = goldenAngle * i
-            return new Vector3(
-                Math.cos(theta) * radiusAtY * radius,
-                y * radius,
-                Math.sin(theta) * radiusAtY * radius,
-            )
-        })
-    }
-
-    if (layoutType === 'vortex') {
-        const maxRadius = 28
-        const height = 30
-        const turns = 5
-        return titles.map((_, i) => {
-            const t = i / (count - 1 || 1)
-            const angle = t * Math.PI * 2 * turns
-            const r = maxRadius * (1 - t * 0.7)
-            const y = t * height - height / 2
-            const wobble = Math.sin(t * Math.PI * 8) * 1.5 * (1 - t)
-            return new Vector3(Math.cos(angle) * (r + wobble), y, Math.sin(angle) * (r + wobble))
-        })
-    }
-
-    // 'phase' layout: original phase-cluster arc positioning
-    const phaseGroups = new Map<number, { indices: number[] }>()
-    titles.forEach((title, i) => {
-        const p = getPhaseNumber(title.phase)
-        if (!phaseGroups.has(p)) phaseGroups.set(p, { indices: [] })
-        phaseGroups.get(p)!.indices.push(i)
-    })
-
-    const positions = new Array<Vector3>(count)
-    for (const [phaseNum, group] of phaseGroups) {
-        const pl = getLayoutForPhase(phaseNum)
-        const gc = group.indices.length
-        group.indices.forEach((globalIdx, localIdx) => {
-            const t = gc > 1 ? localIdx / (gc - 1) : 0.5
-            const angle = -pl.arcAngle / 2 + t * pl.arcAngle
-            const x = pl.center.x + Math.sin(angle) * pl.arcRadius
-            const y = pl.yOffset + Math.sin(t * Math.PI) * 2.5 + Math.cos(angle * 2) * 0.8
-            const z = pl.center.z + Math.cos(angle) * pl.arcRadius * 0.4
-            positions[globalIdx] = new Vector3(x, y, z)
-        })
-    }
-    return positions
+function computePositions(): Vector3[] {
+    return timelinePositions(props.shape, props.items.length).map(([x, y, z]) => new Vector3(x, y, z))
 }
 
-function buildPath(positions: Vector3[]) {
-    while (pathGroup.children.length > 0) pathGroup.remove(pathGroup.children[0])
+function clearGroup(group: Group) {
+    while (group.children.length > 0) {
+        const child = group.children[0]
+        if (child) group.remove(child)
+    }
+}
+
+function buildPath(points: Vector3[]) {
+    clearGroup(pathGroup)
     pathDisposables.forEach(d => d.dispose())
     pathDisposables.length = 0
+    if (points.length < 2) return
 
-    if (positions.length < 2) return
-
-    const curve = new CatmullRomCurve3(positions.map(p => p.clone()), false, 'catmullrom', 0.3)
-    const tubeGeo = new TubeGeometry(curve, positions.length * 12, 0.015, 6, false)
-    pathDisposables.push(tubeGeo)
+    const curve = new CatmullRomCurve3(points.map(p => p.clone()), false, 'catmullrom', 0.3)
+    const tubeGeo = new TubeGeometry(curve, points.length * 12, 0.015, 6, false)
     const tubeMat = new ShaderMaterial({
         vertexShader: `
             varying vec2 vUv;
@@ -636,20 +396,20 @@ function buildPath(positions: Vector3[]) {
             void main() {
                 float energy = sin(vUv.x * 50.0 - uTime * 3.5) * 0.5 + 0.5;
                 float alpha = 0.05 + energy * 0.18;
-                vec3 c1 = vec3(0.93, 0.26, 0.26);
+                vec3 c1 = vec3(0.96, 0.65, 0.14);
                 vec3 c2 = vec3(0.55, 0.36, 0.96);
-                vec3 c3 = vec3(0.08, 0.72, 0.65);
-                vec3 color = vUv.x < 0.5 ? mix(c1, c2, vUv.x * 2.0) : mix(c2, c3, (vUv.x - 0.5) * 2.0);
+                vec3 color = mix(c1, c2, vUv.x);
                 gl_FragColor = vec4(color, alpha * uOpacity);
             }
         `,
-        uniforms: { uTime: { value: 0 }, uOpacity: { value: pathOpacity.value } },
+        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform },
         transparent: true, blending: AdditiveBlending, depthWrite: false,
     })
-    pathDisposables.push(tubeMat)
+    pathDisposables.push(tubeGeo, tubeMat)
     pathGroup.add(new Mesh(tubeGeo, tubeMat))
 
-    const dotCount = positions.length * 5
+    const dotCount = points.length * props.preset.pathDotsPerTitle
+    if (dotCount === 0) return
     const dotGeo = new BufferGeometry()
     const dPos = new Float32Array(dotCount * 3)
     const dSizes = new Float32Array(dotCount)
@@ -657,75 +417,63 @@ function buildPath(positions: Vector3[]) {
     for (let i = 0; i < dotCount; i++) {
         const t = i / dotCount
         const p = curve.getPoint(t)
-        dPos[i * 3] = p.x; dPos[i * 3 + 1] = p.y; dPos[i * 3 + 2] = p.z
+        dPos[i * 3] = p.x
+        dPos[i * 3 + 1] = p.y
+        dPos[i * 3 + 2] = p.z
         dSizes[i] = 1.0 + Math.random() * 1.5
         dProgress[i] = t
     }
     dotGeo.setAttribute('position', new Float32BufferAttribute(dPos, 3))
     dotGeo.setAttribute('aSize', new Float32BufferAttribute(dSizes, 1))
     dotGeo.setAttribute('aProgress', new Float32BufferAttribute(dProgress, 1))
-    pathDisposables.push(dotGeo)
-
     const dotMat = new ShaderMaterial({
         vertexShader: `
             attribute float aSize;
             attribute float aProgress;
             uniform float uTime;
             varying float vAlpha;
-            varying vec3 vColor;
             void main() {
                 float wave = sin(aProgress * 70.0 - uTime * 4.5) * 0.5 + 0.5;
                 vAlpha = 0.15 + wave * 0.5;
-                vec3 c1 = vec3(0.93, 0.26, 0.26);
-                vec3 c2 = vec3(0.55, 0.36, 0.96);
-                vec3 c3 = vec3(0.08, 0.72, 0.65);
-                vColor = aProgress < 0.5 ? mix(c1, c2, aProgress * 2.0) : mix(c2, c3, (aProgress - 0.5) * 2.0);
                 vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-                gl_PointSize = aSize * wave * (25.0 / -mvPos.z);
+                gl_PointSize = aSize * (0.4 + wave * 0.6) * (25.0 / -mvPos.z);
                 gl_Position = projectionMatrix * mvPos;
             }
         `,
         fragmentShader: `
             uniform float uOpacity;
             varying float vAlpha;
-            varying vec3 vColor;
             void main() {
                 float d = length(gl_PointCoord - vec2(0.5));
                 if (d > 0.5) discard;
-                float glow = 1.0 - smoothstep(0.0, 0.5, d);
-                gl_FragColor = vec4(vColor, glow * vAlpha * uOpacity);
+                float soft = 1.0 - smoothstep(0.0, 0.5, d);
+                gl_FragColor = vec4(vec3(0.96, 0.65, 0.14), soft * vAlpha * uOpacity);
             }
         `,
-        uniforms: { uTime: { value: 0 }, uOpacity: { value: pathOpacity.value } },
+        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform },
         transparent: true, blending: AdditiveBlending, depthWrite: false,
     })
-    pathDisposables.push(dotMat)
+    pathDisposables.push(dotGeo, dotMat)
     pathGroup.add(new Points(dotGeo, dotMat))
 }
 
-// Reposition existing meshes for the active layout. Rebuilding meshes on a
-// layout switch is never needed — only the target positions change.
-function applyLayout(animated: boolean) {
-    const positions = computePositions(sortedTitles, props.layout)
-
-    cardMeshes.forEach((entry) => {
+/** Moves the existing posters to the active shape; meshes are never rebuilt for a shape switch. */
+function applyShape(animated: boolean) {
+    positions = computePositions()
+    for (const entry of cardMeshes) {
         const target = positions[entry.index]
-        if (!target) return
+        if (!target) continue
         gsap.killTweensOf(entry.basePos)
         if (animated) {
-            gsap.to(entry.basePos, {
-                x: target.x, y: target.y, z: target.z,
-                duration: 1.2, ease: 'power3.inOut', delay: entry.index * 0.006,
-            })
-        } else {
+            gsap.to(entry.basePos, { x: target.x, y: target.y, z: target.z, duration: 1.2, ease: 'power3.inOut', delay: entry.index * 0.006 })
+        }
+        else {
             entry.basePos.copy(target)
         }
-    })
-
+    }
+    gsap.killTweensOf(pathOpacity)
     if (animated) {
-        // The tube can't morph, so fade it out, rebuild at the destination and
-        // fade back in once the cards have (mostly) arrived.
-        gsap.killTweensOf(pathOpacity)
+        // The tube cannot morph: fade out, rebuild at the destination, fade in.
         gsap.to(pathOpacity, {
             value: 0, duration: 0.3, ease: 'power1.out',
             onComplete: () => {
@@ -733,116 +481,114 @@ function applyLayout(animated: boolean) {
                 gsap.to(pathOpacity, { value: 1, duration: 0.6, ease: 'power1.in', delay: 0.9 })
             },
         })
-    } else {
+    }
+    else {
+        pathOpacity.value = 1
         buildPath(positions)
     }
-
-    return positions
 }
 
-let lastStatusById = new Map<number, ProgressStatus | undefined>()
+let lastStatus = new Map<string, string>()
 
 function buildCards() {
-    while (cardGroup.children.length > 0) cardGroup.remove(cardGroup.children[0])
+    clearGroup(cardGroup)
     cardMeshes.length = 0
     cardDisposables.forEach(d => d.dispose())
     cardDisposables.length = 0
+    posterTexCache.forEach(tex => tex.dispose())
+    posterTexCache.clear()
 
-    sortedTitles = [...props.titles]
-    const positions = computePositions(sortedTitles, props.layout)
-
-    sortedTitles.forEach((title, globalIdx) => {
-        const pos = positions[globalIdx]
-        const status = props.progressMap.get(title.id)
-        const colors = getPhaseColors(title.phase)
-
+    positions = computePositions()
+    props.items.forEach((item, index) => {
+        const pos = positions[index] ?? new Vector3()
         const cardMat = new MeshBasicMaterial({
-            map: getPosterTexture(title, status), transparent: true,
-            opacity: status === 'skipped' ? 0.3 : 0.95,
-            side: FrontSide,
-            depthWrite: false,
+            map: posterTexture(item), transparent: true,
+            opacity: item.status === 'skipped' ? 0.3 : 0.95,
+            side: FrontSide, depthWrite: false,
         })
         cardDisposables.push(cardMat)
         const card = new Mesh(cardGeo, cardMat)
         card.renderOrder = 2
         card.position.copy(pos)
-        card.userData.titleId = title.id
+        card.userData.index = index
         cardGroup.add(card)
 
-        if (title.poster_url) {
-            loadPosterImage(title.poster_url).then(img => {
-                const currentStatus = props.progressMap.get(title.id)
-                cardMat.map = getPosterTexture(title, currentStatus, img)
+        if (item.posterUrl) {
+            loadPosterImage(item.posterUrl).then((img) => {
+                const current = props.items[index]
+                if (!current || current.slug !== item.slug) return
+                cardMat.map = posterTexture(current, img)
                 cardMat.needsUpdate = true
             }).catch(() => {})
         }
 
         const haloMat = new MeshBasicMaterial({
-            map: sharedGlowTex, color: colors.primary, transparent: true,
-            opacity: status === 'watched' ? 0.2 : 0.08,
+            map: softDiscTex, color: phaseColors(item.phase).primary, transparent: true,
+            opacity: item.status === 'watched' ? 0.2 : 0.08,
             blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
         })
         cardDisposables.push(haloMat)
         const halo = new Mesh(haloGeo, haloMat)
         halo.renderOrder = 1
         halo.position.copy(pos)
-        halo.position.z -= 0.15
         cardGroup.add(halo)
 
-        cardMeshes.push({ card, halo, titleId: title.id, basePos: pos.clone(), phaseNum: getPhaseNumber(title.phase), index: globalIdx })
+        cardMeshes.push({ card, halo, slug: item.slug, basePos: pos.clone(), index })
     })
-
-    clickTargets = cardMeshes.map(c => c.card)
-    lastStatusById = new Map(props.progressMap)
+    clickTargets = cardMeshes.map(entry => entry.card)
+    lastStatus = new Map(props.items.map(item => [item.slug, item.status]))
     buildPath(positions)
-    currentLayout = props.layout
 }
 
-const titleIdsSignature = (ts: Title[]) => ts.map(t => t.id).join(',')
+const signature = (items: UniverseItem[]) => items.map(item => item.slug).join(',')
 
-watch(() => props.titles, (newTitles, oldTitles) => {
-    if (titleIdsSignature(newTitles) === titleIdsSignature(oldTitles ?? [])) return
-    buildCards()
-    if (settings.cameraAutoReset) flyToCard(props.focusedIndex)
-})
-
-watch(() => props.layout, (newLayout) => {
-    if (newLayout === currentLayout) return
-    currentLayout = newLayout
-    const positions = applyLayout(true)
-    if (positions) flyToOverview(positions)
-})
-
-// Status changes only swap the affected card's texture — no rebuild, no
-// full-canvas redraw hitch. (Also fixes the watched-badge never updating when
-// no status filter is active: the titles array identity doesn't change then.)
-watch(() => props.progressMap, (map) => {
+watch(() => props.items, (next, prev) => {
+    if (signature(next) !== signature(prev ?? [])) {
+        buildCards()
+        flyToCard(props.focusedIndex)
+        return
+    }
+    // Status changes only swap the affected poster texture.
     for (const entry of cardMeshes) {
-        const status = map.get(entry.titleId)
-        if (status === lastStatusById.get(entry.titleId)) continue
-        const title = sortedTitles[entry.index]
-        if (!title) continue
-        const img = title.poster_url ? posterImageCache.get(posterProxyUrl(title.poster_url)) : undefined
+        const item = next[entry.index]
+        if (!item || lastStatus.get(item.slug) === item.status) continue
+        const img = item.posterUrl ? posterImageCache.get(posterProxyUrl(item.posterUrl)) : undefined
         const mat = entry.card.material as MeshBasicMaterial
-        mat.map = getPosterTexture(title, status, img)
+        mat.map = posterTexture(item, img)
         mat.needsUpdate = true
     }
-    lastStatusById = new Map(map)
+    lastStatus = new Map(next.map(item => [item.slug, item.status]))
+})
+
+watch(() => props.posterTitles, () => {
+    posterTexCache.forEach(tex => tex.dispose())
+    posterTexCache.clear()
+    for (const entry of cardMeshes) {
+        const item = props.items[entry.index]
+        if (!item) continue
+        const img = item.posterUrl ? posterImageCache.get(posterProxyUrl(item.posterUrl)) : undefined
+        const mat = entry.card.material as MeshBasicMaterial
+        mat.map = posterTexture(item, img)
+        mat.needsUpdate = true
+    }
+})
+
+watch(() => props.shape, () => {
+    applyShape(props.motion.animateCamera)
+    flyToOverview()
 })
 
 buildCards()
 
 const { camera, renderer } = useTres()
 function applyBg() {
-    if (renderer.value) renderer.value.setClearColor(new Color(props.themeBg), 1)
+    renderer.value?.setClearColor(new Color(props.bgColor), 1)
 }
 applyBg()
-watch(renderer, () => applyBg())
-watch(() => props.themeBg, () => applyBg())
+watch(renderer, applyBg)
 
-// Camera rig: cameraCenter + camState are the single source of truth composed
-// in onLoop. GSAP owns them while `cameraTweening`; the drag/wheel targets take
-// back over via syncTargetsAndRelease() so the two never fight.
+// Camera rig: cameraCenter + camState are composed in onLoop. GSAP owns them
+// while `cameraTweening`; drag/wheel targets take over again afterwards.
 const canvasEl = computed(() => renderer.value?.domElement ?? null)
 const gesture = usePointerGesture(canvasEl)
 const momentum = { x: 0, y: 0 }
@@ -853,10 +599,12 @@ const targetAngle = { x: 0, y: 0.15 }
 let targetDistance = 18
 const cameraCenter = new Vector3(0, 0, 0)
 const targetCenter = new Vector3(0, 0, 0)
-let lastHoveredId: number | null = null
-let autoRotate = true
+let lastHoveredSlug: string | null = null
+let idleTime = 0
 let cameraTweening = false
 let camTl: gsap.core.Timeline | null = null
+const MIN_DISTANCE = 4
+const MAX_DISTANCE = 60
 
 function shortestAngle(from: number, to: number) {
     return from + ((((to - from + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI
@@ -878,96 +626,114 @@ function killCameraTweens() {
     if (cameraTweening) syncTargetsAndRelease()
 }
 
-function flyTo(opts: { center?: Vector3; distance?: number; angleX?: number; angleY?: number; duration?: number; ease?: string }) {
+interface FlyTarget { center?: Vector3, distance?: number, angleX?: number, angleY?: number, duration?: number, ease?: string }
+
+function flyTo(opts: FlyTarget) {
     killCameraTweens()
-    autoRotate = false
-    cameraTweening = true
-    const duration = opts.duration ?? 1.1
-    const ease = opts.ease ?? 'power3.inOut'
-    camTl = gsap.timeline({
-        onComplete: () => {
-            camTl = null
-            syncTargetsAndRelease()
-        },
-    })
-    if (opts.center) {
-        camTl.to(cameraCenter, { x: opts.center.x, y: opts.center.y, z: opts.center.z, duration, ease }, 0)
+    idleTime = 0
+    const duration = flightDuration(props.motion, opts.duration ?? 1.1)
+    const angleX = opts.angleX != null ? shortestAngle(camState.angleX, opts.angleX) : undefined
+    if (duration === 0) {
+        // Reduced motion: the camera jumps to the end state.
+        if (opts.center) cameraCenter.copy(opts.center)
+        if (opts.distance != null) camState.distance = opts.distance
+        if (opts.angleY != null) camState.angleY = opts.angleY
+        if (angleX != null) camState.angleX = angleX
+        syncTargetsAndRelease()
+        return
     }
+    cameraTweening = true
+    const ease = opts.ease ?? 'power3.inOut'
+    camTl = gsap.timeline({ onComplete: () => {
+        camTl = null
+        syncTargetsAndRelease()
+    } })
+    if (opts.center) camTl.to(cameraCenter, { x: opts.center.x, y: opts.center.y, z: opts.center.z, duration, ease }, 0)
     const stateTarget: Record<string, number> = {}
     if (opts.distance != null) stateTarget.distance = opts.distance
     if (opts.angleY != null) stateTarget.angleY = opts.angleY
-    if (opts.angleX != null) stateTarget.angleX = shortestAngle(camState.angleX, opts.angleX)
-    if (Object.keys(stateTarget).length > 0) {
-        camTl.to(camState, { ...stateTarget, duration, ease }, 0)
-    }
+    if (angleX != null) stateTarget.angleX = angleX
+    if (Object.keys(stateTarget).length > 0) camTl.to(camState, { ...stateTarget, duration, ease }, 0)
 }
 
-// Distance that frames a card (plus margin) in the vertical fov.
+/**
+ * Distance that frames the focused poster with its neighbours around it
+ * (LRGUI): about three posters wide and two tall, whichever needs more room,
+ * so a narrow phone screen pulls back further than a wide desktop.
+ */
 function fitDistance() {
-    return (CARD_H * 1.15 / 2) / Math.tan((FOV / 2) * Math.PI / 180) + 2
+    const halfV = Math.tan((FOV / 2) * Math.PI / 180)
+    const aspect = (camera.value as { aspect?: number } | undefined)?.aspect ?? 1
+    const forHeight = (CARD_H * 2) / 2 / halfV
+    const forWidth = (CARD_W * 3.2) / 2 / (halfV * aspect)
+    return Math.min(MAX_DISTANCE, Math.max(forHeight, forWidth) + 2)
 }
 
-// Rapid prev/next stepping shortens the flight and switches to a
-// decelerating ease, so the camera keeps pace instead of trailing the
-// focused card by several clicks.
+// Rapid prev/next stepping shortens the flight so the camera keeps pace.
 let lastFlyAt = 0
 
 function flyToCard(index: number) {
-    const entry = cardMeshes.find(c => c.index === index)
+    const entry = cardMeshes[index]
     if (!entry) return
     const now = performance.now()
     const rapid = now - lastFlyAt < 700
     lastFlyAt = now
-    const azimuth = Math.atan2(entry.basePos.x, entry.basePos.z)
     flyTo({
         center: new Vector3(entry.basePos.x, entry.basePos.y + 0.2, entry.basePos.z),
         distance: fitDistance(),
-        angleX: azimuth,
+        angleX: Math.atan2(entry.basePos.x, entry.basePos.z),
         angleY: 0.05,
         duration: rapid ? 0.4 : 0.85,
         ease: rapid ? 'power2.out' : 'power3.inOut',
     })
 }
 
-// Frame the bounding sphere of a layout so every layout switch lands on a
-// well-composed establishing shot.
-function flyToOverview(positions: Vector3[]) {
-    if (positions.length === 0) return
-    const center = new Vector3()
-    positions.forEach(p => center.add(p))
-    center.divideScalar(positions.length)
-    let radius = 0
-    positions.forEach(p => { radius = Math.max(radius, center.distanceTo(p)) })
-    const fovRad = (FOV / 2) * Math.PI / 180
-    const distance = Math.min(60, Math.max(12, (radius / Math.sin(fovRad)) * 1.15))
-    flyTo({ center, distance, angleY: 0.28, duration: 1.3 })
+function flyToOverview() {
+    const { center, radius } = boundsOf(positions.map(p => [p.x, p.y, p.z]))
+    flyTo({ center: new Vector3(...center), distance: overviewDistance(radius, FOV), angleY: 0.28, duration: 1.3 })
 }
 
-// Watch focused index changes from parent (Next/Prev buttons)
-watch(() => props.focusedIndex, (newIdx) => {
-    if (settings.cameraAutoReset) flyToCard(newIdx)
+watch(() => props.focusedIndex, index => flyToCard(index))
+
+watch(() => props.command, (command) => {
+    if (!command) return
+    if (command.kind === 'reset') {
+        flyToOverview()
+        return
+    }
+    killCameraTweens()
+    const factor = command.kind === 'zoomIn' ? 0.75 : 1.33
+    targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance * factor))
+    if (!props.motion.animateCamera) camState.distance = targetDistance
 })
 
-// Pointer input handled by usePointerGesture composable
-let wheelAccum = 0
+/** Opens on the focused title ("Hier ben je") without a flight, once the camera knows its aspect. */
+let framesUntilPlaced = 3
+function placeOnFocused() {
+    const entry = cardMeshes[props.focusedIndex]
+    if (!entry) return
+    cameraCenter.set(entry.basePos.x, entry.basePos.y + 0.2, entry.basePos.z)
+    camState.distance = fitDistance()
+    camState.angleX = Math.atan2(entry.basePos.x, entry.basePos.z)
+    camState.angleY = 0.05
+    syncTargetsAndRelease()
+}
+onMounted(placeOnFocused)
 
 onUnmounted(() => {
-    if (camTl) camTl.kill()
+    camTl?.kill()
     gsap.killTweensOf(pathOpacity)
     cardMeshes.forEach(entry => gsap.killTweensOf(entry.basePos))
     cardDisposables.forEach(d => d.dispose())
-    cardDisposables.length = 0
     pathDisposables.forEach(d => d.dispose())
-    pathDisposables.length = 0
     staticDisposables.forEach(d => d.dispose())
     posterTexCache.forEach(tex => tex.dispose())
     posterTexCache.clear()
 })
 
-const { onLoop } = useRenderLoop()
-let elapsed = 0
+let wheelAccum = 0
 
-// Frame-rate-independent smoothing: produces the same visual speed at any fps.
+/** Frame-rate independent smoothing. */
 function damp(factor: number, dt: number) {
     return 1 - Math.pow(1 - factor, dt * 60)
 }
@@ -978,66 +744,63 @@ const _toCard = new Vector3()
 const _toFocused = new Vector3()
 const _scaleTarget = new Vector3()
 
+function pick(): number | null {
+    if (!camera.value) return null
+    pointerVec.set(gesture.pointer.x, gesture.pointer.y)
+    raycaster.setFromCamera(pointerVec, camera.value)
+    const hit = raycaster.intersectObjects(clickTargets, false).find(i => typeof i.object.userData.index === 'number')
+    return hit ? (hit.object.userData.index as number) : null
+}
+
+const { onLoop } = useRenderLoop()
+let elapsed = 0
+
 onLoop(({ delta }) => {
-    elapsed += delta
+    if (framesUntilPlaced > 0 && --framesUntilPlaced === 0 && !cameraTweening) placeOnFocused()
+    const animate = props.motion.animateBackground
+    if (animate) elapsed += delta
+    starTime.value = elapsed
+    pathTime.value = elapsed
+    pathOpacityUniform.value = pathOpacity.value
 
-    starMat.uniforms.uTime.value = elapsed
-    pathGroup.children.forEach(child => {
-        const m = child as Mesh
-        const mat = m.material as ShaderMaterial
-        if (mat?.uniforms?.uTime) mat.uniforms.uTime.value = elapsed
-        if (mat?.uniforms?.uOpacity) mat.uniforms.uOpacity.value = pathOpacity.value
-    })
+    const sens = 0.004 * (gesture.pointerType.value === 'touch' ? 1.5 : 1)
 
-    const isTouch = gesture.pointerType.value === 'touch'
-    const sens = 0.004 * (isTouch ? 1.5 : 1)
-
-    // Process drag input
     if (gesture.isDragging.value) {
         const drag = gesture.consumeDrag()
-        if (!cameraTweening) {
-            autoRotate = false
-            killCameraTweens()
-            targetAngle.x -= drag.x * sens
-            targetAngle.y = Math.max(-0.6, Math.min(0.6, targetAngle.y + drag.y * sens))
-        }
+        killCameraTweens()
+        idleTime = 0
+        targetAngle.x -= drag.x * sens
+        targetAngle.y = Math.max(-0.6, Math.min(0.6, targetAngle.y + drag.y * sens))
     }
 
-    // Process wheel input
     const wheel = gesture.consumeWheel()
     if (wheel.delta !== 0) {
+        idleTime = 0
         if (wheel.ctrl) {
-            autoRotate = false
             killCameraTweens()
-            targetDistance = Math.max(4, Math.min(60, targetDistance + wheel.delta * 0.004))
-        } else if (settings.scrollBehavior === 'snap') {
+            targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance + wheel.delta * 0.004))
+        }
+        else if (props.movement === 'snap') {
             wheelAccum += wheel.delta
             if (Math.abs(wheelAccum) >= 40) {
-                const direction = wheelAccum > 0 ? 1 : -1
+                const next = stepIndex(props.focusedIndex, wheelAccum > 0 ? 1 : -1, cardMeshes.length)
                 wheelAccum = 0
-                const nextIndex = Math.max(0, Math.min(cardMeshes.length - 1, props.focusedIndex + direction))
-                if (nextIndex !== props.focusedIndex) {
-                    autoRotate = false
-                    emit('update:focusedIndex', nextIndex)
-                }
+                if (next !== props.focusedIndex) emit('update:focusedIndex', next)
             }
-        } else {
-            autoRotate = false
+        }
+        else {
             killCameraTweens()
-            targetCenter.x += wheel.delta * 0.015
-            targetCenter.x = Math.max(-50, Math.min(70, targetCenter.x))
+            targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance + wheel.delta * 0.02))
         }
     }
 
-    // Process pinch input
     const pinch = gesture.consumePinch()
     if (pinch !== 0) {
-        autoRotate = false
         killCameraTweens()
-        targetDistance = Math.max(4, Math.min(60, targetDistance * (1 - pinch)))
+        idleTime = 0
+        targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance * (1 - pinch)))
     }
 
-    // Momentum capture on release
     if (!gesture.isDragging.value && wasDraggingPrev) {
         const vel = gesture.getVelocity()
         momentum.x = vel.x
@@ -1045,7 +808,6 @@ onLoop(({ delta }) => {
     }
     wasDraggingPrev = gesture.isDragging.value
 
-    // Apply momentum
     if (!gesture.isDragging.value && !cameraTweening && (Math.abs(momentum.x) > 0.0001 || Math.abs(momentum.y) > 0.0001)) {
         targetAngle.x -= momentum.x * sens
         targetAngle.y = Math.max(-0.6, Math.min(0.6, targetAngle.y + momentum.y * sens))
@@ -1054,149 +816,105 @@ onLoop(({ delta }) => {
         momentum.y *= decay
     }
 
-    // Tap detection for click
-    if (gesture.consumeTap() && camera.value) {
-        const pt = gesture.pointer
-        raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
-        const intersects = raycaster.intersectObjects(clickTargets, false)
-        const hit = intersects.find(i => i.object.userData.titleId != null)
-        if (hit) {
-            const id = hit.object.userData.titleId
-            const entry = cardMeshes.find(p => p.titleId === id)
-            if (entry) {
-                const deselecting = id === props.selectedId
-                if (deselecting) {
-                    emit('select', null)
-                    flyTo({ distance: 14, angleY: 0.12, duration: 0.9 })
-                } else {
-                    emit('select', id)
-                    emit('update:focusedIndex', entry.index)
-                    flyToCard(entry.index)
-                }
-            }
-        } else {
-            emit('select', null)
-            flyTo({ distance: 14, angleY: 0.12, duration: 0.9 })
+    if (gesture.consumeTap()) {
+        const index = pick()
+        if (index !== null) emit('select', index)
+    }
+
+    if (gesture.isPointerDirty()) {
+        gesture.clearPointerDirty()
+        const index = pick()
+        const slug = index === null ? null : cardMeshes[index]?.slug ?? null
+        if (slug !== lastHoveredSlug) {
+            lastHoveredSlug = slug
+            emit('hover', slug)
         }
     }
 
-    // Hover raycasting
-    if (gesture.isPointerDirty() && camera.value) {
-        gesture.clearPointerDirty()
-        const pt = gesture.pointer
-        raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
-        const intersects = raycaster.intersectObjects(clickTargets, false)
-        const hit = intersects.find(i => i.object.userData.titleId != null)
-        const hovId = hit?.object.userData.titleId ?? null
-        if (hovId !== lastHoveredId) {
-            lastHoveredId = hovId
-            emit('hover', hovId)
-        }
-    }
     if (!cameraTweening) {
-        const af = damp(0.08, delta)
+        const reduced = !props.motion.animateCamera
+        const af = reduced ? 1 : damp(0.08, delta)
         camState.angleX += (targetAngle.x - camState.angleX) * af
         camState.angleY += (targetAngle.y - camState.angleY) * af
         camState.distance += (targetDistance - camState.distance) * af
-        cameraCenter.lerp(targetCenter, damp(0.06, delta))
+        cameraCenter.lerp(targetCenter, reduced ? 1 : damp(0.06, delta))
     }
 
-    if (autoRotate && !props.selectedId && !cameraTweening) {
+    idleTime += delta
+    if (animate && idleTime > 6 && !cameraTweening && !gesture.isDragging.value) {
         targetAngle.x += delta * 0.04
     }
 
     if (camera.value) {
-        const cx = cameraCenter.x + Math.sin(camState.angleX) * Math.cos(camState.angleY) * camState.distance
-        const cy = cameraCenter.y + Math.sin(camState.angleY) * camState.distance
-        const cz = cameraCenter.z + Math.cos(camState.angleX) * Math.cos(camState.angleY) * camState.distance
-        camera.value.position.set(cx, cy, cz)
+        camera.value.position.set(
+            cameraCenter.x + Math.sin(camState.angleX) * Math.cos(camState.angleY) * camState.distance,
+            cameraCenter.y + Math.sin(camState.angleY) * camState.distance,
+            cameraCenter.z + Math.cos(camState.angleX) * Math.cos(camState.angleY) * camState.distance,
+        )
         camera.value.lookAt(cameraCenter)
     }
 
-    const focusedEntry = cardMeshes.find(c => c.index === props.focusedIndex)
-    const hasFocus = !!(props.selectedId || focusedEntry)
+    const focusedEntry = cardMeshes[props.focusedIndex]
 
     for (const entry of cardMeshes) {
-        const { card, halo, titleId, basePos, index } = entry
-        const hover = titleId === props.hoveredId
-        const selected = titleId === props.selectedId
-        const focused = index === props.focusedIndex && !selected
+        const { card, halo, slug, basePos, index } = entry
+        const item = props.items[index]
+        const hover = slug === props.hoveredSlug
+        const focused = index === props.focusedIndex
         const cardMat = card.material as MeshBasicMaterial
         const haloMat = halo.material as MeshBasicMaterial
-        const status = props.progressMap.get(titleId)
 
-        let driftX = 0, driftY = 0, driftZ = 0
-        if (settings.layoutDrift) {
-            const driftSpeed = 0.12
-            const driftAmp = 1.2
-            const phase = index * 0.7
-            driftX = Math.sin(elapsed * driftSpeed + phase) * driftAmp * Math.cos(index * 0.3)
-            driftY = Math.cos(elapsed * driftSpeed * 0.7 + phase * 1.3) * driftAmp * 0.5
-            driftZ = Math.sin(elapsed * driftSpeed * 0.5 + phase * 0.9) * driftAmp * Math.sin(index * 0.5)
-        }
-
-        const bobSpeed = 0.4 + (index % 5) * 0.08
-        const bobAmp = 0.08 + (index % 3) * 0.03
-        const bob = Math.sin(elapsed * bobSpeed + basePos.x * 0.3 + index * 1.1) * bobAmp
-        const px = basePos.x + driftX
-        const py = basePos.y + bob + driftY
-        const pz = basePos.z + driftZ
-        card.position.set(px, py, pz)
-        halo.position.set(px, py, pz - 0.15)
+        const bob = animate ? Math.sin(elapsed * (0.4 + (index % 5) * 0.08) + basePos.x * 0.3 + index * 1.1) * (0.08 + (index % 3) * 0.03) : 0
+        card.position.set(basePos.x, basePos.y + bob, basePos.z)
+        halo.position.set(basePos.x, basePos.y + bob, basePos.z - 0.15)
 
         if (camera.value) {
             _billboardDir.subVectors(camera.value.position, card.position)
             const angle = Math.atan2(_billboardDir.x, _billboardDir.z)
-            card.rotation.y += (angle - card.rotation.y) * damp(0.15, delta)
+            card.rotation.y += (angle - card.rotation.y) * (animate ? damp(0.15, delta) : 1)
             halo.rotation.y = card.rotation.y
         }
 
-        let occludeAmount = 0
-        if (hasFocus && camera.value && !selected && !focused && focusedEntry) {
+        // Posters between the camera and the focused poster fade out of the way.
+        let occlude = 0
+        if (camera.value && focusedEntry && !focused) {
             const camPos = camera.value.position
             const distToCard = camPos.distanceTo(card.position)
             const distToFocused = camPos.distanceTo(focusedEntry.card.position)
-
             if (distToCard < distToFocused) {
                 _toCard.subVectors(card.position, camPos).normalize()
                 _toFocused.subVectors(focusedEntry.card.position, camPos).normalize()
                 const dot = _toCard.dot(_toFocused)
-                if (dot > 0.55) {
-                    occludeAmount = Math.min(1.0, (dot - 0.55) / 0.3)
-                }
+                if (dot > 0.55) occlude = Math.min(1, (dot - 0.55) / 0.3)
             }
-
-            if (occludeAmount < 1.0 && distToCard < distToFocused * 0.85) {
-                const proximityFade = 1.0 - Math.min(1.0, (distToFocused * 0.85 - distToCard) / 4.0)
-                occludeAmount = Math.max(occludeAmount, 1.0 - proximityFade)
+            if (occlude < 1 && distToCard < distToFocused * 0.85) {
+                const proximity = 1 - Math.min(1, (distToFocused * 0.85 - distToCard) / 4)
+                occlude = Math.max(occlude, 1 - proximity)
             }
         }
 
-        const targetScale = selected ? 1.3 : focused ? 1.15 : hover ? 1.08 : 1.0
-        const scaleLerp = selected || focused ? 0.18 : 0.12
-        card.scale.lerp(_scaleTarget.set(targetScale, targetScale, 1), damp(scaleLerp, delta))
+        const targetScale = focused ? 1.2 : hover ? 1.08 : 1
+        card.scale.lerp(_scaleTarget.set(targetScale, targetScale, 1), damp(focused ? 0.18 : 0.12, delta))
         halo.scale.copy(card.scale)
 
-        const baseCardOpacity = selected ? 1.0 : focused ? 1.0 : hover ? 1.0 : (status === 'skipped' ? 0.25 : 0.88)
-        const targetCardOpacity = baseCardOpacity * (1.0 - occludeAmount * 0.97)
-        const cardDiff = targetCardOpacity - cardMat.opacity
-        cardMat.opacity = Math.abs(cardDiff) < 0.005 ? targetCardOpacity : cardMat.opacity + cardDiff * damp(0.18, delta)
+        const baseOpacity = focused || hover ? 1 : item?.status === 'skipped' ? 0.25 : 0.88
+        const targetOpacity = baseOpacity * (1 - occlude * 0.97)
+        cardMat.opacity += (targetOpacity - cardMat.opacity) * damp(0.18, delta)
 
-        const glowPulse = selected || focused ? Math.sin(elapsed * 2.0) * 0.06 : 0
-        const baseHaloOpacity = selected ? 0.6 + glowPulse : focused ? 0.45 + glowPulse : hover ? 0.32 : (status === 'watched' ? 0.22 : 0.09)
-        const targetHaloOpacity = baseHaloOpacity * (1.0 - occludeAmount)
-        const haloDiff = targetHaloOpacity - haloMat.opacity
-        haloMat.opacity = Math.abs(haloDiff) < 0.005 ? targetHaloOpacity : haloMat.opacity + haloDiff * damp(0.14, delta)
+        const pulse = focused && animate ? Math.sin(elapsed * 2) * 0.06 : 0
+        const baseHalo = focused ? 0.5 + pulse : hover ? 0.32 : item?.status === 'watched' ? 0.22 : 0.09
+        haloMat.opacity += (baseHalo * (1 - occlude) - haloMat.opacity) * damp(0.14, delta)
     }
 
-    stars.rotation.y = elapsed * 0.008
-    stars.rotation.x = elapsed * 0.003
-
-    nebulaGroup.children.forEach((n, i) => {
-        n.rotation.z = elapsed * 0.012 * (i % 2 === 0 ? 1 : -1)
-        const mat = (n as Mesh).material as MeshBasicMaterial
-        mat.opacity = 0.12 + Math.sin(elapsed * 0.2 + i * 1.8) * 0.06
-    })
+    if (animate) {
+        stars.rotation.y = elapsed * 0.008
+        stars.rotation.x = elapsed * 0.003
+        nebulaGroup.children.forEach((n, i) => {
+            n.rotation.z = elapsed * 0.012 * (i % 2 === 0 ? 1 : -1)
+            const mat = (n as Mesh).material as MeshBasicMaterial
+            mat.opacity = 0.12 + Math.sin(elapsed * 0.2 + i * 1.8) * 0.06
+        })
+    }
 
     if (import.meta.dev && showFps.value && renderer.value) sample(renderer.value, delta)
 })

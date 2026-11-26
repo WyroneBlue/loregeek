@@ -1,132 +1,153 @@
 <template>
-    <Transition :name="isMobile ? 'panel-bottom' : 'panel'">
-        <div
-            v-if="location"
-            :class="[
-                'absolute z-20 flex flex-col',
-                isMobile
-                    ? 'left-0 right-0 bottom-0 max-h-[70vh]'
-                    : 'right-0 top-0 bottom-0 w-[360px] max-w-[85vw]'
-            ]"
-        >
-            <div :class="[
-                'h-full bg-black/70 backdrop-blur-xl p-5 sm:p-6 flex flex-col overflow-y-auto',
-                isMobile
-                    ? 'border-t border-white/[0.06] rounded-t-2xl'
-                    : 'border-l border-white/[0.06]'
-            ]">
-                <button
-                    class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-white/30 hover:text-white/60 hover:bg-white/[0.08] transition-all duration-200"
-                    @click="$emit('close')"
-                >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-
-                <div
-                    class="w-3 h-3 rounded-full mb-3"
-                    :style="{ backgroundColor: location.color }"
-                />
-
-                <div class="text-white/[0.06] font-display text-4xl tracking-tighter mb-1 uppercase">{{ typeLabel }}</div>
-
-                <h3 class="font-display text-2xl tracking-wide text-white/95 mb-2 pr-8 leading-tight">{{ location.name }}</h3>
-
-                <div class="flex items-center gap-2 text-xs text-white/30 mb-4">
-                    <span class="px-2 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03]">{{ typeLabel }}</span>
-                    <span v-if="location.realm" class="px-2 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03]">{{ location.realm }}</span>
-                    <span class="text-white/20">{{ titleSlugs.length }} {{ $t('location.titles') }}</span>
-                </div>
-
-                <p v-if="location.description" class="text-sm text-white/30 leading-relaxed mb-5">
-                    {{ location.description }}
-                </p>
-
-                <div class="w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mb-5" />
-
-                <div v-if="titles.length > 0">
-                    <h4 class="text-xs font-medium text-white/40 uppercase tracking-wider mb-3">{{ $t('location.filmsAndSeries') }}</h4>
-                    <div class="grid grid-cols-3 gap-2">
-                        <NuxtLink
-                            v-for="title in titles"
-                            :key="title.slug"
-                            :to="`/title/${title.slug}`"
-                            class="group relative rounded-lg overflow-hidden border border-white/[0.06] hover:border-white/15 transition-all duration-200"
-                        >
-                            <div class="aspect-[2/3] bg-white/[0.03]">
-                                <img
-                                    v-if="title.poster_url"
-                                    :src="posterProxy(title.poster_url)"
-                                    :alt="title.title"
-                                    class="w-full h-full object-cover"
-                                    loading="lazy"
-                                />
-                                <div v-else class="w-full h-full flex items-center justify-center text-white/10 text-xs text-center px-1">
-                                    {{ title.title }}
-                                </div>
-                            </div>
-                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 pt-4">
-                                <div class="text-[10px] text-white/80 font-medium leading-tight truncate">{{ title.title }}</div>
-                            </div>
-                        </NuxtLink>
-                    </div>
-                </div>
-
-                <div v-else class="text-center py-8">
-                    <p class="text-white/20 text-sm">{{ $t('location.noTitles') }}</p>
-                </div>
-            </div>
+    <!-- Location panel (o782P / gdXg9 posters, zsPX2 / f4RRnq rows). The
+         spoiler-free base text always shows; the extended text only once
+         spoiler_after_slug is watched or the spoiler filter is off. "Toch
+         tonen" reveals it for this panel only. Hidden text is never in the DOM. -->
+    <section
+        :aria-labelledby="headingId"
+        class="flex max-h-[min(60dvh,32rem)] flex-col gap-3 overflow-y-auto rounded-t-sheet bg-bg-raised px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:gap-5 desktop:rounded-sheet desktop:border desktop:border-border desktop:bg-bg-raised/90 desktop:p-6"
+        data-testid="location-panel"
+    >
+        <div class="flex justify-center desktop:hidden" aria-hidden="true">
+            <div class="h-1 w-9 rounded-full bg-border-strong" />
         </div>
-    </Transition>
+        <div class="flex items-end justify-between gap-2 desktop:items-start">
+            <div class="flex min-w-0 flex-col gap-0.5 desktop:gap-1">
+                <h2 :id="headingId" ref="headingEl" tabindex="-1" class="type-display text-title leading-none text-fg focus:outline-none desktop:text-[3.25rem]">
+                    {{ location.name }}
+                </h2>
+                <p class="text-meta font-medium text-fg-2 desktop:text-sm">{{ meta }}</p>
+            </div>
+            <UiIconButton :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
+        </div>
+
+        <p class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-safe">{{ texts.safe }}</p>
+        <p v-if="extended" class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-extended">{{ extended }}</p>
+        <div v-else-if="hiddenBy" class="flex items-center gap-2" data-testid="location-hidden">
+            <EyeOff class="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
+            <p class="flex-1 text-meta text-fg-muted">{{ $t('location.hiddenMore', { title: hiddenBy }) }}</p>
+            <button
+                type="button"
+                class="-my-2 inline-flex min-h-11 items-center text-meta font-semibold text-accent hover:text-accent-hover"
+                data-testid="location-reveal"
+                @click="revealed = true"
+            >
+                {{ $t('location.reveal') }}
+            </button>
+        </div>
+
+        <!-- Werelden: posters (5 per row on mobile, 4 on desktop). -->
+        <ul v-if="variant === 'posters' && titles.length > 0" class="grid grid-cols-5 gap-2 desktop:grid-cols-4" :aria-label="$t('location.posters')">
+            <li v-for="title in titles" :key="title.slug">
+                <NuxtLink :to="`/title/${title.slug}`" class="block rounded-poster" :aria-label="title.title">
+                    <UiPoster :src="title.poster_url" alt="" size="fill" />
+                </NuxtLink>
+            </li>
+        </ul>
+
+        <!-- Aarde: rows with a watched toggle. -->
+        <template v-else-if="variant === 'rows' && titles.length > 0">
+            <ul class="flex flex-col" :aria-label="$t('location.posters')">
+                <li v-for="title in shownRows" :key="title.slug" class="flex items-center gap-3 py-1">
+                    <NuxtLink :to="`/title/${title.slug}`" class="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-control-inner">
+                        <span class="w-9 shrink-0"><UiPoster :src="title.poster_url" alt="" size="fill" /></span>
+                        <span class="flex min-w-0 flex-col">
+                            <span class="truncate text-[0.9375rem] font-semibold text-fg">{{ title.title }}</span>
+                            <span class="text-meta text-fg-muted">{{ rowMeta(title) }}</span>
+                        </span>
+                    </NuxtLink>
+                    <UiStatusCheck :status="progress.statusOf(title.slug)" :title="title.title" @toggle="toggle(title)" />
+                </li>
+            </ul>
+            <UiButton v-if="titles.length > rowLimit" variant="ghost" block @click="showAllRows = !showAllRows">
+                {{ showAllRows ? $t('location.showLess') : $t('location.showAll', { n: titles.length }) }}
+            </UiButton>
+        </template>
+
+        <p v-else-if="titles.length === 0" class="text-meta text-fg-muted">{{ $t('location.noTitles') }}</p>
+    </section>
 </template>
 
 <script setup lang="ts">
-import type { LocationJson } from '~/types/multiverse'
-import mcuTitlesJson from '../../../data/mcu-titles.json'
+import { EyeOff, X } from 'lucide-vue-next'
+import { locationTexts } from '#shared/catalog'
+import type { Location, McuTitle } from '#shared/schemas'
+import { multiverseTitles } from '~/data/catalog'
 
-const props = defineProps<{
-    location: LocationJson | null
-}>()
+const props = withDefaults(defineProps<{
+    location: Location
+    variant?: 'posters' | 'rows'
+}>(), { variant: 'posters' })
 
-defineEmits<{
-    close: []
-}>()
-
-const { isMobile } = useViewport()
+defineEmits<{ close: [] }>()
 
 const { t } = useI18n()
+const catalog = useCatalogStore()
+const progress = useProgressStore()
+const settings = useSettingsStore()
+const toast = useToast()
+const { width } = useViewport()
+const headingId = `location-${useId()}`
+const headingEl = ref<HTMLElement | null>(null)
 
-const typeLabel = computed(() => {
-    if (!props.location) return ''
-    const key = `location.type_${props.location.type}`
-    return t(key)
+const revealed = ref(false)
+const showAllRows = ref(false)
+watch(() => props.location.id, () => {
+    revealed.value = false
+    showAllRows.value = false
 })
 
-const titleSlugs = computed(() => props.location?.title_slugs ?? [])
-
-const titles = computed(() => {
-    if (!props.location) return []
-    return (mcuTitlesJson as any[])
-        .filter(t => props.location!.title_slugs.includes(t.slug))
-        .sort((a, b) => (a.chronology_index ?? 0) - (b.chronology_index ?? 0))
+const watched = computed(() => {
+    const set = new Set<string>()
+    for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)
+    return set
 })
 
-function posterProxy(url: string): string {
-    const match = url.match(/\/t\/p\/(w\d+\/.+\.jpg)/)
-    if (match) return `/api/poster/${match[1]}`
-    return url
+const texts = computed(() => locationTexts(props.location, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter }))
+const extended = computed(() => texts.value.extended ?? (revealed.value ? props.location.description : null))
+
+function titleName(slug: string): string {
+    return catalog.title(slug)?.title ?? multiverseTitles.find(title => title.slug === slug)?.title ?? slug
 }
+
+const hiddenBy = computed(() => (props.location.spoiler_after_slug ? titleName(props.location.spoiler_after_slug) : null))
+
+/** Earth-616 titles at this place, in story order (multiverse titles are not in the catalogue). */
+const titles = computed<McuTitle[]>(() =>
+    props.location.title_slugs
+        .map(slug => catalog.title(slug))
+        .filter((title): title is McuTitle => Boolean(title))
+        .sort((a, b) => a.chronology_index - b.chronology_index),
+)
+
+const watchedCount = computed(() => titles.value.filter(title => watched.value.has(title.slug)).length)
+
+const meta = computed(() => t('location.meta', {
+    type: t(`location.type_${props.location.type}`),
+    titles: t('location.titles', { n: titles.value.length }, titles.value.length),
+    watched: t('location.watched', { n: watchedCount.value }),
+}))
+
+const rowLimit = computed(() => (width.value >= 1200 ? 5 : 3))
+const shownRows = computed(() => (showAllRows.value ? titles.value : titles.value.slice(0, rowLimit.value)))
+
+function rowMeta(title: McuTitle): string {
+    return [title.release_date.slice(0, 4), t(typeLabelKey(title.type))].join(' · ')
+}
+
+function toggle(title: McuTitle) {
+    const change = progress.toggleWatched(title.slug)
+    toast.show({
+        message: t(change.next === 'watched' ? 'timeline.toast.watched' : 'timeline.toast.unwatched', { title: title.title }),
+        tone: change.next === 'watched' ? 'success' : 'neutral',
+        onUndo: () => progress.setStatus(change.slug, change.previous),
+    })
+}
+
+/** Moves focus to the heading (after a keyboard selection). */
+function focusHeading() {
+    headingEl.value?.focus()
+}
+
+defineExpose({ focusHeading })
 </script>
-
-<style scoped>
-.panel-enter-active { transition: transform 0.45s ease-out, opacity 0.35s ease-out; }
-.panel-leave-active { transition: transform 0.3s ease-in, opacity 0.25s ease-in; }
-.panel-enter-from { transform: translateX(100%); opacity: 0; }
-.panel-leave-to { transform: translateX(100%); opacity: 0; }
-
-.panel-bottom-enter-active { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out; }
-.panel-bottom-leave-active { transition: transform 0.3s ease-in, opacity 0.2s ease-in; }
-.panel-bottom-enter-from { transform: translateY(100%); opacity: 0; }
-.panel-bottom-leave-to { transform: translateY(100%); opacity: 0; }
-</style>

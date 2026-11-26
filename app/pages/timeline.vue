@@ -1,5 +1,13 @@
 <template>
-    <div class="desktop:grid desktop:grid-cols-[18.75rem_minmax(0,1fr)] desktop:gap-16 desktop:pt-10" data-testid="timeline">
+    <!-- 3D view of the same timeline (LRGUI / nPwc3): same titles, order and filters. -->
+    <TimelineUniverse
+        v-if="view3d.timelineView === '3d'"
+        :items="items"
+        :groups="jumpGroups"
+        :here-slug="hereSlug"
+        @toggle="toggleWatched"
+    />
+    <div v-else class="desktop:grid desktop:grid-cols-[18.75rem_minmax(0,1fr)] desktop:gap-16 desktop:pt-10" data-testid="timeline">
         <!-- Desktop: filters in the rail (UrceJ). -->
         <TimelineFilterRail
             class="hidden desktop:flex"
@@ -19,22 +27,29 @@
             @update:mode="setMode"
             @update:filters="setFilters"
             @jump="jumpTo"
-        />
+        >
+            <template #view>
+                <TimelineViewToggle block />
+            </template>
+        </TimelineFilterRail>
 
         <div class="min-w-0">
             <!-- Mobile (w6jgO) and tablet (VJxpe): title, progress, order + filter. -->
             <header class="-mx-gutter-m flex flex-col gap-3.5 border-b border-border px-5 pb-4 tablet:-mx-gutter-d tablet:gap-4 tablet:px-gutter-d tablet:pt-6 tablet:pb-5 desktop:hidden">
                 <div class="flex h-16 items-center justify-between gap-2 tablet:h-auto">
                     <h1 class="type-display text-title leading-none text-fg">{{ $t('timeline.title') }}</h1>
-                    <UiIconButton class="-me-3 tablet:hidden" to="/search" :label="$t('nav.search')" :icon="Search" />
-                    <TimelineProgress
-                        class="hidden tablet:block"
-                        :watched="summary.watched"
-                        :total="summary.total"
-                        :hours="remaining.hours"
-                        :loading="loading"
-                        variant="inline"
-                    />
+                    <div class="flex items-center gap-1 tablet:gap-5">
+                        <TimelineViewToggle />
+                        <UiIconButton class="-me-3 tablet:hidden" to="/search" :label="$t('nav.search')" :icon="Search" />
+                        <TimelineProgress
+                            class="hidden tablet:block"
+                            :watched="summary.watched"
+                            :total="summary.total"
+                            :hours="remaining.hours"
+                            :loading="loading"
+                            variant="inline"
+                        />
+                    </div>
                 </div>
                 <TimelineProgress
                     class="tablet:hidden"
@@ -193,6 +208,8 @@ useHead({ title: () => t('timeline.title') })
 
 const settings = useSettingsStore()
 const progress = useProgressStore()
+const view3d = useView3dStore()
+view3d.ensureHydrated()
 const { online } = useOnlineStatus()
 
 const {
@@ -203,6 +220,7 @@ const {
     typeCounts,
     modeCounts,
     sagas,
+    hereSlug,
     herePhaseKey,
     items,
     groups,

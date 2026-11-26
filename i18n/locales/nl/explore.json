@@ -1,29 +1,114 @@
 {
+    "explore": {
+        "title": "Ontdek",
+        "back": "Terug naar Ontdek",
+        "worlds": {
+            "title": "Werelden",
+            "body": "Reis langs {n} plekken uit het MCU, van Asgard tot New York, en zie welke films er spelen.",
+            "open": "Open in 3D",
+            "hint": "Sleep om te draaien · scroll om te zoomen · klik op een wereld",
+            "hintTouch": "Sleep om te draaien · knijp om te zoomen · tik op een wereld"
+        },
+        "earth": {
+            "title": "Aarde",
+            "hint": "{n} plekken op aarde. Klik op een pin.",
+            "hintTouch": "{n} plekken op aarde. Tik op een pin."
+        },
+        "quiz": {
+            "title": "Quiz",
+            "body": "Vragen komen vrij per titel die je hebt gezien",
+            "meta": "Nog geen vragen | {n} vraag | {n} vragen"
+        },
+        "multiverse": {
+            "title": "Multiverse",
+            "body": "Varianten, What If…? en andere tijdlijnen",
+            "meta": "{n} universums"
+        },
+        "extras": {
+            "title": "Verborgen extra's",
+            "body": "Easter eggs die je onderweg vindt",
+            "meta": "{found} van {total}"
+        },
+        "soon": {
+            "title": "Binnenkort",
+            "body": "Hier wordt nog aan gebouwd. Kijk later nog eens."
+        },
+        "scope": {
+            "label": "Ruimte of aarde",
+            "space": "Ruimte",
+            "earth": "Aarde"
+        },
+        "types": {
+            "label": "Toon",
+            "all": "Alles",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "Je apparaat ondersteunt geen 3D. De tijdlijn en de titelpagina's werken wel en tonen dezelfde titels.",
+            "action": "Terug naar Ontdek"
+        }
+    },
     "location": {
-        "noTitles": "Geen titels op deze locatie",
-        "filmsAndSeries": "Films & Series",
-        "titles": "titels",
         "type_planet": "Planeet",
         "type_realm": "Rijk",
         "type_dimension": "Dimensie",
-        "type_construct": "Construct",
+        "type_construct": "Constructie",
         "type_region": "Regio",
         "type_planets": "Planeten",
         "type_realms": "Rijken",
         "type_dimensions": "Dimensies",
-        "type_constructs": "Constructen",
+        "type_constructs": "Constructies",
         "type_regions": "Regio's",
-        "resetCamera": "Camera resetten",
-        "dragToExplore": "Sleep om te verkennen",
-        "clickLocation": "Klik op een locatie",
-        "types": "Types",
-        "scrollToZoom": "Scroll om te zoomen",
-        "clickTitle": "Klik op een titel",
-        "clickPlanet": "Klik op een planeet"
+        "titles": "{n} titel | {n} titels",
+        "watched": "{n} gezien",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "Meer info verborgen tot je {title} hebt gezien",
+        "reveal": "Toch tonen",
+        "showAll": "Toon alle {n}",
+        "showLess": "Toon minder",
+        "close": "Sluiten",
+        "posters": "Titels op deze plek",
+        "noTitles": "Geen titels op deze plek"
     },
     "easterEggs": {
         "watcherName": "The Watcher",
         "watcherQuote": "Ik ben The Watcher. Ik aanschouw alles wat hier geschiedt.",
         "discovered": "Easter egg ontdekt"
+    },
+    "three": {
+        "loading": "3D laden",
+        "unavailable": {
+            "title": "3D werkt hier niet",
+            "body": "Je apparaat ondersteunt geen 3D, of de 3D-weergave liep vast. De lijst werkt altijd en toont precies hetzelfde.",
+            "action": "Naar de lijst"
+        },
+        "camera": {
+            "label": "Camera",
+            "here": "Naar Hier ben je",
+            "reset": "Reset",
+            "resetLabel": "Camera resetten",
+            "zoomIn": "Inzoomen",
+            "zoomOut": "Uitzoomen"
+        },
+        "settings": {
+            "open": "Weergave",
+            "title": "Weergave 3D",
+            "shape": "Vorm",
+            "spiral": "Spiraal",
+            "helix": "Helix",
+            "movement": "Bewegen",
+            "snap": "Per titel",
+            "free": "Vrij",
+            "quality": "Kwaliteit",
+            "low": "Laag",
+            "medium": "Gemiddeld",
+            "high": "Hoog",
+            "prevNext": "Vorige/volgende-knoppen",
+            "posterTitles": "Titels bij posters",
+            "reducedMotion": "Staat 'Minder beweging' aan, dan springt de camera in plaats van te vliegen en staan sterren en nevels stil. Dat stel je in bij Instellingen → Weergave.",
+            "reducedMotionShort": "Bij 'Minder beweging' springt de camera en staan sterren en nevels stil.",
+            "close": "Sluiten"
+        }
     }
 }

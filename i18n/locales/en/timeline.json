@@ -100,29 +100,22 @@
             "watched": "{title} marked as watched",
             "unwatched": "{title} no longer marked as watched"
         },
-        "loadingUniverse": "Loading Universe",
-        "loadingSolarSystem": "Loading Solar System",
-        "resetCamera": "Reset camera",
-        "focusMode": "Focus mode",
-        "exitFocusMode": "Exit focus mode",
-        "previous": "Previous",
-        "nextTitle": "Next"
-    },
-    "modes": {
-        "simple": "Simple",
-        "inDepth": "In Depth",
-        "extreme": "Extreme"
-    },
-    "viewSettings": {
-        "title": "View settings",
-        "layout": "Layout",
-        "navigation": "Navigation",
-        "visuals": "Visuals",
-        "scroll": "Scroll",
-        "prevNext": "Prev/next controls",
-        "cameraAutoReset": "Camera auto-reset",
-        "particles": "Particles",
-        "layoutDrift": "Layout drift",
-        "invertGlobeDrag": "Globe drag: orbit style"
+        "view": {
+            "label": "View",
+            "list": "List",
+            "3d": "3D",
+            "previous": "Previous: {title}",
+            "next": "Next: {title}",
+            "hereLabel": "You are here · {phase}",
+            "hereLabelLong": "You are here · {phase}, title {n} of {total}",
+            "phaseLabelLong": "{phase}, title {n} of {total}",
+            "phases": "Phases",
+            "markWatched": "Mark as watched",
+            "watched": "Watched",
+            "open": "Open",
+            "hint": "Drag to rotate · scroll to zoom · click a poster · ← → for previous and next",
+            "hintTouch": "Drag to rotate · pinch to zoom · tap a poster",
+            "empty": "No titles to show in 3D. Change the filters in the list."
+        }
     }
 }

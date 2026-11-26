@@ -100,29 +100,22 @@
             "watched": "{title} staat op gezien",
             "unwatched": "{title} staat niet meer op gezien"
         },
-        "loadingUniverse": "Universum laden",
-        "loadingSolarSystem": "Zonnestelsel laden",
-        "resetCamera": "Camera resetten",
-        "focusMode": "Focusmodus",
-        "exitFocusMode": "Focusmodus verlaten",
-        "previous": "Vorige",
-        "nextTitle": "Volgende"
-    },
-    "modes": {
-        "simple": "Simpel",
-        "inDepth": "Uitgebreid",
-        "extreme": "Extreem"
-    },
-    "viewSettings": {
-        "title": "Weergave-instellingen",
-        "layout": "Indeling",
-        "navigation": "Navigatie",
-        "visuals": "Visueel",
-        "scroll": "Scrollen",
-        "prevNext": "Vorige/volgende-knoppen",
-        "cameraAutoReset": "Camera automatisch resetten",
-        "particles": "Deeltjes",
-        "layoutDrift": "Zwevende indeling",
-        "invertGlobeDrag": "Wereldbol slepen: orbit-stijl"
+        "view": {
+            "label": "Weergave",
+            "list": "Lijst",
+            "3d": "3D",
+            "previous": "Vorige: {title}",
+            "next": "Volgende: {title}",
+            "hereLabel": "Hier ben je · {phase}",
+            "hereLabelLong": "Hier ben je · {phase}, titel {n} van {total}",
+            "phaseLabelLong": "{phase}, titel {n} van {total}",
+            "phases": "Fases",
+            "markWatched": "Markeer als gezien",
+            "watched": "Gezien",
+            "open": "Open",
+            "hint": "Sleep om te draaien · scroll om te zoomen · klik op een poster · ← → voor vorige en volgende",
+            "hintTouch": "Sleep om te draaien · knijp om te zoomen · tik op een poster",
+            "empty": "Geen titels om in 3D te tonen. Pas de filters aan in de lijst."
+        }
     }
 }

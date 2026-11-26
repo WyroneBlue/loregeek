@@ -7,6 +7,7 @@
  * so stores and unit tests share the same code.
  */
 import { EXPERIENCE_MODES, SORT_ORDERS, type ExperienceMode, type SortOrder } from '#shared/catalog'
+import { fromLegacyViewOptions } from './view3d'
 
 export interface KeyValueStorage {
     getItem(key: string): string | null
@@ -54,8 +55,10 @@ export const STORAGE_KEYS = {
     journeyShown: 'loregeek:journey-complete-shown',
     /** Last good titles overlay from the database (stores/catalog.ts); a cache, safe to delete. */
     catalogOverlay: 'loregeek:catalog-overlay',
-    /** Legacy 3D view settings (composables/useSettings.ts, reworked in phase 10). */
-    view3d: 'loregeek:view-3d',
+    /** 3D view settings: shape, movement, quality, prev/next, poster titles (utils/view3d.ts). */
+    settings3d: 'loregeek:3d-settings',
+    /** List or 3D on /timeline. */
+    timelineView: 'loregeek:timeline-view',
     /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
     installDismissed: 'loregeek:install-dismissed',
 } as const
@@ -80,7 +83,7 @@ export interface LegacySettingsMigration {
 /**
  * Moves the old `lorely:settings` blob into `loregeek:*` keys: language,
  * reduced motion (only an explicit "on") and easter eggs fill empty keys, the
- * 3D view options go to `loregeek:view-3d`. The old key is removed.
+ * 3D view options that still exist go to `loregeek:3d-settings`. The old key is removed.
  */
 export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySettingsMigration {
     if (!storage) return {}
@@ -103,10 +106,9 @@ export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySe
             storage.setItem(STORAGE_KEYS.hiddenExtras, JSON.stringify(old.showEasterEggs))
             result.hiddenExtras = old.showEasterEggs
         }
-        const VIEW_KEYS = ['scrollBehavior', 'scrollToNextEnabled', 'cameraAutoReset', 'invertGlobeDrag', 'particleDensity', 'layoutDrift', 'watcherStyle']
-        const view = Object.fromEntries(VIEW_KEYS.filter(key => key in old).map(key => [key, old[key]]))
-        if (Object.keys(view).length > 0 && storage.getItem(STORAGE_KEYS.view3d) === null) {
-            storage.setItem(STORAGE_KEYS.view3d, JSON.stringify(view))
+        const view = fromLegacyViewOptions(old)
+        if (Object.keys(view).length > 0 && storage.getItem(STORAGE_KEYS.settings3d) === null) {
+            storage.setItem(STORAGE_KEYS.settings3d, JSON.stringify(view))
         }
         return result
     }

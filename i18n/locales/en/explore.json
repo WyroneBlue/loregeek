@@ -1,8 +1,54 @@
 {
+    "explore": {
+        "title": "Explore",
+        "back": "Back to Explore",
+        "worlds": {
+            "title": "Worlds",
+            "body": "Travel to {n} places in the MCU, from Asgard to New York, and see which films are set there.",
+            "open": "Open in 3D",
+            "hint": "Drag to rotate · scroll to zoom · click a world",
+            "hintTouch": "Drag to rotate · pinch to zoom · tap a world"
+        },
+        "earth": {
+            "title": "Earth",
+            "hint": "{n} places on Earth. Click a pin.",
+            "hintTouch": "{n} places on Earth. Tap a pin."
+        },
+        "quiz": {
+            "title": "Quiz",
+            "body": "Questions unlock for every title you have watched",
+            "meta": "No questions yet | {n} question | {n} questions"
+        },
+        "multiverse": {
+            "title": "Multiverse",
+            "body": "Variants, What If…? and other timelines",
+            "meta": "{n} universes"
+        },
+        "extras": {
+            "title": "Hidden extras",
+            "body": "Easter eggs you find along the way",
+            "meta": "{found} of {total}"
+        },
+        "soon": {
+            "title": "Coming soon",
+            "body": "This page is still being built. Check back later."
+        },
+        "scope": {
+            "label": "Space or Earth",
+            "space": "Space",
+            "earth": "Earth"
+        },
+        "types": {
+            "label": "Show",
+            "all": "All",
+            "withCount": "{label} · {n}"
+        },
+        "unavailable": {
+            "body": "Your device does not support 3D. The timeline and the title pages still work and show the same titles.",
+            "action": "Back to Explore"
+        }
+    },
     "location": {
-        "noTitles": "No titles at this location",
-        "filmsAndSeries": "Films & Series",
-        "titles": "titles",
         "type_planet": "Planet",
         "type_realm": "Realm",
         "type_dimension": "Dimension",
@@ -13,17 +59,56 @@
         "type_dimensions": "Dimensions",
         "type_constructs": "Constructs",
         "type_regions": "Regions",
-        "resetCamera": "Reset camera",
-        "dragToExplore": "Drag to explore",
-        "clickLocation": "Click a location",
-        "types": "Types",
-        "scrollToZoom": "Scroll to zoom",
-        "clickTitle": "Click a title",
-        "clickPlanet": "Click a planet"
+        "titles": "{n} title | {n} titles",
+        "watched": "{n} watched",
+        "meta": "{type} · {titles} · {watched}",
+        "sceneLabel": "{titles} · {type}",
+        "hiddenMore": "More info hidden until you have watched {title}",
+        "reveal": "Show anyway",
+        "showAll": "Show all {n}",
+        "showLess": "Show less",
+        "close": "Close",
+        "posters": "Titles at this place",
+        "noTitles": "No titles at this place"
     },
     "easterEggs": {
         "watcherName": "The Watcher",
         "watcherQuote": "I am The Watcher. I observe all that transpires here.",
         "discovered": "Easter egg discovered"
+    },
+    "three": {
+        "loading": "Loading 3D",
+        "unavailable": {
+            "title": "3D does not work here",
+            "body": "Your device does not support 3D, or the 3D view got stuck. The list always works and shows exactly the same.",
+            "action": "Go to the list"
+        },
+        "camera": {
+            "label": "Camera",
+            "here": "Go to You are here",
+            "reset": "Reset",
+            "resetLabel": "Reset camera",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out"
+        },
+        "settings": {
+            "open": "View",
+            "title": "3D view",
+            "shape": "Shape",
+            "spiral": "Spiral",
+            "helix": "Helix",
+            "movement": "Movement",
+            "snap": "Per title",
+            "free": "Free",
+            "quality": "Quality",
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High",
+            "prevNext": "Previous/next buttons",
+            "posterTitles": "Titles on posters",
+            "reducedMotion": "With 'Reduce motion' on, the camera jumps instead of flying and stars and nebulae stand still. You set this in Settings → Display.",
+            "reducedMotionShort": "With 'Reduce motion' the camera jumps and stars and nebulae stand still.",
+            "close": "Close"
+        }
     }
 }

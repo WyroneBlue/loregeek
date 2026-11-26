@@ -113,10 +113,10 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
   }
 
   function getPinchDist() {
-    const pts = Array.from(activePointers.values())
-    if (pts.length < 2) return 0
-    const dx = pts[1].x - pts[0].x
-    const dy = pts[1].y - pts[0].y
+    const [a, b] = Array.from(activePointers.values())
+    if (!a || !b) return 0
+    const dx = b.x - a.x
+    const dy = b.y - a.y
     return Math.sqrt(dx * dx + dy * dy)
   }
 

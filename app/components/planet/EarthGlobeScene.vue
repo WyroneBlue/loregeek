@@ -3,28 +3,40 @@
 </template>
 
 <script setup lang="ts">
-import type { CanvasTexture} from 'three';
+/**
+ * Aarde (zsPX2 / f4RRnq): the globe with a pin per place on Earth. Loaded
+ * lazily through EarthCanvas; never import this from a page. Under reduced
+ * motion the camera jumps and the sun, clouds, pins and stars stand still.
+ */
+import type { CanvasTexture } from 'three'
 import {
     Group, Mesh, SphereGeometry, PlaneGeometry, BufferGeometry,
     Float32BufferAttribute, Points, ShaderMaterial, MeshBasicMaterial,
     AdditiveBlending, Color, Vector3, Raycaster, Vector2,
     CylinderGeometry, DoubleSide, FrontSide, BackSide,
-    RingGeometry
+    RingGeometry,
 } from 'three'
 import { useRenderLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
-import type { LocationJson } from '~/types/multiverse'
+import type { Location } from '#shared/schemas'
+import type { CameraCommand } from '~/types/universe'
+import { flightDuration, type QualityPreset, type SceneMotion } from '~/utils/view3d'
 import {
     latLngToVector3, createEarthTexture, loadEarthTextures,
-    createPinGlowTexture, createPinLabelTexture
+    createPinGlowTexture, createPinLabelTexture,
 } from '~/composables/useEarthGlobe'
-import locationsJson from '../../../data/locations.json'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
+    /** Places on Earth with coordinates. */
+    places: Location[]
+    /** Second label line per place id ("10 titels"). */
+    labels: Record<string, string>
     hoveredCode: string | null
     selectedCode: string | null
-    entryDive?: boolean
-}>(), { entryDive: false })
+    motion: SceneMotion
+    preset: QualityPreset
+    command: CameraCommand | null
+}>()
 
 const emit = defineEmits<{
     hover: [code: string | null]
@@ -36,9 +48,10 @@ const PIN_SPHERE_RADIUS = 0.12
 const PIN_HIT_RADIUS = 0.34
 const PIN_STEM_HEIGHT = 0.4
 
-const earthLocations = computed(() =>
-    (locationsJson as LocationJson[]).filter(l => l.parent_code === 'earth' && l.lat != null && l.lng != null)
-)
+type Uniforms = Record<string, { value: unknown }>
+function uniform(material: ShaderMaterial, name: string): { value: unknown } {
+    return (material.uniforms as Uniforms)[name] as { value: unknown }
+}
 
 const globeVertexShader = `
     varying vec2 vUv;
@@ -156,11 +169,11 @@ const _tmpVec2 = new Vector3()
 const cameraAngle = { x: 0.3, y: 0 }
 const cameraGoal = { x: 0.3, y: 0 }
 const START_DISTANCE = 14
-const cameraDistance = ref(props.entryDive ? 26 : START_DISTANCE)
-const cameraDistanceGoal = ref(props.entryDive ? 26 : START_DISTANCE)
+const cameraDistance = ref(START_DISTANCE)
+const cameraDistanceGoal = ref(START_DISTANCE)
 let idleTime = 0
+let elapsed = 0
 const { camera, renderer } = useTres()
-const { settings } = useSettings()
 
 const canvasEl = computed(() => renderer.value?.domElement ?? null)
 const gesture = usePointerGesture(canvasEl)
@@ -174,15 +187,18 @@ function damp(factor: number, dt: number) {
 function disposeScene() {
     disposables.forEach(d => d.dispose())
     disposables.length = 0
-    while (scene.children.length) scene.remove(scene.children[0])
+    while (scene.children.length) {
+        const child = scene.children[0]
+        if (child) scene.remove(child)
+    }
     pins.length = 0
 }
 
 function buildScene() {
     disposeScene()
 
-    // Stars
-    const starCount = 1500
+    // Stars (fewer than in space: the globe fills most of the view).
+    const starCount = Math.round(props.preset.stars * 0.6)
     const starGeo = new BufferGeometry()
     const starPos = new Float32Array(starCount * 3)
     for (let i = 0; i < starCount * 3; i += 3) {
@@ -228,7 +244,7 @@ function buildScene() {
     // day/night textures once they load.
     earthTexture = createEarthTexture(1024, 512)
     disposables.push(earthTexture)
-    const globeGeo = new SphereGeometry(GLOBE_RADIUS, 64, 64)
+    const globeGeo = new SphereGeometry(GLOBE_RADIUS, props.preset.sphereSegments, props.preset.sphereSegments)
     globeMaterial = new ShaderMaterial({
         uniforms: {
             uDayMap: { value: earthTexture },
@@ -247,14 +263,15 @@ function buildScene() {
     const mat = globeMaterial
     loadEarthTextures().then(({ day, night, clouds: cloudsTex }) => {
         if (mat !== globeMaterial || !globeMaterial) return
-        globeMaterial.uniforms.uDayMap.value = day
-        globeMaterial.uniforms.uNightMap.value = night
-        gsap.to(globeMaterial.uniforms.uTexMix, { value: 1, duration: 1.2, ease: 'power2.out' })
+        uniform(globeMaterial, 'uDayMap').value = day
+        uniform(globeMaterial, 'uNightMap').value = night
+        const fade = flightDuration(props.motion, 1.2)
+        gsap.to(uniform(globeMaterial, 'uTexMix'), { value: 1, duration: fade, ease: 'power2.out' })
         if (clouds) {
             const cloudsMat = clouds.material as MeshBasicMaterial
             cloudsMat.map = cloudsTex
             cloudsMat.needsUpdate = true
-            gsap.to(cloudsMat, { opacity: 0.5, duration: 1.2, ease: 'power2.out' })
+            gsap.to(cloudsMat, { opacity: 0.5, duration: fade, ease: 'power2.out' })
         }
     }).catch(() => {})
 
@@ -300,10 +317,11 @@ function buildScene() {
     disposables.push(haloGeo, haloMat)
 
     // Pins
-    const locs = earthLocations.value
+    const locs = props.places
     for (let i = 0; i < locs.length; i++) {
         const loc = locs[i]
-        const surfacePos = latLngToVector3(loc.lat!, loc.lng!, GLOBE_RADIUS)
+        if (!loc || loc.lat == null || loc.lng == null) continue
+        const surfacePos = latLngToVector3(loc.lat, loc.lng, GLOBE_RADIUS)
         const surfaceNormal = surfacePos.clone().normalize()
         const color = loc.color || '#4299E1'
 
@@ -380,7 +398,7 @@ function buildScene() {
         disposables.push(glowTex, glowGeo, glowMat)
 
         // Pin label
-        const labelTex = createPinLabelTexture(loc.name, color, loc.title_slugs.length)
+        const labelTex = createPinLabelTexture(loc.name, color, props.labels[loc.id] ?? '')
         const labelGeo = new PlaneGeometry(2.0, 0.5)
         const labelMat = new MeshBasicMaterial({
             map: labelTex,
@@ -414,93 +432,81 @@ function buildScene() {
 
 onMounted(() => {
     buildScene()
-
-    if (props.entryDive) {
-        gsap.to(cameraDistanceGoal, { value: START_DISTANCE, duration: 0.6, ease: 'power3.out' })
-    }
 })
 
 onUnmounted(() => {
     gsap.killTweensOf(cameraDistanceGoal)
     gsap.killTweensOf(cameraGoal)
-    if (globeMaterial) gsap.killTweensOf(globeMaterial.uniforms.uTexMix)
+    if (globeMaterial) gsap.killTweensOf(uniform(globeMaterial, 'uTexMix'))
     if (clouds) gsap.killTweensOf(clouds.material)
     disposeScene()
 })
 
-watch(earthLocations, buildScene, { deep: true })
+watch(() => [props.places.map(p => p.id).join(','), JSON.stringify(props.labels)], buildScene)
 
-// Pointer input handled by usePointerGesture composable
-
-// Reverse dive: pull the camera away from the globe, then let the parent
-// swap back to the solar system at the visual peak.
-let zoomingOut = false
-
-function zoomOut(onDone: () => void) {
-    zoomingOut = true
-    gsap.killTweensOf(cameraDistanceGoal)
-    gsap.to(cameraDistanceGoal, {
-        value: 30,
-        duration: 0.55,
-        ease: 'power2.in',
-        onComplete: () => {
-            zoomingOut = false
-            onDone()
-        },
-    })
-}
-
-function cancelZoomOut() {
-    if (!zoomingOut) return
-    zoomingOut = false
-    gsap.killTweensOf(cameraDistanceGoal)
-}
-
-defineExpose({ zoomOut, cancelZoomOut })
-
-// Selection can also come from outside (prev/next bar, arrow keys), so the
-// camera follows selectedCode rather than only the tap that set it.
+// Selection can also come from outside (the panel), so the camera follows
+// selectedCode rather than only the tap that set it.
 watch(() => props.selectedCode, (code) => {
     if (!code) return
     const pin = pins.find(p => p.code === code)
     if (pin) flyToPin(pin)
 })
 
+function flyCamera(angleX: number, angleY: number, distance: number, seconds: number) {
+    gsap.killTweensOf(cameraGoal)
+    gsap.killTweensOf(cameraDistanceGoal)
+    idleTime = 0
+    const duration = flightDuration(props.motion, seconds)
+    if (duration === 0) {
+        // Reduced motion: jump.
+        cameraGoal.x = cameraAngle.x = angleX
+        cameraGoal.y = cameraAngle.y = angleY
+        cameraDistanceGoal.value = cameraDistance.value = distance
+        return
+    }
+    gsap.to(cameraGoal, { x: angleX, y: angleY, duration, ease: 'power3.inOut' })
+    gsap.to(cameraDistanceGoal, { value: distance, duration, ease: 'power3.inOut' })
+}
+
 function flyToPin(pin: PinEntry) {
     const targetAngleY = Math.atan2(pin.surfacePos.x, pin.surfacePos.z)
     const targetAngleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
-
-    gsap.to(cameraGoal, {
-        x: targetAngleX * 0.5,
-        y: targetAngleY,
-        duration: 1.2,
-        ease: 'power3.inOut',
-    })
-    gsap.to(cameraDistanceGoal, {
-        value: 10,
-        duration: 1.2,
-        ease: 'power3.inOut',
-    })
+    flyCamera(targetAngleX * 0.5, targetAngleY, 12, 1.2)
 }
+
+watch(() => props.command, (command) => {
+    if (!command) return
+    if (command.kind === 'reset') {
+        flyCamera(0.3, cameraGoal.y, START_DISTANCE, 1.0)
+        return
+    }
+    gsap.killTweensOf(cameraDistanceGoal)
+    const factor = command.kind === 'zoomIn' ? 0.8 : 1.25
+    cameraDistanceGoal.value = Math.max(8, Math.min(30, cameraDistanceGoal.value * factor))
+})
 
 const { onLoop } = useRenderLoop()
 
 onLoop(({ delta }) => {
     if (!camera.value) return
-    const t = performance.now() * 0.001
+    const animate = props.motion.animateBackground
+    if (animate) elapsed += delta
+    const t = elapsed
 
     // Update shader time uniforms
-    if (atmosphereMaterial) atmosphereMaterial.uniforms.uTime.value = t
-    if (starField) (starField.material as ShaderMaterial).uniforms.uTime.value = t
+    if (atmosphereMaterial) uniform(atmosphereMaterial, 'uTime').value = t
+    if (starField) uniform(starField.material as ShaderMaterial, 'uTime').value = t
 
     // Slowly orbiting sun for the day/night terminator + drifting clouds
-    sunAngle += delta * 0.01
-    sunDir.set(Math.cos(sunAngle), 0.25, Math.sin(sunAngle)).normalize()
-    if (clouds) clouds.rotation.y += delta * 0.006
+    if (animate) {
+        sunAngle += delta * 0.01
+        sunDir.set(Math.cos(sunAngle), 0.25, Math.sin(sunAngle)).normalize()
+        if (clouds) clouds.rotation.y += delta * 0.006
+    }
 
     const isTouch = gesture.pointerType.value === 'touch'
     const sens = 0.005 * (isTouch ? 1.5 : 1)
-    const dir = settings.invertGlobeDrag ? 1 : -1
+    const dir = -1
 
     // Process gesture input
     if (gesture.isDragging.value) {
@@ -545,9 +551,9 @@ onLoop(({ delta }) => {
         const pt = gesture.pointer
         raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
         const pinTargets = pins.map(p => p.hit)
-        const hits = raycaster.intersectObjects(pinTargets)
-        if (hits.length > 0) {
-            const pin = pins.find(p => p.hit === hits[0].object)
+        const first = raycaster.intersectObjects(pinTargets)[0]
+        if (first) {
+            const pin = pins.find(p => p.hit === first.object)
             if (pin) {
                 emit('select', pin.code)
                 flyToPin(pin)
@@ -560,12 +566,12 @@ onLoop(({ delta }) => {
 
     // Idle auto-rotation
     idleTime += delta
-    if (!gesture.isDragging.value && idleTime > 3) {
+    if (animate && !gesture.isDragging.value && idleTime > 3 && !props.selectedCode) {
         cameraGoal.y += delta * 0.08
     }
 
     // Frame-rate independent camera interpolation
-    const baseFactor = zoomingOut ? 0.22 : 0.08
+    const baseFactor = props.motion.animateCamera ? 0.08 : 1
     const af = damp(baseFactor, delta)
     cameraAngle.x += (cameraGoal.x - cameraAngle.x) * af
     cameraAngle.y += (cameraGoal.y - cameraAngle.y) * af
@@ -585,8 +591,8 @@ onLoop(({ delta }) => {
         const pt = gesture.pointer
         raycaster.setFromCamera(new Vector2(pt.x, pt.y), camera.value)
         const pinTargets = pins.map(p => p.hit)
-        const hits = raycaster.intersectObjects(pinTargets)
-        const hoveredPin = hits.length > 0 ? pins.find(p => p.hit === hits[0].object) : null
+        const first = raycaster.intersectObjects(pinTargets)[0]
+        const hoveredPin = first ? pins.find(p => p.hit === first.object) : null
         const newCode = hoveredPin?.code ?? null
         if (newCode !== props.hoveredCode) {
             emit('hover', newCode)
@@ -603,7 +609,7 @@ onLoop(({ delta }) => {
         pin.sphere.scale.setScalar(newScale)
 
         // Bob animation
-        const bob = Math.sin(t * 1.5 + pin.index * 1.7) * 0.03
+        const bob = animate ? Math.sin(t * 1.5 + pin.index * 1.7) * 0.03 : 0
         _tmpVec.copy(pin.surfaceNormal).multiplyScalar(PIN_STEM_HEIGHT + bob)
         _tmpVec.add(pin.surfacePos)
         pin.sphere.position.copy(_tmpVec)
@@ -623,7 +629,7 @@ onLoop(({ delta }) => {
         const ringMat = pin.ring.material as MeshBasicMaterial
         const ringTarget = isSelected ? 0.7 : isHovered ? 0.5 : 0
         ringMat.opacity += (ringTarget - ringMat.opacity) * 0.12
-        const ringScale = 1 + (isSelected || isHovered ? Math.sin(t * 3.5 + pin.index) * 0.15 + 0.35 : 0)
+        const ringScale = 1 + (isSelected || isHovered ? (animate ? Math.sin(t * 3.5 + pin.index) * 0.15 : 0) + 0.35 : 0)
         pin.ring.scale.setScalar(pin.ring.scale.x + (ringScale - pin.ring.scale.x) * 0.12)
 
         // Billboard glow + label

@@ -1,13 +1,14 @@
 <template>
-    <component :is="settings.watcherStyle === '3d' ? TheWatcher3D : TheWatcherSprite" :position="position" />
+    <TheWatcherSprite :position="position" />
 </template>
 
 <script setup lang="ts">
 import { Raycaster, Vector2, Vector3 } from 'three'
 import { useTres } from '@tresjs/core'
 import TheWatcherSprite from './TheWatcherSprite.vue'
-import TheWatcher3D from './TheWatcher3D.vue'
 
+// The 3D-model variant (TheWatcher3D, watcherStyle setting) left with the old
+// view settings in phase 10; phase 11 decides whether to delete that file.
 const props = withDefaults(defineProps<{
     position: [number, number, number]
     scale?: number
@@ -17,7 +18,6 @@ const emit = defineEmits<{
     found: []
 }>()
 
-const { settings } = useSettings()
 const { camera, renderer } = useTres()
 
 // Click detection: instead of raycasting the actual meshes, test the ray

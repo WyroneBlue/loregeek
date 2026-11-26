@@ -90,8 +90,8 @@ let elapsed = 0
 
 onLoop(({ delta }) => {
     elapsed += delta
-    gemMat.uniforms.uTime.value = elapsed
-    gemMat.uniforms.uCollected.value = props.collected ? 1.0 : 0.0
+    gemMat.uniforms.uTime!.value = elapsed
+    gemMat.uniforms.uCollected!.value = props.collected ? 1.0 : 0.0
 
     gem.rotation.y = elapsed * 0.8
     gem.rotation.x = Math.sin(elapsed * 0.5) * 0.3

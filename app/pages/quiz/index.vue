@@ -125,6 +125,7 @@ const cards = computed(() => phaseQuizSummaries(index.value, ordered.value, watc
 
 function goBack() {
     if (window.history.state?.back) router.back()
-    else void navigateTo('/')
+    // The quiz lives under Ontdek (phase 10).
+    else void navigateTo('/explore')
 }
 </script>

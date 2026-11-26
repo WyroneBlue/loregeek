@@ -199,7 +199,7 @@ export function createPlanetSurfaceTexture(locId: string, accentColor: string): 
         for (let b = 0; b < theme.bands.count; b++) {
             const y0 = (b + 0.5) * (h / (theme.bands.count + 1)) + (rand() - 0.5) * 14
             const bandH = 8 + rand() * 20
-            const color = theme.bands.colors[b % theme.bands.colors.length]
+            const color = theme.bands.colors[b % theme.bands.colors.length] ?? accentColor
             ctx.fillStyle = color
             ctx.beginPath()
             ctx.moveTo(0, y0)
@@ -219,7 +219,7 @@ export function createPlanetSurfaceTexture(locId: string, accentColor: string): 
     if (theme.land) {
         ctx.globalAlpha = 0.9
         for (let i = 0; i < theme.land.count; i++) {
-            const color = theme.land.colors[i % theme.land.colors.length]
+            const color = theme.land.colors[i % theme.land.colors.length] ?? accentColor
             drawBlob(ctx, w, rand() * w, h * (0.18 + rand() * 0.64), 12 + rand() * 30, color, rand)
         }
         ctx.globalAlpha = 1

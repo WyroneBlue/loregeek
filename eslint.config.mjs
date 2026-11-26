@@ -103,6 +103,12 @@ const I18N_STRICT_FILES = [
     'app/components/ui/StarInput.vue',
     'app/components/share/*.vue',
     'app/components/title/CalendarSheet.vue',
+    'app/pages/explore/**/*.vue',
+    'app/components/explore/*.vue',
+    'app/components/three/*.vue',
+    'app/components/timeline/Universe.vue',
+    'app/components/timeline/ViewToggle.vue',
+    'app/components/planet/LocationPanel.vue',
 ]
 
 export default withNuxt(
