@@ -86,6 +86,7 @@ const USER_TABLES: Array<{ table: string, columns: string[] }> = [
     { table: 'reviews', columns: ['user_id'] },
     { table: 'review_submissions', columns: ['user_id'] },
     { table: 'review_reports', columns: ['user_id'] },
+    { table: 'ai_requests', columns: ['user_id'] },
     { table: 'watch_plans', columns: ['user_id'] },
     { table: 'recap_reads', columns: ['user_id'] },
     { table: 'easter_egg_discoveries', columns: ['user_id'] },
@@ -352,7 +353,43 @@ async function main(): Promise<void> {
     check('anon cannot write reviews', anonReviewWrite.error !== null)
     const userReviewWrite = await a.client.from('reviews').insert({ user_id: a.user.id, title_id: ironMan, body: 'bypassing moderation', status: 'approved' })
     check('user cannot write reviews directly (moderated route only)', userReviewWrite.error !== null)
-    for (const table of ['admin_audit_log', 'generated_recaps', 'review_submissions']) {
+    // reviews: server routes only (hardening 2). No column is readable by clients,
+    // least of all user_id, moderation and report_count; not even the own row.
+    const { data: ownReview } = await service.from('reviews').insert({ user_id: a.user.id, title_id: ironMan, body: 'An approved review long enough.', status: 'approved' }).select('id').single()
+    const anonReviewSecrets = await anon.from('reviews').select('id, user_id, moderation').limit(1)
+    check('anon cannot select reviews.user_id/moderation', anonReviewSecrets.error !== null, JSON.stringify(anonReviewSecrets.data))
+    const anonReviewBody = await anon.from('reviews').select('id, body').eq('status', 'approved').limit(1)
+    check('anon cannot select reviews at all (GET /api/reviews only)', anonReviewBody.error !== null, JSON.stringify(anonReviewBody.data))
+    const userReviewSecrets = await b.client.from('reviews').select('id, user_id, moderation, report_count').limit(1)
+    check('user cannot select reviews.user_id/moderation/report_count', userReviewSecrets.error !== null, JSON.stringify(userReviewSecrets.data))
+    const ownReviewRead = await a.client.from('reviews').select('id, body').eq('id', ownReview?.id)
+    check('user cannot select even the own review directly (GET /api/reviews/mine)', ownReviewRead.error !== null, JSON.stringify(ownReviewRead.data))
+    const ownReviewDelete = await a.client.from('reviews').delete().eq('id', ownReview?.id)
+    const { data: reviewStill } = await service.from('reviews').select('id').eq('id', ownReview?.id).maybeSingle()
+    check('user cannot delete reviews directly (DELETE /api/reviews/:id)', ownReviewDelete.error !== null && reviewStill !== null, ownReviewDelete.error?.message)
+    await service.from('reviews').delete().eq('id', ownReview?.id)
+
+    // Quota claims: service role only, count + insert atomic under a per-user lock.
+    for (const [label, client] of [['user', a.client], ['anon', anon]] as const) {
+        const aiClaim = await client.rpc('fn_claim_ai_request', { p_user_id: a.user.id, p_kind: 'recap', p_limit: 100 })
+        check(`${label} cannot call fn_claim_ai_request`, aiClaim.error !== null)
+        const reviewClaim = await client.rpc('fn_claim_review_submission', { p_user_id: a.user.id, p_title_id: ironMan, p_limit: 100 })
+        check(`${label} cannot call fn_claim_review_submission`, reviewClaim.error !== null)
+    }
+    const parallelAi = await Promise.all(Array.from({ length: 8 }, () => service.rpc('fn_claim_ai_request', { p_user_id: a.user.id, p_kind: 'recap', p_limit: 3 })))
+    const aiGranted = parallelAi.filter(r => r.data === true).length
+    const { count: aiRows } = await service.from('ai_requests').select('*', { count: 'exact', head: true }).eq('user_id', a.user.id)
+    check('fn_claim_ai_request: 8 parallel claims, limit 3 -> exactly 3 granted and logged', aiGranted === 3 && aiRows === 3 && parallelAi.every(r => r.error === null), JSON.stringify({ aiGranted, aiRows, errors: parallelAi.map(r => r.error?.message).filter(Boolean) }))
+    const otherKindUser = await service.rpc('fn_claim_ai_request', { p_user_id: b.user.id, p_kind: 'recap', p_limit: 3 })
+    check('fn_claim_ai_request: the quota is per user', otherKindUser.data === true)
+    const badKind = await service.rpc('fn_claim_ai_request', { p_user_id: a.user.id, p_kind: 'anything', p_limit: 99 })
+    check('ai_requests only accepts known kinds', badKind.error !== null)
+    const parallelReviews = await Promise.all(Array.from({ length: 8 }, () => service.rpc('fn_claim_review_submission', { p_user_id: b.user.id, p_title_id: ironMan, p_limit: 3 })))
+    const reviewGranted = parallelReviews.filter(r => r.data === true).length
+    const { count: submissionRows } = await service.from('review_submissions').select('*', { count: 'exact', head: true }).eq('user_id', b.user.id)
+    check('fn_claim_review_submission: 8 parallel claims, limit 3 -> exactly 3 granted and logged', reviewGranted === 3 && submissionRows === 3, JSON.stringify({ reviewGranted, submissionRows }))
+
+    for (const table of ['admin_audit_log', 'generated_recaps', 'review_submissions', 'ai_requests']) {
         const res = await a.client.from(table).select('*').limit(1)
         check(`user cannot read ${table}`, res.error !== null || res.data.length === 0)
     }
@@ -382,6 +419,7 @@ async function main(): Promise<void> {
     const { data: review } = await service.from('reviews').insert({ user_id: c.user.id, title_id: quizTitle, body: 'A review long enough to pass.', status: 'approved' }).select('id').single()
     await service.from('review_reports').insert({ review_id: review?.id, user_id: c.user.id, reason: 'test' })
     await service.from('review_submissions').insert({ user_id: c.user.id, title_id: quizTitle })
+    await service.rpc('fn_claim_ai_request', { p_user_id: c.user.id, p_kind: 'recap', p_limit: 5 })
     const { data: audit } = await service.from('admin_audit_log').insert({ admin_id: c.user.id, entity: 'titles', entity_id: '1', action: 'update', summary: 'rls check' }).select('id').single()
 
     const countRows = async (): Promise<Record<string, number>> => {

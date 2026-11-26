@@ -114,6 +114,8 @@ const HULK_REVIEWS = {
 async function stubReviews(page: Page, list = HULK_REVIEWS) {
     const posts: Array<Record<string, unknown>> = []
     let current = list
+    // The own review comes from the server route (clients cannot read the reviews table).
+    await page.route(url => url.pathname === '/api/reviews/mine', route => json(route, 200, { review: null }))
     await page.route(url => url.pathname === '/api/reviews', (route) => {
         if (route.request().method() !== 'POST') return json(route, 200, current)
         const body = route.request().postDataJSON() as Record<string, unknown>
@@ -259,8 +261,12 @@ test.describe('mobile 390', () => {
             ratingWrites.push(route.request().postDataJSON() as Record<string, unknown>)
             return route.fulfill({ status: 201, body: '' })
         })
-        await page.route(`${SUPABASE_STUB_URL}/rest/v1/reviews**`, route => json(route, 200, []))
         const posts = await stubReviews(page, { ...HULK_REVIEWS, title_id: 3, total: 0, stats: null, reviews: [] })
+        // Clients have no grants on the reviews table: nothing may query it directly.
+        const directReviewQueries: string[] = []
+        page.on('request', (request) => {
+            if (request.url().startsWith(`${SUPABASE_STUB_URL}/rest/v1/reviews`)) directReviewQueries.push(request.url())
+        })
         await signIn(page, watched, '/title/thor')
 
         const block = page.getByTestId('title-reviews')
@@ -290,6 +296,7 @@ test.describe('mobile 390', () => {
         // After a reload the account is restored: the stars, not the sign-in link.
         await page.reload()
         await expect(block.getByTestId('title-rating-stars')).toBeVisible()
+        expect(directReviewQueries).toEqual([])
         expect(errors).toEqual([])
     })
 })

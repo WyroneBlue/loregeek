@@ -8,10 +8,14 @@
         <provider android:authorities="com.spoilerguard.integration" />
     </queries>
 
-    <!-- No Android auto backup: the WebView storage holds Supabase session tokens,
-         and for signed-in users the server already is the backup. -->
+    <!-- No Android auto backup or device-to-device transfer: the WebView storage holds
+         Supabase session tokens, and for signed-in users the server already is the backup.
+         allowBackup="false" alone does not stop device transfer on Android 12+ at
+         targetSdk 31+, hence dataExtractionRules (API 31+) and fullBackupContent (API 30-). -->
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"

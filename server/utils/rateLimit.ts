@@ -1,10 +1,15 @@
-import { getRequestIP, setResponseHeader, setResponseStatus, type H3Event } from 'h3'
+import { isIP } from 'node:net'
+import { getRequestHeader, setResponseHeader, setResponseStatus, type H3Event } from 'h3'
 
 /**
  * Small in-memory sliding-window rate limiter for the public proxy routes
- * (/api/tmdb/*, /api/poster/*). Per process: on serverless every instance
- * keeps its own window, which is enough to stop one client hammering the TMDB
- * key or the poster proxy. Not a substitute for a shared store.
+ * (/api/tmdb/*, /api/poster/*).
+ *
+ * Windows are PER SERVER INSTANCE: on serverless (Vercel) every instance keeps
+ * its own map, so the effective limit is `limit x instances`, and a cold start
+ * begins empty. That is enough to stop one client hammering the TMDB key or
+ * the poster proxy from one instance; it is not a substitute for a shared
+ * store (Redis/KV) if a hard global limit is ever needed.
  */
 export interface RateLimitResult {
     allowed: boolean
@@ -17,27 +22,38 @@ export interface RateLimitResult {
 export interface RateLimiterOptions {
     limit: number
     windowMs: number
-    /** Sweep expired keys once the map holds this many (bounds memory). */
+    /** Hard cap on tracked keys; the least recently seen keys are evicted first. */
     maxKeys?: number
+    /** Minimum time between two sweeps of expired keys (default: windowMs). */
+    sweepIntervalMs?: number
 }
 
 export class SlidingWindowRateLimiter {
     readonly limit: number
     readonly windowMs: number
     private readonly maxKeys: number
+    private readonly sweepIntervalMs: number
+    private lastSweep = Number.NEGATIVE_INFINITY
+    /** Insertion order = last-seen order (a hit re-inserts its key at the end). */
     private readonly hits = new Map<string, number[]>()
 
-    constructor({ limit, windowMs, maxKeys = 10_000 }: RateLimiterOptions) {
+    constructor({ limit, windowMs, maxKeys = 10_000, sweepIntervalMs }: RateLimiterOptions) {
         if (limit < 1 || windowMs < 1) throw new Error('rate limit and window must be positive')
+        if (maxKeys < 1) throw new Error('maxKeys must be positive')
         this.limit = limit
         this.windowMs = windowMs
         this.maxKeys = maxKeys
+        this.sweepIntervalMs = sweepIntervalMs ?? windowMs
     }
 
     /** Records one request for `key` at `now` (ms) unless it is over the limit. */
     hit(key: string, now: number = Date.now()): RateLimitResult {
+        if (now - this.lastSweep >= this.sweepIntervalMs) this.sweep(now)
+
         const windowStart = now - this.windowMs
         const stamps = (this.hits.get(key) ?? []).filter(t => t > windowStart)
+        // Move the key to the end: the map's front holds the least recently seen keys.
+        this.hits.delete(key)
 
         if (stamps.length >= this.limit) {
             this.hits.set(key, stamps)
@@ -47,21 +63,51 @@ export class SlidingWindowRateLimiter {
 
         stamps.push(now)
         this.hits.set(key, stamps)
-        if (this.hits.size > this.maxKeys) this.sweep(now)
+        this.evictOverflow()
         return { allowed: true, remaining: this.limit - stamps.length, retryAfterSeconds: 0 }
     }
 
     /** Drops keys whose newest request is outside the window. */
     sweep(now: number = Date.now()) {
+        this.lastSweep = now
         const windowStart = now - this.windowMs
         for (const [key, stamps] of this.hits) {
             if (!stamps.length || stamps[stamps.length - 1]! <= windowStart) this.hits.delete(key)
         }
     }
 
+    /** Bounds memory: evicts the least recently seen keys beyond maxKeys (O(1) each). */
+    private evictOverflow() {
+        while (this.hits.size > this.maxKeys) {
+            const oldest = this.hits.keys().next().value
+            if (oldest === undefined) break
+            this.hits.delete(oldest)
+        }
+    }
+
     get size() {
         return this.hits.size
     }
+}
+
+function firstValidIp(value: string | undefined): string | null {
+    if (!value) return null
+    const candidate = value.split(',')[0]?.trim() ?? ''
+    return isIP(candidate) ? candidate : null
+}
+
+/**
+ * Client IP for rate limiting. Never the leftmost X-Forwarded-For entry: a
+ * client can put anything there. Order:
+ * 1. x-vercel-forwarded-for (set by Vercel's edge, overwrites client values);
+ * 2. x-real-ip (set by Vercel and by a typical reverse proxy);
+ * 3. the socket address (direct connections, local runs).
+ */
+export function clientIp(event: H3Event): string {
+    return firstValidIp(getRequestHeader(event, 'x-vercel-forwarded-for'))
+        ?? firstValidIp(getRequestHeader(event, 'x-real-ip'))
+        ?? event.node.req.socket?.remoteAddress
+        ?? 'unknown'
 }
 
 /**
@@ -105,8 +151,7 @@ export function proxyBucketFor(path: string, method: string): ProxyBucket | null
  * returns it, which ends the request); otherwise returns null.
  */
 export function enforceRateLimit(event: H3Event, bucket: ProxyBucket) {
-    const ip = getRequestIP(event, { xForwardedFor: true }) ?? 'unknown'
-    const result = limiterFor(bucket).hit(ip)
+    const result = limiterFor(bucket).hit(clientIp(event))
     if (result.allowed) return null
     setResponseStatus(event, 429, 'Too Many Requests')
     setResponseHeader(event, 'Retry-After', result.retryAfterSeconds)

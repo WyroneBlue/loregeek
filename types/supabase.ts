@@ -65,6 +65,28 @@ export type Database = {
           },
         ];
       };
+      ai_requests: {
+        Row: {
+          created_at: string;
+          id: number;
+          kind: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: number;
+          kind: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: number;
+          kind?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       app_config: {
         Row: {
           description: string | null;
@@ -1549,6 +1571,14 @@ export type Database = {
         Returns: Json;
       };
       fn_publish_recap: { Args: { p_admin_id: string; p_title_id: number }; Returns: Json };
+      fn_claim_ai_request: {
+        Args: { p_kind: string; p_limit: number; p_user_id: string; p_window?: unknown };
+        Returns: boolean;
+      };
+      fn_claim_review_submission: {
+        Args: { p_limit: number; p_title_id: number; p_user_id: string; p_window?: unknown };
+        Returns: boolean;
+      };
       fn_answer_quiz: { Args: { p_answer: number; p_question_id: number }; Returns: Json };
       fn_create_notification: {
         Args: {

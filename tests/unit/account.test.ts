@@ -27,7 +27,7 @@ function userTablesFromMigrations(): Set<string> {
     for (const file of readdirSync(MIGRATIONS).filter(f => f.endsWith('.sql'))) {
         const sql = readFileSync(join(MIGRATIONS, file), 'utf8')
         for (const match of sql.matchAll(/create table if not exists (\w+) \(([\s\S]*?)\n\);/g)) {
-            if (/\w+ uuid (?:not null |primary key )?references profiles\(id\)/.test(match[2]!)) tables.add(match[1]!)
+            if (/\w+ uuid (?:not null |primary key )?references (?:profiles|auth\.users)\(id\)/.test(match[2]!)) tables.add(match[1]!)
         }
     }
     return tables
@@ -82,8 +82,9 @@ describe('account export payload', () => {
         expect(payload.format).toBe('loregeek-account-export')
     })
 
-    it('covers every table in the migrations that references profiles (deleted user leaves no rows unexported)', () => {
-        const exported = new Set<string>([...USER_EXPORT_TABLES.map(t => t.table), 'friends'])
+    it('covers every table in the migrations that references profiles or auth.users (deleted user leaves no rows unexported)', () => {
+        // profiles is exported as `profile`; ai_requests references auth.users directly.
+        const exported = new Set<string>([...USER_EXPORT_TABLES.map(t => t.table), 'friends', 'profiles'])
         const fromSql = userTablesFromMigrations()
         // admin_audit_log keeps the row (admin_id on delete set null): an admin's audit trail, not user data.
         fromSql.delete('admin_audit_log')

@@ -208,9 +208,11 @@ describe('reviews: contains_spoilers = author switch OR classifier estimate', ()
         expect(resolveContainsSpoilers(author, estimate)).toBe(expected)
     })
 
-    it('the classifier is asked for an estimate on every path, and spoilers never reject', () => {
+    it('the classifier is asked for status + estimate in one call, and spoilers never reject', () => {
         const source = readFileSync(join(ROOT, 'server/utils/moderation.ts'), 'utf8')
-        expect(source).toContain('estimateSpoilersWithAI(body, locale, context)')
+        // Hardening 2: no separate estimate call; clean reviews go through classifyWithAI too.
+        expect(source).not.toContain('estimateSpoilersWithAI')
+        expect(source).toContain('return classify(body, locale, context)')
         expect(source).toMatch(/contains_spoilers: \{ type: 'boolean' \}/)
         expect(source).toContain('Spoilers are never a reason to reject or flag.')
     })

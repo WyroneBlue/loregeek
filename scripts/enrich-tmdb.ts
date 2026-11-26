@@ -5,10 +5,20 @@ import { resolve } from 'path'
 const TMDB_BASE = 'https://api.themoviedb.org/3'
 const TMDB_IMAGE = 'https://image.tmdb.org/t/p'
 
+// Prefer the v4 read access token (Bearer header); the v3 key goes in the query.
+const READ_TOKEN = process.env.TMDB_READ_TOKEN
 const API_KEY = process.env.TMDB_API_KEY
-if (!API_KEY) {
-    console.error('Set TMDB_API_KEY environment variable')
+if (!READ_TOKEN && !API_KEY) {
+    console.error('Set TMDB_READ_TOKEN (preferred) or TMDB_API_KEY')
     process.exit(1)
+}
+
+/** Never logs the URL: with a v3 key it contains the key. */
+function tmdbGet(path: string, query: Record<string, string> = {}): Promise<Response> {
+    const url = new URL(`${TMDB_BASE}${path}`)
+    for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value)
+    if (!READ_TOKEN) url.searchParams.set('api_key', API_KEY!)
+    return fetch(url, { headers: READ_TOKEN ? { Authorization: `Bearer ${READ_TOKEN}` } : {} })
 }
 
 interface TmdbTitle {
@@ -38,8 +48,7 @@ interface TmdbVideoResult {
 }
 
 async function fetchTmdb(tmdbId: number, mediaType: 'movie' | 'tv'): Promise<TmdbDetails> {
-    const url = `${TMDB_BASE}/${mediaType}/${tmdbId}?api_key=${API_KEY}&language=nl-NL`
-    const res = await fetch(url)
+    const res = await tmdbGet(`/${mediaType}/${tmdbId}`, { language: 'nl-NL' })
     if (!res.ok) throw new Error(`TMDB ${res.status} for ${tmdbId}`)
     return await res.json() as TmdbDetails
 }
@@ -53,8 +62,7 @@ interface TmdbVideo {
 }
 
 async function fetchVideos(tmdbId: number, mediaType: 'movie' | 'tv') {
-    const url = `${TMDB_BASE}/${mediaType}/${tmdbId}/videos?api_key=${API_KEY}`
-    const res = await fetch(url)
+    const res = await tmdbGet(`/${mediaType}/${tmdbId}/videos`)
     if (!res.ok) return { trailerUrl: null, videos: [] }
     const data = await res.json() as { results?: TmdbVideoResult[] }
 

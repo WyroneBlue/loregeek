@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { serverFailure } from '../utils/errors'
 
 export default defineEventHandler(async () => {
     const config = useRuntimeConfig()
@@ -11,7 +12,7 @@ export default defineEventHandler(async () => {
         .from('app_config')
         .select('key, value')
 
-    if (error) throw createError({ statusCode: 500, message: error.message })
+    if (error) throw serverFailure('config', error)
 
     const result: Record<string, unknown> = {}
     for (const row of data || []) {

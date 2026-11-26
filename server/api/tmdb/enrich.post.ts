@@ -1,5 +1,6 @@
 import { adminEnrichSchema } from '../../../shared/schemas'
 import { adminWrite } from '../../utils/adminCrud'
+import { serverFailure } from '../../utils/errors'
 import { readZodBody } from '../../utils/validate'
 
 export default defineEventHandler(async (event) => {
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
     if (titleId !== undefined) query = query.eq('id', titleId)
     const { data: titles, error: fetchError } = await query
 
-    if (fetchError) throw createError({ statusCode: 500, message: fetchError.message })
+    if (fetchError) throw serverFailure('tmdb.enrich titles', fetchError)
     if (!titles || titles.length === 0) return { enriched: 0 }
 
     const toEnrich = titles.filter(t => t.tmdb_id && (titleId !== undefined || !t.poster_url))
@@ -53,7 +54,8 @@ export default defineEventHandler(async (event) => {
             await new Promise(resolve => setTimeout(resolve, 300))
         } catch (e) {
             failed.push(title.id)
-            console.error(`Failed to enrich title ${title.id} (tmdb: ${title.tmdb_id}):`, e)
+            // Message only: never the error object, whose request details could carry a URL.
+            console.error(`Failed to enrich title ${title.id} (tmdb: ${title.tmdb_id}): ${e instanceof Error ? e.message : 'unknown error'}`)
         }
     }
 

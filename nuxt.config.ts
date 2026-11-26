@@ -83,8 +83,16 @@ export default defineNuxtConfig({
     ],
 
     runtimeConfig: {
+        // TMDB: prefer the v4 read access token (sent as a Bearer header); the
+        // v3 api_key (query parameter) is the fallback.
+        tmdbReadToken: process.env.TMDB_READ_TOKEN,
         tmdbApiKey: process.env.TMDB_API_KEY,
         anthropicApiKey: process.env.ANTHROPIC_API_KEY,
+        // Paid AI calls per user per 24 hours (server/utils/aiQuota.ts); override with NUXT_AI_DAILY_QUOTA.
+        aiDailyQuota: 20,
+        // Extra CORS origin for /api/* besides the Capacitor origins, e.g.
+        // https://mcu.loregeek.com (server/utils/cors.ts); override with NUXT_WEB_ORIGIN.
+        webOrigin: process.env.NUXT_WEB_ORIGIN || '',
         supabase: {
             serviceKey: process.env.SUPABASE_SERVICE_KEY
         },

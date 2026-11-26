@@ -139,6 +139,16 @@ Extra hardening:
 
 Optional later: on API 31+ also declare a `knownSigner` permission on the provider.
 
+### 4.1 The pin in the other direction (Loregeek checks SpoilerGuard)
+
+Loregeek also checks who it talks to: titles reveal what the user is about to watch, so a look-alike app that installs itself as `com.spoilerguard` must not receive them.
+
+- `SpoilerGuardPlugin.isTrustedSigner()` runs before every provider call (`getStatus` and all writes). The installed `com.spoilerguard` must be signed with a certificate whose SHA-256 digest is pinned. API 28+: `PackageManager.hasSigningCertificate(pkg, digest, CERT_INPUT_SHA256)` (also follows key rotation). API 23–27: `GET_SIGNATURES`, every signer must be pinned.
+- An unknown signer is treated like a SpoilerGuard without support: `getStatus` returns `installed: true, supported: false` (the app shows "Werk SpoilerGuard bij") and writes resolve `{ ok: false, error: 'unsupported' }`. Nothing is sent.
+- The pinned digests come from the build: `BuildConfig.SPOILERGUARD_CERT_SHA256` in `android/app/build.gradle`, comma-separated hex, overridable with `./gradlew -PspoilerGuardCertSha256=<hex>[,<hex>]`.
+- Default today: `4f8a62d1ab894ae01c2e359aed9c11b5d1ab9e7c7c5a845fc12bb7b877a08c86`. That is the debug key SpoilerGuard is signed with (its sideloaded release uses the debug key on purpose, see `app/build.gradle.kts` in the spoiler-guard repo), read from both of its built APKs with `apksigner verify --print-certs`.
+- When SpoilerGuard gets a real (store) signing key, pass its digest (plus the debug one for sideloaded builds) at release time. Tracked in `docs/release-checklist.md`.
+
 ## 5. Changes to SpoilerGuard's model
 
 `KeywordGroup` gets two optional fields. Both are serialised with defaults, so old exports keep loading.
@@ -170,6 +180,7 @@ Rules for managed groups (`source != null`):
   - installed without the provider → `supported: false`, with `serviceEnabled` from `Settings.Secure`.
   - Otherwise the answer comes from `QUERY_STATUS`.
   - Any exception resolves as `supported: false`; it never rejects.
+  - A SpoilerGuard signed with an unpinned key resolves as `supported: false` (section 4.1).
 - Writes are debounced (1.5 s) and batched (≤ 100 per call). Without support they resolve with `{ ok: false, error: 'unsupported' }` and nothing is sent.
 - Which titles are sent (`app/utils/spoilerGuardSync.ts`):
   - With "Nieuwe releases blokkeren" on: the upcoming titles of the active mode, plus titles released in the last 28 days.

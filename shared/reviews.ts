@@ -40,3 +40,17 @@ export interface PublicReviewList {
 /** Review body limits (also enforced by the reviews table check). */
 export const REVIEW_MIN_LENGTH = 10
 export const REVIEW_MAX_LENGTH = 2000
+
+/** The signed-in user's own review (any status), from GET /api/reviews/mine. */
+export interface MyReview {
+    id: number
+    title_id: number
+    body: string
+    status: string
+    contains_spoilers: boolean
+    created_at: string
+    updated_at: string
+}
+
+/** Explicit columns of the own review; never user_id, moderation or report_count. */
+export const MY_REVIEW_COLUMNS = 'id, title_id, body, status, contains_spoilers, created_at, updated_at'

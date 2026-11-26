@@ -1,7 +1,13 @@
 /**
- * TMDB access. The API key is server-only (runtimeConfig.tmdbApiKey); the
- * client only ever talks to /api/tmdb/*.
+ * TMDB access. Credentials are server-only: runtimeConfig.tmdbReadToken (v4
+ * read access token, sent as `Authorization: Bearer`, preferred) or
+ * runtimeConfig.tmdbApiKey (v3 key, `api_key` query parameter, fallback).
+ * The client only ever talks to /api/tmdb/*. Errors never carry the request
+ * URL, so a v3 key in the query string cannot end up in a log.
  */
+import { codedError, serverFailure } from './errors'
+import { isCatalogTmdbTitle } from './tmdbCatalog'
+
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3'
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p'
 
@@ -12,13 +18,27 @@ const DIRECTOR_LIMIT = 2
 
 export type TmdbTitleType = 'movie' | 'series'
 
-export function getTmdbApiKey(): string {
-    const key = useRuntimeConfig().tmdbApiKey
-    if (!key) throw createError({ statusCode: 500, message: 'TMDB API key not configured' })
-    return key
+export interface TmdbCredentials {
+    readToken?: string
+    apiKey?: string
 }
 
-/** Route params shared by the /api/tmdb/[tmdbId]/* handlers. */
+/** How a TMDB request authenticates: a Bearer header (preferred) or the api_key query parameter. */
+export function tmdbAuth(credentials: TmdbCredentials): { headers: Record<string, string>, query: Record<string, string> } | null {
+    if (credentials.readToken) return { headers: { Authorization: `Bearer ${credentials.readToken}` }, query: {} }
+    if (credentials.apiKey) return { headers: {}, query: { api_key: credentials.apiKey } }
+    return null
+}
+
+/** A TMDB failure with only the path and status (no URL, no query, no key). */
+export class TmdbRequestError extends Error {
+    constructor(readonly path: string, readonly status: number | null) {
+        super(`TMDB request ${path} failed${status ? ` (${status})` : ''}`)
+        this.name = 'TmdbRequestError'
+    }
+}
+
+/** Route params shared by the /api/tmdb/[tmdbId]/* handlers; only catalogue titles pass. */
 export function readTmdbParams(event: Parameters<typeof getRouterParam>[0]) {
     const tmdbId = Number(getRouterParam(event, 'tmdbId'))
     if (!Number.isInteger(tmdbId) || tmdbId <= 0) {
@@ -28,11 +48,23 @@ export function readTmdbParams(event: Parameters<typeof getRouterParam>[0]) {
     const type: TmdbTitleType = query.type === 'series' ? 'series' : 'movie'
     const seasonNumber = Number(query.season)
     const season = type === 'series' && Number.isInteger(seasonNumber) && seasonNumber > 0 ? seasonNumber : null
+    if (!isCatalogTmdbTitle(tmdbId, type, season)) {
+        throw codedError(404, 'tmdb_title_unknown', 'Unknown title')
+    }
     return { tmdbId, type, season }
 }
 
-function tmdbFetch<T>(path: string, query: Record<string, string> = {}) {
-    return $fetch<T>(`${TMDB_BASE_URL}${path}`, { query: { api_key: getTmdbApiKey(), ...query } })
+async function tmdbFetch<T>(path: string, query: Record<string, string> = {}): Promise<T> {
+    const config = useRuntimeConfig()
+    const auth = tmdbAuth({ readToken: config.tmdbReadToken as string | undefined, apiKey: config.tmdbApiKey as string | undefined })
+    if (!auth) throw serverFailure('tmdb', 'no TMDB_READ_TOKEN or TMDB_API_KEY configured')
+    try {
+        return await $fetch<T>(`${TMDB_BASE_URL}${path}`, { headers: auth.headers, query: { ...query, ...auth.query } })
+    }
+    catch (error) {
+        const status = typeof (error as { status?: unknown })?.status === 'number' ? (error as { status: number }).status : null
+        throw new TmdbRequestError(path, status)
+    }
 }
 
 type Json = Record<string, unknown>

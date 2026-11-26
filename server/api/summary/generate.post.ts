@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 import Anthropic from '@anthropic-ai/sdk'
+import { recapGenerateBodySchema, type RecapGenerateBody } from '../../../shared/schemas'
+import { AiQuotaExceededError, claimAiRequest, dedupeInflight, parseAiDailyQuota } from '../../utils/aiQuota'
+import { codedError } from '../../utils/errors'
 import { RECAP_LANGUAGE_NAMES as LANGUAGE_NAMES, RECAP_MODEL as MODEL, writeRecapText } from '../../utils/recapAi'
+import { readZodBody } from '../../utils/validate'
 
 const PER_TITLE_SCHEMA = {
     type: 'object',
@@ -22,14 +26,14 @@ const PER_TITLE_SCHEMA = {
     additionalProperties: false,
 }
 
-type Mode = 'per-title' | 'flowing-story'
+type Mode = RecapGenerateBody['mode']
 
 // What the recap covers:
 // - detailed: everything important leading up to the title (watch history ignored)
 // - for-me: personalized — brief reminders of what the viewer has seen, full
 //   coverage of what they missed
 // - missed-only: only the prerequisites the viewer hasn't watched
-type Scope = 'detailed' | 'for-me' | 'missed-only'
+type Scope = RecapGenerateBody['scope']
 
 interface SummaryRow {
     title_id: number
@@ -39,21 +43,17 @@ interface SummaryRow {
     spoiler_level: 'safe' | 'mild' | 'heavy'
 }
 
+type RecapContent = { summaries?: { title: string, summary: string }[], story?: string }
+
+/** Identical generations in flight on this instance (cache key -> one model call). */
+const inflightRecaps = new Map<string, Promise<RecapContent>>()
+
 export default defineEventHandler(async (event) => {
     const user = await requireUser(event)
     const db = adminClient()
 
-    const body = await readBody<{ title_id?: number, mode?: Mode, locale?: string, scope?: Scope }>(event)
-
-    const titleId = Number(body?.title_id)
-    const mode: Mode = body?.mode === 'per-title' ? 'per-title' : 'flowing-story'
     // "Voor mij" is the default level (build note); never switch levels implicitly.
-    const scope: Scope = body?.scope === 'detailed' || body?.scope === 'missed-only' ? body.scope : 'for-me'
-    const locale = typeof body?.locale === 'string' && LANGUAGE_NAMES[body.locale] ? body.locale : 'en'
-
-    if (!Number.isInteger(titleId) || titleId <= 0) {
-        throw createError({ statusCode: 400, message: 'Invalid title_id' })
-    }
+    const { title_id: titleId, mode, scope, locale } = await readZodBody(event, recapGenerateBodySchema)
 
     // Target title + its prerequisite list (from context_summaries)
     const { data: targetTitle, error: titleError } = await db
@@ -226,47 +226,56 @@ ${summaryBlock}
 Return ONLY the story text as plain text, no JSON and no markdown headers.`
     }
 
-    const anthropic = new Anthropic({ apiKey })
+    const cacheKey = [titleId, gapHash, locale, mode, spoilerBucket, scope].join('|')
+    const dailyQuota = parseAiDailyQuota(config.aiDailyQuota)
 
     try {
-        let content: { summaries?: { title: string, summary: string }[], story?: string }
+        const content = await dedupeInflight(inflightRecaps, cacheKey, async () => {
+            // Quota first: no model call without a claimed slot.
+            await claimAiRequest(db, user.id, 'recap', dailyQuota)
+            let generated: RecapContent
+            if (mode === 'per-title') {
+                const anthropic = new Anthropic({ apiKey })
+                const response = await anthropic.messages.create({
+                    model: MODEL,
+                    max_tokens: 1500,
+                    thinking: { type: 'disabled' },
+                    system: systemPrompt,
+                    messages: [{ role: 'user', content: userPrompt }],
+                    output_config: {
+                        format: { type: 'json_schema', schema: PER_TITLE_SCHEMA },
+                    },
+                })
+                const text = response.content.find(b => b.type === 'text')?.text ?? ''
+                const parsed = JSON.parse(text) as { summaries: { title: string, summary: string }[] }
+                generated = { summaries: parsed.summaries }
+            }
+            else {
+                generated = { story: await writeRecapText({ apiKey, system: systemPrompt, prompt: userPrompt }) }
+            }
 
-        if (mode === 'per-title') {
-            const response = await anthropic.messages.create({
-                model: MODEL,
-                max_tokens: 1500,
-                thinking: { type: 'disabled' },
-                system: systemPrompt,
-                messages: [{ role: 'user', content: userPrompt }],
-                output_config: {
-                    format: { type: 'json_schema', schema: PER_TITLE_SCHEMA },
-                },
-            })
-            const text = response.content.find(b => b.type === 'text')?.text ?? ''
-            const parsed = JSON.parse(text) as { summaries: { title: string, summary: string }[] }
-            content = { summaries: parsed.summaries }
-        }
-        else {
-            content = { story: await writeRecapText({ apiKey, system: systemPrompt, prompt: userPrompt }) }
-        }
-
-        await db
-            .from('generated_recaps')
-            .upsert({
-                title_id: titleId,
-                gap_hash: gapHash,
-                locale,
-                mode,
-                spoiler_level: spoilerBucket,
-                scope,
-                content,
-                model: MODEL,
-            }, { onConflict: 'title_id,gap_hash,locale,mode,spoiler_level,scope' })
-
+            const { error: cacheError } = await db
+                .from('generated_recaps')
+                .upsert({
+                    title_id: titleId,
+                    gap_hash: gapHash,
+                    locale,
+                    mode,
+                    spoiler_level: spoilerBucket,
+                    scope,
+                    content: generated,
+                    model: MODEL,
+                }, { onConflict: 'title_id,gap_hash,locale,mode,spoiler_level,scope' })
+            if (cacheError) console.error('Recap cache write failed:', cacheError.message)
+            return generated
+        })
         return { mode, scope, gap: missed, ...content, cached: false }
     }
     catch (e) {
-        console.error('Recap generation failed, returning curated summaries:', e)
+        if (e instanceof AiQuotaExceededError) {
+            throw codedError(429, 'ai_quota_exceeded', 'Daily recap limit reached, try again tomorrow')
+        }
+        console.error('Recap generation failed, returning curated summaries:', e instanceof Error ? e.message : e)
         return buildFallback(mode, scope, missed, fallbackSummaries)
     }
 })

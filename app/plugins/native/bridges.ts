@@ -28,6 +28,7 @@ import {
 } from '~/utils/spoilerGuardSync'
 import { buildWidgetPayload, type WidgetTranslate } from '~/utils/widgetPayload'
 import { hereAnchorSlug } from '~/utils/jumpIn'
+import { safeRedirect } from '~/utils/authErrors'
 import type { Database } from '~~/types/supabase'
 import type { useCatalogStore } from '~/stores/catalog'
 import type { usePhoneProtectionStore } from '~/stores/phoneProtection'
@@ -203,8 +204,11 @@ export function startNativeBridges(stores: NativeStores): void {
     reminderRefresh = () => void rescheduleReminders(true)
 
     // ---- Routes from widget and notification taps ---------------------------
+    // Same rule as the sign-in redirect: internal paths only (no "//host",
+    // backslash tricks or control characters), whatever the widget extra holds.
     const openRoute = (route: unknown) => {
-        if (typeof route === 'string' && route.startsWith('/')) void navigateTo(route)
+        const path = safeRedirect(route)
+        if (path) void navigateTo(path)
     }
     void WidgetBridge.consumeLaunchRoute().then(result => openRoute(result.route)).catch(() => {})
     void WidgetBridge.addListener('routeOpen', event => openRoute(event.route)).catch(() => {})

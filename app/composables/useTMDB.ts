@@ -57,6 +57,8 @@ export function trailerFromUrl(url: string | null | undefined): TrailerVideo | n
 const apiType = (type: TitleType) => (type === 'series' ? 'series' : 'movie')
 
 export function useTMDB() {
+    // Same API base as every other server call (absolute origin in the native build).
+    const { api } = useApi()
     const creditsCache = useState<Record<string, TitleCredits | null>>('tmdb-credits', () => ({}))
 
     function creditsKey(ref: TmdbTitleRef): string {
@@ -70,7 +72,7 @@ export function useTMDB() {
         try {
             const query: Record<string, string> = { type: apiType(ref.type) }
             if (ref.season_number) query.season = String(ref.season_number)
-            credits = parseCredits(await $fetch<unknown>(`/api/tmdb/${ref.tmdb_id}/credits`, { query }))
+            credits = parseCredits(await api<unknown>(`/api/tmdb/${ref.tmdb_id}/credits`, { query, auth: 'none' }))
         }
         catch {
             credits = null
@@ -80,7 +82,7 @@ export function useTMDB() {
     }
 
     async function fetchTrailers(ref: TmdbTitleRef): Promise<TrailerVideo[]> {
-        const response = await $fetch<unknown>(`/api/tmdb/${ref.tmdb_id}/videos`, { query: { type: apiType(ref.type) } })
+        const response = await api<unknown>(`/api/tmdb/${ref.tmdb_id}/videos`, { query: { type: apiType(ref.type) }, auth: 'none' })
         return parseTrailers(response)
     }
 

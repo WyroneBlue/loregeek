@@ -1,3 +1,15 @@
+import { codedError, serverFailure } from '../../../utils/errors'
+
+/** Reports per user per 24 hours (duplicates of an existing report do not count). */
+const REPORTS_PER_DAY = 20
+
+/** Reports at which an approved review is hidden for manual review. */
+const FLAG_THRESHOLD = 3
+
+/**
+ * Reports a public (approved) review. The response says nothing about the
+ * review's moderation state or report count.
+ */
 export default defineEventHandler(async (event) => {
     const user = await requireUser(event)
     const db = adminClient()
@@ -16,41 +28,60 @@ export default defineEventHandler(async (event) => {
         .eq('id', id)
         .maybeSingle()
 
-    if (reviewError) throw createError({ statusCode: 500, message: reviewError.message })
-    if (!review) throw createError({ statusCode: 404, message: 'Review not found' })
+    if (reviewError) throw serverFailure('reviews.report read', reviewError)
+    // Only public reviews can be reported; hidden ones look the same as missing ones.
+    if (!review || review.status !== 'approved') {
+        throw codedError(404, 'review_not_reportable', 'Review not found')
+    }
 
-    // Idempotent insert: unique(review_id, user_id) makes duplicate reports a no-op
+    const { data: existing, error: existingError } = await db
+        .from('review_reports')
+        .select('id')
+        .eq('review_id', id)
+        .eq('user_id', user.id)
+        .maybeSingle()
+    if (existingError) throw serverFailure('reviews.report existing', existingError)
+    // Reporting the same review again is a no-op that never counts against the cap.
+    if (existing) return { reported: true }
+
+    const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const { count: recent, error: recentError } = await db
+        .from('review_reports')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id)
+        .gte('created_at', dayAgo)
+    if (recentError) throw serverFailure('reviews.report cap', recentError)
+    if ((recent ?? 0) >= REPORTS_PER_DAY) {
+        throw codedError(429, 'report_limit_reached', 'Too many reports, try again later')
+    }
+
+    // Idempotent insert: unique(review_id, user_id) makes a racing duplicate a no-op.
     const { error: insertError } = await db
         .from('review_reports')
         .upsert({ review_id: id, user_id: user.id, reason }, {
             onConflict: 'review_id,user_id',
             ignoreDuplicates: true,
         })
-
-    if (insertError) throw createError({ statusCode: 400, message: insertError.message })
+    if (insertError) throw serverFailure('reviews.report insert', insertError)
 
     // Recount and persist
     const { count, error: countError } = await db
         .from('review_reports')
         .select('id', { count: 'exact', head: true })
         .eq('review_id', id)
-
-    if (countError) throw createError({ statusCode: 500, message: countError.message })
+    if (countError) throw serverFailure('reviews.report count', countError)
     const reportCount = count ?? 0
 
-    let status = review.status as string
     const update: Record<string, unknown> = { report_count: reportCount }
-    if (reportCount >= 3 && status === 'approved') {
-        status = 'flagged'
-        update.status = 'flagged'
-    }
+    if (reportCount >= FLAG_THRESHOLD) update.status = 'flagged'
 
+    // Only flips a review that is still approved (an admin may have acted meanwhile).
     const { error: updateError } = await db
         .from('reviews')
         .update(update)
         .eq('id', id)
+        .eq('status', 'approved')
+    if (updateError) throw serverFailure('reviews.report update', updateError)
 
-    if (updateError) throw createError({ statusCode: 500, message: updateError.message })
-
-    return { report_count: reportCount, status }
+    return { reported: true }
 })

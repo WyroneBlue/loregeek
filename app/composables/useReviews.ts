@@ -1,29 +1,17 @@
-import type { PublicReviewList } from '#shared/reviews'
-import type { Database } from '~~/types/supabase'
+import type { MyReview, PublicReviewList } from '#shared/reviews'
 
-/** The signed-in user's own review (any status), explicit columns only. */
-export interface MyReview {
-    id: number
-    title_id: number
-    body: string
-    status: string
-    contains_spoilers: boolean
-    created_at: string
-    updated_at: string
-}
+export type { MyReview } from '#shared/reviews'
 
 export type ReviewSubmitStatus = 'approved' | 'rejected' | 'flagged' | 'pending'
 
-const MY_REVIEW_COLUMNS = 'id, title_id, body, status, contains_spoilers, created_at, updated_at'
-
 /**
- * Reviews of one title. Reading goes through GET /api/reviews (approved only,
- * reviewer fields limited, rating stats included); writing through
- * POST /api/reviews (rate limit + moderation + spoiler estimate). The own
- * review is read and deleted directly under RLS (own rows).
+ * Reviews of one title, all through the server (clients have no access to the
+ * reviews table): GET /api/reviews (approved only, reviewer fields limited,
+ * rating stats included), POST /api/reviews (rate limit + moderation + spoiler
+ * estimate), GET /api/reviews/mine and DELETE /api/reviews/:id for the own
+ * review, POST /api/reviews/:id/report.
  */
 export function useReviews() {
-    const client = useSupabaseClient<Database>()
     const user = useSupabaseUser()
     const { api } = useApi()
 
@@ -33,14 +21,8 @@ export function useReviews() {
 
     async function getMyReview(titleId: number): Promise<MyReview | null> {
         if (!user.value) return null
-        const { data, error } = await client
-            .from('reviews')
-            .select(MY_REVIEW_COLUMNS)
-            .eq('user_id', user.value.id)
-            .eq('title_id', titleId)
-            .maybeSingle()
-        if (error) throw error
-        return data
+        const { review } = await api<{ review: MyReview | null }>('/api/reviews/mine', { query: { title_id: titleId }, auth: 'required' })
+        return review
     }
 
     async function submitReview(input: { slug: string, body: string, locale: string, containsSpoilers: boolean }): Promise<{ review: MyReview, status: ReviewSubmitStatus }> {
@@ -51,8 +33,8 @@ export function useReviews() {
         })
     }
 
-    async function reportReview(id: number): Promise<{ report_count: number, status: string }> {
-        return api<{ report_count: number, status: string }>(`/api/reviews/${id}/report`, {
+    async function reportReview(id: number): Promise<{ reported: boolean }> {
+        return api<{ reported: boolean }>(`/api/reviews/${id}/report`, {
             method: 'POST',
             auth: 'required',
             body: { reason: null },
@@ -61,12 +43,7 @@ export function useReviews() {
 
     async function deleteMyReview(id: number): Promise<void> {
         if (!user.value) return
-        const { error } = await client
-            .from('reviews')
-            .delete()
-            .eq('id', id)
-            .eq('user_id', user.value.id)
-        if (error) throw error
+        await api<null>(`/api/reviews/${id}`, { method: 'DELETE', auth: 'required' })
     }
 
     return { getReviews, getMyReview, submitReview, reportReview, deleteMyReview }

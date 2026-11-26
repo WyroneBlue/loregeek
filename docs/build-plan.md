@@ -241,13 +241,14 @@
 | `notification_preferences` | Select, insert, update own |
 | `push_subscriptions` | Select, insert, delete own |
 | `ratings` | Select own (replaced public read); insert, update, delete own |
-| `reviews` | Select approved or own; delete own; writes by service role (unchanged) |
+| `reviews` | RLS on, no policies, no client grants (hardening 2): list, own review, delete and report go through `/api/reviews*` with the service role |
 | `review_reports` | Select own (unchanged) |
 | `generated_recaps` | RLS on, no policies (server only, unchanged) |
 | `watch_plans` | Select, insert, update, delete own |
 | `recap_reads` | Select, insert own |
 | `easter_egg_discoveries` | Select, insert, update own |
 | `admin_audit_log` | RLS on, no policies |
+| `review_submissions`, `ai_requests` | RLS on, no policies; written only by `fn_claim_review_submission` / `fn_claim_ai_request` (service role) |
 
 ### Server base (sonnet unless noted)
 - `types/supabase.ts` adapt; `scripts/seed.ts` adapt (Zod-validated, slug → id mapping, new fields, badges).
@@ -552,8 +553,17 @@
 - **No "correct_index" in the client:** `fn_answer_quiz` returns `{ correct, correct_option, first_attempt, xp_awarded }` (the jsonb key was renamed in the phase 1 migration, local stack only). The client selects `QUIZ_INDEX_COLUMNS` / `QUIZ_QUESTION_COLUMNS` (`shared/catalog/quiz.ts`); question text is fetched only for unlocked question ids. `tests/e2e/bundle.spec.ts` greps the lane's static build for `correct_index` and every question text on each E2E run. Offline there is no quiz (nothing bundled).
 - **Quiz hub per main phase (soeRZ):** questions unlock per watched title; a locked phase and the result screen name exactly one unwatched title, the first title with questions in that phase (release order). Guests see the hub with a sign-in bar; Start leads to login, the round (`/quiz/[phase]`) requires an account. "Opnieuw" restarts the round; XP only counts when the server reports a correct first attempt.
 - **Reviews route:** `GET /api/reviews?slug=` (guests have no slug → id map) returns `{ title_id, reviews, total, stats }`; no user ids; reviewer fields `display_name`, `username`, `avatar_url` plus the reviewer's own star rating (service role); stats from `title_rating_stats`.
-- **Spoilers:** the frame's "Bevat spoilers over latere titels" control is a switch. `contains_spoilers` = switch OR classifier estimate; the clean heuristic path makes its own estimate call; without an API key the estimate is null and only the switch counts; `reviews.moderation` stores both. Spoilers never reject. A spoiler review collapses per `shouldCollapseReview` REGARDLESS of the viewer's spoiler-filter setting (reviewer decision); the author's own review never collapses.
+- **Spoilers:** the frame's "Bevat spoilers over latere titels" control is a switch. `contains_spoilers` = switch OR classifier estimate; every review that passes the hard-reject heuristics gets one classifier call for status + estimate (hardening 2; before that clean reviews were auto-approved with a separate estimate call); without an API key the estimate is null and only the switch counts; `reviews.moderation` stores both. Spoilers never reject. A spoiler review collapses per `shouldCollapseReview` REGARDLESS of the viewer's spoiler-filter setting (reviewer decision); the author's own review never collapses.
 - **Rating and reviewing need a watched title:** the title page shows the rating card and "Schrijf een review" only for watched titles (otherwise one line "Markeer als gezien om een cijfer of review te geven"). `POST /api/reviews` returns 403 without a watched progress row, and the `trg_ratings_require_watched` trigger on `ratings` denies client writes for unwatched titles (check-rls covers both cases).
 - **Placement on the title page:** watched title → rating card and reviews right after the status (Jka4F); released but not watched → after synopsis and cast, before "Hoort bij"; upcoming titles → none.
 - **Badge labels:** `hyphens-auto` + `break-normal` instead of `break-words` (`<html lang>` comes from the i18n plugin), so "Hoofdverhaal uit" hyphenates as HOOFDVER-HAAL at 390 instead of breaking mid-word.
 - **Deferred:** a quiz entry point (Ontdek, phase 10; until then the desktop breadcrumb reads "Naar de quiz" instead of "Ontdek"); paging beyond the 50 newest reviews ("Toon alle N reviews" expands the loaded list); the review "⋯" menu has one action (report, with a confirmation).
+
+### Decisions in hardening 2 (server/security)
+- **AI spend:** `POST /api/summary/generate` validates its body with Zod, claims a slot in `ai_requests` through `fn_claim_ai_request` (per user, 24 h, `runtimeConfig.aiDailyQuota`, default 20) before any model call, and shares one promise between identical concurrent requests (same cache key, per instance). Over quota: 429 `ai_quota_exceeded`. Cache hits and the no-key fallback never claim.
+- **Reviews are server-only:** clients have no grants on `reviews`; `GET /api/reviews/mine` and `DELETE /api/reviews/:id` replace the direct own-row read/delete. Reports only for approved reviews, max 20 per user per day, response `{ reported: true }`.
+- **Review rate limit is atomic:** `fn_claim_review_submission` counts and logs under a per-user advisory lock.
+- **Moderation:** heuristics only reject; everything else gets exactly one classifier call. Without an API key every such review is `flagged` for manual review.
+- **Error bodies:** public routes return `{ statusCode, message, data: { code } }` with codes from `server/utils/errors.ts`; raw database messages only go to the server log.
+- **TMDB proxy:** only tmdb ids from the bundled catalogue (`server/utils/tmdbCatalog.ts`); `TMDB_READ_TOKEN` as Bearer, `TMDB_API_KEY` only as fallback; errors never carry the URL. `GET /api/tmdb/:id` was unused and is removed.
+- **CORS on `/api/*`:** allowlist `https://localhost`, `capacitor://localhost`, `NUXT_WEB_ORIGIN` (and the origin of `NUXT_PUBLIC_API_BASE`); preflights 204/403; `/api/poster/*` keeps `*`.

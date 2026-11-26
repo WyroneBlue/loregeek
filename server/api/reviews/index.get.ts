@@ -1,4 +1,5 @@
 import type { PublicReviewList } from '../../../shared/reviews'
+import { serverFailure } from '../../utils/errors'
 import { reviewerFromProfile } from '../../utils/reviews'
 
 /**
@@ -22,7 +23,7 @@ export default defineEventHandler(async (event): Promise<PublicReviewList> => {
         .order('created_at', { ascending: false })
         .limit(50)
 
-    if (error) throw createError({ statusCode: 500, message: error.message })
+    if (error) throw serverFailure('reviews.list', error)
     const rows = data ?? []
 
     const userIds = [...new Set(rows.map(row => row.user_id))]
@@ -33,7 +34,7 @@ export default defineEventHandler(async (event): Promise<PublicReviewList> => {
             .select('user_id, rating')
             .eq('title_id', titleId)
             .in('user_id', userIds)
-        if (ratingsError) throw createError({ statusCode: 500, message: ratingsError.message })
+        if (ratingsError) throw serverFailure('reviews.list ratings', ratingsError)
         for (const row of ratings ?? []) ratingByUser.set(row.user_id, row.rating)
     }
 
@@ -53,7 +54,7 @@ export default defineEventHandler(async (event): Promise<PublicReviewList> => {
         .select('avg_rating, rating_count')
         .eq('title_id', titleId)
         .maybeSingle()
-    if (statsError) throw createError({ statusCode: 500, message: statsError.message })
+    if (statsError) throw serverFailure('reviews.list stats', statsError)
 
     return {
         title_id: titleId,

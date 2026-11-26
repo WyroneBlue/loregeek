@@ -23,6 +23,7 @@ export const USER_EXPORT_TABLES = [
     { key: 'reviews', table: 'reviews', column: 'user_id' },
     { key: 'review_submissions', table: 'review_submissions', column: 'user_id' },
     { key: 'review_reports', table: 'review_reports', column: 'user_id' },
+    { key: 'ai_requests', table: 'ai_requests', column: 'user_id' },
     { key: 'user_badges', table: 'user_badges', column: 'user_id' },
     { key: 'xp_events', table: 'xp_events', column: 'user_id' },
     { key: 'quiz_scores', table: 'quiz_scores', column: 'user_id' },

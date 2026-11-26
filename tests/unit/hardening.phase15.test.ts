@@ -39,14 +39,17 @@ describe('SlidingWindowRateLimiter', () => {
         expect(limiter.hit('a', 1_001).allowed).toBe(true)
     })
 
-    it('keeps a separate window per key and sweeps stale keys', () => {
+    it('keeps a separate window per key, caps the map at maxKeys and sweeps stale keys', () => {
         const limiter = new SlidingWindowRateLimiter({ limit: 1, windowMs: 1_000, maxKeys: 2 })
         expect(limiter.hit('a', 0).allowed).toBe(true)
         expect(limiter.hit('b', 0).allowed).toBe(true)
         expect(limiter.hit('a', 10).allowed).toBe(false)
-        // A third key over maxKeys triggers a sweep; a and b are still fresh.
+        // A third key over maxKeys evicts the least recently seen key (b; a was just seen).
         limiter.hit('c', 500)
-        expect(limiter.size).toBe(3)
+        expect(limiter.size).toBe(2)
+        expect(limiter.hit('a', 600).allowed).toBe(false)
+        expect(limiter.hit('b', 600).allowed).toBe(true)
+        // After a window the throttled sweep drops the stale keys.
         limiter.hit('d', 5_000)
         expect(limiter.size).toBe(1)
     })
@@ -61,7 +64,7 @@ describe('enforceRateLimit', () => {
         const req = new IncomingMessage(new Socket())
         req.method = 'GET'
         req.url = '/api/tmdb/1'
-        req.headers['x-forwarded-for'] = ip
+        req.headers['x-vercel-forwarded-for'] = ip
         const res = new ServerResponse(req)
         return { event: createEvent(req, res), res }
     }

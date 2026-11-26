@@ -8,12 +8,13 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 - [ ] Migratie-push alleen na expliciete go, nooit impliciet (local-first regel, build-plan sectie 8 MUST 1). Lokaal getest: `npx supabase@2 db reset`, `npm run db:seed`, `npm run db:check-rls`.
 - [ ] Build-plan risico 6: bevestig dat er geen echte gebruikers zijn (de migratie verwijdert XP, badges en dubbele titels).
 - [ ] Auth, redirect URLs toevoegen: `https://mcu.loregeek.com/confirm` en `https://mcu.loregeek.com/reset-password`.
-  - De app gebruikt `window.location.origin` (`app/composables/useAuth.ts`). In de Android-app is dat `https://localhost` (`androidScheme: 'https'` in `capacitor.config.ts`); er is geen eigen app-scheme of deep link. Beslis of je die origin ook toevoegt, of dat inloggen via e-mail-links alleen op het web werkt.
+  - De app gebruikt `window.location.origin` (`app/composables/useAuth.ts`). In de Android-app is dat `https://localhost` (`androidScheme: 'https'` in `capacitor.config.ts`); er is geen eigen app-scheme of deep link.
+  - [ ] **Nooit `https://localhost` (of `http://localhost`) toevoegen** aan de Supabase redirect URLs: elke app of webpagina op een toestel kan die origin claimen en zo een inloglink of reset-token onderscheppen. E-mail-links werken daarom alleen op het web.
 - [ ] Google en Apple sign-in providers instellen (Apple vraagt eigen setup: Services ID, key).
 - [ ] Keuze e-mailbevestiging aan of uit.
   - Aan: signup geeft geen sessie, de app toont `/check-email`; Site URL en redirects moeten kloppen.
   - Uit: gebruiker is direct ingelogd, `/check-email` komt niet voor.
-- [ ] Secrets/env: `ANTHROPIC_API_KEY`, `TMDB_API_KEY`, `SUPABASE_SERVICE_KEY` (nooit in de client).
+- [ ] Secrets/env: `ANTHROPIC_API_KEY`, `TMDB_READ_TOKEN` (of `TMDB_API_KEY`), `SUPABASE_SERVICE_KEY` (nooit in de client).
 - [ ] pg_cron aanzetten (Database > Extensions). De migratie `20261127000000_loregeek_redesign.sql` plant alleen als de extensie al bestaat:
   - `loregeek-release-notifications` (`5 6 * * *`) roept `public.fn_dispatch_release_notifications()` aan.
   - `loregeek-plan-reminders` (`*/15 * * * *`) roept `public.fn_dispatch_plan_reminders()` aan.
@@ -21,10 +22,20 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 
 ## Vercel
 
-- [ ] Env vars: `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_KEY`, `TMDB_API_KEY`, `ANTHROPIC_API_KEY`.
+- [ ] Env vars: `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_KEY`, `TMDB_READ_TOKEN`, `ANTHROPIC_API_KEY`.
+  - `TMDB_READ_TOKEN` = de v4 "API Read Access Token" uit je TMDB-account; die gaat als `Authorization: Bearer` header mee. Alleen als die ontbreekt valt de server terug op `TMDB_API_KEY` (v3, in de query string); zet bij voorkeur alleen de read token.
+  - `NUXT_WEB_ORIGIN=https://mcu.loregeek.com`: de web-origin in de CORS-allowlist van `/api/*` (naast `https://localhost` en `capacitor://localhost` voor de Android-app).
+  - Optioneel `NUXT_AI_DAILY_QUOTA` (standaard 20): AI-recaps per gebruiker per 24 uur.
 - [ ] `NUXT_PUBLIC_API_BASE` is voor de native build (absolute API-origin, bv. `https://mcu.loregeek.com`); op Vercel leeg laten (zelfde origin).
 - [ ] Subdomein `mcu.loregeek.com`: domein toevoegen in Vercel + DNS-record.
 - [ ] Na deploy: security headers (CSP) lezen de Supabase-URL uit de config. Test inloggen en kijk of er geen CSP-fouten in de browserconsole staan.
+- [ ] HSTS: Vercel zet `Strict-Transport-Security` zelf op eigen domeinen. Host je ooit buiten Vercel (eigen server, Docker, andere CDN), zet dan zelf `Strict-Transport-Security: max-age=63072000; includeSubDomains` op alle HTTPS-responses (de app zet die header niet; `shared/securityHeaders.ts`).
+- [ ] Rate limits in `server/utils/rateLimit.ts` tellen per serverinstantie (geheugen); op Vercel is de echte grens dus limiet × aantal instanties. Genoeg tegen één misbruiker; voor een harde globale grens is een gedeelde store nodig.
+
+## Anthropic
+
+- [ ] **Maandelijkse spend cap op de API-key zetten** (Anthropic Console > Limits) vóór livegang. De app begrenst zelf per gebruiker (`ai_requests`, standaard 20 recaps per 24 uur) en reviews (3 per uur), maar alleen de cap op de key begrenst het totaal.
+- [ ] Aparte key voor productie, niet dezelfde als lokaal.
 
 ## Android
 
@@ -39,6 +50,7 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 ## SpoilerGuard
 
 - [ ] `docs/spoilerguard-contract.md` goedkeuren.
+- [ ] Certificaat-pin (contract sectie 4.1): Loregeek praat alleen met een SpoilerGuard die getekend is met een gepinde sleutel. Standaard is dat de huidige debug-sleutel van SpoilerGuard (`4f8a62d1…a08c86`). **TODO:** krijgt SpoilerGuard een echte (store) sleutel, bouw Loregeek dan met `./gradlew bundleRelease -PspoilerGuardCertSha256=<release-digest>,<debug-digest>`; anders toont de app "Werk SpoilerGuard bij".
 - [ ] Ontvangende kant bouwen in de SpoilerGuard-repo (`~/Private Projects/spoiler-guard`). Tot die klaar is toont Loregeek de "te oud"-status.
 
 ## Echte apparaten

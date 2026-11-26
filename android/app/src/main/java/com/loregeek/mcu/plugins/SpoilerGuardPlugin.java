@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ProviderInfo;
+import android.content.pm.Signature;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import com.getcapacitor.JSArray;
@@ -15,8 +17,11 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.loregeek.mcu.BuildConfig;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -27,6 +32,11 @@ import org.json.JSONObject;
  * Transport: ContentResolver.call() on SpoilerGuard's integration provider. Every
  * method resolves: a missing or too old SpoilerGuard gives "not installed" /
  * "unsupported", never a rejection or a crash.
+ *
+ * Pin: the provider is only called when the installed com.spoilerguard is signed
+ * with a certificate whose SHA-256 digest is in BuildConfig.SPOILERGUARD_CERT_SHA256
+ * (app/build.gradle, -PspoilerGuardCertSha256). A look-alike app that reuses the
+ * package name with another key never receives titles; it shows as "unsupported".
  */
 @CapacitorPlugin(name = "SpoilerGuard")
 public class SpoilerGuardPlugin extends Plugin {
@@ -67,6 +77,8 @@ public class SpoilerGuardPlugin extends Plugin {
         status.put("version", info.versionName == null ? JSObject.NULL : info.versionName);
         status.put("serviceEnabled", accessibilityServiceEnabled(context));
 
+        // Unknown signer: never talk to it, report it like a SpoilerGuard without support.
+        if (!isTrustedSigner(context)) return status;
         int version = providerVersion(context);
         if (version < PROTOCOL_VERSION) return status;
         try {
@@ -94,6 +106,61 @@ public class SpoilerGuardPlugin extends Plugin {
         } catch (PackageManager.NameNotFoundException error) {
             return null;
         }
+    }
+
+    /** Pinned SHA-256 digests (lower-case hex, no separators) from the build config. */
+    static List<String> pinnedDigests() {
+        List<String> digests = new ArrayList<>();
+        for (String digest : BuildConfig.SPOILERGUARD_CERT_SHA256.split(",")) {
+            String clean = digest.replace(":", "").trim().toLowerCase(Locale.ROOT);
+            if (clean.matches("[0-9a-f]{64}")) digests.add(clean);
+        }
+        return digests;
+    }
+
+    /**
+     * True when the installed SpoilerGuard is signed with a pinned certificate. API 28+
+     * asks the package manager (also covers key rotation); API 23-27 hashes every
+     * signer and requires all of them to be pinned. Any error counts as untrusted.
+     */
+    static boolean isTrustedSigner(Context context) {
+        List<String> pinned = pinnedDigests();
+        if (pinned.isEmpty()) return false;
+        try {
+            PackageManager manager = context.getPackageManager();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                for (String digest : pinned) {
+                    if (manager.hasSigningCertificate(PACKAGE, hexToBytes(digest), PackageManager.CERT_INPUT_SHA256)) return true;
+                }
+                return false;
+            }
+            @SuppressWarnings("deprecation")
+            PackageInfo info = manager.getPackageInfo(PACKAGE, PackageManager.GET_SIGNATURES);
+            @SuppressWarnings("deprecation")
+            Signature[] signatures = info.signatures;
+            if (signatures == null || signatures.length == 0) return false;
+            MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+            for (Signature signature : signatures) {
+                if (!pinned.contains(toHex(sha256.digest(signature.toByteArray())))) return false;
+            }
+            return true;
+        } catch (Exception error) {
+            return false;
+        }
+    }
+
+    private static byte[] hexToBytes(String hex) {
+        byte[] bytes = new byte[hex.length() / 2];
+        for (int i = 0; i < bytes.length; i++) {
+            bytes[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        }
+        return bytes;
+    }
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder builder = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) builder.append(String.format(Locale.ROOT, "%02x", value));
+        return builder.toString();
     }
 
     /** Protocol version from the provider's meta-data; 0 when there is no provider (older SpoilerGuard). */
@@ -202,7 +269,7 @@ public class SpoilerGuardPlugin extends Plugin {
 
     private JSObject write(String method, Bundle extras) {
         Context context = getContext();
-        if (packageInfo(context) == null || providerVersion(context) < PROTOCOL_VERSION) {
+        if (packageInfo(context) == null || !isTrustedSigner(context) || providerVersion(context) < PROTOCOL_VERSION) {
             return failure("unsupported");
         }
         try {

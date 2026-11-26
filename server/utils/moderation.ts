@@ -88,7 +88,10 @@ function reviewPrompt(body: string, locale: string, context: ReviewContext): str
     return `Title: ${context.titleName}\nReview locale: ${locale}\n\nReview text:\n${body}`
 }
 
-async function classifyWithAI(body: string, locale: string, context: ReviewContext): Promise<ReviewModeration> {
+/** Status + spoiler estimate in one model call. Injectable so tests can stub it. */
+export type ReviewClassifier = (body: string, locale: string, context: ReviewContext) => Promise<ReviewModeration>
+
+export async function classifyWithAI(body: string, locale: string, context: ReviewContext): Promise<ReviewModeration> {
     const anthropic = anthropicClient()
     if (!anthropic) {
         return { status: 'flagged', source: 'ai', reason: 'classifier unavailable (no API key)', spoilerEstimate: null }
@@ -127,35 +130,18 @@ async function classifyWithAI(body: string, locale: string, context: ReviewConte
 }
 
 /**
- * Spoiler estimate only, for reviews the heuristics already approved (the
- * clean path skips the moderation classifier). Never affects the status.
- */
-async function estimateSpoilersWithAI(body: string, locale: string, context: ReviewContext): Promise<SpoilerEstimate> {
-    const anthropic = anthropicClient()
-    if (!anthropic) return null
-    try {
-        const parsed = await askJson<{ contains_spoilers: boolean }>(
-            anthropic,
-            `You read approved reviews for a Marvel fan app and only decide whether they contain spoilers. ${SPOILER_RULE} ${LOCALES_NOTE}`,
-            reviewPrompt(body, locale, context),
-            {
-                type: 'object',
-                properties: { contains_spoilers: { type: 'boolean' } },
-                required: ['contains_spoilers'],
-                additionalProperties: false,
-            },
-        )
-        return typeof parsed?.contains_spoilers === 'boolean' ? parsed.contains_spoilers : null
-    } catch {
-        return null
-    }
-}
-
-/**
  * Moderates a review and estimates whether it contains spoilers. The estimate
  * never rejects a review; the route ORs it with the author's own checkbox.
+ * Cheap heuristics reject obvious junk without a model call; everything else
+ * gets exactly one classifier call (status + estimate together). Without an
+ * API key the classifier holds the review as 'flagged' for manual review.
  */
-export async function moderateReview(body: string, locale: string, context: ReviewContext): Promise<ReviewModeration> {
+export async function moderateReview(
+    body: string,
+    locale: string,
+    context: ReviewContext,
+    classify: ReviewClassifier = classifyWithAI,
+): Promise<ReviewModeration> {
     // 1. Hard-reject heuristics (a rejected review is never shown, so no estimate)
     const bannedWord = findBannedWord(body)
     if (bannedWord) {
@@ -178,13 +164,8 @@ export async function moderateReview(body: string, locale: string, context: Revi
         return { status: 'rejected', source: 'heuristic', reason: 'excessive uppercase', spoilerEstimate: null }
     }
 
-    // 2. Clean auto-approve: no signals at all and reasonable length. The
-    //    classifier is skipped, so the spoiler estimate needs its own call.
-    if (urlCount === 0 && body.trim().length >= 30) {
-        const spoilerEstimate = await estimateSpoilersWithAI(body, locale, context)
-        return { status: 'approved', source: 'heuristic', reason: 'clean', spoilerEstimate }
-    }
-
-    // 3. Uncertain (very short, or contains a single url) -> AI classifier (status + estimate in one call)
-    return classifyWithAI(body, locale, context)
+    // 2. Everything that passed the heuristics, clean or uncertain (very short,
+    //    or a single url): one classifier call for status + spoiler estimate.
+    //    Heuristics alone never approve, they cannot see hate speech in clean prose.
+    return classify(body, locale, context)
 }
