@@ -1,5 +1,6 @@
 /**
- * Device settings for the 3D views (OJBCX / mqcvj) and the List/3D choice on
+ * Device settings for the 3D views (OJBCX / mqcvj plus the options restored
+ * from the pre-rebuild app, docs/3d-parity.md) and the List/3D choice on
  * /timeline. Both live only on this device (`loregeek:3d-settings`,
  * `loregeek:timeline-view`); they are never synced to the account.
  */
@@ -10,6 +11,7 @@ import {
     DEFAULT_VIEW3D_SETTINGS,
     parseTimelineView,
     parseView3dSettings,
+    serializeView3dSettings,
     type TimelineView,
     type View3dSettings,
 } from '~/utils/view3d'
@@ -35,7 +37,7 @@ export const useView3dStore = defineStore('view3d', () => {
     function update(patch: Partial<View3dSettings>): void {
         ensureHydrated()
         settings.value = parseView3dSettings({ ...settings.value, ...patch })
-        writeJson(storage, STORAGE_KEYS.settings3d, settings.value)
+        writeJson(storage, STORAGE_KEYS.settings3d, serializeView3dSettings(settings.value))
     }
 
     function setTimelineView(view: TimelineView): void {

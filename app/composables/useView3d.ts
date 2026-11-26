@@ -1,10 +1,10 @@
-import { QUALITY_PRESETS, cappedPixelRatio, sceneMotion } from '~/utils/view3d'
+import { cappedPixelRatio, sceneBehaviour, sceneColors, sceneMotion, scenePreset } from '~/utils/view3d'
 
 /**
  * What a 3D scene needs from the device settings: the stored choices, the
- * quality preset (pixel ratio and particle caps) and the effective motion,
- * where "Minder beweging" (or the OS preference) overrides camera flights and
- * freezes stars and nebulae.
+ * quality preset with the particle density applied, the scene colours of the
+ * chosen theme and the effective motion, where "Minder beweging" (or the OS
+ * preference) overrides camera flights, drift and moving particles.
  */
 export function useView3d() {
     const store = useView3dStore()
@@ -12,11 +12,15 @@ export function useView3d() {
     const { reduced } = useReducedMotion()
 
     const settings = computed(() => store.settings)
-    const preset = computed(() => QUALITY_PRESETS[store.settings.quality])
+    const preset = computed(() => scenePreset(store.settings.quality, store.settings.particleDensity))
     const motion = computed(() => sceneMotion(reduced.value))
+    const behaviour = computed(() => sceneBehaviour(store.settings, reduced.value))
+    const colors = computed(() => sceneColors(store.settings.theme))
     const pixelRatio = computed(() =>
         cappedPixelRatio(store.settings.quality, import.meta.client ? window.devicePixelRatio : 1),
     )
+    /** Remounts the canvas when something that is fixed at creation changes. */
+    const canvasKey = computed(() => `${store.settings.quality}:${store.settings.particleDensity}:${store.settings.theme}`)
 
-    return { store, settings, preset, motion, reduced, pixelRatio }
+    return { store, settings, preset, motion, behaviour, colors, reduced, pixelRatio, canvasKey }
 }

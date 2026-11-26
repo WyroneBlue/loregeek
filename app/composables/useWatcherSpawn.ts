@@ -1,43 +1,21 @@
-// Spawn logic for The Watcher easter egg. He no longer appears on every
-// visit: 15% chance before discovery (with a pity guarantee on the 6th miss)
-// and 20% afterwards, so he still watches, rarely. Dev override: ?watcher=1.
-import { STORAGE_KEYS } from '~/utils/storage'
+/**
+ * Spawn of The Watcher easter egg in a 3D scene (rules in utils/watcherSpawn.ts).
+ * One roll per mounted scene; turning the hidden extras off removes him.
+ * Forced spawn: `?watcher=1` (plus `&watcherSpot=0..5` for a fixed place) in dev, and in E2E/dev-page builds
+ * (LOREGEEK_DEV_PAGES=1, exposed as runtimeConfig public.nativeStub) so
+ * Playwright can find him without luck. Production builds ignore it.
+ */
+import { readJson, getStorage, STORAGE_KEYS, writeJson } from '~/utils/storage'
+import { rollWatcher, type WatcherScene } from '~/utils/watcherSpawn'
+import type { Vec3 } from '~/utils/timelineLayout'
 
-
-const SPAWN_SPOTS: Record<'universe' | 'planet', [number, number, number][]> = {
-    universe: [
-        [-18, 14, -10],
-        [35, 16, -20],
-        [-10, 12, -30],
-        [55, 10, -8],
-        [20, 18, -38],
-        [-40, 11, 5],
-    ],
-    planet: [
-        [-25, 12, -15],
-        [22, 18, -25],
-        [-15, 20, -35],
-        [30, 14, -12],
-        [0, 22, -40],
-        [-30, 10, 8],
-    ],
-}
-
-function readMisses(): number {
-    if (typeof localStorage === 'undefined') return 0
-    return Number(localStorage.getItem(STORAGE_KEYS.watcherMisses) ?? '0') || 0
-}
-
-function writeMisses(n: number) {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEYS.watcherMisses, String(n))
-}
-
-export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
+export function useWatcherSpawn(sceneKey: WatcherScene) {
     const settings = useSettingsStore()
     const extras = useExtrasStore()
     const route = useRoute()
+    const config = useRuntimeConfig()
 
-    const watcherPosition = ref<[number, number, number] | null>(null)
+    const watcherPosition = ref<Vec3 | null>(null)
 
     function roll() {
         if (!settings.hiddenExtras) {
@@ -45,23 +23,20 @@ export function useWatcherSpawn(sceneKey: 'universe' | 'planet') {
             return
         }
         if (watcherPosition.value) return
-
-        const forced = import.meta.dev && route.query.watcher === '1'
-        let spawn: boolean
-        if (forced) {
-            spawn = true
-        } else if (extras.has('the_watcher')) {
-            spawn = Math.random() < 0.2
-        } else {
-            const misses = readMisses()
-            spawn = misses >= 5 || Math.random() < 0.15
-            writeMisses(spawn ? 0 : misses + 1)
-        }
-
-        if (spawn) {
-            const spots = SPAWN_SPOTS[sceneKey]
-            watcherPosition.value = spots[Math.floor(Math.random() * spots.length)] ?? null
-        }
+        const storage = getStorage()
+        const hooks = import.meta.dev || config.public.nativeStub === true
+        const misses = Number(readJson<unknown>(storage, STORAGE_KEYS.watcherMisses, 0)) || 0
+        const result = rollWatcher({
+            scene: sceneKey,
+            enabled: true,
+            discovered: extras.has('the_watcher'),
+            misses,
+            forced: hooks && route.query.watcher === '1',
+            spot: hooks && typeof route.query.watcherSpot === 'string' ? Number(route.query.watcherSpot) : undefined,
+            random: Math.random,
+        })
+        if (result.misses !== null) writeJson(storage, STORAGE_KEYS.watcherMisses, result.misses)
+        watcherPosition.value = result.position
     }
 
     watch(() => settings.hiddenExtras, roll, { immediate: true })

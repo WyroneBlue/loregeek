@@ -2,7 +2,13 @@
     <!-- Werelden (o782P / gdXg9): the worlds in space. The scene fills the
          viewport behind the navigation; three.js loads lazily. -->
     <ThreeStage>
-        <div class="fixed inset-0 z-0 bg-bg" data-testid="explore-worlds">
+        <div
+            class="fixed inset-0 z-0 bg-bg"
+            data-testid="explore-worlds"
+            :data-scene-layout="sceneState?.layout"
+            :data-scene-bg="sceneState?.background"
+            :data-watcher="watcherVisible ? view3d.settings.watcherStyle : undefined"
+        >
             <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
             <div class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true">
                 <WorldsCanvas
@@ -13,12 +19,17 @@
                     :selected-code="selectedCode"
                     :filter-type="filterType"
                     :command="null"
-                    :watcher-position="appSettings.hiddenExtras ? watcherPosition : null"
+                    :watcher-position="watcherVisible ? watcherPosition : null"
                     @hover="hoveredCode = $event"
                     @select="select($event)"
+                    @state="sceneState = $event"
                     @watcher-found="onWatcherFound"
+                    @watcher-screen="watcherScreen = $event"
                 />
             </div>
+
+            <!-- The Watcher, when he is in view: a labelled button over him. -->
+            <EasterEggsWatcherButton :screen="watcherVisible ? watcherScreen : null" @found="onWatcherFound" />
 
             <!-- Mobile and tablet. -->
             <div class="pointer-events-none absolute inset-0 flex flex-col tablet:pt-16 desktop:hidden">
@@ -35,12 +46,24 @@
                         </UiChip>
                     </li>
                 </ul>
+                <div class="pointer-events-auto flex justify-end px-4 pt-2 tablet:px-gutter-d">
+                    <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
+                </div>
             </div>
 
             <!-- Desktop. -->
             <aside class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6 desktop:flex">
                 <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('explore.worlds.title') }}</h1>
                 <ExploreScopeSwitch current="space" block />
+                <button
+                    type="button"
+                    class="inline-flex min-h-11 w-fit items-center gap-2 rounded-control border border-accent bg-surface px-3 text-sm font-semibold text-accent hover:bg-surface-hover"
+                    data-testid="view3d-settings-open-desktop"
+                    @click="settingsOpen = true"
+                >
+                    <SlidersHorizontal class="size-4" aria-hidden="true" />
+                    {{ $t('three.settings.open') }}
+                </button>
                 <div class="flex flex-col gap-1" role="group" :aria-labelledby="`${uid}-types`">
                     <p :id="`${uid}-types`" class="text-meta font-semibold text-fg-2">{{ $t('explore.types.label') }}</p>
                     <button
@@ -84,6 +107,9 @@
                 @close="selectedCode = null"
             />
 
+            <UiResponsiveSheet :open="settingsOpen" :title="$t('three.settings.title')" data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
+                <ThreeView3dSettings scene="worlds" />
+            </UiResponsiveSheet>
         </div>
 
         <template #fallback>
@@ -99,8 +125,9 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft, SlidersHorizontal } from 'lucide-vue-next'
 import type { LocationType } from '#shared/schemas'
+import type { UniverseSceneState, WatcherScreen } from '~/types/universe'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 definePageMeta({ layoutWidth: 'full' })
@@ -124,6 +151,9 @@ const hoveredCode = ref<string | null>(null)
 const selectedCode = ref<string | null>(null)
 const filterType = ref<LocationType | null>(null)
 const panel = ref<{ focusHeading: () => void } | null>(null)
+const view3d = useView3dStore()
+const settingsOpen = ref(false)
+const sceneState = ref<UniverseSceneState | null>(null)
 
 const selected = computed(() => location(selectedCode.value))
 const visibleWorlds = computed(() => worlds.value.filter(world => filterType.value === null || world.type === filterType.value))
@@ -166,13 +196,15 @@ function select(code: string | null, fromKeyboard = false) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && selectedCode.value) selectedCode.value = null
+    if (event.key === 'Escape' && selectedCode.value && !settingsOpen.value) selectedCode.value = null
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
-// The Watcher hides in the background now and then.
+// The Watcher hides in the background now and then (utils/watcherSpawn.ts).
 const { watcherPosition } = useWatcherSpawn('planet')
+const watcherVisible = computed(() => appSettings.hiddenExtras && watcherPosition.value !== null)
+const watcherScreen = ref<WatcherScreen | null>(null)
 const { discover } = useEasterEggs()
 
 function onWatcherFound() {

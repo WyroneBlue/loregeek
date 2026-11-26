@@ -80,14 +80,14 @@
             "reset": "Redefinir",
             "resetLabel": "Redefinir câmera",
             "zoomIn": "Aproximar",
-            "zoomOut": "Afastar"
+            "zoomOut": "Afastar",
+            "focus": "Modo foco",
+            "focusExit": "Sair do foco"
         },
         "settings": {
             "open": "Visualização",
             "title": "Visualização 3D",
             "shape": "Forma",
-            "spiral": "Espiral",
-            "helix": "Hélice",
             "movement": "Movimento",
             "snap": "Por título",
             "free": "Livre",
@@ -97,8 +97,64 @@
             "high": "Alta",
             "prevNext": "Botões anterior/próximo",
             "posterTitles": "Títulos nos pôsteres",
-            "reducedMotion": "Com 'Reduzir movimento' ativado, a câmera pula em vez de voar e as estrelas e nebulosas ficam paradas. Isso é configurado em Configurações → Exibição.",
-            "close": "Fechar"
+            "reducedMotion": "Com 'Reduzir movimento' ativado, a câmera pula em vez de voar e as estrelas, nebulosas e a deriva ficam paradas. Vale para o app inteiro.",
+            "close": "Fechar",
+            "groups": {
+                "display": "Visualização",
+                "camera": "Câmera",
+                "mood": "Ambiente",
+                "extras": "Extras"
+            },
+            "layouts": {
+                "phase": "Fases",
+                "galaxy": "Galáxia",
+                "spiral": "Espiral",
+                "helix": "Hélice",
+                "grid": "Grade",
+                "sphere": "Esfera",
+                "ring": "Anel",
+                "zigzag": "Zigue-zague",
+                "vortex": "Vórtice",
+                "orbital": "Órbitas"
+            },
+            "cardSize": "Tamanho dos cartões",
+            "cardSizes": {
+                "small": "Pequeno",
+                "medium": "Normal",
+                "large": "Grande"
+            },
+            "phaseLabels": "Rótulos de fase",
+            "cameraAutoReset": "Reposicionar a câmera",
+            "cameraAutoResetMeta": "A câmera voa até o título ou mundo escolhido. Desligado: ela fica onde você a deixar.",
+            "layoutDrift": "Deriva",
+            "layoutDriftMeta": "Pôsteres e mundos flutuam devagar em volta do seu lugar.",
+            "invertGlobeDrag": "Inverter o arrasto do globo",
+            "invertGlobeDragMeta": "Ao arrastar, a Terra gira para o outro lado.",
+            "favoriteHero": "Começar pelo herói favorito",
+            "favoriteHeroNone": "Nenhum (começar em Você está aqui)",
+            "favoriteHeroMeta": "A linha do tempo 3D abre no primeiro título deste herói.",
+            "theme": "Tema da cena",
+            "themeMeta": "Só colore o espaço 3D; o resto do app continua igual.",
+            "themes": {
+                "default": "Espaço profundo",
+                "sacred-timeline": "Linha do Tempo Sagrada",
+                "quantum-realm": "Reino Quântico",
+                "dark-dimension": "Dimensão Sombria",
+                "asgard": "Asgard",
+                "void": "O Vazio"
+            },
+            "particles": "Densidade de partículas",
+            "particleLevels": {
+                "low": "Poucas",
+                "medium": "Normal",
+                "high": "Muitas"
+            },
+            "reducedMotionToggle": "Reduzir movimento",
+            "easterEggs": "Extras escondidos",
+            "easterEggsMeta": "Joias do Infinito, O Vigia e Stan Lee",
+            "watcherStyle": "Estilo do Vigia",
+            "watcherSprite": "Desenho",
+            "watcher3d": "Modelo 3D"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Alguém estava observando o tempo todo. Você encontrou O Vigia.",
             "xp": "+{xp} XP",
             "guest": "Entre para ganhar a insígnia O Vigia e {xp} XP.",
-            "continue": "Continuar assistindo"
+            "continue": "Continuar assistindo",
+            "button": "Alguém está olhando"
         },
         "snap": {
             "title": "Todas as seis joias",

@@ -80,14 +80,14 @@
             "reset": "Reset",
             "resetLabel": "Camera resetten",
             "zoomIn": "Inzoomen",
-            "zoomOut": "Uitzoomen"
+            "zoomOut": "Uitzoomen",
+            "focus": "Focusmodus",
+            "focusExit": "Focus uit"
         },
         "settings": {
             "open": "Weergave",
             "title": "Weergave 3D",
             "shape": "Vorm",
-            "spiral": "Spiraal",
-            "helix": "Helix",
             "movement": "Bewegen",
             "snap": "Per titel",
             "free": "Vrij",
@@ -97,8 +97,64 @@
             "high": "Hoog",
             "prevNext": "Vorige/volgende-knoppen",
             "posterTitles": "Titels bij posters",
-            "reducedMotion": "Staat 'Minder beweging' aan, dan springt de camera in plaats van te vliegen en staan sterren en nevels stil. Dat stel je in bij Instellingen → Weergave.",
-            "close": "Sluiten"
+            "reducedMotion": "Met 'Minder beweging' aan springt de camera in plaats van te vliegen en staan sterren, nevels en drift stil. Dit geldt voor de hele app.",
+            "close": "Sluiten",
+            "groups": {
+                "display": "Weergave",
+                "camera": "Camera",
+                "mood": "Sfeer",
+                "extras": "Extra's"
+            },
+            "layouts": {
+                "phase": "Fases",
+                "galaxy": "Sterrenstelsel",
+                "spiral": "Spiraal",
+                "helix": "Helix",
+                "grid": "Raster",
+                "sphere": "Bol",
+                "ring": "Ring",
+                "zigzag": "Zigzag",
+                "vortex": "Draaikolk",
+                "orbital": "Banen"
+            },
+            "cardSize": "Kaartgrootte",
+            "cardSizes": {
+                "small": "Klein",
+                "medium": "Middel",
+                "large": "Groot"
+            },
+            "phaseLabels": "Fase-labels",
+            "cameraAutoReset": "Automatisch terugzetten",
+            "cameraAutoResetMeta": "De camera vliegt naar de gekozen titel of wereld. Uit: hij blijft staan waar jij hem zet.",
+            "layoutDrift": "Drift",
+            "layoutDriftMeta": "Posters en werelden zweven langzaam rond hun plek.",
+            "invertGlobeDrag": "Globe-sleeprichting omkeren",
+            "invertGlobeDragMeta": "Slepen draait de aarde de andere kant op.",
+            "favoriteHero": "Start bij favoriete held",
+            "favoriteHeroNone": "Geen (start bij Hier ben je)",
+            "favoriteHeroMeta": "De 3D-tijdlijn opent bij de eerste titel van deze held.",
+            "theme": "Scènethema",
+            "themeMeta": "Kleurt alleen de 3D-ruimte; de rest van de app blijft hetzelfde.",
+            "themes": {
+                "default": "Diepe ruimte",
+                "sacred-timeline": "Heilige tijdlijn",
+                "quantum-realm": "Kwantumrijk",
+                "dark-dimension": "Duistere dimensie",
+                "asgard": "Asgard",
+                "void": "De Leegte"
+            },
+            "particles": "Deeltjesdichtheid",
+            "particleLevels": {
+                "low": "Weinig",
+                "medium": "Normaal",
+                "high": "Veel"
+            },
+            "reducedMotionToggle": "Minder beweging",
+            "easterEggs": "Verborgen extra's",
+            "easterEggsMeta": "Infinity Stones, De Watcher en Stan Lee",
+            "watcherStyle": "Watcher-stijl",
+            "watcherSprite": "Tekening",
+            "watcher3d": "3D-model"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Iemand keek al die tijd mee. Je vond De Watcher.",
             "xp": "+{xp} XP",
             "guest": "Log in om de badge De Watcher en {xp} XP te krijgen.",
-            "continue": "Verder kijken"
+            "continue": "Verder kijken",
+            "button": "Iemand kijkt mee"
         },
         "snap": {
             "title": "Alle zes stenen",

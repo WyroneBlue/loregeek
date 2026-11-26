@@ -5,12 +5,12 @@
 <script setup lang="ts">
 /**
  * Werelden (o782P / gdXg9): the worlds of the MCU as planets, realms,
- * dimensions and constructs on orbital rings. Loaded lazily through
- * WorldsCanvas; never import this from a page.
+ * dimensions and constructs in one of nine layouts (orbital rings by
+ * default). Loaded lazily through WorldsCanvas; never import this from a page.
  *
  * Labels come in translated (`labels`); the type filter hides the other
- * worlds. Under reduced motion the camera jumps and nothing drifts, spins or
- * twinkles.
+ * worlds. The scene theme colours the background, stars and nebulae. Under
+ * reduced motion the camera jumps and nothing drifts, spins or twinkles.
  */
 import {
     Group, Mesh, SphereGeometry, PlaneGeometry, BufferGeometry,
@@ -21,9 +21,13 @@ import {
 import { useRenderLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
 import type { Location, LocationType } from '#shared/schemas'
-import type { CameraCommand } from '~/types/universe'
-import { flightDuration, type QualityPreset, type SceneMotion } from '~/utils/view3d'
-import { orbitalLayout } from '~/composables/usePlanetLayout'
+import type { CameraCommand, UniverseSceneState } from '~/types/universe'
+import {
+    driftOffset, flightDuration, nebulaTint,
+    type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion, type WorldsLayout,
+} from '~/utils/view3d'
+import { worldsLayoutPositions } from '~/composables/usePlanetLayout'
+import { boundsOf, overviewDistance } from '~/utils/timelineLayout'
 import { createPlanetSurfaceTexture } from '~/composables/usePlanetSurface'
 
 const props = defineProps<{
@@ -38,11 +42,16 @@ const props = defineProps<{
     motion: SceneMotion
     preset: QualityPreset
     command: CameraCommand | null
+    layout: WorldsLayout
+    colors: SceneColors
+    behaviour: SceneBehaviour
 }>()
 
 const emit = defineEmits<{
     hover: [code: string | null]
     select: [code: string | null]
+    /** What the scene shows right now (test hook: data attributes on the page). */
+    state: [state: UniverseSceneState]
 }>()
 
 const TYPE_COLORS: Record<string, string> = {
@@ -334,7 +343,8 @@ interface LocationEntry {
 const locationMeshes: LocationEntry[] = []
 const disposables: { dispose: () => void }[] = []
 
-// Stars (count capped by the quality preset).
+// Stars (count from the quality preset and the particle density; tinted by the scene theme).
+const starTint = props.colors.stars ? new Color(props.colors.stars) : null
 const starCount = props.preset.stars
 const starGeo = new BufferGeometry()
 const starPositions = new Float32Array(starCount * 3)
@@ -349,9 +359,10 @@ for (let i = 0; i < starCount; i++) {
     starPositions[i * 3 + 2] = r * Math.cos(phi)
     starSizes[i] = Math.random() * 2 + 0.3
     const temp = Math.random()
-    starColors[i * 3] = temp < 0.3 ? 0.7 : temp < 0.6 ? 1.0 : 0.9
-    starColors[i * 3 + 1] = temp < 0.3 ? 0.85 : temp < 0.6 ? 0.95 : 0.92
-    starColors[i * 3 + 2] = temp < 0.3 ? 1.0 : temp < 0.6 ? 0.85 : 0.95
+    const mix = starTint && i % 3 !== 0 ? 0.65 : 0
+    starColors[i * 3] = (temp < 0.3 ? 0.7 : temp < 0.6 ? 1.0 : 0.9) * (1 - mix) + (starTint?.r ?? 0) * mix
+    starColors[i * 3 + 1] = (temp < 0.3 ? 0.85 : temp < 0.6 ? 0.95 : 0.92) * (1 - mix) + (starTint?.g ?? 0) * mix
+    starColors[i * 3 + 2] = (temp < 0.3 ? 1.0 : temp < 0.6 ? 0.85 : 0.95) * (1 - mix) + (starTint?.b ?? 0) * mix
 }
 starGeo.setAttribute('position', new Float32BufferAttribute(starPositions, 3))
 starGeo.setAttribute('aSize', new Float32BufferAttribute(starSizes, 1))
@@ -406,8 +417,8 @@ const NEBULAE: Array<[number, number, number, string, number]> = [
     [-18, -3, -10, '#ED8936', 30],
     [8, -10, 5, '#48BB78', 32],
 ]
-for (const [x, y, z, color, size] of NEBULAE.slice(0, props.preset.nebulae)) {
-    const tex = createHaloTexture(color)
+for (const [index, [x, y, z, own, size]] of NEBULAE.slice(0, props.preset.nebulae).entries()) {
+    const tex = createHaloTexture(nebulaTint(props.colors, index, own))
     const geo = new PlaneGeometry(size, size)
     const mat = new MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.06, blending: AdditiveBlending, depthWrite: false, side: DoubleSide })
     staticDisposables.push(tex, geo, mat)
@@ -433,7 +444,7 @@ function clearLocations() {
 function buildLocations() {
     clearLocations()
     const worlds = props.worlds
-    const layout = orbitalLayout(worlds)
+    const layout = worldsLayoutPositions(props.layout, worlds)
     const unwatched = new Set(props.unwatched)
 
     worlds.forEach((loc, index) => {
@@ -545,6 +556,29 @@ buildLocations()
 watch(() => [props.worlds.map(w => w.id).join(','), JSON.stringify(props.labels), props.unwatched.join(',')], buildLocations)
 watch(() => props.filterType, applyFilter)
 
+/** Centre and camera distance that frame the whole layout. */
+function overview(): { center: Vector3, distance: number } {
+    const { center, radius } = boundsOf(locationMeshes.map(e => [e.basePos.x, e.basePos.y, e.basePos.z]))
+    return { center: new Vector3(...center), distance: Math.max(OVERVIEW_DISTANCE, overviewDistance(radius, 50, 12, 80)) }
+}
+
+/** Moves the existing worlds to another layout (animated unless reduced motion). */
+function applyLayout() {
+    const targets = worldsLayoutPositions(props.layout, props.worlds)
+    const seconds = flightDuration(props.motion, 1.2)
+    for (const entry of locationMeshes) {
+        const [x, y, z] = targets[entry.index] ?? [entry.basePos.x, entry.basePos.y, entry.basePos.z]
+        gsap.killTweensOf(entry.basePos)
+        if (seconds === 0) entry.basePos.set(x, y, z)
+        else gsap.to(entry.basePos, { x, y, z, duration: seconds, ease: 'power3.inOut', delay: entry.index * 0.008 })
+    }
+}
+
+function reportState() {
+    emit('state', { layout: props.layout, background: props.colors.background, cards: locationMeshes.length })
+}
+onMounted(reportState)
+
 // --- Camera ---
 
 const { camera, renderer } = useTres()
@@ -584,13 +618,24 @@ function flyGoal(target: Vector3, distance: number, seconds: number) {
 }
 
 function flyToOverview() {
-    flyGoal(new Vector3(0, 0, 0), OVERVIEW_DISTANCE, 1.0)
+    // Uses the layout's target positions, so a layout switch frames where the worlds are going.
+    const targets = worldsLayoutPositions(props.layout, props.worlds)
+    const { center, radius } = boundsOf(targets)
+    flyGoal(new Vector3(...center), Math.max(OVERVIEW_DISTANCE, overviewDistance(radius, 50, 12, 80)), 1.0)
 }
 
+// The camera follows the chosen world unless "Automatisch terugzetten" is off.
 watch(() => props.selectedCode, (code) => {
+    if (!props.behaviour.follow) return
     const entry = code ? locationMeshes.find(e => e.code === code) : undefined
-    if (entry) flyGoal(entry.basePos, Math.max(6, entry.radius * 8), 1.2)
+    if (entry) flyGoal(entry.basePos.clone(), Math.max(6, entry.radius * 8), 1.2)
     else flyToOverview()
+})
+
+watch(() => props.layout, () => {
+    applyLayout()
+    flyToOverview()
+    reportState()
 })
 
 watch(() => props.command, (command) => {
@@ -603,6 +648,15 @@ watch(() => props.command, (command) => {
     const factor = command.kind === 'zoomIn' ? 0.75 : 1.33
     cameraGoal.distance = Math.max(5, Math.min(80, cameraGoal.distance * factor))
 })
+
+// A non-orbital layout opens framed on its own bounds.
+if (props.layout !== 'orbital') {
+    const start = overview()
+    cameraGoal.target.copy(start.center)
+    cameraState.target.copy(start.center)
+    cameraGoal.distance = start.distance
+    cameraState.distance = start.distance
+}
 
 function pick(): string | null {
     if (!camera.value) return null
@@ -617,6 +671,7 @@ function pick(): string | null {
 
 const { onLoop } = useRenderLoop()
 let elapsed = 0
+const NO_DRIFT: [number, number, number] = [0, 0, 0]
 
 onLoop(({ delta }) => {
     const animate = props.motion.animateBackground
@@ -700,6 +755,7 @@ onLoop(({ delta }) => {
         })
     }
 
+    const drift = animate && props.behaviour.drift
     for (const entry of locationMeshes) {
         const isHovered = entry.code === props.hoveredCode
         const isSelected = entry.code === props.selectedCode
@@ -715,10 +771,11 @@ onLoop(({ delta }) => {
         uniform(atmosMat, 'uSelected').value = selected.value
 
         const bob = animate ? Math.sin(elapsed * (0.3 + (entry.index % 5) * 0.06) + entry.basePos.x * 0.2 + entry.index * 0.9) * (0.06 + (entry.index % 3) * 0.02) : 0
-        entry.sphere.position.set(entry.basePos.x, entry.basePos.y + bob, entry.basePos.z)
+        const [dx, dy, dz] = drift ? driftOffset(entry.index, elapsed) : NO_DRIFT
+        entry.sphere.position.set(entry.basePos.x + dx, entry.basePos.y + bob + dy, entry.basePos.z + dz)
         entry.atmosphere.position.copy(entry.sphere.position)
         entry.halo.position.copy(entry.sphere.position)
-        entry.label.position.set(entry.basePos.x, entry.basePos.y + entry.radius + 1.0 + bob, entry.basePos.z)
+        entry.label.position.set(entry.basePos.x + dx, entry.basePos.y + entry.radius + 1.0 + bob + dy, entry.basePos.z + dz)
 
         if (animate) {
             if (entry.type === 'dimension') {
@@ -749,6 +806,7 @@ onLoop(({ delta }) => {
 
 onUnmounted(() => {
     killFlights()
+    locationMeshes.forEach(entry => gsap.killTweensOf(entry.basePos))
     clearLocations()
     staticDisposables.forEach(d => d.dispose())
 })

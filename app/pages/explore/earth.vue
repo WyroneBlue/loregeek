@@ -24,12 +24,24 @@
                     <ExploreScopeSwitch current="earth" />
                 </header>
                 <p v-if="!selected" class="px-5 text-meta text-fg-muted tablet:px-gutter-d">{{ $t('explore.earth.hintTouch', { n: earthPlaces.length }) }}</p>
+                <div class="pointer-events-auto flex justify-end px-4 pt-2 tablet:px-gutter-d">
+                    <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
+                </div>
             </div>
 
             <!-- Desktop. -->
             <aside class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6 desktop:flex">
                 <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('explore.earth.title') }}</h1>
                 <ExploreScopeSwitch current="earth" block />
+                <button
+                    type="button"
+                    class="inline-flex min-h-11 w-fit items-center gap-2 rounded-control border border-accent bg-surface px-3 text-sm font-semibold text-accent hover:bg-surface-hover"
+                    data-testid="view3d-settings-open-desktop"
+                    @click="settingsOpen = true"
+                >
+                    <SlidersHorizontal class="size-4" aria-hidden="true" />
+                    {{ $t('three.settings.open') }}
+                </button>
                 <p class="text-meta text-fg-muted">{{ $t('explore.earth.hint', { n: earthPlaces.length }) }}</p>
             </aside>
 
@@ -55,6 +67,10 @@
                 class="absolute inset-x-0 bottom-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:bottom-0 tablet:mx-auto tablet:max-w-xl desktop:inset-x-auto desktop:end-10 desktop:top-25 desktop:bottom-auto desktop:mx-0 desktop:w-95"
                 @close="selectedCode = null"
             />
+
+            <UiResponsiveSheet :open="settingsOpen" :title="$t('three.settings.title')" data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
+                <ThreeView3dSettings scene="earth" />
+            </UiResponsiveSheet>
         </div>
 
         <template #fallback>
@@ -70,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft, SlidersHorizontal } from 'lucide-vue-next'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 definePageMeta({ layoutWidth: 'full' })
@@ -90,6 +106,7 @@ const { earthPlaces, location } = usePlanetMode()
 const hoveredCode = ref<string | null>(null)
 const selectedCode = ref<string | null>(null)
 const panel = ref<{ focusHeading: () => void } | null>(null)
+const settingsOpen = ref(false)
 const selected = computed(() => location(selectedCode.value))
 
 const sceneLabels = computed(() => Object.fromEntries(earthPlaces.value.map((place) => {
@@ -103,7 +120,7 @@ function select(code: string | null, fromKeyboard = false) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && selectedCode.value) selectedCode.value = null
+    if (event.key === 'Escape' && selectedCode.value && !settingsOpen.value) selectedCode.value = null
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))

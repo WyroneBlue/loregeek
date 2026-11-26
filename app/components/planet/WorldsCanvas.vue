@@ -1,8 +1,9 @@
 <template>
-    <!-- WebGL part of Werelden; only loaded through defineAsyncComponent. -->
+    <!-- WebGL part of Werelden; only loaded through defineAsyncComponent.
+         Quality, particle density and scene theme remount the canvas. -->
     <TresCanvas
-        :key="settings.quality"
-        :clear-color="SCENE_BG"
+        :key="canvasKey"
+        :clear-color="colors.background"
         :antialias="preset.antialias"
         :dpr="[1, preset.maxPixelRatio]"
         power-preference="high-performance"
@@ -19,10 +20,21 @@
             :motion="motion"
             :preset="preset"
             :command="command"
+            :layout="settings.worldsLayout"
+            :colors="colors"
+            :behaviour="behaviour"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
+            @state="$emit('state', $event)"
         />
-        <TheWatcher v-if="watcherPosition" :position="watcherPosition" @found="$emit('watcherFound')" />
+        <TheWatcher
+            v-if="watcherPosition"
+            :position="watcherPosition"
+            :watcher-style="settings.watcherStyle"
+            :motion="motion"
+            @found="$emit('watcherFound')"
+            @screen="$emit('watcherScreen', $event)"
+        />
     </TresCanvas>
 </template>
 
@@ -30,8 +42,7 @@
 import SolarSystemScene from './SolarSystemScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
 import type { Location, LocationType } from '#shared/schemas'
-import type { CameraCommand } from '~/types/universe'
-import { SCENE_BG } from '~/utils/sceneColors'
+import type { CameraCommand, UniverseSceneState, WatcherScreen } from '~/types/universe'
 
 defineProps<{
     worlds: Location[]
@@ -47,10 +58,12 @@ defineProps<{
 defineEmits<{
     hover: [code: string | null]
     select: [code: string | null]
+    state: [state: UniverseSceneState]
     watcherFound: []
+    watcherScreen: [screen: WatcherScreen | null]
 }>()
 
-const { settings, preset, motion } = useView3d()
+const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
 </script>
 
 <style scoped>

@@ -5,12 +5,19 @@
 <script setup lang="ts">
 import { Group, Mesh, PlaneGeometry, CanvasTexture, SRGBColorSpace, ShaderMaterial } from 'three'
 import { useRenderLoop, useTres } from '@tresjs/core'
+import type { SceneMotion } from '~/utils/view3d'
 
+/**
+ * The Watcher as a flat painted figure (watcherStyle "sprite", the default):
+ * a dark robed silhouette that always faces the camera. No halo or additive
+ * blending; under reduced motion he does not breathe.
+ */
 const props = withDefaults(defineProps<{
     position: [number, number, number]
     opacity?: number
     scale?: number
-}>(), { opacity: 0.7, scale: 8.0 })
+    motion?: SceneMotion
+}>(), { opacity: 0.7, scale: 8.0, motion: () => ({ animateCamera: true, animateBackground: true }) })
 
 const group = new Group()
 group.position.set(...props.position)
@@ -170,7 +177,7 @@ const { onLoop } = useRenderLoop()
 let elapsed = 0
 
 onLoop(({ delta }) => {
-    elapsed += delta
+    if (props.motion.animateBackground) elapsed += delta
 
     const breathe = s * (1 + Math.sin(elapsed * 0.2 * Math.PI * 2) * 0.01)
     group.scale.setScalar(breathe)

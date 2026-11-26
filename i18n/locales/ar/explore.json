@@ -80,14 +80,14 @@
             "reset": "إعادة ضبط",
             "resetLabel": "إعادة ضبط الكاميرا",
             "zoomIn": "تكبير",
-            "zoomOut": "تصغير"
+            "zoomOut": "تصغير",
+            "focus": "وضع التركيز",
+            "focusExit": "الخروج من التركيز"
         },
         "settings": {
             "open": "العرض",
             "title": "عرض 3D",
             "shape": "الشكل",
-            "spiral": "حلزوني",
-            "helix": "لولبي",
             "movement": "الحركة",
             "snap": "عملًا بعمل",
             "free": "حرة",
@@ -97,8 +97,64 @@
             "high": "عالية",
             "prevNext": "أزرار السابق/التالي",
             "posterTitles": "العناوين على الملصقات",
-            "reducedMotion": "عند تفعيل «تقليل الحركة» تقفز الكاميرا بدل أن تطير، وتثبت النجوم والسُدُم في مكانها. يمكنك ضبط ذلك في الإعدادات ← العرض.",
-            "close": "إغلاق"
+            "reducedMotion": "عند تفعيل «تقليل الحركة» تقفز الكاميرا بدل أن تطير، وتثبت النجوم والسُدُم والانجراف في مكانها. ينطبق هذا على التطبيق كله.",
+            "close": "إغلاق",
+            "groups": {
+                "display": "العرض",
+                "camera": "الكاميرا",
+                "mood": "الأجواء",
+                "extras": "الإضافات"
+            },
+            "layouts": {
+                "phase": "المراحل",
+                "galaxy": "مجرة",
+                "spiral": "حلزوني",
+                "helix": "لولب",
+                "grid": "شبكة",
+                "sphere": "كرة",
+                "ring": "حلقة",
+                "zigzag": "متعرّج",
+                "vortex": "دوّامة",
+                "orbital": "مدارات"
+            },
+            "cardSize": "حجم البطاقات",
+            "cardSizes": {
+                "small": "صغير",
+                "medium": "عادي",
+                "large": "كبير"
+            },
+            "phaseLabels": "تسميات المراحل",
+            "cameraAutoReset": "إعادة الكاميرا تلقائيًا",
+            "cameraAutoResetMeta": "تطير الكاميرا إلى العنوان أو العالم المختار. عند الإيقاف: تبقى حيث تضعها.",
+            "layoutDrift": "انجراف",
+            "layoutDriftMeta": "تطفو الملصقات والعوالم ببطء حول أماكنها.",
+            "invertGlobeDrag": "عكس اتجاه سحب الكرة الأرضية",
+            "invertGlobeDragMeta": "السحب يدير الأرض في الاتجاه المعاكس.",
+            "favoriteHero": "ابدأ من بطلك المفضل",
+            "favoriteHeroNone": "لا أحد (ابدأ من «أنت هنا»)",
+            "favoriteHeroMeta": "يفتح الخط الزمني ثلاثي الأبعاد على أول عنوان لهذا البطل.",
+            "theme": "سمة المشهد",
+            "themeMeta": "تلوّن الفضاء ثلاثي الأبعاد فقط؛ يبقى باقي التطبيق كما هو.",
+            "themes": {
+                "default": "الفضاء العميق",
+                "sacred-timeline": "الخط الزمني المقدس",
+                "quantum-realm": "العالم الكمومي",
+                "dark-dimension": "البعد المظلم",
+                "asgard": "أسغارد",
+                "void": "الفراغ"
+            },
+            "particles": "كثافة الجسيمات",
+            "particleLevels": {
+                "low": "قليلة",
+                "medium": "عادية",
+                "high": "كثيرة"
+            },
+            "reducedMotionToggle": "تقليل الحركة",
+            "easterEggs": "إضافات مخفية",
+            "easterEggsMeta": "أحجار اللانهاية وThe Watcher وStan Lee",
+            "watcherStyle": "شكل The Watcher",
+            "watcherSprite": "رسم",
+            "watcher3d": "نموذج ثلاثي الأبعاد"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "كان هناك من يراقب طوال الوقت. لقد وجدت The Watcher.",
             "xp": "+{xp} XP",
             "guest": "سجّل الدخول لتحصل على شارة The Watcher و{xp} XP.",
-            "continue": "تابع المشاهدة"
+            "continue": "تابع المشاهدة",
+            "button": "أحدهم يراقب"
         },
         "snap": {
             "title": "الأحجار الستة كلها",

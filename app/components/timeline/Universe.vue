@@ -4,7 +4,16 @@
          viewport behind the navigation; this file holds only the HTML
          controls, the WebGL part loads lazily (UniverseCanvas). -->
     <ThreeStage>
-        <div class="fixed inset-0 z-0 bg-bg" data-testid="timeline-3d">
+        <div
+            class="fixed inset-0 z-0 bg-bg"
+            data-testid="timeline-3d"
+            :data-scene-layout="sceneState?.layout"
+            :data-scene-bg="sceneState?.background"
+            :data-scene-cards="sceneState?.cards"
+            :data-scene-theme="settings.theme"
+            :data-watcher="watcherVisible ? settings.watcherStyle : undefined"
+            :data-focus-mode="focusMode ? 'on' : undefined"
+        >
             <div class="absolute inset-0" aria-hidden="true">
                 <UniverseCanvas
                     v-if="items.length > 0"
@@ -12,19 +21,31 @@
                     :focused-index="focusedIndex"
                     :hovered-slug="hoveredSlug"
                     :command="command"
-                    :watcher-position="appSettings.hiddenExtras ? watcherPosition : null"
+                    :watcher-position="watcherVisible ? watcherPosition : null"
+                    :phase-markers="phaseMarkers"
                     @hover="hoveredSlug = $event"
                     @select="focus($event)"
                     @update:focused-index="focus($event)"
+                    @state="sceneState = $event"
                     @watcher-found="onWatcherFound"
+                    @watcher-screen="watcherScreen = $event"
                 />
             </div>
 
+            <!-- The Watcher, when he is in view: a labelled button over him. -->
+            <EasterEggsWatcherButton :screen="watcherVisible ? watcherScreen : null" @found="onWatcherFound" />
+
+            <!-- Focus mode: only the scene and this way back. -->
+            <div v-if="focusMode" class="absolute end-4 top-4 z-20 tablet:end-gutter-d">
+                <ThreePillButton :icon="Minimize2" :label="$t('three.camera.focusExit')" data-testid="focus-mode-exit" @click="exitFocusMode" />
+            </div>
+
             <!-- Hidden extra: the Mind Stone ("Ergens in de 3D-tijdlijn"). -->
-            <EasterEggsInfinityStone code="mind_stone" class="absolute end-[10%] top-[46%] z-10" />
+            <EasterEggsInfinityStone v-show="!focusMode" code="mind_stone" class="absolute end-[10%] top-[46%] z-10" />
 
             <!-- Mobile and tablet (LRGUI, OJBCX). -->
             <div
+                v-show="!focusMode"
                 class="pointer-events-none absolute inset-0 flex flex-col pb-[calc(var(--lg-nav-height)+0.5rem+env(safe-area-inset-bottom,0px))] tablet:pt-16 tablet:pb-4 desktop:hidden"
             >
                 <header class="pointer-events-auto flex h-16 items-center justify-between gap-3 ps-5 pe-4 tablet:px-gutter-d">
@@ -46,6 +67,7 @@
                 <div class="pointer-events-auto flex justify-end gap-2 px-4 tablet:px-gutter-d">
                     <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" @click="goHere" />
                     <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" @click="sendCommand('reset')" />
+                    <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only data-testid="focus-mode" @click="toggleFocusMode" />
                     <ThreePillButton
                         :icon="SlidersHorizontal"
                         :label="$t('three.settings.open')"
@@ -102,7 +124,7 @@
             </div>
 
             <!-- Desktop (nPwc3, mqcvj). -->
-            <div class="pointer-events-none absolute inset-0 hidden pt-16 desktop:block">
+            <div v-show="!focusMode" class="pointer-events-none absolute inset-0 hidden pt-16 desktop:block">
                 <aside class="pointer-events-auto absolute start-10 top-25 flex w-80 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6">
                     <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('timeline.title') }}</h1>
                     <TimelineViewToggle block />
@@ -220,6 +242,7 @@
                         <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.resetLabel')" icon-only @click="sendCommand('reset')" />
                         <ThreePillButton :icon="ZoomIn" :label="$t('three.camera.zoomIn')" icon-only @click="sendCommand('zoomIn')" />
                         <ThreePillButton :icon="ZoomOut" :label="$t('three.camera.zoomOut')" icon-only @click="sendCommand('zoomOut')" />
+                        <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only data-testid="focus-mode-desktop" @click="toggleFocusMode" />
                     </div>
                     <p class="ms-4 min-w-0 truncate text-meta text-fg-muted">{{ $t('timeline.view.hint') }}</p>
                 </div>
@@ -251,11 +274,12 @@
 </template>
 
 <script setup lang="ts">
-import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, RotateCcw, SlidersHorizontal, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, Minimize2, RotateCcw, SlidersHorizontal, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
-import type { CameraCommand, UniverseItem } from '~/types/universe'
-import { stepIndex } from '~/utils/timelineLayout'
+import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen } from '~/types/universe'
+import { phaseStarts, stepIndex } from '~/utils/timelineLayout'
+import { startIndex } from '~/utils/favoriteHeroes'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 // The only way into three.js from here: a separate chunk, fetched once WebGL is confirmed.
@@ -291,7 +315,9 @@ const sceneItems = computed<UniverseItem[]>(() => props.items.map(entry => ({
 })))
 
 const hereIndex = computed(() => (props.hereSlug ? props.items.findIndex(entry => entry.title.slug === props.hereSlug) : -1))
-const focusedIndex = ref(Math.max(0, hereIndex.value))
+/** Opens at the favourite hero's first title (when chosen), else at "Hier ben je". */
+const openingIndex = () => startIndex(props.items.map(entry => entry.title.slug), settings.value.favoriteHero, props.hereSlug)
+const focusedIndex = ref(openingIndex())
 const hoveredSlug = ref<string | null>(null)
 const command = ref<CameraCommand | null>(null)
 const settingsOpen = ref(false)
@@ -300,8 +326,21 @@ const settingsOpen = ref(false)
 watch(() => props.items.map(entry => entry.title.slug), (slugs, previous) => {
     const slug = previous?.[focusedIndex.value]
     const index = slug ? slugs.indexOf(slug) : -1
-    focusedIndex.value = index >= 0 ? index : Math.max(0, hereIndex.value)
+    focusedIndex.value = index >= 0 ? index : openingIndex()
 })
+
+const sceneState = ref<UniverseSceneState | null>(null)
+
+// Fase-labels: the translated phase name at the first poster of each phase.
+const phaseMarkers = computed<PhaseMarker[]>(() => {
+    if (!settings.value.phaseLabels) return []
+    const phases = props.items.map(entry => (entry.title.phase ?? null) as PhaseLabel | null)
+    return phaseStarts(phases).map(index => ({ index, text: t(phaseLabelKey(phases[index] ?? null)) }))
+})
+
+// Focus mode: the scene alone, without navigation and panels (Esc or the button leaves it).
+const { focusMode, toggleFocusMode, exitFocusMode } = useFocusMode()
+onUnmounted(exitFocusMode)
 
 const focused = computed(() => props.items[focusedIndex.value] ?? null)
 const previous = computed(() => props.items[focusedIndex.value - 1] ?? null)
@@ -373,14 +412,18 @@ function onKeydown(event: KeyboardEvent) {
         closeSettings()
         return
     }
+    if (focusMode.value && event.key === 'Escape') {
+        exitFocusMode()
+        return
+    }
     const rtl = document.documentElement.dir === 'rtl'
     const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
     const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
-    if (event.key === forward) {
+    if (event.key === forward || event.key === 'ArrowDown') {
         event.preventDefault()
         step(1)
     }
-    else if (event.key === backward) {
+    else if (event.key === backward || event.key === 'ArrowUp') {
         event.preventDefault()
         step(-1)
     }
@@ -389,8 +432,10 @@ function onKeydown(event: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
-// The Watcher hides in the background now and then.
+// The Watcher hides in the background now and then (utils/watcherSpawn.ts).
 const { watcherPosition } = useWatcherSpawn('universe')
+const watcherVisible = computed(() => appSettings.hiddenExtras && watcherPosition.value !== null)
+const watcherScreen = ref<WatcherScreen | null>(null)
 const { discover } = useEasterEggs()
 
 function onWatcherFound() {

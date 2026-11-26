@@ -80,14 +80,14 @@
             "reset": "Restablecer",
             "resetLabel": "Restablecer cámara",
             "zoomIn": "Acercar",
-            "zoomOut": "Alejar"
+            "zoomOut": "Alejar",
+            "focus": "Modo enfoque",
+            "focusExit": "Salir del enfoque"
         },
         "settings": {
             "open": "Vista",
             "title": "Vista 3D",
             "shape": "Forma",
-            "spiral": "Espiral",
-            "helix": "Hélice",
             "movement": "Movimiento",
             "snap": "Por título",
             "free": "Libre",
@@ -97,8 +97,64 @@
             "high": "Alta",
             "prevNext": "Botones anterior/siguiente",
             "posterTitles": "Títulos en los pósteres",
-            "reducedMotion": "Con 'Reducir movimiento' activado, la cámara salta en lugar de volar y las estrellas y nebulosas se quedan quietas. Lo configuras en Ajustes → Pantalla.",
-            "close": "Cerrar"
+            "reducedMotion": "Con 'Reducir movimiento' activado, la cámara salta en lugar de volar y las estrellas, nebulosas y la deriva se quedan quietas. Se aplica a toda la app.",
+            "close": "Cerrar",
+            "groups": {
+                "display": "Vista",
+                "camera": "Cámara",
+                "mood": "Ambiente",
+                "extras": "Extras"
+            },
+            "layouts": {
+                "phase": "Fases",
+                "galaxy": "Galaxia",
+                "spiral": "Espiral",
+                "helix": "Hélice",
+                "grid": "Cuadrícula",
+                "sphere": "Esfera",
+                "ring": "Anillo",
+                "zigzag": "Zigzag",
+                "vortex": "Vórtice",
+                "orbital": "Órbitas"
+            },
+            "cardSize": "Tamaño de las tarjetas",
+            "cardSizes": {
+                "small": "Pequeño",
+                "medium": "Normal",
+                "large": "Grande"
+            },
+            "phaseLabels": "Etiquetas de fase",
+            "cameraAutoReset": "Recolocar la cámara",
+            "cameraAutoResetMeta": "La cámara vuela al título o mundo elegido. Desactivado: se queda donde la dejes.",
+            "layoutDrift": "Deriva",
+            "layoutDriftMeta": "Los pósteres y los mundos flotan despacio alrededor de su sitio.",
+            "invertGlobeDrag": "Invertir el arrastre del globo",
+            "invertGlobeDragMeta": "Al arrastrar, la Tierra gira hacia el otro lado.",
+            "favoriteHero": "Empezar por tu héroe favorito",
+            "favoriteHeroNone": "Ninguno (empezar en Estás aquí)",
+            "favoriteHeroMeta": "La línea temporal 3D se abre en el primer título de este héroe.",
+            "theme": "Tema de la escena",
+            "themeMeta": "Solo colorea el espacio 3D; el resto de la app no cambia.",
+            "themes": {
+                "default": "Espacio profundo",
+                "sacred-timeline": "Línea Temporal Sagrada",
+                "quantum-realm": "Reino Cuántico",
+                "dark-dimension": "Dimensión Oscura",
+                "asgard": "Asgard",
+                "void": "El Vacío"
+            },
+            "particles": "Densidad de partículas",
+            "particleLevels": {
+                "low": "Pocas",
+                "medium": "Normal",
+                "high": "Muchas"
+            },
+            "reducedMotionToggle": "Reducir movimiento",
+            "easterEggs": "Extras ocultos",
+            "easterEggsMeta": "Gemas del Infinito, El Vigilante y Stan Lee",
+            "watcherStyle": "Estilo del Vigilante",
+            "watcherSprite": "Dibujo",
+            "watcher3d": "Modelo 3D"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Alguien te observaba desde el principio. Has encontrado a El Vigilante.",
             "xp": "+{xp} XP",
             "guest": "Inicia sesión para conseguir la insignia de El Vigilante y {xp} XP.",
-            "continue": "Seguir viendo"
+            "continue": "Seguir viendo",
+            "button": "Alguien está mirando"
         },
         "snap": {
             "title": "Las seis gemas",

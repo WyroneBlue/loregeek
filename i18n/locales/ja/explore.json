@@ -80,14 +80,14 @@
             "reset": "リセット",
             "resetLabel": "カメラをリセット",
             "zoomIn": "ズームイン",
-            "zoomOut": "ズームアウト"
+            "zoomOut": "ズームアウト",
+            "focus": "フォーカスモード",
+            "focusExit": "フォーカスを終了"
         },
         "settings": {
             "open": "表示",
             "title": "3D表示",
             "shape": "形",
-            "spiral": "スパイラル",
-            "helix": "らせん",
             "movement": "動き",
             "snap": "1作品ずつ",
             "free": "自由",
@@ -97,8 +97,64 @@
             "high": "高",
             "prevNext": "前へ/次へボタン",
             "posterTitles": "ポスターに作品名を表示",
-            "reducedMotion": "「モーションを減らす」がオンの場合、カメラは飛ばずにジャンプし、星や星雲は静止します。設定 → 表示で変更できます。",
-            "close": "閉じる"
+            "reducedMotion": "「モーションを減らす」がオンの場合、カメラは飛ばずにジャンプし、星や星雲、ドリフトは静止します。アプリ全体に適用されます。",
+            "close": "閉じる",
+            "groups": {
+                "display": "表示",
+                "camera": "カメラ",
+                "mood": "雰囲気",
+                "extras": "エクストラ"
+            },
+            "layouts": {
+                "phase": "フェーズ",
+                "galaxy": "銀河",
+                "spiral": "スパイラル",
+                "helix": "らせん",
+                "grid": "グリッド",
+                "sphere": "球体",
+                "ring": "リング",
+                "zigzag": "ジグザグ",
+                "vortex": "渦",
+                "orbital": "軌道"
+            },
+            "cardSize": "カードのサイズ",
+            "cardSizes": {
+                "small": "小",
+                "medium": "標準",
+                "large": "大"
+            },
+            "phaseLabels": "フェーズラベル",
+            "cameraAutoReset": "カメラを自動で戻す",
+            "cameraAutoResetMeta": "カメラが選んだ作品や世界へ移動します。オフにすると、置いた位置にとどまります。",
+            "layoutDrift": "ドリフト",
+            "layoutDriftMeta": "ポスターや世界がその場でゆっくり漂います。",
+            "invertGlobeDrag": "地球のドラッグ方向を反転",
+            "invertGlobeDragMeta": "ドラッグすると地球が逆向きに回ります。",
+            "favoriteHero": "お気に入りのヒーローから始める",
+            "favoriteHeroNone": "なし（現在地から始める）",
+            "favoriteHeroMeta": "3Dタイムラインがこのヒーローの最初の作品から開きます。",
+            "theme": "シーンテーマ",
+            "themeMeta": "3D空間の色だけが変わり、アプリのほかの部分はそのままです。",
+            "themes": {
+                "default": "ディープスペース",
+                "sacred-timeline": "神聖時間軸",
+                "quantum-realm": "量子世界",
+                "dark-dimension": "ダーク・ディメンション",
+                "asgard": "アスガルド",
+                "void": "ヴォイド"
+            },
+            "particles": "パーティクルの密度",
+            "particleLevels": {
+                "low": "少なめ",
+                "medium": "標準",
+                "high": "多め"
+            },
+            "reducedMotionToggle": "モーションを減らす",
+            "easterEggs": "隠し要素",
+            "easterEggsMeta": "インフィニティ・ストーン、ウォッチャー、スタン・リー",
+            "watcherStyle": "ウォッチャーの表示",
+            "watcherSprite": "イラスト",
+            "watcher3d": "3Dモデル"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "ずっと誰かが見ていました。ウォッチャーを見つけました。",
             "xp": "+{xp} XP",
             "guest": "ログインすると、ウォッチャーのバッジと{xp} XPを獲得できます。",
-            "continue": "視聴を続ける"
+            "continue": "視聴を続ける",
+            "button": "誰かが見ている"
         },
         "snap": {
             "title": "6つのストーンすべて",

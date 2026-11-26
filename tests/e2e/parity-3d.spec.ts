@@ -1,0 +1,241 @@
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+
+/**
+ * 3D and Watcher parity with the pre-rebuild app (docs/3d-parity.md). Scene
+ * state is checked through data attributes that the scenes report back
+ * (data-scene-layout / data-scene-bg), never through pixels. These tests need
+ * WebGL; they skip when the headless browser has none.
+ *
+ * E2E_SCREENSHOT_DIR=<dir> also writes parity-<name>-<width>.png there.
+ */
+
+const SCRATCHPAD = process.env.E2E_SCREENSHOT_DIR
+
+async function seed(page: Page, extra: Record<string, string> = {}) {
+    await page.addInitScript((extra) => {
+        if (sessionStorage.getItem('e2e-seeded')) return
+        sessionStorage.setItem('e2e-seeded', '1')
+        localStorage.clear()
+        const at = '2026-11-26T00:00:00.000Z'
+        const entries = { 'iron-man': { status: 'watched', at }, 'the-incredible-hulk': { status: 'watched', at } }
+        localStorage.setItem('loregeek:progress', JSON.stringify({ v: 1, entries, ticks: 0 }))
+        localStorage.setItem('loregeek:locale', '"nl"')
+        localStorage.setItem('loregeek:timeline-view', '"3d"')
+        for (const [key, value] of Object.entries(extra)) localStorage.setItem(key, value)
+    }, extra)
+}
+
+async function hasWebgl(page: Page): Promise<boolean> {
+    return page.evaluate(() => {
+        const canvas = document.createElement('canvas')
+        return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    })
+}
+
+async function skipWithoutWebgl(page: Page) {
+    await page.goto('/explore')
+    test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+}
+
+async function shot(page: Page, name: string, width: number) {
+    if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/parity-${name}-${width}.png` })
+}
+
+const scene = (page: Page) => page.getByTestId('timeline-3d')
+
+test.describe('3D parity (WebGL only)', () => {
+    test('settings sheet shows all four groups; layout and theme change the scene', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seed(page)
+        await skipWithoutWebgl(page)
+        const errors: string[] = []
+        page.on('pageerror', err => errors.push(err.message))
+        await page.goto('/timeline')
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'spiral')
+        await expect(scene(page)).toHaveAttribute('data-scene-bg', '#070A12')
+        await expect(scene(page)).toHaveAttribute('data-scene-cards', /\d+/)
+
+        await page.getByTestId('view3d-settings-open').click()
+        const sheet = page.getByTestId('view3d-settings-sheet')
+        for (const group of ['Weergave', 'Camera', 'Sfeer', 'Extra\'s']) {
+            await expect(sheet.getByRole('heading', { level: 3, name: group, exact: true })).toBeVisible()
+        }
+        // All nine layouts and six scene themes are offered.
+        await expect(sheet.getByTestId('view3d-shape').getByRole('radio')).toHaveCount(9)
+        await expect(sheet.getByTestId('view3d-theme').getByRole('radio')).toHaveCount(6)
+        for (const id of ['view3d-card-size', 'view3d-phase-labels', 'view3d-cameraAutoReset', 'view3d-layoutDrift', 'view3d-invertGlobeDrag', 'view3d-favorite-hero', 'view3d-particles', 'view3d-quality', 'view3d-reduced-motion', 'view3d-easter-eggs', 'view3d-watcher-style']) {
+            await expect(sheet.getByTestId(id)).toHaveCount(1)
+        }
+        await shot(page, 'settings', 390)
+
+        await sheet.getByRole('radio', { name: 'Fases' }).click()
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'phase')
+        await sheet.getByRole('radio', { name: 'Raster' }).click()
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'grid')
+
+        await sheet.getByRole('radio', { name: 'Kwantumrijk' }).click()
+        await expect(scene(page)).toHaveAttribute('data-scene-theme', 'quantum-realm')
+        // The canvas remounted with the theme's scene background; the UI tokens stay MCU.
+        await expect(scene(page)).toHaveAttribute('data-scene-bg', '#020208')
+        const uiBg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lg-bg').trim())
+        expect(uiBg.toLowerCase()).toBe('#070a12')
+
+        const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
+        expect(stored).toMatchObject({ v: 2, shape: 'grid', theme: 'quantum-realm' })
+
+        // Watcher style is only offered while the hidden extras are on.
+        await sheet.getByTestId('view3d-easter-eggs').click()
+        await expect(sheet.getByTestId('view3d-watcher-style')).toHaveCount(0)
+        await sheet.getByTestId('view3d-easter-eggs').click()
+        await expect(sheet.getByTestId('view3d-watcher-style')).toBeVisible()
+        await page.keyboard.press('Escape')
+
+        // Layouts survive a reload and still work with the phase chips and prev/next.
+        await page.reload()
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'grid')
+        await page.getByTestId('phase-chips').getByRole('button', { name: 'Fase 3' }).click()
+        await expect(page.getByTestId('selected-title')).toContainText('Fase 3')
+        await page.getByTestId('focus-next').click()
+        await expect(page.getByTestId('selected-title')).toBeVisible()
+        expect(errors).toEqual([])
+    })
+
+    test('favourite hero, focus mode and the keyboard', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, favoriteHero: 'black-panther', shape: 'phase' }) })
+        await skipWithoutWebgl(page)
+        await page.goto('/timeline')
+        // The panel heading (prev/next links below it also carry title names).
+        const heading = page.getByTestId('selected-title-desktop').getByRole('heading', { level: 2 })
+        await expect(heading).toHaveText('Black Panther')
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'phase')
+        await page.keyboard.press('ArrowDown')
+        await expect(heading).not.toHaveText('Black Panther')
+        await page.keyboard.press('ArrowUp')
+        await expect(heading).toHaveText('Black Panther')
+        // "Naar Hier ben je" still goes to the anchor.
+        await page.getByRole('button', { name: 'Naar Hier ben je' }).click()
+        await expect(heading).toHaveText('Iron Man 2')
+
+        await page.getByTestId('focus-mode-desktop').click()
+        await expect(scene(page)).toHaveAttribute('data-focus-mode', 'on')
+        await expect(page.getByTestId('selected-title-desktop')).toBeHidden()
+        await page.keyboard.press('Escape')
+        await expect(scene(page)).not.toHaveAttribute('data-focus-mode', 'on')
+        await expect(page.getByTestId('selected-title-desktop')).toBeVisible()
+    })
+
+    for (const style of ['3d', 'sprite'] as const) {
+        test(`The Watcher (${style}): forced spawn, found with the keyboard, discovery recorded`, async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 900 })
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: style }) })
+            await skipWithoutWebgl(page)
+            // He stands high in the background; which of the six spots is in view
+            // depends on the camera angle, so try the spots until one is.
+            const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
+            let found = false
+            for (let spot = 0; spot < 6 && !found; spot++) {
+                await page.goto(`/timeline?watcher=1&watcherSpot=${spot}`)
+                await expect(scene(page)).toHaveAttribute('data-watcher', style)
+                // Let each flight finish first: a zoom during a flight stops it.
+                await page.waitForTimeout(1200)
+                await page.getByRole('button', { name: 'Camera resetten' }).click()
+                await page.waitForTimeout(1800)
+                await page.getByRole('button', { name: 'Uitzoomen' }).click()
+                await page.waitForTimeout(1200)
+                found = await button.isVisible()
+            }
+            expect(found, 'The Watcher button in view at one of the six spots').toBe(true)
+            await page.waitForTimeout(1500)
+            await shot(page, `watcher-${style}`, 1280)
+
+            await button.focus()
+            await page.keyboard.press('Enter')
+            const moment = page.getByTestId('watcher-moment')
+            await expect(moment).toBeVisible()
+            await expect(moment.getByRole('heading', { name: 'Je bent gezien' })).toBeVisible()
+            await expect(moment.getByTestId('watcher-guest-note')).toBeVisible()
+            if (style === '3d') await shot(page, 'watcher-moment', 1280)
+            const extras = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}'))
+            expect(extras.found.the_watcher.count).toBe(1)
+            await moment.getByRole('button', { name: 'Verder kijken' }).click()
+            await expect(moment).toBeHidden()
+
+            // A second find counts, but the moment only shows the first time.
+            await button.click()
+            await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found.the_watcher.count).toBe(2)
+            await expect(moment).toBeHidden()
+        })
+    }
+
+    test('The Watcher stays away with the hidden extras off', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await seed(page, { 'loregeek:hidden-extras': 'false' })
+        await skipWithoutWebgl(page)
+        await page.goto('/timeline?watcher=1&watcherSpot=5')
+        await expect(scene(page)).toHaveAttribute('data-scene-cards', /\d+/)
+        await expect(scene(page)).not.toHaveAttribute('data-watcher', /.+/)
+        await expect(page.getByTestId('watcher-button')).toHaveCount(0)
+    })
+
+    test('Werelden and Aarde: their own settings, layouts and globe drag', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seed(page)
+        await skipWithoutWebgl(page)
+        await page.goto('/explore/worlds?watcher=1&watcherSpot=1')
+        const worlds = page.getByTestId('explore-worlds')
+        await expect(worlds).toHaveAttribute('data-scene-layout', 'orbital')
+        await expect(worlds).toHaveAttribute('data-watcher', 'sprite')
+        await page.getByTestId('view3d-settings-open').click()
+        const sheet = page.getByTestId('view3d-settings-sheet')
+        await expect(sheet.getByTestId('view3d-worlds-layout').getByRole('radio')).toHaveCount(9)
+        await expect(sheet.getByTestId('view3d-invertGlobeDrag')).toHaveCount(0)
+        await sheet.getByRole('radio', { name: 'Draaikolk' }).click()
+        await expect(worlds).toHaveAttribute('data-scene-layout', 'vortex')
+        await sheet.getByRole('radio', { name: 'De Leegte' }).click()
+        await expect(worlds).toHaveAttribute('data-scene-bg', '#020504')
+        await page.keyboard.press('Escape')
+        await page.waitForTimeout(2000)
+        await shot(page, 'worlds-vortex', 390)
+
+        await page.goto('/explore/earth')
+        await expect(page.getByTestId('explore-earth')).toBeVisible()
+        await page.getByTestId('view3d-settings-open').click()
+        const earthSheet = page.getByTestId('view3d-settings-sheet')
+        await expect(earthSheet.getByTestId('view3d-group-display')).toHaveCount(0)
+        await earthSheet.getByTestId('view3d-invertGlobeDrag').click()
+        const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
+        expect(stored).toMatchObject({ worldsLayout: 'vortex', theme: 'void', invertGlobeDrag: true })
+    })
+})
+
+test.describe('parity screenshots', () => {
+    test.skip(!SCRATCHPAD, 'set E2E_SCREENSHOT_DIR to write the parity screenshots')
+
+    for (const width of [390, 1280]) {
+        test(`settings and layouts at ${width}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, phaseLabels: true }) })
+            await skipWithoutWebgl(page)
+            await page.goto('/timeline')
+            await expect(scene(page)).toHaveAttribute('data-scene-cards', /\d+/)
+            const open = width === 390 ? 'view3d-settings-open' : 'view3d-settings-open-desktop'
+            await page.getByTestId(open).click()
+            await page.waitForTimeout(500)
+            if (width === 1280) await shot(page, 'settings', 1280)
+            await page.keyboard.press('Escape')
+            for (const [layout, theme] of [['phase', 'default'], ['galaxy', 'sacred-timeline'], ['grid', 'dark-dimension'], ['vortex', 'asgard']] as const) {
+                await page.evaluate(([layout, theme]) => {
+                    const stored = JSON.parse(localStorage.getItem('loregeek:3d-settings') ?? '{}')
+                    localStorage.setItem('loregeek:3d-settings', JSON.stringify({ ...stored, shape: layout, theme }))
+                }, [layout, theme])
+                await page.reload()
+                await expect(scene(page)).toHaveAttribute('data-scene-layout', layout)
+                await page.getByRole('button', { name: width === 390 ? 'Reset' : 'Camera resetten', exact: true }).click()
+                await page.waitForTimeout(2200)
+                await shot(page, `layout-${layout}`, width)
+            }
+        })
+    }
+})

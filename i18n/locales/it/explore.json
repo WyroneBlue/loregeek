@@ -80,14 +80,14 @@
             "reset": "Reimposta",
             "resetLabel": "Reimposta camera",
             "zoomIn": "Ingrandisci",
-            "zoomOut": "Rimpicciolisci"
+            "zoomOut": "Rimpicciolisci",
+            "focus": "Modalità focus",
+            "focusExit": "Esci dal focus"
         },
         "settings": {
             "open": "Vista",
             "title": "Vista 3D",
             "shape": "Forma",
-            "spiral": "Spirale",
-            "helix": "Elica",
             "movement": "Movimento",
             "snap": "Per titolo",
             "free": "Libero",
@@ -97,8 +97,64 @@
             "high": "Alta",
             "prevNext": "Pulsanti precedente/successivo",
             "posterTitles": "Titoli sui poster",
-            "reducedMotion": "Con 'Riduci movimento' attivo, la camera salta invece di volare e stelle e nebulose restano ferme. Lo imposti in Impostazioni → Aspetto.",
-            "close": "Chiudi"
+            "reducedMotion": "Con 'Riduci movimento' attivo, la camera salta invece di volare e stelle, nebulose e deriva restano ferme. Vale per tutta l'app.",
+            "close": "Chiudi",
+            "groups": {
+                "display": "Vista",
+                "camera": "Camera",
+                "mood": "Atmosfera",
+                "extras": "Extra"
+            },
+            "layouts": {
+                "phase": "Fasi",
+                "galaxy": "Galassia",
+                "spiral": "Spirale",
+                "helix": "Elica",
+                "grid": "Griglia",
+                "sphere": "Sfera",
+                "ring": "Anello",
+                "zigzag": "Zigzag",
+                "vortex": "Vortice",
+                "orbital": "Orbite"
+            },
+            "cardSize": "Dimensione delle schede",
+            "cardSizes": {
+                "small": "Piccola",
+                "medium": "Normale",
+                "large": "Grande"
+            },
+            "phaseLabels": "Etichette di fase",
+            "cameraAutoReset": "Riposiziona la camera",
+            "cameraAutoResetMeta": "La camera vola al titolo o mondo scelto. Disattivato: resta dove la lasci.",
+            "layoutDrift": "Deriva",
+            "layoutDriftMeta": "Poster e mondi fluttuano lentamente attorno al loro posto.",
+            "invertGlobeDrag": "Inverti il trascinamento del globo",
+            "invertGlobeDragMeta": "Trascinando, la Terra gira dall’altra parte.",
+            "favoriteHero": "Inizia dall'eroe preferito",
+            "favoriteHeroNone": "Nessuno (inizia da Sei qui)",
+            "favoriteHeroMeta": "La linea temporale 3D si apre sul primo titolo di questo eroe.",
+            "theme": "Tema della scena",
+            "themeMeta": "Colora solo lo spazio 3D; il resto dell'app resta uguale.",
+            "themes": {
+                "default": "Spazio profondo",
+                "sacred-timeline": "Sacra Linea Temporale",
+                "quantum-realm": "Regno Quantico",
+                "dark-dimension": "Dimensione Oscura",
+                "asgard": "Asgard",
+                "void": "Il Vuoto"
+            },
+            "particles": "Densità delle particelle",
+            "particleLevels": {
+                "low": "Poche",
+                "medium": "Normale",
+                "high": "Molte"
+            },
+            "reducedMotionToggle": "Riduci movimento",
+            "easterEggs": "Extra nascosti",
+            "easterEggsMeta": "Gemme dell'Infinito, l'Osservatore e Stan Lee",
+            "watcherStyle": "Stile dell'Osservatore",
+            "watcherSprite": "Disegno",
+            "watcher3d": "Modello 3D"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Qualcuno ti osservava da sempre. Hai trovato l'Osservatore.",
             "xp": "+{xp} XP",
             "guest": "Accedi per ottenere il badge L'Osservatore e {xp} XP.",
-            "continue": "Continua a guardare"
+            "continue": "Continua a guardare",
+            "button": "Qualcuno sta guardando"
         },
         "snap": {
             "title": "Tutte e sei le gemme",

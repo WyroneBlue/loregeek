@@ -80,14 +80,14 @@
             "reset": "重置",
             "resetLabel": "重置镜头",
             "zoomIn": "放大",
-            "zoomOut": "缩小"
+            "zoomOut": "缩小",
+            "focus": "专注模式",
+            "focusExit": "退出专注"
         },
         "settings": {
             "open": "视图",
             "title": "3D 视图",
             "shape": "形状",
-            "spiral": "螺旋",
-            "helix": "螺旋线",
             "movement": "移动方式",
             "snap": "逐部作品",
             "free": "自由",
@@ -97,8 +97,64 @@
             "high": "高",
             "prevNext": "上一部/下一部按钮",
             "posterTitles": "海报上显示作品名",
-            "reducedMotion": "开启“减弱动态效果”后，镜头会直接跳转而不是飞行，星星和星云也会静止。可在“设置 → 显示”中设置。",
-            "close": "关闭"
+            "reducedMotion": "开启“减弱动态效果”后，镜头会直接跳转而不是飞行，星星、星云和漂移也会静止。此设置适用于整个应用。",
+            "close": "关闭",
+            "groups": {
+                "display": "显示",
+                "camera": "镜头",
+                "mood": "氛围",
+                "extras": "彩蛋"
+            },
+            "layouts": {
+                "phase": "阶段",
+                "galaxy": "星系",
+                "spiral": "螺旋",
+                "helix": "双螺旋",
+                "grid": "网格",
+                "sphere": "球体",
+                "ring": "环形",
+                "zigzag": "之字形",
+                "vortex": "漩涡",
+                "orbital": "轨道"
+            },
+            "cardSize": "卡片大小",
+            "cardSizes": {
+                "small": "小",
+                "medium": "标准",
+                "large": "大"
+            },
+            "phaseLabels": "阶段标签",
+            "cameraAutoReset": "镜头自动归位",
+            "cameraAutoResetMeta": "镜头会飞向所选作品或世界。关闭后，镜头停在你放置的位置。",
+            "layoutDrift": "漂移",
+            "layoutDriftMeta": "海报和世界会在原位附近缓缓漂浮。",
+            "invertGlobeDrag": "反转地球拖动方向",
+            "invertGlobeDragMeta": "拖动时地球朝反方向转动。",
+            "favoriteHero": "从最喜欢的英雄开始",
+            "favoriteHeroNone": "无（从“你在这里”开始）",
+            "favoriteHeroMeta": "3D 时间线会从这位英雄的第一部作品打开。",
+            "theme": "场景主题",
+            "themeMeta": "只改变 3D 空间的颜色，应用其余部分保持不变。",
+            "themes": {
+                "default": "深空",
+                "sacred-timeline": "神圣时间线",
+                "quantum-realm": "量子领域",
+                "dark-dimension": "黑暗维度",
+                "asgard": "阿斯加德",
+                "void": "虚空"
+            },
+            "particles": "粒子密度",
+            "particleLevels": {
+                "low": "少",
+                "medium": "标准",
+                "high": "多"
+            },
+            "reducedMotionToggle": "减弱动态效果",
+            "easterEggs": "隐藏彩蛋",
+            "easterEggsMeta": "无限宝石、观察者和 Stan Lee",
+            "watcherStyle": "观察者样式",
+            "watcherSprite": "手绘",
+            "watcher3d": "3D 模型"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "一直有人在注视着你。你发现了观察者。",
             "xp": "+{xp} XP",
             "guest": "登录即可获得观察者徽章和 {xp} XP。",
-            "continue": "继续探索"
+            "continue": "继续探索",
+            "button": "有人在看着"
         },
         "snap": {
             "title": "集齐六颗宝石",

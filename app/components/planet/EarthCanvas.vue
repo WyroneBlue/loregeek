@@ -1,8 +1,9 @@
 <template>
-    <!-- WebGL part of Aarde; only loaded through defineAsyncComponent. -->
+    <!-- WebGL part of Aarde; only loaded through defineAsyncComponent.
+         Quality, particle density and scene theme remount the canvas. -->
     <TresCanvas
-        :key="settings.quality"
-        :clear-color="SCENE_BG"
+        :key="canvasKey"
+        :clear-color="colors.background"
         :antialias="preset.antialias"
         :dpr="[1, preset.maxPixelRatio]"
         power-preference="high-performance"
@@ -17,6 +18,8 @@
             :motion="motion"
             :preset="preset"
             :command="command"
+            :colors="colors"
+            :behaviour="behaviour"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
         />
@@ -27,7 +30,6 @@
 import EarthGlobeScene from './EarthGlobeScene.vue'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand } from '~/types/universe'
-import { SCENE_BG } from '~/utils/sceneColors'
 
 defineProps<{
     places: Location[]
@@ -42,7 +44,7 @@ defineEmits<{
     select: [code: string | null]
 }>()
 
-const { settings, preset, motion } = useView3d()
+const { preset, motion, behaviour, colors, canvasKey } = useView3d()
 </script>
 
 <style scoped>

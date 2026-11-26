@@ -18,3 +18,24 @@ export interface CameraCommand {
     kind: 'reset' | 'zoomIn' | 'zoomOut'
     at: number
 }
+
+/** Phase name drawn above the first poster of a phase (Fase-labels). */
+export interface PhaseMarker {
+    index: number
+    text: string
+}
+
+/** What the 3D timeline scene shows; mirrored as data attributes for tests. */
+export interface UniverseSceneState {
+    layout: string
+    background: string
+    cards: number
+}
+
+/** Where The Watcher is on screen (client pixels), for his HTML button. */
+export interface WatcherScreen {
+    x: number
+    y: number
+    /** Diameter of the clickable area in pixels. */
+    size: number
+}

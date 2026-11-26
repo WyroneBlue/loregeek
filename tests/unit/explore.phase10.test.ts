@@ -98,7 +98,7 @@ describe('3D settings', () => {
         store.hydrate(storage)
         store.update({ shape: 'helix', quality: 'low', posterTitles: false })
         store.setTimelineView('3d')
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', quality: 'low', posterTitles: false })
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 2, ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', quality: 'low', posterTitles: false })
         expect(storage.getItem(STORAGE_KEYS.timelineView)).toBe('"3d"')
 
         setActivePinia(createPinia())
@@ -110,8 +110,9 @@ describe('3D settings', () => {
         expect(again.timelineView).toBe('3d')
     })
 
-    it('carries the still existing legacy view options over once', () => {
-        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', prevNext: false, quality: 'low' })
+    it('carries the legacy view options over once', () => {
+        // particleDensity and layoutDrift are their own settings again (docs/3d-parity.md).
+        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', prevNext: false, particleDensity: 'low', layoutDrift: true })
         storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ scrollBehavior: 'free' }))
         migrateLegacySettings(storage)
         const store = useView3dStore()

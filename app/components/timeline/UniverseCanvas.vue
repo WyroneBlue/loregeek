@@ -1,11 +1,11 @@
 <template>
     <!-- The WebGL part of the 3D timeline. Only ever loaded through
          defineAsyncComponent (Universe.vue), so three.js stays out of the
-         entry chunk. Quality changes remount the canvas (antialias and the
-         particle counts are fixed at creation). -->
+         entry chunk. Quality, particle density and scene theme remount the
+         canvas (antialias, particle counts and colours are fixed at creation). -->
     <TresCanvas
-        :key="settings.quality"
-        :clear-color="SCENE_BG"
+        :key="canvasKey"
+        :clear-color="colors.background"
         :antialias="preset.antialias"
         :dpr="[1, preset.maxPixelRatio]"
         power-preference="high-performance"
@@ -22,20 +22,31 @@
             :motion="motion"
             :preset="preset"
             :command="command"
-            :bg-color="SCENE_BG"
+            :colors="colors"
+            :behaviour="behaviour"
+            :card-scale="CARD_SCALES[settings.cardSize]"
+            :phase-markers="phaseMarkers"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
             @update:focused-index="$emit('update:focusedIndex', $event)"
+            @state="$emit('state', $event)"
         />
-        <TheWatcher v-if="watcherPosition" :position="watcherPosition" @found="$emit('watcherFound')" />
+        <TheWatcher
+            v-if="watcherPosition"
+            :position="watcherPosition"
+            :watcher-style="settings.watcherStyle"
+            :motion="motion"
+            @found="$emit('watcherFound')"
+            @screen="$emit('watcherScreen', $event)"
+        />
     </TresCanvas>
 </template>
 
 <script setup lang="ts">
 import UniverseScene from './UniverseScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
-import type { CameraCommand, UniverseItem } from '~/types/universe'
-import { SCENE_BG } from '~/utils/sceneColors'
+import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen } from '~/types/universe'
+import { CARD_SCALES } from '~/utils/view3d'
 
 defineProps<{
     items: UniverseItem[]
@@ -43,16 +54,19 @@ defineProps<{
     hoveredSlug: string | null
     command: CameraCommand | null
     watcherPosition: [number, number, number] | null
+    phaseMarkers: PhaseMarker[]
 }>()
 
 defineEmits<{
     hover: [slug: string | null]
     select: [index: number]
     'update:focusedIndex': [index: number]
+    state: [state: UniverseSceneState]
     watcherFound: []
+    watcherScreen: [screen: WatcherScreen | null]
 }>()
 
-const { settings, preset, motion } = useView3d()
+const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
 </script>
 
 <style scoped>

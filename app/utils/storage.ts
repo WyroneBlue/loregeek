@@ -7,7 +7,7 @@
  * so stores and unit tests share the same code.
  */
 import { EXPERIENCE_MODES, SORT_ORDERS, type ExperienceMode, type SortOrder } from '#shared/catalog'
-import { fromLegacyViewOptions } from './view3d'
+import { fromLegacyViewOptions, VIEW3D_SETTINGS_VERSION } from './view3d'
 
 export interface KeyValueStorage {
     getItem(key: string): string | null
@@ -63,7 +63,7 @@ export const STORAGE_KEYS = {
     journeyShown: 'loregeek:journey-complete-shown',
     /** Last good titles overlay from the database (stores/catalog.ts); a cache, safe to delete. */
     catalogOverlay: 'loregeek:catalog-overlay',
-    /** 3D view settings: shape, movement, quality, prev/next, poster titles (utils/view3d.ts). */
+    /** 3D view settings, versioned (`v`): layouts, camera, scene theme, particles, Watcher style (utils/view3d.ts). */
     settings3d: 'loregeek:3d-settings',
     /** List or 3D on /timeline. */
     timelineView: 'loregeek:timeline-view',
@@ -95,7 +95,9 @@ export interface LegacySettingsMigration {
 /**
  * Moves the old `lorely:settings` blob into `loregeek:*` keys: language,
  * reduced motion (only an explicit "on") and easter eggs fill empty keys, the
- * 3D view options that still exist go to `loregeek:3d-settings`. The old key is removed.
+ * 3D view options (scene theme, card size, phase labels, camera follow,
+ * drift, globe drag, favourite hero, particles, Watcher style, movement,
+ * prev/next) go to `loregeek:3d-settings`. The old key is removed.
  */
 export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySettingsMigration {
     if (!storage) return {}
@@ -120,7 +122,7 @@ export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySe
         }
         const view = fromLegacyViewOptions(old)
         if (Object.keys(view).length > 0 && storage.getItem(STORAGE_KEYS.settings3d) === null) {
-            storage.setItem(STORAGE_KEYS.settings3d, JSON.stringify(view))
+            storage.setItem(STORAGE_KEYS.settings3d, JSON.stringify({ v: VIEW3D_SETTINGS_VERSION, ...view }))
         }
         return result
     }

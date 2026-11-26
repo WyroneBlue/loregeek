@@ -80,14 +80,14 @@
             "reset": "Reset",
             "resetLabel": "Reset camera",
             "zoomIn": "Zoom in",
-            "zoomOut": "Zoom out"
+            "zoomOut": "Zoom out",
+            "focus": "Focus mode",
+            "focusExit": "Exit focus"
         },
         "settings": {
             "open": "View",
             "title": "3D view",
             "shape": "Shape",
-            "spiral": "Spiral",
-            "helix": "Helix",
             "movement": "Movement",
             "snap": "Per title",
             "free": "Free",
@@ -97,8 +97,64 @@
             "high": "High",
             "prevNext": "Previous/next buttons",
             "posterTitles": "Titles on posters",
-            "reducedMotion": "With 'Reduce motion' on, the camera jumps instead of flying and stars and nebulae stand still. You set this in Settings → Display.",
-            "close": "Close"
+            "reducedMotion": "With 'Reduce motion' on, the camera jumps instead of flying and stars, nebulae and drift stand still. This applies to the whole app.",
+            "close": "Close",
+            "groups": {
+                "display": "Display",
+                "camera": "Camera",
+                "mood": "Mood",
+                "extras": "Extras"
+            },
+            "layouts": {
+                "phase": "Phases",
+                "galaxy": "Galaxy",
+                "spiral": "Spiral",
+                "helix": "Helix",
+                "grid": "Grid",
+                "sphere": "Sphere",
+                "ring": "Ring",
+                "zigzag": "Zigzag",
+                "vortex": "Vortex",
+                "orbital": "Orbits"
+            },
+            "cardSize": "Card size",
+            "cardSizes": {
+                "small": "Small",
+                "medium": "Regular",
+                "large": "Large"
+            },
+            "phaseLabels": "Phase labels",
+            "cameraAutoReset": "Auto-reset camera",
+            "cameraAutoResetMeta": "The camera flies to the chosen title or world. Off: it stays where you put it.",
+            "layoutDrift": "Drift",
+            "layoutDriftMeta": "Posters and worlds float slowly around their place.",
+            "invertGlobeDrag": "Invert globe drag",
+            "invertGlobeDragMeta": "Dragging turns the Earth the other way.",
+            "favoriteHero": "Start at favourite hero",
+            "favoriteHeroNone": "None (start at You are here)",
+            "favoriteHeroMeta": "The 3D timeline opens at this hero's first title.",
+            "theme": "Scene theme",
+            "themeMeta": "Only colours the 3D space; the rest of the app stays the same.",
+            "themes": {
+                "default": "Deep Space",
+                "sacred-timeline": "Sacred Timeline",
+                "quantum-realm": "Quantum Realm",
+                "dark-dimension": "Dark Dimension",
+                "asgard": "Asgard",
+                "void": "The Void"
+            },
+            "particles": "Particle density",
+            "particleLevels": {
+                "low": "Few",
+                "medium": "Normal",
+                "high": "Many"
+            },
+            "reducedMotionToggle": "Reduce motion",
+            "easterEggs": "Hidden extras",
+            "easterEggsMeta": "Infinity Stones, The Watcher and Stan Lee",
+            "watcherStyle": "Watcher style",
+            "watcherSprite": "Drawing",
+            "watcher3d": "3D model"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Someone was watching all along. You found The Watcher.",
             "xp": "+{xp} XP",
             "guest": "Sign in to get The Watcher badge and {xp} XP.",
-            "continue": "Keep watching"
+            "continue": "Keep watching",
+            "button": "Someone is watching"
         },
         "snap": {
             "title": "All six stones",

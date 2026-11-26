@@ -80,14 +80,14 @@
             "reset": "Sıfırla",
             "resetLabel": "Kamerayı sıfırla",
             "zoomIn": "Yakınlaştır",
-            "zoomOut": "Uzaklaştır"
+            "zoomOut": "Uzaklaştır",
+            "focus": "Odak modu",
+            "focusExit": "Odaktan çık"
         },
         "settings": {
             "open": "Görünüm",
             "title": "3D görünüm",
             "shape": "Şekil",
-            "spiral": "Spiral",
-            "helix": "Sarmal",
             "movement": "Hareket",
             "snap": "Yapım yapım",
             "free": "Serbest",
@@ -97,8 +97,64 @@
             "high": "Yüksek",
             "prevNext": "Önceki/sonraki düğmeleri",
             "posterTitles": "Posterlerde yapım adları",
-            "reducedMotion": "'Hareketi azalt' açıkken kamera uçmak yerine atlar, yıldızlar ve bulutsular sabit durur. Bunu Ayarlar → Ekran'dan ayarlarsın.",
-            "close": "Kapat"
+            "reducedMotion": "'Hareketi azalt' açıkken kamera uçmak yerine atlar; yıldızlar, bulutsular ve süzülme sabit durur. Bu tüm uygulama için geçerlidir.",
+            "close": "Kapat",
+            "groups": {
+                "display": "Görünüm",
+                "camera": "Kamera",
+                "mood": "Atmosfer",
+                "extras": "Ekstralar"
+            },
+            "layouts": {
+                "phase": "Evreler",
+                "galaxy": "Galaksi",
+                "spiral": "Spiral",
+                "helix": "Sarmal",
+                "grid": "Izgara",
+                "sphere": "Küre",
+                "ring": "Halka",
+                "zigzag": "Zikzak",
+                "vortex": "Girdap",
+                "orbital": "Yörüngeler"
+            },
+            "cardSize": "Kart boyutu",
+            "cardSizes": {
+                "small": "Küçük",
+                "medium": "Normal",
+                "large": "Büyük"
+            },
+            "phaseLabels": "Evre etiketleri",
+            "cameraAutoReset": "Kamerayı otomatik taşı",
+            "cameraAutoResetMeta": "Kamera seçilen yapıma veya dünyaya uçar. Kapalı: bıraktığın yerde kalır.",
+            "layoutDrift": "Süzülme",
+            "layoutDriftMeta": "Afişler ve dünyalar yerlerinin etrafında yavaşça süzülür.",
+            "invertGlobeDrag": "Küre sürükleme yönünü ters çevir",
+            "invertGlobeDragMeta": "Sürüklediğinde Dünya öbür yöne döner.",
+            "favoriteHero": "Favori kahramanla başla",
+            "favoriteHeroNone": "Yok (Buradasın'dan başla)",
+            "favoriteHeroMeta": "3D zaman çizelgesi bu kahramanın ilk yapımında açılır.",
+            "theme": "Sahne teması",
+            "themeMeta": "Yalnızca 3D uzayı renklendirir; uygulamanın geri kalanı aynı kalır.",
+            "themes": {
+                "default": "Derin Uzay",
+                "sacred-timeline": "Kutsal Zaman Çizgisi",
+                "quantum-realm": "Kuantum Alemi",
+                "dark-dimension": "Karanlık Boyut",
+                "asgard": "Asgard",
+                "void": "Boşluk"
+            },
+            "particles": "Parçacık yoğunluğu",
+            "particleLevels": {
+                "low": "Az",
+                "medium": "Normal",
+                "high": "Çok"
+            },
+            "reducedMotionToggle": "Hareketi azalt",
+            "easterEggs": "Gizli sürprizler",
+            "easterEggsMeta": "Sonsuzluk Taşları, Gözcü ve Stan Lee",
+            "watcherStyle": "Gözcü stili",
+            "watcherSprite": "Çizim",
+            "watcher3d": "3D model"
         }
     },
     "extras": {
@@ -161,7 +217,8 @@
             "body": "Biri baştan beri izliyordu. Gözcü'yü buldun.",
             "xp": "+{xp} XP",
             "guest": "Gözcü rozetini ve {xp} XP'yi almak için giriş yap.",
-            "continue": "İzlemeye devam et"
+            "continue": "İzlemeye devam et",
+            "button": "Biri izliyor"
         },
         "snap": {
             "title": "Altı taşın hepsi",

@@ -193,8 +193,8 @@ describe('local storage: legacy settings and clearing after delete', () => {
         expect(migrateLegacySettings(storage)).toEqual({ locale: 'ar', reducedMotion: true, hiddenExtras: false })
         expect(storage.getItem(LEGACY_SETTINGS_KEY)).toBeNull()
         expect(storage.getItem(STORAGE_KEYS.locale)).toBe('"ar"')
-        // Only the 3D options that still exist move over (layoutDrift is gone).
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ movement: 'free', quality: 'high' })
+        // The 3D options move over (versioned); language/motion/extras went to their own keys.
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 2, movement: 'free', particleDensity: 'high', theme: 'asgard', layoutDrift: true })
         expect(migrateLegacySettings(storage)).toEqual({})
     })
 

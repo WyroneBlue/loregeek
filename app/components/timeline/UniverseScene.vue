@@ -4,13 +4,14 @@
 
 <script setup lang="ts">
 /**
- * The 3D timeline (LRGUI / nPwc3): one poster per title along a spiral or a
- * helix, in the timeline's own order, with a softly lit path between them.
+ * The 3D timeline (LRGUI / nPwc3): one poster per title in one of the nine
+ * layouts, in the timeline's own order, with a softly lit path between them.
  * Loaded lazily through UniverseCanvas; never import this from a page.
  *
- * Quality caps the star, nebula and sparkle counts (the canvas remounts the
- * scene when it changes). Under reduced motion the camera jumps instead of
- * flying and stars, nebulae and posters stand still.
+ * Quality and particle density cap the star, nebula and sparkle counts and
+ * the scene theme sets the colours (the canvas remounts the scene when one of
+ * them changes). Under reduced motion the camera jumps instead of flying and
+ * stars, nebulae and posters stand still (no drift either).
  */
 import {
     Group, Mesh, PlaneGeometry, MeshBasicMaterial, BufferGeometry,
@@ -23,8 +24,11 @@ import { gsap } from 'gsap'
 import { useRenderLoop, useTres } from '@tresjs/core'
 import type { PhaseLabel } from '#shared/schemas'
 import { boundsOf, overviewDistance, stepIndex, timelinePositions } from '~/utils/timelineLayout'
-import { flightDuration, type QualityPreset, type SceneMotion, type View3dMovement, type View3dShape } from '~/utils/view3d'
-import type { CameraCommand, UniverseItem } from '~/types/universe'
+import {
+    driftOffset, flightDuration, nebulaTint,
+    type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion, type View3dMovement, type View3dShape,
+} from '~/utils/view3d'
+import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState } from '~/types/universe'
 
 const props = defineProps<{
     items: UniverseItem[]
@@ -36,13 +40,20 @@ const props = defineProps<{
     motion: SceneMotion
     preset: QualityPreset
     command: CameraCommand | null
-    bgColor: string
+    colors: SceneColors
+    behaviour: SceneBehaviour
+    /** Poster scale (Kaartgrootte). */
+    cardScale: number
+    /** Translated phase names at the first poster of each phase; empty = off. */
+    phaseMarkers: PhaseMarker[]
 }>()
 
 const emit = defineEmits<{
     hover: [slug: string | null]
     select: [index: number]
     'update:focusedIndex': [index: number]
+    /** What the scene shows right now (test hook: data attributes on the page). */
+    state: [state: UniverseSceneState]
 }>()
 
 const { showFps, sample } = useRenderStats()
@@ -264,7 +275,8 @@ const haloGeo = new PlaneGeometry(CARD_W * 3, CARD_H * 2.8)
 const nebulaGeo = new PlaneGeometry(1, 1)
 const softDiscTex = createSoftDiscTexture()
 
-// Stars (count capped by the quality preset).
+// Stars (count from the quality preset and the particle density).
+const starTint = props.colors.stars ? new Color(props.colors.stars) : null
 const starCount = props.preset.stars
 const starGeo = new BufferGeometry()
 const starPositions = new Float32Array(starCount * 3)
@@ -279,9 +291,16 @@ for (let i = 0; i < starCount; i++) {
     starPositions[i * 3 + 2] = r * Math.cos(phi)
     starSizes[i] = Math.random() * 2 + 0.4
     const temp = Math.random()
-    starColors[i * 3] = temp < 0.3 ? 0.7 : temp < 0.6 ? 1.0 : 0.9
-    starColors[i * 3 + 1] = temp < 0.3 ? 0.85 : temp < 0.6 ? 0.95 : 0.92
-    starColors[i * 3 + 2] = temp < 0.3 ? 1.0 : temp < 0.6 ? 0.85 : 0.95
+    const natural = [
+        temp < 0.3 ? 0.7 : temp < 0.6 ? 1.0 : 0.9,
+        temp < 0.3 ? 0.85 : temp < 0.6 ? 0.95 : 0.92,
+        temp < 0.3 ? 1.0 : temp < 0.6 ? 0.85 : 0.95,
+    ] as const
+    // A scene theme tints most stars; a third keeps its natural colour.
+    const mix = starTint && i % 3 !== 0 ? 0.65 : 0
+    starColors[i * 3] = natural[0] * (1 - mix) + (starTint?.r ?? 0) * mix
+    starColors[i * 3 + 1] = natural[1] * (1 - mix) + (starTint?.g ?? 0) * mix
+    starColors[i * 3 + 2] = natural[2] * (1 - mix) + (starTint?.b ?? 0) * mix
 }
 starGeo.setAttribute('position', new Float32BufferAttribute(starPositions, 3))
 starGeo.setAttribute('aSize', new Float32BufferAttribute(starSizes, 1))
@@ -341,9 +360,9 @@ const NEBULAE: Array<[number, number, number, string, number]> = [
     [-30, 10, -38, '#DC2626', 30],
     [60, 2, 5, '#6366F1', 28],
 ]
-for (const [x, y, z, color, size] of NEBULAE.slice(0, props.preset.nebulae)) {
+NEBULAE.slice(0, props.preset.nebulae).forEach(([x, y, z, own, size], index) => {
     const mat = new MeshBasicMaterial({
-        map: softDiscTex, color, transparent: true, opacity: 0.12,
+        map: softDiscTex, color: nebulaTint(props.colors, index, own), transparent: true, opacity: 0.12,
         blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
     })
     staticDisposables.push(mat)
@@ -352,7 +371,7 @@ for (const [x, y, z, color, size] of NEBULAE.slice(0, props.preset.nebulae)) {
     m.scale.set(size, size, 1)
     m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0)
     nebulaGroup.add(m)
-}
+})
 
 const pathGroup = new Group()
 scene.add(pathGroup)
@@ -364,9 +383,12 @@ const pathDisposables: { dispose: () => void }[] = []
 const pathOpacity = { value: 1 }
 const pathTime = { value: 0 }
 const pathOpacityUniform = { value: 1 }
+const pathFrom = { value: new Color(props.colors.pathFrom) }
+const pathTo = { value: new Color(props.colors.pathTo) }
 
 function computePositions(): Vector3[] {
-    return timelinePositions(props.shape, props.items.length).map(([x, y, z]) => new Vector3(x, y, z))
+    return timelinePositions(props.shape, props.items.length, props.items.map(item => item.phase))
+        .map(([x, y, z]) => new Vector3(x, y, z))
 }
 
 function clearGroup(group: Group) {
@@ -392,17 +414,17 @@ function buildPath(points: Vector3[]) {
         fragmentShader: `
             uniform float uTime;
             uniform float uOpacity;
+            uniform vec3 uFrom;
+            uniform vec3 uTo;
             varying vec2 vUv;
             void main() {
                 float energy = sin(vUv.x * 50.0 - uTime * 3.5) * 0.5 + 0.5;
                 float alpha = 0.05 + energy * 0.18;
-                vec3 c1 = vec3(0.96, 0.65, 0.14);
-                vec3 c2 = vec3(0.55, 0.36, 0.96);
-                vec3 color = mix(c1, c2, vUv.x);
+                vec3 color = mix(uFrom, uTo, vUv.x);
                 gl_FragColor = vec4(color, alpha * uOpacity);
             }
         `,
-        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform },
+        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform, uFrom: pathFrom, uTo: pathTo },
         transparent: true, blending: AdditiveBlending, depthWrite: false,
     })
     pathDisposables.push(tubeGeo, tubeMat)
@@ -442,15 +464,16 @@ function buildPath(points: Vector3[]) {
         `,
         fragmentShader: `
             uniform float uOpacity;
+            uniform vec3 uFrom;
             varying float vAlpha;
             void main() {
                 float d = length(gl_PointCoord - vec2(0.5));
                 if (d > 0.5) discard;
                 float soft = 1.0 - smoothstep(0.0, 0.5, d);
-                gl_FragColor = vec4(vec3(0.96, 0.65, 0.14), soft * vAlpha * uOpacity);
+                gl_FragColor = vec4(uFrom, soft * vAlpha * uOpacity);
             }
         `,
-        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform },
+        uniforms: { uTime: pathTime, uOpacity: pathOpacityUniform, uFrom: pathFrom },
         transparent: true, blending: AdditiveBlending, depthWrite: false,
     })
     pathDisposables.push(dotGeo, dotMat)
@@ -545,7 +568,8 @@ const signature = (items: UniverseItem[]) => items.map(item => item.slug).join('
 watch(() => props.items, (next, prev) => {
     if (signature(next) !== signature(prev ?? [])) {
         buildCards()
-        flyToCard(props.focusedIndex)
+        buildPhaseLabels()
+        if (props.behaviour.follow) flyToCard(props.focusedIndex)
         return
     }
     // Status changes only swap the affected poster texture.
@@ -576,16 +600,78 @@ watch(() => props.posterTitles, () => {
 watch(() => props.shape, () => {
     applyShape(props.motion.animateCamera)
     flyToOverview()
+    reportState()
 })
 
 buildCards()
 
+// Phase labels (Fase-labels): one small name plate above the first poster of each phase.
+const labelGroup = new Group()
+scene.add(labelGroup)
+const labelDisposables: { dispose: () => void }[] = []
+interface LabelEntry { mesh: Mesh, index: number }
+const labelEntries: LabelEntry[] = []
+
+function createLabelTexture(text: string): { tex: CanvasTexture, aspect: number } {
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    const font = '600 30px system-ui'
+    let width = 160
+    if (ctx) {
+        ctx.font = font
+        width = Math.ceil(ctx.measureText(text).width) + 36
+    }
+    canvas.width = width
+    canvas.height = 52
+    if (ctx) {
+        ctx.fillStyle = 'rgba(7,10,18,0.78)'
+        ctx.beginPath()
+        ctx.roundRect(0, 0, width, 52, 26)
+        ctx.fill()
+        ctx.font = font
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillStyle = '#ffffff'
+        ctx.fillText(text, width / 2, 27)
+    }
+    const tex = new CanvasTexture(canvas)
+    tex.colorSpace = SRGBColorSpace
+    tex.minFilter = LinearFilter
+    return { tex, aspect: width / 52 }
+}
+
+function buildPhaseLabels() {
+    clearGroup(labelGroup)
+    labelDisposables.forEach(d => d.dispose())
+    labelDisposables.length = 0
+    labelEntries.length = 0
+    for (const marker of props.phaseMarkers) {
+        if (!cardMeshes[marker.index]) continue
+        const { tex, aspect } = createLabelTexture(marker.text)
+        const height = 0.55
+        const geo = new PlaneGeometry(height * aspect, height)
+        const mat = new MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: DoubleSide })
+        labelDisposables.push(tex, geo, mat)
+        const mesh = new Mesh(geo, mat)
+        mesh.renderOrder = 3
+        labelGroup.add(mesh)
+        labelEntries.push({ mesh, index: marker.index })
+    }
+}
+buildPhaseLabels()
+watch(() => props.phaseMarkers.map(m => `${m.index}:${m.text}`).join('|'), buildPhaseLabels)
+
 const { camera, renderer } = useTres()
 function applyBg() {
-    renderer.value?.setClearColor(new Color(props.bgColor), 1)
+    renderer.value?.setClearColor(new Color(props.colors.background), 1)
 }
 applyBg()
 watch(renderer, applyBg)
+
+function reportState() {
+    emit('state', { layout: props.shape, background: props.colors.background, cards: cardMeshes.length })
+}
+onMounted(reportState)
 
 // Camera rig: cameraCenter + camState are composed in onLoop. GSAP owns them
 // while `cameraTweening`; drag/wheel targets take over again afterwards.
@@ -664,8 +750,8 @@ function flyTo(opts: FlyTarget) {
 function fitDistance() {
     const halfV = Math.tan((FOV / 2) * Math.PI / 180)
     const aspect = (camera.value as { aspect?: number } | undefined)?.aspect ?? 1
-    const forHeight = (CARD_H * 2) / 2 / halfV
-    const forWidth = (CARD_W * 3.2) / 2 / (halfV * aspect)
+    const forHeight = (CARD_H * props.cardScale * 2) / 2 / halfV
+    const forWidth = (CARD_W * props.cardScale * 3.2) / 2 / (halfV * aspect)
     return Math.min(MAX_DISTANCE, Math.max(forHeight, forWidth) + 2)
 }
 
@@ -693,7 +779,10 @@ function flyToOverview() {
     flyTo({ center: new Vector3(...center), distance: overviewDistance(radius, FOV), angleY: 0.28, duration: 1.3 })
 }
 
-watch(() => props.focusedIndex, index => flyToCard(index))
+// Camera follows the focused title unless "Automatisch terugzetten" is off.
+watch(() => props.focusedIndex, (index) => {
+    if (props.behaviour.follow) flyToCard(index)
+})
 
 watch(() => props.command, (command) => {
     if (!command) return
@@ -726,6 +815,7 @@ onUnmounted(() => {
     cardMeshes.forEach(entry => gsap.killTweensOf(entry.basePos))
     cardDisposables.forEach(d => d.dispose())
     pathDisposables.forEach(d => d.dispose())
+    labelDisposables.forEach(d => d.dispose())
     staticDisposables.forEach(d => d.dispose())
     posterTexCache.forEach(tex => tex.dispose())
     posterTexCache.clear()
@@ -743,6 +833,7 @@ const _billboardDir = new Vector3()
 const _toCard = new Vector3()
 const _toFocused = new Vector3()
 const _scaleTarget = new Vector3()
+const ZERO_DRIFT: [number, number, number] = [0, 0, 0]
 
 function pick(): number | null {
     if (!camera.value) return null
@@ -855,6 +946,7 @@ onLoop(({ delta }) => {
     }
 
     const focusedEntry = cardMeshes[props.focusedIndex]
+    const drift = animate && props.behaviour.drift
 
     for (const entry of cardMeshes) {
         const { card, halo, slug, basePos, index } = entry
@@ -865,8 +957,9 @@ onLoop(({ delta }) => {
         const haloMat = halo.material as MeshBasicMaterial
 
         const bob = animate ? Math.sin(elapsed * (0.4 + (index % 5) * 0.08) + basePos.x * 0.3 + index * 1.1) * (0.08 + (index % 3) * 0.03) : 0
-        card.position.set(basePos.x, basePos.y + bob, basePos.z)
-        halo.position.set(basePos.x, basePos.y + bob, basePos.z - 0.15)
+        const [dx, dy, dz] = drift ? driftOffset(index, elapsed) : ZERO_DRIFT
+        card.position.set(basePos.x + dx, basePos.y + bob + dy, basePos.z + dz)
+        halo.position.set(basePos.x + dx, basePos.y + bob + dy, basePos.z - 0.15 + dz)
 
         if (camera.value) {
             _billboardDir.subVectors(camera.value.position, card.position)
@@ -893,7 +986,7 @@ onLoop(({ delta }) => {
             }
         }
 
-        const targetScale = focused ? 1.2 : hover ? 1.08 : 1
+        const targetScale = (focused ? 1.2 : hover ? 1.08 : 1) * props.cardScale
         card.scale.lerp(_scaleTarget.set(targetScale, targetScale, 1), damp(focused ? 0.18 : 0.12, delta))
         halo.scale.copy(card.scale)
 
@@ -904,6 +997,13 @@ onLoop(({ delta }) => {
         const pulse = focused && animate ? Math.sin(elapsed * 2) * 0.06 : 0
         const baseHalo = focused ? 0.5 + pulse : hover ? 0.32 : item?.status === 'watched' ? 0.22 : 0.09
         haloMat.opacity += (baseHalo * (1 - occlude) - haloMat.opacity) * damp(0.14, delta)
+    }
+
+    for (const label of labelEntries) {
+        const card = cardMeshes[label.index]?.card
+        if (!card) continue
+        label.mesh.position.set(card.position.x, card.position.y + (CARD_H * card.scale.y) / 2 + 0.55, card.position.z)
+        if (camera.value) label.mesh.quaternion.copy(camera.value.quaternion)
     }
 
     if (animate) {

@@ -20,7 +20,7 @@ import { useRenderLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand } from '~/types/universe'
-import { flightDuration, type QualityPreset, type SceneMotion } from '~/utils/view3d'
+import { flightDuration, type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion } from '~/utils/view3d'
 import {
     latLngToVector3, createEarthTexture, loadEarthTextures,
     createPinGlowTexture, createPinLabelTexture,
@@ -36,6 +36,8 @@ const props = defineProps<{
     motion: SceneMotion
     preset: QualityPreset
     command: CameraCommand | null
+    colors: SceneColors
+    behaviour: SceneBehaviour
 }>()
 
 const emit = defineEmits<{
@@ -211,7 +213,8 @@ function buildScene() {
     }
     starGeo.setAttribute('position', new Float32BufferAttribute(starPos, 3))
     const starMat = new ShaderMaterial({
-        uniforms: { uTime: { value: 0 } },
+        // White stars, or tinted towards the scene theme's particle colour.
+        uniforms: { uTime: { value: 0 }, uTint: { value: new Color('#ffffff').lerp(new Color(props.colors.stars ?? '#ffffff'), 0.6) } },
         vertexShader: `
             varying float vBrightness;
             uniform float uTime;
@@ -225,11 +228,12 @@ function buildScene() {
         fragmentShader: `
             varying float vBrightness;
             uniform float uTime;
+            uniform vec3 uTint;
             void main() {
                 float d = length(gl_PointCoord - 0.5) * 2.0;
                 if (d > 1.0) discard;
                 float alpha = (1.0 - d * d) * vBrightness * (0.8 + sin(uTime * 2.0 + vBrightness * 20.0) * 0.2);
-                gl_FragColor = vec4(1.0, 1.0, 1.0, alpha * 0.5);
+                gl_FragColor = vec4(uTint, alpha * 0.5);
             }
         `,
         transparent: true,
@@ -506,7 +510,8 @@ onLoop(({ delta }) => {
 
     const isTouch = gesture.pointerType.value === 'touch'
     const sens = 0.005 * (isTouch ? 1.5 : 1)
-    const dir = -1
+    // "Globe-sleeprichting omkeren" flips the horizontal drag.
+    const dir = props.behaviour.globeDragDirection
 
     // Process gesture input
     if (gesture.isDragging.value) {
