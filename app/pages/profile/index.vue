@@ -178,7 +178,7 @@ const { t } = useI18n()
 const user = useSupabaseUser()
 const { getLevelFromXP, getLevelName, getTotalXP } = useXP()
 const { signOut } = useAuth()
-const { spoilerMode: guardSpoilerMode, toggleSpoilerMode: guardToggleSpoiler } = useSpoilerGuard()
+const { spoilerMode: guardSpoilerMode, toggleSpoilerMode: guardToggleSpoiler } = useSpoilerFilter()
 const { artifacts: allArtifacts, isUnlocked, checkUnlocks, getProgress, unlockedCount: artifactUnlockedCount, totalCount: artifactTotalCount } = useArtifacts()
 
 const allTitles = mcuTitlesJson as any[]
@@ -395,7 +395,7 @@ onMounted(async () => {
     } catch { /* no badges */ }
 
     try {
-        const { loadSpoilerPreference } = useSpoilerGuard()
+        const { loadSpoilerPreference } = useSpoilerFilter()
         await loadSpoilerPreference()
     } catch { /* spoiler pref unavailable */ }
 })

@@ -1,0 +1,120 @@
+/**
+ * Viewing settings that work without an account: experience mode (one stored
+ * mode, `loregeek:mode`), order, the spoiler filter and the guest info bar.
+ * When signed in, mode and spoiler filter are mirrored to the profile through
+ * an attached remote (see plugins/progress-sync.client.ts).
+ */
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+import type { ExperienceMode, SortOrder } from '#shared/catalog'
+import {
+    getStorage,
+    isExperienceMode,
+    isSortOrder,
+    migrateLegacyStorage,
+    readJson,
+    STORAGE_KEYS,
+    writeJson,
+    type KeyValueStorage,
+} from '~/utils/storage'
+
+export const DEFAULT_MODE: ExperienceMode = 'in_depth'
+export const DEFAULT_ORDER: SortOrder = 'release'
+
+/** The guest info bar comes back after this many ticks once dismissed. */
+export const GUEST_BAR_RETURN_TICKS = 5
+
+export interface SettingsRemote {
+    saveMode(mode: ExperienceMode): Promise<void>
+    saveSpoilerFilter(on: boolean): Promise<void>
+}
+
+interface GuestBarState {
+    /** Tick count at the moment the bar was dismissed; null = never dismissed. */
+    dismissedAtTick: number | null
+}
+
+export const useSettingsStore = defineStore('settings', () => {
+    const mode = ref<ExperienceMode>(DEFAULT_MODE)
+    const order = ref<SortOrder>(DEFAULT_ORDER)
+    const spoilerFilter = ref(true)
+    const guestBarDismissedAtTick = ref<number | null>(null)
+    const hydrated = ref(false)
+
+    let storage: KeyValueStorage | null = null
+    let remote: SettingsRemote | null = null
+
+    function hydrate(target: KeyValueStorage | null = getStorage()): void {
+        storage = target
+        migrateLegacyStorage(storage)
+        const storedMode = readJson<unknown>(storage, STORAGE_KEYS.mode, null)
+        const storedOrder = readJson<unknown>(storage, STORAGE_KEYS.order, null)
+        mode.value = isExperienceMode(storedMode) ? storedMode : DEFAULT_MODE
+        order.value = isSortOrder(storedOrder) ? storedOrder : DEFAULT_ORDER
+        spoilerFilter.value = readJson<unknown>(storage, STORAGE_KEYS.spoilerFilter, true) !== false
+        guestBarDismissedAtTick.value = readJson<GuestBarState>(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: null }).dismissedAtTick
+        hydrated.value = true
+    }
+
+    function attachRemote(next: SettingsRemote | null): void {
+        remote = next
+    }
+
+    function setMode(next: ExperienceMode): void {
+        if (next === mode.value) return
+        mode.value = next
+        writeJson(storage, STORAGE_KEYS.mode, next)
+        remote?.saveMode(next).catch(() => {})
+    }
+
+    function setOrder(next: SortOrder): void {
+        order.value = next
+        writeJson(storage, STORAGE_KEYS.order, next)
+    }
+
+    function setSpoilerFilter(on: boolean): void {
+        if (on === spoilerFilter.value) return
+        spoilerFilter.value = on
+        writeJson(storage, STORAGE_KEYS.spoilerFilter, on)
+        remote?.saveSpoilerFilter(on).catch(() => {})
+    }
+
+    /** Account values win on sign-in (the profile is the stored mode for that account). */
+    function applyAccount(values: { mode?: ExperienceMode, spoilerFilter?: boolean }): void {
+        if (values.mode && values.mode !== mode.value) {
+            mode.value = values.mode
+            writeJson(storage, STORAGE_KEYS.mode, values.mode)
+        }
+        if (values.spoilerFilter !== undefined && values.spoilerFilter !== spoilerFilter.value) {
+            spoilerFilter.value = values.spoilerFilter
+            writeJson(storage, STORAGE_KEYS.spoilerFilter, values.spoilerFilter)
+        }
+    }
+
+    function dismissGuestBar(tickCount: number): void {
+        guestBarDismissedAtTick.value = tickCount
+        writeJson(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: tickCount } satisfies GuestBarState)
+    }
+
+    /** Shown until dismissed, and again once the guest has ticked 5 more titles. */
+    function isGuestBarVisible(tickCount: number): boolean {
+        const dismissedAt = guestBarDismissedAtTick.value
+        return dismissedAt === null || tickCount - dismissedAt >= GUEST_BAR_RETURN_TICKS
+    }
+
+    return {
+        mode,
+        order,
+        spoilerFilter,
+        guestBarDismissedAtTick,
+        hydrated,
+        hydrate,
+        attachRemote,
+        setMode,
+        setOrder,
+        setSpoilerFilter,
+        applyAccount,
+        dismissGuestBar,
+        isGuestBarVisible,
+    }
+})

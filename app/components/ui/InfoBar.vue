@@ -4,7 +4,7 @@
         <p class="min-w-0 flex-1 py-2 text-sm text-fg">
             <slot />
         </p>
-        <UiButton v-if="actionLabel" variant="ghost" size="sm" class="px-2.5 text-accent" :to="actionTo" @click="$emit('action')">
+        <UiButton v-if="actionLabel" variant="ghost" size="sm" class="px-2.5 text-accent!" :to="actionTo" @click="$emit('action')">
             {{ actionLabel }}
         </UiButton>
         <UiIconButton v-if="dismissible" :label="$t('common.dismiss')" :icon="X" size="sm" @click="$emit('dismiss')" />

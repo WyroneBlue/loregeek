@@ -15,7 +15,7 @@
     "cap:android": "cap run android",
     "cap:sync": "cap sync",
     "typecheck": "nuxt typecheck",
-    "lint": "eslint app/components/ui app/components/layout app/layouts app/pages/dev app/pages/quiz app/theme app/utils app/data app/error.vue shared tests scripts/check-style-rules.ts scripts/seed.ts scripts/check-rls.ts scripts/lib server/utils/validate.ts server/utils/adminCrud.ts server/admin server/api/admin server/data app/composables/useApi.ts playwright.config.ts && tsx scripts/check-style-rules.ts",
+    "lint": "eslint app/components/ui app/components/layout app/layouts app/pages/dev app/pages/quiz app/pages/timeline.vue app/components/timeline/TitleRow.vue app/components/timeline/FilterFields.vue app/components/timeline/FilterSheet.vue app/components/timeline/FilterRail.vue app/components/timeline/PhaseJumpList.vue app/components/timeline/HereMarker.vue app/components/timeline/PhaseHeader.vue app/components/timeline/TimelineProgress.vue app/stores app/middleware app/plugins/progress-sync.client.ts app/composables/useTimeline.ts app/composables/useSpoilerFilter.ts app/composables/useOnlineStatus.ts app/theme app/utils app/data app/error.vue shared tests scripts/check-style-rules.ts scripts/seed.ts scripts/check-rls.ts scripts/lib server/utils/validate.ts server/utils/adminCrud.ts server/admin server/api/admin server/data app/composables/useApi.ts playwright.config.ts && tsx scripts/check-style-rules.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint:all": "eslint .",

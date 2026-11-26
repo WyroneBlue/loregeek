@@ -81,7 +81,7 @@ defineEmits<{
 const { t } = useI18n()
 const { isLoggedIn } = useAuth()
 const { unreadCount } = useNotifications()
-const { spoilerMode, toggleSpoilerMode } = useSpoilerGuard()
+const { spoilerMode, toggleSpoilerMode } = useSpoilerFilter()
 
 const navLinks = computed(() => [
     { to: '/timeline', label: t('nav.timeline') },

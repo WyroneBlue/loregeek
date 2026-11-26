@@ -1,65 +1,117 @@
 {
     "timeline": {
-        "noTitles": "Geen titels voor deze modus.",
-        "journeyComplete": "REIS VOLTOOID",
-        "journeyCompleteDesc": "Je hebt alles gezien. Respect.",
+        "title": "Tijdlijn",
+        "loading": "Tijdlijn laden",
+        "progress": {
+            "watchedOf": "van {total} gezien",
+            "count": "{watched} van {total} gezien",
+            "remaining": "nog ± {h} uur te gaan",
+            "remainingShort": "nog ± {h} uur",
+            "loading": "Laden…",
+            "label": "Voortgang"
+        },
+        "order": {
+            "label": "Volgorde",
+            "release": "Release",
+            "story": "Chronologisch",
+            "storyCaption": "In de volgorde van het verhaal. Het jaartal is wanneer het zich afspeelt."
+        },
+        "mode": {
+            "label": "Wat wil je zien?",
+            "simple": "Kernfilms",
+            "in_depth": "Hoofdverhaal",
+            "extreme": "Alles",
+            "hint": "Kernfilms: {simple} titels. Hoofdverhaal: {inDepth}, met de series die ertoe doen. Alles: {extreme}, ook S.H.I.E.L.D. en de Netflix-series."
+        },
+        "filter": {
+            "open": "Filter",
+            "openCount": "Filter · {n}",
+            "title": "Filter",
+            "clear": "Wis filters",
+            "convention": "Kies je niets, dan zie je alles.",
+            "type": "Soort",
+            "status": "Status",
+            "saga": "Saga",
+            "apply": "Toon {n} titel | Toon {n} titels",
+            "applyNone": "Geen titels",
+            "active": "Actieve filters",
+            "remove": "Filter {label} weghalen",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "Films",
+            "series": "Series",
+            "special": "Specials"
+        },
+        "type": {
+            "movie": "Film",
+            "series": "Serie",
+            "special": "Special"
+        },
+        "statusFilter": {
+            "unwatched": "Nog niet gezien",
+            "watched": "Gezien",
+            "queued": "Wachtrij"
+        },
+        "saga": {
+            "infinity": "Infinity Saga",
+            "multiverse": "Multiverse Saga",
+            "netflix": "Netflix Saga",
+            "abc": "ABC Saga"
+        },
+        "phase": {
+            "pre1": "Voor Fase 1",
+            "p1": "Fase 1",
+            "p2": "Fase 2",
+            "p3": "Fase 3",
+            "pre4": "Voor Fase 4",
+            "p4": "Fase 4",
+            "p5": "Fase 5",
+            "p6": "Fase 6",
+            "p1to5": "Fase 1–5",
+            "none": "Overig"
+        },
+        "phaseCount": "{watched} van {total}",
+        "jump": {
+            "label": "Spring naar",
+            "count": "{watched}/{total}",
+            "countLabel": "{watched} van {total} gezien"
+        },
+        "here": {
+            "label": "Hier ben je",
+            "labelStory": "Hier ben je · eerste die je nog niet zag"
+        },
+        "row": {
+            "queued": "In wachtrij",
+            "skipped": "Overgeslagen · telt niet mee",
+            "released": "uit {year}"
+        },
+        "empty": {
+            "title": "Geen titels met deze filters",
+            "body": "Er past geen titel bij al je filters. Haal een filter weg om meer te zien.",
+            "mode": "Geen titels in deze modus."
+        },
+        "guest": {
+            "body": "Je voortgang staat alleen op dit apparaat.",
+            "login": "Inloggen"
+        },
+        "offline": "Je bent offline. Je vinkjes worden bewaard en later bijgewerkt.",
+        "toast": {
+            "watched": "{title} staat op gezien",
+            "unwatched": "{title} staat niet meer op gezien"
+        },
         "loadingUniverse": "Universum laden",
         "loadingSolarSystem": "Zonnestelsel laden",
         "resetCamera": "Camera resetten",
         "focusMode": "Focusmodus",
         "exitFocusMode": "Focusmodus verlaten",
         "previous": "Vorige",
-        "nextTitle": "Volgende",
-        "activeUniverse": "{name} bekijken",
-        "clearUniverse": "Terug naar MCU",
-        "backToMultiverse": "Terug naar Multiverse"
-    },
-    "filters": {
-        "title": "Filters",
-        "clearAll": "Alles wissen",
-        "franchise": "Franchise",
-        "team": "Team",
-        "character": "Personage",
-        "year": "Jaar",
-        "type": "Type",
-        "status": "Status",
-        "canonLevel": "Canonniveau",
-        "saga": "Saga",
-        "release": "Release",
-        "titlesShown": "{filtered} van {total} titels getoond",
-        "searchPlaceholder": "Zoek {label}...",
-        "movie": "Film",
-        "series": "Serie",
-        "watched": "Gezien",
-        "watching": "Aan het kijken",
-        "queued": "In wachtrij",
-        "skipped": "Overgeslagen",
-        "notStarted": "Niet begonnen",
-        "core": "Kern",
-        "extended": "Uitgebreid",
-        "adjacent": "Aangrenzend",
-        "standalone": "Losstaand",
-        "released": "Uitgebracht",
-        "upcoming": "Aankomend",
-        "announced": "Aangekondigd"
+        "nextTitle": "Volgende"
     },
     "modes": {
         "simple": "Simpel",
         "inDepth": "Uitgebreid",
-        "extreme": "Extreem",
-        "phase": "Phase",
-        "releaseOrder": "Release",
-        "story": "Verhaal",
-        "list": "Lijst",
-        "universe": "Galaxy",
-        "planets": "Universum"
-    },
-    "controls": {
-        "title": "Weergaveopties",
-        "mode": "Detailniveau",
-        "sort": "Sorteren op",
-        "view": "Weergave",
-        "open": "Weergaveopties"
+        "extreme": "Extreem"
     },
     "viewSettings": {
         "title": "Weergave-instellingen",
@@ -72,18 +124,5 @@
         "particles": "Deeltjes",
         "layoutDrift": "Zwevende indeling",
         "invertGlobeDrag": "Wereldbol slepen: orbit-stijl"
-    },
-    "multiverse": {
-        "title": "Het Multiverse",
-        "subtitle": "Verken vertakkende tijdlijnen door universa",
-        "sacredTimeline": "Heilige Tijdlijn",
-        "nexusEvent": "Nexus Event",
-        "pruned": "Gesnoeid",
-        "enterUniverse": "Betreed Universe",
-        "watchedCount": "{watched}/{total} gezien",
-        "designation": "Earth-{designation}",
-        "selectHint": "Selecteer een branch om te verkennen",
-        "loading": "Multiverse in kaart brengen...",
-        "branchesFrom": "Vertakt van de Heilige Tijdlijn"
     }
 }

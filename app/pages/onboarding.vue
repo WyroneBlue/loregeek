@@ -332,7 +332,8 @@ async function completeOnboarding() {
         }
     }
 
-    localStorage.setItem('ck:mode', selectedMode.value)
+    // One stored mode (loregeek:mode, mirrored to the profile when signed in).
+    useSettingsStore().setMode(selectedMode.value)
     navigateTo('/timeline')
 }
 </script>

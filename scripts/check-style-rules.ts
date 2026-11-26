@@ -27,7 +27,18 @@ export const SCOPED_DIRS = [
     'app/theme',
 ]
 
-export const SCOPED_FILES = ['app/error.vue']
+export const SCOPED_FILES = [
+    'app/error.vue',
+    'app/pages/timeline.vue',
+    'app/components/timeline/TitleRow.vue',
+    'app/components/timeline/FilterFields.vue',
+    'app/components/timeline/FilterSheet.vue',
+    'app/components/timeline/FilterRail.vue',
+    'app/components/timeline/PhaseJumpList.vue',
+    'app/components/timeline/HereMarker.vue',
+    'app/components/timeline/PhaseHeader.vue',
+    'app/components/timeline/TimelineProgress.vue',
+]
 
 /** Pre-rebuild files in the scoped dirs, removed or rewritten in later phases. */
 export const LEGACY_FILES = new Set([
@@ -38,11 +49,9 @@ export const LEGACY_FILES = new Set([
     'app/components/ui/PhaseTag.vue', // phase 2
     'app/components/ui/RetconTag.vue', // phase 3
     'app/components/ui/SettingsPanel.vue', // phase 5
-    'app/components/ui/SpoilerGuard.vue', // phase 2 (replaced by SpoilerCover)
     'app/components/ui/StatusBadge.vue', // phase 2
     'app/components/layout/AppHeader.vue', // phase 15 (replaced by Tablet/DesktopNav)
     'app/components/layout/MobileNav.vue', // phase 15 (replaced by BottomNav)
-    'app/components/layout/SpoilerToggle.vue', // phase 2
     'app/layouts/admin.vue', // phase 14
 ])
 

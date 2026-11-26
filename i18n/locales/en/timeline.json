@@ -1,65 +1,117 @@
 {
     "timeline": {
-        "noTitles": "No titles for this mode.",
-        "journeyComplete": "JOURNEY COMPLETE",
-        "journeyCompleteDesc": "You've seen everything. Respect.",
+        "title": "Timeline",
+        "loading": "Loading timeline",
+        "progress": {
+            "watchedOf": "of {total} watched",
+            "count": "{watched} of {total} watched",
+            "remaining": "± {h} hours to go",
+            "remainingShort": "± {h} hours left",
+            "loading": "Loading…",
+            "label": "Progress"
+        },
+        "order": {
+            "label": "Order",
+            "release": "Release",
+            "story": "Chronological",
+            "storyCaption": "In story order. The year is when it takes place."
+        },
+        "mode": {
+            "label": "What do you want to see?",
+            "simple": "Core films",
+            "in_depth": "Main story",
+            "extreme": "Everything",
+            "hint": "Core films: {simple} titles. Main story: {inDepth}, with the series that matter. Everything: {extreme}, including S.H.I.E.L.D. and the Netflix series."
+        },
+        "filter": {
+            "open": "Filter",
+            "openCount": "Filter · {n}",
+            "title": "Filter",
+            "clear": "Clear filters",
+            "convention": "Pick nothing and you see everything.",
+            "type": "Type",
+            "status": "Status",
+            "saga": "Saga",
+            "apply": "Show {n} title | Show {n} titles",
+            "applyNone": "No titles",
+            "active": "Active filters",
+            "remove": "Remove filter {label}",
+            "withCount": "{label} · {n}"
+        },
+        "types": {
+            "movie": "Films",
+            "series": "Series",
+            "special": "Specials"
+        },
+        "type": {
+            "movie": "Film",
+            "series": "Series",
+            "special": "Special"
+        },
+        "statusFilter": {
+            "unwatched": "Not watched yet",
+            "watched": "Watched",
+            "queued": "Queue"
+        },
+        "saga": {
+            "infinity": "Infinity Saga",
+            "multiverse": "Multiverse Saga",
+            "netflix": "Netflix Saga",
+            "abc": "ABC Saga"
+        },
+        "phase": {
+            "pre1": "Before Phase 1",
+            "p1": "Phase 1",
+            "p2": "Phase 2",
+            "p3": "Phase 3",
+            "pre4": "Before Phase 4",
+            "p4": "Phase 4",
+            "p5": "Phase 5",
+            "p6": "Phase 6",
+            "p1to5": "Phase 1–5",
+            "none": "Other"
+        },
+        "phaseCount": "{watched} of {total}",
+        "jump": {
+            "label": "Jump to",
+            "count": "{watched}/{total}",
+            "countLabel": "{watched} of {total} watched"
+        },
+        "here": {
+            "label": "You are here",
+            "labelStory": "You are here · first one you haven't seen"
+        },
+        "row": {
+            "queued": "In your queue",
+            "skipped": "Skipped · doesn't count",
+            "released": "out {year}"
+        },
+        "empty": {
+            "title": "No titles with these filters",
+            "body": "No title matches all your filters. Remove a filter to see more.",
+            "mode": "No titles in this mode."
+        },
+        "guest": {
+            "body": "Your progress is only saved on this device.",
+            "login": "Log in"
+        },
+        "offline": "You're offline. Your ticks are saved and synced later.",
+        "toast": {
+            "watched": "{title} marked as watched",
+            "unwatched": "{title} no longer marked as watched"
+        },
         "loadingUniverse": "Loading Universe",
         "loadingSolarSystem": "Loading Solar System",
         "resetCamera": "Reset camera",
         "focusMode": "Focus mode",
         "exitFocusMode": "Exit focus mode",
         "previous": "Previous",
-        "nextTitle": "Next",
-        "activeUniverse": "Viewing {name}",
-        "clearUniverse": "Back to MCU",
-        "backToMultiverse": "Back to Multiverse"
-    },
-    "filters": {
-        "title": "Filters",
-        "clearAll": "Clear all",
-        "franchise": "Franchise",
-        "team": "Team",
-        "character": "Character",
-        "year": "Year",
-        "type": "Type",
-        "status": "Status",
-        "canonLevel": "Canon Level",
-        "saga": "Saga",
-        "release": "Release",
-        "titlesShown": "{filtered} of {total} titles shown",
-        "searchPlaceholder": "Search {label}...",
-        "movie": "Film",
-        "series": "Series",
-        "watched": "Watched",
-        "watching": "Watching",
-        "queued": "Queued",
-        "skipped": "Skipped",
-        "notStarted": "Not started",
-        "core": "Core",
-        "extended": "Extended",
-        "adjacent": "Adjacent",
-        "standalone": "Standalone",
-        "released": "Released",
-        "upcoming": "Upcoming",
-        "announced": "Announced"
+        "nextTitle": "Next"
     },
     "modes": {
         "simple": "Simple",
         "inDepth": "In Depth",
-        "extreme": "Extreme",
-        "phase": "Phase",
-        "releaseOrder": "Release",
-        "story": "Story",
-        "list": "List",
-        "universe": "Galaxy",
-        "planets": "Universe"
-    },
-    "controls": {
-        "title": "View options",
-        "mode": "Detail level",
-        "sort": "Sort by",
-        "view": "View",
-        "open": "View options"
+        "extreme": "Extreme"
     },
     "viewSettings": {
         "title": "View settings",
@@ -72,18 +124,5 @@
         "particles": "Particles",
         "layoutDrift": "Layout drift",
         "invertGlobeDrag": "Globe drag: orbit style"
-    },
-    "multiverse": {
-        "title": "The Multiverse",
-        "subtitle": "Explore branching timelines across universes",
-        "sacredTimeline": "Sacred Timeline",
-        "nexusEvent": "Nexus Event",
-        "pruned": "Pruned",
-        "enterUniverse": "Enter Universe",
-        "watchedCount": "{watched}/{total} watched",
-        "designation": "Earth-{designation}",
-        "selectHint": "Select a branch to explore",
-        "loading": "Mapping the multiverse...",
-        "branchesFrom": "Branches from the Sacred Timeline"
     }
 }

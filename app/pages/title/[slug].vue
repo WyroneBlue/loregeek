@@ -91,21 +91,19 @@
                     </div>
                 </div>
 
-                <!-- Synopsis (spoiler guarded) -->
+                <!-- Synopsis: covered by the spoiler filter (not in the DOM) until watched or revealed. -->
                 <div ref="synopsisEl" class="glass-card p-6">
                     <h3 class="font-display text-xl tracking-wider text-white mb-3">{{ $t('titlePage.synopsis') }}</h3>
-                    <div :class="[!canRevealSynopsis && 'spoiler-blur']">
-                        <p class="text-white/50 leading-relaxed">
+                    <UiSpoilerCover
+                        :covered="Boolean(title.overview) && isCovered(title.slug)"
+                        :reveal-label="$t('components.spoiler.reveal')"
+                        data-testid="synopsis-cover"
+                        @reveal="reveal(title.slug)"
+                    >
+                        <p class="text-white/50 leading-relaxed" data-testid="synopsis">
                             {{ title.overview || $t('titlePage.noSynopsis') }}
                         </p>
-                    </div>
-                    <button
-                        v-if="!canRevealSynopsis && title.overview"
-                        class="mt-3 text-xs text-white/30 hover:text-white/50 transition-colors"
-                        @click="handleMarkWatched"
-                    >
-                        {{ $t('titlePage.markWatchedToReveal') }}
-                    </button>
+                    </UiSpoilerCover>
                 </div>
 
                 <!-- Cast -->
@@ -184,15 +182,19 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { getTitleBySlug, getRetconsForTitle, getRelatedTitles } = useTitles()
-const { setStatus, getProgressForUser } = useProgress()
-const { awardWatchXP } = useXP()
-const { checkAndAwardBadges } = useBadges()
-const { isRevealed } = useSpoilerGuard()
+const { getProgressForUser } = useProgress()
+const progressStore = useProgressStore()
+const { isCovered, reveal } = useSpoilerFilter()
 const user = useSupabaseUser()
 
 const loading = ref(true)
 const title = ref<Title | null>(null)
-const currentStatus = ref<'queued' | 'watching' | 'watched' | 'skipped' | null>(null)
+// Local-first status (guest and account) from the progress store, keyed by slug.
+const currentStatus = computed(() => {
+    if (!title.value) return null
+    const status = progressStore.statusOf(title.value.slug)
+    return status === 'open' ? null : status
+})
 const retcons = ref<{ causedBy: any[]; causes: any[] }>({ causedBy: [], causes: [] })
 const relatedTitles = ref<any[]>([])
 const showXpToast = ref(false)
@@ -211,12 +213,6 @@ const formattedRuntime = computed(() => formatRuntime(title.value?.runtime_minut
 const phaseNumber = computed(() => {
     const match = title.value?.phase?.match(/\d+/)
     return match ? match[0] : null
-})
-
-const canRevealSynopsis = computed(() => {
-    if (!title.value) return false
-    const watchedSet = new Set(currentStatus.value === 'watched' ? [title.value.id] : [])
-    return isRevealed(title.value.id, watchedSet)
 })
 
 const statusLabel = computed(() => {
@@ -251,9 +247,6 @@ async function loadTitle() {
         if (user.value && title.value) {
             try {
                 const progress = await getProgressForUser()
-                const match = progress.find(p => p.title_id === title.value!.id)
-                currentStatus.value = (match?.status as any) ?? null
-
                 skippedIds.value = new Set(
                     progress.filter(p => p.status === 'skipped').map(p => p.title_id)
                 )
@@ -292,29 +285,14 @@ onMounted(async () => {
 
 watch(slug, () => loadTitle())
 
-async function handleMarkWatched() {
+// Status changes go through the progress store (optimistic, synced when signed
+// in). XP comes from the DB trigger on progress, never from the client.
+function handleMarkWatched() {
     if (!title.value) return
-    const prevStatus = currentStatus.value
-    currentStatus.value = 'watched'
-
-    if (user.value) {
-        try {
-            await setStatus(title.value.id, 'watched')
-            if (skippedIds.value.has(title.value.id)) {
-                const next = new Set(skippedIds.value)
-                next.delete(title.value.id)
-                skippedIds.value = next
-            }
-            watchedIds.value = new Set([...watchedIds.value, title.value.id])
-            await awardWatchXP(title.value.id, title.value.type as 'movie' | 'series')
-            xpAmount.value = title.value.type === 'series' ? 150 : 100
-            showXpToast.value = true
-            setTimeout(() => { showXpToast.value = false }, 2000)
-            await checkAndAwardBadges({ watchedCount: 1, totalCount: 1 })
-        } catch {
-            currentStatus.value = prevStatus
-        }
-    }
+    progressStore.setStatus(title.value.slug, 'watched')
+    const id = title.value.id
+    skippedIds.value = new Set([...skippedIds.value].filter(other => other !== id))
+    watchedIds.value = new Set([...watchedIds.value, id])
 }
 
 function handleRatingXp(amount: number) {
@@ -323,36 +301,17 @@ function handleRatingXp(amount: number) {
     setTimeout(() => { showXpToast.value = false }, 2000)
 }
 
-async function handleMarkSkipped() {
+function handleMarkSkipped() {
     if (!title.value) return
-    const prevStatus = currentStatus.value
-    currentStatus.value = 'skipped'
-    if (user.value) {
-        try {
-            await setStatus(title.value.id, 'skipped')
-            skippedIds.value = new Set([...skippedIds.value, title.value.id])
-            if (watchedIds.value.has(title.value.id)) {
-                const next = new Set(watchedIds.value)
-                next.delete(title.value.id)
-                watchedIds.value = next
-            }
-        } catch {
-            currentStatus.value = prevStatus
-        }
-    }
+    progressStore.setStatus(title.value.slug, 'skipped')
+    const id = title.value.id
+    skippedIds.value = new Set([...skippedIds.value, id])
+    watchedIds.value = new Set([...watchedIds.value].filter(other => other !== id))
 }
 
-async function handleMarkQueued() {
+function handleMarkQueued() {
     if (!title.value) return
-    const prevStatus = currentStatus.value
-    currentStatus.value = 'queued'
-    if (user.value) {
-        try {
-            await setStatus(title.value.id, 'queued')
-        } catch {
-            currentStatus.value = prevStatus
-        }
-    }
+    progressStore.setStatus(title.value.slug, 'queued')
 }
 </script>
 

@@ -14,7 +14,7 @@
             :aria-checked="modelValue === opt.value"
             :tabindex="opt.value === focusValue ? 0 : -1"
             :class="[
-                'h-11 min-w-11 flex-1 rounded-control-inner border px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
+                'h-11 min-w-11 flex-1 rounded-control-inner border px-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 modelValue === opt.value
                     ? 'border-border bg-surface text-fg'
                     : 'border-transparent text-fg-muted hover:text-fg-2',

@@ -110,7 +110,7 @@ const { t, locale } = useI18n()
 const user = useSupabaseUser()
 const client = useSupabaseClient()
 const { getPrerequisites } = useContextSummaries()
-const { spoilerMode } = useSpoilerGuard()
+const { spoilerMode } = useSpoilerFilter()
 
 const prerequisites = ref<SkippedPrerequisite[]>([])
 const activeScope = ref<Scope>('for-me')

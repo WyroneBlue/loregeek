@@ -1,21 +1,16 @@
+import { titlesForMode, type ExperienceMode } from '#shared/catalog'
 import type { Database } from '~/types/supabase'
-import type { UniverseJson } from '~/types/multiverse'
-import mcuTitlesJson from '../../data/mcu-titles.json'
-import multiverseTitlesJson from '../../data/multiverse-titles.json'
-import universesJson from '../../data/universes.json'
+import { mcuTitles as bundledMcuTitles, multiverseTitles as bundledMultiverseTitles, universes as bundledUniverses } from '~/data/catalog'
+
+// Legacy title access for pages that phases 3 and 10 rewrite (title page,
+// recaps, 3D). The timeline uses the catalog store instead. Local fallback
+// rows reuse the typed bundled data; their numeric ids are synthetic and must
+// never reach the database (the slug is the client identity).
 
 type Title = Database['public']['Tables']['titles']['Row']
 
-export function localTitlesForMode(mode: 'simple' | 'in_depth' | 'extreme') {
-    let filtered = mcuTitlesJson as any[]
-
-    if (mode === 'simple') {
-        filtered = filtered.filter(t => t.canon_level === 'core' && t.type === 'movie')
-    } else if (mode === 'in_depth') {
-        filtered = filtered.filter(t => ['core', 'extended'].includes(t.canon_level))
-    }
-
-    const mcuTitles = filtered
+export function localTitlesForMode(mode: ExperienceMode) {
+    const mcuTitles = titlesForMode(bundledMcuTitles, mode)
         .sort((a, b) => (a.chronology_index || 0) - (b.chronology_index || 0))
         .map((t, i) => ({
             ...t,
@@ -41,7 +36,7 @@ export function localTitlesForMode(mode: 'simple' | 'in_depth' | 'extreme') {
 }
 
 function localMultiverseTitles(): Title[] {
-    return (multiverseTitlesJson as any[])
+    return [...bundledMultiverseTitles]
         .sort((a, b) => {
             if (a.universe_code !== b.universe_code) return a.universe_code.localeCompare(b.universe_code)
             return (a.chronology_index || 0) - (b.chronology_index || 0)
@@ -62,7 +57,7 @@ function localMultiverseTitles(): Title[] {
 }
 
 function getTitleSlugsForUniverse(code: string): string[] {
-    const universe = (universesJson as UniverseJson[]).find(u => u.code === code)
+    const universe = bundledUniverses.find(u => u.code === code)
     return universe?.title_slugs ?? []
 }
 
@@ -153,8 +148,10 @@ export function useTitles() {
                 .from('titles')
                 .select('*')
                 .eq('slug', slug)
-                .single()
+                .maybeSingle()
             if (error) throw error
+            // No row (or a stubbed/empty backend): use the bundled data.
+            if (!data || (data as Title).slug !== slug) throw new Error(`Title not in database: ${slug}`)
             return data as Title
         } catch {
             const mcuLocal = localTitlesForMode('extreme').find(t => t.slug === slug)

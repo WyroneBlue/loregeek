@@ -26,7 +26,7 @@
                             :title="l.label"
                             @click="$emit('update:layout', l.value)"
                         >
-                            <TimelineLayoutIcon :layout="l.value" />
+                            <LayoutGrid class="size-4" aria-hidden="true" />
                         </button>
                     </div>
                     <div class="mt-1.5 px-1 text-[10px] text-white/25 truncate">{{ layoutOptions.find(l => l.value === layout)?.label }}</div>
@@ -118,6 +118,7 @@
 </template>
 
 <script setup lang="ts">
+import { LayoutGrid } from 'lucide-vue-next'
 withDefaults(defineProps<{
     layout?: string
     layoutOptions?: { value: string; label: string }[]
