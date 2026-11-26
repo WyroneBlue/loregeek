@@ -156,6 +156,7 @@
             "itemAccount": "Je account ({email})",
             "itemAccountNoEmail": "Je account",
             "itemProgress": "Je voortgang, je wachtrij en wat je oversloeg",
+            "itemSocial": "Je reviews, cijfers, quizantwoorden, badges, XP, vrienden en kijkplan",
             "itemSettings": "Je instellingen",
             "irreversible": "Dit kun je niet terugdraaien.",
             "confirmUsername": "Typ je gebruikersnaam {name} om te bevestigen",

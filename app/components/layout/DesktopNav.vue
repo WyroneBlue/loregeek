@@ -32,7 +32,7 @@
                 </ul>
             </nav>
             <UiIconButton to="/notifications" :label="$t('nav.notifications')" :icon="Bell" size="md" />
-            <UiSearchField v-model="query" class="w-70" @submit="onSearch" />
+            <SearchDropdown class="w-70" />
         </div>
     </header>
 </template>
@@ -55,10 +55,4 @@ onMounted(() => {
 })
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 const appName = useRuntimeConfig().public.appName as string
-const query = ref('')
-
-// The search dropdown arrives in phase 7; until then submit opens /search.
-function onSearch(q: string) {
-    navigateTo({ path: '/search', query: q ? { q } : undefined })
-}
 </script>

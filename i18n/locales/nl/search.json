@@ -1,0 +1,25 @@
+{
+    "search": {
+        "title": "Zoeken",
+        "label": "Zoeken",
+        "placeholder": "Zoek een titel",
+        "back": "Terug",
+        "prompt": "Zoek een film of serie in {mode}.",
+        "resultsHeading": "Titels · {n}",
+        "empty": {
+            "title": "Niets gevonden voor “{query}”",
+            "body": "Controleer de spelling of probeer een andere titel.",
+            "status": "Geen resultaten",
+            "didYouMean": "Bedoelde je '{title}'?",
+            "otherMode": "Ook in {mode}: {titles}",
+            "switchMode": "Schakel naar {mode}",
+            "multiverse": "Ook in Multiverse: {titles}",
+            "and": " en "
+        },
+        "dropdown": {
+            "none": "Niets gevonden voor “{query}”",
+            "seeAll": "Alle resultaten",
+            "keys": "↑↓ om te kiezen · Enter om te openen · Esc om te sluiten"
+        }
+    }
+}

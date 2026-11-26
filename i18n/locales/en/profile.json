@@ -156,6 +156,7 @@
             "itemAccount": "Your account ({email})",
             "itemAccountNoEmail": "Your account",
             "itemProgress": "Your progress, your queue and what you skipped",
+            "itemSocial": "Your reviews, ratings, quiz answers, badges, XP, friends and watch plan",
             "itemSettings": "Your settings",
             "irreversible": "You can't undo this.",
             "confirmUsername": "Type your username {name} to confirm",

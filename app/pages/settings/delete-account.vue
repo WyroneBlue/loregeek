@@ -25,6 +25,10 @@
                 </li>
                 <li class="flex items-start gap-3 text-base text-fg">
                     <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-fg-2" aria-hidden="true" />
+                    <span>{{ $t('account.delete.itemSocial') }}</span>
+                </li>
+                <li class="flex items-start gap-3 text-base text-fg">
+                    <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-fg-2" aria-hidden="true" />
                     <span>{{ $t('account.delete.itemSettings') }}</span>
                 </li>
             </ul>
