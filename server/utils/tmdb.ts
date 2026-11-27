@@ -5,6 +5,7 @@
  * The client only ever talks to /api/tmdb/*. Errors never carry the request
  * URL, so a v3 key in the query string cannot end up in a log.
  */
+import { extractTmdbLocalized, TMDB_LOCALIZED_QUERY } from '../../shared/tmdbLocalized'
 import { codedError, serverFailure } from './errors'
 import { isCatalogTmdbTitle } from './tmdbCatalog'
 
@@ -77,17 +78,23 @@ function list(value: unknown): unknown[] {
     return Array.isArray(value) ? value : []
 }
 
+/**
+ * Details for enrichment: English poster and synopsis as the defaults, plus
+ * the posters and synopses of the other interface languages (`localized`).
+ */
 export async function fetchTmdbTitle(tmdbId: number, type: TmdbTitleType) {
     const mediaType = type === 'series' ? 'tv' : 'movie'
     const data = await tmdbFetch<Json>(`/${mediaType}/${tmdbId}`, {
-        language: 'nl-NL',
-        append_to_response: 'credits',
+        ...TMDB_LOCALIZED_QUERY,
+        append_to_response: `credits,${TMDB_LOCALIZED_QUERY.append_to_response}`,
     })
+    const text = extractTmdbLocalized(data)
 
     return {
-        poster_path: typeof data.poster_path === 'string' ? data.poster_path : null,
+        poster_url: text.poster_url,
         backdrop_path: typeof data.backdrop_path === 'string' ? data.backdrop_path : null,
-        overview: typeof data.overview === 'string' ? data.overview : null,
+        overview: text.overview,
+        localized: text.localized,
         runtime: type === 'movie' && typeof data.runtime === 'number' ? data.runtime : null,
         cast: list(record(data.credits).cast).slice(0, 15).map((entry) => {
             const person = record(entry)
@@ -154,11 +161,6 @@ export async function fetchTmdbVideos(tmdbId: number, type: TmdbTitleType): Prom
     const mediaType = type === 'series' ? 'tv' : 'movie'
     const data = await tmdbFetch<Json>(`/${mediaType}/${tmdbId}/videos`)
     return data.results
-}
-
-export function posterUrl(path: string | null, size = 'w500'): string | null {
-    if (!path) return null
-    return `${TMDB_IMAGE_BASE}/${size}${path}`
 }
 
 export function backdropUrl(path: string | null, size = 'w1280'): string | null {

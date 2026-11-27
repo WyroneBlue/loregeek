@@ -13,6 +13,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
     const settings = useSettingsStore()
     if (!settings.hydrated) settings.hydrate()
+    // Posters and synopses follow the interface language (shared/catalog/localized.ts).
+    const catalog = useCatalogStore()
 
     // With strategy 'no_prefix' and the locale applied client-side, Nuxt i18n's
     // head handling does not update these attributes itself.
@@ -27,9 +29,11 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     // match while its bundle is not loaded yet.
     await i18n.setLocale(settings.locale)
     applyHtmlAttrs(settings.locale)
+    catalog.setLocale(settings.locale)
 
     watch(() => settings.locale, async (code) => {
         if (i18n.locale.value !== code) await i18n.setLocale(code)
         applyHtmlAttrs(code)
+        catalog.setLocale(code)
     })
 })

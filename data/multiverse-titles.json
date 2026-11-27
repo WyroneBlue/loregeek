@@ -29,8 +29,36 @@
       "Brotherhood of Mutants"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/hRLgrr0jOsQHGKEe10b7CwdQGtt.jpg",
-    "overview": "In een wereld waar mutanten — mensen geboren met buitengewone krachten — bestaan en gediscrimineerd worden, verenigen twee facties zich: Professor X's X-Men die vrede nastreven, en Magneto's Broederschap die de mensheid wil domineren.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/bRDAc4GogyS9ci3ow7UnInOcriN.jpg",
+    "overview": "Two mutants, Rogue and Wolverine, come to a private academy for their kind whose resident superhero team, the X-Men, must oppose a terrorist organization with similar powers.",
+    "localized": {
+      "nl": {
+        "overview": "Mutanten, mensen met een afwijkende genetische opmaak, die hen zeer bijzondere krachten geeft. Sommige mensen zien het als een geschenk uit de hemel, anderen als een vloek. Professor Charles Xavier en zijn team behoren tot die eerste groep en proberen op Xavier's school jonge mutanten te laten opgroeien met hun speciale krachten. Maar niet iedere mutant gebruikt zijn krachten voor goede doeleinden. Zo wil de mensenhatende Eric Lensherr, alias Magneto, zijn krachten gebruiken om de mensheid uit te roeien. Het is aan Xavier en zijn team om Magneto te stoppen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/16QnGS3jL2w9SsZXZ0lHoXHVQyv.jpg",
+        "overview": "En un futuro cercano, la humanidad comienza a ver aparecer una nueva raza; los mutantes. Dotados de extraños y variados poderes, están agrupados en dos bandos: los que abogan por la integración y el entendimiento con la humanidad, encabezados por el doctor Charles Xavier, y los que buscan el enfrentamiento con una raza que consideran inferior y que les odia, dirigidos por Magnus, alias Magneto, un peligroso mutante con extraordinarios poderes."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/eTAK1gU8vTaHt0W9I6PFYQsdhKP.jpg",
+        "overview": "Eles são filhos do átomo superior, o próximo elo na corrente da evolução. Cada um nasceu com uma mutação genética rara, que na puberdade se manifestou em poderes extraordinários. Em um mundo cheio de ódio e preconceito, eles são temidos por aqueles que não podem aceitar suas diferenças. Liderados por Xavier, os X-Men lutam para proteger um mundo que os teme. Eles estão presos em uma batalha contra um ex-colega e amigo, Magneto, que acredita que os humanos e os mutantes não devem viver juntos."
+      },
+      "it": {
+        "overview": "Gli X-Men, che rappresentano uno stadio successivo dell'evoluzione umana, sono supereroi mutanti, caratterizzati cioè da una particolare mutazione genetica che conferisce un potere sovrumano che essi hanno posto al servizio dell'umanità. Ma gli uomini temono ciò che non possono comprendere e gli X-Men dovranno presto fare i conti con l'intolleranza, il pregiudizio e il rifiuto della razza umana per la quale lottano."
+      },
+      "tr": {
+        "overview": "Profesör Xavier, dünyada birçok kişinin farkında olmadığı bir durumdan haberdardır. Bu nedenle kendi isteklerinden bağımsız olarak muhtelif mutasyonlara tabii tutulmuş olan insanları, yeteneklerini açığa çıkarabilmek adına bir okulda toplamıştır. Toplanılan bu gençlerin asıl amacı, dünyaya kötülük salmaya hevesli olan yapay mutantların vahşetini engellemektir. X-Men ekibi, bir yandan politikacıların karalama politikalarıyla didinirken, öteki taraftan dünyayı kurtarmaya çalışacaklardır."
+      },
+      "ar": {
+        "overview": "يصل متحوّلان، \"روغ\" و \"وولفرين\"، إلى أكاديمية خاصة بالمتحوّلين من أمثالهما. وهناك يلتقيان بفريق إكس-مِن، الذي يجد نفسه مضطرًا لمواجهة منظمة متطرفة تمتلك قوى مشابهة وتهدد مستقبل البشر والمتحوّلين على حد سواء."
+      },
+      "zh": {
+        "overview": "镭射眼、琴·葛蕾、暴风女是X战警的核心人物。而X战警队伍来了一位危险人物——金刚狼，他是个脾气暴躁，几乎不受控制的变种人，使X战警内部危机四伏。更糟的是，又来了一个反派人物“万磁王”，它能控制地球磁场和金属。 而且还憎恨人类，认为变种人比人类更优秀，应该主宰人类。而誓死保卫人类的X战警，将会发现他们在尽力保卫人类之时，人类也对他们也产生了极大的恐惧，双方关系渐渐紧绷。X战警必须面对金刚狼的脾气暴躁与万磁王的到处杀戮，X战警陷入了进退两难的重重危机中。"
+      },
+      "ja": {
+        "overview": "200X年。人類は新たな「差別法案」の立法化を目指していた。それはDNAの突然変異により超人的なパワーを持つ“進化した人類＝ミュータント”を社会から合法的に迫害するものだった。人類との共存を目指すプロフェッサーX率いるミュータント集団X-MENは、人類の滅亡をもくろみテロ活動を企てるマグニートーたちと全面対決に突入していく！"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=gbLmku5QACQ",
     "story_year": "2000",
     "universe_code": "fox-verse",
@@ -65,8 +93,36 @@
       "X-Men"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/rtTZQzEwuVvXgNjLqhIoNGmlXjL.jpg",
-    "overview": "De X-Men moeten samenwerken met hun aartsrivaal Magneto wanneer een militaristische anti-mutant-operatie onder leiding van kolonel William Stryker dreigt alle mutanten uit te roeien.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/bst4alFUXCxISwdRUKSMhhkrX1M.jpg",
+    "overview": "Professor Charles Xavier and his team of genetically gifted superheroes face a rising tide of anti-mutant sentiment led by Col. William Stryker. Storm, Wolverine and Jean Grey must join Magneto and Mystique to unhinge Stryker's scheme to exterminate all mutants.",
+    "localized": {
+      "nl": {
+        "overview": "Wanneer een onbekende, vermoedelijk een mutant met buitengewone krachten, de president aanvalt krijgen de mutanten met nog meer argwaan en discriminatie te maken dan al het geval was. Er komt bredere steun in de samenleving voor een registratieplicht voor mutanten. Militair leider William Stryker is één van de grootste voorstanders van dit plan, en leidt een aanval op de X-Men opleiding. De ontsnapte Magneto begint een opmerkelijke samenwerking met Professor Xavier om Stryker te stoppen. Ondertussen begint Wolverine een onderzoek naar zijn verleden."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/bnZUa8bCq2uz56Jv6Clpcjtvw0V.jpg",
+        "overview": "Los mutantes son seres humanos con alguna variación genética que les dota de características especiales. También son la más moderna minoría perseguida del mundo. En medio de un clima de rabia y persecución, el profesor Xavier ha creado un instituto, un refugio, para estos seres poderosos. En este lugar los iniciados son preparados para aceptar y dominar sus habilidades, y ponerlas al servicio de la tolerancia y el combate contra la creciente histeria colectiva que está amenazando con su existencia. Pero la reputación de los mutantes será todavía peor cuando uno de ellos lanza un devastador ataque, lo que causa una pública recriminación hacia todos ellos y nuevos poderes para la Mutant Registration Act y William Stryker, un líder militar que pretende acabar con todos ellos centrándose en la escuela de X-Men."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/qdWe8JiEiGGbTgLhuAjDgVi4O41.jpg",
+        "overview": "Stryker, um ex-comandante perverso do exército, tem a chave para o passado de Wolverine e o futuro dos X-Men. Esta ameaça reacende a chamada para um ato de registro mutante. Stryker inicia um ataque à mansão e escola do Professor Xavier. Depois de escapar de sua cela de plástico, Magneto propõe uma parceria com Xavier e os X-Men para combater esse novo inimigo que ambos têm em comum."
+      },
+      "it": {
+        "overview": "Magneto (Ian Mckellen) è relegato nella prigione di plastica, ma le minacce per la sicurezza degli X-Men non sono finite. Un mutante sembra macchiarsi di un crimine gravissimo; l'attentato alla vita del presidente degli Stati Uniti. Quell'uomo è Kurt Wagner (Alan Cumming), alias Nightcrawler. L'attentato scatena una campagna persecutoria nei confronti degli X-Men; il generale Striker viene incaricato di colpire il male alla radice e prepara in imboscata alla scuola speciale del dottor Xavier (Patrick Stewart)."
+      },
+      "tr": {
+        "overview": "Styker isimli kötü niyetli bir varlık şehrin ve insanlığın düzenine çomak sokmak üzere güç toplamaktadır. Büyük bir kaosu beraberinde getirmeyi amaçlayan William Styker, müthiş bir şehilde organize olmaktadır. Alışılmışın dışındaki süper güçleriyle çevresine korku yaymaya başlayan Styker'ın karşısına dikilebilecek tek ekip ise Profesör Charles Xavier'in üstün mutantlardan oluşan ekibidir. Magneto ise onlara yardım etmeye hazır bir biçimde beklemektedir. Mutantlar arasında ayrı bi öneme sahip olan Wolverine ise, kendi geçmişini aramak üzere bir yolculuğa çıkmanın eşiğindedir."
+      },
+      "ar": {
+        "overview": "تتسلل كائنات متحولة للبيت اﻷبيض ليلًا في محاولة لاغتيال الرئيس، فتبدأ الحكومة في إتخاذ تدابيرها في الدفاع ومكافحة الهجوم، بالتزامن مع تلك اﻷحداث تحاول (ميجان) اكتشاف ماضيه من خلال عالم يدعى (ويليام سترايكر)، الذي يكتشف سر (إكس) وغموضه."
+      },
+      "zh": {
+        "overview": "在一次政治要人遭到暗杀后，所有的矛头又一次指向变种人。这一次，X教授也感到压力大增，以致于跟美国总统都要就此事进行磋商。一个拥有很高声誉的前将军，率领着反对变种人的联盟连续对X教授施压。万磁王在这种情况下，不得不寻找与X教授联手抵抗前将军的方式。金钢狼的身世也将进一步揭晓。"
+      },
+      "ja": {
+        "overview": "プロフェッサーX率いる“X-MEN”は、人類抹殺計画を企てたマグニートー一味を倒し、マグニートーを牢獄に幽閉。人間との共存による平和が訪れるかに思われた。しかし、人類のミュータントに対する偏見や嫌悪はやがてX-MENたちにも向けられていく。そんな時、謎のミュータントによる大統領暗殺未遂事件が発生する。これにより、人類はミュータントの脅威に改めて恐れおののき、反ミュータント運動を加速させる結果となる。そして、その運動の先頭には、ミュータントへの生体実験を噂される元陸軍司令官で大富豪のストライカーがいた。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=GcJGF4GKazI",
     "story_year": "2003",
     "universe_code": "fox-verse",
@@ -104,8 +160,37 @@
       "Brotherhood of Mutants"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qULSMCT1CEOv2ZIPS1U0cYdLlqH.jpg",
-    "overview": "Wanneer een 'cure' voor mutaties wordt ontdekt, staan de X-Men voor een moreel dilemma. Ondertussen ontwaak de duistere Phoenix-kracht in Jean Grey, met verwoestende gevolgen.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/a2xicU8DpKtRizOHjQLC1JyCSRS.jpg",
+    "overview": "When a cure is found to treat mutations, lines are drawn amongst the X-Men led by Professor Charles Xavier, and Magneto's Brotherhood of Mutants.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/9JGPYfd8BAXi7eMaDBbqgkyliQq.jpg",
+        "overview": "Via de mutant Jimmy heeft men een 'geneesmiddel' voor mutatie uitgevonden. Voor het eerst in hun leven hebben mutanten nu een keus: hun krachten, waardoor ze niet geaccepteerd worden door de samenleving, behouden of hun krachten opgeven zodat ze menselijk worden. Ondertussen probeert Magneto een leger mutanten bij elkaar te krijgen om het geneesmiddel te vernietigen en ontdekken Charles Xavier en zijn mutanten dat Jean Grey terug is. Maar ze is niet helemaal zichzelf."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6FnWDI3mKZhfWv7NznKUFlvSdo0.jpg",
+        "overview": "Hay una cura para los mutantes que amenaza con alterar el curso de la historia. Por primera vez, los mutantes pueden elegir: seguir con su singularidad, aunque eso les aísle y les separe, o renunciar a sus poderes y convertirse en seres humanos normales. Los opuestos puntos de vista de los líderes mutantes, Charles Xavier, que aboga por la tolerancia, y Magneto, que cree en la supervivencia de los más aptos, se ven sometidos a la prueba definitiva: desencadenar la guerra que pondrá fin a todas las guerras."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/fD0vCQ4Bz5PF71QllSUF2ULAJV6.jpg",
+        "overview": "A descoberta de uma cura para as mutações leva os mutantes a um ponto decisivo. Eles podem escolher entre abandonar seus poderes e se tornarem humanos ou continuar com os poderes e permanecerem excluídos. Uma batalha é travada entre os simpatizantes de Charles Xavier, que prega a tolerância, e os seguidores de Magneto, que defende a sobrevivência dos mais fortes."
+      },
+      "it": {
+        "overview": "Finalmente la sfida tra umani e mutanti sta per subire una svolta decisiva: questi ultimi verranno accettati e integrati nella comunità se decideranno di sottoporsi alla cura per la sottrazione dei loro poteri. Il dottor Xavier e i suoi seguaci, fedeli al concetto di tolleranza, si trovano ancora una volta a dover combattere contro l'ostile Magneto e il suo esercito di mutanti ribelli che si è arricchito di una nuova terribile alleata: la Fenice Nera, ovvero la rediviva Jane Grey passata dall'altra parte della barricata..."
+      },
+      "tr": {
+        "overview": "X-Men topluluğu ilk kez bir seçim aşamasındadır. Yeni tedavi yöntemiyle mutantlar tüm yeteneklerinden kurtularak normal insanlar gibi yaşayabileceklerdir. Onların inanılmaz özelliklerinden arınıp arınmamaları konusunda mutantların lideri Charles Xavier ve Magneto arasında gerçek bir görüş ayrılığı oluşmuştur. Son ve en büyük savaşın temelleri atılmaktadır."
+      },
+      "ar": {
+        "overview": "عندما يتم اكتشاف علاج للمتحولين، تُرسَم خطوط المواجهة وتتضح الانقسامات بين فريق \"إكس-مان\" بقيادة البروفيسور (تشارلز اكزافيير)، وبين \"أخوية المتحولين\" بزعامة (ماجنيتو)."
+      },
+      "zh": {
+        "overview": "琴的死亡在X战警中造成了持续的影响，斯科特和罗根恍然若失。学院的教学任务落在了暴风女和金刚狼等人的肩上，变种人在这里才能得到身份的认同。某公司从一名变种人儿童的基因中提取出了还原变异的X基因的“解药”，可以令变种人的身体与常人无异，“解药”的问世在变种人中引起了强烈反响，万磁王四处联系不愿改变体质的变种人，试图用暴力反抗人类社会的不公平待遇。金刚狼等人发现琴并未死去，而且她被唤醒的第二重人格拥有极为强大的力量，X教授和万磁王各自争取琴，她成为了改变变种人世界的关键人物。"
+      },
+      "ja": {
+        "overview": "時は20年前。ジーン・グレイは、プロフェッサーXに底知れない能力を見出され、それを操るべく「恵まれし者の学園」に彼女の居場所を与えた。  その10年後、とある大企業の社長の息子が思春期を迎え背中に翼が生え始めた。社長、ワージントンは、息子を普通の人間に戻そうとミュータント治療薬「キュア」を作り上げた。果たしてミュータントであることは病気なのか。ミュータント達の蟠りとマグニートーの作為が人類とミュータントの戦争を起こそうとしていた。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=dliSn_F49qs",
     "story_year": "2006",
     "universe_code": "fox-verse",
@@ -141,8 +226,36 @@
       "Team X"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/yj8LbTju1MI1GaeCFEcFqLOUYJi.jpg",
-    "overview": "Het verhaal van Logan's verleden onthult hoe hij van soldaat in de Burgeroorlog veranderde in het wapen Wolverine, met een adamantium-skelet en gewist geheugen.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/yj8LbTju1p7CUJg7US2unSBk33s.jpg",
+    "overview": "After seeking to live a normal life after 200 years, Logan sets out to avenge a death by undergoing the mutant Weapon X program and becoming Wolverine.",
+    "localized": {
+      "nl": {
+        "overview": "Logan en Victor zijn broers en tevens mutanten met bijzondere gaven. Nadat ze als soldaten worden gearresteerd, vraagt kolonel William Stryker het tweetal voor een bijzondere opdracht met een speciaal team van mutanten. Ze besluiten het te doen, maar op een gegeven moment stapt Logan op, om een vredig leven te starten. Als Logan een aantal jaren later echter wordt geconfronteerd met zijn gewelddadige broer Victor, besluit hij opnieuw met Stryker in zee te gaan. Stryker maakt van hem een uitzonderlijke mutant, sterk genoeg om Victor te verslaan. Wolverine is geboren."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/k2wFS6LAYDjOdSAtRc1Ey7roB4G.jpg",
+        "overview": "Narra los inicios del arma X y la forma en la que Wolverine se convirtió en mutante. Logan, convertido en un mutante que se hace llamar Lobezno, y que es capaz de sacar unas afiladas garras y de una fuerza y agilidad sobrehumana, ultima su venganza contra Victor Creed, culpable de la muerte de su novia. Mientras tanto, otros mutantes se acogen al programa X para unir sus fuerzas."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/a3V6xhrI4gpMv4MI5RKj9AtK3Nf.jpg",
+        "overview": "Tentando esquecer seu passado sombrio, Logan, mais conhecido como Wolverine, parece ter encontrado o amor e a felicidade com Kayla Silverfox. Mas a paz de Logan é abalada quando Victor Creed, seu irmão cruel, assassina brutalmente Kayla. A sede de vingança de Logan o leva ao programa Arma X. Ele passa por um processo doloroso para fortalecer seus ossos com adamantium, o que o torna praticamente indestrutível."
+      },
+      "it": {
+        "overview": "Sulle montagne rocciose canadesi, Logan cerca la pace dopo un secolo di guerre e violenza. Silverfox lo ama e lo incoraggia a dar retta alla propria natura umana e a tenere a bada la forza sovrumana e mutante che è in lui, ma il brutale assassinio della donna da parte del fratello Victor, riporta inevitabilmente Logan nelle mani di Stryker, che vuole fare di lui l'Arma X, una macchina da guerra indistruttibile. Nel corso di un'operazione d'indicibile sofferenza, lo scheletro di Wolverine viene rivestito di adamantio e ne esce un essere invulnerabile, il più micidiale degli esperimenti di laboratorio che Stryker sta operando sui mutanti: un cuore di dolore dentro un'impalcatura di rabbia, in attesa di rivolgere la propria furia contro il giusto nemico."
+      },
+      "tr": {
+        "overview": "Mutant hayatı yaşayan Wolverine, kız arkadaşının ölümü nedeniyle Victor Greed’ten intikamını almak için gizli program Weapon X’e katılır. Wolverine, Sabretooth’un kız arkadaşı Silver Fox’un öldürmesi üzerine katılmayı kabûl eder. Kendisini yenilmez hale getirecek Adamantium metalinin vücuduna enjekte edilmesiyle Wolverine’in intikam macerası başlar."
+      },
+      "ar": {
+        "overview": "بعد أن سعى لعيش حياة طبيعية طوال 200 عام، ينطلق (لوغان) لينتقم لمقتل شخص عزيز عليه، خاضعاً لبرنامج المتحولين السري (السلاح إكس)، ليتحول إلى (ولفرين)."
+      },
+      "zh": {
+        "overview": "1845年，尚年幼的维克多与詹姆斯兄弟俩在长辈之间一场突如其来争执中唤醒了自身的潜能，詹姆斯情急之下将陌生的生父杀死，自此兄弟两人流落战场，他们凭借不死不衰之身和野兽一般的天赋在各个时代的战争中大开杀戒，直到遇见史崔克少校并加入了他的异能人特殊部队。詹姆斯（休·杰克曼 Hugh Jackman 饰）很快厌倦了对弱势者的杀戮，离开了团队和维克多（列维·施瑞博尔 Liev Schreiber 饰），与女友凯拉隐居在山林中，做了一名伐木工人。六年后，詹姆斯惊闻昔日的超能力队友纷纷被杀害，而杀手正是哥哥维克多，不久连凯拉也遭其毒手，愤怒的詹姆斯与史崔克合作，将自己的身体改造，成为钢筋铁骨的“金刚狼”。金刚狼摆脱军方控制后，发誓要杀死维克多和史崔克为凯拉报仇……"
+      },
+      "ja": {
+        "overview": "ミュータントとして生まれたローガンは、少年時代にその能力が覚醒し以来、人としての幸せを捨て、幾多の戦争に身を投じて生きてきた。ケイラという女性と出会い、初めて人間として生きる喜びを知るが、ローガンの兄ビクターの手によって彼女は殺されてしまう。兄を倒すため謎の巨大組織と取引したローガンは、最強の戦士となるべく、超金属アダマンチウムを全身の骨に移植する改造手術をうけ、ウルヴァリンという名の人間兵器に生まれ変わる。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=A2o7e6xWVBU",
     "story_year": "1845–1979",
     "universe_code": "fox-verse",
@@ -176,8 +289,36 @@
       "Hellfire Club"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/vkPtvRGJVYUO7dSaNvKuBHOeEhh.jpg",
-    "overview": "In 1962, tijdens de Cubacrisis, ontmoeten de jonge Charles Xavier en Erik Lehnsherr elkaar en richten de eerste X-Men op — voordat hun ideologische breuk hen tot vijanden maakt.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/hNEokmUke0dazoBhttFN0o3L7Xv.jpg",
+    "overview": "Before Charles Xavier and Erik Lensherr took the names Professor X and Magneto, they were two young men discovering their powers for the first time. Before they were arch-enemies, they were closest of friends, working together with other mutants (some familiar, some new), to stop the greatest threat the world has ever known.",
+    "localized": {
+      "nl": {
+        "overview": "'X-Men: First Class' vertelt over de epische beginselen van de X-Men sage, en onthult de geheime geschiedenis van wereldwijde gebeurtenissen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6ED3G0lpBXRZtEDJD2xVYsqIwxI.jpg",
+        "overview": "Comienzo de la saga de los X-Men, esta es una historia secreta que alude a conocidos acontecimientos mundiales. Antes de que los mutantes se mostraran al mundo, y antes de que cambiaran sus nombres por los de Profesor X y Magneto, Charles Xavier y Erik Lehnsherr eran dos jóvenes que descubrían sus poderes. No había animadversión alguna entre ellos, sino que les unía una sincera amistad y la decisión de trabajar juntos y entrenar a un grupo de jóvenes mutantes para evitar el Armagedón nuclear. Su enemigo común: el malvado Sebastian Shaw, un humano con poderes con el que Erik tiene una cuenta pendiente."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/nqPXRgbfzMJ4Wh4a1OkeVjOEDmK.jpg",
+        "overview": "No início dos anos 1960, durante o auge da Guerra Fria, um mutante chamado Charles Xavier conhece um mutante chamado Erik Lehnsherr. Apesar de suas origens muito diferentes - Charles cresceu em uma família rica enquanto Erik perdeu seus pais em Auschwitz -, os dois se tornam grandes amigos. Enquanto o mundo oscila à beira de uma guerra nuclear, Charles e Erik unem forças com outros mutantes para salvar a humanidade. No entanto, um acontecimento separa os dois amigos."
+      },
+      "it": {
+        "overview": "Prima di essere il Professor X e Magneto, Xavier e Erik sono stati due ragazzi e due grandi amici. Fianco a fianco hanno militato per la CIA, andando alla ricerca dei mutanti in tutto il mondo, per invitarli a non vergognarsi di sé e a unirsi a loro. Ma mentre Xavier sogna da sempre l'integrazione pacifica nella società degli umani, Erik si sente minacciato dalla razza umana e pensa a un esercito di mutanti e a una guerra inevitabile. Da bambino, ha visto sua madre venire uccisa sotto i suoi occhi, in un campo di concentramento, dall'infernale Sebastian Shaw e sono state proprio la rabbia e il dolore a portare alla luce i suoi poteri. Adulto, con l'aiuto di Xavier, Raven e dei giovani mutanti che hanno reclutato, si mette sulle tracce di Shaw e lo trova in Russia, intento a costringere il Cremlino a piazzare dei missili nucleari a Cuba per scatenare la terza guerra mondiale."
+      },
+      "tr": {
+        "overview": "İnsanların akıllarını okuyup, kontrol edebilen, telepatik güçlere sahip Oxford mezunu genç Charles, kendisi gibi başkalarının da olup olmadığını merak etmiştir. Diğer mutantların varlığını keşfedince, hepsini bir araya toplar ve dünya için en büyük tehlike olan Tom Cohen’i birlikte durdurmaya çalışırlar."
+      },
+      "ar": {
+        "overview": "فى عام 1963، يتعاون كل من الصديقان ذوي القدرات الخارقة (تشارلز زافيير) و(إريك لينشير) والمعروفان ببروفيسور إكس وماجينتو للبحث عن كل اﻷفراد الذين يمتلكون قدرات خارقة مثلهما، وسرعان ما يقع الشقاق بين الصديقين، وينقسما مع أتباعهما إلى فريقين متحاربين."
+      },
+      "zh": {
+        "overview": "年轻的X教授查尔斯（詹姆斯·麦卡沃伊 James McAvoy 饰）和万磁王埃里克（迈克尔·法斯宾德 Michael Fassbender 饰）是一对志向相投的好朋友。他们最早发现了自己的超能力，并与其他几个变种人一起在CIA工作。引发埃里克超能力的纳粹战争犯肖（凯文·贝肯 Kevin Bacon 饰）一直试图挑起核战争，而想方设法挑起美苏两国的矛盾。埃里克和查尔斯一直与肖手下的变种人战斗，努力阻止肖的阴谋。肖怂恿苏联引发古巴导弹危机，查尔斯和埃里克获知消息后，在海湾与肖手下的变种人拉开了对决的一战。最终，肖被查尔斯和埃里克合力消灭。可是，在这个过程中，埃里克逐渐被肖的政治观点影响，与查尔斯产生裂痕。通过海湾的这一战，埃里克和查尔斯最终决裂，一方是支持人类与变种人和平共存的X教授；另一方坚持通过消灭人类换来变种人兴起的观点，自称万磁王……"
+      },
+      "ja": {
+        "overview": "国際情勢が緊迫する1960年代、強力なテレパシー能力を持つ青年チャールズが、金属を自在に操れるエリックとめぐり合う。ミュータントとして人類と闘うべきか共存すべきか、異なる信念を抱きながらも友情を深めたふたりは、世界各地のミュータントを仲間に迎え入れていく。しかし戦時中にエリックの母親を殺した元ナチスの科学者ショウが、ミュータント集団“ヘルファイヤークラブ”を結成。やがてショウが悪魔のごとき計画を実行に移したとき、チャールズとエリックはその野望の阻止に挑むが、過酷な運命は彼らの絆を引き裂き、人類との“共存”か“支配”か、という正反対の道へと導いていくのだった……。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=UrbHSUvlhMU",
     "story_year": "1962",
     "universe_code": "fox-verse",
@@ -208,8 +349,36 @@
     ],
     "teams": [],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/2W4ZvACrwrQs7nNorgzrGBPpnDV.jpg",
-    "overview": "Logan reist naar Japan waar hij wordt geconfronteerd met zijn onsterfelijkheid, een verloren liefde en een samurai-erfgenaam. Voor het eerst wordt zijn healing factor bedreigd.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/t2wVAcoRlKvEIVSbiYDb8d0QqqS.jpg",
+    "overview": "Wolverine faces his ultimate nemesis - and tests of his physical, emotional, and mortal limits - in a life-changing voyage to modern-day Japan.",
+    "localized": {
+      "nl": {
+        "overview": "In “The Wolverine” bevindt Logan, de eeuwige krijger en buitenstaander, zich in Japan. Daar zal het staal van een samoerai botsen met het 'adamantium' van Logans klauwen, wanneer deze laatste het moet opnemen tegen een mysterieuze figuur uit zijn verleden in een epische strijd die hem voorgoed zal veranderen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/xsdBlh5Rg673dRmIblDZchuicWi.jpg",
+        "overview": "Lobezno investiga su pasado dentro del crimen organizado japonés haciendo frente a samuráis, yakuzas, ronins, ninjas y un gran robot llamado Silver Samurai."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/wCP2JfaRFdrFjxiXTUdNnfvyJ2K.jpg",
+        "overview": "Após matar Jean Grey para salvar a humanidade, Logan passou a viver na selva. Deprimido, ele é encontrado em um bar pela jovem Yukio, filha de Yashida, que foi salvo por Logan em Nagasaki na época da bomba atômica. Yashima deseja reencontrar Logan para fazer-lhe uma proposta: transferir seu fator de cura para ele, de forma que Logan possa, enfim, se tornar mortal e levar uma vida como uma pessoa qualquer. Ele recusa o convite, mas acaba infectado por uma mutante imune a venenos de todo tipo."
+      },
+      "it": {
+        "overview": "Dopo gli eventi di X-Men - Conflitto finale Logan si è ritirato sui monti, ossessionato nei sogni dallo spettro di Jean Grey. A stanarlo è una mutante giapponese, inviata per trovarlo e portarlo a Tokyo dove un morente magnate della tecnologia vuole vederlo prima di esalare l'ultimo respiro. Si tratta di un militare giapponese che quando Logan lo salvò dall'atomica di Nagasaki ne scoprì il potere rigenerante e che ora intende fargli una proposta: l'immortalità in cambio di una vita normale."
+      },
+      "tr": {
+        "overview": "Dünyaca meşhur çizgi roman serisinden uyarlanan bu destansı macera, X-Men aleminin en popüler karakteri Wolverine’i günümüz Japonya’sına götürüyor. Wolverine bu hiç bilmediği dünyada, beklenmedik düşmanlara karşı ölüm kalım savaşı verirken sonsuza dek değişiyor. Hayatında ilk defa fiziksel ve duygusal zorlamalara karşı bu kadar kırılgan bir halde, sadece samuray kılıçlarına karşı değil, aynı zamanda kendi ölümsüzlüğüne karşı da savaşıyor."
+      },
+      "ar": {
+        "overview": "يواجه ولفيرين عدوه اللدود، واختبارات حدوده الجسدية والعاطفية والبشرية، في رحلة تغير حياته إلى اليابان الحديثة."
+      },
+      "zh": {
+        "overview": "位于加拿大的深山老林，背负着永生之苦的“金刚狼”罗根隐居于此。在一次与猎人的冲突中，他得到日本女子雪绪的帮助。雪绪是罗根二战期间的旧相识矢志田派来的下属，似乎不久于人世的老友渴望死去之间再见罗根一面。跨越重洋的罗根终于见到在虚弱的矢志田，对方希望他能够保护自己的孙女真理子。随着老人谢世，葬礼上突然战火点燃。罗根在雪绪的帮助下拼死救出真理子，而矢志田的儿子信玄似乎另有所图。逃亡途中，罗根意外发现他丧失了自愈的能力，金刚狼最大的危机降临。"
+      },
+      "ja": {
+        "overview": "カナダで人目を避けるように暮らすウルヴァリンことローガンは、以前命を救ったことのある日本人実業家・矢志田からの願いで、彼の部下ユキオと共に日本へと向かう。不敵なまなざしを向ける矢志田の息子シンゲンに迎えられ、病身の矢志田と再会したローガンは彼から謎めいた言葉を告げられる。ほどなくして亡くなった矢志田の葬儀が執り行われるが、そこをギャングたちが襲撃。ローガンは矢志田の孫娘・マリコを連れ、その混乱から逃げ出す。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=bQ4y5jfRL1U",
     "story_year": "2013",
     "universe_code": "fox-verse",
@@ -249,7 +418,35 @@
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/tYfijzolzgoMOtegh1Y7j2Enorg.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3czpqXzFy5UcNuD1AubecRLWkwD.jpg",
-    "overview": "In een dystopische toekomst sturen de X-Men Wolverine's bewustzijn terug naar 1973 om een moord te voorkomen die leidt tot de creatie van de Sentinels en de uitroeiing van mutanten.",
+    "overview": "The ultimate X-Men ensemble fights a war for the survival of the species across two time periods as they join forces with their younger selves in an epic battle that must change the past – to save our future.",
+    "localized": {
+      "nl": {
+        "overview": "De film speelt zich af in een alternatieve toekomst waarin Magneto’s Brotherhood een belangrijke senator vermoordt. Als gevolg daarvan wordt de jacht op mutanten geopend en is het aan de X-Men uit het verleden en de X-Men uit de toekomst om samen te werken."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/ggb9nmS5alJuA0ll0iU5YHiGbb0.jpg",
+        "overview": "Ambientada en la década de los 70, los miembros de la famosa Patrulla X tendrán que evitar un futuro apocalíptico en el que los mutantes luchan por sobrevivir en campos de concentración controlados por los temibles Centinelas. Para ello, los héroes del universo Marvel deberán unificar sus fuerzas dejando a un lado la creciente enemistad de los bandos liderados por Charles Xavier y Magneto. Trask Industries, la empresa encargada de crear a estos gigantescos cazamutantes, será el origen de todos sus problemas. Tan sólo viajando en el tiempo podrán impedir la masacre que se avecina. ¿Serán capaces nuestros héroes de derrocar a la multinacional y evitar así el exterminio de su especie?"
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/bUm0nSsTA6kfFfZHgNbNFisVe7M.jpg",
+        "overview": "O Dr. Bolivar Trask acredita que os mutantes são uma ameaça para a humanidade. Ele desenvolve gigantescos robôs chamados Sentinelas, que perseguem impiedosamente os mutantes. Os poucos sobreviventes precisam viver escondidos. Wolverine viaja no tempo para procurar os jovens Xavier e Magneto e impedir que eles sejam caçados e aniquilados no futuro."
+      },
+      "it": {
+        "overview": "Logan torna dagli X-Men, riuniti da Charles Xavier per combattere una guerra contro le feroci Sentinelle che minacciano di distruggere i mutanti e lo stesso Magneto. Per evitare che il conflitto abbia inizio, Logan viene spedito indietro nel tempo e suo compito sarà quello di modificare la storia e salvare il futuro."
+      },
+      "tr": {
+        "overview": "Mutantlar soylarının tükenmemesi için zamanda yolculuk yapmak zorundadır zira gelecekte kamplara hapsedilmiş durumdadırlar. Sentinel'ler tarafından avlanıp öldürüldükleri için de nesilleri tükenmenin eşiğine gelmiştir. Mutantların soyunu kurtarabilmek için iki ezeli düşman Magneto ve Charles Xavier güçlerini birleştirirler. Planları Sentinel'lerin yarattığı vahşeti durdurmak üzerine kuruludur. Wolverine, kendi kendini iyileştirebildiği için zamanda yolculuğun onda yol açabileceği yan etkiler yok olacaktır. Bu yüzden Wolverine'i Kitty Pryde'ın da yardımıyla geçmişe gönderirler. Trask Industries'in deneyler sonucu ürettiği Sentinel'lerin yapım aşamasına engel olacaklardır. Acaba bu konuda başarılı olabilecekler midir?"
+      },
+      "ar": {
+        "overview": "لإنقاذ المستقبل ، يجب عليهم تغيير الماضي.  تخوض فرقة X-Men النهائية حربا من أجل بقاء الأنواع عبر فترتين زمنيتين حيث يوحدون قواهم مع أنفسهم الأصغر سنا في معركة ملحمية يجب أن تغير الماضي - لإنقاذ مستقبلنا."
+      },
+      "zh": {
+        "overview": "变种人族群遭到了前所未有的毁灭性打击，而这一切的根源是“魔形女”瑞雯（詹妮弗·劳伦斯 Jennifer Lawrence 饰）在1973年刺杀了玻利瓦尔·特拉斯克（彼特·丁拉基 Peter Dinklage 饰）。在得知“小淘气”（艾利奥特·佩吉 Elliot Page 饰）利用穿越时空的能力帮助“闪烁”（范冰冰 饰）等战友逃脱巨型机器人“哨兵”的追杀后，X教授（帕特里克·斯图尔特 Patrick Stewart 饰）和万磁王（伊恩·麦克莱恩 Ian McKellen 饰）达成认同，决定让金刚狼（休·杰克曼 Hugh Jackman 饰）穿越回1973年，找到年轻的X教授（詹姆斯·麦卡沃伊 James McAvoy 饰）和年轻的万磁王（迈克尔·法斯宾德 Michael Fassbender 饰）并说服他们一起阻止魔形女的行动。于是，金刚狼踏上了回到过去的旅程，但是命运会不会发生逆转，任何人都无从知晓……"
+      },
+      "ja": {
+        "overview": "2023年、バイオメカニカル・ロボット「センチネル」によって地球は壊滅へと向かっていた。プロフェッサーXは宿敵のマグニートーと手を組み、1973年にウルヴァリンの「魂」を送り込み危機の根源を絶とうとする。50年前の自分の肉体に宿り「センチネル・プログラム」の開発を阻止しようとするウルヴァリン。しかしその間も、2023年では暴走するセンチネルの過酷な攻撃で、地球滅亡へのカウントダウンが進んでいた。2023年と1973年。2つの時代が同時進行する激しいバトルは、想像を絶する結末へと向かう――。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=gsjtg7m1MMM",
     "story_year": "1973 / 2023",
     "universe_code": "fox-verse"
@@ -284,9 +481,38 @@
       "X-Men"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/jnaahY4s4ThMpCzBE6u0ZXAN8Xy.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/en971MEXui9diirXlogOrPKmsEn.jpg",
-    "overview": "De brutale ex-huurmoordenaar Wade Wilson ondergaat een experiment dat hem superheld-krachten geeft — maar ook zwaar verminkt. Als Deadpool jaagt hij op de man die zijn leven verwoestte.",
+    "overview": "The origin story of former Special Forces operative turned mercenary Wade Wilson, who, after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/jnaahY4s4ThMpCzBE6u0ZXAN8Xy.jpg",
+        "overview": "Wade Wilson is een speciale agent van de overheid die, nadat hij onderworpen is aan een behandeling die hem bovenmenselijke genezende krachten heeft gegeven, een alter-ego in de vorm van 'Deadpool' aanneemt."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/3TUYy0XvhPQBhrXJwRIaOoYFOBO.jpg",
+        "overview": "Basado en el anti-héroe menos convencional de Marvel, Deadpool narra el origen de un ex agente de las fuerzas especiales llamado Wade Wilson, reconvertido a mercenario, y que tras ser sometido a un cruel experimento para curar su cáncer adquiere poderes de curación rápida, adoptando entonces el alter ego de Deadpool. Armado con sus nuevas habilidades y un oscuro y retorcido sentido del humor, Deadpool intentará dar caza al hombre que casi destruye su vida."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/tekExNqal2kcHp8BKiHX5jjxK9J.jpg",
+        "overview": "Depois de passar por um experimento desonesto que lhe concede um fator de cura acelerado, mas desfigura seu rosto, o ex-agente das Forças Especiais Wade Wilson assume o alter ego de Deadpool. Com suas novas habilidades e um senso de humor sombrio e perverso, Deadpool persegue o homem que quase destruiu sua vida."
+      },
+      "it": {
+        "overview": "Tratto dal fumetto sul più irriverente anti-eroe dell’universo Marvel, il film racconta la storia del mercenario Wade Wilson, ex agente operativo delle Special Forces, che, dopo essere stato sottoposto a un terribile esperimento, acquisisce l’eccezionale potere del Fattore Rigenerante e abbraccia una nuova identità. Con la sua nuova abilità di guarire rapidamente e un pungente senso dell’umorismo, Deadpool andrà a caccia dell’uomo che gli ha quasi rovinato la vita."
+      },
+      "tr": {
+        "overview": "Eski bir özel kuvvetler görevlisi olan Wade Wilson ordudan ayrıldıktan sonra kendi çöplüğünde, kendi kurallarına göre takılan, kötünün iyisi bir adamdır. Hayatına yeni giren Vanessa ile harika bir uyumu varken, bir şeylerin tam da yolunda gittiğini düşünürken kanser olduğu gerçeğiyle yüz yüze kalır. Sevdiği kadını bu acılı süreci izlemekten kurtarmak için onu terk eden Wade, kendisine tedavi umudu sunan bir bilimsel projeye katılır. Fakat bu proje sadece bir \"yan etki\" olarak kansere tedavi olacaktır. Asıl amaç birtakım DNA'ları tetiklemektir. Akla gelmeyecek acılara göğüs geren Wade, her şey sona erdiğinde üstün yeteneklere sahip olur. Fakat tüm bu özellikleriyle tek bir amacı vardır: Ajax \"Francis\"ten intikam almak!"
+      },
+      "ar": {
+        "overview": "يخضع مرتزقٌ فكاهي لتجارب تجعله خالدًا ولكنه مشوه بشكل بشع، وينطلق في رحلة للبحث عن الرجل الذي شوّه مظهره."
+      },
+      "zh": {
+        "overview": "油嘴滑舌的雇佣兵韦德·威尔逊与瓦妮莎相识相爱，原本混乱的人生也第一次有了真正想要珍惜的未来。然而就在两人感情最幸福的时候，韦德被诊断出晚期癌症。走投无路之下，他接受了一个神秘组织提出的实验治疗，却在那里遭受了漫长而残酷的折磨。实验最终激发出韦德惊人的自愈能力，同时也令他严重毁容。无法以如今的模样重新面对瓦妮莎，他选择隐藏自己的身份，并化身为“死侍”，开始追踪那个将自己变成如今模样的男人阿贾克斯，希望找到让自己恢复原貌的方法……"
+      },
+      "ja": {
+        "overview": "ウェイド・ウィルソンは、以前は優秀な特殊部隊の傭兵として活躍していたが、今は悪者を気まぐれに痛めつけては金を稼いでいる。すっかり正義のヒーロー気取りの彼は恋人との結婚も決まり幸福の絶頂にあったが、いきなり末期ガンだと診断される。とある組織にガンを根治できると聞いたウェイドは、彼らに同行して人体実験を受ける。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=9vN6DHB6bJc",
     "story_year": "2016",
     "universe_code": "fox-verse"
@@ -320,8 +546,36 @@
       "Four Horsemen"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/2ex2beA4TFaZOOIJBiJpHxiIqiM.jpg",
-    "overview": "De eerste en machtigste mutant ooit, Apocalypse, ontwaakt na millennia en wil de beschaving vernietigen om een nieuwe wereldorde te creëren. De X-Men moeten hem stoppen.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/ikA8UhYdTGpqbatFa93nIf6noSr.jpg",
+    "overview": "After the re-emergence of the world's first mutant, world-destroyer Apocalypse, the X-Men must unite to defeat his extinction level plan.",
+    "localized": {
+      "nl": {
+        "overview": "Nu de X-Men succesvol het verleden veranderd hebben en een veilige toekomst voor de mutanten hebben bereikt, keert uit de duisternis de eerste mutant terug: Apocalypse. Deze mutant, ook wel En Sabah Nur genaamd, ziet de hedendaagse mutanten als zwak."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/i5ET4lACwrb97sdPzmIThieasOk.jpg",
+        "overview": "Desde los albores de la civilización, fue adorado como un dios. Apocalipsis, el primer y más poderoso mutante del universo X-Men, acumuló los poderes de muchos otros mutantes, convirtiéndose en inmortal e invencible. Pero al despertar tras miles de años, se encuentra desilusionado con el mundo en que se encuentra y decide reclutar un equipo de mutantes poderosos, entre ellos a un descorazonado Magneto, con el fin de limpiar la humanidad y crear una nueva orden mundial, sobre la cual él reinará. A medida que el destino de la tierra está en juego, Raven con la ayuda del Profesor X se unirán junto a un equipo de jóvenes X-Men para detener a su mayor enemigo y salvar así a la humanidad de la destrucción total."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/w8D2AnlP7YutsiJ6WbpxWHAazSs.jpg",
+        "overview": "Apocalipse, o primeiro mutante de todos, consegue retornar à vida após milhares de anos. Agora, ele sai à procura de seguidores para dominar o mundo. Caberá aos X-Men se unirem para impedir os planos do vilão e evitar uma catástofre mundial."
+      },
+      "it": {
+        "overview": "Antico Egitto. En Sabah Nur, detto Apocalisse e venerato come un dio, sta per compiere il rito di trasferimento della sua anima nel corpo di un mutante che ha il potere di rigenerare le proprie ferite, ottenendo così l'immortalità, ma un gruppo di ribelli lo imprigiona sotto una piramide. Nel 1983, mentre il mondo è ancora in debito con Raven e il Prof. X per aver salvato il Presidente degli Stati Uniti e Magneto ha provato a rifarsi una vita e una famiglia mantenendo l'anonimato, un gruppo di fanatici risveglia dal suo riposo eterno Apocalisse, più che mai intenzionato a riprendere il posto che gli spetta sul trono del mondo."
+      },
+      "tr": {
+        "overview": "Evreninin ilk ve en güçlü mutantı Apocalypse, ölümsüz ve yenilmez olmuştur. Binlerce yıllık uykusundan uyandığında bulduğu dünya, onu büyük hayal kırıklığına uğratır. Kendine mutantlardan güçlü bir takım oluşturur. İçinde Magneto’nun da bulunduğu takımın amacı insanoğlunu yok etmek ve Apocalypse’in saltanat sürebileceği bir dünya hazırlamaktır. Genç bir X-Men takımına yardım etmeli ve insanoğlunu yok oluştan kurtarmalıdır."
+      },
+      "ar": {
+        "overview": "بعد مرور عشر سنوات على أحداث X-Men: Days of Future Past، وخلال حقبة الثمانينات من القرن العشرين، يضطر كل من البروفيسور (إكس)، (ماجنيتو) و(ميستيك) للتعاون معًا بسبب ظهور عدو جديد مشترك بينهم، وهو (أبوكاليبس) الذي يستيقظ من قبره مؤخرًا ليبدأ في القيام بتحركاته."
+      },
+      "zh": {
+        "overview": "变种人天启（奥斯卡·伊萨克 Oscar Isaac 饰）诞生于人类文明的最开端，被人类当做神一般敬仰膜拜，然而，这样的他，却遭到了他最蔑视的人类的背叛，被埋葬于废墟石砾之下，一晃眼就是数千年过去。一场意外使得沉睡千年的天启从混沌中醒来，重返人间的他却发现曾经高贵的变种人，如今境遇十分糟糕。为了创造一个属于变种人的新世界，他找到了暴风女（亚历山德拉·西普 Alexandra Shipp 饰）、灵蝶（奥立薇娅·玛恩 Olivia Munn 饰），天使（本·哈迪 Ben Hardy 饰），还有想要过平凡生活却依旧遭到人类驱逐的万磁王（迈克尔·法斯宾德 Michael Fassbender 饰）组成了天启四骑士。在察觉到天启的动向后，X教授（詹姆斯·麦卡沃伊 James McAvoy 饰）带领着魔形女（詹妮弗·劳伦斯 Jennifer Lawrence 饰）、野兽（尼古拉斯·霍尔特 Nicholas Hoult 饰）和凤凰女（索菲·特纳 Sophie Turner 饰）等人，发誓要粉碎天启的阴谋。"
+      },
+      "ja": {
+        "overview": "1983年。文明が誕生する前から神として君臨していた、ミュータントの始祖でもあるアポカリプスが、突如として長い眠りから覚醒する。数千年ぶりに目にした人間とその文明が、誤った方向に進んでしまったと考えた彼は新しい秩序が必要だと判断。マグニートーなど、4人のミュータントを率いる。彼の存在と考えを知ったプロフェッサーXは、ミスティークらと共にその行動の阻止に挑む。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=COvnHv42T-A",
     "story_year": "1983",
     "universe_code": "fox-verse",
@@ -359,7 +613,35 @@
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/4DZxWNSAyksN6N3JkvpJ53Yq6zU.jpg",
-    "overview": "In 2029 is een verouderde, verzwakte Logan de verzorger van een zieke Professor X. Wanneer een jong mutantenmeisje opduikt, moet hij haar beschermen op een laatste, wanhopige reis.",
+    "overview": "In the near future, a weary Logan cares for an ailing Professor X in a hideout on the Mexican border. But Logan's attempts to hide from the world and his legacy are upended when a young mutant arrives, pursued by dark forces.",
+    "localized": {
+      "nl": {
+        "overview": "In 2029 is de mutant bevolking aanzienlijk geslonken en de X-Men zijn ontbonden. Logan zijn vermogen om zichzelf te genezen is slinkende en hij ontfermt zich nu samen met de mutant Caliban  over de zieke Professor X in een schuilplaats op de grens met Mexico."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/d0ktjN9eKww26HhM8or8iUB1I68.jpg",
+        "overview": "Sin sus poderes, por primera vez, Lobezno es verdaderamente vulnerable. Después de una vida de dolor y angustia, sin rumbo y perdido en el mundo donde los X-Men son leyenda, su mentor Charles Xavier lo convence de asumir una última misión: proteger a una joven que será la única esperanza para la raza mutante."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/f0CtZbae9cXj8bkWdCHzUHx5lsR.jpg",
+        "overview": "Em um futuro próximo, um cansado Logan cuida do doente Professor Xavier em um esconderijo na fronteira mexicana. Mas as tentativas de Logan de se esconder do mundo e de seu legado são interrompidas com a chegada de uma jovem mutante, perseguida por forças sombrias."
+      },
+      "it": {
+        "overview": "El Paso, 2029. Sono 25 anni che non nascono più mutanti e quelli che sono sopravvissuti sono degli emarginati, in via di estinzione. Logan/Wolverine vive facendo lo chaffeur e la sua capacità di rigenerazione non funziona più come un tempo, mentre il Professor X ha novant'anni e il controllo dei suoi poteri psichici è sempre meno sicuro. Quando una donna messicana cerca Logan per presentargli una bambina misteriosa di nome Laura, nuove attenzioni e nuovi guai cominciano a raggiungere i mutanti."
+      },
+      "tr": {
+        "overview": "Yakın gelecekte yaşlanmış ve yorgun olan Wolverine ve Professor X, Meksika sınırında saklanmaktadır. Fakat Logan'ın dünyadan gizlenmesi ve mirası, karanlık güçler tarafından takip edilen genç bir mutant geldiğinde sona erer. Şimdi Wolverine'de genç bir kadın klonunu Nathanial Essex'in liderliğindeki kötü bir organizasyondan korumalıdır."
+      },
+      "ar": {
+        "overview": "في المستقبل القريب، يعتني لوغان المُرهق بالبروفيسور X المريض في مخبأ على الحدود المكسيكية. لكن محاولات لوغان للاختباء من العالم وإرثه تنقلب رأسا على عقب عندما تصل متحولة شابة، تلاحقها قوى الظلام."
+      },
+      "zh": {
+        "overview": "2029年，变种人大幅减少，X战警早已解散。身心疲惫的金刚狼罗根的自愈因子逐渐消失，整天饮酒度日，靠当司机养家。他在墨西哥边境隐居，并照顾着饱受病痛折磨的老X教授。有一天，一位陌生女子让罗根送一个叫劳拉的女孩去加拿大边境，一开始罗根拒绝了，但查尔斯一直在等着这个女孩的出现，劳拉拥有超强的战斗力，而且在许多方面都很像金刚狼。她被一个强大公司的幕后人物所追踪，因为她的DNA里有连接罗根的秘密，一场无休止的追捕由此展开。"
+      },
+      "ja": {
+        "overview": "2029年、この25年間で新たなミュータントは生まれておらず、彼らの存在は絶滅の危機に瀕している。かつて「ウルヴァリン」の名で知られていたローガンことジェームズ・ハウレットはテキサス州で運転手として働き、メキシコ国境の向かい側に位置する放棄された製錬工場でキャリバンやチャールズ・エグゼビアと共に暮らしていた。ある日、ローガンはガブリエラ・ロペスから、ローラという名の11歳の少女をノースダコタ州にある「エデン」まで送り届けて欲しいという依頼を受ける。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=XaE_9pfybL4",
     "story_year": "2029",
     "universe_code": "fox-verse"
@@ -395,9 +677,37 @@
       "X-Force"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/to0spRl1CMDvyUbOnbb4fTk3VAd.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/gyfPKfFYcVW54MoqhYlwwDDIfJR.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
-    "overview": "Deadpool vormt X-Force — het meest politiek correcte superheldenteam ter wereld — om een jonge mutant te beschermen tegen de tijdreizende soldaat Cable.",
+    "overview": "Wisecracking mercenary Deadpool battles the evil and powerful Cable and other bad guys to save a boy's life.",
+    "localized": {
+      "nl": {
+        "overview": "Wade Wilson werkt al twee jaar als de gemaskerde held Deadpool. Op een dag verliest hij echter alles waar hij van houdt. Hij geeft zichzelf hiervan de schuld. Alles wat hij overhoudt aan de tijd met zijn geliefde Vanessa, is een Skee-Ball-munt."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/xyGpPZ2gKvOFAz67VqlcAze4sH2.jpg",
+        "overview": "Wade Wilson, mejor conocido como Deadpool, su nombre de batalla e identidad antiheroica, está de regreso y en esta ocasión su misión será salvar a un chico llamado Russell de las manos de un poderoso rival llamado Cable. En aras de dar cumplimiento a su tarea el antihéroe formará un grupo al cual pondrá el nombre de X-Force. Secuela de la exitosa película Deadpool (2016), parodia de los superhéroes mutantes."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6CABdPx68rYoLdvXhIJkilOj6XZ.jpg",
+        "overview": "Quando o super soldado Cable chega em uma missão para assassinar o jovem mutante Russel, o mercenário Deadpool precisa aprender o que é ser herói de verdade para salvá-lo. Para isso, ele recruta seu velho amigo Colossus e forma o novo grupo X-Force, sempre com o apoio do fiel escudeiro Dopinder."
+      },
+      "it": {
+        "overview": "Deadpool sta venendo di nuovo e stavolta non è da solo: in questo secondo capitolo, il supereroe più dissacrante della Marvel crea un nuovo team, l'X-Force, con l'obiettivo di proteggere un ragazzino da Cable, mutante venuto dal futuro per ucciderlo."
+      },
+      "tr": {
+        "overview": "Deadpool, kahramanlık işlerini devam ettirmekte, bir yandan da gündelik hayatını sürdürmektedir. Kız arkadaşı Vanessa ile mutlu bir ilişki sürdüren Deadpool'un düzeni, gelecekten gelen Cable'ın ortaya çıkışıyla sarsılır. Cable gelecekte tehdit oluşturacak bir çocuğun peşindedir. Deadpool, Cable'ı durdurabilmek için süper güçlere sahip bir ekibi toplar ve bu aykırı karakterlerden oluşan X-Force ekibi, Deadpool ile birlikte maceraya atılır."
+      },
+      "ar": {
+        "overview": "يقوم المرتزق المتحول ذو اللسان البذيء وايد ويلسون (المعروف أيضًا باسم ديدبول) بتجميع فريق من زملائه المتحولين الأشرار لحماية صبي صغير يتمتع بقدرات خاصة من السايبورغ الوحشي كيبل الذي يسافر عبر الزمن."
+      },
+      "zh": {
+        "overview": "成为死侍之后，韦德依旧过着四处惹事、用自己的方式解决麻烦的生活。然而一场突如其来的悲剧让他陷入前所未有的低谷，也迫使他重新思考自己究竟为何而活。机缘巧合之下，韦德遇见了脾气暴躁的少年变种人罗素，并决定保护这个同样与世界格格不入的孩子。就在此时，一名拥有强大战斗力、能够穿越时间的神秘战士电索从未来而来，而他的目标正是罗素。为了阻止电索，死侍不得不召集一群性格各异的伙伴，一场围绕这个少年命运的混乱大战也随之展开……"
+      },
+      "ja": {
+        "overview": "最愛の恋人ヴァネッサを取り戻し、お気楽な日々を送るデッドプールの前に、未来からやってきたマシーン人間のケーブルが現れる。ヴァネッサの希望を受けて良い人間になることを決意したデッドプールは、ケーブルが命を狙う謎の力を秘めた少年を守るため、特殊能力をもったメンバーを集めたスペシャルチーム「Xフォース」を結成する。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=20bpjtCbCz0",
     "story_year": "2018",
     "universe_code": "fox-verse"
@@ -430,7 +740,35 @@
     ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/cCTJPelKGLhALq3r51A9uMonxKj.jpg",
-    "overview": "Tijdens een reddingsmissie in de ruimte wordt Jean Grey getroffen door een kosmische kracht die haar oneindig machtig maar ook dodelijk instabiel maakt — de Phoenix is ontwaakt.",
+    "overview": "The X-Men face their most formidable and powerful foe when one of their own, Jean Grey, starts to spiral out of control. During a rescue mission in outer space, Jean is nearly killed when she's hit by a mysterious cosmic force. Once she returns home, this force not only makes her infinitely more powerful, but far more unstable. The X-Men must now band together to save her soul and battle aliens that want to use Grey's new abilities to rule the galaxy.",
+    "localized": {
+      "nl": {
+        "overview": "Jean Gray begint ongelooflijke krachten te ontwikkelen die haar doen veranderen in de kwaadaardige Dark Phoenix. Nu moeten de X-Men beslissen of het leven van één teamlid meer waard is dan alle mensen die op de wereld wonen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/rdByKDkfyVuVSrkllzxKYXiZmTd.jpg",
+        "overview": "Los X-Men se enfrentan a su enemigo más poderoso: uno de sus miembros, Jean Grey. Durante una misión de rescate en el espacio, Jean casi muere al ser alcanzada por una misteriosa fuerza cósmica. Cuando regresa a casa, esa radiación la ha hecho más poderosa, pero mucho más inestable. Mientras lucha con la entidad que habita en su interior, Jean desata sus poderes de formas que no puede controlar ni comprender. Jean cae en una espiral fuera de control haciendo daño a aquellos que más ama y empieza a destruir los lazos que mantienen unidos a los X-Men."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/w4mvEKtjawXdYaq1bORuodLX6ti.jpg",
+        "overview": "Ambientado em 1992, Charles Xavier está lidando com o fato dos mutantes serem considerados heróis nacionais. Com o orgulho a flor da pele, ele envia sua equipe para perigosas missões, mas a primeira tarefa dos X-Men no espaço gera uma explosão solar, que acende uma força malévola e faminta por poder dentro de Jean Grey."
+      },
+      "it": {
+        "overview": "Siamo nel 1992 e gli X-Men vivono un periodo di pace grazie alla scelta del professor Xavier di inviare i suoi migliori studenti in missioni di soccorso internazionale. Quando lo chiama il presidente degli Stati Uniti per salvare un equipaggio intrappolato in una navicella nell'orbita terrestre, prossima a essere distrutta da una sorta di tempesta di energia, il team composto da Ciclope, Jean Grey, Nightcrawler, Storm e Quicksilver accetta di rischiare la vita nonostante Mystica, loro leader sul campo, consigli prudenza. Nella concitazione del soccorso, Jean rimane però indietro e finisce investita da un'energia aliena. Miracolosamente la assorbe e sopravvive, ma scoprirà di aver fatto proprio un potere spaventoso."
+      },
+      "tr": {
+        "overview": "X-Men ekibinin karşısında şimdiye kadarki en zorlu ve güçlü düşmanları vardır: İçlerinden biri olan Jean Grey. Uzaydaki bir kurtarma görevi sırasında, Jean gizemli bir kozmik güç tarafından darbe alır. Neredeyse ölecek olan Jean eve döndüğünde bu gücün onu daha güçlü kıldığını fark eder. Ancak bu güç onu aynı zamanda daha dengesiz bir hale de getirmiştir. İçindeki bu varlıkla mücadele eden Jean, güçlerini idrak edemediği ve sınırlandıramadığı bir şekilde serbest bırakır. Kontrolden çıkan Jean sevdiklerine zarar vermeye başlar ve X-Men’i bir arada tutan yapının çözülmesine sebep olur. Parçalanan ekip tekrar birlik olmanın yolunu bulmalıdır. Mevzu yalnızca Jean’i kurtarmak değil, aynı zamanda Jean’in içindeki gücü silahlaştırmak ve galaksiye hükmetmek isteyen uzaylılardan dünyayı kurtarmaktır."
+      },
+      "ar": {
+        "overview": "يواجه \"الإكس-مِن\" أقوى وأخطر خصم مرّ عليهم على الإطلاق، عندما تبدأ إحدى عضوات الفريق، \"جين غراي\"، في فقدان السيطرة على قواها.  وخلال مهمة إنقاذ في الفضاء الخارجي، تكاد \"جين\" أن تلقى حتفها بعد تعرضها لقوة كونية غامضة. وعندما تعود إلى الأرض، لا تجعلها هذه القوة أكثر قوة فحسب، بل تجعلها أيضًا أكثر اضطرابًا وخطورة.  ومع تزايد فقدانها للسيطرة على نفسها، يجد الإكس-مِن أنفسهم مضطرين للتكاتف من أجل إنقاذها وإنقاذ روحها، بينما يواجهون في الوقت نفسه كائنات فضائية تسعى لاستغلال قواها الجديدة للسيطرة على المجرة."
+      },
+      "zh": {
+        "overview": "在一次危及生命的太空营救行动中，琴·葛蕾（索菲·特纳 饰）意外吸收了来自太空的宇宙能量，不仅没死，反而变得更加强大，接着琴·葛蕾一路发现自己身世的真相，失控之后，让跟着那股宇宙能量来到地球的外星人有机可乘。为了拿回那股宇宙能量，外星人领导（杰西卡·查斯坦 饰）抓着琴·葛蕾的“身份认同”问题，挑拨她与X战警之间的矛盾 。随着琴·葛蕾的失控，面对“毁灭黑凤凰”还是“拯救琴·葛蕾”的艰难抉择，X战警分崩离析，走向分裂。为了对抗这位黑化的昔日挚友、同时也是宇宙最强的变种人，他们不得不拼尽全力，迎接这场没有胜者的战争。"
+      },
+      "ja": {
+        "overview": "特別な能力を持つミュータントたちが人類を守ろうと戦いを続けてきたチーム“X－MEN”。だが、宇宙で起きたある事故を解決するためのミッションで、“X－MEN”の女性メンバー、ジーンは謎の熱放射を浴びた結果、彼女の中で悪の人格“ダーク・フェニックス”が覚醒してしまい、彼女は人類全体を絶滅させかねないほど危険な存在になっていく。“X－MEN”の指導者プロフェッサーXはジーンを窮地から救おうとする。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=1-q8C_c-nlE",
     "story_year": "1992",
     "universe_code": "fox-verse",
@@ -463,8 +801,36 @@
       "New Mutants"
     ],
     "franchise": "fox-xmen",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xZNw9xxtwbEf25NYoz52KdbXHPM.jpg",
-    "overview": "Vijf jonge mutanten ontdekken hun krachten terwijl ze gevangen zitten in een geheim instituut. Terwijl ze hun verleden onder ogen zien, moeten ze ontsnappen aan de duistere kracht die het gebouw controleert.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/xiDGcXJTvu1lazFRYip6g1eLt9c.jpg",
+    "overview": "Five young mutants, just discovering their abilities while held in a secret facility against their will, fight to escape their past sins and save themselves.",
+    "localized": {
+      "nl": {
+        "overview": "Vijf jonge mutanten ontdekken hun speciale gaven terwijl zij tegen hun wil zitten opgesloten op een geheime basis. Ze moeten hun gevaarlijke krachten controleren. Ze zijn er niet op uit om de wereld te redden, de enigen die ze willen redden zijn zichzelf; zij vechten om te ontsnappen aan hun zonden uit het verleden."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/cNEIc6SbgsNWkzwfw4EuYLqE9Gt.jpg",
+        "overview": "Cinco jóvenes mutantes que acaban de descubrir sus habilidades, son encerrados en unas instalaciones secretas contra su voluntad y luchan por escapar de su pasado y salvarse a sí mismos."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/cZ4RWlK7bZNfEubl1dKanoJWK7G.jpg",
+        "overview": "Cinco jovens mutantes descobrem o alcance de seus poderes e lidam com traumas do passado enquanto são mantidos presos contra a vontade num sinistro hospital."
+      },
+      "it": {
+        "overview": "Il 13° film della saga degli X-MEN racconta di un multietnico gruppo di giovani, che con l'arrivo della pubertà scopre di avere poteri mutanti, è rinchiuso in una struttura segreta, una sorta di istituto psichiatrico da cui cercheranno di fuggire. Anche perché qualcosa dentro la clinica è fuori controllo e causa eventi sempre più inquietanti, cui si aggiungono i problemi dei protagonisti nell'accettare i propri poteri, in particolare quelli di Rahne, scozzese e di educazione strettamente cristiana che teme di essere preda di una forza demoniaca. Al suo fianco ci sono la nativa americana Danielle, il brasiliano Roberto, Sam del Kentucky e la russa Illyana, sorella dell'X-Man Colosso."
+      },
+      "tr": {
+        "overview": "X-Men evreninde geçen Yeni Mutantlar filminde, mutant olduklarını travmatik olaylarla keşfeden bir grup gencin, bulundukları mutant rehabilitasyon merkezinin sandıkları gibi bir yer olmadığını ortaya çıkarmalarıyla gelişen olaylar konu ediyor."
+      },
+      "ar": {
+        "overview": "يُحتجز خمسة متحولين شبان رغمًا عنهم في منشأة سرية بينما يكتشفون قدراتهم للتو، فيقاتلون للهرب من خطايا ماضيهم وإنقاذ أنفسهم."
+      },
+      "zh": {
+        "overview": "当五位拥有特殊能力的青少年被关入秘密机构，有一股超自然恶势力正蠢蠢欲动，他们必须面对过去的罪恶，但内心的恐惧即将成真。神秘的背后似乎有巨大的阴谋正在成形，他们是否能勇敢对抗自身的力量，逃脱这一切枷锁……"
+      },
+      "ja": {
+        "overview": "意思に反して秘密施設に収容され、自分たちの能力に気づいたばかりの5人の若いミュータントが、過去の罪から逃れ、自分たちを救うために戦う。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=Wy_tsp7V6cU",
     "story_year": "2020",
     "universe_code": "fox-verse",
@@ -494,11 +860,40 @@
     ],
     "teams": [],
     "franchise": "blade-verse",
-    "overview": "Blade, een half-vampier half-mens, beschermt de mensheid tegen vampieren. Met zijn mentor Whistler jaagt hij op Deacon Frost, die een oude vampiergod wil oproepen.",
+    "overview": "The Daywalker known as \"Blade\" - a half-vampire, half-mortal man - becomes the protector of humanity against an underground army of vampires.",
+    "localized": {
+      "nl": {
+        "overview": "Blade is half mens/half vampier, doordat zijn moeder tijdens de zwangerschap gebeten werd. Blade is opgegroeid tot een vampierjager, uit op wraak voor z'n moeder. De vampiers, die geïnfiltreerd zijn in bijna elke organisatie, hebben het bloed van Blade nodig voor een speciaal ritueel waar mee ze de macht over de aarde willen krijgen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/dCsTsFX4PT9wewpKYaddwPHYI3A.jpg",
+        "overview": "En un mundo cohabitado en guerra por hombres y vampiros Blade es un vampiro que, al contrario que el resto, no se alimenta de humanos, y que pretende acabar con la raza de \"seres superiores\" que mordieron a su madre cuando estaba embarazada."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/u6PrOGJwwQuvhoIaJL25INbS3Z8.jpg",
+        "overview": "Após ser contaminado pelo sangue de uma criatura das trevas, Blade transformou-se num guerreiro imortal, metade-homem, metade-vampiro. Desde então, ele dedica-se a caçar o líder dos mortos-vivos Deacon Frost e seus asseclas, que estão planejando um grande plano para aumentar sua dominação sobre a raça humana."
+      },
+      "it": {
+        "overview": "Si narra la storia di Blade (Wesley Snipes), guerriero metropolitano metà uomo e metà vampiro che si propone di sterminare tutti i vampiri esistenti per difendere la razza umana e per vendicare sua madre, morsa da un vampiro poco prima della nascita del nostro eroe. L'acerrimo nemico di Blade è Deacon Frost (Stephen Dorff), che, con l'aiuto del computer riesce a tradurre il Libro di Erebo e a scoprire la formula per dare avvio al \"Bagno di sangue\": giorno in cui ogni uomo del mondo diventa un vampiro."
+      },
+      "tr": {
+        "overview": "Blade'in annesi, henüz Blade onun karnındayken vampirlerin acımasız saldırısı sonucunda katledilmiştir. İntikam ateşiyle yanıp tutuşan Blade, bilincini kazandığı günden itibaren kendisini vampirleri temizlemeye adamıştır. Henüz doğmamışken ucundan bulaştığı vampir saldırısı nedeniyle genlerinde onların özelliklerinden de bulunan Blade vampirler tarafından 'Gündüz Gezen' olarak isimlendirilmektedir. Blade'in kendileri için dev bir tehlike oluşturduğunu bilen vampirler de onu bir an önce avlamak istemektedirler."
+      },
+      "ar": {
+        "overview": "رجل نصفه بشر ونصفه مصاص دماء، يتحمّل ضوء الشمس ولا يعرف الرحمة مع بني جنسه، يكرّس حياته لحماية البشرية من جيش خفي من مصاصي الدماء يخطط للسيطرة على العالم."
+      },
+      "zh": {
+        "overview": "刀锋战士自小就被专门打造新式武器的吸血鬼猎人惠斯特（克里斯多佛森饰）收养，专门出入有吸血鬼出没的场所，拯救即将被消灭吞噬的人类，凭着他驾骑着银翼机车，手持无敌火力的巨型火焰枪，以及无敌旋风刀和身后背负着的那把长剑，不死的无敌战神刀锋战士所向披靡，只要他一出现，躲藏在人群当中的吸血鬼将无所遁形。 　　于是，在这个未来的世界中，刀锋战士成了人类和吸血鬼双方争夺生存空间下最勇猛的正义战士，也因此，吸血鬼领袖佛斯特（史蒂芬德尔饰）处心积虑要除去这心头大患，以完成他一统天下的大梦，他先利用刀锋战士的心理弱点给他致命的攻击，原来，刀锋出身时被吸血鬼血液浸满子宫，也成了半个吸血鬼，必须随时克制着自己对血的渴望。 　　佛特斯先是邀请刀锋战士加入邪恶势力的一方，只要他们两方联手，相信没有人可以逃过他们的力量，然而刀锋战士作为献祭品以请出血王，增强自己的力量。在正邪双方的互斗之下，究竟谁才能获得最后的胜利。"
+      },
+      "ja": {
+        "overview": "ブレイドはヴァンパイアと人間との間に生まれた混血で、人間を脅かすヴァンパイアを抹殺するために闘うヴァンパイア・ハンターだ。彼は母親を死に追いやった宿敵のヴァンパイア、フロストを追っていた。フロストは世界征服を狙い、暗黒院の書庫で古代予言書「マルガの書」をコンピュータで解読し、12人のヴァンパイアを生け贄に全能の力を得ようと企んでいた。ブレイドは彼らのアジト暗黒院に潜入、フロストがマルガを呼び起こす儀式を阻止しようとする。"
+      }
+    },
     "story_year": "1998",
     "universe_code": "blade-verse",
     "poster_url": "https://image.tmdb.org/t/p/w500/oWT70TvbsmQaqyphCZpsnQR7R32.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/7NKfxJrQn053UJeLftlx4m4NTzo.jpg"
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/7NKfxJrQn053UJeLftlx4m4NTzo.jpg",
+    "trailer_url": "https://www.youtube.com/watch?v=O2Y3FFFIvRI"
   },
   {
     "tmdb_id": 36586,
@@ -526,11 +921,40 @@
       "Bloodpack"
     ],
     "franchise": "blade-verse",
-    "overview": "Blade wordt gedwongen een ongemakkelijk bondgenootschap te sluiten met het vampiergenootschap wanneer een nieuwe stam mutant-vampieren — de Reapers — zowel mensen als vampieren bedreigt.",
+    "overview": "Blade forms an uneasy alliance with the vampire council in order to combat the Reapers, who are feeding on vampires.",
+    "localized": {
+      "nl": {
+        "overview": "Er heeft zich een vreemde mutatie voorgedaan in de vampierenwereld, genaamd The Reaper. De bloeddorst van deze vampieren is zo groot dat ze het op zowel mensen als andere vampiers voorzien hebben. Blade en Whistler besluiten samen te werken met The Bloodpackt, een elite team vampiers, aangezien ze dit maal een gezamenlijk doel hebben."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/4upKg9wQ6P86CjSlqI7wQ3ZM3Dz.jpg",
+        "overview": "Una nueva raza de vampiros, los Reapers, surge para atacar tanto a los humanos como a los de su propia raza, causando el terror. El Consejo de la Sombra, un grupo de vampiros que teme por su supervivencia y que tiene su sede en Praga, contacta con Blade para que acabe con ellos."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/yUJXJoq4aaGy81dIrKSKSY3Cn50.jpg",
+        "overview": "Blade é um ser meio homem, meio vampiro que é consumido pelo desejo de vingança contra os seres que atacaram sua mãe antes mesmo dele nascer e fizeram com que ele se tornasse o que é atualmente. Com isso, ao crescer Blade iniciou uma verdadeira cruzada pessoal para combater e eliminar os vampiros, mas agora uma nova raça mais poderosa chamada reapers, criada a partir de cruzamentos genéticos entre humanos e vampiros, ameaça eliminar ambas as raças. Visto isso, Blade se alia aos seus maiores inimigos para que, juntos, possam combater esta nova raça de seres."
+      },
+      "it": {
+        "overview": "Metà uomo e metà vampiro, il suo destino è, come noto, quello di combattere i vampiri. Ma ora sono proprio le creature delle tenebre a invocarne l'aiuto, proponendogli di allearsi con un commando composto dai vampiri più potenti, in origine creato proprio per sconfiggere Blade. Lo scopo è quello di eliminare una nuova razza di vampiri mutanti, che uccidono persino gli altri vampiri."
+      },
+      "tr": {
+        "overview": "İşte \"insancıl\" vampir Blade, yeniden görev başında! Yine tepelemesi gereken onlarca Şam Şeytanı, gulyabani ve ecinni vampirler, karanlıkta fink atmaktadır. En azılıları olan Reaper, vampirler arasında bile bir korku yaratan bir mutant vampirdir. Bir kaza sonucunda ortaya çıkmıştır ve sadece insanların değil vampirlerin de türünü sürdürmesi konusunda bir tehdit oluşturmaktadır. Yarı vampir-yarı insan olan vampir avcısı Blade ise tehlikenin farkındadır. Bu kez Whistler ve Scud gibi iki destekçisini yanına alarak oluşan bu büyük tehlikenin önünü kesmeye çalışacaktır."
+      },
+      "ar": {
+        "overview": "يعقد صائد مصاصي دماء تحالفًا قلقًا مع مجلس مصاصي الدماء لمواجهة سلالة متحورة جديدة تتغذى على مصاصي الدماء والبشر معًا، وتهدد بفناء الجنسين."
+      },
+      "zh": {
+        "overview": "在这个纷扰复杂的世界上，灾难总是从最隐蔽的角落里出现，正义与邪恶的战争也永远会在不知名的地方继续着。 　　新世纪到来没多久，一种不知名的新病毒便意外诞生了。被这种可怕的病毒感染后，无论是人类或是吸血鬼，都会演变为令人发指的吸血变种——“收割者（Reapers）”。收割者有着永无止境的嗜血欲望，因此他们较之吸血鬼更加残忍恐怖。更为骇人的是“收割者”口器会张开里面有吸血触手，一经触碰人类，就能吸干人血！ 　　为了对抗这种可怕的怪物，保护人类的未来，刀锋战士也需要寻求必要的协助。在与吸血鬼长老会达成停战协议后，刀锋战士与吸血鬼组织Bloodpack结成联盟，准备一道对抗共同的敌人——收割者！ 　　在新伙伴斯库德的帮助下，刀锋战士为了拯救自己好友惠斯特，杀向了收割者的老巢。收割者背后有一场巨大的阴谋。至此，一场腥风“血”雨是免不了的，只怕观众届时还须多带把雨伞，以免溅得自己一身血。"
+      },
+      "ja": {
+        "overview": "メカの天才スカッドを新たな相棒にしたブレイドは、ヴァンパイアのアジトを襲撃。とらわれた相棒ウィスラーを取り戻すがその矢先、今度は逆にブレイドの隠れ家が発見されてしまう。戦闘態勢を敷くブレイドたちだが、現われたヴァンパイア部隊は休戦を申し入れてきた。人間もヴァンパイアも根絶させたい新種族リーパーズに対抗するため、一時的に手を結ぼうという。ブレイドはウィスラーら仲間に反対されるが、提案を受け入れる。"
+      }
+    },
     "story_year": "2002",
     "universe_code": "blade-verse",
     "poster_url": "https://image.tmdb.org/t/p/w500/wAn6VYamKbnOtfyTZ6arVtkMzDv.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/86b0NGY1i0bt3ckhkcHxiCSMxk1.jpg"
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/86b0NGY1i0bt3ckhkcHxiCSMxk1.jpg",
+    "trailer_url": "https://www.youtube.com/watch?v=fcCQ7xk8zzM"
   },
   {
     "tmdb_id": 36648,
@@ -558,11 +982,40 @@
       "Nightstalkers"
     ],
     "franchise": "blade-verse",
-    "overview": "De vampieren wekken hun oorspronkelijke voorvader Drake op om Blade te vernietigen. Blade sluit zich aan bij de Nightstalkers — een groep jonge vampierjagers — voor het ultieme gevecht.",
+    "overview": "For years, Blade has fought against the vampires in the cover of the night. But now, after falling into the crosshairs of the FBI, he is forced out into the daylight, where he is driven to join forces with a clan of human vampire hunters he never knew existed—The Nightstalkers. Together with Abigail and Hannibal, two deftly trained Nightstalkers, Blade follows a trail of blood to the ancient creature that is also hunting him—the original vampire, Dracula.",
+    "localized": {
+      "nl": {
+        "overview": "De vampiernatie heeft een duister plan bedacht om Blade te laten opdraaien voor een reeks brutale moorden. Om zichzelf te redden, moet Blade zijn krachten bundelen met een groep menselijke vampierjagers, de 'Nightstalkers'. Abigail, de dochter van zijn mentor Whistler en Hannibal King, een van de 'Nightstalkers', staan Blade bij in de ultieme strijd tegen de vampieren."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/8GiUVbr73cHe68d4ybpxDbeReZP.jpg",
+        "overview": "Durante años, Blade ha luchado contra los vampiros sin que el mundo supiera lo que sucedía en los bajos fondos. Pero ahora, tras caer en las redes del FBI, se ve forzado a salir a la luz del día para unir sus fuerzas con un clan de humanos cazadores de vampiros que nunca supo que existían, los Nightstalkers. Junto a Abigail y Hannibal, Blade sigue la pista de una Antigua criatura que lo está acechando el vampiro original: Drácula."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/O8iPtrxt7G4nIh5rrx4BwOwc1M.jpg",
+        "overview": "Blade, agora um homem procurado pelo FBI, deve unir forças com os Nightstalkers para enfrentar seu inimigo mais desafiador ainda: Drácula."
+      },
+      "it": {
+        "overview": "Blade questa volta se la deve vedere con Dracula Il cacciatore di vampiri Blade e il suo mentore Whister si mettono sulle tracce del temibile vampiro Drake, dotato di poteri straordinari che gli consentono di affrontare anche la luce del giorno..."
+      },
+      "tr": {
+        "overview": "Uzun zamandır vampirlerle savaşan ve onları yok etmek için canını dişine takan Blade, başarılı bir vampir avcısıdır. Haliyle bu süre içerisinde kendine epeyce güçlü düşmanlar edinir ve bu güçlü vampirlerin kurduğu kimi tuzaklar neticesinde FBI'ın arananlar listesine girer. Vampirler artık hiç olmadıkları kadar güçlüdür ve FBI nedeniyle gece çalışamayan Blade, görevini yalnızca gündüz vakti yerine getirebilmektedir. Bunun sayesinde de daha önce karşılaşmadığı bir grup vampir avcısıyla tanışır. Bu esnada dünya kötülükle tanışmak üzeredir. Vampir avcılarının birleşip güçlendiğini duyan vampirler 'ilk' efendilerini hayata döndürüp ayaklanırlar. Bu ilk vampir ise ürkütücü 'Drakula'nın ta kendisidir. Şimdi bir hayli güçlü olan iki taraf arasında korkutucu bir savaş başlamak üzeredir."
+      },
+      "ar": {
+        "overview": "بليد مصاص الدماء يسعى للخير ومحاربة شرور مصاصى الدماء الأخرين كما أنه مطلوب من قبل مكتب التحقيقات الفيدرالي للانضمام الى القوات مع متعقبي الليل لمواجهة عدو خطير وهو دراكولا، وذلك بعد ان وجد بليد نفسه محاصرًا من قبل الأعداء وحده."
+      },
+      "zh": {
+        "overview": "这个世界上总是有两种势力，一方是邪恶的黑暗势力，而另一方则是永远和黑暗势力相抗争的正义的力量。黑暗势力似乎一刻都不会安宁，他们总是不甘心一直“黑暗”下去。在遥远的沙漠深处，吸血鬼的首领唤醒了沉睡七千年的吸血鬼德雷克(多米尼克·珀塞尔饰)，这位古老的吸血鬼家族的祖先因为纯正的血统而拥有吸血鬼后辈永远无法企及的超强法力，那就是阳光无法阻挡他的黑暗力量，对于其他吸血鬼来说是致命的阳光对他却没有任何的影响，他在白天还能自由行动。吸血鬼们将他唤醒的目的是希望通过对他基因的研究，找出吸血鬼对抗日光的秘密。"
+      },
+      "ja": {
+        "overview": "社会に紛れたヴァンパイアと戦う闇のヒーロー、ブレイドは敵のひとりを射殺するが、相手がヴァンパイアの奴隷と化した人間だったことから殺人犯として拘束される。相棒ウィスラーの娘アビゲイルと武器の達人ハンニバル・キングに救われたブレイドは、2人の案内で人間のヴァンパイア・ハンター組織“ナイトウォーカー”と合流する。組織は彼に、かつてはドラキュラと呼ばれたヴァンパイアの始祖・ドレイクが復活したことを告げる。"
+      }
+    },
     "story_year": "2004",
     "universe_code": "blade-verse",
     "poster_url": "https://image.tmdb.org/t/p/w500/6f7iXvPOnf83MaLB1JmPzUor1rr.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/63eAFgJtN6ZTyFFzlAOoZLhlYqc.jpg"
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/63eAFgJtN6ZTyFFzlAOoZLhlYqc.jpg",
+    "trailer_url": "https://www.youtube.com/watch?v=qcHEDGs7eAY"
   },
   {
     "tmdb_id": 335983,
@@ -591,9 +1044,38 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "poster_url": "https://image.tmdb.org/t/p/w500/6H7WSV1ecBWauj0XqWYl8BiGQ2L.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/hNsYUryiwxcdeTMkaBcPF3iEg0p.jpg",
-    "overview": "Journalist Eddie Brock raakt verbonden met een buitenaards symbioot genaamd Venom, wat hem buitengewone krachten geeft. Samen moeten ze de plannen van een meedogenloze ondernemer stoppen.",
+    "overview": "Investigative journalist Eddie Brock attempts a comeback following a scandal, but accidentally becomes the host of Venom, a violent, super powerful alien symbiote. Soon, he must rely on his newfound powers to protect the world from a shadowy organization looking for a symbiote of their own.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6H7WSV1ecBWauj0XqWYl8BiGQ2L.jpg",
+        "overview": "Het verhaal volgt de fotojournalist Eddie Brock, die verbonden raakt met een symbiont, ofwel een buitenaardse levensvorm. Samen staan ze beter bekend onder de naam 'Venom'. Al snel groeit Eddie onder deze naam uit tot een antiheld die de onschuldigen probeert te beschermen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/jMBTJQiHAyGlZR05J2sq5coA6ew.jpg",
+        "overview": "Eddie Brock es un consolidado periodista y astuto reportero que está investigando una empresa llamada Fundación Vida. Esta fundación, dirigida por el eminente científico Carlton Drake, está ejecutando secretamente experimentos ilegales en seres humanos y realizando pruebas que involucran formas de vida extraterrestres y amorfas conocidas como simbiontes. Durante una visita furtiva a la central, el periodista quedará infectado por un simbionte. Comenzará entonces a experimentar cambios en su cuerpo que no entiende, y escuchará una voz interior, la del simbionte Venom, que le dirá lo que tiene que hacer. Cuando Brock adquiera los poderes del simbionte que le usa como huésped, Venom tomará posesión de su cuerpo, convirtiéndole en un despiadado y peligroso súpervillano."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/e4SJKPH8muigUI8VcZtkqWJvEz1.jpg",
+        "overview": "O jornalista Eddie Brock desenvolve força e poder sobre-humanos quando seu corpo se funde com o alienígena Venom. Dominado pela raiva, Venom tenta controlar as novas e perigosas habilidades de Eddie."
+      },
+      "it": {
+        "overview": "Eddie Brock si sente un uomo finito dopo aver perso tutto, lavoro e fidanzata compresi. Proprio quando tocca il fondo, diventa l'ospite di un alieno simbionte che dimostra di avere dei super-poteri e si trasforma in Venom. Saranno sufficienti i poteri di questo protettore letale per sconfiggere grandi forze del male?"
+      },
+      "tr": {
+        "overview": "Eddie Brock, işi ve sevgilisi dâhil her şeyini kaybetmiş umutsuz bir adamdır. Hayatının en kötü zamanında, onu Venom'a dönüştürecek ve süper güçlere sahip olmasını sağlayacak bir Symbiote'un taşıyıcısı olur. Bu güçler, bu yeni ölümcül koruyucunun, büyük kötü güçleri özellikle de daha güçlü ve daha silahlı Symbiote rakibi Riot'u yenmesi için yeterli olacak mı?"
+      },
+      "ar": {
+        "overview": "عندما يستحوذ إدي بروك على قوه خارقه من السمبيود، سيكون عليه أن يطلق سراح - فينوم -  من أجل إنقاذ حياته."
+      },
+      "zh": {
+        "overview": "记者埃迪·布洛克在调查生命基金会老板德雷克时，意外发现其隐藏的秘密，却也因此丢掉工作，与女友安妮的感情破裂。此后，生命基金会内部人员找到埃迪，希望他帮助揭露德雷克进行人体实验的真相。潜入实验室调查时，埃迪意外被来自外星的共生体“毒液”附身，从此与这个性格暴烈、能力强大的外星生命共享同一个身体。面对生命基金会的追捕和更加危险的共生体威胁，原本互不适应的埃迪与毒液不得不学会共存，并共同面对接踵而来的危机……"
+      },
+      "ja": {
+        "overview": "敏腕記者エディ・ブロックは、人体実験で死者をだしているという＜ライフ財団＞の真相を追う中、シンビオートと呼ばれる地球外生命体を発見し接触してしまう。この意思を持った生命体との接触により、エディの体は寄生され一体化し、ヴェノムとなる。ヴェノムはそのグロテスクな体で容赦なく人を襲って喰らう。エディは自分自身をコントロールできなくなる危機感を覚える一方、少しずつその力に魅了されていく。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=xLCn88bfW1o",
     "story_year": "2018",
     "universe_code": "sony-verse"
@@ -625,9 +1107,38 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "poster_url": "https://image.tmdb.org/t/p/w500/llKbKViMrfXsHGOB2GBAmYxtE5L.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/pzKsRuKLFmYrW5Q0q8E8G78Tcgo.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/eENEf62tMXbhyVvdcXlnQz2wcuT.jpg",
-    "overview": "Eddie Brock en Venom moeten afrekenen met seriemoordenaar Cletus Kasady die zijn eigen symbioot krijgt — Carnage — en een spoor van chaos door San Francisco trekt.",
+    "overview": "After finding a host body in investigative reporter Eddie Brock, the alien symbiote must face a new enemy, Carnage, the alter ego of serial killer Cletus Kasady.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/llKbKViMrfXsHGOB2GBAmYxtE5L.jpg",
+        "overview": "Eddie Brock probeert zijn dagelijkse leven en carrière als journalist weer op te pakken. De symbiont daarentegen wil alleen maar de rol van dodelijke beschermer spelen; bad guys in elkaar slaan en zijn bodemloze honger stillen. Daarnaast heeft een sadistische moordenaar, Carnage genaamd, het op Eddie gemunt en lijkt een confrontatie onvermijdelijk."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/b0j9rHYpRML7dKm5xw9e97HTDJF.jpg",
+        "overview": "Eddie Brock  y su simbionte Venom todavía están intentando descubrir cómo vivir juntos cuando un preso que está en el corredor de la muerte se infecta con un simbionte propio."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/h5UzYZquMwO9FVn15R2eK2itmHu.jpg",
+        "overview": "Em busca de seu próximo furo de reportagem, o jornalista Eddie Brock consegue uma entrevista exclusiva com Cletus Kasady, um assassino no corredor da morte, que descobre o segredo de Eddie e se torna o hospedeiro de Carnificina, um simbionte aterrorizante e ameaçador. Eddie e Venom precisam superar sua relação atribulada e trabalhar em conjunto para derrotar Carnificina."
+      },
+      "it": {
+        "overview": "Alla ricerca del suo prossimo scoop, il giornalista Eddie Brock ottiene un'intervista esclusiva con un assassino incarcerato nel braccio della morte, Cletus Kasady, che scopre il segreto di Eddie e diventa l'ospite di Carnage, un simbionte minaccioso e terrificante. Eddie e Venom devono andare oltre il loro rapporto controverso e collaborare per sconfiggere Carnage."
+      },
+      "tr": {
+        "overview": "Büyük bir haber bulmak için koşturan gazeteci Eddie Brock, Cletus Kasady adında idam mahkûmu bir katil ile özel röportaj yapma fırsatını yakalar. Cletus, Eddie'nin sırrını keşfederek dehşet verici bir ortak yaşam formu olan Carnage'in konağı hâline gelir. Eddie ve Venom ilişkilerindeki çekişmeleri bir kenara bırakarak Carnage'in yenmek için beraber çalışmak zorundadır."
+      },
+      "ar": {
+        "overview": "في الوقت الذي يجتهد فيه \"إيدي بروك\" و\"فينوم\" لخوض غمار علاقتهما الشائكة، يظهر تهديد جديد من القاتل المتسلسل \"كليتوس كاسادي\" وكائن فضائي جديد مُعايش."
+      },
+      "zh": {
+        "overview": "成为毒液的宿主后，调查记者埃迪·布洛克仍在努力适应与这个外星共生体共同生活。两者性格迥异，毒液旺盛的破坏欲和食欲更让埃迪每天疲于应付。与此同时，被关押的连环杀手克莱图斯·卡萨迪主动联系埃迪，希望由他记录自己的故事。一次意外的接触却让克莱图斯获得了共生体的力量，一个比毒液更加狂暴危险的存在——“屠杀”由此诞生。随着克莱图斯重获自由，埃迪与毒液也不得不结束彼此的争执，共同面对这个前所未有的强敌……"
+      },
+      "ja": {
+        "overview": "地球外生命体のシンビオートは、ジャーナリストのエディ に寄生したものの、食欲を制限されてストレスを溜め込んでいた。そんな折、未解決事件を追うエディは、刑務所に収監中の死刑囚クレタス・キャサディ と再会する。猟奇殺人を繰り返し、死刑執行が迫るクレタスは突然エディの腕にかみつき、彼の血液が普通の人間とは違うことに気づく。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=GVwq2HlKYpE",
     "story_year": "2021",
     "universe_code": "sony-verse"
@@ -654,9 +1165,38 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "poster_url": "https://image.tmdb.org/t/p/w500/swi9bJvi1aoyMpW7PpURR9JgOrF.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg",
-    "overview": "In het laatste hoofdstuk van de trilogie staan Eddie en Venom voor hun zwaarste uitdaging wanneer een nieuwe buitenaardse dreiging op aarde arriveert en ze het ultieme offer moeten brengen.",
+    "overview": "Eddie and Venom are on the run. Hunted by both of their worlds and with the net closing in, the duo are forced into a devastating decision that will bring the curtains down on Venom and Eddie's last dance.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/swi9bJvi1aoyMpW7PpURR9JgOrF.jpg",
+        "overview": "Eddie en Venom worden gezochte vluchtelingen. Opgejaagd door hun beide werelden en met het net dat zich sluit, wordt het duo gedwongen tot een verwoestende beslissing die het lot van hun partnerschap en zelfs hun leven zal bepalen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/toZiAd0n0NKhiuHTiGk7kBMmhtG.jpg",
+        "overview": "Eddie y Venom están a la fuga. Perseguidos por sus sendos mundos y cada vez más cercados, el dúo se ve abocado a tomar una decisión devastadora que hará que caiga el telón sobre el último baile de Venom y Eddie."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/p8CHaGudwUzBSU7dTjzMd71Iv4M.jpg",
+        "overview": "Eddie e Venom estão fugindo. Perseguidos pelos dois mundos, a dupla é forçada a tomar uma decisão devastadora que vai fechar as cortinas da última rodada de Venom e Eddie."
+      },
+      "it": {
+        "overview": "In Venom: The Last Dance, Tom Hardy torna a interpretare Venom, uno dei più celebri e complessi personaggi della Marvel. Nel film conclusivo della trilogia, Eddie e Venom sono in fuga. Mentre il cerchio si stringe attorno a loro, i due protagonisti sono costretti a prendere una decisione sconvolgente che farà calare il sipario sul loro “ultimo ballo”."
+      },
+      "tr": {
+        "overview": "Artık tek vücutta yaşamaya alışmış Eddie Brock ile Venom, bu kez kendi dünyaları tarafından aranan birer kaçak durumundalar. Kaçışları sırasında, onları zor bir karar vermeye iten olaylar gelişiyor. Bu karar, Eddie ve Venom’un son dansının perdelerini kapatacak."
+      },
+      "ar": {
+        "overview": "يشكل الفصل الأخير في رحلة إيدي بروك (الذي يؤديه توم هاردي) والسمبيوت الفضائي فينوم. الفيلم يستعرض صراع الثنائي في مواجهة أعداء جدد، منهم شخصية شريرة تدعى \"كنول\"، بينما يواجهان مطاردة مستمرة تضطرهما لاتخاذ قرارات مصيرية ومدمرة لضمان بقائهما على قيد الحياة."
+      },
+      "zh": {
+        "overview": "埃迪·布洛克和毒液再次踏上逃亡之路，却发现这一次的敌人远比以往更加危险。一边是人类神秘研究组织的穷追猛打，另一边，共生体之神纳尔也将目光投向他们，并派出凶残的异噬体展开猎杀。面对来自地球与外星的双重追捕，埃迪和毒液不得不继续并肩作战，在一次次生死危机中寻找逃出生天的机会。然而，随着更大的威胁逐渐逼近，这对相伴已久的亡命搭档也将面对一场可能改变彼此命运的最终考验……"
+      },
+      "ja": {
+        "overview": "＜俺たち２人＞でいることが、世界を破滅に導く。  ヴェノムに隠された秘密を知る、無の神にして世界の破壊者ヌルが、２人を分かつ最大最凶の敵として登場！  シリーズ最大スケールで描かれる２人の決死の逃亡劇と、ヴェノムの秘密を狙って容赦なく立ちはだかる最強の敵、シンビオートの創造主ヌルとの壮絶な戦い。  「あいつは相棒なんだ」「エディ、最期まで一緒だ」  あたり一面が火の海と化すほどのラストの死闘の末に、＜俺たち＞２人が迎える最終章(ラストダンス)とは・・。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=FKBN1qAzW3s",
     "story_year": "2024",
     "universe_code": "sony-verse"
@@ -684,9 +1224,37 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "poster_url": "https://image.tmdb.org/t/p/w500/rfMwV6rCQ2RMKnk6xsSyDgFnqYl.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/Av8Z2jZhEm1FLkFzMThzz9hndJF.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/jzWT0zd8U77fqWg5WgUfYaMzSFz.jpg",
-    "overview": "Dr. Michael Morbius probeert zijn zeldzame bloedziekte te genezen met een gevaarlijk experiment met vleermuizen-DNA. Het werkt, maar de bijwerking transformeert hem in een levende vampier.",
+    "overview": "Dangerously ill with a rare blood disorder, and determined to save others suffering his same fate, Dr. Michael Morbius attempts a desperate gamble. What at first appears to be a radical success soon reveals itself to be a remedy potentially worse than the disease.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/rfMwV6rCQ2RMKnk6xsSyDgFnqYl.jpg",
+        "overview": "In plaats van zichzelf te redden van een zeldzame bloedziekte, verandert biochemicus Michael Morbius zichzelf in een soort van vampier, met de bijbehorende dorst naar bloed. Morbius walgt van zijn eigen bloedlust, en daarom gaat hij op zoek naar criminelen waarvan hij vindt dat ze onwaardig leven. In de wereld van Spider-Man."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/4jcJHqIVsb4MFdYrDajXeEVlDvH.jpg",
+        "overview": "Peligrosamente enfermo de un extraño trastorno sanguíneo, y determinado a salvar a otras personas que padecen su mismo destino, el doctor Morbius intenta una apuesta desesperada. Lo que en un principio parece ser un éxito radical, pronto se revela como un remedio potencialmente peor que la enfermedad."
+      },
+      "pt": {
+        "overview": "Gravemente doente com um raro distúrbio sanguíneo e determinado a salvar outros sofrendo o mesmo destino, o Dr. Morbius tenta uma aposta desesperada. O que primeiramente parece ser um sucesso radical, libera uma escuridão dentro dele e transforma esse médico em um caçador."
+      },
+      "it": {
+        "overview": "Infetto da una rara e pericolosa malattia del sangue, determinato a salvare chiunque sia destinato a subire la sua stessa sorte, il Dr. Morbius tenta una scommessa disperata. Quello che inizialmente sembra essere un successo si rivela presto un rimedio potenzialmente più pericoloso della malattia stessa."
+      },
+      "tr": {
+        "overview": "Morbius, tedavisi olmayan bir kan hastalığını, deneysel bir yöntem ile tedavi etmeye çalışır. Hastalığı, elektroşok terapisi ve vampir yarasaları ile iyileştirmeye çalışan Morbius, korkunç bir sonuçla karşı karşıya kalır. Deneysel tedavi ile vampire dönüşen Morbius'un hayatında artık hiçbir şey eskisi gibi olmayacaktır. Birçok zorlu durumla mücadele etmek zorunda kalan Morbius'un hayatta kalmak için sürekli kana ihtiyacı vardır ve artık ışığı çıkması imkansızdır. Bu sorunların yanı sıra o, birçok insanüstü güce de sahip olur."
+      },
+      "ar": {
+        "overview": "يعاني من مرض خطير مع اضطراب دم نادر ، وعازمًا على إنقاذ الآخرين الذين يعانون من نفس المصير ، يحاول الدكتور مايكل موربيوس القيام بمقامرة يائسة. ما يبدو للوهلة الأولى أنه نجاح جذري سرعان ما يكشف عن نفسه على أنه علاج يحتمل أن يكون أسوأ من المرض."
+      },
+      "zh": {
+        "overview": "莫比亚斯博士身患一种罕见的血液疾病，命不久矣的他决心找到治疗方法拯救其他同病患者。为此，他孤注一掷试图根除疾病。一开始一切似乎都成功了，但他的内心深处有一股黑暗却无端释放。善念能否压制住邪恶，还是莫比亚斯会屈服于这神秘的欲望？"
+      },
+      "ja": {
+        "overview": "天才医師マイケル・モービウスは幼い頃から血液の難病を患っていた。同じ病に苦しみ、兄弟のように育った親友マイロのためにも治療法を見つけ出そうと、コウモリの血清を投与するという危険な方法を試すことに―。彼の身体は驚くべき変化を遂げ、超人的な筋力、スピード、飛行力に加え、周囲の状況を感知するレーダー能力まで手にするが、その代償として得たのが抑えきれない“血への渇望”だった。人工血液を飲みながら、＜人間＞としての意識を保とうとするマイケルの前に、生きるために血清を投与してほしいと懇願するマイロが現れる。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=wG2TjtueeSU",
     "story_year": "2022",
     "universe_code": "sony-verse"
@@ -715,11 +1283,41 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "overview": "Het origin-verhaal van een van Marvel's meest iconische schurken. Sergei Kravinoff's complexe relatie met zijn meedogenloze vader zet hem op het pad om de grootste jager ter wereld te worden.",
+    "overview": "Kraven Kravinoff's complex relationship with his ruthless gangster father, Nikolai, starts him down a path of vengeance with brutal consequences, motivating him to become not only the greatest hunter in the world, but also one of its most feared.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/uDEodcDQIn9L4h7tABC65KCMLJM.jpg",
+        "overview": "De Russische immigrant Sergei Kravinoff heeft van zijn vader, gangsterbaas Nikolai, steeds te horen gekregen zich nooit zwak te tonen. Nadat hij in zijn tienerjaren een leeuwenaanval weet te overleven, beschikt hij over superkrachten. Sindsdien heeft hij een reputatie opgebouwd als de meest gevreesde mythische jager Kraven the Hunter. Hij moet het opnemen tegen \"The Rhino\" en zijn handlangers, die zijn broer hebben ontvoerd."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/gabWTSVhzltlKkmcqPoJmjKJxyb.jpg",
+        "overview": "Kraven, un hombre cuya compleja relación con su despiadado padre, Nikolai Kravinoff, le hace emprender un camino de venganza con brutales consecuencias, motivándole a convertirse no sólo en el mejor cazador del mundo, sino también en uno de los más temidos."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/pWvQsP9o1MQ4vQNjpL9QeYFXKOs.jpg",
+        "overview": "Sergei Kravinoff é um grande caçador, que toma um soro mágico que lhe dá habilidades sobre-humanas e uma vida mais longa."
+      },
+      "it": {
+        "overview": "Nikolaj Kravinoff, boss del crimine russo insensibile e violento, alleva i figli Sergej e Dimitri come se dovessero divenire dei predatori alpha. Il giorno della morte della moglie, suicida, decide di portarli con sé in Tanzania per una battuta di caccia contro Czar, un leone gigantesco. Sergej viene ferito gravemente dalla belva, ma in suo aiuto accorre Calypso, una ragazza del luogo, che gli fa bere una pozione che, secondo la leggenda, ha dei poteri magici. Sergej risulta clinicamente morto, ma improvvisamente si risveglia con dei superpoteri: il suo sangue si è mescolato a quello del leone e ora è il cacciatore perfetto: fortissimo, agilissimo e implacabile con i nemici. Decide quindi di fare l'opposto del padre e dedicarsi a braccare i peggiori criminali in circolazione."
+      },
+      "tr": {
+        "overview": "Avcı Kraven, Marvel'ın en ikonik kötü adamlarından birinin nasıl ve neden ortaya çıktığına dair farklı bir hikâye. Örümcek-Adam ile olan nam salmış kan davasından önce geçen filmin başrolünde Aaron Taylor-Johnson yer alıyor."
+      },
+      "ar": {
+        "overview": "تدور أحداث الفيلم حول مهاجر روسي يُدعى سيرجي كارفينوف، يدخل في مهمة لإثبات أنه أهم وأكبر صائد في العالم."
+      },
+      "zh": {
+        "overview": "少年谢尔盖·克拉维诺夫的父亲崇尚“强者为王”，对后代施行野蛮残酷的狼性教育，而在一次狩猎之中，经历野生雄狮袭击的谢尔盖被父亲抛弃。他在濒死之际意外因为狮子血液而产生变异，成为拥有超常力量的猎人克莱文，从此踏上向父亲复仇之路，而犀牛人的出现，似乎也预示了更大的阴谋。"
+      },
+      "ja": {
+        "overview": "幼い時に母親を亡くした少年セルゲイは、冷徹な父親から「強き者が生き残る。相手を全て獲物と思え。」という精神を叩きこまれて育つが、その軟弱な性分から父親の期待に応えられずにいた。ある日、父親と共に狩猟に出たセルゲイは、ライオンに襲われ生死を彷徨う事態に。死と直面し、やがて彼の中である＜本能＞が目覚める──。「父親がもたらした悪を始末する」と言いながら次々と＜狩り＞を実行していくが、その狂気は次第に暴走してゆく──。"
+      }
+    },
     "story_year": "2024",
     "universe_code": "sony-verse",
     "poster_url": "https://image.tmdb.org/t/p/w500/1GvBhRxY6MELDfxFrete6BNhBB5.jpg",
-    "backdrop_url": "https://image.tmdb.org/t/p/w1280/bGGjyPqtNc8hhGkPo8W8D8t90bW.jpg"
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/bGGjyPqtNc8hhGkPo8W8D8t90bW.jpg",
+    "trailer_url": "https://www.youtube.com/watch?v=hR1-ihzff3I"
   },
   {
     "tmdb_id": 634492,
@@ -746,9 +1344,38 @@
     ],
     "teams": [],
     "franchise": "ssu",
-    "poster_url": "https://image.tmdb.org/t/p/w500/1FC91fGkpPwltrqSzvOwC3YLLng.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/rULWuutDcN5NvtiZi4FRPzRYWSh.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/pwGmXVKUgKN13psUjlhC9zBcq1o.jpg",
-    "overview": "Paramedicus Cassandra Webb ontdekt dat ze de toekomst kan zien na een bijna-doodervaring. Ze moet drie jonge vrouwen beschermen die het doelwit zijn van een mysterieuze vijand.",
+    "overview": "Forced to confront revelations about her past, paramedic Cassandra Webb forges a relationship with three young women destined for powerful futures...if they can all survive a deadly present.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/1FC91fGkpPwltrqSzvOwC3YLLng.jpg",
+        "overview": "Cassandra Webb is een paramedicus uit New York die tekenen van helderziendheid begint te vertonen. Gedwongen om openbaringen over haar verleden aan te vechten, moet ze drie jonge vrouwen beschermen tegen een dodelijke tegenstander die hen wil vernietigen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/blq050GHBt0Fzx1j9FvohaEuknJ.jpg",
+        "overview": "Cassandra Webb es una paramédica en Manhattan que podría tener habilidades clarividentes. Obligada a enfrentarse a sucesos que se han revelado de su pasado, crea una relación con tres jóvenes destinadas a tener un futuro poderoso... si consiguen sobrevivir a un presente mortal."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/oLo24iTLbvJAMGr3xcwosXGeCFG.jpg",
+        "overview": "Depois de sobreviver a um terrível acidente, a paramédica Cassandra Webb começa a desenvolver habilidades de clarividência. Forçada a enfrentar revelações sobre seu passado, ela estabelece um relacionamento com três jovens destinadas a futuros poderosos... se todas conseguirem sobreviver a um presente mortal."
+      },
+      "it": {
+        "overview": "\"Nel frattempo, in un altro universo...\", Madame Web è la storia delle origini di una delle eroine più enigmatiche dei fumetti Marvel. Dakota Johnson interpreta la protagonista, Cassandra Webb, un paramedico di Manhattan con poteri di chiaroveggenza. Costretta a confrontarsi con alcune rivelazioni del suo passato, stringe un legame con tre giovani donne destinate a un futuro straordinario ma che dovranno sopravvivere a un presente pieno di minacce."
+      },
+      "tr": {
+        "overview": "Film, paramedik olarak çalışırken gelecekte olacakları görmeye başlayan Cassandra Webb'in, ilerleyen dönemde örümcek güçleriyle farklı süper kahramanlara evrilecek üç genç kadını, hayatlarını tehdit eden bir tehlikeden korumaya çalışmasını konu ediniyor."
+      },
+      "ar": {
+        "overview": "قصة أصل العراف المعروف باسم مدام ويب ، الذي تسمح لها قدراته النفسية برؤية عالم العنكبوت."
+      },
+      "zh": {
+        "overview": "急救护工凯茜因一场意外发现自己能够预知未来，在探寻能力起源的过程中，她成为了蜘蛛夫人，她与三位蜘蛛女的命运紧密联结在一起。面对反派“毒蜘蛛”以西结的追杀，蜘蛛夫人试图找明原因。穿梭在时间线中的她们将如何利用预知未来的能力改变世界命运？"
+      },
+      "ja": {
+        "overview": "アメリカ・ニューヨーク。救命士として懸命に働いていたキャシー・ウェヴ（ダコタ・ジョンソン）は、ある日、生死を彷徨う事故に遭い、それをきっかけに“未来予知”の能力を手にする。突如覚醒した能力に戸惑うキャシーだったが、未来を予知するだけでなく、自分の意思で未来を変えられる事が分かってくる。そんなある日、キャシーは偶然出会った3人の少女が、黒いマスクとスーツに身を包んだ謎の男に殺害される未来を見たことから、図らずもその男から少女たちを守ることに……。ある重要な秘密を持つとされる少女たちは一体何者なのか。そして、キャシーと同じく未来が見える黒いマスクとスーツの男は、どこからやって来たのか。やがて全ては、キャシー出生の秘密とともに、壮大な“運命”の糸で結びついてゆく……。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=s_76M4c4LTo",
     "story_year": "2003",
     "universe_code": "sony-verse"
@@ -781,9 +1408,37 @@
     ],
     "teams": [],
     "franchise": "raimi-spiderman",
-    "poster_url": "https://image.tmdb.org/t/p/w500/gh4cZbhZxyTbgxQPxD0dOudNPTn.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/sWvxBXNtCObisPjEHMHGbTMrSuL.jpg",
-    "overview": "Peter Parker is een verlegen tiener die wordt gebeten door een genetisch gemanipuleerde spin. Hij krijgt bovenmenselijke krachten en besluit deze te gebruiken om misdaad te bestrijden als Spider-Man. Maar wanneer de vader van zijn beste vriend verandert in de kwaadaardige Green Goblin, moet Peter alles op het spel zetten.",
+    "overview": "After being bitten by a genetically altered spider at Oscorp, nerdy but endearing high school student Peter Parker is endowed with amazing powers to become the superhero known as Spider-Man.",
+    "localized": {
+      "nl": {
+        "overview": "Na door een genetisch gemanipuleerde spin gebeten te zijn, maakt het lichaam van de nerd Peter Parker radicale wijzigingen door. Hij kan tegen muren oplopen, web-vloeistof uit zijn polsen spuiten, en hij ontwikkelt een spinnen-zintuig. Hij neemt de naam \"Spider-Man\" aan, en besluit zijn nieuwe krachten te gebruiken om de slechte Green Goblin te bestrijden. Ondertussen probeert hij de aandacht te trekken van zijn mooie klasgenote Mary Jane."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/bCDaKZLRkrVVtPNyHxUfKvepW1N.jpg",
+        "overview": "Peter Parker es un joven y tímido estudiante que vive con su tía May y su tío Ben desde la muerte de sus padres. Un día es mordido por una araña que ha sido modificada genéticamente, descubriendo al día siguiente que posee unos poderes poco habituales: tiene la fuerza y agilidad de una araña."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/2WIwz0qJpnVAiofTAhrmhbKxuvE.jpg",
+        "overview": "Peter Parker é um jovem estudioso que vive com seus tios, Ben e May, desde que seus pais faleceram. Peter tem dificuldade em se relacionar com seus colegas, por ser tímido e por eles o considerarem um nerd. Até que, em uma demonstração científica, um acidente inesperado faz com que uma aranha modificada geneticamente pique Peter. A partir de então seu corpo é quimicamente alterado pela picada da aranha."
+      },
+      "it": {
+        "overview": "Peter Parker è il tipico adolescente sfigato, segretamente innamorato fin da bambino della sua vicina di casa Mary Jane, rimasto orfano dei genitori e che vive con gli zii. Durante una gita scolastica a un laboratorio scientifico Peter viene morso da un ragno geneticamente modificato. Ben presto si renderà conto di non aver più bisogno degli occhiali da vista e di essere in possesso di poteri molto particolari."
+      },
+      "tr": {
+        "overview": "Sıradan bir lise öğrencisi olan Peter Parker'ın hayatı bir gün bir örümcek tarafından ısırılmasıyla tamamen değişir. Çünkü bu örümcek sıradan bir örümcek değildir, genetik olarak özelikle geliştirilmiş, bilimsel amaçlarla kullanılan bir denektir. Öte yandan olan olmuştur ve Parker'da tuhaf değişiklikler başgöstermektedir."
+      },
+      "ar": {
+        "overview": "يتعرض مراهق خجول للدغة عنكبوت معدل وراثيًا، فيستغل قدراته الجديدة الشبيهة بالعنكبوت لمحاربة الظلم كبطل خارق مقنع."
+      },
+      "zh": {
+        "overview": "彼得·帕克只是美国一个平凡的高中生，当他被蜘蛛博物馆偷跑出来的变种蜘蛛咬了一口之后，彼得的生活彻底改变了。他变得和蜘蛛一样，拥有各种蜘蛛特有的超能力：从手指喷出粘力极强的蜘蛛丝、飞檐走壁等等。彼得兴奋异常，开始利用自己的超能力去赚钱。但当他最爱的叔叔被自己放走的罪犯杀死后，彼得发誓要用自己的超能力去打击犯罪。彼得好友哈利的父亲诺曼是一家生物科技公司的老板，因自己公司生产的飞行器没得到军方首脑赏识而苦恼不堪。一次意外诺曼吸入神经毒气而具有了超能力，引发了自身邪恶的本性，骑着自己研发的飞行器去到处破坏、杀人。彼得化身的蜘蛛侠开始出击了！"
+      },
+      "ja": {
+        "overview": "幼くして両親を亡くし、伯父夫婦のもとで大切に育てられたピーター。高校3年生となった彼は、6歳の頃からずっと思いつづけている隣家のメリー・ジェーンに未だに打ち明けることができないちょっと冴えない高校生。ある日ピーターは親友のハリーから彼の父親ノーマン・オズボーンを紹介される。ノーマンは巨大軍需企業オズコープ社の経営者にして天才科学者。ノーマンはピーターの科学の才能を高く評価、彼に目を掛けるようになる。そんなピーターは、大学の研究所を見学した際、遺伝子組み換えでスーパースパイダーとなったクモに刺されてしまう。その瞬間、ピーターの身体に異変が起こり始める。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=t06RUxPbp_c",
     "story_year": "2002",
     "universe_code": "raimi-verse"
@@ -815,9 +1470,37 @@
     ],
     "teams": [],
     "franchise": "raimi-spiderman",
-    "poster_url": "https://image.tmdb.org/t/p/w500/olxpyq9kJAZ2NU1siLshhhXEPR2.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/jCmOcITT5kbMtNPDRayDBdkmch9.jpg",
-    "overview": "Peter Parker worstelt met zijn dubbelleven als Spider-Man. Zijn relaties, studie en werk lijden eronder. Wanneer de briljante wetenschapper Otto Octavius verandert in de gevaarlijke Doctor Octopus na een mislukt experiment, moet Spider-Man opnieuw in actie komen.",
+    "overview": "Peter Parker is going through a major identity crisis. Burned out from being Spider-Man, he decides to shelve his superhero alter ego, which leaves the city suffering in the wake of carnage left by the evil Doc Ock. In the meantime, Parker still can't act on his feelings for Mary Jane Watson, a girl he's loved since childhood. A certain anger begins to brew in his best friend Harry Osborn as well...",
+    "localized": {
+      "nl": {
+        "overview": "Nadat Peter Parker in de vorige film geslaagd is voor zijn high-school diploma besluit Peter colleges te volgen aan de New Yorkse Empire State Universiteit. Terwijl hij met diverse persoonlijke problemen zit wordt hij geconfronteerd met de briljante Dr. Otto Octavius, die door een wetenschappelijk ongeluk met enkele mechanische tentakels in de slechte Doctor Octopus is veranderd."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/9vAx9vN27TpRv98fREN4aXIdhbp.jpg",
+        "overview": "Han pasado dos años desde que el tranquilo Peter Parker dejó a Mary Jane Watson, su gran amor, y decidió seguir asumiendo sus responsabilidades como Spider-Man. Peter debe afrontar nuevos desafíos mientras lucha contra el don y la maldición de sus poderes equilibrando sus dos identidades: el escurridizo superhéroe Spider-Man y el estudiante universitario. Las relaciones con las personas que más aprecia están ahora en peligro de ser descubiertas con la aparición del poderoso villano de múltiples tentáculos Doctor Octopus."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/y06FivvCfqapHB3iETOtbAqWdkD.jpg",
+        "overview": "Dois anos se passaram desde que o tranquilo Peter Parker separou-se do grande amor de sua vida, Mary Jane Watson, e decidiu assumir o compromisso e a responsabilidade de seguir sendo o Homem-Aranha. Peter enfrenta novos desafios enquanto aprende a lidar com \"seu dom e sua maldição\", tentando desesperadamente harmonizar suas duas identidades: A do super-herói aracnídeo, o Homem-Aranha, e a do estudante universitário."
+      },
+      "it": {
+        "overview": "A New York, il mite Peter Parker fa sempre più fatica a conciliare la vita del tranquillo e timido studente con quella del supereroe al servizio della giustizia. Peter, tormentato dai suoi segreti, si rende conto che i rapporti con le persone che ama sono in pericolo, in particolar modo il suo amore per Mary Jane Watson. Presto inoltre dovrà impiegare tutte le sue energie per sconfiggere un nuovo temibile nemico, il brillante scienziato Otto Octavius, che si è trasformato nel tentacolare e malvagio “Doc Ock”."
+      },
+      "tr": {
+        "overview": "Sevgilisi Mary Jane'den ayrılan Peter ona gerçek kimliğini açıklayıp açıklamamak arasında kaldığı için oldukça zor bir dönem geçirmektedir. kararsızlık içine düştüğü bu esnada Mary Jane'in, patronun oğlu John'la birlikte olmaya başlaması iyice canını sıkar. Bunlara, halasının mali sıkıntıları ve hayattaki tek dostu Harry Osborne'un, babasının ölümünden kendisini sorumlu tuttuğu için Peterdan uzaklaşması onu depresyonun eşiğine getirmiştir. Bu esnada, yeni düşmanı Doktor Ahtapot'un ortaya çıkmasıyla Peter Parker'ın hayatı içinden çıkılmaz bir hal alacaktır."
+      },
+      "ar": {
+        "overview": "يُعاني بيتر باركر من مشاكل في حياته الشخصية المتداعية، بينما يُواجه عالماً لامعاً سابقاً يُدعى أوتو أوكتافيوس."
+      },
+      "zh": {
+        "overview": "在根据经典漫威漫画英雄改编的蜘蛛侠系列第二部中，托比·马奎尔再度饰演性情温和的彼得·帕克，他正努力维持着大学生与超级英雄犯罪克星的双重身份间的微妙平衡。当蜘蛛侠遭遇由天才科学家奥托·奥克塔维斯（阿尔弗雷德·莫里纳 饰）化身而成的疯狂多触手反派“章鱼博士”时，这场妙趣横生的冒险之旅更加刺激，蜘蛛侠的生活也变得更加复杂。（索尼影业）"
+      },
+      "ja": {
+        "overview": "ニューヨーク。高校生ピーターはクモのようなパワーを持つ正義のヒーロー、スパイダーマンでもあるが、恋人グウェンの亡き父親と交わした“彼女を危険に巻き込まないよう別れる”という約束を果たせずに悩む。そのころ町では孤独な男性マックスが勝手に自分がスパイダーマンのパートナーだと思い込む一方、ピーターの旧友ハリーの父親が総帥を務める巨大企業“オズコープ”がなぜかずっとピーターを監視していた事実が分かる。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=1s9Yln0YwGw",
     "story_year": "2004",
     "universe_code": "raimi-verse"
@@ -852,7 +1535,35 @@
     "franchise": "raimi-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/5miizMga4k3cDPySv5b0hSfKbkw.jpg",
-    "overview": "Peter Parker staat op het hoogtepunt van zijn leven: hij is populair als Spider-Man en zijn relatie met Mary Jane bloeit. Maar wanneer een buitenaards symbioot zijn pak infecteert en zijn donkere kant versterkt, en nieuwe vijanden als Sandman en Venom opduiken, dreigt alles uiteen te vallen.",
+    "overview": "Peter Parker finally has the girl of his dreams, Mary Jane Watson, and New York City is in the throes of Spider-mania! But when a strange alien symbiote turns Spider-Man's suit black, his darkest demons come to light changing Spider-Man inside as well as out. Spider-Man is in for the fight of his life against a lethal mix of villains - the deadly Sandman, Venom, and the New Goblin - as well as the enemy within himself.",
+    "localized": {
+      "nl": {
+        "overview": "Een buitenaardse symbiote van een andere wereld geeft Peter Parker, alias Spider-Man, nieuwe krachten en een zwart pak dat hij goed kan gebruiken om enkele nieuwe vijanden mee te bestrijden. Peters leven lijkt geweldig te zijn met zijn nieuwe pak, totdat hij en zijn geliefden merken dat er iets niet klopt aan zijn gedrag..."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/lkuQzlShE2uzJcsZYU4zBI4VQZP.jpg",
+        "overview": "Parece que Parker ha conseguido por fin el equilibrio entre su devoción por Mary Jane y sus deberes como superhéroe. Pero, de repente, su traje se vuelve negro y adquiere nuevos poderes; también él se transforma, mostrando el lado más oscuro y vengativo de su personalidad. Bajo la influencia del nuevo traje, Peter se convierte en un ser egoísta que sólo se preocupa por sí mismo. Tiene, pues, que afrontar un dilema: disfrutar de sus nuevos poderes o seguir siendo un héroe compasivo. Mientras tanto, sobre él se cierne la amenaza de dos temibles enemigos: Venom y el Hombre de Arena."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/5831VrgpYNPEokBwxurLVpQ3twM.jpg",
+        "overview": "O relacionamento entre Peter Parker e Mary Jane parece estar dando certo, mas outros problemas começam a surgir. A roupa de Homem-Aranha torna-se preta e acaba controlando Peter, que apesar de aumentar seus poderes, revela o lado obscuro de sua personalidade. Os vilões Venon e Homem-Areia tentam destruir o super-herói."
+      },
+      "it": {
+        "overview": "La vita è meravigliosa per Peter Parker: ama, ricambiato, Mary Jane Watson, è idolatrato dalla popolazione e dalla stampa, nessun cattivo sembra resistergli. Le cose cambiano quando da un meteorite caduto nei pressi di New York, emerge un parassita che si insinua nel suo costume: lo sgradito ospite ha la capacità di scavare nell'animo dell'eroe e di fargli mostrare il suo lato peggiore. Intanto, nuovi e vecchi nemici si dimostrano più pericolosi del previsto ed anche Mary Jane, delusa dal comportamento del \"nuovo\" Peter lo abbandona....Riuscirà Spiderman a sconfiggere gli avversari e riconquistare il cuore della sua amata?"
+      },
+      "tr": {
+        "overview": "Efsanevi Marvel Comics dizisine dayanan filmde, Peter Parker nihayet Mary Jane'e duyduğu tutku ile süper kahramanlık görevleri arasındaki dengeyi kurar. Ancak, ufukta belirmeye başlayan bir fırtına vardır. Peter'ın Örümcek Adam kostümü birden bire değişip siyaha dönüşerek güçlerini pekiştirmeye başlayınca, Peter da değişmeye başlar. Kostümün etkisi altındaki Peter, kibirli ve kendine aşırı güvenli biri olur; en değer verdiği kişileri ihmal etmeye başlar. Bugüne dek en korkulan iki kötü kahraman Kumadam ve Venom benzersiz güçler edinip, intikam ateşiyle yanarken, Peter en büyük savaşını kendi içinde yapmaktadır. Örümcek Adam'ın onu o yapan, onu bir kahraman yapan özelliğini, yani şefkati yeniden keşfetmesi gerekecektir."
+      },
+      "ar": {
+        "overview": "كيانٌ أسود غريب من عالمٍ آخر يرتبط ببيتر باركر، مُسبباً له اضطراباً داخلياً بينما يُواجه أشراراً جدداً، وإغراءات، ورغبةً في الانتقام."
+      },
+      "zh": {
+        "overview": "蜘蛛侠在经历了重重考验之后，成为了人人敬仰的正义英雄，抱得美人归。但是，光环下的他也有自己的心病：他曾放走了小偷导致最亲爱的叔叔被小偷杀死，帕克一直耿耿于怀。生活顺意的帕克开始变得目中无人，当他再次抓到那个小偷时，残忍地看着他从楼上摔下致死，过后才发现自己惩罚错了人，真凶是“沙人”。当帕克将“沙人”残忍杀死后，帕克心内的阴暗面渐渐在帕克的身体内占据了上风，蜘蛛侠最终演变成邪恶的“毒蜘蛛”！糟糕的是，帕克没有察觉到自身的变化，帕克最终如何摆脱自身的邪恶？"
+      },
+      "ja": {
+        "overview": "ニューヨーク。今やニューヨークのアイコンとして、市民に愛される存在となったスパイダーマン。その正体であるピーター・パーカーも学業の傍らで愛するメリー・ジェーン・ワトソン（MJ）との交際を続け、順風満帆な日々を過ごしていた。MJも女優としての活動を続けており、ついに念願のブロードウェイ・デビューを果たすまでに。ピーターはMJへのプロポーズを決意し、メイおばさんにその事を打ち明けた。「MJを幸せにする」と言うピーターに、おばさんは亡きベンおじさんがくれた婚約指輪をそっと託すのだった。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=_IiPRyQGO7k",
     "story_year": "2007",
     "universe_code": "raimi-verse"
@@ -884,9 +1595,37 @@
     ],
     "teams": [],
     "franchise": "webb-spiderman",
-    "poster_url": "https://image.tmdb.org/t/p/w500/fSbqPbqXa7ePo8bcnZYN9AHv6WA.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/jHZFDJrKoVjVljY6KfJAihUPFOi.jpg",
-    "overview": "Peter Parker vindt een mysterieuze koffer die toebehoorde aan zijn vader. De sporen leiden hem naar het laboratorium van Dr. Curt Connors, zijn vaders voormalige partner. Als Spider-Man moet Peter een ongemakkelijke keuze maken: het monster opsporen dat New York terroriseert, of het mysterie van zijn ouders ontrafelen.",
+    "overview": "A teenage Peter Parker grapples with both high school and amazing super-human crises as his alter-ego Spider-Man.",
+    "localized": {
+      "nl": {
+        "overview": "Peter Parker is een jonge, middelbare school student, die sinds de plotselinge verdwijning van zijn ouders bij zijn oom Ben en tante May woont. Tijdens een zoektocht naar zijn ouders komt hij terecht in het laboratorium van wetenschapper Dr. Curt Conners, waar hij plotseling wordt gebeten door een radioactieve spin. Peter ontdekt vervolgens dat deze spin hem bijzondere gaven heeft gegeven en hij besluit om deze krachten te gebruiken om de misdaad tegen te gaan."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/9MsCANWyLJmz2MAEqiy9vKMpyc8.jpg",
+        "overview": "Como la mayoría de los adolescentes de su edad, Peter está intentando descubrir quién es y cómo ha llegado a ser lo que es. En su viaje para atar los cabos de su pasado descubre un secreto que guardaba su padre, un secreto que finalmente dará forma a su destino como Spiderman."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/yfhAR1YjC8j3Ocr4q7AlGIOM34l.jpg",
+        "overview": "Peter Parker está tentando saber mais sobre sua origem. Ele encontra uma pasta que pertenceu ao seu pai e quer descobrir por que seus pais desapareceram. Sua busca o leva a Oscorp e ao dr. Curt Connors, que tem como alterego o letal Lagarto."
+      },
+      "it": {
+        "overview": "E' la storia di Peter Parker (Garfield), un liceale emarginato che è stato abbandonato da piccolo dai genitori e affidato allo zio Ben (Sheen) e alla zia May (Field). Come la maggior parte degli adolescenti, Peter cerca di capire chi è e come è diventato la persona che è adesso. Peter cerca la sua strada insieme alla ragazza per cui si è preso una cotta, Gwen Stacy (Stone), e insieme i due affronteranno l’amore, l’impegno e tanti segreti. Quando Peter scopre una misteriosa valigetta che apparteneva a suo padre, inizia una ricerca per capire il perché della scomparsa dei genitori – e questo lo porta direttamente a Oscorp e al laboratorio del Dr. Curt Connors (Ifans), il vecchio socio del padre. Quando, nei panni di Spider-Man, entrerà in rotta di collisione con l’alter ego di Connors, Lizard, Peter sceglie di usare i suoi poteri e diventare un eroe, anche se questo cambierà radicalmente la sua vita."
+      },
+      "tr": {
+        "overview": "Çocukken ailesi tarafından terk edilen ve onu Ben Amcası ve May Halası tarafından büyütülmek üzere bırakan, dışlanmış bir lise öğrencisi olan Peter Parker lise çağında bir gençtir. Bir gün babasına ait bir çanta bulan Parker, anne ve babasının ortadan kaybolmasının arkasındaki sırları bulmaya karar verir. Karşısına Oscorp şirketi ve babasının eski ortağı olan Dr. Curt Connor’ın laboratuvarı çıkar. Bundan böyle hiçbir şey Peter Parker için eskisi gibi olmayacaktır."
+      },
+      "ar": {
+        "overview": "يجد بيتر باركر دليلًا قد يساعده في فهم سبب اختفاء والديه عندما كان صغيرًا. ويأخذه طريقه إلى التصادم مع الدكتور كيرت كونرز، شريك والده السابق."
+      },
+      "zh": {
+        "overview": "童年的一起突发事件，令彼得·帕克和父母生离死别。转眼彼得成为一名高中生，他偶然发现父亲的公文包，并从叔父本处得到线索，于是启程前往奥斯库公司拜访父亲当年的合作伙伴——科特·康纳斯博士。在公司内四处寻找线索的彼得意外被蜘蛛咬了一口，回程途中他的身体发生奇异的变化。在康纳斯博士德引导下，彼得不断了解并发掘体内着超乎寻常的能力，喜怒哀乐，各种意想不到的事情迅速向他袭来。直到某日，他便成了影响深远的超级战士蜘蛛侠。而城市内也出现了凶恶的蜥蜴人，彼得不平凡的人生就此展开。"
+      },
+      "ja": {
+        "overview": "両親を亡くし叔父のベンと叔母のメイの許で育てられたピーターは、ある日自分の父親が残したバッグに隠された資料をみつける。父について知りたいピーターは父の研究者仲間だったコナーズ博士に近づき博士の授業に参加する。しかし単独で行動し侵入した部屋で遺伝子の組みかえられたクモに刺され、博士の下で勉強している同級生のグウェンに追い出される。その帰りの電車の中でピーターは驚異的な力に目覚める。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=-tnxzJ0SSOw",
     "story_year": "2012",
     "universe_code": "webb-verse"
@@ -918,9 +1657,38 @@
     ],
     "teams": [],
     "franchise": "webb-spiderman",
-    "poster_url": "https://image.tmdb.org/t/p/w500/c3e9e18SSlvFd1cQaGmUhsselE.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/bU7nTmvmy0h3VUP01v1T2imgH6N.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/ky3jWNKZqlUbIrMWRTuhLPLuskV.jpg",
-    "overview": "Peter Parker geniet van zijn leven als Spider-Man, maar wordt geconfronteerd met een krachtige nieuwe vijand: Electro. Wanneer ook zijn oude vriend Harry Osborn terugkeert met duistere bedoelingen, moet Spider-Man zijn dierbaren beschermen tegen gevaren die groter zijn dan hij ooit heeft meegemaakt.",
+    "overview": "For Peter Parker, life is busy. Between taking out the bad guys as Spider-Man and spending time with the person he loves, Gwen Stacy, high school graduation cannot come quickly enough. Peter has not forgotten about the promise he made to Gwen’s father to protect her by staying away, but that is a promise he cannot keep. Things will change for Peter when a new villain, Electro, emerges, an old friend, Harry Osborn, returns, and Peter uncovers new clues about his past.",
+    "localized": {
+      "nl": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/9mAcwa3k5RWNw07LEEWl9Y6ANqx.jpg",
+        "overview": "Peter Parker moet zijn tijd verdelen tussen de liefde van zijn leven, Gwen Stacey, en het vechten tegen boeven. Hij is bijna klaar met school, maar is zijn belofte aan de vader van Gwen niet vergeten. Peter moet uit haar buurt blijven om te zorgen dat ze veilig blijft, maar dat lukt hem niet. Het leven van Peter verandert wanneer hij tegenover de nieuwe schurk Electro komt te staan. Zijn oude vriend Harry Osborn keert terug. En Peter ontdekt nieuwe informatie over zijn verleden."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/5SXqjWJqtBTzeWJvWAB8rw74tvi.jpg",
+        "overview": "Peter Parker lleva una vida muy ocupada, compaginando su tiempo entre su papel como Spider-Man, acabando con los malos, y en el instituto con la persona a la que quiere, Gwen. Peter no ve el momento de graduarse. No ha olvidado la promesa que le hizo al padre de Gwen de protegerla, manteniéndose lejos de ella, pero es una promesa que simplemente no puede cumplir. Las cosas cambiarán para Peter cuando aparece un nuevo villano, Electro, y un viejo amigo, Harry Osborn, regresa, al tiempo que descubre nuevas pistas sobre su pasado."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6VyN2MXajYyAc0IkxS8KXltMsTj.jpg",
+        "overview": "O jovem Peter Parker está fascinado com as habilidades que adquiriu como Homem-Aranha. Agora, ele precisa lidar com dois problemas: o retorno de um velho amigo, Harry Osborn, e a chegada de um vilão mais forte e poderoso, Electro."
+      },
+      "it": {
+        "overview": "Peter Parker ama sfrecciare tra i grattacieli di New York, in cerca di delinquenti da stanare. Ma, stavolta, è in difficoltà: è diviso tra il combattere il crimine indossando la tuta di Spider-Man e passare del tempo con Gwen, la ragazza che ama. Inoltre, il raggiungimento dell’agognato diploma di scuola superiore sembra non arrivare mai. Anche se non ha dimenticato la promessa fatta al padre di Gwen, che gli ha chiesto di stare lontano da sua figlia per non esporla a pericoli, Peter non è riuscito a mantenerla. Le cose cambieranno quando, con la comparsa del nuovo e potentissimo nemico Electro, e con il ritorno del vecchio amico Harry Osborn, scoprirà nuovi indizi sul proprio passato, mentre a minacciare New York ci saranno altri malvagi nemici che gli daranno non poco filo da torcere."
+      },
+      "tr": {
+        "overview": "Peter Parker'ın hayatı oldukça yoğun. Bir yandan Örümcek Adam olarak kötü adamları yakalıyor diğer yandan ise aşkı Gwen'le vakit geçiriyordur. Peter, Gwen'ın babasına kızından uzak durarak onu koruyacağına dair verdiği sözü de unutmamıştır. Electro'nun ortaya çıkmasıyla Peter, kendisinden çok daha güçlü bir düşmanla yüzleşmek zorundadır. Ve eski arkadaşı Harry Osborn geri dönerken, Peter tüm düşmanlarının ortak bir noktası olduğunu fark eder: OsCorp."
+      },
+      "ar": {
+        "overview": "عندما تُحاصر شركة أوسكورب مدينة نيويورك، يقع على عاتق سبايدرمان إنقاذ المدينة التي أقسم على حمايتها، بالإضافة إلى إنقاذ أحبائه."
+      },
+      "zh": {
+        "overview": "能力越大，责任越大。蜘蛛侠彼得·帕克在全力和犯罪、灾难做斗争的同时，终于迎来了毕业的时刻。可是曾经的一段心结，让他和女友格温·斯黛西的关系降至冰点。格温应聘于为全城提供电力的奥斯本集团公司，同一期间发生的两件事，不由得左右这家公司和彼得等人的命运。奥斯本的掌门人病故，他的儿子哈利以20岁的年龄接受这家市值2000亿美元的巨无霸公司。另一方面，极度崇拜蜘蛛侠的电力工程师麦克斯在维修机组时意外身亡，当他再度醒来时发现自己变成了全身充满电能的超人类。感到受了欺骗的麦克斯与蜘蛛侠在时代广场展开对决，而彼得和哈利的友情也将遭到命运的戏弄。"
+      },
+      "ja": {
+        "overview": "スパイダーマンとしてニューヨークの平和を守り、グウェンとの関係も好調なピーター。だが、旧友のハリー・オズボーンがニューヨークに戻ってきたのを機に、充足していた生活が微妙に変化していく。そんな折、サイ型パワードスーツを装着したライノ、人間発電機エレクトロという敵が出現。苦闘を強いられる中、追い打ちをかけるように怪人グリーン・ゴブリンとなったハリーが襲い掛かってくる。"
+      }
+    },
     "trailer_url": "https://www.youtube.com/watch?v=nbp3Ra3Yp74",
     "story_year": "2014",
     "universe_code": "webb-verse"

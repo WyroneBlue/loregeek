@@ -43,21 +43,21 @@ function earned(code: string, ctx: BadgeContext): boolean {
 }
 
 describe('modes', () => {
-    it('Kernfilms / Hoofdverhaal / Alles = 40 / 61 / 68', () => {
+    it('Kernfilms / Hoofdverhaal / Alles = 40 / 67 / 79', () => {
         expect(titlesForMode(catalog.mcuTitles, 'simple')).toHaveLength(40)
-        expect(mainStory).toHaveLength(61)
-        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(68)
+        expect(mainStory).toHaveLength(67)
+        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(79)
     })
 
-    it('Hoofdverhaal per phase is 6 / 7 / 11 / 15 / 13 / 9', () => {
+    it('Hoofdverhaal per phase is 7 / 9 / 11 / 16 / 15 / 9', () => {
         expect(countByPhase(mainStory)).toEqual({
-            'Phase 1': 6, 'Phase 2': 7, 'Phase 3': 11, 'Phase 4': 15, 'Phase 5': 13, 'Phase 6': 9,
+            'Phase 1': 7, 'Phase 2': 9, 'Phase 3': 11, 'Phase 4': 16, 'Phase 5': 15, 'Phase 6': 9,
         })
     })
 
-    it('Infinity Saga has 24 titles, including Agent Carter', () => {
+    it('Infinity Saga has 29 titles, including Agent Carter', () => {
         const saga = titlesInSaga(catalog.mcuTitles, 'Infinity Saga')
-        expect(saga).toHaveLength(24)
+        expect(saga).toHaveLength(29)
         expect(saga.map(t => t.slug)).toContain('agent-carter')
     })
 })
@@ -72,11 +72,11 @@ describe('multiverse', () => {
 })
 
 describe('hours', () => {
-    it('Alles is "± 363" hours, a lower bound with 5 titles lacking a runtime', () => {
+    it('Alles is "± 374" hours, a lower bound with 5 titles lacking a runtime', () => {
         const total = runtimeTotal(titlesForMode(catalog.mcuTitles, 'extreme'))
         expect(total.missingRuntime).toBe(5)
         expect(total.isLowerBound).toBe(true)
-        expect(approxHoursLabel(total)).toBe('± 363')
+        expect(approxHoursLabel(total)).toBe('± 374')
     })
 })
 
@@ -202,11 +202,11 @@ describe('badge rules', () => {
         expect(earned('lore_master', context({ recapsRead: new Set(recaps) }))).toBe(true)
     })
 
-    it('Hoofdverhaal (completionist) needs all 61; half_way needs 31', () => {
-        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 60)) }))).toBe(false)
+    it('Hoofdverhaal (completionist) needs all 67; half_way needs 34', () => {
+        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 66)) }))).toBe(false)
         expect(earned('completionist', context({ watched: new Set(mainSlugs) }))).toBe(true)
-        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 30)) }))).toBe(false)
-        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 31)) }))).toBe(true)
+        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 33)) }))).toBe(false)
+        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 34)) }))).toBe(true)
     })
 
     it('Web-Shooters counts the 4 MCU Spider-Man films, not the animated series', () => {

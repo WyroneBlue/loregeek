@@ -46,7 +46,7 @@ describe('progress store (guest)', () => {
         const { progress } = freshStores()
         for (const slug of ['iron-man', 'the-incredible-hulk', 'iron-man-2']) progress.setStatus(slug, 'watched')
         const mode = slugsFor('in_depth')
-        expect(progress.summary(mode)).toMatchObject({ watched: 3, total: 61 })
+        expect(progress.summary(mode)).toMatchObject({ watched: 3, total: 67 })
 
         const change = progress.toggleWatched('thor')
         expect(change).toEqual({ slug: 'thor', previous: 'open', next: 'watched' })
@@ -67,21 +67,21 @@ describe('progress store (guest)', () => {
         expect(progress.toggleWatched('iron-man-3').next).toBe('watched')
     })
 
-    it('skipped titles leave the denominator ("2 van 60")', () => {
+    it('skipped titles leave the denominator ("2 van 66")', () => {
         const { progress } = freshStores()
         progress.setStatus('iron-man', 'watched')
         progress.setStatus('iron-man-2', 'watched')
         progress.setStatus('the-incredible-hulk', 'skipped')
-        expect(progress.summary(slugsFor('in_depth'))).toMatchObject({ watched: 2, skipped: 1, total: 60 })
+        expect(progress.summary(slugsFor('in_depth'))).toMatchObject({ watched: 2, skipped: 1, total: 66 })
     })
 
-    it('mode switch changes the counts: 40 / 61 / 68', () => {
+    it('mode switch changes the counts: 40 / 67 / 79', () => {
         const { progress, settings, catalog } = freshStores()
         const totals = (['simple', 'in_depth', 'extreme'] as const).map((mode) => {
             settings.setMode(mode)
             return progress.summary(catalog.forMode(settings.mode).map(t => t.slug)).total
         })
-        expect(totals).toEqual([40, 61, 68])
+        expect(totals).toEqual([40, 67, 79])
         expect(storage.getItem(STORAGE_KEYS.mode)).toBe('"extreme"')
     })
 
@@ -89,7 +89,7 @@ describe('progress store (guest)', () => {
         const { progress, catalog } = freshStores()
         const all = catalog.forMode('extreme')
         const before = progress.remainingRuntime(all)
-        expect(before.label).toBe('± 363')
+        expect(before.label).toBe('± 374')
         expect(before.isLowerBound).toBe(true)
         progress.setStatus('iron-man', 'watched')
         const after = progress.remainingRuntime(all)

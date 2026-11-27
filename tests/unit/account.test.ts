@@ -159,18 +159,18 @@ describe('avatar = TMDB poster path (profiles_avatar_url_check)', () => {
     })
 })
 
-describe('journey complete (Hoofdverhaal, 61 titles)', () => {
+describe('journey complete (Hoofdverhaal, 67 titles)', () => {
     const main = titlesForMode(mcuTitles, 'in_depth')
     const allWatched = new Map<string, WatchStatus>(main.map(title => [title.slug, 'watched']))
 
-    it('needs every one of the 61 titles watched; skipped does not count', () => {
-        expect(main).toHaveLength(61)
+    it('needs every one of the 67 titles watched; skipped does not count', () => {
+        expect(main).toHaveLength(67)
         expect(isJourneyComplete(mcuTitles, allWatched)).toBe(true)
         const oneSkipped = new Map(allWatched)
         oneSkipped.set(main[0]!.slug, 'skipped')
         expect(isJourneyComplete(mcuTitles, oneSkipped)).toBe(false)
         const oneMissing = new Map(allWatched)
-        oneMissing.delete(main[60]!.slug)
+        oneMissing.delete(main[66]!.slug)
         expect(isJourneyComplete(mcuTitles, oneMissing)).toBe(false)
     })
 
@@ -194,7 +194,8 @@ describe('local storage: legacy settings and clearing after delete', () => {
         expect(storage.getItem(LEGACY_SETTINGS_KEY)).toBeNull()
         expect(storage.getItem(STORAGE_KEYS.locale)).toBe('"ar"')
         // The 3D options move over (versioned); language/motion/extras went to their own keys.
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 2, movement: 'free', particleDensity: 'high', theme: 'asgard', layoutDrift: true })
+        // Particles and drift become the nearest graphics preset (v3; a tie goes to Standaard).
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 3, movement: 'free', graphics: 'standard', theme: 'asgard' })
         expect(migrateLegacySettings(storage)).toEqual({})
     })
 

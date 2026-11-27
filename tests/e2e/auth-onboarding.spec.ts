@@ -28,8 +28,8 @@ test.describe('mobile 390', () => {
         // Step 2: counts and hours come from the catalogue.
         await expect(page.getByTestId('onboarding-step')).toHaveText('Step 2 of 5')
         await expect(page.getByTestId('mode-simple')).toContainText('40 titles · ± 79 hours')
-        await expect(page.getByTestId('mode-in_depth')).toContainText('61 titles · ± 179 hours')
-        await expect(page.getByTestId('mode-extreme')).toContainText('68 titles · ± 363 hours')
+        await expect(page.getByTestId('mode-in_depth')).toContainText('67 titles · ± 189 hours')
+        await expect(page.getByTestId('mode-extreme')).toContainText('79 titles · ± 374 hours')
         await expect(page.getByTestId('mode-in_depth')).toHaveAttribute('data-checked', 'true')
         await page.getByTestId('mode-simple').click()
         await expect(page.getByTestId('mode-simple')).toHaveAttribute('data-checked', 'true')

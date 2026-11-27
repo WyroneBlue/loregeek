@@ -1,6 +1,5 @@
 import { isInMode, normalizeForSearch, searchTitles, sortTitles, suggestTitle } from '#shared/catalog'
 import type { AnyTitle } from '#shared/schemas'
-import { multiverseTitles } from '~/data/catalog'
 
 export interface SearchResult {
     title: AnyTitle
@@ -49,9 +48,9 @@ export function useSearch(query: Ref<string>) {
     /** Multiverse titles by name; a typo still finds them. */
     const multiverse = computed(() => {
         if (!noResults.value) return []
-        const exact = searchTitles(multiverseTitles, query.value, { limit: 3 })
+        const exact = searchTitles(catalog.multiverse, query.value, { limit: 3 })
         if (exact.length > 0) return exact
-        return multiverseTitles.filter(title => suggestTitle([title], query.value) !== null).slice(0, 3)
+        return catalog.multiverse.filter(title => suggestTitle([title], query.value) !== null).slice(0, 3)
     })
 
     return { results, searching, noResults, suggestion, outOfMode, multiverse }

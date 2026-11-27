@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sheetReleaseOutcome, SHEET_CLOSE_RATIO, SHEET_FLICK_PX_PER_MS } from '../../app/composables/useSheetDrag'
 import { LIST_BULK_LIMIT, listChangeAnimates } from '../../app/composables/useListMotion'
-import { tabOf, viewTransitionKind } from '../../app/utils/viewTransition'
+import { sharedPosterSlug, tabOf, titleSlugOf, viewTransitionKind } from '../../app/utils/viewTransition'
 
 describe('sheet drag-to-dismiss release (Xqtlv)', () => {
     const height = 600
@@ -62,5 +62,26 @@ describe('screen transition kind (k0Y7sK, FRQTB)', () => {
         expect(viewTransitionKind({ ...base, wide: true, from: '/', to: '/title/thor' })).toBe('fade')
         expect(viewTransitionKind({ ...base, wide: true, from: '/title/thor', to: '/', back: true })).toBe('fade')
         expect(viewTransitionKind({ ...base, from: '/search', to: '/search/' })).toBe('none')
+    })
+})
+
+describe('poster morph between timeline and title page (sharedPosterSlug)', () => {
+    it('reads the slug of a title path only', () => {
+        expect(titleSlugOf('/title/iron-man')).toBe('iron-man')
+        expect(titleSlugOf('/title/iron-man/')).toBe('iron-man')
+        expect(titleSlugOf('/title/iron-man/recap')).toBeNull()
+        expect(titleSlugOf('/timeline')).toBeNull()
+    })
+
+    it('morphs timeline -> title, title -> timeline and title -> title', () => {
+        expect(sharedPosterSlug('/timeline', '/title/thor')).toBe('thor')
+        expect(sharedPosterSlug('/title/thor', '/timeline')).toBe('thor')
+        expect(sharedPosterSlug('/title/thor', '/title/loki')).toBe('loki')
+    })
+
+    it('keeps the plain screen transition elsewhere', () => {
+        expect(sharedPosterSlug('/', '/title/thor')).toBeNull()
+        expect(sharedPosterSlug('/title/thor', '/profile')).toBeNull()
+        expect(sharedPosterSlug('/timeline', '/explore')).toBeNull()
     })
 })

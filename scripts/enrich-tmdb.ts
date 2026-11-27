@@ -1,9 +1,24 @@
-import titlesJson from '../data/mcu-titles.json'
+/**
+ * Fills TMDB data into the bundled title files (data/mcu-titles.json and
+ * data/multiverse-titles.json).
+ *
+ *   npx tsx scripts/enrich-tmdb.ts             fill missing poster, backdrop, synopsis and trailer
+ *   npx tsx scripts/enrich-tmdb.ts --localize  also (re)set the English poster and synopsis and
+ *                                              the per-language ones (`localized`) for every title
+ *
+ * poster_url and overview are English; `localized` holds the TMDB poster and
+ * synopsis of the other interface languages (shared/catalog/localized.ts).
+ */
+import mcuTitlesJson from '../data/mcu-titles.json'
+import multiverseTitlesJson from '../data/multiverse-titles.json'
 import { writeFileSync } from 'fs'
 import { resolve } from 'path'
+import type { TitleLocalized } from '../shared/catalog/localized'
+import { extractTmdbLocalized, TMDB_LOCALIZED_QUERY } from '../shared/tmdbLocalized'
 
 const TMDB_BASE = 'https://api.themoviedb.org/3'
 const TMDB_IMAGE = 'https://image.tmdb.org/t/p'
+const LOCALIZE = process.argv.includes('--localize')
 
 // Prefer the v4 read access token (Bearer header); the v3 key goes in the query.
 const READ_TOKEN = process.env.TMDB_READ_TOKEN
@@ -29,117 +44,103 @@ interface TmdbTitle {
     poster_url?: string | null
     backdrop_url?: string | null
     overview?: string | null
+    localized?: TitleLocalized
     trailer_url?: string | null
-    videos?: Array<{ youtube_key: string, name: string, video_type: string, official: boolean }>
-}
-
-interface TmdbDetails {
-    poster_path?: string | null
-    backdrop_path?: string | null
-    overview?: string | null
+    [key: string]: unknown
 }
 
 interface TmdbVideoResult {
     key?: string
-    name?: string
     type?: string
     site?: string
     official?: boolean
 }
 
-async function fetchTmdb(tmdbId: number, mediaType: 'movie' | 'tv'): Promise<TmdbDetails> {
-    const res = await tmdbGet(`/${mediaType}/${tmdbId}`, { language: 'nl-NL' })
+async function fetchDetails(tmdbId: number, mediaType: 'movie' | 'tv'): Promise<Record<string, unknown>> {
+    const res = await tmdbGet(`/${mediaType}/${tmdbId}`, { ...TMDB_LOCALIZED_QUERY })
     if (!res.ok) throw new Error(`TMDB ${res.status} for ${tmdbId}`)
-    return await res.json() as TmdbDetails
+    return await res.json() as Record<string, unknown>
 }
 
-interface TmdbVideo {
-    key: string
-    name: string
-    type: string
-    site: string
-    official: boolean
-}
-
-async function fetchVideos(tmdbId: number, mediaType: 'movie' | 'tv') {
+async function fetchTrailerUrl(tmdbId: number, mediaType: 'movie' | 'tv'): Promise<string | null> {
     const res = await tmdbGet(`/${mediaType}/${tmdbId}/videos`)
-    if (!res.ok) return { trailerUrl: null, videos: [] }
+    if (!res.ok) return null
     const data = await res.json() as { results?: TmdbVideoResult[] }
-
-    const youtubeVideos: TmdbVideo[] = (data.results ?? [])
-        .filter(v => v.site === 'YouTube' && v.key)
-        .map(v => ({
-            key: v.key ?? '',
-            name: v.name ?? '',
-            type: v.type ?? '',
-            site: 'YouTube',
-            official: v.official ?? false,
-        }))
-
-    const trailer = youtubeVideos.find(v => v.type === 'Trailer' && v.official)
-        || youtubeVideos.find(v => v.type === 'Trailer')
-
-    return {
-        trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null,
-        videos: youtubeVideos.map(v => ({
-            youtube_key: v.key,
-            name: v.name,
-            video_type: v.type.toLowerCase().replace(/ /g, '_'),
-            official: v.official,
-        })),
-    }
+    const trailers = (data.results ?? []).filter(v => v.site === 'YouTube' && v.key && v.type === 'Trailer')
+    const trailer = trailers.find(v => v.official) ?? trailers[0]
+    return trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null
 }
 
-async function main() {
-    const titles = titlesJson as TmdbTitle[]
+/** Puts `localized` right after `overview`, so the data files stay readable. */
+function withLocalized(title: TmdbTitle, localized: TitleLocalized | undefined): TmdbTitle {
+    const result: TmdbTitle = {} as TmdbTitle
+    for (const [key, value] of Object.entries(title)) {
+        if (key === 'localized') continue
+        result[key] = value
+        if (key === 'overview' && localized && Object.keys(localized).length > 0) result.localized = localized
+    }
+    return result
+}
+
+async function enrich(title: TmdbTitle): Promise<TmdbTitle> {
+    const mediaType = title.type === 'series' ? 'tv' : 'movie'
+    const needsDetails = LOCALIZE || !title.poster_url || !title.backdrop_url || !title.overview
+    const [details, trailerUrl] = await Promise.all([
+        needsDetails ? fetchDetails(title.tmdb_id, mediaType) : Promise.resolve(null),
+        title.trailer_url ? Promise.resolve(null) : fetchTrailerUrl(title.tmdb_id, mediaType),
+    ])
+
+    let next = { ...title }
+    if (details) {
+        const text = extractTmdbLocalized(details)
+        const backdropPath = typeof details.backdrop_path === 'string' ? details.backdrop_path : null
+        if (LOCALIZE) {
+            // Keep the existing value when TMDB has no English one (announced titles).
+            if (text.poster_url) next.poster_url = text.poster_url
+            if (text.overview) next.overview = text.overview
+            next = withLocalized(next, text.localized)
+        }
+        else {
+            if (!next.poster_url && text.poster_url) next.poster_url = text.poster_url
+            if (!next.overview && text.overview) next.overview = text.overview
+        }
+        if (!next.backdrop_url && backdropPath) next.backdrop_url = `${TMDB_IMAGE}/w1280${backdropPath}`
+    }
+    if (trailerUrl && !next.trailer_url) next.trailer_url = trailerUrl
+    return next
+}
+
+async function enrichFile(fileName: string, titles: TmdbTitle[]): Promise<void> {
+    const result: TmdbTitle[] = []
     let enriched = 0
-
     for (const title of titles) {
-        if (!title.tmdb_id) continue
-
+        if (!title.tmdb_id) {
+            result.push(title)
+            continue
+        }
         try {
-            const mediaType = title.type === 'series' ? 'tv' : 'movie'
-
-            const [data, videoResult] = await Promise.all([
-                (!title.poster_url || !title.backdrop_url || !title.overview)
-                    ? fetchTmdb(title.tmdb_id, mediaType)
-                    : Promise.resolve(null),
-                fetchVideos(title.tmdb_id, mediaType),
-            ])
-
-            if (data) {
-                if (data.poster_path && !title.poster_url) {
-                    title.poster_url = `${TMDB_IMAGE}/w500${data.poster_path}`
-                }
-                if (data.backdrop_path && !title.backdrop_url) {
-                    title.backdrop_url = `${TMDB_IMAGE}/w1280${data.backdrop_path}`
-                }
-                if (data.overview && !title.overview) {
-                    title.overview = data.overview
-                }
-            }
-
-            if (videoResult.trailerUrl && !title.trailer_url) {
-                title.trailer_url = videoResult.trailerUrl
-            }
-
-            if (videoResult.videos.length > 0) {
-                title.videos = videoResult.videos
-            }
-
+            const next = await enrich(title)
+            result.push(next)
             enriched++
-            const vCount = videoResult.videos.length
-            console.log(`✓ ${title.title} [${[title.poster_url ? 'P' : '', title.trailer_url ? 'T' : '', title.backdrop_url ? 'B' : '', vCount > 0 ? `V:${vCount}` : ''].filter(Boolean).join('')}]`)
-
+            const languages = Object.keys(next.localized ?? {}).join(',')
+            console.log(`✓ ${next.title} [${[next.poster_url ? 'P' : '', next.trailer_url ? 'T' : '', next.backdrop_url ? 'B' : '', languages ? `L:${languages}` : ''].filter(Boolean).join(' ')}]`)
+            // TMDB rate limit: ~40 requests per 10 seconds.
             await new Promise(r => setTimeout(r, 350))
-        } catch (e) {
+        }
+        catch (e) {
+            result.push(title)
             console.error(`✗ ${title.title}: ${e instanceof Error ? e.message : String(e)}`)
         }
     }
 
-    const outPath = resolve(import.meta.dirname!, '../data/mcu-titles.json')
-    writeFileSync(outPath, JSON.stringify(titles, null, 2) + '\n')
-    console.log(`\nEnriched ${enriched}/${titles.length} titles → ${outPath}`)
+    const outPath = resolve(import.meta.dirname!, `../data/${fileName}`)
+    writeFileSync(outPath, JSON.stringify(result, null, 2) + '\n')
+    console.log(`\nEnriched ${enriched}/${titles.length} titles → ${outPath}\n`)
+}
+
+async function main() {
+    await enrichFile('mcu-titles.json', mcuTitlesJson as TmdbTitle[])
+    await enrichFile('multiverse-titles.json', multiverseTitlesJson as TmdbTitle[])
 }
 
 main()

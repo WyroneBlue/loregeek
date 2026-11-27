@@ -7,10 +7,10 @@
  */
 import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
-import { titlesForMode, type ExperienceMode } from '#shared/catalog'
+import { localizeTitles, titlesForMode, type ExperienceMode } from '#shared/catalog'
 import { OVERLAY_FIELDS, overlayTitles } from '#shared/catalog/overlay'
-import type { McuTitle } from '#shared/schemas'
-import { mcuTitles } from '~/data/catalog'
+import type { McuTitle, MultiverseTitle } from '#shared/schemas'
+import { mcuTitles, multiverseTitles } from '~/data/catalog'
 import { readJson, removeKey, STORAGE_KEYS, writeJson, type KeyValueStorage } from '~/utils/storage'
 
 /** `titles` columns the overlay needs (slug is the match key). */
@@ -24,7 +24,14 @@ export interface TitleIdRow {
 }
 
 export const useCatalogStore = defineStore('catalog', () => {
-    const titles = shallowRef<readonly McuTitle[]>(mcuTitles)
+    /** Bundled titles with the DB overlay, before the poster and synopsis follow the locale. */
+    const baseTitles = shallowRef<readonly McuTitle[]>(mcuTitles)
+    /** Interface language; set by plugins/i18n-sync.client.ts. */
+    const locale = ref('en')
+    /** Titles with the poster and synopsis of the active language (English fallback). */
+    const titles = computed<readonly McuTitle[]>(() => localizeTitles(baseTitles.value, locale.value))
+    /** Titles outside Earth-616 (bundled only, no overlay), localized the same way. */
+    const multiverse = computed<readonly MultiverseTitle[]>(() => localizeTitles(multiverseTitles, locale.value))
     const idBySlug = shallowRef<ReadonlyMap<string, number>>(new Map())
     const idsLoaded = ref(false)
     const overlayApplied = ref(false)
@@ -63,7 +70,7 @@ export const useCatalogStore = defineStore('catalog', () => {
      * array is always the base, so applying twice never stacks edits.
      */
     function applyOverlay(rows: readonly unknown[]): void {
-        titles.value = overlayTitles(mcuTitles, rows).titles as McuTitle[]
+        baseTitles.value = overlayTitles(mcuTitles, rows).titles as McuTitle[]
         overlayApplied.value = true
     }
 
@@ -88,5 +95,9 @@ export const useCatalogStore = defineStore('catalog', () => {
         }
     }
 
-    return { titles, idBySlug, slugById, idsLoaded, overlayApplied, title, forMode, setTitleIds, loadTitleIds, applyOverlay, loadOverlay }
+    function setLocale(code: string): void {
+        locale.value = code
+    }
+
+    return { titles, multiverse, locale, idBySlug, slugById, idsLoaded, overlayApplied, title, forMode, setTitleIds, loadTitleIds, applyOverlay, loadOverlay, setLocale }
 })

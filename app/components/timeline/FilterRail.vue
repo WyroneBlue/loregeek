@@ -2,8 +2,10 @@
     <!-- Desktop rail (UrceJ): title, progress, order, filters (applied at once)
          and the phase jump list. Sticky below the top bar. -->
     <aside class="sticky top-[calc(var(--lg-nav-height)+2.5rem)] flex max-h-[calc(100dvh-var(--lg-nav-height)-3.5rem)] flex-col gap-8 overflow-y-auto pb-6" data-testid="filter-rail">
-        <div class="flex flex-col gap-8">
+        <div class="relative flex flex-col gap-8">
             <h1 class="type-display text-[2.375rem] leading-none text-fg">{{ $t('timeline.title') }}</h1>
+            <!-- Hunt slot in the free end of the title row (out of the flow). -->
+            <EasterEggsCollectibleSlot area="timeline_list" spot="progress_header" class="absolute end-0 top-0" />
             <TimelineProgress :watched="watched" :total="total" :hours="hours" :loading="loading" variant="bar" />
         </div>
 

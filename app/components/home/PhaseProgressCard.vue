@@ -3,13 +3,17 @@
          watched titles carry a check, "Hier ben je" has the accent outline,
          later titles are dimmed. -->
     <section class="flex flex-col gap-3.5 desktop:gap-4" :aria-labelledby="headingId" data-testid="phase-progress">
-        <div class="flex items-start justify-between gap-3 desktop:items-center">
+        <div class="relative flex items-start justify-between gap-3 desktop:items-center">
             <div class="flex flex-col gap-0.5 desktop:flex-row desktop:items-baseline desktop:gap-3.5">
                 <h2 :id="headingId" class="type-display text-[1.75rem] leading-none text-fg desktop:text-[2.5rem]">{{ phaseLabel }}</h2>
                 <p class="text-meta text-fg-muted desktop:text-sm" data-testid="phase-summary">
                     {{ $t('home.phase.summary', { watched, total, all: allWatched, allTotal }) }}
                 </p>
             </div>
+            <!-- Hunt slot in the free middle of the heading row (out of the flow). Desktop only: on a phone the row is full. -->
+            <span class="hidden desktop:contents">
+                <EasterEggsCollectibleSlot area="home" spot="section_heading" class="absolute end-52 top-1/2 -translate-y-1/2" />
+            </span>
             <NuxtLink :to="timelineLink" class="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-accent hover:text-accent-hover">
                 <span class="desktop:hidden">{{ $t('home.phase.timeline') }}</span>
                 <span class="hidden desktop:inline">{{ $t('home.phase.toTimeline') }}</span>

@@ -132,7 +132,7 @@ describe('badge copy from the rule (review SHOULD 11)', () => {
     it('total / part come from the rule', () => {
         expect(badgeCopyValues(rule('caps_shield'))).toEqual({ total: 6, part: 6 })
         expect(badgeCopyValues(rule('mjolnir')).total).toBe(4)
-        expect(badgeCopyValues(rule('half_way'))).toEqual({ total: 61, part: 31 })
+        expect(badgeCopyValues(rule('half_way'))).toEqual({ total: 67, part: 34 })
         expect(badgeCopyValues(rule('lore_master')).total).toBe(20)
         expect(badgeCopyValues(rule('multiverse')).total).toBe(3)
         // An admin rule change changes the copy.

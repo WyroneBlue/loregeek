@@ -1,6 +1,6 @@
 /**
  * Phase 14: the catalog store merges `titles` rows over the bundled titles.
- * The bundled data stays the fallback; the 40/61/68 counts stay pinned to the
+ * The bundled data stays the fallback; the 40/67/79 counts stay pinned to the
  * bundled files in catalog.counts.test.ts, which never sees the overlay.
  */
 import { createPinia, setActivePinia } from 'pinia'
@@ -31,13 +31,13 @@ beforeEach(() => {
 })
 
 describe('catalog store overlay', () => {
-    it('shows an edited synopsis and runtime, keeps the 68 titles in order', async () => {
+    it('shows an edited synopsis and runtime, keeps the 79 titles in order', async () => {
         const store = useCatalogStore()
         await store.loadOverlay(async () => [{ slug: 'thor', overview: 'Edited synopsis.', runtime_minutes: 99 }])
         expect(store.title('thor')?.overview).toBe('Edited synopsis.')
         expect(store.title('thor')?.runtime_minutes).toBe(99)
         expect(store.titles.map(title => title.slug)).toEqual(mcuTitles.map(title => title.slug))
-        expect(store.titles).toHaveLength(68)
+        expect(store.titles).toHaveLength(79)
     })
 
     it('an invalid row and an unknown slug fall back to the bundled title', async () => {

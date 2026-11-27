@@ -43,6 +43,7 @@ export const OVERLAY_FIELDS = [
     'backdrop_url',
     'trailer_url',
     'overview',
+    'localized',
     'runtime_minutes',
     'streaming_platform',
     'canon_level',
@@ -52,7 +53,7 @@ export const OVERLAY_FIELDS = [
 
 export type OverlayField = typeof OVERLAY_FIELDS[number]
 
-/** Catalog fields that may not be null: a null in the DB keeps the bundled value. */
+/** Fields where a null in the DB keeps the bundled value (catalog fields that may not be null, plus `localized`). */
 const REQUIRED_FIELDS: ReadonlySet<OverlayField> = new Set([
     'tmdb_id',
     'type',
@@ -64,6 +65,9 @@ const REQUIRED_FIELDS: ReadonlySet<OverlayField> = new Set([
     'story_year',
     'canon_level',
     'mcu_relevance_score',
+    // Optional in the catalog, but a row that was never enriched per language
+    // (null) must not wipe the bundled posters and synopses.
+    'localized',
 ])
 
 /** Optional (not nullable) in the catalog: a null removes the key. */

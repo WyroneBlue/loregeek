@@ -8,11 +8,12 @@ export default defineEventHandler(async (event) => {
     const admin = await requireAdmin(event)
     const supabase = adminClient()
     // { title_id } refreshes that one title ("Ophalen van TMDB" on the edit page), poster or not.
+    // Without it: every title that lacks a poster or was never enriched per language.
     const { title_id: titleId } = await readZodBody(event, adminEnrichSchema)
 
     let query = supabase
         .from('titles')
-        .select('id, tmdb_id, type, poster_url')
+        .select('id, tmdb_id, type, poster_url, localized')
         .not('tmdb_id', 'is', null)
     if (titleId !== undefined) query = query.eq('id', titleId)
     const { data: titles, error: fetchError } = await query
@@ -20,7 +21,7 @@ export default defineEventHandler(async (event) => {
     if (fetchError) throw serverFailure('tmdb.enrich titles', fetchError)
     if (!titles || titles.length === 0) return { enriched: 0 }
 
-    const toEnrich = titles.filter(t => t.tmdb_id && (titleId !== undefined || !t.poster_url))
+    const toEnrich = titles.filter(t => t.tmdb_id && (titleId !== undefined || !t.poster_url || t.localized === null))
     const ctx = { event, db: supabase, admin }
     let enriched = 0
     const failed: number[] = []
@@ -30,9 +31,11 @@ export default defineEventHandler(async (event) => {
             const type = title.type === 'series' ? 'series' : 'movie'
             const data = await fetchTmdbTitle(title.tmdb_id!, type as 'movie' | 'series')
 
+            // English poster and synopsis as the default; the other languages in `localized`.
             const row: Record<string, unknown> = {
-                poster_url: posterUrl(data.poster_path),
+                poster_url: data.poster_url,
                 backdrop_url: backdropUrl(data.backdrop_path),
+                localized: data.localized,
             }
             if (data.overview) row.overview = data.overview
             if (data.runtime) row.runtime_minutes = data.runtime

@@ -254,8 +254,8 @@ describe('countdown', () => {
 })
 
 describe('title page helpers', () => {
-    it('Thor is film 4 of 6 in Phase 1 (Hoofdverhaal)', () => {
-        expect(phasePosition('thor', inDepthOrder)).toEqual({ phase: 'Phase 1', index: 4, total: 6, allMovies: true })
+    it('Thor is title 4 of 7 in Phase 1 (Hoofdverhaal)', () => {
+        expect(phasePosition('thor', inDepthOrder)).toEqual({ phase: 'Phase 1', index: 4, total: 7, allMovies: false })
     })
 
     it('short titles drop the franchise prefix', () => {

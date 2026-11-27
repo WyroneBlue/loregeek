@@ -68,6 +68,7 @@ export function buildTitleRows(
         backdrop_url: title.backdrop_url ?? null,
         trailer_url: title.trailer_url ?? null,
         overview: title.overview,
+        localized: title.localized ?? null,
         runtime_minutes: title.runtime_minutes,
         streaming_platform: title.streaming_platform,
         canon_level: title.canon_level,

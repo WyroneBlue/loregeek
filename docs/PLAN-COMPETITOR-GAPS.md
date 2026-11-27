@@ -153,6 +153,26 @@ User decision 2026-11-27: Loregeek will most likely not ship before Avengers: Do
 - **Doomsday becomes a normal title.** After 2026-12-18: set `release_status` to `released`, add runtime, TMDB credits, recap, quiz questions and location texts like any title; Doomsday itself joins the Secret Wars chain [A].
 - **Deadline for the Secret Wars features.** Items 11 (will I make it), 12 (post-credits), 13 (target briefing) and the Secret Wars chain should be live well before the hype window; aim for autumn 2027 [A]. Group watch-along (16) is the natural "road to Secret Wars" event if it is ready in time.
 
+## 1c. The Loregeek twist per feature
+
+User request 2026-11-27: every adopted feature gets our own twist so it does not feel like a copy. Anchors from the brand (see `.pen` sections BRANDING and MARKETING): the geek is the app, "the friend who knows everything, without spoiling" (campaign line "Jij kijkt. De geek onthoudt."), the story spine with the amber "JIJ BENT HIER" dot, the round glasses in the logo, the Watcher, artifact badges, the per-franchise theme layer. Working names below are Dutch user-facing copy and go through i18n; all of it is a concept to design in the `.pen` first.
+
+| # | Feature | Their version | Our twist (working name) |
+|---|---|---|---|
+| 3 | Left-out list | A text section with exclusions | **"Zijpaden"**: excluded titles drawn as faded side branches off the story spine, each with a one-line verdict in the geek's voice ("Leuk, niet nodig"). Can be added as "extra" that never counts toward progress. |
+| 11 | Will I make it? | Hours-per-week calculator | **"De geek rekent mee"**: on the spine, your finish dot against a release-day marker. When late, the geek offers two fixes: watch faster, or switch to the shorter route (`direct` scope). |
+| 2 | Placement note + tip | A "because" line per stop | **"Waarom hier?"**: a glasses icon on the row opens a speech bubble from the geek. Two layers: a spoiler-free tip before watching, and a "nu je het gezien hebt" note that unlocks after you mark it watched. |
+| 12 | Post-credits | A toggle or label | **"Blijf zitten"**: a badge before watching; after watching you tick the scenes you caught ("2 van 2 gevangen"). Candidate for one new artifact badge (needs a user decision: badges are fixed at 17). |
+| 15 | Disputed year | A "~" with no explanation | **"Geek-debat"**: tap the "~" to see both positions ("Marvel zegt 2023, fans zeggen 2024"). Optional later: a one-tap vote, results shown only after you voted (needs a small table). |
+| 13 | Target briefing | A text that unlocks at the end | **"Dossier"**: on plan completion the Watcher hands over a sealed dossier with an open animation; it stays in your profile as an artifact. In other franchises the dossier takes the franchise theme. Rights check for the Watcher is already on the release checklist. |
+| 7 | Import | (none of them) | **"Vertel de geek wat je zag"**: after the Letterboxd or own-export file, the geek sums up in one line ("31 van 68, je zit ergens in Fase 3") and places your "JIJ BENT HIER" dot. Titles the file missed (mostly series) come in a quick yes/no swipe round. |
+| 6 | Release radar | A filtered list + calendar | **"Radar"**: upcoming titles as objects approaching on a radar ring (distance = days), each with your readiness ring and a plan button. The calendar feed is personal: release date plus your own plan nights. Visual follows the franchise theme. |
+| 1 | Rewatch | A third order mode | **"Met geek-ogen"**: a second run that opens the layer a first run must not see: foreshadowing notes, the "after" notes from item 2, retcons and easter-egg hints. No XP; the reward is the extra layer. |
+| 16 | Watch-along | Public speedrun with streaks | **"Kijkclub"**: friends join one plan and appear as dots on a shared spine. Reactions per title stay hidden until you watched that title too. Gentle "wacht op elkaar" nudges instead of streaks. |
+| 14 | Third tier | Essential / recommended / optional labels | **"Hoe diep wil je?"**: the same three-step slider as the experience modes (simple / in_depth / extreme), applied to one target, so the app keeps one vocabulary. |
+
+Rules for every twist: spoiler rule holds (nothing unlocks a name or event before the title is watched), no streaks, editorial texts drafted by Claude and approved by the user, labels never borrowed from competitors.
+
 ## 2. Proposed order
 
 Nothing starts before the release. Per phase: frame in `design/canon-keeper.pen`, approval, build, tests, one commit.

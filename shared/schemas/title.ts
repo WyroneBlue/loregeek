@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LOCALIZED_TITLE_LOCALES } from '../catalog/localized'
 import { isoDateSchema, nonEmptyString, slugSchema } from './common'
 
 export const TITLE_TYPES = ['movie', 'series', 'special'] as const
@@ -25,6 +26,15 @@ export const phaseLabelSchema = z.enum(PHASE_LABELS)
 export const sagaSchema = z.enum(SAGAS)
 export const multiverseUniverseCodeSchema = z.enum(MULTIVERSE_UNIVERSE_CODES)
 
+/** Poster and synopsis per non-English interface language (shared/catalog/localized.ts). */
+export const titleLocalizedSchema = z.partialRecord(
+    z.enum(LOCALIZED_TITLE_LOCALES),
+    z.strictObject({
+        poster_url: z.url().optional(),
+        overview: nonEmptyString.optional(),
+    }),
+)
+
 const baseTitleShape = {
     tmdb_id: z.number().int().positive(),
     type: titleTypeSchema,
@@ -48,6 +58,8 @@ const baseTitleShape = {
     franchise: nonEmptyString,
     /** Null for announced titles without an official synopsis yet. */
     overview: nonEmptyString.nullable(),
+    /** TMDB poster and synopsis for the other interface languages; poster_url and overview are English. */
+    localized: titleLocalizedSchema.optional(),
     story_year: nonEmptyString,
 }
 
@@ -77,7 +89,7 @@ function checkTitleInvariants(title: TitleInvariantsInput, ctx: z.RefinementCtx)
     }
 }
 
-/** A title from data/mcu-titles.json (the 68 titles of "Alles"). */
+/** A title from data/mcu-titles.json (the 79 titles of "Alles"). */
 export const mcuTitleSchema = z
     .strictObject({
         ...baseTitleShape,

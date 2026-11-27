@@ -58,12 +58,12 @@ describe('filters', () => {
     const none = lookup({})
 
     it('nothing selected shows everything', () => {
-        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(61)
+        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(67)
         expect(activeFilterCount(emptyFilters())).toBe(0)
     })
 
-    it('counts per type in Hoofdverhaal: films 40, series 20, specials 1', () => {
-        expect(countByType(hoofdverhaal)).toEqual({ movie: 40, series: 20, special: 1 })
+    it('counts per type in Hoofdverhaal: films 40, series 22, specials 5', () => {
+        expect(countByType(hoofdverhaal)).toEqual({ movie: 40, series: 22, special: 5 })
     })
 
     it('combines groups with AND and values with OR', () => {
@@ -80,7 +80,7 @@ describe('filters', () => {
         expect(open).toContain('loki')
         expect(open).not.toContain('iron-man')
         expect(open).not.toContain('thor')
-        expect(open).toHaveLength(59)
+        expect(open).toHaveLength(65)
     })
 
     it('can produce an empty result (series in the queue when none are queued)', () => {

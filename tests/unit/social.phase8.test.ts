@@ -76,11 +76,11 @@ describe('badge rules (shared/catalog/badges.ts)', () => {
         expect(badges.filter(b => b.category === 'milestone')).toHaveLength(7)
     })
 
-    it('Infinity Saga needs all 24 titles (Agent Carter included)', () => {
+    it('Infinity Saga needs all 29 titles (Agent Carter included)', () => {
         const slugs = slugsOf('infinity_saga')
-        expect(slugs).toHaveLength(24)
+        expect(slugs).toHaveLength(29)
         expect(slugs).toContain('agent-carter')
-        expect(evaluateRule(byCode('infinity_saga').rule, ctx(slugs.slice(0, 23)))).toEqual({ done: 23, total: 24, earned: false })
+        expect(evaluateRule(byCode('infinity_saga').rule, ctx(slugs.slice(0, 28)))).toEqual({ done: 28, total: 29, earned: false })
         expect(evaluateRule(byCode('infinity_saga').rule, ctx(slugs)).earned).toBe(true)
     })
 
@@ -104,13 +104,13 @@ describe('badge rules (shared/catalog/badges.ts)', () => {
         expect(evaluateRule(byCode('lore_master').rule, ctx([], recaps))).toEqual({ done: 20, total: 20, earned: true })
     })
 
-    it('Hoofdverhaal uit (completionist) needs all 61 main story titles; Halverwege needs 31 of them', () => {
+    it('Hoofdverhaal uit (completionist) needs all 67 main story titles; Halverwege needs 34 of them', () => {
         expect(slugsOf('completionist')).toEqual(MAIN_STORY)
-        expect(MAIN_STORY).toHaveLength(61)
-        expect(evaluateRule(byCode('completionist').rule, ctx(MAIN_STORY.slice(0, 60))).earned).toBe(false)
+        expect(MAIN_STORY).toHaveLength(67)
+        expect(evaluateRule(byCode('completionist').rule, ctx(MAIN_STORY.slice(0, 66))).earned).toBe(false)
         expect(evaluateRule(byCode('completionist').rule, ctx(MAIN_STORY)).earned).toBe(true)
-        expect(evaluateRule(byCode('half_way').rule, ctx(MAIN_STORY.slice(0, 30)))).toEqual({ done: 30, total: 31, earned: false })
-        expect(evaluateRule(byCode('half_way').rule, ctx(MAIN_STORY.slice(30, 61))).earned).toBe(true)
+        expect(evaluateRule(byCode('half_way').rule, ctx(MAIN_STORY.slice(0, 33)))).toEqual({ done: 33, total: 34, earned: false })
+        expect(evaluateRule(byCode('half_way').rule, ctx(MAIN_STORY.slice(33, 67))).earned).toBe(true)
     })
 
     it('Web-shooters needs the 4 MCU Spider-Man films including Brand New Day, not the animated series', () => {
@@ -130,9 +130,9 @@ describe('badge rules (shared/catalog/badges.ts)', () => {
         // Kernfilms (simple) has far fewer titles, yet the badge totals stay fixed.
         const simple = titlesForMode(mcuTitles, 'simple').map(title => title.slug)
         const evaluation = evaluateBadges(badges, ctx(simple))
-        expect(evaluation.find(e => e.badge.code === 'completionist')).toMatchObject({ total: 61, earned: false })
-        expect(evaluation.find(e => e.badge.code === 'half_way')?.total).toBe(31)
-        expect(evaluation.find(e => e.badge.code === 'infinity_saga')?.total).toBe(24)
+        expect(evaluation.find(e => e.badge.code === 'completionist')).toMatchObject({ total: 67, earned: false })
+        expect(evaluation.find(e => e.badge.code === 'half_way')?.total).toBe(34)
+        expect(evaluation.find(e => e.badge.code === 'infinity_saga')?.total).toBe(29)
         // The context has no mode at all: same input, same output.
         expect(evaluateBadges(badges, ctx(simple))).toEqual(evaluation)
     })
@@ -306,19 +306,19 @@ describe('XP: optimistic delta and level-up detection', () => {
     })
 })
 
-describe('friends: "22 van 61" in the friend\'s mode (display only)', () => {
+describe('friends: "22 van 67" in the friend\'s mode (display only)', () => {
     const inDepth = titlesForMode(mcuTitles, 'in_depth').map(title => title.slug)
     const simple = titlesForMode(mcuTitles, 'simple').map(title => title.slug)
 
     it('counts watched slugs inside the friend\'s own mode', () => {
         const watched = [...inDepth.slice(0, 22), 'x-men', 'agents-of-shield']
-        expect(friendProgress(watched, 'in_depth', mcuTitles)).toEqual({ watched: 22, total: 61, mode: 'in_depth' })
-        expect(friendProgress(watched, 'extreme', mcuTitles).total).toBe(68)
+        expect(friendProgress(watched, 'in_depth', mcuTitles)).toEqual({ watched: 22, total: 67, mode: 'in_depth' })
+        expect(friendProgress(watched, 'extreme', mcuTitles).total).toBe(79)
         const inSimple = friendProgress(watched, 'simple', mcuTitles)
         expect(inSimple.total).toBe(simple.length)
         expect(inSimple.watched).toBe(simple.filter(slug => watched.includes(slug)).length)
         // Unknown mode falls back to Hoofdverhaal.
-        expect(friendProgress([], null, mcuTitles)).toEqual({ watched: 0, total: 61, mode: 'in_depth' })
+        expect(friendProgress([], null, mcuTitles)).toEqual({ watched: 0, total: 67, mode: 'in_depth' })
     })
 
     it('the gap compares with your own titles in that same mode', () => {
