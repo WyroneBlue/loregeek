@@ -64,7 +64,14 @@
             </UiButton>
         </template>
 
-        <p v-else-if="allTitles.length === 0" class="text-meta text-fg-muted">{{ $t('location.noTitles') }}</p>
+        <UiEmptyState
+            v-else-if="allTitles.length === 0"
+            :icon="Film"
+            :title="$t('location.noTitles')"
+            heading-tag="h3"
+            size="sm"
+            data-testid="location-empty"
+        />
 
         <!-- Later titles are only counted, never named (no names, no posters). -->
         <p v-if="hiddenCount > 0" class="text-meta text-fg-muted" data-testid="location-later">{{ $t('location.laterTitles', { n: hiddenCount }, hiddenCount) }}</p>
@@ -72,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-import { EyeOff, X } from 'lucide-vue-next'
+import { EyeOff, Film, X } from 'lucide-vue-next'
 import { locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
 

@@ -154,6 +154,11 @@
         background-image: var(--lg-scrim-auth);
     }
 
+    /* Top band over a 3D scene (timeline/UniverseBand.vue): solid to 72%, then clear. */
+    .scrim-band {
+        background-image: linear-gradient(180deg, var(--lg-scrim-strong) 0%, var(--lg-scrim-strong) 72%, var(--lg-scrim-clear) 100%);
+    }
+
     .scrim-welcome {
         background-image: var(--lg-scrim-welcome-mobile);
     }
