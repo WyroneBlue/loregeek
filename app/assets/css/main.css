@@ -155,6 +155,14 @@
     }
 
     /* Top band over a 3D scene (timeline/UniverseBand.vue): solid to 72%, then clear. */
+    /* Horizontal scrollers: fade the end edge while more content waits there (a mask, not decoration). */
+    .scroll-fade-end {
+        mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    }
+    [dir='rtl'] .scroll-fade-end {
+        mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+    }
+
     .scrim-band {
         background-image: linear-gradient(180deg, var(--lg-scrim-strong) 0%, var(--lg-scrim-strong) 72%, var(--lg-scrim-clear) 100%);
     }

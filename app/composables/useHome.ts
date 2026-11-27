@@ -40,6 +40,8 @@ export interface HomeCountdown {
     title: McuTitle
     days: number
     readiness: ReadinessCount
+    /** Key art (poster/backdrop) may show who returns: only once the viewer reached that phase. */
+    showArt: boolean
 }
 
 /**
@@ -104,6 +106,7 @@ export function useHome() {
             title: next,
             days: daysUntil(next.release_date, today.value),
             readiness: readinessCount(next.slug, prerequisiteIndex, watched.value),
+            showArt: canShowKeyArt(next, hereTitle.value),
         }
     })
 

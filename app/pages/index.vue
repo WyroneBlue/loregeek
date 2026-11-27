@@ -142,6 +142,7 @@
                         :title="countdown.title"
                         :days="countdown.days"
                         :readiness="countdown.readiness"
+                        :show-art="countdown.showArt"
                     />
 
                     <!-- Tablet: "Daarna". -->

@@ -17,19 +17,30 @@
             </NuxtLink>
         </div>
 
-        <ol class="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 tablet:mx-0 tablet:px-0 desktop:gap-3" :aria-label="$t('home.phase.posters', { phase: phaseLabel })">
-            <li v-for="item in items" :key="item.title.slug" class="w-[3.3125rem] shrink-0 desktop:w-[7.4375rem]" :data-slug="item.title.slug" :data-status="item.status">
+        <!-- Posters share the width (a phase of 6 fits); a long phase (up to 15)
+             scrolls, with a fade at the edge that only shows while there is more,
+             and the strip starts at "Hier ben je". The highlight and the focus
+             ring are drawn inside the poster, so the scroller never clips them. -->
+        <ol
+            ref="strip"
+            :class="[
+                '-mx-5 grid snap-x grid-flow-col auto-cols-[3.3125rem] gap-1.5 overflow-x-auto px-5 pb-1 tablet:mx-0 tablet:px-0 desktop:auto-cols-[minmax(5.75rem,1fr)] desktop:gap-3',
+                fadeEnd && 'scroll-fade-end',
+            ]"
+            :aria-label="$t('home.phase.posters', { phase: phaseLabel })"
+            @scroll.passive="updateFade"
+        >
+            <li v-for="item in items" :key="item.title.slug" class="min-w-0 snap-start" :data-slug="item.title.slug" :data-status="item.status" :data-here="item.here ? 'true' : undefined">
                 <NuxtLink
                     :to="`/title/${item.title.slug}`"
-                    class="group flex flex-col gap-2 rounded-poster"
+                    class="group flex flex-col gap-2 rounded-poster outline-none"
                     :aria-label="$t('components.statusCheck.label', { title: item.title.title, status: $t(titleStatusLabelKey(item.status)) })"
                     :aria-current="item.here ? 'step' : undefined"
                 >
                     <span
                         :class="[
                             'relative block overflow-hidden rounded-poster',
-                            item.here && 'outline-2 outline-offset-0 outline-accent',
-                            !item.here && item.status !== 'watched' && 'opacity-50',
+                            !item.here && item.status !== 'watched' && 'opacity-50 group-hover:opacity-80 group-focus-visible:opacity-100',
                         ]"
                     >
                         <UiPoster :src="item.title.poster_url" alt="" size="fill" />
@@ -40,10 +51,18 @@
                         >
                             <Check class="size-3 desktop:size-3.5" stroke-width="3" />
                         </span>
+                        <!-- "Hier ben je" outline and the keyboard focus ring, both inside the poster. -->
+                        <span
+                            :class="[
+                                'pointer-events-none absolute inset-0 rounded-poster ring-inset',
+                                item.here ? 'ring-2 ring-accent' : 'group-focus-visible:ring-2 group-focus-visible:ring-fg',
+                            ]"
+                            aria-hidden="true"
+                        />
                     </span>
                     <span
                         :class="[
-                            'hidden truncate text-meta desktop:block',
+                            'hidden truncate text-meta group-focus-visible:underline desktop:block',
                             item.here ? 'font-semibold text-accent' : item.status === 'watched' ? 'font-medium text-fg-2' : 'font-medium text-fg-muted',
                         ]"
                         aria-hidden="true"
@@ -71,7 +90,7 @@
 import { ArrowRight, Check } from 'lucide-vue-next'
 import type { PhaseStripItem } from '~/composables/useHome'
 
-defineProps<{
+const props = defineProps<{
     phaseLabel: string
     items: readonly PhaseStripItem[]
     watched: number
@@ -84,4 +103,34 @@ defineProps<{
 }>()
 
 const headingId = `phase-progress-${useId()}`
+
+const strip = ref<HTMLOListElement | null>(null)
+const fadeEnd = ref(false)
+
+/** The end fade shows only while more posters wait past the visible edge. */
+function updateFade() {
+    const el = strip.value
+    if (!el) return
+    // scrollLeft is negative in RTL, so compare its size with what is left to scroll.
+    fadeEnd.value = el.scrollWidth - el.clientWidth - Math.abs(el.scrollLeft) > 2
+}
+
+/** Start the strip at "Hier ben je" (a long phase would otherwise hide it past the edge). */
+function revealHere() {
+    const el = strip.value
+    const here = el?.querySelector<HTMLElement>('[data-here="true"]')
+    if (el && here && el.scrollWidth > el.clientWidth) {
+        const offset = here.offsetLeft - el.offsetLeft - el.clientWidth / 2 + here.clientWidth / 2
+        const rtl = getComputedStyle(el).direction === 'rtl'
+        el.scrollLeft = rtl ? -Math.max(0, el.scrollWidth - el.clientWidth - offset) : Math.max(0, offset)
+    }
+    updateFade()
+}
+
+onMounted(() => {
+    nextTick(revealHere)
+    window.addEventListener('resize', updateFade, { passive: true })
+})
+onBeforeUnmount(() => window.removeEventListener('resize', updateFade))
+watch(() => props.items.map(item => `${item.title.slug}:${item.here}`).join(), () => nextTick(revealHere))
 </script>

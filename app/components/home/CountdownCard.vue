@@ -8,7 +8,7 @@
             <h2 :id="headingId" class="sr-only text-meta font-semibold text-fg-2 desktop:not-sr-only">{{ $t('home.countdown.label') }}</h2>
             <div class="flex min-w-0 flex-1 gap-4 desktop:gap-3.5">
                 <NuxtLink :to="titleLink" class="w-14 shrink-0 self-center rounded-poster desktop:w-16" tabindex="-1" aria-hidden="true">
-                    <UiPoster :src="title.poster_url" alt="" size="fill" />
+                    <UiPoster :src="showArt ? title.poster_url : null" alt="" size="fill" />
                 </NuxtLink>
                 <div class="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
                     <p class="flex items-baseline gap-2">
@@ -42,7 +42,7 @@
             <h2 class="text-ui font-semibold text-fg-2" aria-hidden="true">{{ $t('home.countdown.comingSoon') }}</h2>
             <NuxtLink :to="titleLink" class="group flex flex-col gap-3.5 rounded-poster">
                 <span class="block aspect-[220/186] overflow-hidden rounded-poster bg-surface-2">
-                    <img v-if="title.backdrop_url ?? title.poster_url" :src="title.backdrop_url ?? title.poster_url ?? undefined" alt="" class="size-full object-cover" loading="lazy" @error="hideBrokenImage">
+                    <img v-if="showArt && (title.backdrop_url ?? title.poster_url)" :src="title.backdrop_url ?? title.poster_url ?? undefined" alt="" class="size-full object-cover" loading="lazy" @error="hideBrokenImage">
                 </span>
                 <span class="type-display text-[1.1875rem] leading-tight text-fg group-hover:underline">{{ title.title }}</span>
             </NuxtLink>
@@ -60,6 +60,8 @@ const props = defineProps<{
     title: McuTitle
     days: number
     readiness: ReadinessCount
+    /** Upcoming key art can spoil who returns: show it only once the viewer reached that phase. */
+    showArt?: boolean
 }>()
 
 const { t } = useI18n()
