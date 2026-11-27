@@ -234,6 +234,29 @@ test.describe('3D parity (WebGL only)', () => {
         expect(checked, 'The Watcher button was visible at least once').toBe(true)
     })
 
+    test('desktop 3D settings popover closes on an outside click, not on clicks inside', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await seed(page)
+        await skipWithoutWebgl(page)
+        await page.goto('/timeline')
+        await expect(scene(page)).toBeVisible()
+        const trigger = page.getByTestId('view3d-settings-open-desktop')
+        const popover = page.getByRole('dialog', { name: 'Weergave 3D' })
+        await trigger.click()
+        await expect(popover).toBeVisible()
+        // A choice inside keeps it open.
+        await popover.getByRole('radio').nth(1).click()
+        await expect(popover).toBeVisible()
+        // A press outside (on the left panel) closes it.
+        await page.getByRole('heading', { name: 'Tijdlijn' }).first().click()
+        await expect(popover).toBeHidden()
+        // The trigger still toggles.
+        await trigger.click()
+        await expect(popover).toBeVisible()
+        await trigger.click()
+        await expect(popover).toBeHidden()
+    })
+
     test('The Watcher stays away with the hidden extras off', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
         await seed(page, { 'loregeek:hidden-extras': 'false' })

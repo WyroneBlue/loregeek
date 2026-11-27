@@ -459,6 +459,18 @@ function closeSettings() {
     if (isDesktop.value) nextTick(() => desktopSettingsButton.value?.focus())
 }
 
+// A press outside the desktop popover closes it (POLISH rule 5). The trigger
+// is excluded: it toggles the popover itself. Focus is not moved back here, so
+// a press on another control simply goes to that control.
+function onSettingsPointerDown(event: PointerEvent) {
+    if (!settingsOpen.value || !isDesktop.value) return
+    const target = event.target instanceof Node ? event.target : null
+    if (!target || popoverEl.value?.contains(target) || desktopSettingsButton.value?.contains(target)) return
+    settingsOpen.value = false
+}
+onMounted(() => document.addEventListener('pointerdown', onSettingsPointerDown))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onSettingsPointerDown))
+
 // The desktop popover takes focus when it opens.
 watch([settingsOpen, popoverEl], ([open, el]) => {
     if (open && el) nextTick(() => el.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus())
