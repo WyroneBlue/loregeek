@@ -980,7 +980,7 @@ onBeforeRender(({ delta }) => {
         idleTime = 0
         if (wheel.ctrl) {
             // Trackpad pinch or ctrl + wheel: the old step (delta * 0.004 units) as a factor.
-            zoomBy(1 + (wheel.delta * 0.004) / Math.max(1, targetDistance), props.movement === 'snap' ? 'focused' : 'cursor')
+            zoomBy(Math.max(0.05, 1 + (wheel.delta * 0.004) / Math.max(1, targetDistance)), props.movement === 'snap' ? 'focused' : 'cursor')
         }
         else if (props.movement === 'snap') {
             wheelAccum += wheel.delta
@@ -991,7 +991,8 @@ onBeforeRender(({ delta }) => {
             }
         }
         else {
-            zoomBy(1 + (wheel.delta * 0.02) / Math.max(1, targetDistance), 'cursor')
+            // A fast inward flick can push the factor to 0 or below; keep a small positive step (as pinch does).
+            zoomBy(Math.max(0.05, 1 + (wheel.delta * 0.02) / Math.max(1, targetDistance)), 'cursor')
         }
     }
 
