@@ -40,7 +40,7 @@
             </TimelineUniverseBand>
 
             <!-- Desktop. -->
-            <aside ref="desktopAside" class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-testid="scene-side-panel">
+            <aside ref="desktopAside" class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-testid="scene-side-panel" data-zoomable>
                 <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('explore.earth.title') }}</h1>
                 <ExploreScopeSwitch current="earth" block />
                 <button

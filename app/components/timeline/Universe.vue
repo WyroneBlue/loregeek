@@ -83,6 +83,7 @@
                     ref="mobilePanel"
                     class="pointer-events-auto flex flex-col gap-2.5 rounded-t-sheet border border-b-0 border-border bg-bg-raised px-4 pt-3 pb-3 tablet:mx-auto tablet:w-full tablet:max-w-xl"
                     data-testid="scene-panel"
+                    data-zoomable
                 >
                     <div class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
                         <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" surface @click="goHere" />
@@ -159,6 +160,7 @@
                     ref="desktopAside"
                     class="pointer-events-auto absolute start-10 top-25 flex max-h-[calc(100dvh-15.5rem)] w-80 flex-col gap-5 overflow-y-auto rounded-sheet border border-border bg-bg-raised p-6"
                     data-testid="scene-side-panel"
+                    data-zoomable
                 >
                     <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('timeline.title') }}</h1>
                     <TimelineViewToggle block />
@@ -219,6 +221,7 @@
                     ref="desktopDock"
                     class="pointer-events-auto absolute inset-x-0 bottom-0 flex min-h-29 items-center justify-between gap-8 border-t border-border bg-bg-raised px-10 py-4"
                     data-testid="scene-dock"
+                    data-zoomable
                 >
                     <div class="flex shrink-0 flex-col gap-2.5">
                         <div class="flex gap-2" role="group" :aria-label="$t('three.camera.label')">
