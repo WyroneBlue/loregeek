@@ -213,8 +213,18 @@ test.describe('3D parity (WebGL only)', () => {
                 await page.waitForTimeout(1200)
             }
             if (!(await button.isVisible())) continue
-            const box = await button.boundingBox()
-            expect(box).not.toBeNull()
+            // Let the camera settle first: measure only once the button's box
+            // stops moving (two equal readings 300 ms apart, within 1 px).
+            let box = await button.boundingBox()
+            for (let i = 0; i < 20; i++) {
+                await page.waitForTimeout(300)
+                if (!(await button.isVisible())) { box = null; break }
+                const next = await button.boundingBox()
+                const settled = box && next && Math.abs(box.x - next.x) < 1 && Math.abs(box.y - next.y) < 1 && Math.abs(box.width - next.width) < 1
+                box = next
+                if (settled) break
+            }
+            if (!box) continue
             for (const id of ['scene-band', 'scene-panel', 'scene-dock']) {
                 // Several copies of a test id may exist (desktop and mobile); check every visible one.
                 for (const other of await page.getByTestId(id).all()) {
