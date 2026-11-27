@@ -29,30 +29,35 @@
             </template>
         </UiEmptyState>
 
-        <UiEmptyState
-            v-else-if="views.length === 0"
-            :icon="BellOff"
-            :title="$t('social.notifications.emptyTitle')"
-            :body="$t('social.notifications.emptyBody')"
-            data-testid="notifications-empty"
-        >
-            <template #action>
-                <UiButton variant="secondary" to="/settings/notifications">{{ $t('social.notifications.settings') }}</UiButton>
-            </template>
-        </UiEmptyState>
-
         <template v-else>
-            <section v-for="entry in groups" :key="entry.group" class="flex flex-col" :aria-labelledby="`notifications-${entry.group}`">
-                <h2 :id="`notifications-${entry.group}`" class="text-base font-semibold text-fg-2">{{ $t(`social.notifications.groups.${entry.group}`) }}</h2>
-                <ul class="flex flex-col divide-y divide-border border-b border-border">
-                    <li v-for="view in entry.items" :key="view.item.id">
-                        <NotificationsNotificationRow :view="view" @open="markRead(view.item.id)" />
-                    </li>
-                </ul>
-            </section>
-            <NuxtLink to="/settings/notifications" class="-ms-1 inline-flex min-h-11 items-center self-start px-1 text-sm font-semibold text-accent hover:text-accent-hover">
-                {{ $t('social.notifications.settings') }}
-            </NuxtLink>
+            <!-- The list stays mounted when empty so a new notification grows in. -->
+            <div v-show="views.length > 0" class="flex flex-col gap-6">
+                <section v-for="entry in groups" :key="entry.group" class="flex flex-col" :aria-labelledby="`notifications-${entry.group}`">
+                    <h2 :id="`notifications-${entry.group}`" class="text-base font-semibold text-fg-2">{{ $t(`social.notifications.groups.${entry.group}`) }}</h2>
+                    <TransitionGroup tag="ul" :css="false" v-bind="listMotion" class="flex flex-col divide-y divide-border border-b border-border">
+                        <li v-for="view in entry.items" :key="view.item.id">
+                            <NotificationsNotificationRow :view="view" @open="markRead(view.item.id)" />
+                        </li>
+                    </TransitionGroup>
+                </section>
+                <NuxtLink to="/settings/notifications" class="-ms-1 inline-flex min-h-11 items-center self-start px-1 text-sm font-semibold text-accent hover:text-accent-hover">
+                    {{ $t('social.notifications.settings') }}
+                </NuxtLink>
+            </div>
+
+            <Transition name="lg-fade">
+                <UiEmptyState
+                    v-if="views.length === 0"
+                    :icon="BellOff"
+                    :title="$t('social.notifications.emptyTitle')"
+                    :body="$t('social.notifications.emptyBody')"
+                    data-testid="notifications-empty"
+                >
+                    <template #action>
+                        <UiButton variant="secondary" to="/settings/notifications">{{ $t('social.notifications.settings') }}</UiButton>
+                    </template>
+                </UiEmptyState>
+            </Transition>
         </template>
     </div>
 </template>
@@ -64,6 +69,7 @@ definePageMeta({ middleware: 'auth' })
 
 const { t } = useI18n()
 const { views, groups, status, unreadCount, markRead, markAllRead, refresh } = useNotifications()
+const { hooks: listMotion } = useListMotion()
 
 useHead({ title: () => t('social.notifications.pageTitle') })
 

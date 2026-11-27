@@ -6,7 +6,7 @@
         data-nav="desktop"
         :data-overlay="overlay ? 'true' : undefined"
         :class="[
-            'sticky top-0 z-30 hidden h-16 border-b transition-colors duration-150 desktop:block',
+            'sticky top-0 z-30 hidden h-16 border-b transition-colors duration-150 [view-transition-name:app-header] desktop:block',
             overlay ? '-mb-16 border-transparent bg-transparent' : 'border-border bg-bg-raised',
         ]"
     >

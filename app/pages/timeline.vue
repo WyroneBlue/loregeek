@@ -128,66 +128,71 @@
                 <UiSkeleton v-for="n in 8" :key="n" variant="row" />
             </div>
 
-            <!-- No results (GBuB5 / oL06g). -->
-            <UiEmptyState
-                v-else-if="isEmpty"
-                :title="filterCount > 0 ? emptyTitle : $t('timeline.empty.mode')"
-                :body="filterCount > 0 ? $t('timeline.empty.body') : undefined"
-                data-testid="timeline-empty"
-            >
-                <template v-if="filterCount > 0" #action>
-                    <UiButton variant="secondary" @click="clearFilters">{{ $t('timeline.filter.clear') }}</UiButton>
-                </template>
-            </UiEmptyState>
+            <template v-else>
+                <!-- No results (GBuB5 / oL06g). -->
+                <Transition name="lg-fade">
+                    <UiEmptyState
+                        v-if="isEmpty"
+                        :title="filterCount > 0 ? emptyTitle : $t('timeline.empty.mode')"
+                        :body="filterCount > 0 ? $t('timeline.empty.body') : undefined"
+                        data-testid="timeline-empty"
+                    >
+                        <template v-if="filterCount > 0" #action>
+                            <UiButton variant="secondary" @click="clearFilters">{{ $t('timeline.filter.clear') }}</UiButton>
+                        </template>
+                    </UiEmptyState>
+                </Transition>
 
-            <!-- Chronological (sezDc): one list in story order with the in-universe year. -->
-            <div v-else-if="settings.order === 'story'" class="-ms-1 pt-2 pb-7 tablet:ms-0 desktop:pt-0" data-testid="timeline-list">
-                <p class="ps-1 pb-2 text-meta text-fg-muted tablet:ps-0">{{ $t('timeline.order.storyCaption') }}</p>
-                <ol>
-                    <TimelineTitleRow
-                        v-for="entry in items"
-                        :key="entry.title.slug"
-                        :title="entry.title"
-                        :status="entry.status"
-                        :meta="entry.meta"
-                        :here="entry.here"
-                        :here-label="$t('timeline.here.labelStory')"
-                        :line="entry.line"
-                        @toggle="toggleWatched(entry.title)"
-                    />
-                </ol>
-            </div>
-
-            <!-- Release order (w6jgO / UrceJ): grouped per phase. -->
-            <div v-else class="-ms-1 pt-2 pb-7 tablet:ms-0 desktop:pt-0" data-testid="timeline-list">
-                <section
-                    v-for="group in groups"
-                    :key="group.key"
-                    :aria-labelledby="`phase-heading-${group.key}`"
-                    class="desktop:not-first:pt-6"
-                >
-                    <TimelinePhaseHeader
-                        :phase-key="group.key"
-                        :label="group.label"
-                        :saga="group.saga"
-                        :watched="group.watched"
-                        :total="group.total"
-                    />
-                    <ol>
+                <!-- The lists stay mounted when empty, so a row that comes back grows in. -->
+                <!-- Chronological (sezDc): one list in story order with the in-universe year. -->
+                <div v-if="settings.order === 'story'" v-show="!isEmpty" class="-ms-1 pt-2 pb-7 tablet:ms-0 desktop:pt-0" data-testid="timeline-list">
+                    <p class="ps-1 pb-2 text-meta text-fg-muted tablet:ps-0">{{ $t('timeline.order.storyCaption') }}</p>
+                    <TransitionGroup tag="ol" :css="false" v-bind="listMotion">
                         <TimelineTitleRow
-                            v-for="entry in group.items"
+                            v-for="entry in items"
                             :key="entry.title.slug"
                             :title="entry.title"
                             :status="entry.status"
                             :meta="entry.meta"
                             :here="entry.here"
-                            :here-label="$t('timeline.here.label')"
+                            :here-label="$t('timeline.here.labelStory')"
                             :line="entry.line"
                             @toggle="toggleWatched(entry.title)"
                         />
-                    </ol>
-                </section>
-            </div>
+                    </TransitionGroup>
+                </div>
+
+                <!-- Release order (w6jgO / UrceJ): grouped per phase. -->
+                <div v-else v-show="!isEmpty" class="-ms-1 pt-2 pb-7 tablet:ms-0 desktop:pt-0" data-testid="timeline-list">
+                    <section
+                        v-for="group in groups"
+                        :key="group.key"
+                        :aria-labelledby="`phase-heading-${group.key}`"
+                        class="desktop:not-first:pt-6"
+                    >
+                        <TimelinePhaseHeader
+                            :phase-key="group.key"
+                            :label="group.label"
+                            :saga="group.saga"
+                            :watched="group.watched"
+                            :total="group.total"
+                        />
+                        <TransitionGroup tag="ol" :css="false" v-bind="listMotion">
+                            <TimelineTitleRow
+                                v-for="entry in group.items"
+                                :key="entry.title.slug"
+                                :title="entry.title"
+                                :status="entry.status"
+                                :meta="entry.meta"
+                                :here="entry.here"
+                                :here-label="$t('timeline.here.label')"
+                                :line="entry.line"
+                                @toggle="toggleWatched(entry.title)"
+                            />
+                        </TransitionGroup>
+                    </section>
+                </div>
+            </template>
         </div>
 
         <TimelineFilterSheet
@@ -238,6 +243,11 @@ const {
 } = useTimeline()
 
 const sheetOpen = ref(false)
+
+// 2D list motion: a single row that appears or disappears (a tick under a
+// "not watched" filter) animates; filter, mode and order changes never do.
+const { hooks: listMotion, suppress: suppressListMotion } = useListMotion()
+watch([filters, () => settings.mode, () => settings.order], suppressListMotion, { deep: true })
 
 const orderOptions = computed(() => [
     { value: 'release', label: t('timeline.order.release') },

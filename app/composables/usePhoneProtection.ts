@@ -1,5 +1,3 @@
-import { CircleCheck, ShieldCheck } from 'lucide-vue-next'
-import { shortTitle } from '#shared/catalog'
 import type { McuTitle } from '#shared/schemas'
 import { SpoilerGuard } from '~/plugins/native/spoilerGuard'
 import { blockExpiry, desiredTitles, isAutoCandidate, titleKeywords } from '~/utils/spoilerGuardSync'
@@ -24,12 +22,10 @@ export interface TitleGuardInfo {
  * on web and iOS, and every caller renders nothing then.
  */
 export function usePhoneProtection() {
-    const { t } = useI18n()
     const phone = usePhoneProtectionStore()
     const catalog = useCatalogStore()
     const settings = useSettingsStore()
     const progress = useProgressStore()
-    const toast = useToast()
     phone.ensureHydrated()
 
     const visible = computed(() => phone.visible)
@@ -73,25 +69,13 @@ export function usePhoneProtection() {
         }
     }
 
+    // No confirmation toast: the row and the sheet already show the new state.
     function block(slug: string, disabled: string[]): void {
-        const title = catalog.title(slug)
         phone.block(slug, disabled)
-        toast.show({
-            message: t('phoneProtection.toast.blocked', { title: title ? shortTitle(title.title) : slug }),
-            tone: 'success',
-            icon: ShieldCheck,
-        })
     }
 
     function unblock(slug: string): void {
-        const title = catalog.title(slug)
-        const previous = phone.prefs.blocked[slug]?.disabledKeywords ?? []
         phone.unblock(slug)
-        toast.show({
-            message: t('phoneProtection.toast.unblocked', { title: title ? shortTitle(title.title) : slug }),
-            icon: CircleCheck,
-            onUndo: () => phone.block(slug, previous),
-        })
     }
 
     async function openSpoilerGuard(): Promise<void> {

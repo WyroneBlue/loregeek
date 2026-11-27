@@ -232,19 +232,47 @@
                 <UiButton variant="secondary" data-testid="open-sheet" @click="sheetOpen = true">{{ t('dev.sample.openSheet') }}</UiButton>
                 <UiButton variant="secondary" data-testid="open-dialog" @click="dialogOpen = true">{{ t('dev.sample.openDialog') }}</UiButton>
             </div>
-            <UiSheet v-model:open="sheetOpen" :title="t('dev.sample.sheetTitle')">
+            <UiSheet v-model:open="sheetOpen" :title="t('dev.sample.sheetTitle')" :description="t('dev.sample.dialogBody')" data-testid="gallery-sheet">
                 <p class="text-sm text-fg-2">{{ t('dev.sample.sheetBody') }}</p>
                 <div class="mt-4 flex flex-wrap gap-3">
                     <UiChip v-model:selected="chipSeries">{{ t('dev.sample.series') }}</UiChip>
                     <UiChip v-model:selected="chipFilms">{{ t('dev.sample.films') }}</UiChip>
                 </div>
+                <template #footer>
+                    <UiButton block variant="secondary" data-testid="sheet-show-toast" @click="showToast">{{ t('dev.sample.showToast') }}</UiButton>
+                </template>
             </UiSheet>
-            <UiDialog v-model:open="dialogOpen" :title="t('dev.sample.dialogTitle')" :description="t('dev.sample.dialogBody')">
+            <UiDialog v-model:open="dialogOpen" :title="t('dev.sample.dialogTitle')" :description="t('dev.sample.dialogBody')" data-testid="gallery-dialog">
                 <template #actions="{ close }">
                     <UiButton variant="ghost" @click="close">{{ t('common.cancel') }}</UiButton>
                     <UiButton @click="close">{{ t('common.remove') }}</UiButton>
                 </template>
             </UiDialog>
+        </section>
+
+        <!-- List: rows grow in and collapse out; the container stays mounted when empty -->
+        <section class="flex flex-col gap-4" aria-labelledby="sec-list">
+            <h2 id="sec-list" class="text-meta font-medium text-fg-muted">{{ t('dev.sections.list') }}</h2>
+            <div class="flex flex-wrap gap-4">
+                <UiButton variant="secondary" data-testid="list-add" @click="addRow">{{ t('dev.sample.addRow') }}</UiButton>
+                <UiButton variant="secondary" :disabled="rows.length === 0" data-testid="list-remove" @click="rows.shift()">{{ t('dev.sample.removeRow') }}</UiButton>
+            </div>
+            <div class="max-w-md rounded-card border border-border">
+                <Transition name="lg-fade">
+                    <UiEmptyState
+                        v-if="rows.length === 0"
+                        :icon="Bookmark"
+                        :title="t('dev.sample.listEmptyTitle')"
+                        :body="t('dev.sample.listEmptyBody')"
+                        heading-tag="h3"
+                        size="sm"
+                        data-testid="list-empty"
+                    />
+                </Transition>
+                <TransitionGroup tag="ul" :css="false" class="flex flex-col divide-y divide-border empty:hidden" data-testid="list-demo" v-bind="listMotion">
+                    <li v-for="row in rows" :key="row" class="flex min-h-11 items-center px-4 text-sm text-fg" data-testid="list-row">{{ t('dev.sample.listRow', { n: row }) }}</li>
+                </TransitionGroup>
+            </div>
         </section>
     </div>
 </template>
@@ -274,6 +302,13 @@ const rating = ref<number | null>(4)
 const sheetOpen = ref(false)
 const dialogOpen = ref(false)
 const rowStatus = ref<TitleStatus>('queued')
+const rows = ref<number[]>([])
+let nextRow = 1
+const { hooks: listMotion } = useListMotion()
+
+function addRow() {
+    rows.value.unshift(nextRow++)
+}
 
 const rowMeta = computed(() => ['2008', formatRuntime(126), t('dev.sample.type')].join(' · '))
 

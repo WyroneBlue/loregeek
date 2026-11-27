@@ -1,7 +1,7 @@
 <template>
     <!-- Plan list (l6SmiX / Q00P2): the titles in viewing order, numbered,
          with the goal (flag) last. The first number is the accent. -->
-    <ol class="flex flex-col" :aria-label="$t('plan.list.label')" data-testid="plan-list">
+    <TransitionGroup tag="ol" :css="false" v-bind="listMotion" class="flex flex-col" :aria-label="$t('plan.list.label')" data-testid="plan-list">
         <li
             v-for="(item, index) in items"
             :key="item.slug"
@@ -19,7 +19,7 @@
             <span class="min-w-0 flex-1 text-sm font-medium text-fg desktop:text-ui">{{ item.title }}</span>
             <span class="shrink-0 text-meta text-fg-muted desktop:text-sm">{{ item.runtime }}</span>
         </li>
-        <li class="flex items-center gap-3 py-2 desktop:gap-4 desktop:py-2.5" data-testid="plan-goal" :data-slug="goal.slug">
+        <li key="plan-goal" class="flex items-center gap-3 py-2 desktop:gap-4 desktop:py-2.5" data-testid="plan-goal" :data-slug="goal.slug">
             <span class="flex w-5.5 shrink-0 justify-center desktop:w-7">
                 <Flag class="size-5 text-accent" aria-hidden="true" />
             </span>
@@ -32,7 +32,7 @@
             </span>
             <span class="shrink-0 text-meta text-fg-muted desktop:text-sm">{{ goal.runtime }}</span>
         </li>
-    </ol>
+    </TransitionGroup>
 </template>
 
 <script setup lang="ts">
@@ -50,4 +50,6 @@ defineProps<{
     items: readonly PlanListItem[]
     goal: PlanListItem
 }>()
+
+const { hooks: listMotion } = useListMotion()
 </script>

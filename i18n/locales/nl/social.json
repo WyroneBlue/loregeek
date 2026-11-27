@@ -110,10 +110,12 @@
             "friends": "Vrienden",
             "global": "Iedereen",
             "loading": "Ranglijst laden",
-            "error": "De ranglijst is niet geladen. Probeer het later opnieuw.",
+            "errorTitle": "De ranglijst is niet geladen",
+            "errorBody": "Probeer het later opnieuw.",
             "you": "Jij",
             "level": "{levelName} · level {level}",
             "xp": "{xp} XP",
+            "emptyTitle": "Nog niemand hier",
             "empty": {
                 "friends": "Voeg vrienden toe om je XP te vergelijken.",
                 "global": "Er staat nog niemand in de ranglijst voor iedereen."

@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "Volledig geblokkeerd · tot {date}",
             "paused": "Gepauzeerd tot je de dienst aanzet",
-            "empty": "Nog niets geblokkeerd. Open een titel en tik op Spoilers op je telefoon."
+            "emptyTitle": "Nog niets geblokkeerd",
+            "emptyBody": "Open een titel en tik op Spoilers op je telefoon."
         },
         "auto": {
             "releases": "Nieuwe releases blokkeren",
@@ -86,10 +87,6 @@
             "paused": "Gepauzeerd op je telefoon",
             "pausedSub": "Zet de dienst aan in SpoilerGuard",
             "installSub": "Installeer eerst SpoilerGuard"
-        },
-        "toast": {
-            "blocked": "{title} wordt nu geblokkeerd in je andere apps",
-            "unblocked": "{title} wordt niet meer geblokkeerd"
         },
         "onboarding": {
             "title": "Ook spoilers in andere apps blokkeren",

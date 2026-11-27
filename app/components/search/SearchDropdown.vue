@@ -1,7 +1,10 @@
 
 <template>
     <!-- Desktop nav search (avToc / vaMR2): combobox + listbox. Arrow up/down
-         choose, Enter opens, Esc closes; Enter without a choice shows all results. -->
+         choose, Enter opens, Esc closes; Enter without a choice shows all results.
+         Shared dropdown (POLISH siHJi): grows from the field (origin top end),
+         200 ms in / 150 ms out, mounted only while open (like the
+         notifications menu), closes on outside press and Esc. -->
     <div ref="rootEl" class="relative" @focusout="onFocusOut">
         <form role="search" :aria-label="$t('nav.search')" @submit.prevent="submitAll">
             <label :for="inputId" class="sr-only">{{ $t('search.label') }}</label>
@@ -28,48 +31,59 @@
             >
         </form>
 
-        <div
-            v-show="open"
-            class="absolute end-0 top-full z-40 mt-2 w-[26rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-control border border-border bg-bg-raised"
-            data-testid="search-dropdown"
-        >
-            <p :id="headingId" class="px-3 pt-3 pb-1 text-meta font-semibold tracking-wide text-fg-muted uppercase">
-                {{ results.length > 0 ? $t('search.resultsHeading', { n: results.length }) : $t('search.dropdown.none', { query: query.trim() }) }}
-            </p>
-            <ul :id="listId" role="listbox" :aria-labelledby="headingId" class="flex flex-col px-1">
-                <li
-                    v-for="(result, index) in visible"
-                    :id="optionId(index)"
-                    :key="result.title.slug"
-                    role="option"
-                    :aria-selected="index === activeIndex ? 'true' : 'false'"
-                    class="cursor-pointer"
-                    @mousedown.prevent
-                    @mousemove="activeIndex = index"
-                    @click="openResult(result)"
-                >
-                    <SearchResultRow :result="result" as-option :active="index === activeIndex" />
-                </li>
-            </ul>
-            <div class="flex flex-col border-t border-border px-3 pb-2">
-                <NuxtLink
-                    :to="allResultsRoute"
-                    class="inline-flex min-h-11 items-center self-start text-ui font-semibold whitespace-nowrap text-accent"
-                    data-testid="search-see-all"
-                    @click="close"
-                >
-                    {{ $t('search.dropdown.seeAll') }}
-                </NuxtLink>
-                <p class="text-meta text-fg-muted">{{ $t('search.dropdown.keys') }}</p>
+        <Transition name="lg-popover">
+            <div
+                v-if="open"
+                class="surface-popover absolute end-0 top-full z-40 mt-2 w-[26rem] max-w-[calc(100vw-2rem)] origin-top-right overflow-hidden rtl:origin-top-left"
+                data-testid="search-dropdown"
+            >
+                <p v-if="results.length > 0" :id="headingId" class="px-3 pt-3 pb-1 text-meta font-semibold tracking-wide text-fg-muted uppercase">
+                    {{ $t('search.resultsHeading', { n: results.length }) }}
+                </p>
+                <div v-else :id="headingId">
+                    <UiEmptyState
+                        :icon="SearchX"
+                        :title="$t('search.empty.title', { query: query.trim() })"
+                        :body="$t('search.empty.body')"
+                        heading-tag="p"
+                        size="sm"
+                    />
+                </div>
+                <ul :id="listId" role="listbox" :aria-labelledby="headingId" class="flex flex-col px-1">
+                    <li
+                        v-for="(result, index) in visible"
+                        :id="optionId(index)"
+                        :key="result.title.slug"
+                        role="option"
+                        :aria-selected="index === activeIndex ? 'true' : 'false'"
+                        class="cursor-pointer"
+                        @mousedown.prevent
+                        @mousemove="activeIndex = index"
+                        @click="openResult(result)"
+                    >
+                        <SearchResultRow :result="result" as-option :active="index === activeIndex" />
+                    </li>
+                </ul>
+                <div class="flex flex-col border-t border-border px-3 pb-2">
+                    <NuxtLink
+                        :to="allResultsRoute"
+                        class="inline-flex min-h-11 items-center self-start text-ui font-semibold whitespace-nowrap text-accent"
+                        data-testid="search-see-all"
+                        @click="close"
+                    >
+                        {{ $t('search.dropdown.seeAll') }}
+                    </NuxtLink>
+                    <p class="text-meta text-fg-muted">{{ $t('search.dropdown.keys') }}</p>
+                </div>
             </div>
-        </div>
+        </Transition>
 
         <p class="sr-only" role="status" aria-live="polite">{{ liveStatus }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next'
+import { Search, SearchX } from 'lucide-vue-next'
 import type { SearchResult } from '~/composables/useSearch'
 
 const MAX_VISIBLE = 5
@@ -141,6 +155,8 @@ function onFocusOut(event: FocusEvent) {
     const next = event.relatedTarget as Node | null
     if (!next || !rootEl.value?.contains(next)) close()
 }
+
+usePopover({ open, root: rootEl, trigger: inputEl, onClose: close })
 
 // A navigation (also via "see all") ends with the dropdown closed.
 watch(() => route.fullPath, close)

@@ -110,10 +110,12 @@
             "friends": "Amigos",
             "global": "Todos",
             "loading": "Carregando ranking",
-            "error": "O ranking não carregou. Tente de novo mais tarde.",
+            "errorTitle": "O ranking não carregou",
+            "errorBody": "Tente de novo mais tarde.",
             "you": "Você",
             "level": "{levelName} · nível {level}",
             "xp": "{xp} XP",
+            "emptyTitle": "Ninguém aqui ainda",
             "empty": {
                 "friends": "Adicione amigos para comparar seu XP.",
                 "global": "Ainda não tem ninguém no ranking geral."

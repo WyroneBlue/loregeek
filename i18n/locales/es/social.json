@@ -110,10 +110,12 @@
             "friends": "Amigos",
             "global": "Todos",
             "loading": "Cargando clasificación",
-            "error": "La clasificación no se ha cargado. Inténtalo más tarde.",
+            "errorTitle": "La clasificación no se ha cargado",
+            "errorBody": "Inténtalo más tarde.",
             "you": "Tú",
             "level": "{levelName} · nivel {level}",
             "xp": "{xp} XP",
+            "emptyTitle": "Aún no hay nadie",
             "empty": {
                 "friends": "Añade amigos para comparar tu XP.",
                 "global": "Todavía no hay nadie en la clasificación general."

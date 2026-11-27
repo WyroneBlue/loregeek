@@ -1,15 +1,15 @@
 <template>
     <!-- Mobile and tablet filter sheet (Ya8LK). Changes are a draft until
          "Toon N titels"; closing without applying keeps the old filters. -->
-    <UiSheet :open="open" :aria-label="$t('timeline.filter.title')" @update:open="$emit('update:open', $event)">
-        <div class="flex flex-col gap-6" data-testid="filter-sheet">
-            <div class="-mt-2 flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3">
-                    <h2 class="type-display text-[1.625rem] leading-none text-fg">{{ $t('timeline.filter.title') }}</h2>
-                    <UiButton variant="ghost" size="sm" class="px-1" @click="clearDraft">{{ $t('timeline.filter.clear') }}</UiButton>
-                </div>
-                <p class="text-meta text-fg-muted">{{ $t('timeline.filter.convention') }}</p>
+    <UiSheet :open="open" @update:open="$emit('update:open', $event)">
+        <template #header="{ titleId }">
+            <div class="flex items-center justify-between gap-3">
+                <h2 :id="titleId" class="type-display text-[1.625rem] leading-tight text-fg">{{ $t('timeline.filter.title') }}</h2>
+                <UiButton variant="ghost" size="sm" class="px-1" @click="clearDraft">{{ $t('timeline.filter.clear') }}</UiButton>
             </div>
+            <p class="mt-1 text-sm text-fg-muted">{{ $t('timeline.filter.convention') }}</p>
+        </template>
+        <div class="flex flex-col gap-6" data-testid="filter-sheet">
             <TimelineFilterFields
                 v-model:filters="draft"
                 v-model:mode="draftMode"

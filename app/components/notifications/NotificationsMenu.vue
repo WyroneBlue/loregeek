@@ -1,7 +1,10 @@
 <template>
     <!-- qp6sb: the bell in the desktop nav opens the latest notifications in
-         a dropdown; "Alle meldingen" opens the page. Guests get a plain link. -->
-    <div ref="rootEl" class="relative" @keydown.esc="close(true)">
+         a dropdown; "Alle meldingen" opens the page. Guests get a plain link.
+         Shared dropdown (POLISH siHJi): grows from the bell (origin top end),
+         200 ms in / 150 ms out, mounted only while open (like the search
+         dropdown), closes on outside press and Esc. -->
+    <div ref="rootEl" class="relative">
         <UiIconButton
             v-if="!signedIn"
             to="/notifications"
@@ -25,43 +28,60 @@
                 <Bell class="size-5" aria-hidden="true" />
                 <span v-if="unreadCount > 0" class="absolute end-2.5 top-2.5 size-2.5 rounded-full border-2 border-bg-raised bg-accent" aria-hidden="true" data-testid="notifications-dot" />
             </button>
-            <div
-                v-if="open"
-                :id="panelId"
-                role="dialog"
-                :aria-labelledby="`${panelId}-title`"
-                class="absolute end-0 top-full z-40 mt-2 flex w-[25rem] flex-col rounded-card border border-border-strong bg-bg-raised px-5 pt-4 pb-3 shadow-raised"
-                data-testid="notifications-menu"
-            >
-                <div class="flex items-center justify-between gap-3">
-                    <h2 :id="`${panelId}-title`" class="type-display text-[1.625rem] leading-none text-fg">{{ $t('social.notifications.title') }}</h2>
-                    <button
-                        v-if="unreadCount > 0"
-                        type="button"
-                        class="-me-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-accent hover:text-accent-hover"
-                        data-testid="notifications-menu-mark-all"
-                        @click="markAllRead"
-                    >{{ $t('social.notifications.markAllRead') }}</button>
+            <Transition name="lg-popover">
+                <div
+                    v-if="open"
+                    :id="panelId"
+                    role="dialog"
+                    :aria-labelledby="`${panelId}-title`"
+                    class="surface-popover absolute end-0 top-full z-40 mt-2 flex w-[25rem] origin-top-right flex-col px-5 pt-4 pb-3 rtl:origin-top-left"
+                    data-testid="notifications-menu"
+                >
+                    <div class="flex items-center justify-between gap-3">
+                        <h2 :id="`${panelId}-title`" class="type-display text-[1.625rem] leading-none text-fg">{{ $t('social.notifications.title') }}</h2>
+                        <button
+                            v-if="unreadCount > 0"
+                            type="button"
+                            class="-me-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-accent hover:text-accent-hover"
+                            data-testid="notifications-menu-mark-all"
+                            @click="markAllRead"
+                        >{{ $t('social.notifications.markAllRead') }}</button>
+                    </div>
+                    <Transition name="lg-fade">
+                        <UiEmptyState
+                            v-if="latest.length === 0"
+                            :icon="BellOff"
+                            :title="$t('social.notifications.emptyTitle')"
+                            :body="$t('social.notifications.emptyBody')"
+                            heading-tag="h3"
+                            size="sm"
+                            data-testid="notifications-menu-empty"
+                        />
+                    </Transition>
+                    <TransitionGroup
+                        tag="ul"
+                        :css="false"
+                        class="flex flex-col divide-y divide-border border-b border-border empty:hidden"
+                        v-bind="listMotion"
+                    >
+                        <li v-for="view in latest" :key="view.item.id">
+                            <NotificationsNotificationRow :view="view" compact @open="openItem(view.item.id)" />
+                        </li>
+                    </TransitionGroup>
+                    <NuxtLink
+                        to="/notifications"
+                        class="mt-1 inline-flex min-h-11 items-center self-start text-sm font-semibold text-accent hover:text-accent-hover"
+                        data-testid="notifications-menu-all"
+                        @click="close(false)"
+                    >{{ $t('social.notifications.all') }}</NuxtLink>
                 </div>
-                <p v-if="latest.length === 0" class="py-4 text-ui text-fg-2" data-testid="notifications-menu-empty">{{ $t('social.notifications.emptyBody') }}</p>
-                <ul v-else class="flex flex-col divide-y divide-border border-b border-border">
-                    <li v-for="view in latest" :key="view.item.id">
-                        <NotificationsNotificationRow :view="view" compact @open="openItem(view.item.id)" />
-                    </li>
-                </ul>
-                <NuxtLink
-                    to="/notifications"
-                    class="mt-1 inline-flex min-h-11 items-center self-start text-sm font-semibold text-accent hover:text-accent-hover"
-                    data-testid="notifications-menu-all"
-                    @click="close(false)"
-                >{{ $t('social.notifications.all') }}</NuxtLink>
-            </div>
+            </Transition>
         </template>
     </div>
 </template>
 
 <script setup lang="ts">
-import { Bell } from 'lucide-vue-next'
+import { Bell, BellOff } from 'lucide-vue-next'
 
 const MENU_ITEMS = 4
 
@@ -91,11 +111,8 @@ function openItem(id: number) {
     close(false)
 }
 
-function onPointerDown(event: PointerEvent) {
-    if (open.value && rootEl.value && !rootEl.value.contains(event.target as Node)) close(false)
-}
+const { hooks: listMotion } = useListMotion()
+usePopover({ open, root: rootEl, trigger: buttonEl, onClose: () => close(false) })
 
 watch(() => route.fullPath, () => close(false))
-onMounted(() => document.addEventListener('pointerdown', onPointerDown))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
 </script>

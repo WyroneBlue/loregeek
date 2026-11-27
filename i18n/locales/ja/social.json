@@ -110,10 +110,12 @@
             "friends": "フレンド",
             "global": "全員",
             "loading": "ランキングを読み込み中",
-            "error": "ランキングを読み込めませんでした。あとでもう一度お試しください。",
+            "errorTitle": "ランキングを読み込めませんでした",
+            "errorBody": "あとでもう一度お試しください。",
             "you": "あなた",
             "level": "{levelName} · レベル{level}",
             "xp": "{xp} XP",
+            "emptyTitle": "まだ誰もいません",
             "empty": {
                 "friends": "フレンドを追加して、XPを比べましょう。",
                 "global": "全員のランキングにはまだ誰もいません。"

@@ -1,6 +1,6 @@
 <template>
     <!-- Tablet only (768-1199): top nav; the search icon opens the search screen. -->
-    <header data-nav="tablet" class="sticky top-0 z-30 hidden h-16 border-b border-border bg-bg-raised tablet:block desktop:hidden">
+    <header data-nav="tablet" class="sticky top-0 z-30 hidden h-16 border-b border-border bg-bg-raised [view-transition-name:app-header-tablet] tablet:block desktop:hidden">
         <div class="flex h-full items-center gap-6 ps-8 pe-6">
             <NuxtLink to="/" class="flex min-h-11 items-center rounded-control-inner" :aria-label="$t('nav.homeLink', { app: appName })">
                 <UiWordmark size="sm" aria-hidden="true" />

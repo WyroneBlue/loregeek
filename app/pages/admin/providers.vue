@@ -117,7 +117,6 @@ async function setActive(provider: AdminProviderRow, isActive: boolean) {
     try {
         const result = await request<AdminWriteResponse<AdminProviderRow>>(`/api/admin/providers/${provider.id}`, { method: 'PUT', body: { is_active: isActive } })
         provider.is_active = result.data.is_active
-        toast.show({ tone: 'success', message: t(isActive ? 'admin.providers.activated' : 'admin.providers.deactivated', { name: provider.name }) })
     }
     catch {
         toast.show({ tone: 'danger', message: t('admin.common.saveError') })

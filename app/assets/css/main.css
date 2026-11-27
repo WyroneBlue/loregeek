@@ -1,6 +1,7 @@
 /* Loregeek: global styles. Fonts are self-hosted via @fontsource (see nuxt.config.ts css). */
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
 
 /* Breakpoints: mobile < 768, tablet 768-1199, desktop >= 1200. */
 @theme {
@@ -65,6 +66,22 @@
     --radius-control-inner: var(--lg-r-control-inner);
     --radius-card: var(--lg-r-card);
     --radius-sheet: var(--lg-r-sheet);
+    --radius-popover: var(--lg-r-popover);
+
+    /* Motion tokens (tokens.css): ease-lg-out / ease-lg-in, duration-lg-*. */
+    --ease-lg-out: var(--lg-ease-out);
+    --ease-lg-in: var(--lg-ease-in);
+    --duration-lg-sheet-in: var(--lg-dur-sheet-in);
+    --duration-lg-sheet-out: var(--lg-dur-sheet-out);
+    --duration-lg-dialog: var(--lg-dur-dialog);
+    --duration-lg-popover-in: var(--lg-dur-popover-in);
+    --duration-lg-popover-out: var(--lg-dur-popover-out);
+    --duration-lg-toast-in: var(--lg-dur-toast-in);
+    --duration-lg-toast-out: var(--lg-dur-toast-out);
+    --duration-lg-tab: var(--lg-dur-tab);
+    --duration-lg-push: var(--lg-dur-push);
+    --duration-lg-list-in: var(--lg-dur-list-in);
+    --duration-lg-list-out: var(--lg-dur-list-out);
 
     --spacing-gutter-m: var(--lg-gutter-m);
     --spacing-gutter-d: var(--lg-gutter-d);
@@ -156,25 +173,47 @@
     }
 }
 
+/* One dropdown / popover surface (POLISH F8w5ta rule 5): border, 0 8 24 / 40%
+   shadow, radius 12. */
+@utility surface-popover {
+    border: 1px solid var(--lg-border);
+    border-radius: var(--lg-r-popover);
+    background-color: var(--lg-bg-raised);
+    box-shadow: var(--lg-shadow-raised);
+}
+
+/* Durations as utilities: duration-lg-sheet-in, duration-lg-list-out, ... */
+@utility duration-lg-* {
+    transition-duration: --value(--duration-lg-*);
+}
+
 /* Reduced motion: follows the OS setting unless the app overrides it via
-   <html data-reduced-motion="true|false"> (settings: "Minder beweging"). */
+   <html data-reduced-motion="true|false"> (settings: "Minder beweging").
+   The --lg-dur-* tokens drop to 1ms in tokens.css; this catches every other
+   transition and animation. 1ms (not none) keeps transitionend/animationend
+   firing. Spinners and progress indicators (.animate-spin, .animate-pulse,
+   [data-keep-motion]) keep moving. */
 @media (prefers-reduced-motion: reduce) {
-    :root:not([data-reduced-motion="false"]) *,
+    :root:not([data-reduced-motion="false"]) *:not(.animate-spin, .animate-pulse, [data-keep-motion]),
     :root:not([data-reduced-motion="false"]) *::before,
     :root:not([data-reduced-motion="false"]) *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
         scroll-behavior: auto !important;
     }
 }
 
-:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *:not(.animate-spin, .animate-pulse, [data-keep-motion]),
 :root[data-reduced-motion="true"] *::before,
 :root[data-reduced-motion="true"] *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
 }
 

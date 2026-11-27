@@ -18,6 +18,62 @@
     --lg-gutter-d: 2rem;
     --lg-content-max: 70.25rem; /* 1124px */
     --lg-nav-height: 4rem;
+
+    /* Motion (POLISH · BEWEGING v7xzfp; design variables motion-*).
+       ease-out: fast away, soft landing (all enters, sheet exit, push/pop, tabs).
+       ease-in: short exits of 200 ms or less. Reduced motion sets every
+       duration to 1ms (below), so animationend/transitionend still fire. */
+    --lg-ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+    --lg-ease-in: cubic-bezier(0.42, 0, 1, 1);
+    --lg-dur-sheet-in: 300ms;
+    --lg-dur-sheet-out: 250ms;
+    --lg-dur-dialog: 150ms;
+    --lg-dur-popover-in: 200ms;
+    --lg-dur-popover-out: 150ms;
+    --lg-dur-toast-in: 250ms;
+    --lg-dur-toast-out: 200ms;
+    --lg-dur-tab: 150ms;
+    --lg-dur-push: 350ms;
+    --lg-dur-list-in: 250ms;
+    --lg-dur-list-out: 200ms;
+    --lg-dur-stagger: 30ms;
+    /* Start scale of popovers (from the trigger) and of menus opened from a button. */
+    --lg-scale-popover: 0.95;
+    --lg-scale-menu: 0.92;
+}
+
+/* Reduced motion: the OS setting unless "Minder beweging" says otherwise
+   (<html data-reduced-motion="true|false">, plugins/reduced-motion.client.ts). */
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-reduced-motion="false"]) {
+        --lg-dur-sheet-in: 1ms;
+        --lg-dur-sheet-out: 1ms;
+        --lg-dur-dialog: 1ms;
+        --lg-dur-popover-in: 1ms;
+        --lg-dur-popover-out: 1ms;
+        --lg-dur-toast-in: 1ms;
+        --lg-dur-toast-out: 1ms;
+        --lg-dur-tab: 1ms;
+        --lg-dur-push: 1ms;
+        --lg-dur-list-in: 1ms;
+        --lg-dur-list-out: 1ms;
+        --lg-dur-stagger: 0ms;
+    }
+}
+
+:root[data-reduced-motion="true"] {
+    --lg-dur-sheet-in: 1ms;
+    --lg-dur-sheet-out: 1ms;
+    --lg-dur-dialog: 1ms;
+    --lg-dur-popover-in: 1ms;
+    --lg-dur-popover-out: 1ms;
+    --lg-dur-toast-in: 1ms;
+    --lg-dur-toast-out: 1ms;
+    --lg-dur-tab: 1ms;
+    --lg-dur-push: 1ms;
+    --lg-dur-list-in: 1ms;
+    --lg-dur-list-out: 1ms;
+    --lg-dur-stagger: 0ms;
 }
 
 :root,
@@ -88,4 +144,5 @@
     --lg-r-control-inner: 8px;
     --lg-r-card: 14px;
     --lg-r-sheet: 20px;
+    --lg-r-popover: 12px;
 }

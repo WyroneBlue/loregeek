@@ -17,7 +17,6 @@
             "and": "和"
         },
         "dropdown": {
-            "none": "未找到与“{query}”相关的结果",
             "seeAll": "查看全部结果",
             "keys": "↑↓ 选择 · Enter 打开 · Esc 关闭"
         }

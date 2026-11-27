@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "完全にブロック · {date}まで",
             "paused": "サービスをオンにするまで一時停止中",
-            "empty": "まだ何もブロックしていません。作品を開いて「スマートフォンのネタバレ対策」をタップしてください。"
+            "emptyTitle": "まだ何もブロックしていません",
+            "emptyBody": "作品を開いて「スマートフォンのネタバレ対策」をタップしてください。"
         },
         "auto": {
             "releases": "新作をブロック",
@@ -86,10 +87,6 @@
             "paused": "スマートフォンで一時停止中",
             "pausedSub": "SpoilerGuard でサービスをオンにしてください",
             "installSub": "まず SpoilerGuard をインストール"
-        },
-        "toast": {
-            "blocked": "{title}を他のアプリでブロックしました",
-            "unblocked": "{title}のブロックを解除しました"
         },
         "onboarding": {
             "title": "他のアプリでもネタバレをブロック",

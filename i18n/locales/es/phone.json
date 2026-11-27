@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "Bloqueado por completo · hasta el {date}",
             "paused": "En pausa hasta que actives el servicio",
-            "empty": "Aún no hay nada bloqueado. Abre un título y toca Spoilers en tu teléfono."
+            "emptyTitle": "Aún no hay nada bloqueado",
+            "emptyBody": "Abre un título y toca Spoilers en tu teléfono."
         },
         "auto": {
             "releases": "Bloquear nuevos estrenos",
@@ -86,10 +87,6 @@
             "paused": "En pausa en tu teléfono",
             "pausedSub": "Activa el servicio en SpoilerGuard",
             "installSub": "Primero instala SpoilerGuard"
-        },
-        "toast": {
-            "blocked": "{title} ahora está bloqueado en tus otras apps",
-            "unblocked": "{title} ya no está bloqueado"
         },
         "onboarding": {
             "title": "Bloquea también spoilers en otras apps",

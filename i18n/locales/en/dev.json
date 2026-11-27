@@ -18,7 +18,8 @@
             "brand": "Logo, wordmark, hero title",
             "overlays": "Sheet and dialog",
             "rating": "Star rating, XP bar",
-            "poster": "Poster"
+            "poster": "Poster",
+            "list": "List"
         },
         "states": {
             "default": "Default",
@@ -68,7 +69,12 @@
             "dialogTitle": "Remove from queue?",
             "dialogBody": "Iron Man will be removed from your queue.",
             "levelName": "Agent",
-            "notifications": "Notifications"
+            "notifications": "Notifications",
+            "addRow": "Add row",
+            "removeRow": "Remove row",
+            "listRow": "Row {n}",
+            "listEmptyTitle": "Nothing here yet",
+            "listEmptyBody": "Rows you add show up here."
         }
     }
 }

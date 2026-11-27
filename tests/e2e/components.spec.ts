@@ -154,8 +154,11 @@ test.describe('component behaviour', () => {
         await page.getByTestId('show-toast').click()
         const region = page.locator('[role="status"][aria-live="polite"]')
         await expect(region.getByText(/Thor/)).toBeVisible()
-        const toastBox = await region.locator('> *').first().boundingBox()
+        // Measure once the 250 ms enter (8px up + fade) has finished.
+        const toast = region.locator('> *').first()
+        await expect.poll(() => toast.evaluate(el => getComputedStyle(el).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/)
+        const toastBox = await toast.boundingBox()
         const navBox = await page.locator('[data-nav="bottom"]').boundingBox()
-        expect(toastBox && navBox && toastBox.y + toastBox.height <= navBox.y).toBe(true)
+        expect(toastBox!.y + toastBox!.height).toBeLessThanOrEqual(navBox!.y)
     })
 })

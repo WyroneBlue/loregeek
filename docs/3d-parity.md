@@ -57,7 +57,7 @@ New in phase 10 and kept: Kwaliteit (low/medium/high presets with pixel ratio an
 | Six fixed spots per scene, high in the background | **Present**, same spots |
 | Never with easter eggs off | **Present** |
 | Earth globe | The old app had no Watcher on Earth either; not added (proposal: one spot behind the globe if wanted) |
-| Sprite (painted silhouette) vs 3D model, `watcherStyle` | **Restored**: TheWatcher3D is back as a lit model (robe, mantle, collar, bald head). **Changed:** no glow, eye halos or additive particles (no-slop rule); the sprite lost its glow in phase 11. Both are a bit smaller (scale 5 instead of 8) so he fits in the overview shot instead of being cut off by the top of the screen. |
+| Sprite (painted silhouette) vs 3D model, `watcherStyle` | **Restored**: TheWatcher3D is back as a lit model. It now loads a textured model (`public/models/watcher/watcher.glb`, "Watcher(Textured)(Rigged)" by 3dworldz, CC BY 4.0); the old figure built from primitives (robe, mantle, collar, bald head) shows until it has loaded and stays as fallback. **Changed:** no glow, eye halos or additive particles (no-slop rule); the sprite lost its glow in phase 11. Both are a bit smaller (scale 5 instead of 8) so he fits in the overview shot instead of being cut off by the top of the screen. |
 | Click/tap with a forgiving hit sphere | **Present** |
 | Keyboard access | **Restored/new**: while he is in view, a labelled invisible button ("Iemand kijkt mee") sits over him (`EasterEggs/WatcherButton.vue`); Tab reaches it, Enter finds him |
 | Discovery moment (vignette overlay with quote, 3.5 s) | **Changed** in phase 11 to the approved LYouF sheet "Je bent gezien" (eye, line, badge De Watcher + 200 XP, guest note). Present. |

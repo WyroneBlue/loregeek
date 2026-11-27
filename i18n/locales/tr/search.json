@@ -17,7 +17,6 @@
             "and": " ve "
         },
         "dropdown": {
-            "none": "“{query}” için sonuç bulunamadı",
             "seeAll": "Tüm sonuçları gör",
             "keys": "↑↓ seç · Enter aç · Esc kapat"
         }

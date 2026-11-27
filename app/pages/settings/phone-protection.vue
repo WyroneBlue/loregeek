@@ -84,7 +84,14 @@
                 <h2 id="phone-blocked-heading" class="text-base font-semibold text-fg-2">
                     {{ state === 'active' ? $t('phoneProtection.sections.blocked') : $t('phoneProtection.sections.paused') }}
                 </h2>
-                <ul v-if="rows.length" class="flex flex-col divide-y divide-border overflow-hidden rounded-card bg-surface" data-testid="phone-blocked-list">
+                <!-- Stays mounted when empty so the first blocked title grows in too. -->
+                <TransitionGroup
+                    tag="ul"
+                    :css="false"
+                    v-bind="listMotion"
+                    class="flex flex-col divide-y divide-border overflow-hidden rounded-card bg-surface empty:hidden"
+                    data-testid="phone-blocked-list"
+                >
                     <li v-for="row in rows" :key="row.title.slug">
                         <NuxtLink
                             :to="`/title/${row.title.slug}`"
@@ -102,8 +109,19 @@
                             <ChevronRight class="size-4.5 shrink-0 text-fg-muted rtl:-scale-x-100" aria-hidden="true" />
                         </NuxtLink>
                     </li>
-                </ul>
-                <p v-else class="rounded-card bg-surface px-4 py-4 text-ui text-fg-muted" data-testid="phone-blocked-empty">{{ $t('phoneProtection.row.empty') }}</p>
+                </TransitionGroup>
+                <Transition name="lg-fade">
+                    <UiEmptyState
+                        v-if="rows.length === 0"
+                        :icon="Shield"
+                        :title="$t('phoneProtection.row.emptyTitle')"
+                        :body="$t('phoneProtection.row.emptyBody')"
+                        heading-tag="h3"
+                        size="sm"
+                        class="rounded-card bg-surface"
+                        data-testid="phone-blocked-empty"
+                    />
+                </Transition>
             </section>
 
             <SettingsSection v-if="state === 'active'" :title="$t('phoneProtection.sections.auto')">
@@ -133,6 +151,7 @@ const INSTALL_STEPS = ['download', 'service', 'back'] as const
 const { t } = useI18n()
 const { formatDate } = useFormat()
 const { phone, visible, state, rows, openSpoilerGuard } = usePhoneProtection()
+const { hooks: listMotion } = useListMotion()
 
 useHead({ title: () => t('phoneProtection.title') })
 

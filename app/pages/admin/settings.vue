@@ -196,7 +196,6 @@ async function saveFlags(key: string, next: FeatureFlags) {
     try {
         await putConfig('features', next)
         flags.value = next
-        toast.show({ tone: 'success', message: t(next[key] ? 'admin.settings.flagOn' : 'admin.settings.flagOff', { label: flagLabel(key) }) })
         pendingFlag.value = null
     }
     catch {

@@ -37,9 +37,17 @@
                 <UiSkeleton class="h-16 w-full" />
                 <UiSkeleton class="h-16 w-full" />
             </div>
-            <p v-else-if="loadError" class="py-3.5 text-sm text-fg-muted" data-testid="reviews-error">{{ $t('reviews.loadError') }}</p>
+            <UiEmptyState
+                v-else-if="loadError"
+                :icon="CloudOff"
+                :title="$t('reviews.loadError')"
+                heading-tag="h3"
+                size="sm"
+                data-testid="reviews-error"
+            />
             <template v-else>
-                <ul v-if="items.length > 0" data-testid="reviews-list">
+                <!-- Stays mounted when empty so the first review grows in too. -->
+                <TransitionGroup tag="ul" :css="false" v-bind="listMotion" class="empty:hidden" data-testid="reviews-list">
                     <TitleReviewCard
                         v-for="item in visibleItems"
                         :key="item.review.id"
@@ -51,8 +59,17 @@
                         @reveal="revealed.add(item.review.id)"
                         @report="reportTarget = item.review.id"
                     />
-                </ul>
-                <p v-else class="py-3.5 text-sm text-fg-muted" data-testid="reviews-empty">{{ $t('reviews.empty') }}</p>
+                </TransitionGroup>
+                <Transition name="lg-fade">
+                    <UiEmptyState
+                        v-if="items.length === 0"
+                        :icon="MessagesSquare"
+                        :title="$t('reviews.empty')"
+                        heading-tag="h3"
+                        size="sm"
+                        data-testid="reviews-empty"
+                    />
+                </Transition>
                 <button
                     v-if="!showAll && items.length > PREVIEW_COUNT"
                     type="button"
@@ -94,7 +111,7 @@
 </template>
 
 <script setup lang="ts">
-import { CircleCheck } from 'lucide-vue-next'
+import { CircleCheck, CloudOff, MessagesSquare } from 'lucide-vue-next'
 import { reviewOrderSlugs, shouldCollapseReview } from '#shared/catalog'
 import type { AnyTitle } from '#shared/schemas'
 import type { PublicReview, RatingStats } from '#shared/reviews'
@@ -121,6 +138,7 @@ const rewards = useRewardsSyncRequest()
 const { formatNumber } = useFormat()
 const { getReviews, getMyReview, submitReview, reportReview, deleteMyReview } = useReviews()
 const { getMyRating, setRating } = useRatings()
+const { hooks: listMotion } = useListMotion()
 
 const headingId = `reviews-${useId()}`
 const signedIn = computed(() => Boolean(user.value))
@@ -270,7 +288,7 @@ async function rate(value: number) {
     const ok = await saveRating(value)
     ratingSaving.value = false
     if (!ok) {
-        toast.show({ message: t('ratings.saveError'), tone: 'neutral' })
+        toast.show({ message: t('ratings.saveError'), tone: 'danger' })
         return
     }
     try {

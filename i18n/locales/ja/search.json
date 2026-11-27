@@ -17,7 +17,6 @@
             "and": "、"
         },
         "dropdown": {
-            "none": "「{query}」に一致する作品はありません",
             "seeAll": "すべての結果を見る",
             "keys": "↑↓で選択 · Enterで開く · Escで閉じる"
         }

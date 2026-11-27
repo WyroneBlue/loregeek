@@ -1,9 +1,10 @@
 <template>
-    <!-- Mobile only (< 768). Four labelled tabs, safe-area padding. -->
+    <!-- Mobile only (< 768). Four labelled tabs, safe-area padding. Own
+         view-transition-name: stays put during screen transitions. -->
     <nav
         :aria-label="$t('nav.primary')"
         data-nav="bottom"
-        class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg-raised pb-safe tablet:hidden"
+        class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg-raised pb-safe [view-transition-name:app-tabbar] tablet:hidden"
     >
         <ul class="flex h-16">
             <li v-for="tab in tabs" :key="tab.to" class="flex flex-1">

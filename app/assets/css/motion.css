@@ -1,0 +1,313 @@
+/*
+ * Loregeek motion (POLISH · BEWEGING, section eP1yU in design/canon-keeper.pen).
+ *
+ * Every duration and curve comes from the --lg-dur-* / --lg-ease-* tokens in
+ * tokens.css, so reduced motion (1ms) applies everywhere. Only opacity and
+ * transform (plus height for list rows) are animated; never transition-all.
+ * Transforms are written as `transform`, not the Tailwind v4 `translate` /
+ * `scale` properties, so they never stack with a utility on the same element.
+ */
+
+/* ── Sheets and dialogs (native <dialog>.showModal()) ──────────────────────
+ * Enter: @starting-style + transitions. Exit where the browser keeps a closed
+ * dialog in the top layer (transition-behavior: allow-discrete on display and
+ * overlay): close() runs at once and the transitions below play. Elsewhere
+ * useNativeDialog sets [data-closing], waits for the exit keyframes (a `to`
+ * step only, so they continue from wherever a drag let go) and then calls
+ * close(). */
+
+.lg-sheet,
+.lg-dialog {
+    transition:
+        display var(--lg-motion-exit) allow-discrete,
+        overlay var(--lg-motion-exit) allow-discrete;
+}
+
+.lg-sheet { --lg-motion-exit: var(--lg-dur-sheet-out); }
+.lg-dialog { --lg-motion-exit: var(--lg-dur-dialog); }
+
+.lg-sheet:not([open]),
+.lg-dialog:not([open]),
+.lg-sheet[data-closing],
+.lg-dialog[data-closing] {
+    pointer-events: none;
+}
+
+/* ::backdrop only inherits from its dialog in recent engines, so its
+   durations are spelled out instead of read from --lg-motion-exit. */
+.lg-sheet::backdrop,
+.lg-dialog::backdrop {
+    background-color: var(--lg-scrim-strong);
+    opacity: 0;
+}
+
+.lg-sheet::backdrop {
+    transition:
+        opacity var(--lg-dur-sheet-out) var(--lg-ease-out),
+        display var(--lg-dur-sheet-out) allow-discrete,
+        overlay var(--lg-dur-sheet-out) allow-discrete;
+}
+
+.lg-dialog::backdrop {
+    transition:
+        opacity var(--lg-dur-dialog) var(--lg-ease-in),
+        display var(--lg-dur-dialog) allow-discrete,
+        overlay var(--lg-dur-dialog) allow-discrete;
+}
+
+.lg-sheet[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--lg-dur-sheet-in);
+}
+
+.lg-dialog[open]::backdrop {
+    opacity: 1;
+    transition-timing-function: var(--lg-ease-out);
+}
+
+@starting-style {
+    .lg-sheet[open]::backdrop,
+    .lg-dialog[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+/* Bottom sheet: translateY 100% → 0, 300 ms in / 250 ms out, ease-out both ways. */
+.lg-sheet-panel {
+    transform: translateY(100%);
+    transition: transform var(--lg-dur-sheet-out) var(--lg-ease-out);
+}
+
+.lg-sheet[open] .lg-sheet-panel {
+    transform: translateY(0);
+    transition-duration: var(--lg-dur-sheet-in);
+}
+
+@starting-style {
+    .lg-sheet[open] .lg-sheet-panel {
+        transform: translateY(100%);
+    }
+}
+
+/* Drag-to-dismiss: the panel follows the finger 1:1 and the scrim lightens
+   with the distance (--lg-sheet-y in px, --lg-sheet-progress 0..1). */
+.lg-sheet[data-dragging] .lg-sheet-panel {
+    transform: translateY(var(--lg-sheet-y, 0px));
+    transition: none;
+}
+
+.lg-sheet[data-dragging]::backdrop {
+    opacity: calc(1 - var(--lg-sheet-progress, 0));
+    transition: none;
+}
+
+/* Spring back after a drag below the threshold: 250 ms snap. */
+.lg-sheet[data-settling] .lg-sheet-panel,
+.lg-sheet[data-settling]::backdrop {
+    transition-duration: var(--lg-dur-sheet-out);
+}
+
+.lg-sheet[data-closing] .lg-sheet-panel {
+    animation: lg-sheet-out var(--lg-dur-sheet-out) var(--lg-ease-out) forwards;
+}
+
+.lg-sheet[data-closing]::backdrop {
+    animation: lg-fade-out var(--lg-dur-sheet-out) var(--lg-ease-out) forwards;
+}
+
+@keyframes lg-sheet-out {
+    to { transform: translateY(100%); }
+}
+
+@keyframes lg-fade-out {
+    to { opacity: 0; }
+}
+
+/* The sheet's drag zone (grip + header) never starts a browser gesture. */
+.lg-sheet-drag-zone {
+    touch-action: none;
+}
+
+/* Desktop dialog: fade + scale 0.95 → 1 in place (origin centre), no slide.
+   150 ms; in ease-out, out ease-in. */
+.lg-dialog-panel {
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+        opacity var(--lg-dur-dialog) var(--lg-ease-in),
+        transform var(--lg-dur-dialog) var(--lg-ease-in);
+}
+
+.lg-dialog[open] .lg-dialog-panel {
+    opacity: 1;
+    transform: scale(1);
+    transition-timing-function: var(--lg-ease-out);
+}
+
+@starting-style {
+    .lg-dialog[open] .lg-dialog-panel {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+.lg-dialog[data-closing] .lg-dialog-panel {
+    animation: lg-dialog-out var(--lg-dur-dialog) var(--lg-ease-in) forwards;
+}
+
+.lg-dialog[data-closing]::backdrop {
+    animation: lg-fade-out var(--lg-dur-dialog) var(--lg-ease-in) forwards;
+}
+
+@keyframes lg-dialog-out {
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+/* ── Popovers and dropdowns (Vue <Transition name="lg-popover">) ──────────
+ * 200 ms in (ease-out) / 150 ms out (ease-in), scale 0.95 from the trigger:
+ * set transform-origin on the element (origin-top-right for a bell or field
+ * at the end of the bar). */
+.lg-popover-enter-active {
+    transition:
+        opacity var(--lg-dur-popover-in) var(--lg-ease-out),
+        transform var(--lg-dur-popover-in) var(--lg-ease-out);
+}
+
+.lg-popover-leave-active {
+    transition:
+        opacity var(--lg-dur-popover-out) var(--lg-ease-in),
+        transform var(--lg-dur-popover-out) var(--lg-ease-in);
+}
+
+.lg-popover-enter-from,
+.lg-popover-leave-to {
+    opacity: 0;
+    transform: scale(var(--lg-scale-popover));
+}
+
+/* Menu from a button: scale 0.92 → 1 from the button, rows 30 ms apart with
+   the row closest to the thumb first (set --lg-menu-order on each row: 0 for
+   that row). Closing is shorter and all at once. */
+.lg-menu-enter-active {
+    transition:
+        opacity var(--lg-dur-popover-in) var(--lg-ease-out),
+        transform var(--lg-dur-popover-in) var(--lg-ease-out);
+}
+
+.lg-menu-leave-active {
+    transition:
+        opacity var(--lg-dur-popover-out) var(--lg-ease-in),
+        transform var(--lg-dur-popover-out) var(--lg-ease-in);
+}
+
+.lg-menu-enter-from,
+.lg-menu-leave-to {
+    opacity: 0;
+    transform: scale(var(--lg-scale-menu));
+}
+
+.lg-menu-enter-active [data-menu-row] {
+    animation: lg-fade-in var(--lg-dur-popover-in) var(--lg-ease-out) both;
+    animation-delay: calc(var(--lg-menu-order, 0) * var(--lg-dur-stagger));
+}
+
+@keyframes lg-fade-in {
+    from { opacity: 0; }
+}
+
+/* ── Toast (Vue <Transition name="lg-toast">) ─────────────────────────────
+ * 250 ms in: 8px up + fade (ease-out). 200 ms out: 8px down + fade (ease-in). */
+.lg-toast-enter-active {
+    transition:
+        opacity var(--lg-dur-toast-in) var(--lg-ease-out),
+        transform var(--lg-dur-toast-in) var(--lg-ease-out);
+}
+
+.lg-toast-leave-active {
+    transition:
+        opacity var(--lg-dur-toast-out) var(--lg-ease-in),
+        transform var(--lg-dur-toast-out) var(--lg-ease-in);
+}
+
+.lg-toast-enter-from,
+.lg-toast-leave-to {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* Empty state inside a list container: fades in (150 ms). */
+.lg-fade-enter-active {
+    transition: opacity var(--lg-dur-tab) var(--lg-ease-out);
+}
+
+.lg-fade-enter-from {
+    opacity: 0;
+}
+
+/* ── Screen transitions (View Transitions API, plugins/view-transitions) ──
+ * <html data-vt="tab|push|pop|fade"> is set by middleware/view-transition.global.ts.
+ * Tab switch and desktop routes: 150 ms crossfade. Phone and tablet: push
+ * (new from the inline end, old shifts 30% and dims) and pop (mirror), 350 ms.
+ * Header and tab bar have their own view-transition-name and stay put. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--lg-dur-tab);
+    animation-timing-function: var(--lg-ease-out);
+}
+
+:root[data-vt="push"]::view-transition-old(root) {
+    animation: lg-vt-shift-out var(--lg-dur-push) var(--lg-ease-out) both;
+}
+
+:root[data-vt="push"]::view-transition-new(root) {
+    animation: lg-vt-slide-in var(--lg-dur-push) var(--lg-ease-out) both;
+}
+
+:root[data-vt="pop"]::view-transition-old(root) {
+    z-index: 1;
+    animation: lg-vt-slide-out var(--lg-dur-push) var(--lg-ease-out) both;
+}
+
+:root[data-vt="pop"]::view-transition-new(root) {
+    animation: lg-vt-shift-in var(--lg-dur-push) var(--lg-ease-out) both;
+}
+
+/* Fixed bars: no morph, no fade; the new state shows at once. */
+::view-transition-group(app-header),
+::view-transition-group(app-header-tablet),
+::view-transition-group(app-tabbar) {
+    animation: none;
+}
+
+::view-transition-old(app-header),
+::view-transition-old(app-header-tablet),
+::view-transition-old(app-tabbar) {
+    display: none;
+}
+
+::view-transition-new(app-header),
+::view-transition-new(app-header-tablet),
+::view-transition-new(app-tabbar) {
+    animation: none;
+}
+
+@keyframes lg-vt-slide-in {
+    from { transform: translateX(calc(100% * var(--lg-vt-dir, 1))); }
+}
+
+@keyframes lg-vt-slide-out {
+    to { transform: translateX(calc(100% * var(--lg-vt-dir, 1))); }
+}
+
+@keyframes lg-vt-shift-out {
+    to { transform: translateX(calc(-30% * var(--lg-vt-dir, 1))); filter: brightness(0.6); }
+}
+
+@keyframes lg-vt-shift-in {
+    from { transform: translateX(calc(-30% * var(--lg-vt-dir, 1))); filter: brightness(0.6); }
+}
+
+/* Right-to-left locales push from the left. */
+:root[dir="rtl"] {
+    --lg-vt-dir: -1;
+}

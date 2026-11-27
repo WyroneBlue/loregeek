@@ -1,7 +1,9 @@
 <template>
     <!-- Sheet below 1200 px, centred dialog from 1200 px (desktop). The content
-         slot is rendered only while open, so nothing reaches the DOM before.
-         Optional `leading` slot: media next to the heading (poster in JumpInSheet). -->
+         slot is rendered from opening until the exit animation has finished,
+         so nothing reaches the DOM before and it does not collapse while it
+         animates out. Optional `leading` slot: media next to the heading
+         (poster in JumpInSheet). The sheet keeps its close button. -->
     <UiDialog
         v-if="isDesktop"
         :open="open"
@@ -10,11 +12,12 @@
         :size="dialogSize"
         data-variant="dialog"
         @update:open="emit('update:open', $event)"
+        @closed="onClosed"
     >
         <template v-if="$slots.leading" #leading>
             <slot name="leading" />
         </template>
-        <slot v-if="open" />
+        <slot v-if="contentShown" />
         <template v-if="$slots.note" #note>
             <slot name="note" />
         </template>
@@ -27,6 +30,7 @@
         :open="open"
         data-variant="sheet"
         @update:open="emit('update:open', $event)"
+        @closed="onClosed"
     >
         <template #header="{ titleId }">
             <div class="flex items-center gap-3.5">
@@ -37,7 +41,7 @@
                 </div>
             </div>
         </template>
-        <slot v-if="open" />
+        <slot v-if="contentShown" />
         <template v-if="$slots.note || $slots.actions" #footer="{ close }">
             <div class="flex flex-col gap-4">
                 <slot name="note" />
@@ -48,16 +52,26 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
     open: boolean
     title: string
     description?: string
-    dialogSize?: 'md' | 'lg' | 'xl'
+    dialogSize?: 'md' | 'lg' | 'xl' | 'video'
 }>(), { description: undefined, dialogSize: 'lg' })
 
 const emit = defineEmits<{
     'update:open': [value: boolean]
 }>()
+
+/** True from opening until the exit animation has finished. */
+const contentShown = ref(props.open)
+watch(() => props.open, (open) => {
+    if (open) contentShown.value = true
+})
+
+function onClosed() {
+    if (!props.open) contentShown.value = false
+}
 
 const { width } = useViewport()
 /** Matches the `desktop` breakpoint (75rem) in main.css. */

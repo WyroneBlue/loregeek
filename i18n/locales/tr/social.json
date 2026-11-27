@@ -110,10 +110,12 @@
             "friends": "Arkadaşlar",
             "global": "Herkes",
             "loading": "Sıralama yükleniyor",
-            "error": "Sıralama yüklenemedi. Daha sonra tekrar dene.",
+            "errorTitle": "Sıralama yüklenemedi",
+            "errorBody": "Daha sonra tekrar dene.",
             "you": "Sen",
             "level": "{levelName} · seviye {level}",
             "xp": "{xp} XP",
+            "emptyTitle": "Burada henüz kimse yok",
             "empty": {
                 "friends": "XP'ni karşılaştırmak için arkadaş ekle.",
                 "global": "Herkesin sıralamasında henüz kimse yok."

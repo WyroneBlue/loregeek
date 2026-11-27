@@ -349,8 +349,6 @@
                 "active": "Actief"
             },
             "activeLabel": "{name} actief",
-            "activated": "{name} staat aan",
-            "deactivated": "{name} staat uit",
             "fields": {
                 "name": "Naam",
                 "code": "Code",
@@ -396,8 +394,6 @@
             "flagOffTitle": "{label} uitzetten voor iedereen?",
             "flagOffBody": "Deze functie verdwijnt dan direct voor alle gebruikers. Je kunt hem later weer aanzetten.",
             "flagOffConfirm": "Ja, uitzetten",
-            "flagOn": "{label} staat aan voor iedereen",
-            "flagOff": "{label} staat uit voor iedereen",
             "modes": "Kijkmodi",
             "edit": "Bewerken",
             "modeTitle": "Kijkmodus {key}",

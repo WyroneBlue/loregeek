@@ -167,7 +167,7 @@ test.describe('android (stubbed plugin)', () => {
         await sheet.getByRole('button', { name: 'Odin' }).click()
         await expect(sheet.getByRole('button', { name: 'Odin' })).toHaveAttribute('aria-pressed', 'false')
         await sheet.getByTestId('phone-block-confirm').click()
-        await expect(page.getByText('Thor wordt nu geblokkeerd in je andere apps')).toBeVisible()
+        // No confirmation toast: the row itself shows the new state.
         await expect(row).toHaveAttribute('data-blocked', 'true')
         await expect(row).toContainText('Geblokkeerd op je telefoon')
         await expect(row).toContainText('Tot je hem als gezien markeert · via SpoilerGuard')

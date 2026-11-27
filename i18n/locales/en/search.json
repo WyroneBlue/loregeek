@@ -17,7 +17,6 @@
             "and": " and "
         },
         "dropdown": {
-            "none": "Nothing found for “{query}”",
             "seeAll": "See all results",
             "keys": "↑↓ to choose · Enter to open · Esc to close"
         }

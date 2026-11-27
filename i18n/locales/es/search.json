@@ -17,7 +17,6 @@
             "and": " y "
         },
         "dropdown": {
-            "none": "No hay resultados para “{query}”",
             "seeAll": "Ver todos los resultados",
             "keys": "↑↓ para elegir · Enter para abrir · Esc para cerrar"
         }

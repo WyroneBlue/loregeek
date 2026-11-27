@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "Tamamen engellendi · {date} tarihine kadar",
             "paused": "Hizmeti açana kadar duraklatıldı",
-            "empty": "Henüz hiçbir şey engellenmedi. Bir yapım aç ve Telefonunda spoiler'lar'a dokun."
+            "emptyTitle": "Henüz hiçbir şey engellenmedi",
+            "emptyBody": "Bir yapım aç ve Telefonunda spoiler'lar'a dokun."
         },
         "auto": {
             "releases": "Yeni çıkışları engelle",
@@ -86,10 +87,6 @@
             "paused": "Telefonunda duraklatıldı",
             "pausedSub": "Hizmeti SpoilerGuard'da aç",
             "installSub": "Önce SpoilerGuard'ı yükle"
-        },
-        "toast": {
-            "blocked": "{title} artık diğer uygulamalarında engelleniyor",
-            "unblocked": "{title} artık engellenmiyor"
         },
         "onboarding": {
             "title": "Diğer uygulamalarda da spoiler'ları engelle",

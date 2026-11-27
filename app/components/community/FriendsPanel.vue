@@ -42,9 +42,10 @@
         </UiEmptyState>
 
         <template v-else>
-            <section v-if="incoming.length > 0" class="flex flex-col gap-4" aria-labelledby="friends-requests" data-testid="friend-requests">
+            <!-- Sections stay mounted when empty so the first row grows in too. -->
+            <section v-show="incoming.length > 0" class="flex flex-col gap-4" aria-labelledby="friends-requests" data-testid="friend-requests">
                 <h2 id="friends-requests" class="type-display text-[1.75rem] leading-none text-fg desktop:text-[2.5rem]">{{ $t('social.friends.requests', { n: incoming.length }) }}</h2>
-                <ul class="flex flex-col gap-3">
+                <TransitionGroup tag="ul" :css="false" v-bind="listMotion" class="flex flex-col gap-3">
                     <li v-for="item in incoming" :key="item.entry.id" class="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card bg-surface p-4 desktop:px-5">
                         <UiAvatar :src="item.avatarUrl" alt="" size="md" class="desktop:size-14" />
                         <div class="flex min-w-28 flex-1 flex-col">
@@ -56,12 +57,12 @@
                             <UiButton size="sm" :aria-label="$t('social.friends.acceptName', { name: item.name })" data-testid="friend-accept" @click="accept(item.entry.id)">{{ $t('social.friends.accept') }}</UiButton>
                         </div>
                     </li>
-                </ul>
+                </TransitionGroup>
             </section>
 
-            <section v-if="friends.length > 0" class="flex flex-col gap-4" aria-labelledby="friends-list" data-testid="friend-list">
+            <section v-show="friends.length > 0" class="flex flex-col gap-4" aria-labelledby="friends-list" data-testid="friend-list">
                 <h2 id="friends-list" class="type-display text-[1.75rem] leading-none text-fg desktop:text-[2.5rem]">{{ $t('social.friends.yours', { n: friends.length }) }}</h2>
-                <ul class="flex flex-col gap-5">
+                <TransitionGroup tag="ul" :css="false" v-bind="listMotion" class="flex flex-col gap-5">
                     <li v-for="item in friends" :key="item.entry.id" class="flex items-center gap-4" data-testid="friend-row">
                         <UiAvatar :src="item.avatarUrl" alt="" size="md" class="desktop:size-14" />
                         <div class="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -79,12 +80,12 @@
                         </div>
                         <UiIconButton :label="$t('social.friends.removeName', { name: item.name })" :icon="UserMinus" size="sm" @click="askRemove(item.entry.id, item.name)" />
                     </li>
-                </ul>
+                </TransitionGroup>
             </section>
 
-            <section v-if="outgoing.length > 0" class="flex flex-col gap-3" aria-labelledby="friends-sent" data-testid="friend-outgoing">
+            <section v-show="outgoing.length > 0" class="flex flex-col gap-3" aria-labelledby="friends-sent" data-testid="friend-outgoing">
                 <h2 id="friends-sent" class="text-base font-semibold text-fg-2">{{ $t('social.friends.sent', { n: outgoing.length }) }}</h2>
-                <ul class="flex flex-col divide-y divide-border">
+                <TransitionGroup tag="ul" :css="false" v-bind="listMotion" class="flex flex-col divide-y divide-border">
                     <li v-for="item in outgoing" :key="item.entry.id" class="flex min-h-16 items-center gap-4 py-2">
                         <UiAvatar :src="item.avatarUrl" alt="" size="md" />
                         <div class="flex min-w-0 flex-1 flex-col">
@@ -93,20 +94,22 @@
                         </div>
                         <UiButton variant="ghost" size="sm" :aria-label="$t('social.friends.cancelName', { name: item.name })" @click="remove(item.entry.id, 'cancelled')">{{ $t('social.friends.cancel') }}</UiButton>
                     </li>
-                </ul>
+                </TransitionGroup>
             </section>
 
-            <UiEmptyState
-                v-if="friends.length === 0 && incoming.length === 0"
-                :icon="Users"
-                :title="$t('social.friends.emptyTitle')"
-                :body="ownUsername ? $t('social.friends.emptyBody', { username: `@${ownUsername}` }) : $t('social.friends.emptyBodyNoName')"
-                data-testid="friends-empty"
-            >
-                <template v-if="ownUsername" #action>
-                    <UiButton variant="secondary" data-testid="friends-share" @click="shareUsername">{{ $t('social.friends.share') }}</UiButton>
-                </template>
-            </UiEmptyState>
+            <Transition name="lg-fade">
+                <UiEmptyState
+                    v-if="friends.length === 0 && incoming.length === 0"
+                    :icon="Users"
+                    :title="$t('social.friends.emptyTitle')"
+                    :body="ownUsername ? $t('social.friends.emptyBody', { username: `@${ownUsername}` }) : $t('social.friends.emptyBodyNoName')"
+                    data-testid="friends-empty"
+                >
+                    <template v-if="ownUsername" #action>
+                        <UiButton variant="secondary" data-testid="friends-share" @click="shareUsername">{{ $t('social.friends.share') }}</UiButton>
+                    </template>
+                </UiEmptyState>
+            </Transition>
         </template>
 
         <UiDialog v-model:open="removeOpen" :title="$t('social.friends.removeTitle', { name: removeName })" :description="$t('social.friends.removeBody')">
@@ -127,6 +130,7 @@ const profile = useProfileStore()
 const toast = useToast()
 const { t } = useI18n()
 const { friends, incoming, outgoing, gapLabel, status } = useFriends()
+const { hooks: listMotion } = useListMotion()
 
 const inputId = `friend-username-${useId()}`
 const messageId = `${inputId}-message`

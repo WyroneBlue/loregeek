@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "Fully blocked · until {date}",
             "paused": "Paused until you turn the service on",
-            "empty": "Nothing blocked yet. Open a title and tap Spoilers on your phone."
+            "emptyTitle": "Nothing blocked yet",
+            "emptyBody": "Open a title and tap Spoilers on your phone."
         },
         "auto": {
             "releases": "Block new releases",
@@ -86,10 +87,6 @@
             "paused": "Paused on your phone",
             "pausedSub": "Turn the service on in SpoilerGuard",
             "installSub": "Install SpoilerGuard first"
-        },
-        "toast": {
-            "blocked": "{title} is now blocked in your other apps",
-            "unblocked": "{title} is no longer blocked"
         },
         "onboarding": {
             "title": "Also block spoilers in other apps",

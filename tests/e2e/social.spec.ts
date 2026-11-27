@@ -82,11 +82,15 @@ async function stubSocial(page: Page, social: Social): Promise<SocialStub> {
     await page.route(`${SUPABASE_STUB_URL}/rest/v1/user_badges**`, route => json(route, 200, (social.earned ?? []).map(row => ({ awarded_at: row.awarded_at, badges: { code: row.code } }))))
     await page.route(`${SUPABASE_STUB_URL}/rest/v1/recap_reads**`, route => json(route, 200, []))
     await page.route(`${SUPABASE_STUB_URL}/rest/v1/easter_egg_discoveries**`, route => json(route, 200, []))
-    const notifications = social.notifications ?? []
+    // Copies: the PATCH handler below marks rows read without touching the shared fixtures.
+    const notifications = (social.notifications ?? []).map(row => ({ ...row }))
     await page.route(`${SUPABASE_STUB_URL}/rest/v1/notifications**`, (route) => {
         if (route.request().method() === 'PATCH') {
             const body = route.request().postDataJSON() as Record<string, unknown>
             stub.notificationPatches.push({ url: route.request().url(), body })
+            // Like the server: a later refetch returns the rows as read.
+            const ids = /id=in\.%28([\d%C]+)%29/.exec(route.request().url())?.[1]?.split('%2C').map(Number) ?? []
+            for (const row of notifications) if (ids.includes(Number(row.id)) && typeof body.read === 'boolean') row.read = body.read
             return route.fulfill({ status: 204, body: '' })
         }
         return json(route, 200, notifications)

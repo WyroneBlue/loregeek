@@ -17,7 +17,6 @@
             "and": " en "
         },
         "dropdown": {
-            "none": "Niets gevonden voor “{query}”",
             "seeAll": "Alle resultaten",
             "keys": "↑↓ om te kiezen · Enter om te openen · Esc om te sluiten"
         }

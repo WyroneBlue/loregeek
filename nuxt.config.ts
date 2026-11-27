@@ -29,6 +29,9 @@ const featureFiles = (code: string, dev: boolean, internal = false) =>
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+    // Agent worktrees, design assets and test output live inside the repo; never watch them
+    // (watching them exhausts file handles and crashes the dev server with EMFILE).
+    ignore: ['.claude/**', 'design/**', 'test-results/**', 'playwright-report/**', '.output*/**', '.nuxt-*/**', 'android/**'],
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
 
@@ -197,6 +200,9 @@ export default defineNuxtConfig({
     vite: {
         // Keep the E2E build's Vite cache apart from the dev server's.
         ...(e2eBuildDir ? { cacheDir: `node_modules/.cache/vite-${e2eBuildDir.replace(/^\./, '')}` } : {}),
+        server: {
+            watch: { ignored: ['**/.claude/**', '**/design/**', '**/android/**', '**/test-results/**', '**/.output*/**', '**/.nuxt-*/**'] },
+        },
         plugins: [
             tailwindcss(),
             tsconfigPaths()

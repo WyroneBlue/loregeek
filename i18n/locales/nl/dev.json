@@ -18,7 +18,8 @@
             "brand": "Logo, woordmerk, hero-titel",
             "overlays": "Sheet en dialoog",
             "rating": "Sterrenbeoordeling, XP-balk",
-            "poster": "Poster"
+            "poster": "Poster",
+            "list": "Lijst"
         },
         "states": {
             "default": "Default",
@@ -68,7 +69,12 @@
             "dialogTitle": "Uit wachtrij halen?",
             "dialogBody": "Iron Man verdwijnt uit je wachtrij.",
             "levelName": "Agent",
-            "notifications": "Meldingen"
+            "notifications": "Meldingen",
+            "addRow": "Rij toevoegen",
+            "removeRow": "Rij weghalen",
+            "listRow": "Rij {n}",
+            "listEmptyTitle": "Nog niets hier",
+            "listEmptyBody": "Rijen die je toevoegt komen hier."
         }
     }
 }

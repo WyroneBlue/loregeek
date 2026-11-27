@@ -110,10 +110,12 @@
             "friends": "Amici",
             "global": "Tutti",
             "loading": "Caricamento classifica",
-            "error": "Impossibile caricare la classifica. Riprova più tardi.",
+            "errorTitle": "Impossibile caricare la classifica",
+            "errorBody": "Riprova più tardi.",
             "you": "Tu",
             "level": "{levelName} · livello {level}",
             "xp": "{xp} XP",
+            "emptyTitle": "Ancora nessuno qui",
             "empty": {
                 "friends": "Aggiungi amici per confrontare i tuoi XP.",
                 "global": "Nessuno è ancora nella classifica di tutti."

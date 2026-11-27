@@ -349,8 +349,6 @@
                 "active": "Active"
             },
             "activeLabel": "{name} active",
-            "activated": "{name} is on",
-            "deactivated": "{name} is off",
             "fields": {
                 "name": "Name",
                 "code": "Code",
@@ -396,8 +394,6 @@
             "flagOffTitle": "Turn off {label} for everyone?",
             "flagOffBody": "This feature disappears for every user right away. You can turn it back on later.",
             "flagOffConfirm": "Yes, turn off",
-            "flagOn": "{label} is on for everyone",
-            "flagOff": "{label} is off for everyone",
             "modes": "Viewing modes",
             "edit": "Edit",
             "modeTitle": "Viewing mode {key}",

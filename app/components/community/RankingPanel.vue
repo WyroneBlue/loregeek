@@ -24,8 +24,24 @@
         <div v-if="loading" class="flex flex-col gap-3" role="status" :aria-label="$t('social.ranking.loading')">
             <UiSkeleton v-for="n in 4" :key="n" class="h-20 w-full" />
         </div>
-        <p v-else-if="failed" class="text-ui text-fg-2">{{ $t('social.ranking.error') }}</p>
-        <p v-else-if="rows.length === 0" class="text-ui text-fg-2" data-testid="ranking-empty">{{ $t(`social.ranking.empty.${scope}`) }}</p>
+        <UiEmptyState
+            v-else-if="failed"
+            :icon="CloudOff"
+            :title="$t('social.ranking.errorTitle')"
+            :body="$t('social.ranking.errorBody')"
+            :heading-tag="card ? 'h3' : 'h2'"
+            size="sm"
+            data-testid="ranking-error"
+        />
+        <UiEmptyState
+            v-else-if="rows.length === 0"
+            :icon="Trophy"
+            :title="$t('social.ranking.emptyTitle')"
+            :body="$t(`social.ranking.empty.${scope}`)"
+            :heading-tag="card ? 'h3' : 'h2'"
+            size="sm"
+            data-testid="ranking-empty"
+        />
         <ol v-else :class="['flex flex-col', card ? 'gap-2' : 'gap-3']" data-testid="ranking-list">
             <li
                 v-for="row in rows"
@@ -55,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import { CloudOff, Trophy } from 'lucide-vue-next'
 import { avatarImageUrl } from '#shared/account'
 import { rankingNotice, type RankingScope } from '#shared/social'
 import { levelName } from '#shared/xp'

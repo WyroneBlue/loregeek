@@ -46,7 +46,8 @@
         "row": {
             "blockedUntil": "完全屏蔽 · 至 {date}",
             "paused": "已暂停，开启服务后恢复",
-            "empty": "尚未屏蔽任何作品。打开一部作品，点按“手机防剧透”即可。"
+            "emptyTitle": "尚未屏蔽任何作品",
+            "emptyBody": "打开一部作品，点按“手机防剧透”即可。"
         },
         "auto": {
             "releases": "屏蔽新上映作品",
@@ -86,10 +87,6 @@
             "paused": "手机上已暂停",
             "pausedSub": "请在 SpoilerGuard 中开启服务",
             "installSub": "请先安装 SpoilerGuard"
-        },
-        "toast": {
-            "blocked": "已在你的其他应用中屏蔽《{title}》",
-            "unblocked": "已取消屏蔽《{title}》"
         },
         "onboarding": {
             "title": "在其他应用中也屏蔽剧透",

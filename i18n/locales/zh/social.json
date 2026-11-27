@@ -110,10 +110,12 @@
             "friends": "好友",
             "global": "所有人",
             "loading": "正在加载排行榜",
-            "error": "排行榜加载失败，请稍后再试。",
+            "errorTitle": "排行榜加载失败",
+            "errorBody": "请稍后再试。",
             "you": "你",
             "level": "{levelName} · {level} 级",
             "xp": "{xp} XP",
+            "emptyTitle": "这里还没有人",
             "empty": {
                 "friends": "添加好友，比一比 XP。",
                 "global": "“所有人”排行榜上还没有人。"

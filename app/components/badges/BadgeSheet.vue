@@ -26,10 +26,12 @@
         <template #header="{ titleId }">
             <div class="flex flex-col items-center gap-4 pt-2 text-center">
                 <UiBadgeMedal :name="name(view.code)" :earned="view.earned" :icon="icon(view.badge)" size="lg" />
-                <h2 :id="titleId" :class="['type-display text-[2rem] leading-none text-balance', view.earned ? 'text-fg' : 'text-fg-muted']">{{ name(view.code) }}</h2>
+                <h2 :id="titleId" :class="['type-display text-[1.625rem] leading-tight text-balance', view.earned ? 'text-fg' : 'text-fg-muted']">{{ name(view.code) }}</h2>
             </div>
         </template>
-        <BadgesBadgeDetail v-if="open" :view="view" />
+        <template #default="{ rendered }">
+            <BadgesBadgeDetail v-if="rendered" :view="view" />
+        </template>
         <template #footer="{ close }">
             <UiButton variant="secondary" block @click="close">{{ $t('common.close') }}</UiButton>
         </template>
