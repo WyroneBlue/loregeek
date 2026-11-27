@@ -20,10 +20,15 @@ import {
     TubeGeometry, DoubleSide, CanvasTexture, SRGBColorSpace,
     LinearFilter, FrontSide,
 } from 'three'
+import type { WebGLRenderer } from 'three'
 import { gsap } from 'gsap'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import type { PhaseLabel } from '#shared/schemas'
 import { boundsOf, overviewDistance, stepIndex, timelinePositions } from '~/utils/timelineLayout'
+import {
+    orbitPosition, timelineFocusPose, TIMELINE_CARD, TIMELINE_FOV, TIMELINE_MAX_DISTANCE,
+    type FocusPose, type SceneInsets,
+} from '~/utils/sceneFraming'
 import {
     driftOffset, flightDuration, nebulaTint,
     type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion, type View3dMovement, type View3dShape,
@@ -46,6 +51,8 @@ const props = defineProps<{
     cardScale: number
     /** Translated phase names at the first poster of each phase; empty = off. */
     phaseMarkers: PhaseMarker[]
+    /** Pixels the HTML covers around the scene; the focus point sits in the rest (v2 callout 6). */
+    insets: SceneInsets
 }>()
 
 const emit = defineEmits<{
@@ -54,6 +61,8 @@ const emit = defineEmits<{
     'update:focusedIndex': [index: number]
     /** What the scene shows right now (test hook: data attributes on the page). */
     state: [state: UniverseSceneState]
+    /** Dev/E2E builds only: the focused poster's height on screen as a share of the canvas. */
+    focusY: [ratio: number]
 }>()
 
 const { showFps, sample } = useRenderStats()
@@ -267,9 +276,9 @@ const cardMeshes: CardEntry[] = []
 let clickTargets: Mesh[] = []
 let positions: Vector3[] = []
 
-const CARD_W = 2.2
-const CARD_H = 3.15
-const FOV = 55
+const CARD_W = TIMELINE_CARD.width
+const CARD_H = TIMELINE_CARD.height
+const FOV = TIMELINE_FOV
 const cardGeo = new PlaneGeometry(CARD_W, CARD_H)
 const haloGeo = new PlaneGeometry(CARD_W * 3, CARD_H * 2.8)
 const nebulaGeo = new PlaneGeometry(1, 1)
@@ -661,21 +670,23 @@ function buildPhaseLabels() {
 buildPhaseLabels()
 watch(() => props.phaseMarkers.map(m => `${m.index}:${m.text}`).join('|'), buildPhaseLabels)
 
+// The canvas clears with the theme background (TresCanvas clear-color); the
+// renderer instance is fixed for the canvas' lifetime in Tres 5.
 const { camera, renderer } = useTres()
-function applyBg() {
-    renderer.value?.setClearColor(new Color(props.colors.background), 1)
-}
-applyBg()
-watch(renderer, applyBg)
+
+// The focus point sits in the free zone between the HTML band and panel.
+const framing = useSceneFraming(() => props.insets)
+const config = useRuntimeConfig()
+const testHooks = import.meta.dev || config.public.nativeStub === true
 
 function reportState() {
     emit('state', { layout: props.shape, background: props.colors.background, cards: cardMeshes.length })
 }
 onMounted(reportState)
 
-// Camera rig: cameraCenter + camState are composed in onLoop. GSAP owns them
+// Camera rig: cameraCenter + camState are composed in the frame callback. GSAP owns them
 // while `cameraTweening`; drag/wheel targets take over again afterwards.
-const canvasEl = computed(() => renderer.value?.domElement ?? null)
+const canvasEl = renderer.domElement
 const gesture = usePointerGesture(canvasEl)
 const momentum = { x: 0, y: 0 }
 let wasDraggingPrev = false
@@ -690,7 +701,7 @@ let idleTime = 0
 let cameraTweening = false
 let camTl: gsap.core.Timeline | null = null
 const MIN_DISTANCE = 4
-const MAX_DISTANCE = 60
+const MAX_DISTANCE = TIMELINE_MAX_DISTANCE
 
 function shortestAngle(from: number, to: number) {
     return from + ((((to - from + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI
@@ -742,17 +753,10 @@ function flyTo(opts: FlyTarget) {
     if (Object.keys(stateTarget).length > 0) camTl.to(camState, { ...stateTarget, duration, ease }, 0)
 }
 
-/**
- * Distance that frames the focused poster with its neighbours around it
- * (LRGUI): about three posters wide and two tall, whichever needs more room,
- * so a narrow phone screen pulls back further than a wide desktop.
- */
-function fitDistance() {
-    const halfV = Math.tan((FOV / 2) * Math.PI / 180)
-    const aspect = (camera.value as { aspect?: number } | undefined)?.aspect ?? 1
-    const forHeight = (CARD_H * props.cardScale * 2) / 2 / halfV
-    const forWidth = (CARD_W * props.cardScale * 3.2) / 2 / (halfV * aspect)
-    return Math.min(MAX_DISTANCE, Math.max(forHeight, forWidth) + 2)
+/** The camera pose that frames the poster in the free zone (utils/sceneFraming.ts). */
+function focusPose(entry: CardEntry): FocusPose {
+    const { width, height } = framing.size()
+    return timelineFocusPose(entry.basePos.toArray(), props.cardScale, width, height, props.insets)
 }
 
 // Rapid prev/next stepping shortens the flight so the camera keeps pace.
@@ -764,11 +768,12 @@ function flyToCard(index: number) {
     const now = performance.now()
     const rapid = now - lastFlyAt < 700
     lastFlyAt = now
+    const pose = focusPose(entry)
     flyTo({
-        center: new Vector3(entry.basePos.x, entry.basePos.y + 0.2, entry.basePos.z),
-        distance: fitDistance(),
-        angleX: Math.atan2(entry.basePos.x, entry.basePos.z),
-        angleY: 0.05,
+        center: new Vector3(...pose.center),
+        distance: pose.distance,
+        angleX: pose.angleX,
+        angleY: pose.angleY,
         duration: rapid ? 0.4 : 0.85,
         ease: rapid ? 'power2.out' : 'power3.inOut',
     })
@@ -801,10 +806,11 @@ let framesUntilPlaced = 3
 function placeOnFocused() {
     const entry = cardMeshes[props.focusedIndex]
     if (!entry) return
-    cameraCenter.set(entry.basePos.x, entry.basePos.y + 0.2, entry.basePos.z)
-    camState.distance = fitDistance()
-    camState.angleX = Math.atan2(entry.basePos.x, entry.basePos.z)
-    camState.angleY = 0.05
+    const pose = focusPose(entry)
+    cameraCenter.set(...pose.center)
+    camState.distance = pose.distance
+    camState.angleX = pose.angleX
+    camState.angleY = pose.angleY
     syncTargetsAndRelease()
 }
 onMounted(placeOnFocused)
@@ -834,6 +840,11 @@ const _toCard = new Vector3()
 const _toFocused = new Vector3()
 const _scaleTarget = new Vector3()
 const ZERO_DRIFT: [number, number, number] = [0, 0, 0]
+const _center: [number, number, number] = [0, 0, 0]
+const _orbit: [number, number, number] = [0, 0, 0]
+const _projected = new Vector3()
+let focusReportIn = 0
+let lastFocusY = -1
 
 function pick(): number | null {
     if (!camera.value) return null
@@ -843,10 +854,10 @@ function pick(): number | null {
     return hit ? (hit.object.userData.index as number) : null
 }
 
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 let elapsed = 0
 
-onLoop(({ delta }) => {
+onBeforeRender(({ delta }) => {
     if (framesUntilPlaced > 0 && --framesUntilPlaced === 0 && !cameraTweening) placeOnFocused()
     const animate = props.motion.animateBackground
     if (animate) elapsed += delta
@@ -937,11 +948,8 @@ onLoop(({ delta }) => {
     }
 
     if (camera.value) {
-        camera.value.position.set(
-            cameraCenter.x + Math.sin(camState.angleX) * Math.cos(camState.angleY) * camState.distance,
-            cameraCenter.y + Math.sin(camState.angleY) * camState.distance,
-            cameraCenter.z + Math.cos(camState.angleX) * Math.cos(camState.angleY) * camState.distance,
-        )
+        orbitPosition(cameraCenter.toArray(_center), camState.angleX, camState.angleY, camState.distance, _orbit)
+        camera.value.position.fromArray(_orbit)
         camera.value.lookAt(cameraCenter)
     }
 
@@ -1016,6 +1024,18 @@ onLoop(({ delta }) => {
         })
     }
 
-    if (import.meta.dev && showFps.value && renderer.value) sample(renderer.value, delta)
+    // Test hook (dev/E2E builds): where the focused poster sits on screen.
+    if (testHooks && focusedEntry && camera.value && (focusReportIn -= delta) <= 0) {
+        focusReportIn = 0.2
+        camera.value.updateMatrixWorld()
+        _projected.copy(focusedEntry.card.position).project(camera.value)
+        const ratio = Math.round(((1 - _projected.y) / 2) * 1000) / 1000
+        if (ratio !== lastFocusY) {
+            lastFocusY = ratio
+            emit('focusY', ratio)
+        }
+    }
+
+    if (import.meta.dev && showFps.value) sample(renderer as WebGLRenderer, delta)
 })
 </script>

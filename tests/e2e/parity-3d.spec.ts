@@ -44,6 +44,19 @@ async function shot(page: Page, name: string, width: number) {
 
 const scene = (page: Page) => page.getByTestId('timeline-3d')
 
+/** Drags upwards inside the free scene zone (data-scene-insets: top,right,bottom,left), tilting the camera up. */
+async function tiltUp(page: Page) {
+    const host = scene(page)
+    const [top, right, bottom, left] = (await host.getAttribute('data-scene-insets') ?? '0,0,0,0').split(',').map(Number) as [number, number, number, number]
+    const box = (await host.boundingBox())!
+    const x = box.x + left + (box.width - left - right) / 2
+    await page.mouse.move(x, box.y + box.height - bottom - 20)
+    await page.mouse.down()
+    await page.mouse.move(x, box.y + top + 20, { steps: 16 })
+    await page.mouse.up()
+    await page.waitForTimeout(1500)
+}
+
 test.describe('3D parity (WebGL only)', () => {
     test('settings sheet shows all four groups; layout and theme change the scene', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
@@ -132,7 +145,9 @@ test.describe('3D parity (WebGL only)', () => {
             await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: style }) })
             await skipWithoutWebgl(page)
             // He stands high in the background; which of the six spots is in view
-            // depends on the camera angle, so try the spots until one is.
+            // depends on the camera angle, so try the spots until one is. Since
+            // the v2 top band his button only shows in the free scene zone, so
+            // the camera also tilts up (a drag upwards over the scene).
             const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
             let found = false
             for (let spot = 0; spot < 6 && !found; spot++) {
@@ -144,6 +159,7 @@ test.describe('3D parity (WebGL only)', () => {
                 await page.waitForTimeout(1800)
                 await page.getByRole('button', { name: 'Uitzoomen' }).click()
                 await page.waitForTimeout(1200)
+                await tiltUp(page)
                 found = await button.isVisible()
             }
             expect(found, 'The Watcher button in view at one of the six spots').toBe(true)

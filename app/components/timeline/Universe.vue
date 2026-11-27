@@ -5,6 +5,7 @@
          controls, the WebGL part loads lazily (UniverseCanvas). -->
     <ThreeStage>
         <div
+            ref="sceneHost"
             class="fixed inset-0 z-0 bg-bg"
             data-testid="timeline-3d"
             :data-scene-layout="sceneState?.layout"
@@ -12,7 +13,10 @@
             :data-scene-cards="sceneState?.cards"
             :data-scene-theme="settings.theme"
             :data-watcher="watcherVisible ? settings.watcherStyle : undefined"
+            :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
             :data-focus-mode="focusMode ? 'on' : undefined"
+            :data-scene-insets="insetsAttr"
+            :data-focus-y="focusY ?? undefined"
         >
             <div class="absolute inset-0" aria-hidden="true">
                 <UniverseCanvas
@@ -23,109 +27,136 @@
                     :command="command"
                     :watcher-position="watcherVisible ? watcherPosition : null"
                     :phase-markers="phaseMarkers"
+                    :insets="insets"
                     @hover="hoveredSlug = $event"
                     @select="focus($event)"
                     @update:focused-index="focus($event)"
                     @state="sceneState = $event"
+                    @focus-y="focusY = $event"
                     @watcher-found="onWatcherFound"
                     @watcher-screen="watcherScreen = $event"
+                    @watcher-variant="watcherVariant = $event"
                 />
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
-            <EasterEggsWatcherButton :screen="watcherVisible ? watcherScreen : null" @found="onWatcherFound" />
+            <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" />
 
             <!-- Focus mode: only the scene and this way back. -->
             <div v-if="focusMode" class="absolute end-4 top-4 z-20 tablet:end-gutter-d">
                 <ThreePillButton :icon="Minimize2" :label="$t('three.camera.focusExit')" data-testid="focus-mode-exit" @click="exitFocusMode" />
             </div>
 
-            <!-- Hidden extra: the Mind Stone ("Ergens in de 3D-tijdlijn"). -->
-            <EasterEggsInfinityStone v-show="!focusMode" code="mind_stone" class="absolute end-[10%] top-[46%] z-10" />
-
-            <!-- Mobile and tablet (LRGUI, OJBCX). -->
+            <!-- Mobile and tablet (LRGUI, OJBCX; v2 XCpku). -->
             <div
                 v-show="!focusMode"
-                class="pointer-events-none absolute inset-0 flex flex-col pb-[calc(var(--lg-nav-height)+0.5rem+env(safe-area-inset-bottom,0px))] tablet:pt-16 tablet:pb-4 desktop:hidden"
+                class="pointer-events-none absolute inset-0 flex flex-col pb-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:pb-0 desktop:hidden"
             >
-                <header class="pointer-events-auto flex h-16 items-center justify-between gap-3 ps-5 pe-4 tablet:px-gutter-d">
-                    <h1 class="type-display text-title leading-none text-fg">{{ $t('timeline.title') }}</h1>
-                    <TimelineViewToggle />
-                </header>
-                <nav class="pointer-events-auto" :aria-label="$t('timeline.view.phases')">
-                    <ul class="flex gap-2 overflow-x-auto ps-5 pe-4 tablet:px-gutter-d" data-testid="phase-chips">
-                        <li v-for="group in phases" :key="group.key" class="shrink-0">
-                            <UiChip :selected="group.key === focusedPhaseKey" :disabled="group.firstIndex < 0" @update:selected="jumpToPhase(group.key)">
-                                {{ group.label }}
-                            </UiChip>
-                        </li>
-                    </ul>
-                </nav>
+                <!-- 1 · Top band: header, phase chips and the stone button on a scrim. -->
+                <TimelineUniverseBand ref="mobileBand" class="flex flex-col pb-1 tablet:pt-16">
+                    <header class="pointer-events-auto flex h-16 items-center justify-between gap-3 ps-5 pe-4 tablet:px-gutter-d">
+                        <h1 class="type-display text-title leading-none text-fg">{{ $t('timeline.title') }}</h1>
+                        <TimelineViewToggle />
+                    </header>
+                    <nav class="pointer-events-auto" :aria-label="$t('timeline.view.phases')">
+                        <ul class="flex gap-2 overflow-x-auto ps-5 pe-4 tablet:px-gutter-d" data-testid="phase-chips">
+                            <li v-for="group in phases" :key="group.key" class="shrink-0">
+                                <UiChip :selected="group.key === focusedPhaseKey" :disabled="group.firstIndex < 0" @update:selected="jumpToPhase(group.key)">
+                                    {{ group.label }}
+                                </UiChip>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- 4 · Hidden extra: the Mind Stone ("Ergens in de 3D-tijdlijn"), a fixed button in the band. -->
+                    <div class="flex h-11 items-center justify-end px-3 pt-1 tablet:px-gutter-d" data-testid="scene-tools">
+                        <EasterEggsInfinityStone code="mind_stone" labelled />
+                    </div>
+                </TimelineUniverseBand>
 
                 <div class="flex-1" />
 
-                <div class="pointer-events-auto flex justify-end gap-2 px-4 tablet:px-gutter-d">
-                    <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" @click="goHere" />
-                    <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" @click="sendCommand('reset')" />
-                    <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only data-testid="focus-mode" @click="toggleFocusMode" />
-                    <ThreePillButton
-                        :icon="SlidersHorizontal"
-                        :label="$t('three.settings.open')"
-                        icon-only
-                        :active="settingsOpen"
-                        data-testid="view3d-settings-open"
-                        @click="settingsOpen = true"
-                    />
-                </div>
-
+                <!-- 2 · Bottom panel: camera controls, the selected title, prev/next and (5) the hint. -->
                 <section
-                    v-if="focused"
-                    class="pointer-events-auto flex flex-col gap-2.5 px-4 pt-3 pb-2.5 tablet:mx-auto tablet:w-full tablet:max-w-xl"
-                    :aria-label="focused.title.title"
-                    data-testid="selected-title"
+                    ref="mobilePanel"
+                    class="pointer-events-auto flex flex-col gap-2.5 rounded-t-sheet border border-b-0 border-border bg-bg-raised px-4 pt-3 pb-3 tablet:mx-auto tablet:w-full tablet:max-w-xl"
+                    data-testid="scene-panel"
                 >
-                    <div class="flex items-center gap-3 rounded-card border border-accent bg-bg-raised/95 p-3">
-                        <NuxtLink :to="`/title/${focused.title.slug}`" class="flex min-w-0 flex-1 items-center gap-3 rounded-control-inner">
-                            <span class="w-13 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
-                            <span class="flex min-w-0 flex-1 flex-col gap-0.75">
-                                <span class="text-xs font-semibold text-accent">{{ focusLabel(false) }}</span>
-                                <span class="truncate text-[1.0625rem] font-semibold text-fg" data-testid="selected-title-name">{{ focused.title.title }}</span>
-                                <span class="truncate text-meta text-fg-muted">{{ focused.meta }}</span>
-                            </span>
-                        </NuxtLink>
-                        <UiStatusCheck :status="focused.status" :title="focused.title.title" @toggle="$emit('toggle', focused.title)" />
-                    </div>
-                    <div v-if="settings.prevNext" class="flex justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
+                        <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" surface @click="goHere" />
+                        <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" surface @click="sendCommand('reset')" />
+                        <span class="flex-1" />
+                        <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only surface data-testid="focus-mode" @click="toggleFocusMode" />
                         <ThreePillButton
-                            :icon="ChevronLeft"
-                            mirror
-                            :label="previous?.title.title ?? ''"
-                            :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
-                            :disabled="!previous"
-                            class="max-w-[48%]"
-                            data-testid="focus-prev"
-                            @click="step(-1)"
-                        />
-                        <ThreePillButton
-                            :icon="ChevronRight"
-                            mirror
-                            trailing-icon
-                            :label="next?.title.title ?? ''"
-                            :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
-                            :disabled="!next"
-                            class="max-w-[48%]"
-                            data-testid="focus-next"
-                            @click="step(1)"
+                            :icon="SlidersHorizontal"
+                            :label="$t('three.settings.open')"
+                            icon-only
+                            surface
+                            :active="settingsOpen"
+                            data-testid="view3d-settings-open"
+                            @click="settingsOpen = true"
                         />
                     </div>
-                    <p class="text-center text-xs text-fg-muted">{{ $t('timeline.view.hintTouch') }}</p>
+
+                    <template v-if="focused">
+                        <div
+                            class="flex items-center gap-3 rounded-card border border-accent bg-surface p-3"
+                            :aria-label="focused.title.title"
+                            role="group"
+                            data-testid="selected-title"
+                        >
+                            <NuxtLink :to="`/title/${focused.title.slug}`" class="flex min-w-0 flex-1 items-center gap-3 rounded-control-inner">
+                                <span class="w-13 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
+                                <span class="flex min-w-0 flex-1 flex-col gap-0.75">
+                                    <span class="text-xs font-semibold text-accent">{{ focusLabel(false) }}</span>
+                                    <span class="truncate text-[1.0625rem] font-semibold text-fg" data-testid="selected-title-name">{{ focused.title.title }}</span>
+                                    <span class="truncate text-meta text-fg-muted">{{ focused.meta }}</span>
+                                </span>
+                            </NuxtLink>
+                            <UiStatusCheck :status="focused.status" :title="focused.title.title" @toggle="$emit('toggle', focused.title)" />
+                        </div>
+                        <div v-if="settings.prevNext" class="flex justify-between gap-2">
+                            <ThreePillButton
+                                :icon="ChevronLeft"
+                                mirror
+                                surface
+                                :label="previous?.title.title ?? ''"
+                                :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
+                                :disabled="!previous"
+                                class="max-w-[48%]"
+                                data-testid="focus-prev"
+                                @click="step(-1)"
+                            />
+                            <ThreePillButton
+                                :icon="ChevronRight"
+                                mirror
+                                surface
+                                trailing-icon
+                                :label="next?.title.title ?? ''"
+                                :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
+                                :disabled="!next"
+                                class="max-w-[48%]"
+                                data-testid="focus-next"
+                                @click="step(1)"
+                            />
+                        </div>
+                    </template>
+                    <p v-else class="py-3 text-center text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
+                    <p class="text-center text-xs text-fg-muted" data-testid="scene-hint">{{ $t('timeline.view.hintTouch') }}</p>
                 </section>
-                <p v-else class="pointer-events-auto px-4 py-6 text-center text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
             </div>
 
-            <!-- Desktop (nPwc3, mqcvj). -->
-            <div v-show="!focusMode" class="pointer-events-none absolute inset-0 hidden pt-16 desktop:block">
-                <aside class="pointer-events-auto absolute start-10 top-25 flex w-80 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6">
+            <!-- Desktop (nPwc3, mqcvj; v2 QSnfV). -->
+            <div v-show="!focusMode" class="pointer-events-none absolute inset-0 hidden desktop:block">
+                <!-- 1 · Top band under the navigation, with (4) the stone button at the end. -->
+                <TimelineUniverseBand ref="desktopBand" class="absolute inset-x-0 top-0 flex h-44 items-start justify-end px-6 pt-20">
+                    <EasterEggsInfinityStone code="mind_stone" labelled />
+                </TimelineUniverseBand>
+
+                <aside
+                    ref="desktopAside"
+                    class="pointer-events-auto absolute start-10 top-25 flex max-h-[calc(100dvh-15.5rem)] w-80 flex-col gap-5 overflow-y-auto rounded-sheet border border-border bg-bg-raised p-6"
+                    data-testid="scene-side-panel"
+                >
                     <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('timeline.title') }}</h1>
                     <TimelineViewToggle block />
                     <nav class="flex flex-col gap-1" :aria-labelledby="`${uid}-jump`">
@@ -170,7 +201,7 @@
                     ref="popoverEl"
                     role="dialog"
                     :aria-labelledby="`${uid}-popover-title`"
-                    class="pointer-events-auto absolute start-95 top-25 flex max-h-[calc(100dvh-8rem)] w-85 flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised"
+                    class="pointer-events-auto absolute start-95 top-25 z-10 flex max-h-[calc(100dvh-15.5rem)] w-85 flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised"
                     @keydown.esc.stop="closeSettings"
                 >
                     <div class="flex items-center justify-between gap-2">
@@ -180,71 +211,78 @@
                     <ThreeView3dSettings />
                 </div>
 
-                <section
-                    v-if="focused"
-                    class="pointer-events-auto absolute end-10 bottom-10 flex w-90 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6"
-                    :aria-label="focused.title.title"
-                    data-testid="selected-title-desktop"
+                <!-- 2 · Full-width dock: camera controls with (5) the hint, then the selected title. -->
+                <div
+                    ref="desktopDock"
+                    class="pointer-events-auto absolute inset-x-0 bottom-0 flex min-h-29 items-center justify-between gap-8 border-t border-border bg-bg-raised px-10 py-4"
+                    data-testid="scene-dock"
                 >
-                    <div class="flex gap-4">
-                        <span class="w-20 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
-                        <div class="flex min-w-0 flex-1 flex-col gap-1">
-                            <span class="text-meta font-semibold text-accent">{{ focusLabel(true) }}</span>
-                            <h2 class="type-display text-5xl leading-none text-fg hyphens-auto break-normal">{{ focused.title.title }}</h2>
-                            <span class="text-sm text-fg-muted">{{ focused.meta }}</span>
+                    <div class="flex shrink-0 flex-col gap-2.5">
+                        <div class="flex gap-2" role="group" :aria-label="$t('three.camera.label')">
+                            <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" surface @click="goHere" />
+                            <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.resetLabel')" icon-only surface @click="sendCommand('reset')" />
+                            <ThreePillButton :icon="ZoomIn" :label="$t('three.camera.zoomIn')" icon-only surface @click="sendCommand('zoomIn')" />
+                            <ThreePillButton :icon="ZoomOut" :label="$t('three.camera.zoomOut')" icon-only surface @click="sendCommand('zoomOut')" />
+                            <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only surface data-testid="focus-mode-desktop" @click="toggleFocusMode" />
                         </div>
+                        <p class="line-clamp-2 max-w-96 text-meta text-fg-muted" data-testid="scene-hint-desktop">{{ $t('timeline.view.hint') }}</p>
                     </div>
-                    <div class="flex gap-2.5">
-                        <UiButton
-                            v-if="focused.status !== 'watched'"
-                            variant="primary"
-                            block
-                            :icon="Check"
-                            @click="$emit('toggle', focused.title)"
-                        >
-                            {{ $t('timeline.view.markWatched') }}
-                        </UiButton>
-                        <UiButton v-else variant="secondary" block :icon="CircleCheck" @click="$emit('toggle', focused.title)">
-                            {{ $t('timeline.view.watched') }}
-                        </UiButton>
-                        <UiButton variant="secondary" :to="`/title/${focused.title.slug}`">{{ $t('timeline.view.open') }}</UiButton>
-                    </div>
-                    <div v-if="settings.prevNext" class="flex justify-between gap-3">
-                        <button
-                            type="button"
-                            :disabled="!previous"
-                            class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
-                            :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
-                            data-testid="focus-prev-desktop"
-                            @click="step(-1)"
-                        >
-                            <ChevronLeft class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                            <span class="truncate">{{ previous?.title.title }}</span>
-                        </button>
-                        <button
-                            type="button"
-                            :disabled="!next"
-                            class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
-                            :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
-                            data-testid="focus-next-desktop"
-                            @click="step(1)"
-                        >
-                            <span class="truncate">{{ next?.title.title }}</span>
-                            <ChevronRight class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                        </button>
-                    </div>
-                </section>
 
-                <!-- Bottom row: camera controls, then the hint; it stops before the title panel. -->
-                <div class="absolute start-10 end-[26rem] bottom-6 flex items-center gap-2">
-                    <div class="pointer-events-auto flex shrink-0 gap-2" role="group" :aria-label="$t('three.camera.label')">
-                        <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" @click="goHere" />
-                        <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.resetLabel')" icon-only @click="sendCommand('reset')" />
-                        <ThreePillButton :icon="ZoomIn" :label="$t('three.camera.zoomIn')" icon-only @click="sendCommand('zoomIn')" />
-                        <ThreePillButton :icon="ZoomOut" :label="$t('three.camera.zoomOut')" icon-only @click="sendCommand('zoomOut')" />
-                        <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only data-testid="focus-mode-desktop" @click="toggleFocusMode" />
-                    </div>
-                    <p class="ms-4 min-w-0 truncate text-meta text-fg-muted">{{ $t('timeline.view.hint') }}</p>
+                    <section
+                        v-if="focused"
+                        class="flex min-w-0 flex-1 items-center justify-end gap-6"
+                        :aria-label="focused.title.title"
+                        data-testid="selected-title-desktop"
+                    >
+                        <div class="flex min-w-0 max-w-82 flex-1 items-center gap-4">
+                            <span class="w-14 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
+                            <div class="flex min-w-0 flex-1 flex-col gap-1">
+                                <span class="truncate text-meta font-semibold text-accent">{{ focusLabel(true) }}</span>
+                                <h2 class="type-display truncate text-[2rem] leading-none text-fg">{{ focused.title.title }}</h2>
+                                <span class="truncate text-sm text-fg-muted">{{ focused.meta }}</span>
+                            </div>
+                        </div>
+                        <div class="flex shrink-0 gap-2.5">
+                            <UiButton
+                                v-if="focused.status !== 'watched'"
+                                variant="primary"
+                                block
+                                :icon="Check"
+                                @click="$emit('toggle', focused.title)"
+                            >
+                                {{ $t('timeline.view.markWatched') }}
+                            </UiButton>
+                            <UiButton v-else variant="secondary" block :icon="CircleCheck" @click="$emit('toggle', focused.title)">
+                                {{ $t('timeline.view.watched') }}
+                            </UiButton>
+                            <UiButton variant="secondary" :to="`/title/${focused.title.slug}`">{{ $t('timeline.view.open') }}</UiButton>
+                        </div>
+                        <div v-if="settings.prevNext" class="flex w-36 shrink-0 flex-col">
+                            <button
+                                type="button"
+                                :disabled="!previous"
+                                class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
+                                :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
+                                data-testid="focus-prev-desktop"
+                                @click="step(-1)"
+                            >
+                                <ChevronLeft class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                                <span class="truncate">{{ previous?.title.title }}</span>
+                            </button>
+                            <button
+                                type="button"
+                                :disabled="!next"
+                                class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
+                                :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
+                                data-testid="focus-next-desktop"
+                                @click="step(1)"
+                            >
+                                <span class="truncate">{{ next?.title.title }}</span>
+                                <ChevronRight class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </section>
+                    <p v-else class="text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
                 </div>
             </div>
 
@@ -274,10 +312,11 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, Minimize2, RotateCcw, SlidersHorizontal, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
-import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen } from '~/types/universe'
+import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import { phaseStarts, stepIndex } from '~/utils/timelineLayout'
 import { startIndex } from '~/utils/favoriteHeroes'
 import ThreeLoading from '~/components/three/Loading.vue'
@@ -341,6 +380,25 @@ const phaseMarkers = computed<PhaseMarker[]>(() => {
 // Focus mode: the scene alone, without navigation and panels (Esc or the button leaves it).
 const { focusMode, toggleFocusMode, exitFocusMode } = useFocusMode()
 onUnmounted(exitFocusMode)
+
+// v2 callout 6: the HTML band and panels leave a free zone; the camera puts
+// its focus point there (utils/sceneFraming.ts).
+const sceneHost = ref<HTMLElement | null>(null)
+const mobileBand = ref<ComponentPublicInstance | null>(null)
+const mobilePanel = ref<HTMLElement | null>(null)
+const desktopBand = ref<ComponentPublicInstance | null>(null)
+const desktopAside = ref<HTMLElement | null>(null)
+const desktopDock = ref<HTMLElement | null>(null)
+const { insets, inFreeZone, insetsAttr } = useSceneInsets({
+    container: sceneHost,
+    top: [mobileBand, desktopBand],
+    bottom: [mobilePanel, desktopDock],
+    left: [desktopAside],
+    deps: [focusMode, () => focusedIndex.value, () => props.items.length],
+})
+
+// Test hook (dev and E2E builds only): the focused poster's height on screen.
+const focusY = ref<number | null>(null)
 
 const focused = computed(() => props.items[focusedIndex.value] ?? null)
 const previous = computed(() => props.items[focusedIndex.value - 1] ?? null)
@@ -436,7 +494,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 const { watcherPosition } = useWatcherSpawn('universe')
 const watcherVisible = computed(() => appSettings.hiddenExtras && watcherPosition.value !== null)
 const watcherScreen = ref<WatcherScreen | null>(null)
+const watcherVariant = ref<WatcherVariant | null>(null)
 const { discover } = useEasterEggs()
+
+// His button only shows while he stands in the free zone, never over the band or panels.
+const watcherInZone = computed<WatcherScreen | null>(() => {
+    const screen = watcherScreen.value
+    return screen && inFreeZone(screen.x, screen.y) ? screen : null
+})
 
 function onWatcherFound() {
     void discover('the_watcher')

@@ -8,9 +8,10 @@
             :data-scene-layout="sceneState?.layout"
             :data-scene-bg="sceneState?.background"
             :data-watcher="watcherVisible ? view3d.settings.watcherStyle : undefined"
+            :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
         >
             <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
-            <div class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true">
+            <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" :data-scene-insets="insetsAttr">
                 <WorldsCanvas
                     :worlds="worlds"
                     :labels="sceneLabels"
@@ -20,38 +21,52 @@
                     :filter-type="filterType"
                     :command="null"
                     :watcher-position="watcherVisible ? watcherPosition : null"
+                    :insets="insets"
                     @hover="hoveredCode = $event"
                     @select="select($event)"
                     @state="sceneState = $event"
                     @watcher-found="onWatcherFound"
                     @watcher-screen="watcherScreen = $event"
+                    @watcher-variant="watcherVariant = $event"
                 />
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
-            <EasterEggsWatcherButton :screen="watcherVisible ? watcherScreen : null" @found="onWatcherFound" />
+            <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" />
 
-            <!-- Mobile and tablet. -->
-            <div class="pointer-events-none absolute inset-0 flex flex-col tablet:pt-16 desktop:hidden">
-                <header class="pointer-events-auto flex min-h-16 flex-wrap items-center gap-x-1 gap-y-1 py-1 ps-2 pe-4 tablet:ps-6 tablet:pe-gutter-d">
-                    <UiIconButton :icon="ArrowLeft" mirror to="/explore" :label="$t('explore.back')" />
-                    <h1 class="type-display text-title leading-none text-fg">{{ $t('explore.worlds.title') }}</h1>
-                    <ExploreScopeSwitch class="ms-auto" current="space" />
-                </header>
-                <ul class="pointer-events-auto flex gap-2 overflow-x-auto ps-4 pe-4 tablet:px-gutter-d" :aria-label="$t('explore.types.label')">
-                    <li v-for="option in typeOptions" :key="option.value ?? 'all'" class="shrink-0">
-                        <UiChip :selected="filterType === option.value" @update:selected="setFilter(option.value)">
-                            {{ option.chip }}
-                        </UiChip>
-                    </li>
-                </ul>
-                <div class="pointer-events-auto flex justify-end px-4 pt-2 tablet:px-gutter-d">
-                    <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
-                </div>
+            <!-- Mobile and tablet: header, type chips and tools on the top band (3D timeline v2 treatment). -->
+            <div class="pointer-events-none absolute inset-0 flex flex-col desktop:hidden">
+                <TimelineUniverseBand ref="mobileBand" class="flex flex-col pb-1 tablet:pt-16">
+                    <header class="pointer-events-auto flex min-h-16 flex-wrap items-center gap-x-1 gap-y-1 py-1 ps-2 pe-4 tablet:ps-6 tablet:pe-gutter-d">
+                        <UiIconButton :icon="ArrowLeft" mirror to="/explore" :label="$t('explore.back')" />
+                        <h1 class="type-display text-title leading-none text-fg">{{ $t('explore.worlds.title') }}</h1>
+                        <ExploreScopeSwitch class="ms-auto" current="space" />
+                    </header>
+                    <ul class="pointer-events-auto flex gap-2 overflow-x-auto ps-4 pe-4 tablet:px-gutter-d" :aria-label="$t('explore.types.label')">
+                        <li v-for="option in typeOptions" :key="option.value ?? 'all'" class="shrink-0">
+                            <UiChip :selected="filterType === option.value" @update:selected="setFilter(option.value)">
+                                {{ option.chip }}
+                            </UiChip>
+                        </li>
+                    </ul>
+                    <div class="pointer-events-auto flex items-center justify-end gap-1 px-4 pt-2 tablet:px-gutter-d" data-testid="scene-tools">
+                        <!-- Hidden extras: the Reality Stone ("Tussen de werelden"); the Power Stone while a planet is chosen. -->
+                        <EasterEggsInfinityStone code="reality_stone" labelled />
+                        <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" labelled />
+                        <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
+                    </div>
+                </TimelineUniverseBand>
             </div>
 
+            <!-- Desktop: the top band under the navigation, with the stones at the end. -->
+            <!-- With a world open its panel takes the end side, so the stones move to its start. -->
+            <TimelineUniverseBand ref="desktopBand" :class="['pointer-events-none absolute inset-x-0 top-0 hidden h-44 items-start justify-end gap-2 ps-6 pt-20 desktop:flex', selected ? 'pe-111' : 'pe-6']">
+                <EasterEggsInfinityStone code="reality_stone" labelled />
+                <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" labelled />
+            </TimelineUniverseBand>
+
             <!-- Desktop. -->
-            <aside class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised/90 p-6 desktop:flex">
+            <aside ref="desktopAside" class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-testid="scene-side-panel">
                 <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('explore.worlds.title') }}</h1>
                 <ExploreScopeSwitch current="space" block />
                 <button
@@ -81,10 +96,6 @@
                     </button>
                 </div>
             </aside>
-
-            <!-- Hidden extras: the Reality Stone sits between the worlds, the Power Stone shows up around a planet. -->
-            <EasterEggsInfinityStone code="reality_stone" class="absolute start-[10%] top-[74%] z-10" />
-            <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" class="absolute start-[45%] top-[24%] z-10" />
 
             <!-- Keyboard and screen-reader access to every world (the canvas is pointer-only). -->
             <nav class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:start-4 focus-within:top-20 focus-within:z-20 focus-within:max-h-[60dvh] focus-within:overflow-y-auto focus-within:rounded-card focus-within:bg-bg-raised focus-within:p-2 desktop:focus-within:start-90 desktop:focus-within:top-25" :aria-label="$t('explore.worlds.title')">
@@ -124,9 +135,10 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { ArrowLeft, SlidersHorizontal } from 'lucide-vue-next'
 import type { LocationType } from '#shared/schemas'
-import type { UniverseSceneState, WatcherScreen } from '~/types/universe'
+import type { UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 definePageMeta({ layoutWidth: 'full' })
@@ -149,12 +161,30 @@ const { worlds, worldTypeCounts, location } = usePlanetMode()
 const hoveredCode = ref<string | null>(null)
 const selectedCode = ref<string | null>(null)
 const filterType = ref<LocationType | null>(null)
-const panel = ref<{ focusHeading: () => void } | null>(null)
+const panel = ref<(ComponentPublicInstance & { focusHeading: () => void }) | null>(null)
 const view3d = useView3dStore()
 const settingsOpen = ref(false)
 const sceneState = ref<UniverseSceneState | null>(null)
 
 const selected = computed(() => location(selectedCode.value))
+
+// The band and panels leave a free zone; the camera target lands there (utils/sceneFraming.ts).
+const { width } = useViewport()
+const isDesktop = computed(() => width.value >= 1200)
+const sceneHost = ref<HTMLElement | null>(null)
+const mobileBand = ref<ComponentPublicInstance | null>(null)
+const desktopBand = ref<ComponentPublicInstance | null>(null)
+const desktopAside = ref<HTMLElement | null>(null)
+const panelBottom = computed(() => (isDesktop.value ? null : panel.value))
+const panelEnd = computed(() => (isDesktop.value ? panel.value : null))
+const { insets, inFreeZone, insetsAttr } = useSceneInsets({
+    container: sceneHost,
+    top: [mobileBand, desktopBand],
+    bottom: [panelBottom],
+    left: [desktopAside],
+    right: [panelEnd],
+    deps: [selectedCode],
+})
 const visibleWorlds = computed(() => worlds.value.filter(world => filterType.value === null || world.type === filterType.value))
 
 const typeOptions = computed(() => [
@@ -204,7 +234,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 const { watcherPosition } = useWatcherSpawn('planet')
 const watcherVisible = computed(() => appSettings.hiddenExtras && watcherPosition.value !== null)
 const watcherScreen = ref<WatcherScreen | null>(null)
+const watcherVariant = ref<WatcherVariant | null>(null)
 const { discover } = useEasterEggs()
+// His button only shows while he stands in the free zone, never over the band or panels.
+const watcherInZone = computed(() => (watcherScreen.value && inFreeZone(watcherScreen.value.x, watcherScreen.value.y) ? watcherScreen.value : null))
 
 function onWatcherFound() {
     void discover('the_watcher')

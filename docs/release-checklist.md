@@ -75,6 +75,7 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 - [ ] Merkcheck BOIP/EUIPO.
 - [ ] Naamcheck App Store en Google Play.
 - [ ] Rechten voor filmposters in advertenties en store-screenshots.
+- [ ] 3D-model The Watcher (`public/models/watcher/watcher.glb`): "Watcher(Textured)(Rigged)" door 3D MODELS (@3dworldz, https://sketchfab.com/3dworldz), CC BY 4.0. Naamsvermelding staat in Instellingen > Over en `public/models/watcher/CREDITS.txt`; controleer vóór release dat die er nog staat en dat auteur en licentie op de Sketchfab-pagina niet zijn gewijzigd. Het model beeldt een Marvel-personage af: valt onder dezelfde IP/rechtencheck als de posters (CC BY dekt alleen het model, niet het personage).
 
 ## Allerlaatste stap
 

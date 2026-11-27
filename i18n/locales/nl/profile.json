@@ -96,6 +96,8 @@
         "version": "Versie",
         "tmdbNotice": "Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB.",
         "tmdbLogo": "TMDB",
+        "modelCredit": "3D-model van The Watcher: {model} door {author} (Sketchfab), {license}, geoptimaliseerd voor deze app.",
+        "externalLink": "{label}, opent in een nieuw venster",
         "tmdbLink": "TMDB: The Movie Database, opent in een nieuw venster",
         "terms": "Voorwaarden",
         "privacyPolicy": "Privacyverklaring",

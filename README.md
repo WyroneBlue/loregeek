@@ -87,6 +87,10 @@ App id: `com.loregeek.mcu`. Release steps are in the release checklist.
 - [docs/release-checklist.md](docs/release-checklist.md): everything to do before going live
 - [docs/PLAN-MULTI-FRANCHISE.md](docs/PLAN-MULTI-FRANCHISE.md): older (Dutch) plan for supporting other franchises beyond the MCU
 
+## Credits
+
+- 3D model of The Watcher (`public/models/watcher/watcher.glb`): "Watcher(Textured)(Rigged)" by 3D MODELS ([@3dworldz](https://sketchfab.com/3dworldz)) on [Sketchfab](https://sketchfab.com/3d-models/watchertexturedrigged-5c923cf9f5c64190abe79941bfa41c0d), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Optimised with gltf-transform (WebP textures, quantised meshes, 1.63 MB to 474 KB); the original export is not in the repo. Credited in the app under Settings > About; details in `public/models/watcher/CREDITS.txt`. It depicts a Marvel character, so it falls under the same IP/rights check as the posters (see the release checklist).
+
 ## Security
 
 - Service, TMDB and Anthropic keys are server only; the client gets just the Supabase URL and anon key.

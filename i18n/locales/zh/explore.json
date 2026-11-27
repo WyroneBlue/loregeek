@@ -177,6 +177,7 @@
         "notFoundStatus": "尚未发现",
         "stones": {
             "spotLabel": "一颗隐藏的宝石",
+            "button": "无限宝石",
             "space_stone": {
                 "name": "空间宝石",
                 "short": "空间",

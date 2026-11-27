@@ -23,6 +23,7 @@
             :layout="settings.worldsLayout"
             :colors="colors"
             :behaviour="behaviour"
+            :insets="insets"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
             @state="$emit('state', $event)"
@@ -34,6 +35,7 @@
             :motion="motion"
             @found="$emit('watcherFound')"
             @screen="$emit('watcherScreen', $event)"
+            @variant="$emit('watcherVariant', $event)"
         />
     </TresCanvas>
 </template>
@@ -42,7 +44,8 @@
 import SolarSystemScene from './SolarSystemScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
 import type { Location, LocationType } from '#shared/schemas'
-import type { CameraCommand, UniverseSceneState, WatcherScreen } from '~/types/universe'
+import type { CameraCommand, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
+import type { SceneInsets } from '~/utils/sceneFraming'
 
 defineProps<{
     worlds: Location[]
@@ -53,6 +56,7 @@ defineProps<{
     filterType: LocationType | null
     command: CameraCommand | null
     watcherPosition: [number, number, number] | null
+    insets: SceneInsets
 }>()
 
 defineEmits<{
@@ -61,6 +65,7 @@ defineEmits<{
     state: [state: UniverseSceneState]
     watcherFound: []
     watcherScreen: [screen: WatcherScreen | null]
+    watcherVariant: [variant: WatcherVariant]
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()

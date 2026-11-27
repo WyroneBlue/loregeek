@@ -5,7 +5,7 @@
          tonen" reveals it for this panel only. Hidden text is never in the DOM. -->
     <section
         :aria-labelledby="headingId"
-        class="flex max-h-[min(60dvh,32rem)] flex-col gap-3 overflow-y-auto rounded-t-sheet bg-bg-raised px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:gap-5 desktop:rounded-sheet desktop:border desktop:border-border desktop:bg-bg-raised/90 desktop:p-6"
+        class="flex max-h-[min(60dvh,32rem)] flex-col gap-3 overflow-y-auto rounded-t-sheet border-t border-border bg-bg-raised px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:gap-5 desktop:rounded-sheet desktop:border desktop:border-border desktop:p-6"
         data-testid="location-panel"
     >
         <div class="flex justify-center desktop:hidden" aria-hidden="true">

@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { Group, Mesh, PlaneGeometry, CanvasTexture, SRGBColorSpace, ShaderMaterial } from 'three'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import type { SceneMotion } from '~/utils/view3d'
 
 /**
@@ -173,10 +173,10 @@ billboard.position.y = 2.0
 group.add(billboard)
 
 const { camera } = useTres()
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 let elapsed = 0
 
-onLoop(({ delta }) => {
+onBeforeRender(({ delta }) => {
     if (props.motion.animateBackground) elapsed += delta
 
     const breathe = s * (1 + Math.sin(elapsed * 0.2 * Math.PI * 2) * 0.01)

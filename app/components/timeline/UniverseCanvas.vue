@@ -26,10 +26,12 @@
             :behaviour="behaviour"
             :card-scale="CARD_SCALES[settings.cardSize]"
             :phase-markers="phaseMarkers"
+            :insets="insets"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
             @update:focused-index="$emit('update:focusedIndex', $event)"
             @state="$emit('state', $event)"
+            @focus-y="$emit('focusY', $event)"
         />
         <TheWatcher
             v-if="watcherPosition"
@@ -38,6 +40,7 @@
             :motion="motion"
             @found="$emit('watcherFound')"
             @screen="$emit('watcherScreen', $event)"
+            @variant="$emit('watcherVariant', $event)"
         />
     </TresCanvas>
 </template>
@@ -45,8 +48,9 @@
 <script setup lang="ts">
 import UniverseScene from './UniverseScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
-import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen } from '~/types/universe'
+import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import { CARD_SCALES } from '~/utils/view3d'
+import type { SceneInsets } from '~/utils/sceneFraming'
 
 defineProps<{
     items: UniverseItem[]
@@ -55,6 +59,7 @@ defineProps<{
     command: CameraCommand | null
     watcherPosition: [number, number, number] | null
     phaseMarkers: PhaseMarker[]
+    insets: SceneInsets
 }>()
 
 defineEmits<{
@@ -62,8 +67,10 @@ defineEmits<{
     select: [index: number]
     'update:focusedIndex': [index: number]
     state: [state: UniverseSceneState]
+    focusY: [ratio: number]
     watcherFound: []
     watcherScreen: [screen: WatcherScreen | null]
+    watcherVariant: [variant: WatcherVariant]
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()

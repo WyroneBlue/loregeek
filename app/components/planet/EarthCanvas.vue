@@ -20,6 +20,7 @@
             :command="command"
             :colors="colors"
             :behaviour="behaviour"
+            :insets="insets"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
         />
@@ -30,6 +31,7 @@
 import EarthGlobeScene from './EarthGlobeScene.vue'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand } from '~/types/universe'
+import type { SceneInsets } from '~/utils/sceneFraming'
 
 defineProps<{
     places: Location[]
@@ -37,6 +39,7 @@ defineProps<{
     hoveredCode: string | null
     selectedCode: string | null
     command: CameraCommand | null
+    insets: SceneInsets
 }>()
 
 defineEmits<{

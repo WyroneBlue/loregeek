@@ -18,7 +18,7 @@ import {
     AdditiveBlending, Color, Vector3, Raycaster, Vector2,
     DoubleSide, CanvasTexture, LinearFilter, FrontSide, IcosahedronGeometry,
 } from 'three'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
 import type { Location, LocationType } from '#shared/schemas'
 import type { CameraCommand, UniverseSceneState } from '~/types/universe'
@@ -29,6 +29,7 @@ import {
 import { worldsLayoutPositions } from '~/composables/usePlanetLayout'
 import { boundsOf, overviewDistance } from '~/utils/timelineLayout'
 import { createPlanetSurfaceTexture } from '~/composables/usePlanetSurface'
+import type { SceneInsets } from '~/utils/sceneFraming'
 
 const props = defineProps<{
     worlds: Location[]
@@ -45,6 +46,8 @@ const props = defineProps<{
     layout: WorldsLayout
     colors: SceneColors
     behaviour: SceneBehaviour
+    /** Pixels the HTML covers around the scene; the camera target lands in the rest. */
+    insets: SceneInsets
 }>()
 
 const emit = defineEmits<{
@@ -582,7 +585,9 @@ onMounted(reportState)
 // --- Camera ---
 
 const { camera, renderer } = useTres()
-const canvasEl = computed(() => renderer.value?.domElement ?? null)
+// The camera target lands in the free zone between the HTML band and panels.
+useSceneFraming(() => props.insets)
+const canvasEl = renderer.domElement
 const gesture = usePointerGesture(canvasEl)
 
 const OVERVIEW_DISTANCE = 35
@@ -669,11 +674,11 @@ function pick(): string | null {
 
 // --- Render loop ---
 
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 let elapsed = 0
 const NO_DRIFT: [number, number, number] = [0, 0, 0]
 
-onLoop(({ delta }) => {
+onBeforeRender(({ delta }) => {
     const animate = props.motion.animateBackground
     if (animate) elapsed += delta
     idleTime += delta

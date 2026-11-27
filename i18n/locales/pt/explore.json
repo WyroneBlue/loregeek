@@ -177,6 +177,7 @@
         "notFoundStatus": "Ainda não encontrado",
         "stones": {
             "spotLabel": "Uma joia escondida",
+            "button": "Joia do Infinito",
             "space_stone": {
                 "name": "Joia do Espaço",
                 "short": "ESPAÇO",

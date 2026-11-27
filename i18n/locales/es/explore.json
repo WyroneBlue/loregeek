@@ -177,6 +177,7 @@
         "notFoundStatus": "Aún no encontrado",
         "stones": {
             "spotLabel": "Una gema oculta",
+            "button": "Gema del Infinito",
             "space_stone": {
                 "name": "Gema del Espacio",
                 "short": "ESPACIO",

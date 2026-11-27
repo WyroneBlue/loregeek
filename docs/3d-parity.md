@@ -54,12 +54,12 @@ New in phase 10 and kept: Kwaliteit (low/medium/high presets with pixel ratio an
 |---|---|
 | Spawns in the 3D timeline and the Werelden scene, one roll per visit | **Present** (`useWatcherSpawn`), rules now pure in `utils/watcherSpawn.ts` |
 | Chance 15% before discovery, guaranteed after 5 misses in a row (pity counter on the device), 20% after discovery | **Present**, unit-tested with a seeded random |
-| Six fixed spots per scene, high in the background | **Present**, same spots |
+| Six fixed spots per scene, high in the background | **Present**, same spots. Since the v2 top band (see below) the overview keeps the sky above the posters under the band, so you find him by tilting the camera up (drag upwards). |
 | Never with easter eggs off | **Present** |
 | Earth globe | The old app had no Watcher on Earth either; not added (proposal: one spot behind the globe if wanted) |
-| Sprite (painted silhouette) vs 3D model, `watcherStyle` | **Restored**: TheWatcher3D is back as a lit model (robe, mantle, collar, bald head). **Changed:** no glow, eye halos or additive particles (no-slop rule); the sprite lost its glow in phase 11. Both are a bit smaller (scale 5 instead of 8) so he fits in the overview shot instead of being cut off by the top of the screen. |
+| Sprite (painted silhouette) vs 3D model, `watcherStyle` | **Restored**: TheWatcher3D is back as a lit model. Since the Tres 5 round it is the textured, rigged model "Watcher(Textured)(Rigged)" by 3D MODELS (@3dworldz, Sketchfab, CC BY 4.0; credited in Settings > Over), loaded lazily on the first spawn and cached (`utils/watcherModel.ts`), normalised to 4 units with its feet at y = 0, with a calm breath and bob. The primitive figure (robe, mantle, collar, bald head) shows while it loads and stays when it cannot load; `data-watcher-variant` (model / figure / sprite) tells which. **Changed:** no glow, eye halos or additive particles (no-slop rule); the sprite lost its glow in phase 11. Both are a bit smaller (scale 5 instead of 8) so he fits in the overview shot instead of being cut off by the top of the screen. |
 | Click/tap with a forgiving hit sphere | **Present** |
-| Keyboard access | **Restored/new**: while he is in view, a labelled invisible button ("Iemand kijkt mee") sits over him (`EasterEggs/WatcherButton.vue`); Tab reaches it, Enter finds him |
+| Keyboard access | **Restored/new**: while he is in view, a labelled invisible button ("Iemand kijkt mee") sits over him (`EasterEggs/WatcherButton.vue`); Tab reaches it, Enter finds him. Only while he stands in the free scene zone, so the button never lies over the band or a panel. |
 | Discovery moment (vignette overlay with quote, 3.5 s) | **Changed** in phase 11 to the approved LYouF sheet "Je bent gezien" (eye, line, badge De Watcher + 200 XP, guest note). Present. |
 | Discovery recorded once, badge `watcher_found` | **Present**: `easter_egg_discoveries` upsert with count + 1 (guest: `loregeek:extras`), badge via the server evaluation after `savedRevision` changes. A repeat find counts but shows no moment. |
 | "Minder beweging" | He no longer breathes; he still turns to face the camera |
@@ -67,4 +67,17 @@ New in phase 10 and kept: Kwaliteit (low/medium/high presets with pixel ratio an
 
 ## Other old extras
 
-Infinity Stones, Snap and Stan Lee were already restored in phase 11 and are unchanged. Phase transitions, portal rings and particle backgrounds of the old list stay deleted (no-slop rule, they also delayed navigation).
+Infinity Stones, Snap and Stan Lee were already restored in phase 11. Since the 3D timeline v2 the stones of the 3D views (Mind, Reality, Power, Time) are a fixed labelled button in the top band in the stone’s own colour instead of a spot in the scene, which turns and would put any spot over a poster sooner or later. Phase transitions, portal rings and particle backgrounds of the old list stay deleted (no-slop rule, they also delayed navigation).
+
+## 3D timeline v2 (Tres 5)
+
+Design: `design/canon-keeper.pen`, XCpku (mobile), QSnfV (desktop), note dcgrh (callouts 1-6). Tres is on v5 (`@tresjs/core` 5.12, `@tresjs/nuxt` 5.10); the dev-only warning filter for the v4 `onUnmounted` warning is gone.
+
+| Callout | Now |
+|---|---|
+| 1 Top band | Scrim `scrim-strong` to `scrim-clear` behind the header, phase chips and stone button (`components/timeline/UniverseBand.vue`), also on Werelden and Aarde. No glow, no blur. |
+| 2 Bottom panel / dock | Mobile: solid `bg-raised` panel with the camera buttons, selected title, prev/next and hint. Desktop: full-width solid dock and a solid side panel. Werelden and Aarde: their location panel is solid too. |
+| 3 Focus higher | The camera keeps looking at the focused poster, the frustum is shifted (`setViewOffset`) so it lands at 40% of the viewport height, centred in the free zone (`utils/sceneFraming.ts`, `composables/useSceneFraming.ts`). Applies to all nine layouts, Naar Hier ben je, prev/next, auto-reset and the overview. |
+| 4 Infinity Stone | Fixed labelled button (44px) at the end of the band, under the chips, in the stone’s colour; still recorded through the extras store. |
+| 5 Hint | In the panel (mobile, under prev/next) and in the dock (desktop, under the camera buttons). |
+| 6 Free zone | The page measures the band and panels (`composables/useSceneInsets.ts`) and passes them to the scene as insets; the poster framing (three wide, two tall) is fitted into that zone. Dev/E2E builds expose `data-scene-insets` and `data-focus-y`. |
