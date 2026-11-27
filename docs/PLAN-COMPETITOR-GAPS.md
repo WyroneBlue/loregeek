@@ -27,7 +27,7 @@ Trigger: the user compared Loregeek with https://chronologeek.app (web-only fan 
 | 6 | Upcoming page + ICS feed | Adapt, later | M | No |
 | 7 | Letterboxd import + transfer link | Adapt import, reject link | M | No |
 | 8 | Games, comics, novels | Reject for now | L | Yes, a lot |
-| 9 | Public changelog | Adopt | S | Yes, per release |
+| 9 | Public changelog | Skipped (user, 2026-11-27) | - | - |
 | 10 | More franchises | Later, already planned | L per franchise | Yes, per franchise |
 
 ### 1. Rewatch mode
@@ -83,7 +83,7 @@ Trigger: the user compared Loregeek with https://chronologeek.app (web-only fan 
 - **Revisit:** after two franchises are live.
 
 ### 9. Public changelog
-- **Verdict:** Adopt. Small trust signal, reusable for the Play "what's new" text. Our twist: it also lists catalogue changes (title added, order changed), which matters for a canon tracker.
+- **Verdict:** Skipped by the user on 2026-11-27. Notes below kept for reference only.
 - **Exists:** nothing [V]. `admin_audit_log` exists and could feed catalogue changes later (redesign migration) [V].
 - **New:** one page, entries as a bundled data file, link in settings. No schema.
 - **Questions:** All 9 locales or English and Dutch only? In-app notification on a new entry?
@@ -160,7 +160,7 @@ Nothing starts before the release. Per phase: frame in `design/canon-keeper.pen`
 | Phase | Content | Schema | Tests |
 |---|---|---|---|
 | R | Name-risk action on the release checklist (section 4) | none | none |
-| G1 | Changelog page (9) + left-out page (3) | none | Unit on the data files, E2E page load, locale keys |
+| G1 | Left-out page (3) | none | Unit on the data files, E2E page load, locale keys |
 | G2 | Quick chip "unwatched" (5) + hours left per phase/plan if wanted (4) + "Will I make it?" check (11) | none | Unit on filters and the pace helper, E2E on timeline and plan page |
 | FB | Franchise base rounds (own plan) | yes | per that plan |
 | G3 | Placement notes + viewing tips (2) incl. post-credits (12) and disputed year (15); target briefing (13) | yes, local stack first | Zod, seed mapping, spoiler test on draft content, RLS check |
@@ -201,7 +201,7 @@ Add under "Domeinen, handles, merk" in `docs/release-checklist.md`, next to "Mer
 1. Name: keep Loregeek after the check, and what is the fallback?
 2. Item 2: language of the notes; all 68 or only where the orders differ?
 3. Item 3: which exclusions are deliberate?
-4. Item 9: which locales, and a notification per entry?
+4. ~~Item 9: which locales?~~ Changelog skipped.
 5. Item 7: XP on import, and Trakt for series?
 6. Item 1: XP on rewatch (recommend no)?
 7. Item 6: public or personal feed; use or drop `upcoming_releases`?

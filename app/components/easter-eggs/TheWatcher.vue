@@ -44,7 +44,9 @@ const props = withDefaults(defineProps<{
     revealed?: boolean
     /** Scene theme colours, for the haze around the 3D model. */
     colors?: SceneColors | null
-}>(), { watcherStyle: 'sprite', scale: 5.0, revealed: false, colors: null })
+    /** How far the layout reaches from the scene centre; the bust stands behind it. */
+    layoutRadius?: number
+}>(), { watcherStyle: 'sprite', scale: 5.0, revealed: false, colors: null, layoutRadius: 0 })
 
 const emit = defineEmits<{
     found: []
@@ -61,7 +63,7 @@ watch(() => props.watcherStyle, (style) => {
 
 const { camera, renderer } = useTres()
 
-const bust = computed(() => watcherBustPlacement(props.position))
+const bust = computed(() => watcherBustPlacement(props.position, props.layoutRadius))
 
 // Click detection: instead of raycasting the actual meshes, test the ray
 // against a generous sphere around the figure's visual centre (forgiving

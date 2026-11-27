@@ -14,6 +14,8 @@ import {
     WATCHER_BUST, WATCHER_HIDDEN, WATCHER_MODEL_HEIGHT, WATCHER_MODEL_URL, WATCHER_REVEALED, type BoxLike,
 } from '~/utils/watcherModel'
 import { WATCHER_SPOTS } from '~/utils/watcherSpawn'
+import { layoutReach, timelinePositions } from '~/utils/timelineLayout'
+import { VIEW3D_SHAPES } from '~/utils/view3d'
 
 /** Box after applying the transform (scale, then offset). */
 function apply(box: BoxLike, height = WATCHER_MODEL_HEIGHT) {
@@ -90,6 +92,20 @@ describe('the bust', () => {
                 expect(Math.atan2(position[0], position[2])).toBeCloseTo(Math.atan2(spot[0], spot[2]), 6)
                 // The middle of the bust lies `drop` below the spot's height.
                 expect(position[1] + scale * WATCHER_BUST.centre).toBeCloseTo(spot[1] - WATCHER_BUST.drop, 6)
+            }
+        }
+    })
+
+    it('stands far behind the rim of every timeline layout, with the same size on screen', () => {
+        for (const shape of VIEW3D_SHAPES) {
+            for (const count of [68, 61]) {
+                const radius = layoutReach(timelinePositions(shape, count))
+                for (const spot of Object.values(WATCHER_SPOTS).flat()) {
+                    const { position, scale } = watcherBustPlacement(spot, radius)
+                    const distance = Math.hypot(position[0], position[2])
+                    expect(distance).toBeGreaterThan(radius + 60)
+                    expect(scale / distance).toBeCloseTo(WATCHER_BUST.scale / WATCHER_BUST.distance, 6)
+                }
             }
         }
     })

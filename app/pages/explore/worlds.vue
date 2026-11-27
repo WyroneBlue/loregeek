@@ -180,7 +180,7 @@ const desktopBand = ref<ComponentPublicInstance | null>(null)
 const desktopAside = ref<HTMLElement | null>(null)
 const panelBottom = computed(() => (isDesktop.value ? null : panel.value))
 const panelEnd = computed(() => (isDesktop.value ? panel.value : null))
-const { insets, inFreeZone, insetsAttr } = useSceneInsets({
+const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     container: sceneHost,
     top: [mobileBand, desktopBand],
     bottom: [panelBottom],
@@ -244,7 +244,14 @@ const watcherPeek = ref(false)
 const watcherRevealed = computed(() => watcherHover.value || watcherPeek.value)
 const { discover } = useEasterEggs()
 // His button only shows while he stands in the free zone, never over the band or panels.
-const watcherInZone = computed(() => (watcherScreen.value && inFreeZone(watcherScreen.value.x, watcherScreen.value.y) ? watcherScreen.value : null))
+// Same rule as the timeline: the button is clipped to the free zone (min. 44px), never over panels.
+const watcherInZone = computed(() => {
+    const screen = watcherScreen.value
+    if (!screen) return null
+    const room = freeZoneClearance(screen.x, screen.y) * 2
+    if (room < 44) return null
+    return { ...screen, size: Math.min(screen.size, room) }
+})
 
 function onWatcherFound() {
     void discover('the_watcher')

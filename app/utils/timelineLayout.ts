@@ -215,6 +215,12 @@ export function boundsOf(positions: readonly Vec3[]): Bounds {
     return { center, radius }
 }
 
+/** How far a layout reaches from the scene origin (bounds radius plus the offset of its centre). */
+export function layoutReach(positions: readonly Vec3[]): number {
+    const { center, radius } = boundsOf(positions)
+    return radius + Math.hypot(center[0], center[1], center[2])
+}
+
 /** Camera distance that fits a sphere of `radius` in a vertical field of view (degrees). */
 export function overviewDistance(radius: number, fovDegrees: number, min = 12, max = 60): number {
     const half = (fovDegrees / 2) * Math.PI / 180

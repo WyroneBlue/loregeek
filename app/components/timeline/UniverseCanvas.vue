@@ -40,6 +40,7 @@
             :motion="motion"
             :revealed="watcherRevealed"
             :colors="colors"
+            :layout-radius="layoutRadius"
             @found="$emit('watcherFound')"
             @screen="$emit('watcherScreen', $event)"
             @variant="$emit('watcherVariant', $event)"
@@ -53,9 +54,10 @@ import UniverseScene from './UniverseScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import { CARD_SCALES } from '~/utils/view3d'
+import { layoutReach, timelinePositions } from '~/utils/timelineLayout'
 import type { SceneInsets } from '~/utils/sceneFraming'
 
-defineProps<{
+const props = defineProps<{
     items: UniverseItem[]
     focusedIndex: number
     hoveredSlug: string | null
@@ -80,6 +82,11 @@ defineEmits<{
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
+
+// The bust stands behind the whole layout, however wide the shape is.
+const layoutRadius = computed(() => layoutReach(
+    timelinePositions(settings.value.shape, props.items.length, props.items.map(item => item.phase)),
+))
 </script>
 
 <style scoped>

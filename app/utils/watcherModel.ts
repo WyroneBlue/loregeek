@@ -71,6 +71,8 @@ export const WATCHER_BUST = Object.freeze({
     /** Distance from the scene centre, and the scale that keeps him large from there. */
     distance: 150,
     scale: 30,
+    /** He always stands at least this far behind the rim of the layout. */
+    clearance: 90,
     /**
      * The middle of the bust lies this far below the spot's height: the camera
      * looks down on the scene, so something that far away would otherwise
@@ -91,13 +93,17 @@ export interface WatcherPlacement {
  * Where the bust stands for a spawn spot (utils/watcherSpawn.ts): in the
  * spot's direction from the scene centre, but WATCHER_BUST.distance away and
  * WATCHER_BUST.scale large, with the middle of the bust WATCHER_BUST.drop
- * below the spot's height.
+ * below the spot's height. A layout wider than the default distance (zigzag
+ * with many titles) pushes him back to `layoutRadius + clearance`; the scale
+ * grows with the distance so he looks the same size.
  */
-export function watcherBustPlacement(spot: readonly [number, number, number]): WatcherPlacement {
+export function watcherBustPlacement(spot: readonly [number, number, number], layoutRadius = 0): WatcherPlacement {
     const flat = Math.hypot(spot[0], spot[2])
     const dirX = flat > 0 ? spot[0] / flat : 0
     const dirZ = flat > 0 ? spot[2] / flat : -1
-    const { distance, scale, centre, drop } = WATCHER_BUST
+    const { centre, drop } = WATCHER_BUST
+    const distance = Math.max(WATCHER_BUST.distance, layoutRadius + WATCHER_BUST.clearance)
+    const scale = WATCHER_BUST.scale * distance / WATCHER_BUST.distance
     return {
         position: [dirX * distance, spot[1] - drop - centre * scale, dirZ * distance],
         scale,

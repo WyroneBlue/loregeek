@@ -114,10 +114,24 @@ export function useSceneInsets(sources: SceneInsetSources) {
         return x >= zone.left && x <= zone.left + zone.width && y >= zone.top && y <= zone.top + zone.height
     }
 
+    /**
+     * Distance in pixels from a viewport point to the nearest edge of the free
+     * zone; negative or 0 when the point lies outside it.
+     */
+    function freeZoneClearance(clientX: number, clientY: number): number {
+        const host = elementOf(sources.container.value)
+        if (!host) return 0
+        const box = host.getBoundingClientRect()
+        const zone = freeZone(box.width, box.height, insets.value)
+        const x = clientX - box.left
+        const y = clientY - box.top
+        return Math.min(x - zone.left, zone.left + zone.width - x, y - zone.top, zone.top + zone.height - y)
+    }
+
     // Test hook (dev and E2E builds only): "top,right,bottom,left" in pixels.
     const config = useRuntimeConfig()
     const testHooks = import.meta.dev || config.public.nativeStub === true
     const insetsAttr = computed(() => (testHooks ? [insets.value.top, insets.value.right, insets.value.bottom, insets.value.left].map(n => Math.round(n)).join(',') : undefined))
 
-    return { insets, measure, inFreeZone, insetsAttr }
+    return { insets, measure, inFreeZone, freeZoneClearance, insetsAttr }
 }

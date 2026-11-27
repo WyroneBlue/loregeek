@@ -395,7 +395,7 @@ const mobilePanel = ref<HTMLElement | null>(null)
 const desktopBand = ref<ComponentPublicInstance | null>(null)
 const desktopAside = ref<HTMLElement | null>(null)
 const desktopDock = ref<HTMLElement | null>(null)
-const { insets, inFreeZone, insetsAttr } = useSceneInsets({
+const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     container: sceneHost,
     top: [mobileBand, desktopBand],
     bottom: [mobilePanel, desktopDock],
@@ -507,10 +507,16 @@ const watcherPeek = ref(false)
 const watcherRevealed = computed(() => watcherHover.value || watcherPeek.value)
 const { discover } = useEasterEggs()
 
-// His button only shows while he stands in the free zone, never over the band or panels.
+// His button only shows while he stands in the free zone, and it never reaches
+// over the band or panels: its size is clipped to the room around his centre
+// (at least a 44px target, else it hides), so it can't swallow taps on controls.
+const WATCHER_BUTTON_MIN = 44
 const watcherInZone = computed<WatcherScreen | null>(() => {
     const screen = watcherScreen.value
-    return screen && inFreeZone(screen.x, screen.y) ? screen : null
+    if (!screen) return null
+    const room = freeZoneClearance(screen.x, screen.y) * 2
+    if (room < WATCHER_BUTTON_MIN) return null
+    return { ...screen, size: Math.min(screen.size, room) }
 })
 
 function onWatcherFound() {

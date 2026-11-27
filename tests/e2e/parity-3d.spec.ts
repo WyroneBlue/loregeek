@@ -189,6 +189,51 @@ test.describe('3D parity (WebGL only)', () => {
         })
     }
 
+    test('The Watcher button never lies over the band, panel or dock on a phone', async ({ page }) => {
+        test.setTimeout(120_000)
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+        await skipWithoutWebgl(page)
+        const button = page.getByTestId('watcher-button')
+        let checked = false
+        for (const spot of [2, 4, 0, 1, 3, 5]) {
+            await page.goto(`/timeline?watcher=1&watcherSpot=${spot}`)
+            await expect(scene(page)).toHaveAttribute('data-watcher', '3d')
+            await page.waitForTimeout(1500)
+            // Sweep the camera round in the free scene zone until he is in view.
+            const host = scene(page)
+            const [top, right, bottom, left] = (await host.getAttribute('data-scene-insets') ?? '0,0,0,0').split(',').map(Number) as [number, number, number, number]
+            const frame = (await host.boundingBox())!
+            const y = frame.y + top + (frame.height - top - bottom) / 2
+            for (let sweep = 0; sweep < 6 && !(await button.isVisible()); sweep++) {
+                await page.mouse.move(frame.x + left + 40, y)
+                await page.mouse.down()
+                await page.mouse.move(frame.x + frame.width - right - 40, y, { steps: 12 })
+                await page.mouse.up()
+                await page.waitForTimeout(1200)
+            }
+            if (!(await button.isVisible())) continue
+            const box = await button.boundingBox()
+            expect(box).not.toBeNull()
+            for (const id of ['scene-band', 'scene-panel', 'scene-dock']) {
+                // Several copies of a test id may exist (desktop and mobile); check every visible one.
+                for (const other of await page.getByTestId(id).all()) {
+                    if (!(await other.isVisible())) continue
+                    const o = (await other.boundingBox())!
+                    // The button is clipped to the free zone, so its whole box stays clear
+                    // (a transparent target over a panel would swallow taps on its controls).
+                    const inside = box!.x < o.x + o.width && box!.x + box!.width > o.x && box!.y < o.y + o.height && box!.y + box!.height > o.y
+                    const cx = box!.x + box!.width / 2
+                    const cy = box!.y + box!.height / 2
+                    expect(inside, `button box around (${cx}, ${cy}) overlaps ${id} ${JSON.stringify(o)} at spot ${spot}`).toBe(false)
+                }
+            }
+            checked = true
+            break
+        }
+        expect(checked, 'The Watcher button was visible at least once').toBe(true)
+    })
+
     test('The Watcher stays away with the hidden extras off', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
         await seed(page, { 'loregeek:hidden-extras': 'false' })
