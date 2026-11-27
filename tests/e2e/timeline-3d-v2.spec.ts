@@ -5,8 +5,9 @@ import { expect, test } from './fixtures'
  * 3D timeline v2 (design/canon-keeper.pen: XCpku mobile, QSnfV desktop, note
  * dcgrh callouts 1-6) on Tres 5: the top band and the bottom panel or dock
  * around the scene, the fixed Infinity Stone button in the band, and the
- * focused poster at 40% of the viewport height. Positions come from layout
- * boxes and the dev/E2E test hooks (data-scene-insets, data-focus-y), never
+ * focused poster at the centre of the free zone (also while zooming and with
+ * layout drift on). Positions come from layout boxes and the dev/E2E test
+ * hooks (data-scene-insets, data-focus-x/-y on the canvas), never
  * from pixels. These tests need WebGL; they skip when the browser has none.
  *
  * E2E_SCREENSHOT_DIR=<dir> also writes tres5-<name>-<width>.png there.
@@ -139,13 +140,49 @@ async function background(locator: Locator) {
     })
 }
 
-async function expectFocusAtForty(page: Page, label: string) {
-    const scene = page.getByTestId('timeline-3d')
-    await expect.poll(async () => Number(await scene.getAttribute('data-focus-y') ?? 0), { message: `${label}: focused poster height`, timeout: 6000 })
-        .toBeGreaterThanOrEqual(0.36)
-    await expect.poll(async () => Number(await scene.getAttribute('data-focus-y') ?? 1), { message: `${label}: focused poster height`, timeout: 6000 })
-        .toBeLessThanOrEqual(0.44)
-    return Number(await scene.getAttribute('data-focus-y'))
+interface FocusSample { x: number, y: number, dx: number, dy: number }
+
+/**
+ * Where the focused poster is (canvas data-focus-x/-y, shares of the canvas)
+ * and how far that is from the free-zone centre (data-scene-insets), as
+ * shares of the viewport width and height.
+ */
+async function focusSample(page: Page): Promise<FocusSample> {
+    return page.evaluate(() => {
+        const host = document.querySelector<HTMLElement>('[data-testid="timeline-3d"]')!
+        const canvas = host.querySelector<HTMLCanvasElement>('canvas[data-focus-x]')
+        const [top, right, bottom, left] = (host.getAttribute('data-scene-insets') ?? '0,0,0,0').split(',').map(Number) as [number, number, number, number]
+        const width = host.clientWidth
+        const height = host.clientHeight
+        const x = Number(canvas?.dataset.focusX ?? Number.NaN)
+        const y = Number(canvas?.dataset.focusY ?? Number.NaN)
+        const round = (n: number) => Math.round(n * 1000) / 1000
+        return { x, y, dx: round(x - (left + width - right) / 2 / width), dy: round(y - (top + height - bottom) / 2 / height) }
+    })
+}
+
+/** The focused poster within ±4% (of the viewport) of the free-zone centre, on both axes. */
+async function expectFocusAtZoneCentre(page: Page, label: string): Promise<FocusSample> {
+    await expect.poll(async () => {
+        const { dx, dy } = await focusSample(page)
+        return Math.max(Math.abs(dx), Math.abs(dy))
+    }, { message: `${label}: focused poster off the free-zone centre`, timeout: 6000 }).toBeLessThanOrEqual(0.04)
+    return focusSample(page)
+}
+
+/** One zoom step: the +/- buttons on desktop, ctrl + wheel (the trackpad pinch) over the free zone on a phone. */
+async function zoomStep(page: Page, direction: 'in' | 'out', mobile: boolean) {
+    if (!mobile) {
+        await page.getByRole('button', { name: direction === 'in' ? 'Inzoomen' : 'Uitzoomen' }).filter({ visible: true }).click()
+    }
+    else {
+        const zone = await freeZone(page)
+        await page.mouse.move(zone.x + zone.width / 2, zone.y + zone.height / 2)
+        await page.keyboard.down('Control')
+        await page.mouse.wheel(0, direction === 'in' ? -150 : 150)
+        await page.keyboard.up('Control')
+    }
+    await page.waitForTimeout(900)
 }
 
 test.describe('3D timeline v2 (WebGL only)', () => {
@@ -209,14 +246,14 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             expect(warnings).toEqual([])
         })
 
-        test(`the focused poster sits at 40% in all nine layouts at ${viewport.width}`, async ({ page }) => {
+        test(`the focused poster sits at the free-zone centre in all nine layouts and while zooming at ${viewport.width}`, async ({ page }) => {
             test.setTimeout(150_000)
             await page.setViewportSize(viewport)
             await seed(page, { 'loregeek:hidden-extras': 'false' })
             await skipWithoutWebgl(page)
             const warnings = collectWarnings(page)
             const scene = page.getByTestId('timeline-3d')
-            const measured: Record<string, number> = {}
+            const measured: Record<string, FocusSample> = {}
             for (const shape of ['spiral', 'phase', 'galaxy', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex']) {
                 await page.evaluate((shape) => {
                     const stored = JSON.parse(localStorage.getItem('loregeek:3d-settings') ?? '{}')
@@ -224,7 +261,7 @@ test.describe('3D timeline v2 (WebGL only)', () => {
                 }, shape)
                 await page.goto('/timeline')
                 await expect(scene).toHaveAttribute('data-scene-layout', shape)
-                measured[shape] = await expectFocusAtForty(page, shape)
+                measured[shape] = await expectFocusAtZoneCentre(page, shape)
                 if (SCRATCHPAD && (shape === 'phase' || shape === 'grid')) {
                     await page.waitForTimeout(800)
                     await shot(page, `timeline-${shape}`, viewport.width)
@@ -233,15 +270,40 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             // "Naar Hier ben je" and prev/next fly to the same framing.
             await page.getByTestId(viewport.mobile ? 'focus-next' : 'focus-next-desktop').click()
             await page.waitForTimeout(1200)
-            measured.next = await expectFocusAtForty(page, 'next')
+            measured.next = await expectFocusAtZoneCentre(page, 'next')
             await page.getByRole('button', { name: 'Naar Hier ben je' }).click()
             await page.waitForTimeout(1200)
-            measured.here = await expectFocusAtForty(page, 'here')
-            test.info().annotations.push({ type: 'focus-y', description: JSON.stringify(measured) })
-            console.log(`focus-y ${viewport.width}: ${JSON.stringify(measured)}`)
+            measured.here = await expectFocusAtZoneCentre(page, 'here')
+            // Zooming (Per titel) is a dolly towards the focused poster: it stays at the centre.
+            for (const [step, direction] of [[1, 'in'], [2, 'in'], [3, 'in'], [1, 'out'], [2, 'out'], [3, 'out']] as const) {
+                await zoomStep(page, direction, viewport.mobile)
+                measured[`zoom-${direction}${step}`] = await expectFocusAtZoneCentre(page, `zoom ${direction} ${step}`)
+            }
+            test.info().annotations.push({ type: 'focus', description: JSON.stringify(measured) })
+            console.log(`focus ${viewport.width}: ${JSON.stringify(measured)}`)
             expect(warnings).toEqual([])
         })
     }
+
+    test('with layout drift on, the focused poster stays put', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, layoutDrift: true }) })
+        await skipWithoutWebgl(page)
+        await page.goto('/timeline')
+        await expect(page.getByTestId('timeline-3d')).toHaveAttribute('data-scene-layout', /.+/)
+        await expectFocusAtZoneCentre(page, 'drift')
+        const samples: FocusSample[] = []
+        for (let i = 0; i < 16; i++) {
+            samples.push(await focusSample(page))
+            await page.waitForTimeout(200)
+        }
+        const spread = (values: number[]) => Math.max(...values) - Math.min(...values)
+        console.log(`drift spread x ${spread(samples.map(s => s.x))}, y ${spread(samples.map(s => s.y))}`)
+        // ±1.5% over 3 s.
+        expect(spread(samples.map(s => s.x))).toBeLessThanOrEqual(0.03)
+        expect(spread(samples.map(s => s.y))).toBeLessThanOrEqual(0.03)
+        for (const sample of samples) expect(Math.max(Math.abs(sample.dx), Math.abs(sample.dy))).toBeLessThanOrEqual(0.04)
+    })
 
     for (const viewport of VIEWPORTS) {
         test(`Werelden and Aarde: band, solid panels and stones outside the free zone at ${viewport.width}`, async ({ page }) => {

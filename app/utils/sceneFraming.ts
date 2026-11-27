@@ -5,9 +5,10 @@
  * The HTML around a scene (top band, bottom panel or dock, desktop side
  * panel) leaves a free zone. The camera keeps looking at its target, but the
  * frustum is shifted with PerspectiveCamera.setViewOffset so the target lands
- * at the focus point: horizontally in the middle of the free zone and
- * vertically at 40% of the viewport height (338 px on a 844 px phone, 360 px
- * on a 900 px desktop). All of this is pure so it can be unit-tested.
+ * at the focus point. The 3D timeline puts it at the centre of the free zone
+ * (zoneCentre: about 40% on a phone, right of the side panel on desktop);
+ * the other scenes keep the design height, 40% of the viewport (focusPoint).
+ * All of this is pure so it can be unit-tested.
  */
 
 /** Pixels the HTML covers on each side of the canvas. */
@@ -58,6 +59,19 @@ export function focusPoint(width: number, height: number, insets: SceneInsets, r
     const margin = zone.height * ZONE_MARGIN
     const y = Math.min(zone.top + zone.height - margin, Math.max(zone.top + margin, height * ratio))
     return { x: zone.left + zone.width / 2, y }
+}
+
+/** The visual centre of the free zone, in canvas pixels from the top left (3D timeline focus). */
+export function zoneCentre(width: number, height: number, insets: SceneInsets): ScreenPoint {
+    const zone = freeZone(width, height, insets)
+    return { x: zone.left + zone.width / 2, y: zone.top + zone.height / 2 }
+}
+
+/** Where a scene puts its focus point: the free-zone centre or the design height (40%). */
+export type FocusAnchor = 'zone-centre' | 'design-height'
+
+export function anchorPoint(anchor: FocusAnchor, width: number, height: number, insets: SceneInsets): ScreenPoint {
+    return anchor === 'zone-centre' ? zoneCentre(width, height, insets) : focusPoint(width, height, insets)
 }
 
 /** Arguments for PerspectiveCamera.setViewOffset that put the view centre on `point`. */
@@ -151,6 +165,69 @@ export function timelineFocusPose(position: readonly [number, number, number], c
         angleY: TIMELINE_FOCUS_PITCH,
         distance: timelineFocusDistance(cardScale, width, height, insets),
     }
+}
+
+const ZOOM_ROOM = 1.08
+
+/**
+ * Closest the camera may come to the focused poster (shown 1.2x): the
+ * distance at which it fills the free zone with a little room to spare
+ * (ZOOM_ROOM, also for the camera pitch), so zooming in never pushes it under
+ * the top band or the dock.
+ */
+export function timelineFocusMinDistance(cardScale: number, width: number, height: number, insets: SceneInsets): number {
+    if (width <= 0 || height <= 0) return 0
+    return ZOOM_ROOM * fitDistanceInZone({
+        worldWidth: TIMELINE_CARD.width * cardScale * 1.2,
+        worldHeight: TIMELINE_CARD.height * cardScale * 1.2,
+        fovDegrees: TIMELINE_FOV,
+        viewportHeight: height,
+        zone: freeZone(width, height, insets),
+    })
+}
+
+export interface OrbitRig {
+    center: [number, number, number]
+    distance: number
+}
+
+/**
+ * Zoom as a dolly towards `point`: the camera moves along the line from
+ * itself to the point and keeps its direction, so the point stays where it is
+ * on screen (also with the view offset). For an orbit rig at `center` and
+ * `distance` that is center' = point + (center - point) * factor and
+ * distance' = distance * factor; factor < 1 zooms in. When the rig already
+ * looks at the point, only the distance changes.
+ */
+export function dollyToward(
+    center: readonly [number, number, number],
+    distance: number,
+    point: readonly [number, number, number],
+    factor: number,
+): OrbitRig {
+    return {
+        center: [
+            point[0] + (center[0] - point[0]) * factor,
+            point[1] + (center[1] - point[1]) * factor,
+            point[2] + (center[2] - point[2]) * factor,
+        ],
+        distance: distance * factor,
+    }
+}
+
+/**
+ * Limits a zoom factor so the rig distance stays within [min, max] and, when
+ * given, the camera stays at least `pointMin` away from the point it zooms
+ * towards (`pointDistance` = distance to it now). A zoom never turns into its
+ * opposite: when the camera is already past a limit, that step does nothing.
+ */
+export function clampDollyFactor(factor: number, limits: { distance: number, min: number, max: number, pointDistance?: number, pointMin?: number }): number {
+    if (!(limits.distance > 0) || !Number.isFinite(factor) || factor <= 0) return 1
+    let lower = limits.min / limits.distance
+    if (limits.pointDistance && limits.pointMin) lower = Math.max(lower, limits.pointMin / limits.pointDistance)
+    const upper = limits.max / limits.distance
+    if (factor < 1) return Math.min(1, Math.max(factor, lower))
+    return Math.max(1, Math.min(factor, upper))
 }
 
 /** Same insets within 1 px (avoids recomputing the projection on sub-pixel noise). */

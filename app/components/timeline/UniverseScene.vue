@@ -12,13 +12,18 @@
  * the scene theme sets the colours (the canvas remounts the scene when one of
  * them changes). Under reduced motion the camera jumps instead of flying and
  * stars, nebulae and posters stand still (no drift either).
+ *
+ * Framing: the camera target lands at the centre of the free zone
+ * (useSceneFraming, anchor 'zone-centre'). The focused poster eases out of
+ * its bob and layout drift, so it stays at that point, and zooming is a dolly
+ * towards it (Per titel) or towards the cursor (Vrij), which keeps it there.
  */
 import {
     Group, Mesh, PlaneGeometry, MeshBasicMaterial, BufferGeometry,
     Float32BufferAttribute, Points, ShaderMaterial, AdditiveBlending,
     Color, Vector3, Raycaster, Vector2, CatmullRomCurve3,
     TubeGeometry, DoubleSide, CanvasTexture, SRGBColorSpace,
-    LinearFilter, FrontSide,
+    LinearFilter, FrontSide, Plane,
 } from 'three'
 import type { WebGLRenderer } from 'three'
 import { gsap } from 'gsap'
@@ -26,7 +31,8 @@ import { useLoop, useTres } from '@tresjs/core'
 import type { PhaseLabel } from '#shared/schemas'
 import { boundsOf, overviewDistance, stepIndex, timelinePositions } from '~/utils/timelineLayout'
 import {
-    orbitPosition, timelineFocusPose, TIMELINE_CARD, TIMELINE_FOV, TIMELINE_MAX_DISTANCE,
+    clampDollyFactor, dollyToward, orbitPosition, timelineFocusMinDistance, timelineFocusPose,
+    TIMELINE_CARD, TIMELINE_FOV, TIMELINE_MAX_DISTANCE,
     type FocusPose, type SceneInsets,
 } from '~/utils/sceneFraming'
 import {
@@ -270,6 +276,8 @@ interface CardEntry {
     slug: string
     basePos: Vector3
     index: number
+    /** 0..1: how far the poster has eased out of its idle motion (1 while focused). */
+    still: number
 }
 
 const cardMeshes: CardEntry[] = []
@@ -565,7 +573,7 @@ function buildCards() {
         halo.position.copy(pos)
         cardGroup.add(halo)
 
-        cardMeshes.push({ card, halo, slug: item.slug, basePos: pos.clone(), index })
+        cardMeshes.push({ card, halo, slug: item.slug, basePos: pos.clone(), index, still: index === props.focusedIndex ? 1 : 0 })
     })
     clickTargets = cardMeshes.map(entry => entry.card)
     lastStatus = new Map(props.items.map(item => [item.slug, item.status]))
@@ -674,8 +682,9 @@ watch(() => props.phaseMarkers.map(m => `${m.index}:${m.text}`).join('|'), build
 // renderer instance is fixed for the canvas' lifetime in Tres 5.
 const { camera, renderer } = useTres()
 
-// The focus point sits in the free zone between the HTML band and panel.
-const framing = useSceneFraming(() => props.insets)
+// The focus point is the centre of the free zone between the HTML band, the
+// panel or dock and (desktop) the side panel.
+const framing = useSceneFraming(() => props.insets, { anchor: 'zone-centre' })
 const config = useRuntimeConfig()
 const testHooks = import.meta.dev || config.public.nativeStub === true
 
@@ -700,6 +709,8 @@ let lastHoveredSlug: string | null = null
 let idleTime = 0
 let cameraTweening = false
 let camTl: gsap.core.Timeline | null = null
+/** Where the running flight ends, so a zoom can take it over instead of stopping it halfway. */
+const flightEnd = { center: new Vector3(), distance: 18, angleX: 0, angleY: 0.15 }
 const MIN_DISTANCE = 4
 const MAX_DISTANCE = TIMELINE_MAX_DISTANCE
 
@@ -723,6 +734,18 @@ function killCameraTweens() {
     if (cameraTweening) syncTargetsAndRelease()
 }
 
+/** Stops a running flight but lets the damped follow finish it: the camera still ends where it was going. */
+function handOverFlight() {
+    if (!camTl || !cameraTweening) return
+    camTl.kill()
+    camTl = null
+    targetCenter.copy(flightEnd.center)
+    targetDistance = flightEnd.distance
+    targetAngle.x = flightEnd.angleX
+    targetAngle.y = flightEnd.angleY
+    cameraTweening = false
+}
+
 interface FlyTarget { center?: Vector3, distance?: number, angleX?: number, angleY?: number, duration?: number, ease?: string }
 
 function flyTo(opts: FlyTarget) {
@@ -740,6 +763,10 @@ function flyTo(opts: FlyTarget) {
         return
     }
     cameraTweening = true
+    flightEnd.center.copy(opts.center ?? cameraCenter)
+    flightEnd.distance = opts.distance ?? camState.distance
+    flightEnd.angleX = angleX ?? camState.angleX
+    flightEnd.angleY = opts.angleY ?? camState.angleY
     const ease = opts.ease ?? 'power3.inOut'
     camTl = gsap.timeline({ onComplete: () => {
         camTl = null
@@ -795,10 +822,8 @@ watch(() => props.command, (command) => {
         flyToOverview()
         return
     }
-    killCameraTweens()
-    const factor = command.kind === 'zoomIn' ? 0.75 : 1.33
-    targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance * factor))
-    if (!props.motion.animateCamera) camState.distance = targetDistance
+    // The buttons have no cursor: towards the focused poster, or straight ahead in Vrij.
+    zoomBy(command.kind === 'zoomIn' ? 0.75 : 1.33, props.movement === 'snap' ? 'focused' : 'ahead')
 })
 
 /** Opens on the focused title ("Hier ben je") without a flight, once the camera knows its aspect. */
@@ -829,6 +854,79 @@ onUnmounted(() => {
 
 let wheelAccum = 0
 
+const _rigCam: [number, number, number] = [0, 0, 0]
+const _dollyPoint = new Vector3()
+const _viewDir = new Vector3()
+const _zoomPlane = new Plane()
+const _zoneProbe = new Vector3()
+
+/** True when `point` lies in front of the camera and inside the free zone on screen. */
+function inFreeZone(point: Vector3): boolean {
+    const cam = camera.value
+    if (!cam) return false
+    cam.updateMatrixWorld()
+    _zoneProbe.copy(point).project(cam)
+    if (_zoneProbe.z > 1 || _zoneProbe.z < -1) return false
+    const { width, height } = framing.size()
+    const zone = framing.zone()
+    const x = ((_zoneProbe.x + 1) / 2) * width
+    const y = ((1 - _zoneProbe.y) / 2) * height
+    return x >= zone.left && x <= zone.left + zone.width && y >= zone.top && y <= zone.top + zone.height
+}
+
+/** The world point under the cursor: the poster it points at, else that spot at the depth of the camera target. */
+function pointUnderCursor(out: Vector3): boolean {
+    const cam = camera.value
+    if (!cam) return false
+    pointerVec.set(gesture.pointer.x, gesture.pointer.y)
+    raycaster.setFromCamera(pointerVec, cam)
+    const hit = raycaster.intersectObjects(clickTargets, false)[0]
+    if (hit) {
+        out.copy(hit.point)
+        return true
+    }
+    cam.getWorldDirection(_viewDir)
+    _zoomPlane.setFromNormalAndCoplanarPoint(_viewDir, cameraCenter)
+    return raycaster.ray.intersectPlane(_zoomPlane, out) !== null
+}
+
+/**
+ * Zooms by `rawFactor` (< 1 = in) as a dolly (utils/sceneFraming.ts):
+ * - 'focused' (Per titel): towards the focused poster, which keeps its spot
+ *   on screen (the free-zone centre once framed) and never grows past the
+ *   free zone. Not in view (behind the camera, off to a side): straight ahead.
+ * - 'cursor' (Vrij, wheel): towards the point under the cursor.
+ * - 'ahead': along the view axis, towards the camera target.
+ * A running flight is handed over to the damped follow first, so a zoom right
+ * after prev/next still ends on the poster.
+ */
+function zoomBy(rawFactor: number, toward: 'focused' | 'cursor' | 'ahead') {
+    handOverFlight()
+    idleTime = 0
+    let point: Vector3 | null = null
+    let pointMin: number | undefined
+    if (toward === 'focused') {
+        const entry = cardMeshes[props.focusedIndex]
+        if (entry && inFreeZone(entry.basePos)) {
+            point = _dollyPoint.copy(entry.basePos)
+            const { width, height } = framing.size()
+            pointMin = timelineFocusMinDistance(props.cardScale, width, height, props.insets)
+        }
+    }
+    else if (toward === 'cursor' && pointUnderCursor(_dollyPoint)) {
+        point = _dollyPoint
+    }
+    const center = targetCenter.toArray() as [number, number, number]
+    const target = point ? (point.toArray() as [number, number, number]) : center
+    orbitPosition(center, targetAngle.x, targetAngle.y, targetDistance, _rigCam)
+    const pointDistance = Math.hypot(_rigCam[0] - target[0], _rigCam[1] - target[1], _rigCam[2] - target[2])
+    const factor = clampDollyFactor(rawFactor, { distance: targetDistance, min: MIN_DISTANCE, max: MAX_DISTANCE, pointDistance, pointMin })
+    if (factor === 1) return
+    const rig = dollyToward(center, targetDistance, target, factor)
+    targetCenter.fromArray(rig.center)
+    targetDistance = rig.distance
+}
+
 /** Frame-rate independent smoothing. */
 function damp(factor: number, dt: number) {
     return 1 - Math.pow(1 - factor, dt * 60)
@@ -840,6 +938,8 @@ const _toCard = new Vector3()
 const _toFocused = new Vector3()
 const _scaleTarget = new Vector3()
 const ZERO_DRIFT: [number, number, number] = [0, 0, 0]
+/** Seconds the focused poster takes to come to rest (about one camera flight). */
+const STILL_SECONDS = 0.8
 const _center: [number, number, number] = [0, 0, 0]
 const _orbit: [number, number, number] = [0, 0, 0]
 const _projected = new Vector3()
@@ -879,8 +979,8 @@ onBeforeRender(({ delta }) => {
     if (wheel.delta !== 0) {
         idleTime = 0
         if (wheel.ctrl) {
-            killCameraTweens()
-            targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance + wheel.delta * 0.004))
+            // Trackpad pinch or ctrl + wheel: the old step (delta * 0.004 units) as a factor.
+            zoomBy(1 + (wheel.delta * 0.004) / Math.max(1, targetDistance), props.movement === 'snap' ? 'focused' : 'cursor')
         }
         else if (props.movement === 'snap') {
             wheelAccum += wheel.delta
@@ -891,17 +991,14 @@ onBeforeRender(({ delta }) => {
             }
         }
         else {
-            killCameraTweens()
-            targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance + wheel.delta * 0.02))
+            zoomBy(1 + (wheel.delta * 0.02) / Math.max(1, targetDistance), 'cursor')
         }
     }
 
+    // Pinch: towards the focused poster in Per titel, straight ahead in Vrij
+    // (the gesture tracks the last finger, not the pinch centre).
     const pinch = gesture.consumePinch()
-    if (pinch !== 0) {
-        killCameraTweens()
-        idleTime = 0
-        targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance * (1 - pinch)))
-    }
+    if (pinch !== 0) zoomBy(Math.max(0.05, 1 - pinch), props.movement === 'snap' ? 'focused' : 'ahead')
 
     if (!gesture.isDragging.value && wasDraggingPrev) {
         const vel = gesture.getVelocity()
@@ -938,8 +1035,9 @@ onBeforeRender(({ delta }) => {
         const af = reduced ? 1 : damp(0.08, delta)
         camState.angleX += (targetAngle.x - camState.angleX) * af
         camState.angleY += (targetAngle.y - camState.angleY) * af
+        // Centre and distance ease at the same rate, so a dolly keeps its point on screen all the way.
         camState.distance += (targetDistance - camState.distance) * af
-        cameraCenter.lerp(targetCenter, reduced ? 1 : damp(0.06, delta))
+        cameraCenter.lerp(targetCenter, af)
     }
 
     idleTime += delta
@@ -964,10 +1062,16 @@ onBeforeRender(({ delta }) => {
         const cardMat = card.material as MeshBasicMaterial
         const haloMat = halo.material as MeshBasicMaterial
 
-        const bob = animate ? Math.sin(elapsed * (0.4 + (index % 5) * 0.08) + basePos.x * 0.3 + index * 1.1) * (0.08 + (index % 3) * 0.03) : 0
+        // The focused poster eases out of its bob and drift (STILL_SECONDS) and
+        // back in once another title takes over, so it holds the framed spot.
+        entry.still = animate
+            ? Math.min(1, Math.max(0, entry.still + (focused ? delta : -delta) / STILL_SECONDS))
+            : (focused ? 1 : 0)
+        const sway = 1 - entry.still * entry.still * (3 - 2 * entry.still)
+        const bob = animate ? Math.sin(elapsed * (0.4 + (index % 5) * 0.08) + basePos.x * 0.3 + index * 1.1) * (0.08 + (index % 3) * 0.03) * sway : 0
         const [dx, dy, dz] = drift ? driftOffset(index, elapsed) : ZERO_DRIFT
-        card.position.set(basePos.x + dx, basePos.y + bob + dy, basePos.z + dz)
-        halo.position.set(basePos.x + dx, basePos.y + bob + dy, basePos.z - 0.15 + dz)
+        card.position.set(basePos.x + dx * sway, basePos.y + bob + dy * sway, basePos.z + dz * sway)
+        halo.position.set(card.position.x, card.position.y, card.position.z - 0.15)
 
         if (camera.value) {
             _billboardDir.subVectors(camera.value.position, card.position)
@@ -1030,6 +1134,9 @@ onBeforeRender(({ delta }) => {
         camera.value.updateMatrixWorld()
         _projected.copy(focusedEntry.card.position).project(camera.value)
         const ratio = Math.round(((1 - _projected.y) / 2) * 1000) / 1000
+        // Both axes on the canvas itself (the host only carries data-focus-y).
+        canvasEl.dataset.focusX = String(Math.round(((_projected.x + 1) / 2) * 1000) / 1000)
+        canvasEl.dataset.focusY = String(ratio)
         if (ratio !== lastFocusY) {
             lastFocusY = ratio
             emit('focusY', ratio)
