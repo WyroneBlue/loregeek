@@ -584,3 +584,6 @@
 
 ### User decision 2026-11-27: Watcher glow exception
 - The Watcher hides as a dark silhouette with two small additive eye lights and soft nebula-tinted haze; pointer hover or keyboard focus on him (or his button) brings his own lights up and thins the haze. The eye lights and haze are additive "glow", which the no-glow rule otherwise forbids. The user explicitly accepted this as an exception for the Watcher only (it recreates the hide-and-seek feel of the old app). Everything else keeps the no-glow rule.
+
+### Decision 2026-11-28: the Watcher bust
+- **Hidden bust with hover reveal stays.** It follows the user's own design (.pen section "DE WATCHER · BUSTE IN DE SCÈNE", note U6UptF): nearly black, half dissolved in theme-coloured mist, thin rim, weak eyes; brighter on hover or focus. The eye lights and mist use additive blending as a **deliberate exception to the no-glow rule**, limited to this easter egg and the hidden stones. The UI itself stays glow-free.
