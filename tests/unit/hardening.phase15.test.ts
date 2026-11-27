@@ -107,12 +107,12 @@ describe('security headers', () => {
         expect(BASE_SECURITY_HEADERS['Permissions-Policy']).toContain('camera=()')
     })
 
-    it('CSP allows self, Supabase (https + wss), TMDB images and the YouTube embed only', () => {
+    it('CSP allows self, Supabase (https + wss), blob: fetches (GLB textures), TMDB images and the YouTube embed only', () => {
         const csp = buildContentSecurityPolicy({ supabaseUrl: 'https://abc.supabase.co/', scriptHashes: ['AAA='] })
         const directive = (name: string) => csp.split('; ').find(d => d.startsWith(`${name} `))
         expect(directive('default-src')).toBe("default-src 'self'")
         expect(directive('script-src')).toBe("script-src 'self' 'sha256-AAA='")
-        expect(directive('connect-src')).toBe("connect-src 'self' https://abc.supabase.co wss://abc.supabase.co")
+        expect(directive('connect-src')).toBe("connect-src 'self' blob: https://abc.supabase.co wss://abc.supabase.co")
         expect(directive('img-src')).toContain('https://image.tmdb.org')
         expect(directive('frame-src')).toBe('frame-src https://www.youtube-nocookie.com')
         expect(directive('frame-ancestors')).toBe("frame-ancestors 'none'")
@@ -122,8 +122,8 @@ describe('security headers', () => {
     })
 
     it('CSP ignores a missing or invalid Supabase URL', () => {
-        expect(buildContentSecurityPolicy({ supabaseUrl: '' })).toContain("connect-src 'self';")
-        expect(buildContentSecurityPolicy({ supabaseUrl: 'javascript:alert(1)' })).toContain("connect-src 'self';")
+        expect(buildContentSecurityPolicy({ supabaseUrl: '' })).toContain("connect-src 'self' blob:;")
+        expect(buildContentSecurityPolicy({ supabaseUrl: 'javascript:alert(1)' })).toContain("connect-src 'self' blob:;")
         expect(originOf('not a url')).toBeNull()
     })
 

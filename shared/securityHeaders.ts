@@ -56,7 +56,10 @@ export function buildContentSecurityPolicy(options: CspOptions = {}): string {
     const apiBase = originOf(options.apiBase)
     const hashes = (options.scriptHashes ?? []).map(hash => `'sha256-${hash}'`)
 
-    const connect = ["'self'"]
+    // blob: lets three's GLTFLoader fetch the textures embedded in a .glb (it
+    // wraps them in blob URLs and decodes them with fetch + createImageBitmap);
+    // only this page's own scripts can create blob URLs.
+    const connect = ["'self'", 'blob:']
     if (supabase) connect.push(supabase, websocketOrigin(supabase))
     if (apiBase && apiBase !== supabase) connect.push(apiBase)
 
