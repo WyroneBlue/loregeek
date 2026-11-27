@@ -18,6 +18,10 @@
             "label": "搜索",
             "placeholder": "搜索作品"
         },
+        "combobox": {
+            "empty": "无匹配结果",
+            "toggle": "显示选项"
+        },
         "spoiler": {
             "title": "简介已隐藏",
             "reveal": "仍然显示"

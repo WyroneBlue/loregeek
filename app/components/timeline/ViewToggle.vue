@@ -5,7 +5,7 @@
         ref="groupEl"
         role="radiogroup"
         :aria-label="$t('timeline.view.label')"
-        :class="['flex gap-0.5 rounded-control bg-surface-2/90 p-0.75', block ? 'w-full' : 'w-fit']"
+        :class="['flex gap-0.5', bare ? '' : 'rounded-control bg-surface-2/90 p-0.75', block ? 'w-full' : 'w-fit']"
         data-testid="view-toggle"
         @keydown="onKeydown"
     >
@@ -34,7 +34,11 @@
 import { List, Orbit } from 'lucide-vue-next'
 import type { TimelineView } from '~/utils/view3d'
 
-withDefaults(defineProps<{ block?: boolean }>(), { block: false })
+withDefaults(defineProps<{
+    block?: boolean
+    /** Inside a toolbar that already draws the surface (desktop 3D timeline). */
+    bare?: boolean
+}>(), { block: false, bare: false })
 
 const { t } = useI18n()
 const store = useView3dStore()

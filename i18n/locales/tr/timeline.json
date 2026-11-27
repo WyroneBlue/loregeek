@@ -129,6 +129,12 @@
             "hint": "Döndürmek için sürükle · yakınlaştırmak için kaydır · bir postere tıkla · önceki ve sonraki için ← →",
             "hintTouch": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
             "empty": "3D'de gösterilecek yapım yok. Listeden filtreleri değiştir."
+        },
+        "overview": {
+            "title": "Genel bakış",
+            "show": "Genel bakışı göster",
+            "hide": "Genel bakışı gizle",
+            "selected": "Seçili"
         }
     }
 }

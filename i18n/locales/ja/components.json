@@ -18,6 +18,10 @@
             "label": "検索",
             "placeholder": "作品を検索"
         },
+        "combobox": {
+            "empty": "一致する項目はありません",
+            "toggle": "候補を表示"
+        },
         "spoiler": {
             "title": "あらすじは非表示です",
             "reveal": "それでも表示する"

@@ -18,6 +18,10 @@
             "label": "Buscar",
             "placeholder": "Buscar um título"
         },
+        "combobox": {
+            "empty": "Nenhum resultado",
+            "toggle": "Mostrar opções"
+        },
         "spoiler": {
             "title": "Resumo oculto",
             "reveal": "Mostrar mesmo assim"

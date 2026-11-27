@@ -257,14 +257,78 @@ test.describe('3D parity (WebGL only)', () => {
         // A choice inside keeps it open.
         await popover.getByRole('radio').nth(1).click()
         await expect(popover).toBeVisible()
-        // A press outside (on the left panel) closes it.
-        await page.getByRole('heading', { name: 'Tijdlijn' }).first().click()
+        // A press outside (on the Overzicht panel) closes it.
+        await page.getByTestId('overview-progress').click()
         await expect(popover).toBeHidden()
         // The trigger still toggles.
         await trigger.click()
         await expect(popover).toBeVisible()
         await trigger.click()
         await expect(popover).toBeHidden()
+    })
+
+    test('favourite hero combobox: search, pick and Esc in the sheet and the desktop popover', async ({ page }) => {
+        const storedHero = () => page.evaluate(() => JSON.parse(localStorage.getItem('loregeek:3d-settings') ?? '{}').favoriteHero ?? null)
+        const list = page.getByTestId('view3d-favorite-hero-list')
+
+        // Phone: the list opens over the sheet (teleported into its <dialog>), unclipped.
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seed(page)
+        await skipWithoutWebgl(page)
+        await page.goto('/timeline')
+        await page.getByTestId('view3d-settings-open').click()
+        const sheet = page.getByTestId('view3d-settings-sheet')
+        const input = sheet.getByTestId('view3d-favorite-hero').getByRole('combobox')
+        await input.scrollIntoViewIfNeeded()
+        await input.click()
+        await expect(list).toBeVisible()
+        await expect(list.getByRole('option')).toHaveCount(18)
+        const first = list.getByRole('option').first()
+        const hit = await first.evaluate((el) => {
+            const box = el.getBoundingClientRect()
+            return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+        })
+        expect(hit, 'first option is on top, not clipped by the sheet').toBe(true)
+        await shot(page, 'hero-combobox', 390)
+
+        await input.fill('spi')
+        await expect(list.getByRole('option')).toHaveCount(1)
+        await input.press('Enter')
+        await expect(list).toBeHidden()
+        await expect(input).toHaveValue('Spider-Man')
+        await expect.poll(storedHero).toBe('spider-man')
+        await expect(sheet).toBeVisible()
+
+        await input.fill('zzz')
+        await expect(list).toContainText('Geen resultaten')
+        // Esc closes only the list, not the sheet; the choice is kept.
+        await input.press('Escape')
+        await expect(list).toBeHidden()
+        await expect(sheet).toBeVisible()
+        await input.blur()
+        await expect(input).toHaveValue('Spider-Man')
+
+        // Desktop: a pick inside the popover keeps it open; Esc closes only the list.
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await page.reload()
+        await page.getByTestId('view3d-settings-open-desktop').click()
+        const popover = page.getByRole('dialog', { name: 'Weergave 3D' })
+        const desktopInput = popover.getByTestId('view3d-favorite-hero').getByRole('combobox')
+        await desktopInput.scrollIntoViewIfNeeded()
+        await desktopInput.click()
+        await list.getByRole('option', { name: 'Loki' }).click()
+        await expect(list).toBeHidden()
+        await expect(popover).toBeVisible()
+        await expect.poll(storedHero).toBe('loki')
+        await desktopInput.click()
+        await expect(list).toBeVisible()
+        await desktopInput.press('Escape')
+        await expect(list).toBeHidden()
+        await expect(popover).toBeVisible()
+        // The "None" option clears the choice.
+        await desktopInput.click()
+        await list.getByRole('option').first().click()
+        await expect.poll(storedHero).toBe(null)
     })
 
     test('The Watcher stays away with the hidden extras off', async ({ page }) => {

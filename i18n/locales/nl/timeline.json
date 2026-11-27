@@ -129,6 +129,12 @@
             "hint": "Sleep om te draaien · scroll om te zoomen · klik op een poster · ← → voor vorige en volgende",
             "hintTouch": "Sleep om te draaien · knijp om te zoomen · tik op een poster",
             "empty": "Geen titels om in 3D te tonen. Pas de filters aan in de lijst."
+        },
+        "overview": {
+            "title": "Overzicht",
+            "show": "Overzicht tonen",
+            "hide": "Overzicht verbergen",
+            "selected": "Geselecteerd"
         }
     }
 }

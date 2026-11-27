@@ -18,6 +18,10 @@
             "label": "بحث",
             "placeholder": "ابحث عن عمل"
         },
+        "combobox": {
+            "empty": "لا توجد نتائج",
+            "toggle": "عرض الخيارات"
+        },
         "spoiler": {
             "title": "الملخص مخفي",
             "reveal": "أظهره على أي حال"

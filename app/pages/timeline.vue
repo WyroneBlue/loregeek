@@ -51,13 +51,16 @@
                         />
                     </div>
                 </div>
-                <TimelineProgress
-                    class="tablet:hidden"
-                    :watched="summary.watched"
-                    :total="summary.total"
-                    :hours="remaining.hours"
-                    :loading="loading"
-                />
+                <div class="relative tablet:hidden">
+                    <TimelineProgress
+                        :watched="summary.watched"
+                        :total="summary.total"
+                        :hours="remaining.hours"
+                        :loading="loading"
+                    />
+                    <!-- Hunt slot in the free end of the progress row (out of the flow). -->
+                    <EasterEggsCollectibleSlot area="timeline_list" spot="progress_header" class="absolute end-0 top-1/2 -translate-y-1/2" />
+                </div>
                 <UiProgressBar
                     class="hidden tablet:flex"
                     :value="loading ? 0 : summary.watched"
@@ -193,6 +196,9 @@
                     </section>
                 </div>
             </template>
+
+            <!-- Hunt slot after the list, so nothing moves (also there while the list loads, so the item never jumps). -->
+            <EasterEggsCollectibleSlot area="timeline_list" spot="list_end" class="ms-auto mb-7" />
         </div>
 
         <TimelineFilterSheet
@@ -207,6 +213,7 @@
 <script setup lang="ts">
 import { CloudOff, Search, SlidersHorizontal, WifiOff, X } from 'lucide-vue-next'
 import type { ExperienceMode, SortOrder, TimelineFilters } from '#shared/catalog'
+import { getSessionStorage, readTimelinePosition, writeTimelinePosition } from '~/utils/timelinePosition'
 
 const { t } = useI18n()
 useHead({ title: () => t('timeline.title') })
@@ -243,6 +250,60 @@ const {
 } = useTimeline()
 
 const sheetOpen = ref(false)
+
+// The list keeps its scroll position per browser tab (utils/timelinePosition.ts):
+// back from a title, via the tab bar and after a reload. The router leaves the
+// scroll alone here (scrollToTop: false); it is restored on mount, before the
+// screen transition captures the new page, so a poster morph lands on its row.
+definePageMeta({ scrollToTop: false })
+const sessionStore = getSessionStorage()
+const router = useRouter()
+// The list may still be growing (rows, images) when it mounts: keep applying
+// the position while the page grows, for at most a second, unless the user
+// scrolls first.
+let stopRestore: (() => void) | undefined
+function restoreListScroll() {
+    stopRestore?.()
+    if (view3d.timelineView !== 'list' || loading.value) return
+    const target = readTimelinePosition(sessionStore).listScroll
+    const apply = () => window.scrollTo({ top: target, behavior: 'instant' })
+    apply()
+    if (Math.abs(window.scrollY - target) <= 2) return
+    const observer = new ResizeObserver(() => {
+        apply()
+        if (Math.abs(window.scrollY - target) <= 2) stopRestore?.()
+    })
+    const timer = setTimeout(() => stopRestore?.(), 1000)
+    const userScroll = () => stopRestore?.()
+    stopRestore = () => {
+        observer.disconnect()
+        clearTimeout(timer)
+        window.removeEventListener('wheel', userScroll)
+        window.removeEventListener('touchstart', userScroll)
+        stopRestore = undefined
+    }
+    observer.observe(document.body)
+    window.addEventListener('wheel', userScroll, { passive: true, once: true })
+    window.addEventListener('touchstart', userScroll, { passive: true, once: true })
+}
+let scrollFrame = 0
+function rememberListScroll() {
+    // While leaving, the next page already renders and clamps the scroll: not ours.
+    if (view3d.timelineView !== 'list' || loading.value || router.currentRoute.value.path !== '/timeline') return
+    cancelAnimationFrame(scrollFrame)
+    scrollFrame = requestAnimationFrame(() => writeTimelinePosition(sessionStore, { listScroll: window.scrollY }))
+}
+onMounted(() => {
+    restoreListScroll()
+    window.addEventListener('scroll', rememberListScroll, { passive: true })
+})
+onBeforeUnmount(() => {
+    stopRestore?.()
+    cancelAnimationFrame(scrollFrame)
+    window.removeEventListener('scroll', rememberListScroll)
+})
+watch(loading, () => nextTick(restoreListScroll))
+watch(() => view3d.timelineView, () => nextTick(restoreListScroll))
 
 // 2D list motion: a single row that appears or disappears (a tick under a
 // "not watched" filter) animates; filter, mode and order changes never do.

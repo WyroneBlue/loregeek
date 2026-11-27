@@ -18,6 +18,10 @@
             "label": "Cerca",
             "placeholder": "Cerca un titolo"
         },
+        "combobox": {
+            "empty": "Nessun risultato",
+            "toggle": "Mostra opzioni"
+        },
         "spoiler": {
             "title": "Trama nascosta",
             "reveal": "Mostra comunque"

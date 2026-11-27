@@ -13,17 +13,15 @@
 
             <div class="flex items-center justify-between gap-3">
                 <label :for="selectId" class="text-sm text-fg-2">{{ $t('tickets.country') }}</label>
-                <div class="relative">
-                    <select
-                        :id="selectId"
-                        v-model="country"
-                        class="h-11 appearance-none rounded-control border border-border-strong bg-surface-2 ps-3 pe-9 text-sm font-semibold text-fg"
-                        data-testid="tickets-country"
-                    >
-                        <option v-for="code in countries" :key="code" :value="code">{{ countryName(code) }}</option>
-                    </select>
-                    <ChevronDown class="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-fg-2" aria-hidden="true" />
-                </div>
+                <UiCombobox
+                    :id="selectId"
+                    :model-value="country || null"
+                    :options="countryOptions"
+                    variant="compact"
+                    data-testid="tickets-country"
+                    test-id="tickets-country"
+                    @update:model-value="country = $event ?? ''"
+                />
             </div>
 
             <ul v-if="visible.length > 0" class="overflow-hidden rounded-card bg-surface" data-testid="tickets-list">
@@ -53,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown, SquareArrowOutUpRight } from 'lucide-vue-next'
+import { SquareArrowOutUpRight } from 'lucide-vue-next'
 import { parseIsoDate, shortTitle } from '#shared/catalog'
 
 const props = defineProps<{
@@ -75,6 +73,7 @@ const selectId = `tickets-country-${useId()}`
 const shortName = computed(() => shortTitle(props.title))
 const releaseDate = computed(() => formatDate(parseIsoDate(props.releaseDate), { day: 'numeric', month: 'long' }))
 const countries = computed(() => providerCountries(providers.value))
+const countryOptions = computed(() => countries.value.map(code => ({ value: code, label: countryName(code) })))
 
 /** Default country from the UI language (nl -> NL), else the first one listed. */
 function defaultCountry(): string {

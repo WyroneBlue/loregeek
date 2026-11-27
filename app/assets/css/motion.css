@@ -215,6 +215,30 @@
     from { opacity: 0; }
 }
 
+/* Combobox list (UiCombobox, Reka UI): the same popover motion, as a CSS
+   animation because Reka positions the wrapper with a transform and keeps the
+   list mounted until the exit animation ends (data-state open/closed). It
+   grows from the field via the transform origin Reka computes. */
+.lg-combobox-content {
+    transform-origin: var(--reka-combobox-content-transform-origin);
+}
+
+.lg-combobox-content[data-state="open"] {
+    animation: lg-popover-in var(--lg-dur-popover-in) var(--lg-ease-out);
+}
+
+.lg-combobox-content[data-state="closed"] {
+    animation: lg-popover-out var(--lg-dur-popover-out) var(--lg-ease-in);
+}
+
+@keyframes lg-popover-in {
+    from { opacity: 0; transform: scale(var(--lg-scale-popover)); }
+}
+
+@keyframes lg-popover-out {
+    to { opacity: 0; transform: scale(var(--lg-scale-popover)); }
+}
+
 /* ── Toast (Vue <Transition name="lg-toast">) ─────────────────────────────
  * 250 ms in: 8px up + fade (ease-out). 200 ms out: 8px down + fade (ease-in). */
 .lg-toast-enter-active {
@@ -305,6 +329,24 @@
 
 @keyframes lg-vt-shift-in {
     from { transform: translateX(calc(-30% * var(--lg-vt-dir, 1))); filter: brightness(0.6); }
+}
+
+/* Poster morph (shared element, useSharedPoster): the timeline row's poster
+   grows into the title page's poster (desktop) or its full-bleed hero
+   (phone, tablet), and back. It flies above the screen transition with the
+   push duration; both snapshots cover the morphing box, so a portrait poster
+   and a landscape hero crossfade without stretching. */
+::view-transition-group(title-poster) {
+    animation-duration: var(--lg-dur-push);
+    animation-timing-function: var(--lg-ease-out);
+}
+
+::view-transition-old(title-poster),
+::view-transition-new(title-poster) {
+    height: 100%;
+    object-fit: cover;
+    animation-duration: var(--lg-dur-push);
+    animation-timing-function: var(--lg-ease-out);
 }
 
 /* Right-to-left locales push from the left. */

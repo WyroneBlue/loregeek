@@ -14,7 +14,7 @@
                     :to="`/title/${title.slug}`"
                     class="flex min-h-11 min-w-0 flex-1 items-center gap-3.5 rounded-control-inner desktop:gap-5"
                 >
-                    <span :class="['shrink-0', here ? 'w-16' : 'w-12 desktop:w-14', status === 'skipped' && 'opacity-35']">
+                    <span :class="['shrink-0', here ? 'w-16' : 'w-12 desktop:w-14', status === 'skipped' && 'opacity-35']" :style="posterStyle(title.slug)">
                         <UiPoster :src="title.poster_url" alt="" size="fill" />
                     </span>
                     <span class="flex min-w-0 flex-1 flex-col gap-1">
@@ -59,6 +59,8 @@ withDefaults(defineProps<{
 }>(), { here: false, hereLabel: '', line: 'todo' })
 
 defineEmits<{ toggle: [] }>()
+
+const { posterStyle } = useSharedPoster()
 
 const TITLE_TONE: Record<TitleStatus, string> = {
     open: 'text-fg',

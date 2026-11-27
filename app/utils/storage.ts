@@ -44,6 +44,10 @@ export const STORAGE_KEYS = {
     legacyEasterEggs: 'lorely:easter-eggs',
     /** Consecutive scenes without The Watcher (pity counter, composables/useWatcherSpawn.ts). */
     watcherMisses: 'loregeek:watcher-misses',
+    /** Last good list of collectibles from the server (stores/collectibles.ts); a cache, safe to delete. */
+    collectibles: 'loregeek:collectibles',
+    /** Random seed of this device for the daily hunt of a guest (composables/useCollectibleHunt.ts). */
+    huntSeed: 'loregeek:hunt-seed',
     migrated: 'loregeek:migrated',
     /** Onboarding step and whether it was finished (utils/onboarding.ts). */
     onboarding: 'loregeek:onboarding',
@@ -63,10 +67,16 @@ export const STORAGE_KEYS = {
     journeyShown: 'loregeek:journey-complete-shown',
     /** Last good titles overlay from the database (stores/catalog.ts); a cache, safe to delete. */
     catalogOverlay: 'loregeek:catalog-overlay',
-    /** 3D view settings, versioned (`v`): layouts, camera, scene theme, particles, Watcher style (utils/view3d.ts). */
+    /** 3D view settings, versioned (`v`): layouts, scene theme, graphics preset, controls, transition (utils/view3d.ts). */
     settings3d: 'loregeek:3d-settings',
+    /** Slug of the last focused title in the 3D timeline ("Starten bij: Verder waar je was"). */
+    lastTitle3d: 'loregeek:3d-last-title',
+    /** When the "Loopt het stroef?" hint was shown (ISO time); snoozed for FPS_HINT_SNOOZE_DAYS. */
+    fpsHint3d: 'loregeek:3d-fps-hint',
     /** List or 3D on /timeline. */
     timelineView: 'loregeek:timeline-view',
+    /** Desktop 3D timeline: the floating "Overzicht" panel open (true) or collapsed (false). */
+    timelineOverview: 'loregeek:timeline-overview',
     /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
     installDismissed: 'loregeek:install-dismissed',
 } as const
@@ -91,9 +101,9 @@ export interface LegacySettingsMigration {
 /**
  * Moves the old `lorely:settings` blob into `loregeek:*` keys: language,
  * reduced motion (only an explicit "on") and easter eggs fill empty keys, the
- * 3D view options (scene theme, card size, phase labels, camera follow,
- * drift, globe drag, favourite hero, particles, Watcher style, movement,
- * prev/next) go to `loregeek:3d-settings`. The old key is removed.
+ * 3D view options (scene theme, movement, globe drag, favourite hero, and
+ * particles, Watcher style and drift as the nearest graphics preset) go to
+ * `loregeek:3d-settings`. The old key is removed.
  */
 export function migrateLegacySettings(storage: KeyValueStorage | null): LegacySettingsMigration {
     if (!storage) return {}

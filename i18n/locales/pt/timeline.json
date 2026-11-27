@@ -129,6 +129,12 @@
             "hint": "Arraste para girar · role para dar zoom · clique em um pôster · ← → para anterior e próximo",
             "hintTouch": "Arraste para girar · faça pinça para dar zoom · toque em um pôster",
             "empty": "Nenhum título para mostrar em 3D. Mude os filtros na lista."
+        },
+        "overview": {
+            "title": "Visão geral",
+            "show": "Mostrar visão geral",
+            "hide": "Ocultar visão geral",
+            "selected": "Selecionado"
         }
     }
 }

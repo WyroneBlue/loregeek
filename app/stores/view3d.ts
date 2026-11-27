@@ -20,6 +20,8 @@ import { getStorage, readJson, STORAGE_KEYS, writeJson, type KeyValueStorage } f
 export const useView3dStore = defineStore('view3d', () => {
     const settings = ref<View3dSettings>({ ...DEFAULT_VIEW3D_SETTINGS })
     const timelineView = ref<TimelineView>(DEFAULT_TIMELINE_VIEW)
+    /** Desktop 3D timeline: the "Overzicht" panel; open unless the user collapsed it. */
+    const overviewOpen = ref(true)
     const hydrated = ref(false)
     let storage: KeyValueStorage | null = null
 
@@ -27,6 +29,7 @@ export const useView3dStore = defineStore('view3d', () => {
         storage = target
         settings.value = parseView3dSettings(readJson<unknown>(storage, STORAGE_KEYS.settings3d, null))
         timelineView.value = parseTimelineView(readJson<unknown>(storage, STORAGE_KEYS.timelineView, null))
+        overviewOpen.value = readJson<unknown>(storage, STORAGE_KEYS.timelineOverview, true) !== false
         hydrated.value = true
     }
 
@@ -46,5 +49,11 @@ export const useView3dStore = defineStore('view3d', () => {
         writeJson(storage, STORAGE_KEYS.timelineView, timelineView.value)
     }
 
-    return { settings, timelineView, hydrated, hydrate, ensureHydrated, update, setTimelineView }
+    function setOverviewOpen(open: boolean): void {
+        ensureHydrated()
+        overviewOpen.value = open
+        writeJson(storage, STORAGE_KEYS.timelineOverview, open)
+    }
+
+    return { settings, timelineView, overviewOpen, hydrated, hydrate, ensureHydrated, update, setTimelineView, setOverviewOpen }
 })

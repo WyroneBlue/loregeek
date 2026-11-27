@@ -129,6 +129,12 @@
             "hint": "Trascina per ruotare · scorri per lo zoom · clicca un poster · ← → per precedente e successivo",
             "hintTouch": "Trascina per ruotare · pizzica per lo zoom · tocca un poster",
             "empty": "Nessun titolo da mostrare in 3D. Cambia i filtri nella lista."
+        },
+        "overview": {
+            "title": "Panoramica",
+            "show": "Mostra panoramica",
+            "hide": "Nascondi panoramica",
+            "selected": "Selezionato"
         }
     }
 }

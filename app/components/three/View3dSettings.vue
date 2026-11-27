@@ -93,17 +93,15 @@
             </ul>
             <div v-if="scene === 'timeline'" class="flex flex-col gap-2">
                 <label :for="`${uid}-hero`" class="text-meta font-semibold text-fg-2">{{ $t('three.settings.favoriteHero') }}</label>
-                <select
+                <UiCombobox
                     :id="`${uid}-hero`"
-                    :value="settings.favoriteHero ?? ''"
+                    :model-value="settings.favoriteHero"
+                    :options="heroOptions"
                     :aria-describedby="`${uid}-hero-meta`"
-                    class="h-11 w-full rounded-control border border-border bg-surface px-3 text-ui text-fg"
                     data-testid="view3d-favorite-hero"
-                    @change="store.update({ favoriteHero: ($event.target as HTMLSelectElement).value || null })"
-                >
-                    <option value="">{{ $t('three.settings.favoriteHeroNone') }}</option>
-                    <option v-for="hero in FAVORITE_HEROES" :key="hero.slug" :value="hero.slug">{{ hero.name }}</option>
-                </select>
+                    test-id="view3d-favorite-hero"
+                    @update:model-value="store.update({ favoriteHero: $event })"
+                />
                 <p :id="`${uid}-hero-meta`" class="text-meta text-fg-muted">{{ $t('three.settings.favoriteHeroMeta') }}</p>
             </div>
         </section>
@@ -222,6 +220,10 @@ const shapeOptions = computed(() => VIEW3D_SHAPES.map(value => ({ value, label: 
 const worldsLayoutOptions = computed(() => WORLDS_LAYOUTS.map(value => ({ value, label: t(`three.settings.layouts.${value}`) })))
 const themeOptions = computed(() => SCENE_THEMES.map(value => ({ value, label: t(`three.settings.themes.${value}`) })))
 const swatch = (theme: string) => sceneColors(theme as SceneTheme)
+const heroOptions = computed(() => [
+    { value: '', label: t('three.settings.favoriteHeroNone') },
+    ...FAVORITE_HEROES.map(hero => ({ value: hero.slug, label: hero.name })),
+])
 
 const cardSizeOptions = computed(() => [
     { value: 'small', label: t('three.settings.cardSizes.small') },

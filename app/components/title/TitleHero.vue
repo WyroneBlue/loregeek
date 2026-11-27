@@ -7,7 +7,8 @@
         class="relative -mx-5 flex min-h-[28.75rem] flex-col justify-end px-5 pt-16 pb-2 tablet:-mx-gutter-d tablet:px-gutter-d desktop:mx-0 desktop:min-h-0 desktop:px-0 desktop:pt-2 desktop:pb-0"
         data-testid="title-hero"
     >
-        <div class="absolute inset-0 overflow-hidden bg-bg-raised desktop:hidden" aria-hidden="true">
+        <!-- Morph target of the timeline poster on phone and tablet (posterStyle). -->
+        <div class="absolute inset-0 overflow-hidden bg-bg-raised desktop:hidden" :style="posterStyle" aria-hidden="true">
             <img v-if="backdrop" :src="backdrop" alt="" class="size-full object-cover" decoding="async" @error="hideBrokenImage">
             <div class="scrim-hero absolute inset-0" />
         </div>
@@ -52,6 +53,8 @@ defineProps<{
     backdrop?: string | null
     /** "Fase 1 · film 4 van 6" (mobile only). */
     label?: string | null
+    /** view-transition-name style while the poster morphs (useSharedPoster). */
+    posterStyle?: { viewTransitionName: string }
 }>()
 
 defineEmits<{ back: [] }>()

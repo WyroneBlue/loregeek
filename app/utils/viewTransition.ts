@@ -63,5 +63,36 @@ export function viewTransitionKind({ from, to, back, forward, wide }: ViewTransi
     return 'push'
 }
 
+/**
+ * Lets a page end the running screen transition as soon as its new state is
+ * on screen, instead of waiting for Nuxt's page:finish (the 3D timeline
+ * resolves that late while its scene loads). Set by the plugin.
+ */
+export const viewTransitionControl: { ready: () => void } = { ready: () => {} }
+
 /** Vue Router's history position of the current entry, kept by the plugin. */
 export const viewTransitionHistory = { position: 0 }
+
+/** View-transition name of the poster that morphs between a list and the title page. */
+export const SHARED_POSTER_NAME = 'title-poster'
+
+/** The slug in a /title/<slug> path, or null. */
+export function titleSlugOf(path: string): string | null {
+    const match = /^\/title\/([^/]+)$/.exec(normalize(path))
+    return match ? decodeURIComponent(match[1]!) : null
+}
+
+/**
+ * The title whose poster morphs in this navigation (shared-element
+ * transition): opening a title from the timeline list or from another title
+ * page morphs into its poster; going back to the timeline morphs back into
+ * that title's row. Other routes keep the plain screen transition.
+ */
+export function sharedPosterSlug(from: string, to: string): string | null {
+    const toSlug = titleSlugOf(to)
+    const fromSlug = titleSlugOf(from)
+    const isTimeline = (path: string) => normalize(path) === '/timeline'
+    if (toSlug && (isTimeline(from) || fromSlug)) return toSlug
+    if (fromSlug && isTimeline(to)) return fromSlug
+    return null
+}

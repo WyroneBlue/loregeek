@@ -129,6 +129,12 @@
             "hint": "Arrastra para girar · desplaza para hacer zoom · haz clic en un póster · ← → para anterior y siguiente",
             "hintTouch": "Arrastra para girar · pellizca para hacer zoom · toca un póster",
             "empty": "No hay títulos que mostrar en 3D. Cambia los filtros en la lista."
+        },
+        "overview": {
+            "title": "Resumen",
+            "show": "Mostrar resumen",
+            "hide": "Ocultar resumen",
+            "selected": "Seleccionado"
         }
     }
 }

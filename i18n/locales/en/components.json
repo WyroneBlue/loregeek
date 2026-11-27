@@ -18,6 +18,10 @@
             "label": "Search",
             "placeholder": "Search for a title"
         },
+        "combobox": {
+            "empty": "No matches",
+            "toggle": "Show options"
+        },
         "spoiler": {
             "title": "Summary hidden",
             "reveal": "Show anyway"

@@ -4,10 +4,11 @@ import { expect, test } from './fixtures'
 /**
  * 3D timeline v2 (design/canon-keeper.pen: XCpku mobile, QSnfV desktop, note
  * dcgrh callouts 1-6) on Tres 5: the top band and the bottom panel or dock
- * around the scene, the fixed Infinity Stone button in the band, and the
- * focused poster at the centre of the free zone (also while zooming and with
- * layout drift on). Positions come from layout boxes and the dev/E2E test
- * hooks (data-scene-insets, data-focus-x/-y on the canvas), never
+ * around the scene, the collectibles of the hunt hidden in the scenes (a 3D
+ * gem with an invisible button over it), and the focused poster at the centre of the
+ * free zone (also while zooming and with layout drift on). Positions come from
+ * layout boxes and the dev/E2E test hooks (data-scene-insets, data-focus-x/-y
+ * on the canvas), never
  * from pixels. These tests need WebGL; they skip when the browser has none.
  *
  * E2E_SCREENSHOT_DIR=<dir> also writes tres5-<name>-<width>.png there.
@@ -96,6 +97,43 @@ async function centreWatcher(page: Page) {
         if (at > 0.3 && at < 0.7) return
         await turnScene(page, at >= 0.7 ? 20 : -20)
     }
+}
+
+/**
+ * Places for the hidden items (`?stones=turn,depth,height`, honoured in E2E
+ * builds): beyond the layout opposite the start camera on the timeline and
+ * in Werelden, and on the camera's side of the globe on Aarde. Which item it
+ * is comes from `?hunt=code:area` (an E2E build hides nothing on its own).
+ */
+const STONES_BEHIND_SCENE = '0.5,0.3,0.6'
+const STONES_BEFORE_GLOBE = '0,0.5,0.5'
+
+/**
+ * Resets the camera (when the page has a reset button), then turns the scene
+ * a step at a time until the button over the hidden spot is in view.
+ */
+async function findSpot(page: Page, testid: string): Promise<Locator> {
+    const button = page.getByTestId(testid)
+    await page.waitForTimeout(1200)
+    const reset = page.getByRole('button', { name: /^(Reset|Camera resetten)$/ }).filter({ visible: true })
+    if (await reset.count()) {
+        await reset.first().click()
+        await page.waitForTimeout(1800)
+    }
+    for (let turn = 0; turn < 12 && !(await button.isVisible()); turn++) await turnScene(page, 60)
+    await expect(button, `${testid} in view`).toBeVisible()
+    return button
+}
+
+/** The button's centre lies in the free scene zone (it is clipped to it, never over the band or a panel). */
+async function expectInZone(page: Page, button: Locator) {
+    const box = await visibleBox(button)
+    const zone = await freeZone(page)
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    expect(x >= zone.x && x <= zone.x + zone.width && y >= zone.y && y <= zone.y + zone.height, `button ${JSON.stringify(box)} vs zone ${JSON.stringify(zone)}`).toBe(true)
+    expect(box.width).toBeGreaterThanOrEqual(44)
+    expect(box.height).toBeGreaterThanOrEqual(44)
 }
 
 async function shot(page: Page, name: string, width: number) {
@@ -192,46 +230,62 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             await seed(page)
             await skipWithoutWebgl(page)
             const warnings = collectWarnings(page)
-            await page.goto('/timeline')
+            await page.goto(`/timeline?hunt=mind_stone:scene_universe&stones=${STONES_BEHIND_SCENE}`)
             const scene = page.getByTestId('timeline-3d')
             await expect(scene).toHaveAttribute('data-scene-cards', /\d+/)
             const zone = await freeZone(page)
 
-            // 1 · Top band: a scrim from the scrim tokens, strong at the top, no blur.
-            const band = page.getByTestId('scene-band').filter({ visible: true }).first()
-            const bandStyle = await background(band)
-            expect(bandStyle.gradient).toBe(true)
-            expect(bandStyle.gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
-            expect(bandStyle.filter).not.toContain('blur')
-            const header = viewport.mobile ? page.getByTestId('phase-chips') : page.getByTestId('scene-side-panel').getByRole('heading', { level: 1 })
-            expect((await visibleBox(header)).y + (await visibleBox(header)).height).toBeLessThanOrEqual(viewport.mobile ? zone.y : viewport.height)
+            if (viewport.mobile) {
+                // 1 · Top band: a scrim from the scrim tokens, strong at the top, no blur.
+                const band = page.getByTestId('scene-band').filter({ visible: true }).first()
+                const bandStyle = await background(band)
+                expect(bandStyle.gradient).toBe(true)
+                expect(bandStyle.gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
+                expect(bandStyle.filter).not.toContain('blur')
+                expect((await visibleBox(page.getByTestId('phase-chips'))).y + (await visibleBox(page.getByTestId('phase-chips'))).height).toBeLessThanOrEqual(zone.y)
+            }
+            else {
+                // 1 · Desktop variant A: no band; solid floating toolbars and the
+                // Overzicht panel. The free zone starts below the top toolbars.
+                for (const id of ['scene-toolbar-start', 'scene-toolbar-end', 'scene-side-panel', 'scene-camera']) {
+                    const style = await background(page.getByTestId(id))
+                    expect(style.colorAlpha).toBe(1)
+                    expect(style.filter).not.toContain('blur')
+                }
+                const toolbar = await visibleBox(page.getByTestId('scene-toolbar-start'))
+                expect(toolbar.y + toolbar.height).toBeLessThanOrEqual(zone.y)
+                const side = await visibleBox(page.getByTestId('scene-side-panel'))
+                expect(side.x + side.width).toBeLessThanOrEqual(zone.x + 1)
+            }
 
-            // 2 · Bottom panel (mobile) or full-width dock (desktop): solid.
+            // 2 · Bottom panel (mobile) or the floating island (desktop): solid, under the free zone.
             const panel = page.getByTestId(viewport.mobile ? 'scene-panel' : 'scene-dock')
             const panelBox = await visibleBox(panel)
             expect((await background(panel)).colorAlpha).toBe(1)
             expect(panelBox.y).toBeGreaterThanOrEqual(zone.y + zone.height - 1)
-            if (!viewport.mobile) {
-                expect(panelBox.width).toBeGreaterThanOrEqual(viewport.width - 1)
-                expect((await background(page.getByTestId('scene-side-panel'))).colorAlpha).toBe(1)
-            }
-            // The controls, the selected title, prev/next and the hint all sit in it.
+            // The selected title (and on mobile the hint and the camera) sit in it;
+            // on desktop the camera is the rail at the bottom end.
             const selected = page.getByTestId(viewport.mobile ? 'selected-title' : 'selected-title-desktop')
-            const hint = page.getByTestId(viewport.mobile ? 'scene-hint' : 'scene-hint-desktop')
-            for (const inside of [selected, hint, panel.getByRole('button', { name: 'Naar Hier ben je' })]) {
-                const box = await visibleBox(inside)
+            const inside = viewport.mobile
+                ? [selected, page.getByTestId('scene-hint'), panel.getByRole('button', { name: 'Naar Hier ben je' })]
+                : [selected, page.getByTestId('scene-scrubber')]
+            for (const element of inside) {
+                const box = await visibleBox(element)
                 expect(box.y).toBeGreaterThanOrEqual(panelBox.y)
                 expect(box.y + box.height).toBeLessThanOrEqual(panelBox.y + panelBox.height + 1)
             }
+            if (!viewport.mobile) await expect(page.getByTestId('scene-camera').getByRole('button', { name: 'Naar Hier ben je' })).toBeVisible()
 
-            // 4 · The Mind Stone: a labelled button in the band, 44px, outside the free zone, keyboard reachable.
-            const stone = page.getByTestId('stone-mind_stone').filter({ visible: true })
-            const stoneBox = await visibleBox(stone)
-            expect(stoneBox.height).toBeGreaterThanOrEqual(44)
-            expect(stoneBox.width).toBeGreaterThanOrEqual(44)
-            await expect(stone).toContainText('Infinity Stone')
-            expect(intersects(stoneBox, zone), `stone ${JSON.stringify(stoneBox)} vs zone ${JSON.stringify(zone)}`).toBe(false)
-            expect(stoneBox.x + stoneBox.width).toBeGreaterThan(viewport.width * 0.6)
+            // 4 · The item the hunt put here (the Mind Stone, asked for with ?hunt=)
+            // hides in the scene: a 3D gem with an invisible, labelled button over
+            // it while it is in the free zone, reachable with the keyboard. The
+            // label never says what it is.
+            await expect(scene).toHaveAttribute('data-stones', 'mind_stone')
+            await expect(scene).toHaveAttribute('data-hunt', 'mind_stone@scene_universe:scene')
+            await expect(page.getByTestId('scene-band').getByTestId('collectible-mind_stone')).toHaveCount(0)
+            const stone = await findSpot(page, 'collectible-mind_stone')
+            await expectInZone(page, stone)
+            await expect(stone).toHaveAccessibleName('Iets verstopts')
             let reached = false
             await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
             for (let i = 0; i < 40 && !reached; i++) {
@@ -242,7 +296,8 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             await shot(page, 'timeline-default', viewport.width)
             await page.keyboard.press('Enter')
             await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found?.mind_stone?.count ?? 0).toBe(1)
-            await expect(page.getByTestId('stone-mind_stone')).toHaveCount(0)
+            await expect(page.getByTestId('collectible-mind_stone')).toHaveCount(0)
+            await expect(scene).not.toHaveAttribute('data-stones', /mind_stone/)
             expect(warnings).toEqual([])
         })
 
@@ -306,22 +361,23 @@ test.describe('3D timeline v2 (WebGL only)', () => {
     })
 
     for (const viewport of VIEWPORTS) {
-        test(`Werelden and Aarde: band, solid panels and stones outside the free zone at ${viewport.width}`, async ({ page }) => {
+        test(`Werelden and Aarde: band, solid panels and hidden items in the free zone at ${viewport.width}`, async ({ page }) => {
             await page.setViewportSize(viewport)
             await seed(page)
             await skipWithoutWebgl(page)
             const warnings = collectWarnings(page)
 
-            await page.goto('/explore/worlds')
-            await expect(page.getByTestId('explore-worlds')).toHaveAttribute('data-scene-layout', /.+/)
+            await page.goto(`/explore/worlds?hunt=reality_stone:scene_worlds&stones=${STONES_BEHIND_SCENE}`)
+            const worlds = page.getByTestId('explore-worlds')
+            await expect(worlds).toHaveAttribute('data-scene-layout', /.+/)
             let zone = await freeZone(page)
             expect((await background(page.getByTestId('scene-band').filter({ visible: true }).first())).gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
-            const reality = page.getByTestId('stone-reality_stone').filter({ visible: true })
-            const realityBox = await visibleBox(reality)
-            expect(realityBox.height).toBeGreaterThanOrEqual(44)
-            expect(intersects(realityBox, zone)).toBe(false)
+            // The item asked for with ?hunt= hides in the scene, its button only over the free zone.
+            await expect(worlds).toHaveAttribute('data-stones', 'reality_stone')
+            await expect(worlds).toHaveAttribute('data-hunt', 'reality_stone@scene_worlds:scene')
+            await expectInZone(page, await findSpot(page, 'collectible-reality_stone'))
             // A world opens its panel; it is solid and the free zone shrinks around it.
-            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
+            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Titan', exact: true }).focus()
             await page.keyboard.press('Enter')
             const worldPanel = page.getByTestId('location-panel')
             await expect(worldPanel).toBeVisible()
@@ -330,13 +386,21 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             zone = await freeZone(page)
             expect(intersects(await visibleBox(worldPanel), { ...zone, x: zone.x + 1, y: zone.y + 1, width: zone.width - 2, height: zone.height - 2 })).toBe(false)
             if (!viewport.mobile) expect((await background(page.getByTestId('scene-side-panel'))).colorAlpha).toBe(1)
+            // One item per scene: choosing a planet hides nothing more.
+            await expect(worlds).toHaveAttribute('data-stones', 'reality_stone')
             await shot(page, 'worlds', viewport.width)
 
-            await page.goto('/explore/earth')
-            await expect(page.getByTestId('explore-earth')).toBeVisible()
-            zone = await freeZone(page)
-            const time = page.getByTestId('stone-time_stone').filter({ visible: true })
-            expect(intersects(await visibleBox(time), zone)).toBe(false)
+            await page.goto(`/explore/earth?hunt=time_stone:scene_earth&stones=${STONES_BEFORE_GLOBE}`)
+            const earth = page.getByTestId('explore-earth')
+            await expect(earth).toBeVisible()
+            await expect(earth).toHaveAttribute('data-stones', 'time_stone')
+            const time = await findSpot(page, 'collectible-time_stone')
+            await expectInZone(page, time)
+            // The globe turns, so the button moves with it: find it with the keyboard.
+            await time.focus()
+            await page.keyboard.press('Enter')
+            await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found?.time_stone?.count ?? 0).toBe(1)
+            await expect(earth).not.toHaveAttribute('data-stones', /time_stone/)
             await page.getByRole('navigation', { name: 'Aarde' }).getByRole('button', { name: 'New York City', exact: true }).focus()
             await page.keyboard.press('Enter')
             const placePanel = page.getByTestId('location-panel')

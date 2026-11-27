@@ -333,3 +333,51 @@ test.describe('screen transitions 390', () => {
         expect(await page.evaluate(() => document.documentElement.dataset.vt)).toBe('pop')
     })
 })
+
+test.describe('poster morph between timeline and title page', () => {
+    /** Watches every frame for `ms` whether the poster morph animates; resolves with the number of frames it did. */
+    async function watchMorph(page: Page, ms: number): Promise<() => Promise<number>> {
+        await page.evaluate((ms) => {
+            const w = window as unknown as { __morph: Promise<number> }
+            w.__morph = new Promise<number>((resolve) => {
+                const start = performance.now()
+                let frames = 0
+                const tick = () => {
+                    if (document.getAnimations().some(a => (a.effect as KeyframeEffect | null)?.pseudoElement === '::view-transition-group(title-poster)')) frames += 1
+                    if (performance.now() - start < ms) requestAnimationFrame(tick)
+                    else resolve(frames)
+                }
+                requestAnimationFrame(tick)
+            })
+        }, ms)
+        return () => page.evaluate(() => (window as unknown as { __morph: Promise<number> }).__morph)
+    }
+
+    for (const width of [390, 1280]) {
+        test(`row poster morphs into the title page and back at ${width}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 })
+            await freshDevice(page, { 'loregeek:timeline-view': '"list"' })
+            await page.goto('/timeline')
+            await expect(page.getByTestId('timeline-list')).toBeVisible()
+            const hasApi = await page.evaluate(() => typeof document.startViewTransition === 'function')
+            test.skip(!hasApi, 'View Transitions API not available')
+            await page.waitForTimeout(400)
+
+            const forward = await watchMorph(page, 800)
+            await page.locator('[data-testid="title-row"][data-slug="iron-man"] a').first().click()
+            expect(await forward(), 'morph frames timeline -> title').toBeGreaterThan(0)
+            await expect(page).toHaveURL(/\/title\/iron-man$/)
+
+            await page.waitForTimeout(400)
+            const back = await watchMorph(page, 800)
+            await page.goBack()
+            expect(await back(), 'morph frames title -> timeline').toBeGreaterThan(0)
+            await expect(page).toHaveURL(/\/timeline$/)
+
+            // The name is only set while morphing: never two posters with the same name.
+            await page.waitForTimeout(500)
+            const named = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]')].length)
+            expect(named).toBe(0)
+        })
+    }
+})

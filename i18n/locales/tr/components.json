@@ -18,6 +18,10 @@
             "label": "Ara",
             "placeholder": "Bir yapım ara"
         },
+        "combobox": {
+            "empty": "Sonuç yok",
+            "toggle": "Seçenekleri göster"
+        },
         "spoiler": {
             "title": "Özet gizli",
             "reveal": "Yine de göster"

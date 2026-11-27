@@ -129,6 +129,12 @@
             "hint": "Drag to rotate · scroll to zoom · click a poster · ← → for previous and next",
             "hintTouch": "Drag to rotate · pinch to zoom · tap a poster",
             "empty": "No titles to show in 3D. Change the filters in the list."
+        },
+        "overview": {
+            "title": "Overview",
+            "show": "Show overview",
+            "hide": "Hide overview",
+            "selected": "Selected"
         }
     }
 }

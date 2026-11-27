@@ -18,6 +18,10 @@
             "label": "Zoeken",
             "placeholder": "Zoek een titel"
         },
+        "combobox": {
+            "empty": "Geen resultaten",
+            "toggle": "Opties tonen"
+        },
         "spoiler": {
             "title": "Samenvatting verborgen",
             "reveal": "Toch tonen"

@@ -3,20 +3,19 @@
          inline error (hard validation), warning (editorial) or hint. -->
     <div class="flex min-w-0 flex-col gap-1.5" :data-field="name">
         <label :for="fieldId" class="text-sm font-medium text-fg-2">{{ label }}</label>
-        <div v-if="options" class="relative">
-            <select
-                :id="fieldId"
-                v-model="model"
-                :name="name"
-                :disabled="disabled"
-                :aria-invalid="error ? 'true' : undefined"
-                :aria-describedby="messageId"
-                :class="[controlClass, 'appearance-none pe-10']"
-            >
-                <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </select>
-            <ChevronDown class="pointer-events-none absolute inset-y-0 end-3.5 my-auto size-4.5 text-fg-2" aria-hidden="true" />
-        </div>
+        <UiCombobox
+            v-if="options"
+            :id="fieldId"
+            :model-value="model || null"
+            :options="options"
+            variant="form"
+            :disabled="disabled"
+            :invalid="!!error"
+            :warning="!error && !!warning"
+            :aria-describedby="messageId"
+            :test-id="`admin-${name}`"
+            @update:model-value="model = $event ?? ''"
+        />
         <textarea
             v-else-if="multiline"
             :id="fieldId"
@@ -47,7 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next'
 import type { FieldMessage } from '~/utils/adminForm'
 
 const props = withDefaults(defineProps<{
