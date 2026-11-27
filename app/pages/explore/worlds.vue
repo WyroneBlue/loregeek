@@ -9,6 +9,7 @@
             :data-scene-bg="sceneState?.background"
             :data-watcher="watcherVisible ? view3d.settings.watcherStyle : undefined"
             :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
+            :data-watcher-revealed="watcherVisible && watcherRevealed ? 'true' : undefined"
         >
             <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
             <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" :data-scene-insets="insetsAttr">
@@ -21,6 +22,7 @@
                     :filter-type="filterType"
                     :command="null"
                     :watcher-position="watcherVisible ? watcherPosition : null"
+                    :watcher-revealed="watcherRevealed"
                     :insets="insets"
                     @hover="hoveredCode = $event"
                     @select="select($event)"
@@ -28,11 +30,12 @@
                     @watcher-found="onWatcherFound"
                     @watcher-screen="watcherScreen = $event"
                     @watcher-variant="watcherVariant = $event"
+                    @watcher-hover="watcherHover = $event"
                 />
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
-            <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" />
+            <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" @reveal="watcherPeek = $event" />
 
             <!-- Mobile and tablet: header, type chips and tools on the top band (3D timeline v2 treatment). -->
             <div class="pointer-events-none absolute inset-0 flex flex-col desktop:hidden">
@@ -235,6 +238,10 @@ const { watcherPosition } = useWatcherSpawn('planet')
 const watcherVisible = computed(() => appSettings.hiddenExtras && watcherPosition.value !== null)
 const watcherScreen = ref<WatcherScreen | null>(null)
 const watcherVariant = ref<WatcherVariant | null>(null)
+// He hides in the dark; the pointer on him (canvas) or on his button, or keyboard focus, brings him out.
+const watcherHover = ref(false)
+const watcherPeek = ref(false)
+const watcherRevealed = computed(() => watcherHover.value || watcherPeek.value)
 const { discover } = useEasterEggs()
 // His button only shows while he stands in the free zone, never over the band or panels.
 const watcherInZone = computed(() => (watcherScreen.value && inFreeZone(watcherScreen.value.x, watcherScreen.value.y) ? watcherScreen.value : null))

@@ -572,3 +572,6 @@
 ### Review decision after hardening 2
 - **SpoilerGuard sync record on sign-out:** `loregeek:spoilerguard-synced` is kept until its title list is empty. Sign-out wipes the account's watched state but keeps the list of synced titles, so the next sync resends everything and removes what is no longer wanted. Hard-deleting it would orphan blocks in SpoilerGuard, because the sync only sends changes. The kept data is the list of synced titles, not the watch history.
 - **Unknown API paths** return a 404 JSON error (`server/api/[...].ts`) instead of the SPA page.
+
+### User decision 2026-11-27: Watcher glow exception
+- The Watcher hides as a dark silhouette with two small additive eye lights and soft nebula-tinted haze; pointer hover or keyboard focus on him (or his button) brings his own lights up and thins the haze. The eye lights and haze are additive "glow", which the no-glow rule otherwise forbids. The user explicitly accepted this as an exception for the Watcher only (it recreates the hide-and-seek feel of the old app). Everything else keeps the no-glow rule.

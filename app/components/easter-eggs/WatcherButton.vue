@@ -1,7 +1,8 @@
 <template>
     <!-- Keyboard and screen-reader access to The Watcher while he is in view:
          an invisible button over his place in the scene (the canvas itself is
-         aria-hidden and pointer-only). It shows a focus ring when tabbed to. -->
+         aria-hidden and pointer-only). It shows a focus ring when tabbed to.
+         Hover and focus are reported (`reveal`): they bring him out of the dark. -->
     <button
         v-if="screen"
         type="button"
@@ -10,12 +11,25 @@
         :aria-label="$t('extras.watcher.button')"
         data-testid="watcher-button"
         @click="$emit('found')"
+        @pointerenter="$emit('reveal', true)"
+        @pointerleave="$emit('reveal', false)"
+        @focus="$emit('reveal', true)"
+        @focusout="$emit('reveal', false)"
     />
 </template>
 
 <script setup lang="ts">
 import type { WatcherScreen } from '~/types/universe'
 
-defineProps<{ screen: WatcherScreen | null }>()
-defineEmits<{ found: [] }>()
+const props = defineProps<{ screen: WatcherScreen | null }>()
+const emit = defineEmits<{
+    found: []
+    /** The pointer or keyboard focus is on the button (or no longer). */
+    reveal: [on: boolean]
+}>()
+
+// The button leaves without a pointerleave or focusout when he goes out of view.
+watch(() => props.screen === null, (gone) => {
+    if (gone) emit('reveal', false)
+})
 </script>

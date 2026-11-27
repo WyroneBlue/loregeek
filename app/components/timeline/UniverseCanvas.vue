@@ -38,9 +38,12 @@
             :position="watcherPosition"
             :watcher-style="settings.watcherStyle"
             :motion="motion"
+            :revealed="watcherRevealed"
+            :colors="colors"
             @found="$emit('watcherFound')"
             @screen="$emit('watcherScreen', $event)"
             @variant="$emit('watcherVariant', $event)"
+            @hover="$emit('watcherHover', $event)"
         />
     </TresCanvas>
 </template>
@@ -58,6 +61,8 @@ defineProps<{
     hoveredSlug: string | null
     command: CameraCommand | null
     watcherPosition: [number, number, number] | null
+    /** Pointer or keyboard focus is on The Watcher (canvas or his button). */
+    watcherRevealed: boolean
     phaseMarkers: PhaseMarker[]
     insets: SceneInsets
 }>()
@@ -71,6 +76,7 @@ defineEmits<{
     watcherFound: []
     watcherScreen: [screen: WatcherScreen | null]
     watcherVariant: [variant: WatcherVariant]
+    watcherHover: [over: boolean]
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()

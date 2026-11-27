@@ -54,6 +54,46 @@ export function watcherIdle(elapsed: number, animate: boolean): { breath: number
     }
 }
 
+/**
+ * How much of the 3D Watcher shows. He hides: a dark silhouette in the haze
+ * with a faint rim and two small eye lights. With the pointer (or keyboard
+ * focus) on him he comes out of the dark.
+ */
+export interface WatcherLook {
+    /** Intensity of his own fill, key and rim light (TheWatcher3D). */
+    fill: number
+    key: number
+    rim: number
+    /** Opacity of the eye lights. */
+    eyes: number
+    /** Opacity factor of the haze around him. */
+    haze: number
+}
+
+export const WATCHER_HIDDEN: Readonly<WatcherLook> = { fill: 0.05, key: 0, rim: 0.5, eyes: 0.5, haze: 1 }
+export const WATCHER_REVEALED: Readonly<WatcherLook> = { fill: 0.75, key: 1.5, rim: 1.1, eyes: 1, haze: 0.35 }
+
+/** The look for a reveal amount in [0, 1] (0 = hidden, 1 = fully out of the dark). */
+export function watcherLook(reveal: number): WatcherLook {
+    const t = Math.min(1, Math.max(0, reveal))
+    const mix = (from: number, to: number) => from + (to - from) * t
+    return {
+        fill: mix(WATCHER_HIDDEN.fill, WATCHER_REVEALED.fill),
+        key: mix(WATCHER_HIDDEN.key, WATCHER_REVEALED.key),
+        rim: mix(WATCHER_HIDDEN.rim, WATCHER_REVEALED.rim),
+        eyes: mix(WATCHER_HIDDEN.eyes, WATCHER_REVEALED.eyes),
+        haze: mix(WATCHER_HIDDEN.haze, WATCHER_REVEALED.haze),
+    }
+}
+
+/** The reveal amount `delta` seconds later: he comes out quickly and sinks back slowly. */
+export function stepReveal(current: number, revealed: boolean, delta: number): number {
+    const target = revealed ? 1 : 0
+    const rate = revealed ? 7 : 1.6
+    const next = current + (target - current) * (1 - Math.exp(-Math.max(0, delta) * rate))
+    return Math.abs(target - next) < 0.001 ? target : next
+}
+
 // Typed by what callers use: @pmndrs/pointer-events (Tres 5) augments the
 // Object3D interface of 'three', which Group's own base type does not pick up.
 type ModelRoot = Pick<Object3D, 'name' | 'traverse'>

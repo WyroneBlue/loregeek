@@ -8,7 +8,10 @@ import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Box3, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { normaliseModel, watcherIdle, WATCHER_MODEL_HEIGHT, WATCHER_MODEL_URL, type BoxLike } from '~/utils/watcherModel'
+import {
+    normaliseModel, stepReveal, watcherIdle, watcherLook,
+    WATCHER_HIDDEN, WATCHER_MODEL_HEIGHT, WATCHER_MODEL_URL, WATCHER_REVEALED, type BoxLike,
+} from '~/utils/watcherModel'
 
 /** Box after applying the transform (scale, then offset). */
 function apply(box: BoxLike, height = WATCHER_MODEL_HEIGHT) {
@@ -63,6 +66,54 @@ describe('watcherIdle', () => {
 
     it('stands still under reduced motion', () => {
         expect(watcherIdle(3.3, false)).toEqual({ breath: 1, bob: 0 })
+    })
+})
+
+describe('watcherLook', () => {
+    it('hides him at 0 and brings him out at 1, clamped outside that range', () => {
+        expect(watcherLook(0)).toEqual(WATCHER_HIDDEN)
+        expect(watcherLook(1)).toEqual(WATCHER_REVEALED)
+        expect(watcherLook(-2)).toEqual(WATCHER_HIDDEN)
+        expect(watcherLook(5)).toEqual(WATCHER_REVEALED)
+    })
+
+    it('hidden means dark: hardly any front light, and more haze than revealed', () => {
+        expect(WATCHER_HIDDEN.key).toBe(0)
+        expect(WATCHER_HIDDEN.fill).toBeLessThan(0.1)
+        expect(WATCHER_HIDDEN.haze).toBeGreaterThan(WATCHER_REVEALED.haze)
+        expect(WATCHER_HIDDEN.eyes).toBeLessThan(WATCHER_REVEALED.eyes)
+    })
+
+    it('moves every value steadily in between', () => {
+        const half = watcherLook(0.5)
+        expect(half.key).toBeCloseTo(WATCHER_REVEALED.key / 2, 6)
+        expect(half.fill).toBeGreaterThan(WATCHER_HIDDEN.fill)
+        expect(half.fill).toBeLessThan(WATCHER_REVEALED.fill)
+        expect(half.haze).toBeLessThan(WATCHER_HIDDEN.haze)
+    })
+})
+
+describe('stepReveal', () => {
+    it('comes out quickly and sinks back slowly', () => {
+        const out = stepReveal(0, true, 0.1)
+        const back = 1 - stepReveal(1, false, 0.1)
+        expect(out).toBeGreaterThan(back)
+        expect(out).toBeGreaterThan(0.4)
+        expect(back).toBeLessThan(0.2)
+    })
+
+    it('arrives exactly and stays within 0 and 1', () => {
+        let reveal = 0
+        for (let i = 0; i < 120; i++) reveal = stepReveal(reveal, true, 1 / 60)
+        expect(reveal).toBe(1)
+        for (let i = 0; i < 600; i++) reveal = stepReveal(reveal, false, 1 / 60)
+        expect(reveal).toBe(0)
+        expect(stepReveal(0.3, true, 10)).toBe(1)
+    })
+
+    it('does not move without time', () => {
+        expect(stepReveal(0.4, true, 0)).toBe(0.4)
+        expect(stepReveal(0.4, false, -1)).toBe(0.4)
     })
 })
 

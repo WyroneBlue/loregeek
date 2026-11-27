@@ -1,5 +1,13 @@
 <template>
-    <TheWatcher3D v-if="watcherStyle === '3d'" :position="position" :scale="scale" :motion="motion" @variant="$emit('variant', $event)" />
+    <TheWatcher3D
+        v-if="watcherStyle === '3d'"
+        :position="position"
+        :scale="scale"
+        :motion="motion"
+        :revealed="revealed"
+        :colors="colors"
+        @variant="$emit('variant', $event)"
+    />
     <TheWatcherSprite v-else :position="position" :scale="scale" :motion="motion" />
 </template>
 
@@ -10,12 +18,15 @@
  * forgiving click/tap area and, every frame, where he is on screen. The page
  * puts a labelled HTML button there (EasterEggs/WatcherButton), so he can be
  * reached with the keyboard and a screen reader while he is in view.
+ * He also reports whether the pointer is over him on the canvas (`hover`);
+ * the page adds its button's hover and focus and hands back `revealed`, which
+ * brings the 3D model out of the dark.
  */
 import { Raycaster, Vector2, Vector3 } from 'three'
 import { useLoop, useTres } from '@tresjs/core'
 import TheWatcherSprite from './TheWatcherSprite.vue'
 import TheWatcher3D from './TheWatcher3D.vue'
-import type { SceneMotion, WatcherStyle } from '~/utils/view3d'
+import type { SceneColors, SceneMotion, WatcherStyle } from '~/utils/view3d'
 import type { WatcherScreen, WatcherVariant } from '~/types/universe'
 
 const props = withDefaults(defineProps<{
@@ -23,13 +34,19 @@ const props = withDefaults(defineProps<{
     watcherStyle?: WatcherStyle
     motion: SceneMotion
     scale?: number
-}>(), { watcherStyle: 'sprite', scale: 5.0 })
+    /** Pointer or keyboard focus is on him (canvas or his button). */
+    revealed?: boolean
+    /** Scene theme colours, for the haze around the 3D model. */
+    colors?: SceneColors | null
+}>(), { watcherStyle: 'sprite', scale: 5.0, revealed: false, colors: null })
 
 const emit = defineEmits<{
     found: []
     screen: [screen: WatcherScreen | null]
     /** What is actually shown (test hook data-watcher-variant). */
     variant: [variant: WatcherVariant]
+    /** The pointer is over him on the canvas (or no longer). */
+    hover: [over: boolean]
 }>()
 
 watch(() => props.watcherStyle, (style) => {
@@ -51,15 +68,36 @@ function onPointerDown(e: PointerEvent) {
     downAt = { x: e.clientX, y: e.clientY }
 }
 
-function onPointerUp(e: PointerEvent) {
-    if (Math.abs(e.clientX - downAt.x) > 5 || Math.abs(e.clientY - downAt.y) > 5) return
+/** Whether the ray through this point of the page passes his hit sphere. */
+function overHim(clientX: number, clientY: number): boolean {
     const canvas = renderer.domElement
-    if (!canvas || !camera.value) return
+    if (!canvas || !camera.value) return false
     const rect = canvas.getBoundingClientRect()
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
+    if (rect.width === 0 || rect.height === 0) return false
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1
     raycaster.setFromCamera(pointer, camera.value)
-    if (raycaster.ray.distanceToPoint(centre) < hitRadius) emit('found')
+    return raycaster.ray.distanceToPoint(centre) < hitRadius
+}
+
+// Hover: where the pointer last was on the canvas (null = not on it). Tested
+// every frame, because the camera moves under a pointer that stands still.
+let pointerAt: { x: number, y: number } | null = null
+let hovering = false
+
+function onPointerMove(e: PointerEvent) {
+    pointerAt = { x: e.clientX, y: e.clientY }
+}
+
+function onPointerGone() {
+    pointerAt = null
+}
+
+function onPointerUp(e: PointerEvent) {
+    // A finger that lifts is gone; a mouse stays where it is.
+    if (e.pointerType === 'touch') pointerAt = null
+    if (Math.abs(e.clientX - downAt.x) > 5 || Math.abs(e.clientY - downAt.y) > 5) return
+    if (overHim(e.clientX, e.clientY)) emit('found')
 }
 
 let listening: HTMLCanvasElement | null = null
@@ -67,10 +105,16 @@ onMounted(() => {
     listening = renderer.domElement
     listening?.addEventListener('pointerdown', onPointerDown)
     listening?.addEventListener('pointerup', onPointerUp)
+    listening?.addEventListener('pointermove', onPointerMove)
+    listening?.addEventListener('pointerleave', onPointerGone)
+    listening?.addEventListener('pointercancel', onPointerGone)
 })
 onUnmounted(() => {
     listening?.removeEventListener('pointerdown', onPointerDown)
     listening?.removeEventListener('pointerup', onPointerUp)
+    listening?.removeEventListener('pointermove', onPointerMove)
+    listening?.removeEventListener('pointerleave', onPointerGone)
+    listening?.removeEventListener('pointercancel', onPointerGone)
     listening = null
 })
 
@@ -106,6 +150,11 @@ function measure(): WatcherScreen | null {
 
 const { onBeforeRender } = useLoop()
 onBeforeRender(() => {
+    const over = pointerAt !== null && overHim(pointerAt.x, pointerAt.y)
+    if (over !== hovering) {
+        hovering = over
+        emit('hover', over)
+    }
     const next = measure()
     if (sameScreen(next, last)) return
     last = next
@@ -114,5 +163,6 @@ onBeforeRender(() => {
 
 onUnmounted(() => {
     if (last) emit('screen', null)
+    if (hovering) emit('hover', false)
 })
 </script>
