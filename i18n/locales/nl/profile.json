@@ -273,7 +273,7 @@
                 },
                 "purpose": {
                     "title": "Waarvoor en op welke grond",
-                    "body": "We gebruiken je gegevens alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges, quiz en ranglijsten bijhouden, reviews tonen en herinneringen sturen. Dat is nodig voor de dienst die je met je account gebruikt (uitvoering van de overeenkomst). Reviews controleren, limieten bewaken en misbruik tegengaan doen we op grond van ons gerechtvaardigd belang bij een veilige app. Functies zoals de ranglijst voor iedereen en SpoilerGuard staan alleen aan als jij ze aanzet, en je kunt ze altijd weer uitzetten. We tonen geen advertenties, gebruiken geen analytics of tracking-cookies en verkopen geen gegevens."
+                    "body": "We gebruiken je gegevens alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges, quiz en ranglijsten bijhouden, reviews tonen en herinneringen sturen. Dat is nodig voor de dienst die je met je account gebruikt (uitvoering van de overeenkomst). Reviews controleren, limieten bewaken en misbruik tegengaan doen we op grond van ons gerechtvaardigd belang bij een veilige app. Functies zoals de ranglijst voor iedereen staan alleen aan als jij ze aanzet, en je kunt ze altijd weer uitzetten. We tonen geen advertenties, gebruiken geen analytics of tracking-cookies en verkopen geen gegevens."
                 },
                 "visibility": {
                     "title": "Wie wat ziet",
@@ -293,7 +293,7 @@
                 },
                 "android": {
                     "title": "Op Android",
-                    "body": "Zet je 'Spoilers op je telefoon' aan, dan stuurt Loregeek de titels die je wilt afschermen naar de app SpoilerGuard op je telefoon: de titelnaam, zoekwoorden zoals namen van personages, de releasedatum en of je de titel al hebt gezien. Dat gaat rechtstreeks van app naar app, niet via onze servers. De widget en kijkherinneringen werken op je telefoon zelf; de widget haalt alleen de poster op bij TMDB."
+                    "body": "De widget en kijkherinneringen werken op je telefoon zelf; de widget haalt alleen de poster op bij TMDB. Loregeek linkt naar de website van SpoilerGuard, een aparte app; daarbij worden geen gegevens uitgewisseld."
                 },
                 "export": {
                     "title": "Je gegevens downloaden",
@@ -301,7 +301,7 @@
                 },
                 "deletion": {
                     "title": "Account verwijderen",
-                    "body": "Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen, ook je reviews. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt. Wat je naar SpoilerGuard hebt gestuurd, verwijder je in die app."
+                    "body": "Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen, ook je reviews. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt."
                 },
                 "retention": {
                     "title": "Hoe lang",

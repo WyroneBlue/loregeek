@@ -273,7 +273,7 @@
                 },
                 "purpose": {
                     "title": "Ne için ve hangi dayanakla",
-                    "body": "Verilerini yalnızca Loregeek'in çalışması için kullanırız: ilerlemeni göstermek, spoiler'ları gizlemek, rozetleri, quiz'i ve sıralamaları takip etmek, incelemeleri göstermek ve hatırlatıcı göndermek. Bu, hesabınla kullandığın hizmet için gereklidir (sözleşmenin ifası). İncelemeleri kontrol etmek, sınırları uygulamak ve kötüye kullanımı önlemek, güvenli bir uygulamaya yönelik meşru menfaatimize dayanır. Herkesin sıralaması ve SpoilerGuard gibi özellikler yalnızca sen açarsan çalışır ve onları istediğin zaman kapatabilirsin. Reklam göstermeyiz, analiz aracı veya takip çerezi kullanmayız ve veri satmayız."
+                    "body": "Verilerini yalnızca Loregeek'in çalışması için kullanırız: ilerlemeni göstermek, spoiler'ları gizlemek, rozetleri, quiz'i ve sıralamaları takip etmek, incelemeleri göstermek ve hatırlatıcı göndermek. Bu, hesabınla kullandığın hizmet için gereklidir (sözleşmenin ifası). İncelemeleri kontrol etmek, sınırları uygulamak ve kötüye kullanımı önlemek, güvenli bir uygulamaya yönelik meşru menfaatimize dayanır. Herkesin sıralaması gibi özellikler yalnızca sen açarsan çalışır ve onları istediğin zaman kapatabilirsin. Reklam göstermeyiz, analiz aracı veya takip çerezi kullanmayız ve veri satmayız."
                 },
                 "visibility": {
                     "title": "Kim neyi görür",
@@ -293,7 +293,7 @@
                 },
                 "android": {
                     "title": "Android'de",
-                    "body": "'Telefonunda spoiler'lar' özelliğini açarsan Loregeek, korumak istediğin yapımları telefonundaki SpoilerGuard uygulamasına gönderir: yapımın adı, karakter adları gibi anahtar kelimeler, çıkış tarihi ve izleyip izlemediğin. Bu, sunucularımız üzerinden değil, doğrudan uygulamadan uygulamaya gider. Widget ve izleme hatırlatıcıları telefonunun kendisinde çalışır; widget yalnızca posteri TMDB'den indirir."
+                    "body": "Widget ve izleme hatırlatıcıları telefonunun kendisinde çalışır; widget yalnızca posteri TMDB'den indirir. Loregeek, ayrı bir uygulama olan SpoilerGuard'ın web sitesine bağlantı verir; bu sırada hiçbir veri paylaşılmaz."
                 },
                 "export": {
                     "title": "Verilerini indirme",
@@ -301,7 +301,7 @@
                 },
                 "deletion": {
                     "title": "Hesabını silme",
-                    "body": "Ayarlar > Hesabı sil bölümünden hesabını ve incelemelerin dahil ona bağlı tüm verileri silersin. Loregeek'in bu cihazda sakladığı her şey de silinir. Geri alınamaz. SpoilerGuard'a gönderdiklerini o uygulamadan kaldırırsın."
+                    "body": "Ayarlar > Hesabı sil bölümünden hesabını ve incelemelerin dahil ona bağlı tüm verileri silersin. Loregeek'in bu cihazda sakladığı her şey de silinir. Geri alınamaz."
                 },
                 "retention": {
                     "title": "Ne kadar süre",

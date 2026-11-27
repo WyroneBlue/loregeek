@@ -273,7 +273,7 @@
                 },
                 "purpose": {
                     "title": "What for, and on what basis",
-                    "body": "We only use your data to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges, the quiz and rankings, showing reviews and sending reminders. That is needed for the service you use with your account (performance of a contract). Checking reviews, enforcing limits and preventing abuse rest on our legitimate interest in a safe app. Features such as the ranking for everyone and SpoilerGuard are only on if you turn them on, and you can turn them off at any time. We show no ads, use no analytics or tracking cookies and sell no data."
+                    "body": "We only use your data to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges, the quiz and rankings, showing reviews and sending reminders. That is needed for the service you use with your account (performance of a contract). Checking reviews, enforcing limits and preventing abuse rest on our legitimate interest in a safe app. Features such as the ranking for everyone are only on if you turn them on, and you can turn them off at any time. We show no ads, use no analytics or tracking cookies and sell no data."
                 },
                 "visibility": {
                     "title": "Who sees what",
@@ -293,7 +293,7 @@
                 },
                 "android": {
                     "title": "On Android",
-                    "body": "If you turn on 'Spoilers on your phone', Loregeek sends the titles you want to shield to the SpoilerGuard app on your phone: the title name, keywords such as character names, the release date and whether you watched it. This goes straight from app to app, not through our servers. The widget and watch reminders work on your phone itself; the widget only fetches the poster from TMDB."
+                    "body": "The widget and watch reminders work on your phone itself; the widget only fetches the poster from TMDB. Loregeek links to the SpoilerGuard website, a separate app; no data is exchanged."
                 },
                 "export": {
                     "title": "Downloading your data",
@@ -301,7 +301,7 @@
                 },
                 "deletion": {
                     "title": "Deleting your account",
-                    "body": "Under Settings > Delete account you erase your account and all data linked to it, including your reviews. Whatever Loregeek stored on this device is erased too. It cannot be undone. Anything you sent to SpoilerGuard you remove in that app."
+                    "body": "Under Settings > Delete account you erase your account and all data linked to it, including your reviews. Whatever Loregeek stored on this device is erased too. It cannot be undone."
                 },
                 "retention": {
                     "title": "How long",

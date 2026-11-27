@@ -273,7 +273,7 @@
                 },
                 "purpose": {
                     "title": "Para qué y con qué base",
-                    "body": "Solo usamos tus datos para que Loregeek funcione: mostrar tu progreso, ocultar spoilers, llevar el registro de insignias, el quiz y las clasificaciones, mostrar reseñas y enviar recordatorios. Es necesario para el servicio que usas con tu cuenta (ejecución de un contrato). Revisar reseñas, controlar los límites y evitar abusos se basa en nuestro interés legítimo en una app segura. Funciones como la clasificación general y SpoilerGuard solo están activas si tú las activas, y puedes desactivarlas cuando quieras. No mostramos anuncios, no usamos analítica ni cookies de seguimiento y no vendemos datos."
+                    "body": "Solo usamos tus datos para que Loregeek funcione: mostrar tu progreso, ocultar spoilers, llevar el registro de insignias, el quiz y las clasificaciones, mostrar reseñas y enviar recordatorios. Es necesario para el servicio que usas con tu cuenta (ejecución de un contrato). Revisar reseñas, controlar los límites y evitar abusos se basa en nuestro interés legítimo en una app segura. Funciones como la clasificación general solo están activas si tú las activas, y puedes desactivarlas cuando quieras. No mostramos anuncios, no usamos analítica ni cookies de seguimiento y no vendemos datos."
                 },
                 "visibility": {
                     "title": "Quién ve qué",
@@ -293,7 +293,7 @@
                 },
                 "android": {
                     "title": "En Android",
-                    "body": "Si activas 'Spoilers en tu teléfono', Loregeek envía los títulos que quieres proteger a la app SpoilerGuard de tu teléfono: el nombre del título, palabras clave como nombres de personajes, la fecha de estreno y si ya lo has visto. Esto va directamente de app a app, no a través de nuestros servidores. El widget y los recordatorios funcionan en el propio teléfono; el widget solo descarga el póster desde TMDB."
+                    "body": "El widget y los recordatorios funcionan en el propio teléfono; el widget solo descarga el póster desde TMDB. Loregeek enlaza al sitio web de SpoilerGuard, una app independiente; no se intercambian datos."
                 },
                 "export": {
                     "title": "Descargar tus datos",
@@ -301,7 +301,7 @@
                 },
                 "deletion": {
                     "title": "Eliminar tu cuenta",
-                    "body": "En Ajustes > Eliminar cuenta borras tu cuenta y todos los datos vinculados a ella, también tus reseñas. También se borra lo que Loregeek haya guardado en este dispositivo. No se puede deshacer. Lo que enviaste a SpoilerGuard lo eliminas en esa app."
+                    "body": "En Ajustes > Eliminar cuenta borras tu cuenta y todos los datos vinculados a ella, también tus reseñas. También se borra lo que Loregeek haya guardado en este dispositivo. No se puede deshacer."
                 },
                 "retention": {
                     "title": "Cuánto tiempo",

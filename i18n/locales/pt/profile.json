@@ -273,7 +273,7 @@
                 },
                 "purpose": {
                     "title": "Para quê e com que base",
-                    "body": "Só usamos seus dados para o Loregeek funcionar: mostrar seu progresso, esconder spoilers, acompanhar insígnias, o quiz e os rankings, mostrar críticas e enviar lembretes. Isso é necessário para o serviço que você usa com sua conta (execução de contrato). Analisar críticas, controlar limites e evitar abusos se baseia no nosso interesse legítimo em um app seguro. Recursos como o ranking geral e o SpoilerGuard só ficam ativos se você ativá-los, e você pode desativá-los quando quiser. Não mostramos anúncios, não usamos analytics nem cookies de rastreamento e não vendemos dados."
+                    "body": "Só usamos seus dados para o Loregeek funcionar: mostrar seu progresso, esconder spoilers, acompanhar insígnias, o quiz e os rankings, mostrar críticas e enviar lembretes. Isso é necessário para o serviço que você usa com sua conta (execução de contrato). Analisar críticas, controlar limites e evitar abusos se baseia no nosso interesse legítimo em um app seguro. Recursos como o ranking geral só ficam ativos se você ativá-los, e você pode desativá-los quando quiser. Não mostramos anúncios, não usamos analytics nem cookies de rastreamento e não vendemos dados."
                 },
                 "visibility": {
                     "title": "Quem vê o quê",
@@ -293,7 +293,7 @@
                 },
                 "android": {
                     "title": "No Android",
-                    "body": "Se você ativar 'Spoilers no seu celular', o Loregeek envia os títulos que você quer proteger para o app SpoilerGuard no seu celular: o nome do título, palavras-chave como nomes de personagens, a data de lançamento e se você já assistiu. Isso vai direto de app para app, sem passar pelos nossos servidores. O widget e os lembretes funcionam no próprio celular; o widget só baixa o pôster do TMDB."
+                    "body": "O widget e os lembretes funcionam no próprio celular; o widget só baixa o pôster do TMDB. O Loregeek tem um link para o site do SpoilerGuard, um app separado; nenhum dado é trocado."
                 },
                 "export": {
                     "title": "Baixar seus dados",
@@ -301,7 +301,7 @@
                 },
                 "deletion": {
                     "title": "Excluir sua conta",
-                    "body": "Em Configurações > Excluir conta, você apaga sua conta e todos os dados ligados a ela, inclusive suas críticas. O que o Loregeek guardou neste aparelho também é apagado. Não dá para desfazer. O que você enviou ao SpoilerGuard você remove naquele app."
+                    "body": "Em Configurações > Excluir conta, você apaga sua conta e todos os dados ligados a ela, inclusive suas críticas. O que o Loregeek guardou neste aparelho também é apagado. Não dá para desfazer."
                 },
                 "retention": {
                     "title": "Por quanto tempo",
