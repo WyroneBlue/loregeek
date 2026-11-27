@@ -1,0 +1,8 @@
+watcher.glb
+
+"Watcher(Textured)(Rigged)" by 3dworldz
+https://sketchfab.com/3d-models/watchertexturedrigged-5c923cf9f5c64190abe79941bfa41c0d
+Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Used unmodified (Sketchfab GLB conversion); scaled at runtime.

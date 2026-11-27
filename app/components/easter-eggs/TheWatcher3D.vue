@@ -4,16 +4,22 @@
 
 <script setup lang="ts">
 /**
- * The Watcher as a small 3D model (watcherStyle "3d"), restored from the
- * pre-rebuild app without the old light effects: a robed figure with a high collar and the
- * large bald head, lit by its own soft key and fill light. Only standard
- * (lit) materials, no additive blending, no halo or particles. Under reduced
- * motion he does not breathe; he always turns to face the camera.
+ * The Watcher as a 3D model (watcherStyle "3d"), lit by its own soft key and
+ * fill light. The textured model is loaded from public/models/watcher; the
+ * figure built from primitives below (robe, mantle, high collar, bald head)
+ * shows at once as a placeholder and stays if the model cannot be loaded.
+ * Only standard (lit) materials, no additive blending, no halo or particles.
+ * Under reduced motion he does not breathe; he always turns to face the camera.
+ *
+ * Model: "Watcher(Textured)(Rigged)" by 3dworldz (Sketchfab), CC BY 4.0.
+ * See public/models/watcher/CREDITS.txt.
  */
 import {
-    Group, Mesh, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, Object3D,
+    Box3, Group, Mesh, SkinnedMesh, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, Vector3, Object3D,
     MeshStandardMaterial, HemisphereLight, DirectionalLight, DoubleSide,
 } from 'three'
+import type { Material } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { useRenderLoop, useTres } from '@tresjs/core'
 import type { SceneMotion } from '~/utils/view3d'
 
@@ -27,6 +33,13 @@ const group = new Group()
 group.position.set(...props.position)
 const s = props.scale
 group.scale.setScalar(s)
+
+const MODEL_URL = '/models/watcher/watcher.glb'
+// Height in local units, feet at y = 0: the sprite and the click area in TheWatcher assume it.
+const FIGURE_HEIGHT = 4
+
+const placeholder = new Group()
+group.add(placeholder)
 
 // Robe: wide hem, narrowing over the body to the shoulders and neck (4 units tall, like the sprite).
 const robeGeo = new LatheGeometry([
@@ -42,7 +55,7 @@ const robeGeo = new LatheGeometry([
 ], 32)
 const robeMat = new MeshStandardMaterial({ color: 'rgb(38, 45, 98)', roughness: 0.85, metalness: 0.05 })
 const robe = new Mesh(robeGeo, robeMat)
-group.add(robe)
+placeholder.add(robe)
 
 // Shoulder mantle: gives the figure its broad, caped silhouette.
 const mantleGeo = new SphereGeometry(0.72, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2)
@@ -50,7 +63,7 @@ const mantleMat = new MeshStandardMaterial({ color: 'rgb(44, 50, 112)', roughnes
 const mantle = new Mesh(mantleGeo, mantleMat)
 mantle.scale.set(1.15, 0.55, 0.85)
 mantle.position.y = 2.62
-group.add(mantle)
+placeholder.add(mantle)
 
 // High collar behind the head (open at the front).
 const collarGeo = new LatheGeometry([
@@ -61,7 +74,7 @@ const collarGeo = new LatheGeometry([
 ], 24, Math.PI * 0.35, Math.PI * 1.3)
 const collarMat = new MeshStandardMaterial({ color: 'rgb(44, 50, 112)', roughness: 0.75, metalness: 0.05, side: DoubleSide })
 const collar = new Mesh(collarGeo, collarMat)
-group.add(collar)
+placeholder.add(collar)
 
 // Sash at the waist (dull gold, not emissive).
 const sashGeo = new TorusGeometry(0.665, 0.035, 8, 40)
@@ -69,7 +82,7 @@ const sashMat = new MeshStandardMaterial({ color: 'rgb(156, 132, 67)', roughness
 const sash = new Mesh(sashGeo, sashMat)
 sash.rotation.x = Math.PI / 2
 sash.position.y = 1.62
-group.add(sash)
+placeholder.add(sash)
 
 // Head: face plus the large cranium.
 const skinMat = new MeshStandardMaterial({ color: 'rgb(217, 211, 197)', roughness: 0.6, metalness: 0 })
@@ -77,12 +90,12 @@ const faceGeo = new SphereGeometry(0.34, 24, 18)
 const face = new Mesh(faceGeo, skinMat)
 face.scale.set(1, 1.12, 0.95)
 face.position.set(0, 3.32, 0.04)
-group.add(face)
+placeholder.add(face)
 const craniumGeo = new SphereGeometry(0.44, 28, 20)
 const cranium = new Mesh(craniumGeo, skinMat)
 cranium.scale.set(1, 0.95, 1.05)
 cranium.position.set(0, 3.6, -0.06)
-group.add(cranium)
+placeholder.add(cranium)
 
 // Eyes: pale and plain, no light of their own.
 const eyeGeo = new SphereGeometry(0.055, 12, 10)
@@ -90,7 +103,7 @@ const eyeMat = new MeshStandardMaterial({ color: 'rgb(238, 241, 247)', roughness
 for (const side of [-1, 1]) {
     const eye = new Mesh(eyeGeo, eyeMat)
     eye.position.set(side * 0.13, 3.36, 0.34)
-    group.add(eye)
+    placeholder.add(eye)
 }
 
 // Own soft lighting: only these lit materials react; the rest of the scene is unlit.
@@ -103,6 +116,51 @@ keyTarget.position.set(0, 2.5, 0)
 group.add(keyTarget)
 key.target = keyTarget
 group.add(key)
+
+function disposeFigure(root: Object3D) {
+    root.traverse((node) => {
+        if (!(node instanceof Mesh)) return
+        node.geometry.dispose()
+        const materials: Material[] = Array.isArray(node.material) ? node.material : [node.material]
+        for (const material of materials) {
+            if (material instanceof MeshStandardMaterial) material.map?.dispose()
+            material.dispose()
+        }
+        if (node instanceof SkinnedMesh) node.skeleton.dispose()
+    })
+}
+
+/** Scales the loaded model to FIGURE_HEIGHT and stands it on the group's origin. */
+function fitModel(root: Object3D): Group | null {
+    root.updateMatrixWorld(true)
+    const box = new Box3().setFromObject(root, true)
+    const size = box.getSize(new Vector3())
+    if (!Number.isFinite(size.y) || size.y <= 0) return null
+    const centre = box.getCenter(new Vector3())
+    const factor = FIGURE_HEIGHT / size.y
+    const fitted = new Group()
+    fitted.scale.setScalar(factor)
+    fitted.position.set(-centre.x * factor, -box.min.y * factor, -centre.z * factor)
+    fitted.add(root)
+    return fitted
+}
+
+let model: Object3D | null = null
+let unmounted = false
+
+new GLTFLoader().loadAsync(MODEL_URL).then((gltf) => {
+    const fitted = unmounted ? null : fitModel(gltf.scene)
+    if (!fitted) {
+        disposeFigure(gltf.scene)
+        return
+    }
+    model = gltf.scene
+    group.remove(placeholder)
+    disposeFigure(placeholder)
+    group.add(fitted)
+}, () => {
+    // Offline or missing file: the placeholder figure stays.
+})
 
 const { camera } = useTres()
 const { onLoop } = useRenderLoop()
@@ -119,12 +177,9 @@ onLoop(({ delta }) => {
 })
 
 onUnmounted(() => {
-    robeGeo.dispose(); robeMat.dispose()
-    mantleGeo.dispose(); mantleMat.dispose()
-    collarGeo.dispose(); collarMat.dispose()
-    sashGeo.dispose(); sashMat.dispose()
-    faceGeo.dispose(); craniumGeo.dispose(); skinMat.dispose()
-    eyeGeo.dispose(); eyeMat.dispose()
+    unmounted = true
+    disposeFigure(placeholder)
+    if (model) disposeFigure(model)
     key.dispose(); fill.dispose()
 })
 </script>
