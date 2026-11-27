@@ -55,7 +55,7 @@
                         <span
                             :class="[
                                 'pointer-events-none absolute inset-0 rounded-poster ring-inset',
-                                item.here ? 'ring-2 ring-accent' : 'group-focus-visible:ring-2 group-focus-visible:ring-fg',
+                                item.here ? 'ring-2 ring-accent group-focus-visible:ring-4 group-focus-visible:ring-fg' : 'group-focus-visible:ring-2 group-focus-visible:ring-fg',
                             ]"
                             aria-hidden="true"
                         />

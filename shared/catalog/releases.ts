@@ -92,6 +92,32 @@ export function readinessCount(target: string, index: PrerequisiteIndex, watched
     }
 }
 
+export interface Countdown<T extends ReleaseTitle> {
+    title: T
+    days: number
+    readiness: ReadinessCount
+    /** Upcoming key art can show who returns: only once the viewer reached that phase. */
+    showArt: boolean
+}
+
+/** Home countdown to the next release (C44ko2 / ygmiY), with the key-art gate. */
+export function countdownTo<T extends ReleaseTitle>(
+    titles: readonly T[],
+    today: Date,
+    index: PrerequisiteIndex,
+    watched: ReadonlySet<string>,
+    hereTitle: { phase: PhaseLabel | null } | null,
+): Countdown<T> | null {
+    const next = nextUpcomingRelease(titles, today)
+    if (!next) return null
+    return {
+        title: next,
+        days: daysUntil(next.release_date, today),
+        readiness: readinessCount(next.slug, index, watched),
+        showArt: canShowKeyArt(next, hereTitle),
+    }
+}
+
 export interface PhasePosition {
     phase: PhaseLabel
     /** 1-based position inside the phase. */

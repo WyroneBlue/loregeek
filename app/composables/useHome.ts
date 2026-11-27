@@ -2,10 +2,8 @@ import { CircleCheck } from 'lucide-vue-next'
 import {
     buildPrerequisiteIndex,
     canShowKeyArt,
-    daysUntil,
-    nextUpcomingRelease,
+    countdownTo,
     phasePosition,
-    readinessCount,
     releasedToday,
     selectHereSlug,
     shortTitle,
@@ -99,16 +97,8 @@ export function useHome() {
     const releaseDay = computed(() => releasedToday(catalog.titles, today.value))
     const releaseKeyArt = computed(() => (releaseDay.value ? canShowKeyArt(releaseDay.value, hereTitle.value) : false))
 
-    const countdown = computed<HomeCountdown | null>(() => {
-        const next = nextUpcomingRelease(catalog.titles, today.value)
-        if (!next) return null
-        return {
-            title: next,
-            days: daysUntil(next.release_date, today.value),
-            readiness: readinessCount(next.slug, prerequisiteIndex, watched.value),
-            showArt: canShowKeyArt(next, hereTitle.value),
-        }
-    })
+    const countdown = computed<HomeCountdown | null>(() =>
+        countdownTo(catalog.titles, today.value, prerequisiteIndex, watched.value, hereTitle.value))
 
     const overall = computed(() => progress.summary(modeTitles.value.map(title => title.slug)))
 
