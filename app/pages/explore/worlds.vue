@@ -249,7 +249,7 @@ const watcherInZone = computed(() => {
     const screen = watcherScreen.value
     if (!screen) return null
     const room = freeZoneClearance(screen.x, screen.y) * 2
-    if (room < 44) return null
+    if (room < WATCHER_BUTTON_MIN) return null
     return { ...screen, size: Math.min(screen.size, room) }
 })
 

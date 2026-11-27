@@ -60,6 +60,9 @@ export function watcherIdle(elapsed: number, animate: boolean): { breath: number
  * (design: "De Watcher · buste in de scène"). Heights are in the normalised
  * model's own units (0 = feet, WATCHER_MODEL_HEIGHT = top of the head).
  */
+/** Smallest target for the Watcher's keyboard button; with less room in the free zone it hides. */
+export const WATCHER_BUTTON_MIN = 44
+
 export const WATCHER_BUST = Object.freeze({
     /** Above this height he is fully there; at `fadeTo` he has dissolved. */
     fadeFrom: 2.85,
@@ -103,9 +106,11 @@ export function watcherBustPlacement(spot: readonly [number, number, number], la
     const dirZ = flat > 0 ? spot[2] / flat : -1
     const { centre, drop } = WATCHER_BUST
     const distance = Math.max(WATCHER_BUST.distance, layoutRadius + WATCHER_BUST.clearance)
-    const scale = WATCHER_BUST.scale * distance / WATCHER_BUST.distance
+    const grow = distance / WATCHER_BUST.distance
+    const scale = WATCHER_BUST.scale * grow
+    // The drop grows with the distance too, so the camera sees him at the designed angle.
     return {
-        position: [dirX * distance, spot[1] - drop - centre * scale, dirZ * distance],
+        position: [dirX * distance, spot[1] - drop * grow - centre * scale, dirZ * distance],
         scale,
     }
 }

@@ -1,6 +1,11 @@
 <template>
+    <!-- Keyed on the placement: TheWatcher3D reads position and scale once
+         (group transform, fade uniforms), so a shape or mode switch that moves
+         the bust remounts it (the model is cached, so this is cheap) and the
+         hit area never detaches from the visible bust. -->
     <TheWatcher3D
         v-if="watcherStyle === '3d'"
+        :key="`${bust.position.join(',')}:${bust.scale}`"
         :position="bust.position"
         :scale="bust.scale"
         :motion="motion"

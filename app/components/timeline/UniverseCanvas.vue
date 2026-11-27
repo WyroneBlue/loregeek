@@ -11,7 +11,8 @@
         power-preference="high-performance"
         class="universe-canvas"
     >
-        <TresPerspectiveCamera :position="[0, 5, 18]" :fov="55" :near="0.1" :far="500" />
+        <!-- far 700: zoomed out at one end of a wide zigzag (68 titles) with the Watcher bust at the other end is about 460 units; leave margin. -->
+        <TresPerspectiveCamera :position="[0, 5, 18]" :fov="55" :near="0.1" :far="700" />
         <UniverseScene
             :items="items"
             :focused-index="focusedIndex"

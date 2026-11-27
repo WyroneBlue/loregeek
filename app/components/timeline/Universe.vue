@@ -510,7 +510,6 @@ const { discover } = useEasterEggs()
 // His button only shows while he stands in the free zone, and it never reaches
 // over the band or panels: its size is clipped to the room around his centre
 // (at least a 44px target, else it hides), so it can't swallow taps on controls.
-const WATCHER_BUTTON_MIN = 44
 const watcherInZone = computed<WatcherScreen | null>(() => {
     const screen = watcherScreen.value
     if (!screen) return null
