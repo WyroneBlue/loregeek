@@ -1,0 +1,15 @@
+infinity-stones.glb
+
+"Infinity Stones (Avengers)" by Anthony Yanez (@paulyanez)
+https://sketchfab.com/paulyanez
+https://sketchfab.com/3d-models/infinity-stones-avengers-e195055fa4a24e07bacfc16089858695
+Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: none to the file (the Sketchfab glTF download, renamed). At runtime
+each stone is taken out on its own, centred, scaled and lit only by its own
+emissive colour, whose strength changes when it is revealed
+(app/utils/stoneModel.ts, app/components/easter-eggs/HiddenStone.vue).
+
+The stones depict the Infinity Stones from Marvel's films: they fall under
+the same IP/rights check as the posters (docs/release-checklist.md).

@@ -161,7 +161,10 @@
         "title": "Extras escondidos",
         "breadcrumb": "Explorar",
         "intro": "Pequenas surpresas que você encontra pelo caminho. Não tem pressa e nada expira.",
-        "stonesHeading": "Joias do Infinito",
+        "sets": {
+            "infinity_stones": "Joias do Infinito",
+            "other": "Mais achados"
+        },
         "stonesCount": "{found} de {total}",
         "foundOn": "Encontrada em {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Configurações",
         "off": "Os extras escondidos estão desativados. Você pode reativá-los em Configurações.",
         "notFoundStatus": "Ainda não encontrado",
+        "spotLabel": "Algo escondido",
         "stones": {
-            "spotLabel": "Uma joia escondida",
-            "button": "Joia do Infinito",
             "space_stone": {
-                "name": "Joia do Espaço",
-                "short": "ESPAÇO",
-                "hint": "Perto de Explorar"
+                "name": "Joia do Espaço"
             },
             "mind_stone": {
-                "name": "Joia da Mente",
-                "short": "MENTE",
-                "hint": "Em algum lugar da linha do tempo 3D"
+                "name": "Joia da Mente"
             },
             "reality_stone": {
-                "name": "Joia da Realidade",
-                "short": "REALIDADE",
-                "hint": "Entre os mundos"
+                "name": "Joia da Realidade"
             },
             "power_stone": {
-                "name": "Joia do Poder",
-                "short": "PODER",
-                "hint": "Em volta de um planeta"
+                "name": "Joia do Poder"
             },
             "time_stone": {
-                "name": "Joia do Tempo",
-                "short": "TEMPO",
-                "hint": "Na Terra"
+                "name": "Joia do Tempo"
             },
             "soul_stone": {
-                "name": "Joia da Alma",
-                "short": "ALMA",
-                "hint": "Onde você menos procura"
+                "name": "Joia da Alma"
             }
         },
         "moment": {

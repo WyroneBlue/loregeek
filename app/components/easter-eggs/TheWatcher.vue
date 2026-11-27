@@ -14,7 +14,7 @@
         :gaze="gaze"
         @variant="$emit('variant', $event)"
     />
-    <TheWatcherSprite v-else :position="position" :scale="scale" :motion="motion" />
+    <TheWatcherSprite v-else :position="spot" :scale="scale" :motion="motion" />
 </template>
 
 <script setup lang="ts">
@@ -28,8 +28,8 @@
  * the page adds its button's hover and focus and hands back `revealed`, which
  * brings the 3D model out of the dark.
  *
- * The sprite stands at the spawn spot itself. The 3D model is a bust, large
- * and deep in the background in the spot's direction
+ * The sprite stands at the spawn spot itself. The 3D model is a bust in the
+ * background in the spot's direction, at the spawn's own depth
  * (utils/watcherModel.ts: watcherBustPlacement); its head follows the pointer.
  */
 import { Raycaster, Vector2, Vector3 } from 'three'
@@ -39,9 +39,11 @@ import TheWatcher3D from './TheWatcher3D.vue'
 import type { SceneColors, SceneMotion, WatcherStyle } from '~/utils/view3d'
 import type { WatcherScreen, WatcherVariant } from '~/types/universe'
 import { WATCHER_BUST, watcherBustPlacement } from '~/utils/watcherModel'
+import type { WatcherPlace } from '~/utils/watcherSpawn'
 
 const props = withDefaults(defineProps<{
-    position: [number, number, number]
+    /** The spawn spot, for an unforced spawn followed by the depth of the bust. */
+    position: WatcherPlace
     watcherStyle?: WatcherStyle
     motion: SceneMotion
     scale?: number
@@ -68,7 +70,8 @@ watch(() => props.watcherStyle, (style) => {
 
 const { camera, renderer } = useTres()
 
-const bust = computed(() => watcherBustPlacement(props.position, props.layoutRadius))
+const spot = computed<[number, number, number]>(() => [props.position[0], props.position[1], props.position[2]])
+const bust = computed(() => watcherBustPlacement(spot.value, props.layoutRadius, props.position[3]))
 
 // Click detection: instead of raycasting the actual meshes, test the ray
 // against a generous sphere around the figure's visual centre (forgiving
@@ -85,7 +88,7 @@ watchEffect(() => {
         hitRadius = scale * WATCHER_BUST.radius
     }
     else {
-        centre.set(props.position[0], props.position[1] + props.scale * 2, props.position[2])
+        centre.set(spot.value[0], spot.value[1] + props.scale * 2, spot.value[2])
         hitRadius = props.scale * 1.4
     }
 })

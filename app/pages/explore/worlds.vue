@@ -10,6 +10,8 @@
             :data-watcher="watcherVisible ? view3d.settings.watcherStyle : undefined"
             :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
             :data-watcher-revealed="watcherVisible && watcherRevealed ? 'true' : undefined"
+            :data-stones="stonesAttr"
+            :data-hunt="huntAttr"
         >
             <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
             <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
@@ -24,6 +26,7 @@
                     :watcher-position="watcherVisible ? watcherPosition : null"
                     :watcher-revealed="watcherRevealed"
                     :insets="insets"
+                    :stones="sceneStones"
                     @hover="hoveredCode = $event"
                     @select="select($event)"
                     @state="sceneState = $event"
@@ -31,11 +34,24 @@
                     @watcher-screen="watcherScreen = $event"
                     @watcher-variant="watcherVariant = $event"
                     @watcher-hover="watcherHover = $event"
+                    @stone-found="onStoneFound"
+                    @stone-screen="onStoneScreen"
+                    @stone-hover="onStoneHover"
                 />
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
             <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" @reveal="watcherPeek = $event" />
+            <!-- Hidden extra: whatever the hunt hides in this scene today; a labelled button over it while it is in view. -->
+            <EasterEggsSpotButton
+                v-for="stone in stoneButtons"
+                :key="stone.code"
+                :screen="stone.screen"
+                :label="$t('extras.spotLabel')"
+                :testid="`collectible-${stone.code}`"
+                @found="onStoneFound(stone.code)"
+                @reveal="onStonePeek(stone.code, $event)"
+            />
 
             <!-- Mobile and tablet: header, type chips and tools on the top band (3D timeline v2 treatment). -->
             <div class="pointer-events-none absolute inset-0 flex flex-col desktop:hidden">
@@ -53,20 +69,13 @@
                         </li>
                     </ul>
                     <div class="pointer-events-auto flex items-center justify-end gap-1 px-4 pt-2 tablet:px-gutter-d" data-testid="scene-tools">
-                        <!-- Hidden extras: the Reality Stone ("Tussen de werelden"); the Power Stone while a planet is chosen. -->
-                        <EasterEggsInfinityStone code="reality_stone" labelled />
-                        <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" labelled />
                         <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
                     </div>
                 </TimelineUniverseBand>
             </div>
 
-            <!-- Desktop: the top band under the navigation, with the stones at the end. -->
-            <!-- With a world open its panel takes the end side, so the stones move to its start. -->
-            <TimelineUniverseBand ref="desktopBand" :class="['pointer-events-none absolute inset-x-0 top-0 hidden h-44 items-start justify-end gap-2 ps-6 pt-20 desktop:flex', selected ? 'pe-111' : 'pe-6']">
-                <EasterEggsInfinityStone code="reality_stone" labelled />
-                <EasterEggsInfinityStone v-if="selected?.type === 'planet'" code="power_stone" labelled />
-            </TimelineUniverseBand>
+            <!-- Desktop: the top band under the navigation (a scrim; the free zone starts below it). -->
+            <TimelineUniverseBand ref="desktopBand" class="pointer-events-none absolute inset-x-0 top-0 hidden h-44 desktop:flex" />
 
             <!-- Desktop. -->
             <aside ref="desktopAside" class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-testid="scene-side-panel" data-zoomable>
@@ -256,4 +265,10 @@ const watcherInZone = computed(() => {
 function onWatcherFound() {
     void discover('the_watcher')
 }
+
+// The hunt's item of this scene hides outside the worlds, somewhere else every visit (utils/stoneModel.ts).
+const {
+    sceneStones, stoneButtons, stonesAttr, huntAttr,
+    onFound: onStoneFound, onScreen: onStoneScreen, onHover: onStoneHover, onPeek: onStonePeek,
+} = useSceneCollectibles('scene_worlds', freeZoneClearance)
 </script>

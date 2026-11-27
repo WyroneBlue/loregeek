@@ -9,7 +9,7 @@
 
         <div class="flex flex-col gap-4 pt-1 desktop:flex-row desktop:gap-6 desktop:pt-0">
             <section
-                class="relative flex h-80 flex-col justify-end gap-2 overflow-hidden rounded-card border border-border bg-bg-raised p-5 desktop:h-130 desktop:flex-1 desktop:p-8"
+                class="relative flex h-80 flex-col justify-end gap-2 overflow-hidden rounded-card border border-border bg-bg-raised p-5 desktop:h-auto desktop:min-h-130 desktop:flex-1 desktop:p-8"
                 :aria-labelledby="`${uid}-worlds`"
                 data-testid="hub-worlds"
             >
@@ -38,7 +38,8 @@
                 </div>
             </section>
 
-            <ul class="flex flex-col gap-4 desktop:h-130 desktop:w-95 desktop:shrink-0">
+            <!-- At least as tall as the Werelden card; a card whose title wraps makes both columns taller instead of sticking out. -->
+            <ul class="flex flex-col gap-4 desktop:min-h-130 desktop:w-95 desktop:shrink-0">
                 <li class="desktop:flex-1">
                     <ExploreHubCard to="/quiz" :icon="Brain" :title="$t('explore.quiz.title')" :body="$t('explore.quiz.body')" :meta="quizMeta" testid="hub-quiz" />
                 </li>
@@ -58,15 +59,15 @@
                         :icon="Sparkles"
                         :title="$t('explore.extras.title')"
                         :body="$t('explore.extras.body')"
-                        :meta="$t('explore.extras.meta', { found: extras.counts.stonesFound, total: extras.counts.stonesTotal })"
+                        :meta="$t('explore.extras.meta', { found: extras.counts.itemsFound, total: extras.counts.itemsTotal })"
                         testid="hub-extras"
                     />
                 </li>
             </ul>
         </div>
 
-        <!-- Hidden extra: the Space Stone. -->
-        <EasterEggsInfinityStone code="space_stone" class="mt-6 ms-auto" />
+        <!-- A place where the hunt can hide a collectible: after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="explore" spot="page_end" class="mt-6 ms-auto" />
     </div>
 </template>
 

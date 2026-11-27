@@ -146,8 +146,10 @@
                     />
 
                     <!-- Tablet: "Daarna". -->
-                    <section v-if="afterHere.length > 0" class="hidden flex-col gap-3.5 tablet:order-1 tablet:flex desktop:hidden" aria-labelledby="home-after">
+                    <section v-if="afterHere.length > 0" class="relative hidden flex-col gap-3.5 tablet:order-1 tablet:flex desktop:hidden" aria-labelledby="home-after">
                         <h2 id="home-after" class="text-ui font-semibold text-fg-2">{{ $t('home.after') }}</h2>
+                        <!-- Hunt slot in the free end of the heading row (out of the flow). -->
+                        <EasterEggsCollectibleSlot area="home" spot="section_heading" class="absolute end-0 -top-3.5" />
                         <ul class="grid grid-cols-3 gap-3">
                             <li v-for="title in afterHere" :key="title.slug">
                                 <NuxtLink :to="`/title/${title.slug}`" class="group flex flex-col gap-2 rounded-poster">
@@ -171,6 +173,9 @@
                         :share-phase="phaseNumber(currentPhase) ?? undefined"
                     />
                 </div>
+
+                <!-- Hunt slot after everything else, so nothing moves. -->
+                <EasterEggsCollectibleSlot area="home" spot="page_end" class="-mt-3 ms-auto" />
             </div>
 
             <TitleTicketsSheet

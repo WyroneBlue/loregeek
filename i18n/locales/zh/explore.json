@@ -161,7 +161,10 @@
         "title": "隐藏彩蛋",
         "breadcrumb": "探索",
         "intro": "沿途偶遇的小惊喜。不用着急，也不会过期。",
-        "stonesHeading": "无限宝石",
+        "sets": {
+            "infinity_stones": "无限宝石",
+            "other": "更多发现"
+        },
         "stonesCount": "{found}/{total}",
         "foundOn": "{date} 发现",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "设置",
         "off": "隐藏彩蛋已关闭。可在“设置”中重新开启。",
         "notFoundStatus": "尚未发现",
+        "spotLabel": "藏着的东西",
         "stones": {
-            "spotLabel": "一颗隐藏的宝石",
-            "button": "无限宝石",
             "space_stone": {
-                "name": "空间宝石",
-                "short": "空间",
-                "hint": "在“探索”附近"
+                "name": "空间宝石"
             },
             "mind_stone": {
-                "name": "心灵宝石",
-                "short": "心灵",
-                "hint": "在 3D 时间线的某处"
+                "name": "心灵宝石"
             },
             "reality_stone": {
-                "name": "现实宝石",
-                "short": "现实",
-                "hint": "在世界与世界之间"
+                "name": "现实宝石"
             },
             "power_stone": {
-                "name": "力量宝石",
-                "short": "力量",
-                "hint": "在某颗星球周围"
+                "name": "力量宝石"
             },
             "time_stone": {
-                "name": "时间宝石",
-                "short": "时间",
-                "hint": "在地球上"
+                "name": "时间宝石"
             },
             "soul_stone": {
-                "name": "灵魂宝石",
-                "short": "灵魂",
-                "hint": "在你最少看的地方"
+                "name": "灵魂宝石"
             }
         },
         "moment": {

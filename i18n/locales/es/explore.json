@@ -161,7 +161,10 @@
         "title": "Extras ocultos",
         "breadcrumb": "Explorar",
         "intro": "Pequeñas sorpresas que encuentras por el camino. No hay prisa y nada caduca.",
-        "stonesHeading": "Gemas del Infinito",
+        "sets": {
+            "infinity_stones": "Gemas del Infinito",
+            "other": "Más hallazgos"
+        },
         "stonesCount": "{found} de {total}",
         "foundOn": "Encontrada el {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Ajustes",
         "off": "Los extras ocultos están desactivados. Puedes volver a activarlos en Ajustes.",
         "notFoundStatus": "Aún no encontrado",
+        "spotLabel": "Algo escondido",
         "stones": {
-            "spotLabel": "Una gema oculta",
-            "button": "Gema del Infinito",
             "space_stone": {
-                "name": "Gema del Espacio",
-                "short": "ESPACIO",
-                "hint": "Cerca de Explorar"
+                "name": "Gema del Espacio"
             },
             "mind_stone": {
-                "name": "Gema de la Mente",
-                "short": "MENTE",
-                "hint": "En algún lugar de la línea temporal 3D"
+                "name": "Gema de la Mente"
             },
             "reality_stone": {
-                "name": "Gema de la Realidad",
-                "short": "REALIDAD",
-                "hint": "Entre los mundos"
+                "name": "Gema de la Realidad"
             },
             "power_stone": {
-                "name": "Gema del Poder",
-                "short": "PODER",
-                "hint": "Alrededor de un planeta"
+                "name": "Gema del Poder"
             },
             "time_stone": {
-                "name": "Gema del Tiempo",
-                "short": "TIEMPO",
-                "hint": "En la Tierra"
+                "name": "Gema del Tiempo"
             },
             "soul_stone": {
-                "name": "Gema del Alma",
-                "short": "ALMA",
-                "hint": "Donde menos miras"
+                "name": "Gema del Alma"
             }
         },
         "moment": {

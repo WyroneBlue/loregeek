@@ -161,7 +161,10 @@
         "title": "Extra nascosti",
         "breadcrumb": "Esplora",
         "intro": "Piccole sorprese che incontri strada facendo. Nessuna fretta, niente scade.",
-        "stonesHeading": "Gemme dell'Infinito",
+        "sets": {
+            "infinity_stones": "Gemme dell'Infinito",
+            "other": "Altri ritrovamenti"
+        },
         "stonesCount": "{found} di {total}",
         "foundOn": "Trovata il {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Impostazioni",
         "off": "Gli extra nascosti sono disattivati. Puoi riattivarli nelle Impostazioni.",
         "notFoundStatus": "Non ancora trovato",
+        "spotLabel": "Qualcosa di nascosto",
         "stones": {
-            "spotLabel": "Una gemma nascosta",
-            "button": "Gemma dell’Infinito",
             "space_stone": {
-                "name": "Gemma dello Spazio",
-                "short": "SPAZIO",
-                "hint": "Vicino a Esplora"
+                "name": "Gemma dello Spazio"
             },
             "mind_stone": {
-                "name": "Gemma della Mente",
-                "short": "MENTE",
-                "hint": "Da qualche parte nella timeline 3D"
+                "name": "Gemma della Mente"
             },
             "reality_stone": {
-                "name": "Gemma della Realtà",
-                "short": "REALTÀ",
-                "hint": "Tra i mondi"
+                "name": "Gemma della Realtà"
             },
             "power_stone": {
-                "name": "Gemma del Potere",
-                "short": "POTERE",
-                "hint": "Intorno a un pianeta"
+                "name": "Gemma del Potere"
             },
             "time_stone": {
-                "name": "Gemma del Tempo",
-                "short": "TEMPO",
-                "hint": "Sulla Terra"
+                "name": "Gemma del Tempo"
             },
             "soul_stone": {
-                "name": "Gemma dell'Anima",
-                "short": "ANIMA",
-                "hint": "Dove guardi di meno"
+                "name": "Gemma dell'Anima"
             }
         },
         "moment": {

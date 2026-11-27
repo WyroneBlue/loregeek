@@ -96,6 +96,7 @@
         "tmdbNotice": "يستخدم هذا المنتج واجهة TMDB API لكنه غير معتمد أو مصادق عليه من TMDB.",
         "tmdbLogo": "TMDB",
         "modelCredit": "نموذج The Watcher ثلاثي الأبعاد: {model} من {author} (Sketchfab)، {license}، مُحسَّن لهذا التطبيق.",
+        "stonesCredit": "نموذج أحجار اللانهاية ثلاثي الأبعاد: {model} من {author} (Sketchfab)، {license}.",
         "externalLink": "{label}، يُفتح في نافذة جديدة",
         "tmdbLink": "TMDB: The Movie Database، يُفتح في نافذة جديدة",
         "terms": "الشروط",

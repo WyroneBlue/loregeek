@@ -1,5 +1,5 @@
 <template>
-    <!-- Admin shell (v3Uh2X and siblings): sidebar with the eight sections
+    <!-- Admin shell (v3Uh2X and siblings): sidebar with the sections
          and their counts, "Terug naar de app" at the bottom. Below 768 the
          sidebar becomes a wrapping top bar. Until the server has granted
          access (route middleware) only a bare shell renders, so the error
@@ -70,6 +70,7 @@ import {
     Award,
     Brain,
     Clapperboard,
+    Gem,
     History,
     LayoutDashboard,
     MessageSquare,
@@ -102,6 +103,7 @@ const items = computed<NavItem[]>(() => {
         { key: 'quizzes', to: '/admin/quizzes', icon: Brain, count: counts?.quizQuestions },
         { key: 'recaps', to: '/admin/recaps', icon: History },
         { key: 'badges', to: '/admin/badges', icon: Award, count: counts?.badges },
+        { key: 'collectibles', to: '/admin/collectibles', icon: Gem },
         { key: 'providers', to: '/admin/providers', icon: Ticket },
         { key: 'settings', to: '/admin/settings', icon: Settings },
     ]

@@ -96,6 +96,7 @@
         "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
         "tmdbLogo": "TMDB",
         "modelCredit": "3D model of The Watcher: {model} by {author} (Sketchfab), {license}, optimised for this app.",
+        "stonesCredit": "3D model of the Infinity Stones: {model} by {author} (Sketchfab), {license}.",
         "externalLink": "{label}, opens in a new window",
         "tmdbLink": "TMDB: The Movie Database, opens in a new window",
         "terms": "Terms",

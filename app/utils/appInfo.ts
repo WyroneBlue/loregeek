@@ -13,3 +13,13 @@ export const WATCHER_MODEL_CREDIT = {
     author: { label: '3D MODELS (@3dworldz)', href: 'https://sketchfab.com/3dworldz' },
     license: { label: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
 } as const
+
+/**
+ * CC BY 4.0 attribution for the Infinity Stones' 3D model (public/models/stones/CREDITS.txt),
+ * shown under Settings > About. Names and links follow the file's own metadata.
+ */
+export const STONES_MODEL_CREDIT = {
+    model: { label: 'Infinity Stones (Avengers)', href: 'https://sketchfab.com/3d-models/infinity-stones-avengers-e195055fa4a24e07bacfc16089858695' },
+    author: { label: 'Anthony Yanez (@paulyanez)', href: 'https://sketchfab.com/paulyanez' },
+    license: { label: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
+} as const

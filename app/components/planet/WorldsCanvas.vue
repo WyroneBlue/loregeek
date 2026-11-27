@@ -35,10 +35,27 @@
             :motion="motion"
             :revealed="watcherRevealed"
             :colors="colors"
+            :layout-radius="layoutRadius"
             @found="$emit('watcherFound')"
             @screen="$emit('watcherScreen', $event)"
             @variant="$emit('watcherVariant', $event)"
             @hover="$emit('watcherHover', $event)"
+        />
+        <!-- Hidden collectibles (the hunt, useSceneCollectibles): outside every world, however wide the layout is. -->
+        <HiddenStone
+            v-for="stone in stones"
+            :key="stone.code"
+            :code="stone.code"
+            :model="stone.model"
+            :colour="stone.colour"
+            :seed="stone.seed"
+            scene="planet"
+            :layout-radius="layoutRadius"
+            :motion="motion"
+            :revealed="stone.revealed"
+            @found="$emit('stoneFound', stone.code)"
+            @screen="$emit('stoneScreen', stone.code, $event)"
+            @hover="$emit('stoneHover', stone.code, $event)"
         />
     </TresCanvas>
 </template>
@@ -46,11 +63,16 @@
 <script setup lang="ts">
 import SolarSystemScene from './SolarSystemScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
+import HiddenStone from '../easter-eggs/HiddenStone.vue'
+import type { SceneStone } from '~/utils/stoneModel'
 import type { Location, LocationType } from '#shared/schemas'
 import type { CameraCommand, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import type { SceneInsets } from '~/utils/sceneFraming'
+import type { WatcherPlace } from '~/utils/watcherSpawn'
+import { layoutReach } from '~/utils/timelineLayout'
+import { worldsLayoutPositions } from '~/composables/usePlanetLayout'
 
-defineProps<{
+const props = defineProps<{
     worlds: Location[]
     labels: Record<string, string>
     unwatched: string[]
@@ -58,10 +80,12 @@ defineProps<{
     selectedCode: string | null
     filterType: LocationType | null
     command: CameraCommand | null
-    watcherPosition: [number, number, number] | null
+    watcherPosition: WatcherPlace | null
     /** Pointer or keyboard focus is on The Watcher (canvas or his button). */
     watcherRevealed: boolean
     insets: SceneInsets
+    /** Collectibles hidden in this scene (useSceneCollectibles). */
+    stones: SceneStone[]
 }>()
 
 defineEmits<{
@@ -72,9 +96,15 @@ defineEmits<{
     watcherScreen: [screen: WatcherScreen | null]
     watcherVariant: [variant: WatcherVariant]
     watcherHover: [over: boolean]
+    stoneFound: [code: string]
+    stoneScreen: [code: string, screen: WatcherScreen | null]
+    stoneHover: [code: string, over: boolean]
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
+
+// The Watcher's bust and the stones stand behind every world, however wide the layout is.
+const layoutRadius = computed(() => layoutReach(worldsLayoutPositions(settings.value.worldsLayout, props.worlds)))
 </script>
 
 <style scoped>

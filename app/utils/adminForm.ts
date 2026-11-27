@@ -24,6 +24,11 @@ const MESSAGE_KEYS: Readonly<Record<string, string>> = {
     'answer_index must point at an option': 'admin.errors.answerIndex',
     'options must be unique': 'admin.errors.optionsUnique',
     'Nothing to update': 'admin.errors.nothingToUpdate',
+    'Expected a #RRGGBB colour': 'admin.errors.hexColour',
+    'Expected a /models/….glb path': 'admin.errors.modelPath',
+    'Code belongs to another extra': 'admin.errors.reservedCode',
+    'Unknown area': 'admin.errors.unknownArea',
+    'Unknown slot for this area': 'admin.errors.unknownSlot',
 }
 
 type Issue = z.core.$ZodIssue
@@ -87,6 +92,13 @@ export function fieldMessagesFromServer(error: unknown): FieldMessages | null {
         messages[path] = { key: MESSAGE_KEYS[first] ?? 'admin.errors.server' }
     }
     return messages
+}
+
+/** HTTP status of a failed admin request (409 for a conflict), or null. */
+export function serverStatus(error: unknown): number | null {
+    const source = error as { statusCode?: unknown, status?: unknown, data?: { statusCode?: unknown } } | null
+    const status = source?.statusCode ?? source?.status ?? source?.data?.statusCode
+    return typeof status === 'number' ? status : null
 }
 
 /**

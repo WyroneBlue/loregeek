@@ -59,7 +59,13 @@
                     </template>
                 </i18n-t>
             </p>
+
+            <!-- Hunt slot after the suggestions, so nothing moves. -->
+            <EasterEggsCollectibleSlot area="search" spot="empty_state" class="mx-auto" />
         </section>
+
+        <!-- Hunt slot under the prompt, the last thing on the empty page. -->
+        <EasterEggsCollectibleSlot v-if="!searching" area="search" spot="prompt" class="mx-auto" />
 
         <p class="sr-only" role="status" aria-live="polite">{{ liveStatus }}</p>
     </div>

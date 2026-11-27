@@ -88,7 +88,7 @@ describe('3D settings', () => {
 
     it('falls back to the defaults field by field', () => {
         expect(parseView3dSettings(null)).toEqual(DEFAULT_VIEW3D_SETTINGS)
-        expect(parseView3dSettings({ shape: 'helix', quality: 'ultra', prevNext: 'yes' })).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix' })
+        expect(parseView3dSettings({ shape: 'helix', graphics: 'ultra', movement: 'yes' })).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix' })
         expect(parseTimelineView('3d')).toBe('3d')
         expect(parseTimelineView('grid')).toBe('list')
     })
@@ -96,23 +96,23 @@ describe('3D settings', () => {
     it('persists per device under loregeek:3d-settings and loregeek:timeline-view', () => {
         const store = useView3dStore()
         store.hydrate(storage)
-        store.update({ shape: 'helix', quality: 'low', posterTitles: false })
+        store.update({ shape: 'helix', graphics: 'fast', posterClick: 'open' })
         store.setTimelineView('3d')
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 2, ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', quality: 'low', posterTitles: false })
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 3, ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', graphics: 'fast', posterClick: 'open' })
         expect(storage.getItem(STORAGE_KEYS.timelineView)).toBe('"3d"')
 
         setActivePinia(createPinia())
         const again = useView3dStore()
         again.hydrate(storage)
         expect(again.settings.shape).toBe('helix')
-        expect(again.settings.quality).toBe('low')
-        expect(again.settings.posterTitles).toBe(false)
+        expect(again.settings.graphics).toBe('fast')
+        expect(again.settings.posterClick).toBe('open')
         expect(again.timelineView).toBe('3d')
     })
 
     it('carries the legacy view options over once', () => {
-        // particleDensity and layoutDrift are their own settings again (docs/3d-parity.md).
-        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', prevNext: false, particleDensity: 'low', layoutDrift: true })
+        // Particle density and drift pick the nearest graphics preset; prev/next is fixed since v3 (docs/3d-parity.md).
+        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', graphics: 'standard' })
         storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ scrollBehavior: 'free' }))
         migrateLegacySettings(storage)
         const store = useView3dStore()

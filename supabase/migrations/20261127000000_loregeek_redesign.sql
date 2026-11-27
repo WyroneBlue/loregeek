@@ -3,7 +3,7 @@
 -- Spec: docs/build-plan.md, section 4 (phase 1) and section 8.
 --
 -- Order: data steps -> schema changes -> new tables -> functions and
--- triggers -> RLS and grants -> XP rebuild and recalculation.
+-- triggers -> RLS and grants -> XP rebuild and recalculation -> collectibles.
 --
 -- Works on a fresh `supabase db reset` (tables mostly empty, the JSON seed
 -- has not run yet) and on populated data. Re-running it is safe: steps that
@@ -207,6 +207,8 @@ alter table titles add constraint titles_series_key_season_check check ((series_
 comment on column titles.retconned_by is 'Ids of the titles the retcon note mentions; the note stays hidden until all of them are watched.';
 comment on column titles.universe_code is 'Null or earth-616 for the main timeline; fox-verse, sony-verse, raimi-verse, webb-verse or blade-verse for multiverse titles.';
 comment on column titles.franchise_id is 'The environment (franchises row), not a sub-series. Only mcu exists for now.';
+alter table titles add column if not exists localized jsonb;
+comment on column titles.localized is 'TMDB poster and synopsis per non-English interface language: {"nl": {"poster_url": "...", "overview": "..."}}. poster_url and overview are English; null = not enriched per language yet.';
 
 -- ---------- profiles ----------
 alter table profiles add column if not exists display_name text;
@@ -522,10 +524,8 @@ create table if not exists recap_reads (
 
 create table if not exists easter_egg_discoveries (
     user_id uuid not null references profiles(id) on delete cascade,
-    code text not null check (code in (
-        'space_stone', 'mind_stone', 'reality_stone', 'power_stone', 'time_stone', 'soul_stone',
-        'the_watcher', 'stan_lee', 'snap'
-    )),
+    -- Which codes exist is checked by trg_easter_egg_discoveries_code (section 7).
+    code text not null check (code ~ '^[a-z0-9]+(_[a-z0-9]+)*$' and char_length(code) <= 40),
     found_at timestamptz not null default now(),
     count int not null default 1 check (count >= 1),
     primary key (user_id, code)
@@ -640,7 +640,7 @@ declare
     summary text := p_summary;
     field record;
 begin
-    if p_table not in ('titles', 'quiz_questions', 'badges', 'ticket_providers', 'context_summaries', 'app_config', 'reviews') then
+    if p_table not in ('titles', 'quiz_questions', 'badges', 'ticket_providers', 'context_summaries', 'app_config', 'reviews', 'collectibles') then
         raise exception 'table_not_allowed: %', p_table using errcode = '42501';
     end if;
     if p_action not in ('create', 'update', 'delete') then
@@ -1644,3 +1644,112 @@ begin
 end $$;
 
 select set_config('loregeek.migrating', '', false);
+
+-- ============================================================
+-- 7. COLLECTIBLES
+-- Items hidden in the app (the six Infinity Stones for mcu; later other
+-- items and other franchises). Catalogue data managed in the admin panel:
+-- shared/schemas/collectible.ts is the contract, shared/catalog/collectibles.ts
+-- lists the areas and slots an item can hide in. A discovery is a row in
+-- easter_egg_discoveries with the same code.
+-- ============================================================
+
+create table if not exists collectibles (
+    code text primary key,
+    franchise_id bigint not null references franchises(id) on delete cascade,
+    set_code text not null,
+    names jsonb not null,
+    model_url text not null,
+    model_node text not null,
+    colour text not null,
+    placement_mode text not null default 'random',
+    placement_area text,
+    placement_slot text,
+    sort_order int not null default 0,
+    enabled boolean not null default true,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    constraint collectibles_code_check check (code ~ '^[a-z0-9]+(_[a-z0-9]+)*$' and char_length(code) <= 40),
+    constraint collectibles_set_code_check check (set_code ~ '^[a-z0-9]+(_[a-z0-9]+)*$' and char_length(set_code) <= 40),
+    constraint collectibles_names_check check (jsonb_typeof(names) = 'object' and btrim(coalesce(names ->> 'en', '')) <> ''),
+    constraint collectibles_model_url_check check (model_url ~ '^/models/[a-z0-9][a-z0-9/_-]*\.glb$'),
+    constraint collectibles_model_node_check check (btrim(model_node) <> '' and char_length(model_node) <= 120),
+    constraint collectibles_colour_check check (colour ~ '^#[0-9A-Fa-f]{6}$'),
+    constraint collectibles_placement_mode_check check (placement_mode in ('random', 'fixed')),
+    -- random: no place stored; fixed: an area, and a slot of it or null (a random slot of that area).
+    constraint collectibles_placement_check check (
+        (placement_mode = 'random' and placement_area is null and placement_slot is null)
+        or (placement_mode = 'fixed' and placement_area is not null)
+    ),
+    constraint collectibles_sort_order_check check (sort_order >= 0)
+);
+create index if not exists idx_collectibles_franchise on collectibles (franchise_id, sort_order);
+comment on table collectibles is 'Hidden collectibles per franchise (shared/schemas/collectible.ts). Written by the admin routes only.';
+comment on column collectibles.names is 'Name per interface language: {"en": "...", "nl": "..."}; en is required and the fallback.';
+comment on column collectibles.placement_area is 'Area code from COLLECTIBLE_AREAS (shared/catalog/collectibles.ts); the server validates it, areas live in code.';
+
+drop trigger if exists trg_collectibles_touch_updated_at on collectibles;
+create trigger trg_collectibles_touch_updated_at
+    before update on collectibles
+    for each row execute function fn_touch_updated_at();
+
+-- Seed: the six Infinity Stones (DEFAULT_COLLECTIBLES). Names come from
+-- i18n/locales/<locale>/explore.json, extras.stones.<code>.name. Existing rows
+-- are kept, so admin edits survive a rerun.
+insert into collectibles (code, franchise_id, set_code, names, model_url, model_node, colour, placement_mode, sort_order)
+select v.code, f.id, 'infinity_stones', v.names, '/models/stones/infinity-stones.glb', v.model_node, v.colour, 'random', v.sort_order
+from (values
+    ('space_stone', '{"en":"Space Stone","nl":"Space Stone","es":"Gema del Espacio","it":"Gemma dello Spazio","pt":"Joia do Espaço","tr":"Uzay Taşı","ja":"スペース・ストーン","zh":"空间宝石","ar":"حجر الفضاء"}'::jsonb, 'Space Stone', '#3278FF', 1),
+    ('mind_stone', '{"en":"Mind Stone","nl":"Mind Stone","es":"Gema de la Mente","it":"Gemma della Mente","pt":"Joia da Mente","tr":"Zihin Taşı","ja":"マインド・ストーン","zh":"心灵宝石","ar":"حجر العقل"}'::jsonb, 'Mind Stone', '#FFC428', 2),
+    ('reality_stone', '{"en":"Reality Stone","nl":"Reality Stone","es":"Gema de la Realidad","it":"Gemma della Realtà","pt":"Joia da Realidade","tr":"Gerçeklik Taşı","ja":"リアリティ・ストーン","zh":"现实宝石","ar":"حجر الواقع"}'::jsonb, 'Reality Stone', '#EB232D', 3),
+    ('power_stone', '{"en":"Power Stone","nl":"Power Stone","es":"Gema del Poder","it":"Gemma del Potere","pt":"Joia do Poder","tr":"Güç Taşı","ja":"パワー・ストーン","zh":"力量宝石","ar":"حجر القوة"}'::jsonb, 'Power Stone', '#AF46FF', 4),
+    ('time_stone', '{"en":"Time Stone","nl":"Time Stone","es":"Gema del Tiempo","it":"Gemma del Tempo","pt":"Joia do Tempo","tr":"Zaman Taşı","ja":"タイム・ストーン","zh":"时间宝石","ar":"حجر الزمن"}'::jsonb, 'Time Stone', '#2DDC5F', 5),
+    ('soul_stone', '{"en":"Soul Stone","nl":"Soul Stone","es":"Gema del Alma","it":"Gemma dell''Anima","pt":"Joia da Alma","tr":"Ruh Taşı","ja":"ソウル・ストーン","zh":"灵魂宝石","ar":"حجر الروح"}'::jsonb, 'Soul Stone', '#FF8219', 6)
+) as v(code, names, model_node, colour, sort_order)
+join franchises f on f.code = 'mcu'
+on conflict (code) do nothing;
+
+-- ---------- easter_egg_discoveries.code ----------
+-- The fixed list of codes becomes: snake_case (check constraint), and one of
+-- the three extras that are not collectibles or a code in `collectibles`
+-- (trigger; a check constraint cannot query another table). No foreign key:
+-- the_watcher, stan_lee and snap are not collectibles. Rows that already
+-- exist are not checked again; a disabled collectible keeps its discoveries.
+alter table easter_egg_discoveries drop constraint if exists easter_egg_discoveries_code_check;
+alter table easter_egg_discoveries add constraint easter_egg_discoveries_code_check
+    check (code ~ '^[a-z0-9]+(_[a-z0-9]+)*$' and char_length(code) <= 40);
+
+-- Definer: clients only read enabled collectibles (RLS), the check must see all.
+create or replace function trg_easter_egg_discoveries_code()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+    -- NON_COLLECTIBLE_EXTRA_CODES (shared/catalog/collectibles.ts).
+    if new.code in ('the_watcher', 'stan_lee', 'snap') then
+        return new;
+    end if;
+    if exists (select 1 from collectibles c where c.code = new.code) then
+        return new;
+    end if;
+    raise exception 'unknown_extra_code: %', new.code using errcode = '23514';
+end;
+$$;
+
+drop trigger if exists trg_easter_egg_discoveries_code on easter_egg_discoveries;
+create trigger trg_easter_egg_discoveries_code
+    before insert or update of code on easter_egg_discoveries
+    for each row execute function trg_easter_egg_discoveries_code();
+
+revoke execute on function trg_easter_egg_discoveries_code() from public, anon, authenticated;
+
+-- ---------- RLS and grants ----------
+-- Public catalogue: anyone reads enabled items. No write policy and no write
+-- grant: admin writes go through the server (service role, fn_admin_write).
+alter table collectibles enable row level security;
+drop policy if exists "collectibles read enabled" on collectibles;
+create policy "collectibles read enabled" on collectibles for select using (enabled);
+revoke all on collectibles from anon, authenticated;
+grant select on collectibles to anon, authenticated;

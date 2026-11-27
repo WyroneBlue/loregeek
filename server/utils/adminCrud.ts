@@ -25,7 +25,7 @@ type FilterBuilder = any
 export type AuditAction = 'create' | 'update' | 'delete'
 
 /** Tables fn_admin_write accepts (it checks the same list). */
-export type AdminTable = 'titles' | 'quiz_questions' | 'badges' | 'ticket_providers' | 'context_summaries' | 'app_config' | 'reviews'
+export type AdminTable = 'titles' | 'quiz_questions' | 'badges' | 'ticket_providers' | 'context_summaries' | 'app_config' | 'reviews' | 'collectibles'
 
 export interface AdminContext {
     event: H3Event

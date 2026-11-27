@@ -96,6 +96,7 @@
         "tmdbNotice": "この製品は TMDB API を使用していますが、TMDB による承認または認定を受けたものではありません。",
         "tmdbLogo": "TMDB",
         "modelCredit": "The Watcher の 3D モデル：{author}（Sketchfab）による {model}、{license}、このアプリ向けに最適化。",
+        "stonesCredit": "インフィニティ・ストーンの 3D モデル：{author}（Sketchfab）による {model}、{license}。",
         "externalLink": "{label}、新しいウィンドウで開きます",
         "tmdbLink": "TMDB：The Movie Database、新しいウィンドウで開きます",
         "terms": "利用規約",

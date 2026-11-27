@@ -96,18 +96,63 @@ describe('the bust', () => {
         }
     })
 
-    it('stands far behind the rim of every timeline layout, with the same size on screen', () => {
+    it('stands far behind the rim of every timeline layout, always at his own size', () => {
         for (const shape of VIEW3D_SHAPES) {
             for (const count of [68, 61]) {
                 const radius = layoutReach(timelinePositions(shape, count))
                 for (const spot of Object.values(WATCHER_SPOTS).flat()) {
-                    const { position, scale } = watcherBustPlacement(spot, radius)
-                    const distance = Math.hypot(position[0], position[2])
-                    expect(distance).toBeGreaterThan(radius + 60)
-                    expect(scale / distance).toBeCloseTo(WATCHER_BUST.scale / WATCHER_BUST.distance, 6)
+                    for (const depth of [undefined, 0, 0.37, 1]) {
+                        const { position, scale } = watcherBustPlacement(spot, radius, depth)
+                        // Never near a card: well behind the rim of the layout.
+                        expect(Math.hypot(position[0], position[2])).toBeGreaterThan(radius + WATCHER_BUST.nearClearance - 1e-6)
+                        // True to scale: the distance never changes his size.
+                        expect(scale).toBe(WATCHER_BUST.scale)
+                    }
                 }
             }
         }
+    })
+
+    it('an unforced spawn stands at its own depth: near and large, or far away and small', () => {
+        const spot = WATCHER_SPOTS.universe[2]!
+        const reach = (depth?: number) => {
+            const { position, scale } = watcherBustPlacement(spot, 0, depth)
+            return { distance: Math.hypot(position[0], position[2]), middle: position[1] + scale * WATCHER_BUST.centre }
+        }
+        const near = reach(0)
+        const far = reach(1)
+        expect(near.distance).toBeCloseTo(WATCHER_BUST.nearDistance, 6)
+        expect(far.distance).toBeCloseTo(WATCHER_BUST.farDistance, 6)
+        // A little lower in the scene far away: seen from above he still shows higher on screen.
+        expect(near.middle - far.middle).toBeCloseTo(WATCHER_BUST.sink, 6)
+        // Nearer than the designed place, and further: he looks larger and smaller than there.
+        expect(near.distance).toBeLessThan(reach().distance)
+        expect(far.distance).toBeGreaterThan(reach().distance * 2)
+        // Steadily further in between, and clamped outside 0..1.
+        let last = near
+        for (const depth of [0.2, 0.4, 0.6, 0.8, 1]) {
+            const next = reach(depth)
+            expect(next.distance).toBeGreaterThan(last.distance)
+            expect(next.middle).toBeLessThanOrEqual(last.middle)
+            // Seen from a camera above the scene (the overview), further away is higher on screen.
+            const camera = { height: 13, back: 45 }
+            const angle = (at: typeof next) => Math.atan2(at.middle - camera.height, at.distance + camera.back)
+            expect(angle(next)).toBeGreaterThan(angle(last))
+            last = next
+        }
+        expect(reach(-3)).toEqual(near)
+        expect(reach(7)).toEqual(far)
+        // The direction stays the spot's.
+        const { position } = watcherBustPlacement(spot, 0, 0.5)
+        expect(Math.atan2(position[0], position[2])).toBeCloseTo(Math.atan2(spot[0], spot[2]), 6)
+    })
+
+    it('a wide layout leaves no room nearer than its rim: every depth stands behind it', () => {
+        const radius = 400
+        const near = watcherBustPlacement(WATCHER_SPOTS.universe[0]!, radius, 0)
+        const far = watcherBustPlacement(WATCHER_SPOTS.universe[0]!, radius, 1)
+        expect(Math.hypot(near.position[0], near.position[2])).toBeCloseTo(radius + WATCHER_BUST.nearClearance, 6)
+        expect(Math.hypot(far.position[0], far.position[2])).toBeCloseTo(radius + WATCHER_BUST.nearClearance, 6)
     })
 
     it('still gets a place when the spot is right above the centre', () => {

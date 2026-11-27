@@ -24,14 +24,32 @@
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
         />
+        <!-- Hidden collectibles (the hunt, useSceneCollectibles): floating around the globe (utils/stoneModel.ts, STONE_EARTH). -->
+        <HiddenStone
+            v-for="stone in stones"
+            :key="stone.code"
+            :code="stone.code"
+            :model="stone.model"
+            :colour="stone.colour"
+            :seed="stone.seed"
+            scene="earth"
+            :layout-radius="0"
+            :motion="motion"
+            :revealed="stone.revealed"
+            @found="$emit('stoneFound', stone.code)"
+            @screen="$emit('stoneScreen', stone.code, $event)"
+            @hover="$emit('stoneHover', stone.code, $event)"
+        />
     </TresCanvas>
 </template>
 
 <script setup lang="ts">
 import EarthGlobeScene from './EarthGlobeScene.vue'
+import HiddenStone from '../easter-eggs/HiddenStone.vue'
 import type { Location } from '#shared/schemas'
-import type { CameraCommand } from '~/types/universe'
+import type { CameraCommand, WatcherScreen } from '~/types/universe'
 import type { SceneInsets } from '~/utils/sceneFraming'
+import type { SceneStone } from '~/utils/stoneModel'
 
 defineProps<{
     places: Location[]
@@ -40,11 +58,16 @@ defineProps<{
     selectedCode: string | null
     command: CameraCommand | null
     insets: SceneInsets
+    /** Collectibles hidden in this scene (useSceneCollectibles). */
+    stones: SceneStone[]
 }>()
 
 defineEmits<{
     hover: [code: string | null]
     select: [code: string | null]
+    stoneFound: [code: string]
+    stoneScreen: [code: string, screen: WatcherScreen | null]
+    stoneHover: [code: string, over: boolean]
 }>()
 
 const { preset, motion, behaviour, colors, canvasKey } = useView3d()

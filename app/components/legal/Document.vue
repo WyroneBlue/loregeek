@@ -16,8 +16,8 @@
                 <template #controller><LegalValue :value="$t('legal.controllerPlaceholder')" /></template>
             </i18n-t>
         </section>
-        <!-- Hidden extra: the Soul Stone ("Waar je het minst kijkt"). -->
-        <EasterEggsInfinityStone code="soul_stone" class="ms-auto" />
+        <!-- A place where the hunt can hide a collectible: after the last section, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="legal" spot="page_end" class="ms-auto" />
     </article>
 </template>
 

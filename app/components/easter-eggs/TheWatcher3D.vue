@@ -29,10 +29,11 @@
 import {
     Group, Mesh, SkinnedMesh, LatheGeometry, SphereGeometry, TorusGeometry, PlaneGeometry, Vector2, Vector3, Object3D,
     MeshStandardMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, DoubleSide,
-    CanvasTexture, LinearFilter, AdditiveBlending, Color, Quaternion, Euler,
+    CanvasTexture, LinearFilter, AdditiveBlending, Color, Quaternion, Euler, Matrix4,
 } from 'three'
 import type { Material } from 'three'
 import { useLoop, useTres } from '@tresjs/core'
+import { DEFAULT_SCENE_BG } from '~/utils/view3d'
 import type { SceneColors, SceneMotion } from '~/utils/view3d'
 import type { WatcherVariant } from '~/types/universe'
 import {
@@ -143,8 +144,9 @@ for (const side of [-1, 1]) {
 }
 
 // The bust treatment, shared by the model's and the placeholder's materials:
-// - below the chest he dissolves (a dithered cut between two world heights,
-//   so the materials stay opaque and need no sorting);
+// - below the chest he dissolves: towards the cut his colour runs into the
+//   scene's background colour and a dithered cut lets the stars through, so
+//   the materials stay opaque (no sorting) and no edge shows in the open sky;
 // - his own colour is pulled to a cool grey shade (uColour brings some back);
 // - a rim of light along the outline (fresnel), added as emissive light.
 const RIM_COLOUR = new Color(0.107, 0.164, 0.32)
@@ -155,6 +157,7 @@ const bustUniforms = {
     uWatcherColour: { value: WATCHER_HIDDEN.colour },
     uWatcherFadeFrom: { value: props.position[1] + s * WATCHER_BUST.fadeFrom },
     uWatcherFadeTo: { value: props.position[1] + s * WATCHER_BUST.fadeTo },
+    uWatcherBackground: { value: new Color(props.colors?.background ?? DEFAULT_SCENE_BG) },
 }
 
 function asBust<T extends Material>(material: T): T {
@@ -170,22 +173,23 @@ uniform float uWatcherRimPower;
 uniform float uWatcherColour;
 uniform float uWatcherFadeFrom;
 uniform float uWatcherFadeTo;
-varying float vWatcherY;`)
+uniform vec3 uWatcherBackground;
+varying float vWatcherY;
+float watcherThere() {
+    return smoothstep(uWatcherFadeTo, uWatcherFadeFrom, vWatcherY);
+}`)
             .replace('#include <color_fragment>', `#include <color_fragment>
 {
-    float watcherThere = smoothstep(uWatcherFadeTo, uWatcherFadeFrom, vWatcherY);
     float watcherDither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-    if (watcherThere <= watcherDither) discard;
+    if (watcherThere() <= watcherDither) discard;
     float watcherGrey = dot(diffuseColor.rgb, vec3(0.3, 0.5, 0.2));
     diffuseColor.rgb = mix(watcherGrey * vec3(0.55, 0.65, 1.0), diffuseColor.rgb, uWatcherColour);
-    // Darker towards the cut, so the dissolving part sinks into the background.
-    diffuseColor.rgb *= watcherThere * watcherThere;
 }`)
             .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-{
-    float watcherThere = smoothstep(uWatcherFadeTo, uWatcherFadeFrom, vWatcherY);
-    totalEmissiveRadiance += uWatcherRim * watcherThere * watcherThere * pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), uWatcherRimPower);
-}`)
+totalEmissiveRadiance += uWatcherRim * pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), uWatcherRimPower);`)
+            // After tone mapping, before the colour space: the same path as the canvas clear colour.
+            .replace('#include <tonemapping_fragment>', `#include <tonemapping_fragment>
+gl_FragColor.rgb = mix(uWatcherBackground, gl_FragColor.rgb, watcherThere());`)
     }
     material.needsUpdate = true
     return material
@@ -231,10 +235,10 @@ const softDisc = createSoftDiscTexture()
 const discGeo = new PlaneGeometry(1, 1)
 
 // Eye lights: per eye a small pale core in a wider, cooler halo, both facing
-// the camera. They start at the placeholder's eyes and move to the model's
-// eye bones once it is in. The bones sit inside the head, so each light is
-// drawn towards the camera from its eye (same place on screen, in front of
-// the face).
+// the camera. They start at the placeholder's eyes and follow the model's eye
+// bones once it is in, so they turn and tilt with his head. The bones sit
+// inside the head, so each light is drawn towards the camera from its eye
+// (same place on screen, in front of the face).
 const EYE_FORWARD = 0.5
 const EYE_HALO = 0.45
 const EYE_HALO_SIZE: [number, number] = [0.62, 0.26]
@@ -264,7 +268,7 @@ const eyeCentres = eyeLights.map(eye => eye.position.clone())
 // Structural types: @pmndrs/pointer-events (Tres 5) augments Object3D, which
 // the nodes handed to traverse() do not pick up (see utils/watcherModel.ts).
 type Traversable = Pick<Object3D, 'traverse'>
-type Turnable = Pick<Object3D, 'quaternion' | 'getWorldQuaternion' | 'getWorldPosition'> & {
+type Turnable = Pick<Object3D, 'quaternion' | 'getWorldQuaternion' | 'getWorldPosition' | 'updateWorldMatrix'> & {
     parent: Pick<Object3D, 'getWorldQuaternion'> | null
 }
 
@@ -277,13 +281,20 @@ function findNode(root: Traversable, prefix: string): Turnable | null {
     return hits[0] ?? null
 }
 
-function placeEyeLights(model: Traversable) {
-    const at = new Vector3()
-    for (const [index, side] of (['Left', 'Right'] as const).entries()) {
+// The model's eye bones (left, right); empty while the placeholder shows.
+let eyeBones: Turnable[] = []
+
+function findEyeBones(model: Traversable) {
+    const bones = (['Left', 'Right'] as const).map(side => findNode(model, `${side}Eye`))
+    eyeBones = bones.every(bone => bone !== null) ? bones as Turnable[] : []
+    followEyeBones()
+}
+
+/** Moves the eye centres to where the eye bones are now (they move with the head). */
+function followEyeBones() {
+    for (const [index, bone] of eyeBones.entries()) {
         const centre = eyeCentres[index]
-        const bone = findNode(model, `${side}Eye`)
-        if (!centre || !bone) continue
-        centre.copy(body.worldToLocal(bone.getWorldPosition(at)))
+        if (centre) body.worldToLocal(bone.getWorldPosition(centre))
     }
 }
 
@@ -306,16 +317,17 @@ function readHeadRest(model: Traversable) {
     head = bone
 }
 
-// Haze: soft additive clouds over the chest, where he dissolves, and behind
+// Haze: soft additive clouds over the chest, where he dissolves, and around
 // the shoulders, in the scene's nebula tints, so he sinks into the background
-// instead of standing on it.
+// instead of standing on it. All of it lies in front of him: haze behind him
+// would light the sky around the dissolving chest and make its shape show.
 const HAZE: ReadonlyArray<{ at: [number, number, number], size: number, opacity: number }> = [
     { at: [0, 2.05, 0.9], size: 3.4, opacity: 0.09 },
     { at: [-1.1, 2.4, 0.6], size: 2.6, opacity: 0.07 },
     { at: [1.1, 2.5, 0.6], size: 2.6, opacity: 0.06 },
     { at: [0, 3.1, 0.9], size: 2.4, opacity: 0.035 },
-    { at: [-1.4, 3.2, -0.6], size: 2.8, opacity: 0.06 },
-    { at: [1.4, 3.4, -0.6], size: 2.6, opacity: 0.05 },
+    { at: [-1.4, 3.2, 0.6], size: 2.8, opacity: 0.06 },
+    { at: [1.4, 3.4, 0.6], size: 2.6, opacity: 0.05 },
 ]
 const DEFAULT_HAZE_TINTS = ['rgb(99, 102, 241)', 'rgb(20, 184, 166)', 'rgb(128, 90, 213)']
 const hazeTints = props.colors?.nebulae?.length ? props.colors.nebulae : DEFAULT_HAZE_TINTS
@@ -366,7 +378,7 @@ loadWatcherModel().then((model) => {
     disposeFigure(placeholder)
     body.add(model)
     body.updateWorldMatrix(true, true)
-    placeEyeLights(model)
+    findEyeBones(model)
     readHeadRest(model)
     emit('variant', 'model')
 }, (error: unknown) => {
@@ -379,6 +391,9 @@ const { onBeforeRender } = useLoop()
 let elapsed = 0
 let reveal = 0
 const toCamera = new Vector3()
+const eyeLine = new Vector3()
+const eyeUp = new Vector3()
+const eyeBasis = new Matrix4()
 
 // Blink: every 6 to 10 seconds the eye lights close for a moment.
 const BLINK_SECONDS = 0.18
@@ -430,18 +445,27 @@ onBeforeRender(({ delta }) => {
         headPitch += (wantPitch - headPitch) * ease
         headTurn.setFromEuler(headEuler.set(headPitch, headYaw, 0))
         head.quaternion.copy(headParentRest).invert().multiply(headTurn).multiply(headRest)
+        // The eye lights sit on the eye bones: bring those up to date with the turned head.
+        head.updateWorldMatrix(false, true)
+        followEyeBones()
     }
 
     if (camera.value) {
         const dx = camera.value.position.x - group.position.x
         const dz = camera.value.position.z - group.position.z
         group.rotation.y = Math.atan2(dx, dz)
+        const [left, right] = eyeCentres
         for (const [index, eye] of eyeLights.entries()) {
             const centre = eyeCentres[index]
-            if (!centre) continue
+            if (!centre || !left || !right) continue
             body.worldToLocal(toCamera.copy(camera.value.position)).sub(centre).normalize()
             eye.position.copy(centre).addScaledVector(toCamera, EYE_FORWARD)
-            eye.lookAt(camera.value.position)
+            // Facing the camera, with the long side along the line between his
+            // eyes as the camera sees it: the lights tilt with his head.
+            eyeLine.copy(right).sub(left)
+            eyeLine.addScaledVector(toCamera, -eyeLine.dot(toCamera)).normalize()
+            eyeUp.crossVectors(toCamera, eyeLine)
+            eye.quaternion.setFromRotationMatrix(eyeBasis.makeBasis(eyeLine, eyeUp, toCamera))
             eye.scale.set(1, open, 1)
         }
     }

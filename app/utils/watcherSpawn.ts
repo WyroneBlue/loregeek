@@ -7,7 +7,12 @@
  *   (the 6th scene), with the miss counter kept on this device;
  * - found before: 20% chance, so he still watches now and then;
  * - forced (test hook / dev `?watcher=1`, optional `&watcherSpot=0..5`): always;
- * - place: one of six fixed spots high up in the background of that scene.
+ * - place: one of six spots high up in the background of that scene, turned
+ *   to a random direction around the scene centre (same height and distance),
+ *   so he stands somewhere else every visit. The 3D bust also gets a random
+ *   depth: near and lower, or far away and high (utils/watcherModel.ts:
+ *   watcherBustPlacement). A forced spawn keeps the spot as it is and has no
+ *   depth, so tests know where he is.
  */
 import type { Vec3 } from './timelineLayout'
 
@@ -37,6 +42,20 @@ export const WATCHER_CHANCE_AGAIN = 0.2
 /** Misses in a row after which the next scene always has him (pity). */
 export const WATCHER_PITY_MISSES = 5
 
+/**
+ * Where he stands: a spot, for an unforced spawn followed by the depth of the
+ * 3D bust (0 = as near as he comes, 1 = as far and high as he goes).
+ */
+export type WatcherPlace = Vec3 | [x: number, y: number, z: number, depth: number]
+
+/** A spot turned around the scene's vertical axis: `turn` 0..1 is a full circle. */
+export function turnSpot(spot: Vec3, turn: number): Vec3 {
+    const angle = turn * Math.PI * 2
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    return [spot[0] * cos + spot[2] * sin, spot[1], spot[2] * cos - spot[0] * sin]
+}
+
 export interface WatcherRollInput {
     scene: WatcherScene
     /** "Verborgen extra's" setting. */
@@ -53,7 +72,7 @@ export interface WatcherRollInput {
 }
 
 export interface WatcherRoll {
-    position: Vec3 | null
+    position: WatcherPlace | null
     /** New miss counter; null = leave the stored counter alone. */
     misses: number | null
 }
@@ -78,7 +97,9 @@ export function rollWatcher(input: WatcherRollInput): WatcherRoll {
         ? input.spot
         : Math.min(spots.length - 1, Math.floor(input.random() * spots.length))
     const spot = spots[index] ?? spots[0]!
-    return { position: [spot[0], spot[1], spot[2]], misses }
+    if (input.forced) return { position: [spot[0], spot[1], spot[2]], misses }
+    const place = turnSpot(spot, input.random())
+    return { position: [place[0], place[1], place[2], input.random()], misses }
 }
 
 /** Deterministic random source for tests (Park-Miller, as the old scatter layouts). */

@@ -5,15 +5,19 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
     branchViews,
     computeProgress,
-    EXTRA_CODES,
+    DEFAULT_COLLECTIBLES,
     extrasCounts,
+    isExtraCode,
     legacyToDiscoveries,
     locationLockPhase,
     mergeGuestDiscoveries,
     mergeServerDiscoveries,
+    OTHER_EXTRA_CODES,
     phaseNumber,
     recordDiscovery,
+    sanitizeDiscoveries,
     shouldSnap,
+    SNAP_SET,
     splitLocationTitles,
     STONE_CODES,
     summarizeBranches,
@@ -23,6 +27,7 @@ import {
     type ExtraCode,
 } from '#shared/catalog'
 import { locations, mcuTitles, multiverseTitles, timelineBranches } from '~/data/catalog'
+import { useCollectiblesStore } from '~/stores/collectibles'
 import { useExtrasStore, type ExtrasRemote } from '~/stores/extras'
 import { useProfileStore, type ProfileRemote, type ProfileRow } from '~/stores/profile'
 import { useProgressStore, type ProgressRemote } from '~/stores/progress'
@@ -78,9 +83,9 @@ describe('multiverse universes', () => {
         expect(range('blade-verse')).toBe('1998-2004')
     })
 
-    it('multiverse titles never count toward the main progress (40 / 61 / 68 stay)', () => {
+    it('multiverse titles never count toward the main progress (40 / 67 / 79 stay)', () => {
         const statusOf = new Map(multiverseTitles.map(title => [title.slug, 'watched' as const]))
-        const expected = { simple: 40, in_depth: 61, extreme: 68 } as const
+        const expected = { simple: 40, in_depth: 67, extreme: 79 } as const
         for (const mode of ['simple', 'in_depth', 'extreme'] as const) {
             const slugs = titlesForMode(mcuTitles, mode).map(title => title.slug)
             expect(slugs).toHaveLength(expected[mode])
@@ -165,9 +170,35 @@ describe('location lock copy (no title name)', () => {
 })
 
 describe('discovery rules', () => {
-    it('codes: six stones plus the_watcher, stan_lee and snap', () => {
+    it('codes: the built-in set is the six stones; the_watcher, stan_lee and snap are the other extras', () => {
         expect(STONE_CODES).toHaveLength(6)
-        expect(EXTRA_CODES).toEqual([...STONE_CODES, 'the_watcher', 'stan_lee', 'snap'])
+        expect(DEFAULT_COLLECTIBLES.map(item => item.code)).toEqual([...STONE_CODES])
+        expect(DEFAULT_COLLECTIBLES.every(item => item.set === SNAP_SET && item.enabled)).toBe(true)
+        expect(OTHER_EXTRA_CODES).toEqual(['the_watcher', 'stan_lee', 'snap'])
+    })
+
+    it('a discovery code is any snake_case code of at most 40 characters', () => {
+        for (const code of ['space_stone', 'the_watcher', 'caps_shield', 'mjolnir', 'ring_1']) expect(isExtraCode(code)).toBe(true)
+        for (const code of ['', 'Space_Stone', 'space-stone', '_stone', 'stone_', 'two__parts', 'a'.repeat(41), 7, null]) expect(isExtraCode(code)).toBe(false)
+    })
+
+    it('a stored map keeps every well-formed code (also items that are not in the list today) and drops the rest', () => {
+        const clean = sanitizeDiscoveries({
+            space_stone: { foundAt: 'a', count: 1 },
+            caps_shield: { foundAt: 'b', count: 2.9 },
+            the_watcher: { foundAt: 'c', count: 3 },
+            'Not-A-Code': { foundAt: 'd', count: 1 },
+            mjolnir: { foundAt: 'e', count: 0 },
+            ring: { foundAt: 5, count: 1 },
+            orb: 'found',
+        })
+        expect(clean).toEqual({
+            space_stone: { foundAt: 'a', count: 1 },
+            caps_shield: { foundAt: 'b', count: 2 },
+            the_watcher: { foundAt: 'c', count: 3 },
+        })
+        expect(sanitizeDiscoveries(null)).toEqual({})
+        expect(sanitizeDiscoveries('x')).toEqual({})
     })
 
     it('a repeat keeps the first date and adds one to the count', () => {
@@ -181,14 +212,40 @@ describe('discovery rules', () => {
     it('extras counts and the snap trigger (sixth stone, once)', () => {
         let map: DiscoveryMap = {}
         for (const code of STONE_CODES.slice(0, 5)) map = recordDiscovery(map, code, 'a').map
-        expect(extrasCounts(map)).toMatchObject({ stonesFound: 5, stonesTotal: 6, found: 5, total: 9, allStones: false })
+        expect(extrasCounts(map)).toMatchObject({ itemsFound: 5, itemsTotal: 6, found: 5, total: 9, snapReady: false })
+        expect(extrasCounts(map).sets).toEqual([{ set: SNAP_SET, found: 5, total: 6 }])
         expect(shouldSnap(map)).toBe(false)
         map = recordDiscovery(map, 'soul_stone', 'b').map
-        expect(extrasCounts(map).stonesFound).toBe(6)
+        expect(extrasCounts(map).itemsFound).toBe(6)
         expect(shouldSnap(map)).toBe(true)
         map = recordDiscovery(map, 'snap', 'c').map
         expect(shouldSnap(map)).toBe(false)
         expect(extrasCounts(map)).toMatchObject({ found: 7, othersFound: 1, othersTotal: 3 })
+    })
+
+    it('counts and the Snap follow the list of collectibles, not a fixed list', () => {
+        const stone = (code: string, sort_order: number) => ({ ...DEFAULT_COLLECTIBLES[0]!, code, sort_order })
+        const shield = { ...DEFAULT_COLLECTIBLES[0]!, code: 'caps_shield', set: 'caps_shield', sort_order: 9 }
+        // A set of two stones and a single item of its own set.
+        const items = [stone('space_stone', 1), stone('mind_stone', 2), shield]
+        let map: DiscoveryMap = recordDiscovery({}, 'space_stone', 'a').map
+        map = recordDiscovery(map, 'caps_shield', 'a').map
+        expect(extrasCounts(map, items)).toMatchObject({ itemsFound: 2, itemsTotal: 3, total: 6, snapReady: false })
+        expect(extrasCounts(map, items).sets).toEqual([
+            { set: SNAP_SET, found: 1, total: 2 },
+            { set: 'caps_shield', found: 1, total: 1 },
+        ])
+        // A found code that is not in the list (disabled since) is not counted.
+        map = recordDiscovery(map, 'time_stone', 'a').map
+        expect(extrasCounts(map, items).itemsFound).toBe(2)
+        expect(shouldSnap(map, items)).toBe(false)
+        // The last item of the Snap's set completes it, whatever else is still hidden.
+        map = recordDiscovery(map, 'mind_stone', 'b').map
+        expect(shouldSnap(map, items)).toBe(true)
+        expect(shouldSnap(map)).toBe(false)
+        // No item of the Snap's set at all: never a Snap.
+        expect(shouldSnap(map, [shield])).toBe(false)
+        expect(extrasCounts(map, []).snapReady).toBe(false)
     })
 
     it('guest merge: earliest date, counts add up; server rows win except unsent codes', () => {
@@ -198,6 +255,8 @@ describe('discovery rules', () => {
         )
         expect(merged.the_watcher).toEqual({ foundAt: '2026-11-02T00:00:00Z', count: 3 })
         expect(merged.space_stone?.count).toBe(1)
+        // A code outside today's list moves in as well.
+        expect(mergeGuestDiscoveries({}, { caps_shield: { foundAt: 'a', count: 2 } })).toEqual({ caps_shield: { foundAt: 'a', count: 2 } })
         const sync = mergeServerDiscoveries(
             { stan_lee: { foundAt: 'a', count: 4 } },
             { stan_lee: { foundAt: 'a', count: 5 }, snap: { foundAt: 'b', count: 1 } },
@@ -252,7 +311,31 @@ describe('extras store', () => {
         expect(stored.found.space_stone.count).toBe(2)
         // A new session reads the same state.
         setActivePinia(createPinia())
-        expect(fresh().counts.stonesFound).toBe(1)
+        expect(fresh().counts.itemsFound).toBe(1)
+    })
+
+    it('the Snap is reported by the last item of its set only, from the loaded collectibles', async () => {
+        const extras = fresh()
+        const collectibles = useCollectiblesStore()
+        // The admin left two stones and added a shield.
+        await collectibles.load(async () => [
+            { ...DEFAULT_COLLECTIBLES[0]!, code: 'space_stone', sort_order: 1 },
+            { ...DEFAULT_COLLECTIBLES[1]!, code: 'mind_stone', sort_order: 2 },
+            { ...DEFAULT_COLLECTIBLES[2]!, code: 'caps_shield', set: 'caps_shield', sort_order: 3 },
+        ], storage)
+        expect(extras.counts).toMatchObject({ itemsFound: 0, itemsTotal: 3, total: 6 })
+        expect((await extras.record('space_stone')).snap).toBe(false)
+        expect((await extras.record('caps_shield')).snap).toBe(false)
+        expect((await extras.record('mind_stone')).snap).toBe(true)
+        // Until the Snap itself is recorded the set stays complete, but only its own items report it.
+        expect((await extras.record('the_watcher')).snap).toBe(false)
+        expect((await extras.record('caps_shield')).snap).toBe(false)
+        await extras.record('snap')
+        expect((await extras.record('mind_stone')).snap).toBe(false)
+        expect(extras.counts.sets).toEqual([
+            { set: SNAP_SET, found: 2, total: 2 },
+            { set: 'caps_shield', found: 1, total: 1 },
+        ])
     })
 
     it('reads and removes the pre-rebuild guest state once', () => {

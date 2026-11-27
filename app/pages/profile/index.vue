@@ -5,8 +5,10 @@
     <div class="flex flex-col gap-9 pt-4 pb-10 desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-x-16 desktop:pt-12" data-testid="profile-page">
         <div class="contents desktop:flex desktop:flex-col desktop:gap-10">
             <header class="order-1 flex flex-col gap-6 desktop:order-none">
-                <div class="flex items-center justify-between gap-3 desktop:hidden">
+                <div class="relative flex items-center justify-between gap-3 desktop:hidden">
                     <h1 class="type-display text-title leading-none text-fg">{{ $t('profile.title') }}</h1>
+                    <!-- Hunt slot in the free middle of the title row, beside the settings button (out of the flow). -->
+                    <EasterEggsCollectibleSlot area="profile" spot="header_side" class="absolute end-12 top-1/2 -translate-y-1/2" />
                     <UiIconButton class="-me-3" to="/settings" :label="$t('profile.settings')" :icon="Settings" data-testid="profile-settings-link" />
                 </div>
                 <h1 class="sr-only hidden desktop:block">{{ $t('profile.title') }}</h1>
@@ -100,6 +102,9 @@
             <ProfileCollection class="order-5 desktop:order-none" :items="overview.collection.value" />
             <ProfileRecentList class="hidden desktop:flex" :items="overview.recent.value" />
         </div>
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="profile" spot="page_end" class="order-last ms-auto desktop:col-span-2" />
     </div>
 </template>
 

@@ -47,14 +47,33 @@
             @variant="$emit('watcherVariant', $event)"
             @hover="$emit('watcherHover', $event)"
         />
+        <!-- Hidden collectibles (the hunt, useSceneCollectibles): outside the layout, however wide the shape is. -->
+        <HiddenStone
+            v-for="stone in stones"
+            :key="stone.code"
+            :code="stone.code"
+            :model="stone.model"
+            :colour="stone.colour"
+            :seed="stone.seed"
+            scene="universe"
+            :layout-radius="layoutRadius"
+            :motion="motion"
+            :revealed="stone.revealed"
+            @found="$emit('stoneFound', stone.code)"
+            @screen="$emit('stoneScreen', stone.code, $event)"
+            @hover="$emit('stoneHover', stone.code, $event)"
+        />
     </TresCanvas>
 </template>
 
 <script setup lang="ts">
 import UniverseScene from './UniverseScene.vue'
 import TheWatcher from '../easter-eggs/TheWatcher.vue'
+import HiddenStone from '../easter-eggs/HiddenStone.vue'
+import type { SceneStone } from '~/utils/stoneModel'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import { CARD_SCALES } from '~/utils/view3d'
+import type { WatcherPlace } from '~/utils/watcherSpawn'
 import { layoutReach, timelinePositions } from '~/utils/timelineLayout'
 import type { SceneInsets } from '~/utils/sceneFraming'
 
@@ -63,11 +82,13 @@ const props = defineProps<{
     focusedIndex: number
     hoveredSlug: string | null
     command: CameraCommand | null
-    watcherPosition: [number, number, number] | null
+    watcherPosition: WatcherPlace | null
     /** Pointer or keyboard focus is on The Watcher (canvas or his button). */
     watcherRevealed: boolean
     phaseMarkers: PhaseMarker[]
     insets: SceneInsets
+    /** Collectibles hidden in this scene (useSceneCollectibles). */
+    stones: SceneStone[]
 }>()
 
 defineEmits<{
@@ -80,11 +101,14 @@ defineEmits<{
     watcherScreen: [screen: WatcherScreen | null]
     watcherVariant: [variant: WatcherVariant]
     watcherHover: [over: boolean]
+    stoneFound: [code: string]
+    stoneScreen: [code: string, screen: WatcherScreen | null]
+    stoneHover: [code: string, over: boolean]
 }>()
 
 const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
 
-// The bust stands behind the whole layout, however wide the shape is.
+// The bust and the stones stand behind the whole layout, however wide the shape is.
 const layoutRadius = computed(() => layoutReach(
     timelinePositions(settings.value.shape, props.items.length, props.items.map(item => item.phase)),
 ))

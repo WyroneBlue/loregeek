@@ -157,6 +157,66 @@ export type Database = {
           },
         ];
       };
+      collectibles: {
+        Row: {
+          code: string;
+          colour: string;
+          created_at: string;
+          enabled: boolean;
+          franchise_id: number;
+          model_node: string;
+          model_url: string;
+          names: NonNullable<Json>;
+          placement_area: string | null;
+          placement_mode: string;
+          placement_slot: string | null;
+          set_code: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          colour: string;
+          created_at?: string;
+          enabled?: boolean;
+          franchise_id: number;
+          model_node: string;
+          model_url: string;
+          names: NonNullable<Json>;
+          placement_area?: string | null;
+          placement_mode?: string;
+          placement_slot?: string | null;
+          set_code: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          code?: string;
+          colour?: string;
+          created_at?: string;
+          enabled?: boolean;
+          franchise_id?: number;
+          model_node?: string;
+          model_url?: string;
+          names?: NonNullable<Json>;
+          placement_area?: string | null;
+          placement_mode?: string;
+          placement_slot?: string | null;
+          set_code?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "collectibles_franchise_id_fkey";
+            columns: ["franchise_id"];
+            isOneToOne: false;
+            referencedRelation: "franchises";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       context_summaries: {
         Row: {
           id: number;
@@ -1225,6 +1285,7 @@ export type Database = {
           chronology_index: number | null;
           franchise_id: number;
           id: number;
+          localized: Json | null;
           mcu_relevance_score: number | null;
           overview: string | null;
           phase: string | null;
@@ -1256,6 +1317,7 @@ export type Database = {
           chronology_index?: number | null;
           franchise_id: number;
           id?: number;
+          localized?: Json | null;
           mcu_relevance_score?: number | null;
           overview?: string | null;
           phase?: string | null;
@@ -1286,6 +1348,7 @@ export type Database = {
           chronology_index?: number | null;
           franchise_id?: number;
           id?: number;
+          localized?: Json | null;
           mcu_relevance_score?: number | null;
           overview?: string | null;
           phase?: string | null;

@@ -1,8 +1,10 @@
 /**
- * "Start bij favoriete held" (favoriteCharacter in the pre-rebuild app): the
- * 3D timeline opens at the hero's first title instead of "Hier ben je".
+ * "Start bij favoriete held" (favoriteCharacter in the pre-rebuild app): with
+ * "Starten bij" on `hero` the 3D timeline opens at the hero's first title.
  * Hero names are proper names (like title names) and are not translated.
  */
+import type { StartAt } from './view3d'
+
 export interface FavoriteHero {
     slug: string
     name: string
@@ -30,16 +32,37 @@ export const FAVORITE_HEROES: readonly FavoriteHero[] = Object.freeze([
     { name: 'Shang-Chi', slug: 'shang-chi', startSlug: 'shang-chi-and-the-legend-of-the-ten-rings' },
 ])
 
-/**
- * Index the 3D timeline opens at: the favourite hero's first title when it is
- * in the current list, otherwise "Hier ben je", otherwise the first title.
- */
-export function startIndex(slugs: readonly string[], favoriteHero: string | null, hereSlug: string | null): number {
-    const hero = favoriteHero ? FAVORITE_HEROES.find(entry => entry.slug === favoriteHero) : undefined
-    if (hero) {
-        const index = slugs.indexOf(hero.startSlug)
-        if (index >= 0) return index
+export interface StartOptions {
+    startAt: StartAt
+    favoriteHero: string | null
+    /** Today's "Hier ben je". */
+    hereSlug: string | null
+    /** Last focused title in the 3D view (`loregeek:3d-last-title`). */
+    lastSlug: string | null
+}
+
+/** Slug the chosen "Starten bij" option points at, before any fallback. */
+function startTarget(slugs: readonly string[], options: StartOptions): string | null {
+    switch (options.startAt) {
+        case 'beginning':
+            return slugs[0] ?? null
+        case 'resume':
+            return options.lastSlug
+        case 'hero':
+            return FAVORITE_HEROES.find(entry => entry.slug === options.favoriteHero)?.startSlug ?? null
+        default:
+            return options.hereSlug
     }
-    const here = hereSlug ? slugs.indexOf(hereSlug) : -1
+}
+
+/**
+ * Index the 3D timeline opens at ("Starten bij"): the chosen target when it
+ * is in the current list, otherwise "Hier ben je", otherwise the first title.
+ */
+export function startIndex(slugs: readonly string[], options: StartOptions): number {
+    const target = startTarget(slugs, options)
+    const index = target ? slugs.indexOf(target) : -1
+    if (index >= 0) return index
+    const here = options.hereSlug ? slugs.indexOf(options.hereSlug) : -1
     return Math.max(0, here)
 }

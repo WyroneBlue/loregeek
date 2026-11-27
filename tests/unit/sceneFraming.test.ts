@@ -16,7 +16,10 @@ import {
     NO_INSETS, TIMELINE_CARD, TIMELINE_FOV, type SceneInsets,
 } from '~/utils/sceneFraming'
 import { timelinePositions, type Vec3 } from '~/utils/timelineLayout'
-import { CARD_SCALES, VIEW3D_SHAPES } from '~/utils/view3d'
+import { VIEW3D_SHAPES } from '~/utils/view3d'
+
+/** Poster scales to check: card size is fixed at 1 since 3D settings v3; 1.25 keeps headroom for the old large size. */
+const CARD_SCALES = [0.8, 1, 1.25]
 
 interface Viewport { name: string, width: number, height: number, insets: SceneInsets }
 
@@ -172,7 +175,7 @@ describe.each(VIEWPORTS)('focused poster at $name', (viewport) => {
 
     it('at the closest zoom the focused poster (1.2x) just fits in the free zone', () => {
         const position = timelinePositions('helix', phases.length, phases)[10]!
-        for (const scale of Object.values(CARD_SCALES)) {
+        for (const scale of CARD_SCALES) {
             const pose = timelineFocusPose(position, scale, viewport.width, viewport.height, viewport.insets)
             const min = timelineFocusMinDistance(scale, viewport.width, viewport.height, viewport.insets)
             expect(min).toBeLessThan(pose.distance)
@@ -191,7 +194,7 @@ describe.each(VIEWPORTS)('focused poster at $name', (viewport) => {
         const zone = freeZone(viewport.width, viewport.height, viewport.insets)
         for (const shape of VIEW3D_SHAPES) {
             const position = timelinePositions(shape, phases.length, phases)[10]!
-            for (const scale of Object.values(CARD_SCALES)) {
+            for (const scale of CARD_SCALES) {
                 const half = (TIMELINE_CARD.height * scale * 1.2) / 2
                 const top = project(viewport, position, [position[0], position[1] + half, position[2]], scale)
                 const bottom = project(viewport, position, [position[0], position[1] - half, position[2]], scale)

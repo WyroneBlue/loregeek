@@ -7,10 +7,7 @@ import {
     type MultiverseCode,
     type UniverseSummary,
 } from '#shared/catalog'
-import { multiverseTitles, timelineBranches } from '~/data/catalog'
-
-/** The five universes outside Earth-616, counted from multiverse-titles.json (bundled data). */
-const SUMMARIES: readonly UniverseSummary[] = universeSummaries(multiverseTitles)
+import { timelineBranches } from '~/data/catalog'
 
 /**
  * Multiverse page state (phase 11). Multiverse titles can be ticked, but they
@@ -20,10 +17,11 @@ export function useUniverses() {
     const catalog = useCatalogStore()
     const progress = useProgressStore()
 
-    const universes = SUMMARIES
+    /** The five universes outside Earth-616, counted from multiverse-titles.json (posters follow the locale). */
+    const universes = computed<readonly UniverseSummary[]>(() => universeSummaries(catalog.multiverse))
 
     function universe(code: string): UniverseSummary | null {
-        return isMultiverseCode(code) ? (SUMMARIES.find(summary => summary.code === code) ?? null) : null
+        return isMultiverseCode(code) ? (universes.value.find(summary => summary.code === code) ?? null) : null
     }
 
     const watched = computed(() => {
@@ -42,7 +40,7 @@ export function useUniverses() {
 
     /** Name of a branch's source title; only ever called for unlocked branches. */
     function sourceTitleName(slug: string): string {
-        return catalog.title(slug)?.title ?? multiverseTitles.find(title => title.slug === slug)?.title ?? slug
+        return catalog.title(slug)?.title ?? catalog.multiverse.find(title => title.slug === slug)?.title ?? slug
     }
 
     return { universes, universe, branches, branchSummary, watched, watchedIn, sourceTitleName }

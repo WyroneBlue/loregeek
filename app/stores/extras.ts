@@ -1,6 +1,7 @@
 /**
- * Hidden extras (phase 11): the six Infinity Stones, The Watcher, Stan Lee and
- * the Snap. Local-first like progress:
+ * Hidden extras (phase 11): the collectibles (stores/collectibles.ts: the six
+ * Infinity Stones for the MCU), The Watcher, Stan Lee and the Snap.
+ * Local-first like progress:
  * - Guest: discoveries live in `loregeek:extras` on this device.
  * - Account: rows of easter_egg_discoveries (code, found_at, count), cached
  *   under `loregeek:extras:<userId>` with the codes that were not sent yet.
@@ -24,6 +25,8 @@ import {
     type DiscoveryMap,
     type ExtraCode,
 } from '#shared/catalog'
+import { SNAP_SET } from '#shared/catalog/collectibles'
+import { useCollectiblesStore } from './collectibles'
 import { getStorage, readJson, removeKey, STORAGE_KEYS, writeJson, type KeyValueStorage } from '~/utils/storage'
 
 /** Supabase adapter; implemented in plugins/progress-sync.client.ts. */
@@ -65,7 +68,9 @@ export const useExtrasStore = defineStore('extras', () => {
     let remote: ExtrasRemote | null = null
     let now: () => string = () => new Date().toISOString()
 
-    const counts = computed(() => extrasCounts(found.value))
+    /** Counts follow the collectibles that exist now (the admin's list). */
+    const collectibles = useCollectiblesStore()
+    const counts = computed(() => extrasCounts(found.value, collectibles.items))
     const codes = computed(() => Object.keys(found.value) as ExtraCode[])
 
     function has(code: ExtraCode): boolean {
@@ -112,14 +117,15 @@ export const useExtrasStore = defineStore('extras', () => {
     /**
      * Records a discovery (count + 1 on a repeat). Resolves after the first
      * attempt to save it to the account. `first` tells the caller to show the
-     * discovery moment; `snap` is true when this was the sixth stone.
+     * discovery moment; `snap` is true when this was the last item of the
+     * Snap's set (SNAP_SET, the Infinity Stones).
      */
     async function record(code: ExtraCode): Promise<{ first: boolean, discovery: Discovery, snap: boolean }> {
         const result = recordDiscovery(found.value, code, now())
         found.value = result.map
         if (owner.value && !unsent.value.includes(code)) unsent.value = [...unsent.value, code]
         persist()
-        const snap = shouldSnap(result.map)
+        const snap = collectibles.find(code)?.set === SNAP_SET && shouldSnap(result.map, collectibles.items)
         await send(code)
         return { first: result.first, discovery: result.map[code]!, snap }
     }

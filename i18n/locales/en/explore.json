@@ -161,7 +161,10 @@
         "title": "Hidden extras",
         "breadcrumb": "Explore",
         "intro": "Small surprises you run into along the way. There is no hurry and nothing expires.",
-        "stonesHeading": "Infinity Stones",
+        "sets": {
+            "infinity_stones": "Infinity Stones",
+            "other": "More finds"
+        },
         "stonesCount": "{found} of {total}",
         "foundOn": "Found {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Settings",
         "off": "Hidden extras are off. You can turn them back on in Settings.",
         "notFoundStatus": "Not found yet",
+        "spotLabel": "Something hidden",
         "stones": {
-            "spotLabel": "A hidden stone",
-            "button": "Infinity Stone",
             "space_stone": {
-                "name": "Space Stone",
-                "short": "SPACE",
-                "hint": "Near Explore"
+                "name": "Space Stone"
             },
             "mind_stone": {
-                "name": "Mind Stone",
-                "short": "MIND",
-                "hint": "Somewhere in the 3D timeline"
+                "name": "Mind Stone"
             },
             "reality_stone": {
-                "name": "Reality Stone",
-                "short": "REALITY",
-                "hint": "Between the worlds"
+                "name": "Reality Stone"
             },
             "power_stone": {
-                "name": "Power Stone",
-                "short": "POWER",
-                "hint": "Around a planet"
+                "name": "Power Stone"
             },
             "time_stone": {
-                "name": "Time Stone",
-                "short": "TIME",
-                "hint": "On Earth"
+                "name": "Time Stone"
             },
             "soul_stone": {
-                "name": "Soul Stone",
-                "short": "SOUL",
-                "hint": "Where you look least"
+                "name": "Soul Stone"
             }
         },
         "moment": {

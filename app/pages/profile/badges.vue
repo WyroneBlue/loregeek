@@ -18,6 +18,9 @@
         <BadgesBadgeGrid group="artifact" :items="artifacts" @select="openBadge" />
         <BadgesBadgeGrid group="milestone" :items="milestones" @select="openBadge" />
 
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="badges" spot="page_end" class="ms-auto" />
+
         <BadgesBadgeSheet v-model:open="sheetOpen" :code="selected" />
     </div>
 </template>

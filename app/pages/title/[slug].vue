@@ -42,6 +42,7 @@
             <div class="mx-auto max-w-content px-5 pb-9 tablet:px-gutter-d desktop:grid desktop:grid-cols-[minmax(0,1fr)_17.5rem] desktop:justify-between desktop:gap-12 min-[90rem]:grid-cols-[minmax(0,45rem)_21.25rem] desktop:pb-16">
                 <div class="flex min-w-0 flex-col gap-7 desktop:gap-5">
                     <TitleHero
+                        :poster-style="posterStyle(title.slug)"
                         :title="title.title"
                         :meta="meta"
                         :backdrop="backdrop"
@@ -196,10 +197,15 @@
                     <TitleRelatedTitles :titles="related" />
 
                     <TitleFacts class="desktop:hidden" :facts="facts" />
+
+                    <!-- Hunt slot after everything else, so nothing moves. -->
+                    <EasterEggsCollectibleSlot area="title" spot="page_end" class="ms-auto" />
                 </div>
 
-                <aside class="hidden flex-col gap-6 pt-2 desktop:flex" :aria-label="$t('titlePage.facts.label')">
-                    <div class="w-55">
+                <aside class="relative hidden flex-col gap-6 pt-2 desktop:flex" :aria-label="$t('titlePage.facts.label')">
+                    <!-- Hunt slot in the free strip beside the poster, above the facts (out of the flow). -->
+                    <EasterEggsCollectibleSlot area="title" spot="facts_heading" class="absolute end-0 top-2" />
+                    <div class="w-55" :style="posterStyle(title.slug)">
                         <UiPoster :src="title.poster_url" :alt="title.title" size="fill" eager />
                     </div>
                     <TitleFacts :facts="facts" />
@@ -241,7 +247,7 @@ import {
 } from '#shared/catalog'
 import type { AnyTitle, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
-import { contextSummaries, multiverseTitles } from '~/data/catalog'
+import { contextSummaries } from '~/data/catalog'
 
 definePageMeta({ layoutWidth: 'full' })
 
@@ -251,6 +257,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const catalog = useCatalogStore()
+const { posterStyle } = useSharedPoster()
 const settings = useSettingsStore()
 const progress = useProgressStore()
 const toast = useToast()
@@ -260,7 +267,7 @@ const { isCovered, reveal, conceal, isRevealed } = useSpoilerFilter()
 const { fetchCredits } = useTMDB()
 
 const slug = computed(() => String(route.params.slug ?? ''))
-const title = computed<AnyTitle | undefined>(() => catalog.title(slug.value) ?? multiverseTitles.find(entry => entry.slug === slug.value))
+const title = computed<AnyTitle | undefined>(() => catalog.title(slug.value) ?? catalog.multiverse.find(entry => entry.slug === slug.value))
 
 useHead({ title: () => title.value?.title ?? t('titlePage.error.notFoundTitle') })
 

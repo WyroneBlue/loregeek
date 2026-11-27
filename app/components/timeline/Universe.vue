@@ -15,6 +15,8 @@
             :data-watcher="watcherVisible ? settings.watcherStyle : undefined"
             :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
             :data-watcher-revealed="watcherVisible && watcherRevealed ? 'true' : undefined"
+            :data-stones="stonesAttr"
+            :data-hunt="huntAttr"
             :data-focus-mode="focusMode ? 'on' : undefined"
             :data-scene-insets="insetsAttr"
             :data-focus-y="focusY ?? undefined"
@@ -30,6 +32,7 @@
                     :watcher-revealed="watcherRevealed"
                     :phase-markers="phaseMarkers"
                     :insets="insets"
+                    :stones="sceneStones"
                     @hover="hoveredSlug = $event"
                     @select="focus($event)"
                     @update:focused-index="focus($event)"
@@ -39,15 +42,39 @@
                     @watcher-screen="watcherScreen = $event"
                     @watcher-variant="watcherVariant = $event"
                     @watcher-hover="watcherHover = $event"
+                    @stone-found="onStoneFound"
+                    @stone-screen="onStoneScreen"
+                    @stone-hover="onStoneHover"
                 />
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
             <EasterEggsWatcherButton :screen="watcherVisible ? watcherInZone : null" @found="onWatcherFound" @reveal="watcherPeek = $event" />
+            <!-- 4 · Hidden extra: whatever the hunt hides in this scene today; a labelled button over it while it is in view. -->
+            <EasterEggsSpotButton
+                v-for="stone in stoneButtons"
+                :key="stone.code"
+                :screen="stone.screen"
+                :label="$t('extras.spotLabel')"
+                :testid="`collectible-${stone.code}`"
+                @found="onStoneFound(stone.code)"
+                @reveal="onStonePeek(stone.code, $event)"
+            />
 
             <!-- Focus mode: only the scene and this way back. -->
             <div v-if="focusMode" class="absolute end-4 top-4 z-20 tablet:end-gutter-d">
-                <ThreePillButton :icon="Minimize2" :label="$t('three.camera.focusExit')" data-testid="focus-mode-exit" @click="exitFocusMode" />
+                <button
+                    ref="focusExitButton"
+                    type="button"
+                    class="inline-flex h-11 items-center gap-2 rounded-card border border-border bg-bg-raised px-3.5 text-sm font-semibold text-fg shadow-raised transition-colors duration-150 hover:bg-surface"
+                    aria-keyshortcuts="Escape F"
+                    data-testid="focus-mode-exit"
+                    @click="exitFocusMode"
+                >
+                    <Minimize2 class="size-4.5 shrink-0" aria-hidden="true" />
+                    {{ $t('three.camera.focusExit') }}
+                    <kbd class="hidden rounded-sm border border-border-strong px-1 font-body text-[0.6875rem] leading-4 text-fg-muted desktop:inline" aria-hidden="true">{{ EXIT_KEY }}</kbd>
+                </button>
             </div>
 
             <!-- Mobile and tablet (LRGUI, OJBCX; v2 XCpku). -->
@@ -55,7 +82,7 @@
                 v-show="!focusMode"
                 class="pointer-events-none absolute inset-0 flex flex-col pb-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:pb-0 desktop:hidden"
             >
-                <!-- 1 · Top band: header, phase chips and the stone button on a scrim. -->
+                <!-- 1 · Top band: header and phase chips on a scrim. -->
                 <TimelineUniverseBand ref="mobileBand" class="flex flex-col pb-1 tablet:pt-16">
                     <header class="pointer-events-auto flex h-16 items-center justify-between gap-3 ps-5 pe-4 tablet:px-gutter-d">
                         <h1 class="type-display text-title leading-none text-fg">{{ $t('timeline.title') }}</h1>
@@ -70,10 +97,6 @@
                             </li>
                         </ul>
                     </nav>
-                    <!-- 4 · Hidden extra: the Mind Stone ("Ergens in de 3D-tijdlijn"), a fixed button in the band. -->
-                    <div class="flex h-11 items-center justify-end px-3 pt-1 tablet:px-gutter-d" data-testid="scene-tools">
-                        <EasterEggsInfinityStone code="mind_stone" labelled />
-                    </div>
                 </TimelineUniverseBand>
 
                 <div class="flex-1" />
@@ -109,7 +132,7 @@
                             data-testid="selected-title"
                         >
                             <NuxtLink :to="`/title/${focused.title.slug}`" class="flex min-w-0 flex-1 items-center gap-3 rounded-control-inner">
-                                <span class="w-13 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
+                                <span class="w-13 shrink-0" :style="posterStyle(focused.title.slug)"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
                                 <span class="flex min-w-0 flex-1 flex-col gap-0.75">
                                     <span class="text-xs font-semibold text-accent">{{ focusLabel(false) }}</span>
                                     <span class="truncate text-[1.0625rem] font-semibold text-fg" data-testid="selected-title-name">{{ focused.title.title }}</span>
@@ -149,56 +172,80 @@
                 </section>
             </div>
 
-            <!-- Desktop (nPwc3, mqcvj; v2 QSnfV). -->
+            <!-- Desktop, variant A (Rwxnh, zUSUN, n6XCJ3): the scene runs edge to
+                 edge; the controls float over it in four groups. Top start: the
+                 Overzicht panel and List/3D. Top end: Weergave and Focus. Bottom
+                 end: the camera. Bottom centre: the selected title with the scrubber. -->
             <div v-show="!focusMode" class="pointer-events-none absolute inset-0 hidden desktop:block">
-                <!-- 1 · Top band under the navigation, with (4) the stone button at the end. -->
-                <TimelineUniverseBand ref="desktopBand" class="absolute inset-x-0 top-0 flex h-44 items-start justify-end px-6 pt-20">
-                    <EasterEggsInfinityStone code="mind_stone" labelled />
-                </TimelineUniverseBand>
-
-                <aside
-                    ref="desktopAside"
-                    class="pointer-events-auto absolute start-10 top-25 flex max-h-[calc(100dvh-15.5rem)] w-80 flex-col gap-5 overflow-y-auto rounded-sheet border border-border bg-bg-raised p-6"
-                    data-testid="scene-side-panel"
+                <div
+                    ref="desktopTopBar"
+                    :class="[TOOLBAR, 'start-4 top-[calc(var(--lg-nav-height)+1rem)]']"
+                    data-testid="scene-toolbar-start"
                     data-zoomable
                 >
-                    <h1 class="type-display text-[2.75rem] leading-none text-fg">{{ $t('timeline.title') }}</h1>
-                    <TimelineViewToggle block />
-                    <nav class="flex flex-col gap-1" :aria-labelledby="`${uid}-jump`">
-                        <p :id="`${uid}-jump`" class="text-meta font-semibold text-fg-2">{{ $t('timeline.jump.label') }}</p>
-                        <ul class="flex flex-col gap-1">
-                            <li v-for="group in phases" :key="group.key">
-                                <button
-                                    type="button"
-                                    :disabled="group.firstIndex < 0"
-                                    :aria-current="group.key === focusedPhaseKey ? 'true' : undefined"
-                                    :class="[
-                                        'flex min-h-11 w-full items-center justify-between rounded-control-inner px-3 text-sm transition-colors duration-150 disabled:opacity-40',
-                                        group.key === focusedPhaseKey ? 'bg-surface font-semibold text-fg' : 'font-medium text-fg-2 hover:bg-surface/60',
-                                    ]"
-                                    @click="jumpToPhase(group.key)"
-                                >
-                                    <span>{{ group.label }}</span>
-                                    <span class="text-meta font-normal text-fg-muted" :aria-label="$t('timeline.jump.countLabel', { watched: group.watched, total: group.total })">
-                                        {{ $t('timeline.jump.count', { watched: group.watched, total: group.total }) }}
-                                    </span>
-                                </button>
-                            </li>
-                        </ul>
-                    </nav>
+                    <button
+                        type="button"
+                        :class="TOOLBAR_BUTTON"
+                        :aria-expanded="view3d.overviewOpen"
+                        :aria-controls="`${uid}-overview`"
+                        :aria-label="view3d.overviewOpen ? $t('timeline.overview.hide') : $t('timeline.overview.show')"
+                        data-testid="overview-toggle"
+                        @click="view3d.setOverviewOpen(!view3d.overviewOpen)"
+                    >
+                        <component :is="view3d.overviewOpen ? PanelLeftClose : PanelLeftOpen" class="size-4.5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                        <span v-if="!view3d.overviewOpen" aria-hidden="true">{{ $t('timeline.overview.title') }}</span>
+                    </button>
+                    <span class="h-6 w-px bg-border" aria-hidden="true" />
+                    <TimelineViewToggle bare />
+                </div>
+
+                <Transition name="lg-popover">
+                    <aside
+                        v-if="view3d.overviewOpen"
+                        :id="`${uid}-overview`"
+                        ref="desktopAside"
+                        class="pointer-events-auto absolute start-4 top-[calc(var(--lg-nav-height)+5rem)] flex max-h-[calc(100dvh-var(--lg-nav-height)-16.5rem)] w-76 origin-top-left flex-col overflow-hidden rounded-sheet border border-border bg-bg-raised shadow-raised rtl:origin-top-right"
+                        data-testid="scene-side-panel"
+                        data-zoomable
+                    >
+                        <TimelineUniverseOverview
+                            :items="items"
+                            :groups="phases"
+                            :focused-index="focusedIndex"
+                            :here-slug="hereSlug"
+                            @jump="jumpToPhase"
+                            @focus="focus"
+                        />
+                    </aside>
+                </Transition>
+
+                <div :class="[TOOLBAR, 'end-4 top-[calc(var(--lg-nav-height)+1rem)]']" data-testid="scene-toolbar-end" data-zoomable>
                     <button
                         ref="desktopSettingsButton"
                         type="button"
+                        :class="[TOOLBAR_BUTTON, settingsOpen && 'bg-surface']"
                         :aria-expanded="settingsOpen"
                         :aria-controls="`${uid}-popover`"
-                        class="inline-flex min-h-11 w-fit items-center gap-2 rounded-control border border-accent bg-surface px-3 text-sm font-semibold text-accent hover:bg-surface-hover"
                         data-testid="view3d-settings-open-desktop"
                         @click="settingsOpen = !settingsOpen"
                     >
-                        <SlidersHorizontal class="size-4" aria-hidden="true" />
+                        <SlidersHorizontal class="size-4.5 shrink-0" aria-hidden="true" />
                         {{ $t('three.settings.open') }}
                     </button>
-                </aside>
+                    <span class="h-6 w-px bg-border" aria-hidden="true" />
+                    <button
+                        ref="focusToggleButton"
+                        type="button"
+                        :class="TOOLBAR_BUTTON"
+                        aria-keyshortcuts="F"
+                        data-testid="focus-mode-desktop"
+                        @click="toggleFocus"
+                    >
+                        <Maximize2 class="size-4.5 shrink-0" aria-hidden="true" />
+                        {{ $t('three.camera.focus') }}
+                        <kbd class="rounded-sm border border-border-strong px-1 font-body text-[0.6875rem] leading-4 text-fg-muted" aria-hidden="true">{{ FOCUS_KEY }}</kbd>
+                    </button>
+                </div>
 
                 <div
                     v-if="settingsOpen && isDesktop"
@@ -206,7 +253,7 @@
                     ref="popoverEl"
                     role="dialog"
                     :aria-labelledby="`${uid}-popover-title`"
-                    class="pointer-events-auto absolute start-95 top-25 z-10 flex max-h-[calc(100dvh-15.5rem)] w-85 flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised"
+                    class="pointer-events-auto absolute end-4 top-[calc(var(--lg-nav-height)+5rem)] z-10 flex max-h-[calc(100dvh-var(--lg-nav-height)-6rem)] w-85 origin-top-right flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised rtl:origin-top-left"
                     @keydown.esc.stop="closeSettings"
                 >
                     <div class="flex items-center justify-between gap-2">
@@ -216,80 +263,99 @@
                     <ThreeView3dSettings />
                 </div>
 
-                <!-- 2 · Full-width dock: camera controls with (5) the hint, then the selected title. -->
+                <!-- Camera: a rail at the bottom end, like a map. -->
                 <div
+                    ref="desktopRail"
+                    :class="[TOOLBAR, 'end-4 bottom-4 flex-col']"
+                    role="group"
+                    :aria-label="$t('three.camera.label')"
+                    data-testid="scene-camera"
+                    data-zoomable
+                >
+                    <button type="button" :class="RAIL_BUTTON" :disabled="hereIndex < 0" :aria-label="$t('three.camera.here')" :title="$t('three.camera.here')" @click="goHere">
+                        <LocateFixed class="size-5 text-accent" aria-hidden="true" />
+                    </button>
+                    <span class="h-px w-6 bg-border" aria-hidden="true" />
+                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.zoomIn')" :title="$t('three.camera.zoomIn')" @click="sendCommand('zoomIn')">
+                        <Plus class="size-5" aria-hidden="true" />
+                    </button>
+                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.zoomOut')" :title="$t('three.camera.zoomOut')" @click="sendCommand('zoomOut')">
+                        <Minus class="size-5" aria-hidden="true" />
+                    </button>
+                    <span class="h-px w-6 bg-border" aria-hidden="true" />
+                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.resetLabel')" :title="$t('three.camera.resetLabel')" @click="sendCommand('reset')">
+                        <RotateCcw class="size-5 rtl:-scale-x-100" aria-hidden="true" />
+                    </button>
+                </div>
+
+                <!-- The selected title and the scrubber, an island at the bottom centre. -->
+                <section
                     ref="desktopDock"
-                    class="pointer-events-auto absolute inset-x-0 bottom-0 flex min-h-29 items-center justify-between gap-8 border-t border-border bg-bg-raised px-10 py-4"
+                    class="pointer-events-auto absolute inset-x-0 bottom-4 mx-auto flex w-[min(48rem,calc(100%-10rem))] flex-col gap-3 rounded-sheet border border-border bg-bg-raised p-3 shadow-raised"
                     data-testid="scene-dock"
                     data-zoomable
                 >
-                    <div class="flex shrink-0 flex-col gap-2.5">
-                        <div class="flex gap-2" role="group" :aria-label="$t('three.camera.label')">
-                            <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" surface @click="goHere" />
-                            <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.resetLabel')" icon-only surface @click="sendCommand('reset')" />
-                            <ThreePillButton :icon="ZoomIn" :label="$t('three.camera.zoomIn')" icon-only surface @click="sendCommand('zoomIn')" />
-                            <ThreePillButton :icon="ZoomOut" :label="$t('three.camera.zoomOut')" icon-only surface @click="sendCommand('zoomOut')" />
-                            <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only surface data-testid="focus-mode-desktop" @click="toggleFocusMode" />
-                        </div>
-                        <p class="line-clamp-2 max-w-96 text-meta text-fg-muted" data-testid="scene-hint-desktop">{{ $t('timeline.view.hint') }}</p>
-                    </div>
-
-                    <section
+                    <div
                         v-if="focused"
-                        class="flex min-w-0 flex-1 items-center justify-end gap-6"
+                        class="flex items-center gap-4 ps-1"
+                        role="group"
                         :aria-label="focused.title.title"
                         data-testid="selected-title-desktop"
                     >
-                        <div class="flex min-w-0 max-w-82 flex-1 items-center gap-4">
-                            <span class="w-14 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
-                            <div class="flex min-w-0 flex-1 flex-col gap-1">
-                                <span class="truncate text-meta font-semibold text-accent">{{ focusLabel(true) }}</span>
-                                <h2 class="type-display truncate text-[2rem] leading-none text-fg">{{ focused.title.title }}</h2>
-                                <span class="truncate text-sm text-fg-muted">{{ focused.meta }}</span>
-                            </div>
+                        <NuxtLink :to="`/title/${focused.title.slug}`" class="w-12 shrink-0 rounded-poster" tabindex="-1" aria-hidden="true" :style="posterStyle(focused.title.slug)">
+                            <UiPoster :src="focused.title.poster_url" alt="" size="fill" />
+                        </NuxtLink>
+                        <div class="flex min-w-0 flex-1 flex-col gap-1">
+                            <p class="flex min-w-0 items-center gap-2 text-meta">
+                                <template v-if="focusedIsHere">
+                                    <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                                    <span class="shrink-0 font-semibold text-accent">{{ $t('timeline.here.label') }}</span>
+                                </template>
+                                <span class="truncate text-fg-muted">{{ positionLabel }}</span>
+                            </p>
+                            <h2 class="type-display truncate text-[1.75rem] leading-none text-fg">{{ focused.title.title }}</h2>
+                            <span class="truncate text-sm text-fg-muted">{{ focused.meta }}</span>
                         </div>
-                        <div class="flex shrink-0 gap-2.5">
-                            <UiButton
-                                v-if="focused.status !== 'watched'"
-                                variant="primary"
-                                block
-                                :icon="Check"
-                                @click="$emit('toggle', focused.title)"
-                            >
+                        <div class="flex shrink-0 gap-2">
+                            <UiButton v-if="focused.status !== 'watched'" variant="primary" :icon="Check" @click="$emit('toggle', focused.title)">
                                 {{ $t('timeline.view.markWatched') }}
                             </UiButton>
-                            <UiButton v-else variant="secondary" block :icon="CircleCheck" @click="$emit('toggle', focused.title)">
+                            <UiButton v-else variant="secondary" :icon="CircleCheck" @click="$emit('toggle', focused.title)">
                                 {{ $t('timeline.view.watched') }}
                             </UiButton>
                             <UiButton variant="secondary" :to="`/title/${focused.title.slug}`">{{ $t('timeline.view.open') }}</UiButton>
                         </div>
-                        <div v-if="settings.prevNext" class="flex w-36 shrink-0 flex-col">
-                            <button
-                                type="button"
-                                :disabled="!previous"
-                                class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
-                                :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
-                                data-testid="focus-prev-desktop"
-                                @click="step(-1)"
-                            >
-                                <ChevronLeft class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                                <span class="truncate">{{ previous?.title.title }}</span>
-                            </button>
-                            <button
-                                type="button"
-                                :disabled="!next"
-                                class="inline-flex min-h-11 min-w-0 items-center gap-1 text-meta font-medium text-fg-2 hover:text-fg disabled:invisible"
-                                :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
-                                data-testid="focus-next-desktop"
-                                @click="step(1)"
-                            >
-                                <span class="truncate">{{ next?.title.title }}</span>
-                                <ChevronRight class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                            </button>
-                        </div>
-                    </section>
-                    <p v-else class="text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
-                </div>
+                    </div>
+                    <p v-else class="px-1 py-3 text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
+
+                    <div v-if="items.length > 0" class="flex items-center gap-3 rounded-card bg-surface px-2 py-1.5">
+                        <button
+                            v-if="settings.prevNext"
+                            type="button"
+                            :disabled="!previous"
+                            class="flex h-12 shrink-0 items-center gap-1.5 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible"
+                            :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
+                            data-testid="focus-prev-desktop"
+                            @click="step(-1)"
+                        >
+                            <ChevronLeft class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                            <span class="w-7 shrink-0"><UiPoster :src="previous?.title.poster_url" alt="" size="fill" /></span>
+                        </button>
+                        <TimelineUniverseScrubber :items="items" :groups="phases" :focused-index="focusedIndex" :here-slug="hereSlug" @focus="focus" />
+                        <button
+                            v-if="settings.prevNext"
+                            type="button"
+                            :disabled="!next"
+                            class="flex h-12 shrink-0 items-center gap-1.5 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible"
+                            :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
+                            data-testid="focus-next-desktop"
+                            @click="step(1)"
+                        >
+                            <span class="w-7 shrink-0"><UiPoster :src="next?.title.poster_url" alt="" size="fill" /></span>
+                            <ChevronRight class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                        </button>
+                    </div>
+                </section>
             </div>
 
             <UiSheet
@@ -319,12 +385,14 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, Minimize2, RotateCcw, SlidersHorizontal, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, Minimize2, Minus, PanelLeftClose, PanelLeftOpen, Plus, RotateCcw, SlidersHorizontal, X } from 'lucide-vue-next'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import { phaseStarts, stepIndex } from '~/utils/timelineLayout'
 import { startIndex } from '~/utils/favoriteHeroes'
+import { getSessionStorage, readTimelinePosition, rememberedIndex, writeTimelinePosition } from '~/utils/timelinePosition'
+import { viewTransitionControl } from '~/utils/viewTransition'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 // The only way into three.js from here: a separate chunk, fetched once WebGL is confirmed.
@@ -362,7 +430,21 @@ const sceneItems = computed<UniverseItem[]>(() => props.items.map(entry => ({
 const hereIndex = computed(() => (props.hereSlug ? props.items.findIndex(entry => entry.title.slug === props.hereSlug) : -1))
 /** Opens at the favourite hero's first title (when chosen), else at "Hier ben je". */
 const openingIndex = () => startIndex(props.items.map(entry => entry.title.slug), settings.value.favoriteHero, props.hereSlug)
-const focusedIndex = ref(openingIndex())
+// Back from a title page, after a reload or a tab switch: the title that was
+// focused in this browser tab (utils/timelinePosition.ts), else the opening title.
+const sessionStore = import.meta.client ? getSessionStorage() : null
+const focusedIndex = ref(rememberedIndex(
+    props.items.map(entry => entry.title.slug),
+    readTimelinePosition(sessionStore).focusedSlug,
+    openingIndex(),
+))
+watch(() => props.items[focusedIndex.value]?.title.slug, (slug) => {
+    if (slug) writeTimelinePosition(sessionStore, { focusedSlug: slug })
+})
+const { posterStyle } = useSharedPoster()
+// The HTML around the scene (with the poster that morphs) is ready on mount;
+// the scene itself fades in, so the screen transition need not wait for it.
+onMounted(() => nextTick(() => viewTransitionControl.ready()))
 const hoveredSlug = ref<string | null>(null)
 const command = ref<CameraCommand | null>(null)
 const settingsOpen = ref(false)
@@ -392,16 +474,39 @@ onUnmounted(exitFocusMode)
 const sceneHost = ref<HTMLElement | null>(null)
 const mobileBand = ref<ComponentPublicInstance | null>(null)
 const mobilePanel = ref<HTMLElement | null>(null)
-const desktopBand = ref<ComponentPublicInstance | null>(null)
+const desktopTopBar = ref<HTMLElement | null>(null)
 const desktopAside = ref<HTMLElement | null>(null)
 const desktopDock = ref<HTMLElement | null>(null)
+const desktopRail = ref<HTMLElement | null>(null)
 const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     container: sceneHost,
-    top: [mobileBand, desktopBand],
+    top: [mobileBand, desktopTopBar],
     bottom: [mobilePanel, desktopDock],
     left: [desktopAside],
-    deps: [focusMode, () => focusedIndex.value, () => props.items.length],
+    right: [desktopRail],
+    deps: [focusMode, () => focusedIndex.value, () => props.items.length, () => view3d.overviewOpen],
 })
+
+/** Key caps shown next to Focus and Focus uit (key names, not translated). */
+const FOCUS_KEY = 'F'
+const EXIT_KEY = 'Esc'
+
+/** Desktop variant A: one style for every floating toolbar and its buttons. */
+const TOOLBAR = 'pointer-events-auto absolute flex items-center gap-1 rounded-card border border-border bg-bg-raised p-1 shadow-raised'
+const TOOLBAR_BUTTON = 'inline-flex h-11 shrink-0 items-center gap-2 rounded-control-inner px-3 text-sm font-semibold text-fg transition-colors duration-150 hover:bg-surface'
+const RAIL_BUTTON = 'inline-flex size-11 items-center justify-center rounded-control-inner text-fg transition-colors duration-150 hover:bg-surface disabled:pointer-events-none disabled:opacity-40'
+
+// Focus mode moves keyboard focus to its way out, and back to the toggle when it ends.
+const focusToggleButton = ref<HTMLButtonElement | null>(null)
+const focusExitButton = ref<HTMLButtonElement | null>(null)
+function toggleFocus() {
+    settingsOpen.value = false
+    toggleFocusMode()
+}
+watch(focusMode, (on) => nextTick(() => {
+    if (on) focusExitButton.value?.focus()
+    else if (isDesktop.value && (document.activeElement === document.body || !document.activeElement)) focusToggleButton.value?.focus()
+}))
 
 // Test hook (dev and E2E builds only): the focused poster's height on screen.
 const focusY = ref<number | null>(null)
@@ -412,6 +517,18 @@ const next = computed(() => props.items[focusedIndex.value + 1] ?? null)
 
 const keyOf = (entry: TimelineItem) => phaseKey((entry.title.phase ?? null) as PhaseLabel | null)
 const focusedPhaseKey = computed(() => (focused.value ? keyOf(focused.value) : null))
+const focusedIsHere = computed(() => focused.value?.title.slug === props.hereSlug)
+/** "Fase 1, titel 4 van 6" (the island shows "Hier ben je" next to it). */
+const positionLabel = computed(() => {
+    const entry = focused.value
+    if (!entry) return ''
+    const inPhase = props.items.filter(other => keyOf(other) === keyOf(entry))
+    return t('timeline.view.phaseLabelLong', {
+        phase: t(phaseLabelKey((entry.title.phase ?? null) as PhaseLabel | null)),
+        n: inPhase.indexOf(entry) + 1,
+        total: inPhase.length,
+    })
+})
 
 const phases = computed(() => props.groups.map(group => ({
     ...group,
@@ -492,6 +609,11 @@ function onKeydown(event: KeyboardEvent) {
         exitFocusMode()
         return
     }
+    if (event.key === 'f' || event.key === 'F') {
+        event.preventDefault()
+        toggleFocus()
+        return
+    }
     const rtl = document.documentElement.dir === 'rtl'
     const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
     const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
@@ -533,4 +655,10 @@ const watcherInZone = computed<WatcherScreen | null>(() => {
 function onWatcherFound() {
     void discover('the_watcher')
 }
+
+// The hunt's item of this scene hides somewhere outside the layout, somewhere else every visit (utils/stoneModel.ts).
+const {
+    sceneStones, stoneButtons, stonesAttr, huntAttr,
+    onFound: onStoneFound, onScreen: onStoneScreen, onHover: onStoneHover, onPeek: onStonePeek,
+} = useSceneCollectibles('scene_universe', freeZoneClearance)
 </script>

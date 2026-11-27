@@ -161,7 +161,10 @@
         "title": "隠し要素",
         "breadcrumb": "探索",
         "intro": "進むうちに出会える小さなサプライズです。急ぐ必要はなく、期限もありません。",
-        "stonesHeading": "インフィニティ・ストーン",
+        "sets": {
+            "infinity_stones": "インフィニティ・ストーン",
+            "other": "その他のアイテム"
+        },
         "stonesCount": "{total}個中{found}個",
         "foundOn": "{date}に発見",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "設定",
         "off": "隠し要素はオフです。設定からオンに戻せます。",
         "notFoundStatus": "未発見",
+        "spotLabel": "隠されたなにか",
         "stones": {
-            "spotLabel": "隠されたストーン",
-            "button": "インフィニティ・ストーン",
             "space_stone": {
-                "name": "スペース・ストーン",
-                "short": "スペース",
-                "hint": "探索の近く"
+                "name": "スペース・ストーン"
             },
             "mind_stone": {
-                "name": "マインド・ストーン",
-                "short": "マインド",
-                "hint": "3Dタイムラインのどこか"
+                "name": "マインド・ストーン"
             },
             "reality_stone": {
-                "name": "リアリティ・ストーン",
-                "short": "リアリティ",
-                "hint": "ワールドとワールドの間"
+                "name": "リアリティ・ストーン"
             },
             "power_stone": {
-                "name": "パワー・ストーン",
-                "short": "パワー",
-                "hint": "ある惑星の周り"
+                "name": "パワー・ストーン"
             },
             "time_stone": {
-                "name": "タイム・ストーン",
-                "short": "タイム",
-                "hint": "地球上"
+                "name": "タイム・ストーン"
             },
             "soul_stone": {
-                "name": "ソウル・ストーン",
-                "short": "ソウル",
-                "hint": "いちばん見ない場所"
+                "name": "ソウル・ストーン"
             }
         },
         "moment": {

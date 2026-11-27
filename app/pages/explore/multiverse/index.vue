@@ -79,6 +79,9 @@
                 </li>
             </ul>
         </section>
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="multiverse" spot="page_end" class="ms-auto" />
     </div>
 </template>
 

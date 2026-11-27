@@ -2,8 +2,9 @@
  * 3D view settings (OJBCX / mqcvj) and the List/3D choice on /timeline.
  * Pure: no three.js and no Vue, so stores, scenes and unit tests share it.
  * Stored per device under `loregeek:3d-settings` (stores/view3d.ts), with a
- * version number (`v`). Defaults equal the look of the rebuilt app, so nothing
- * changes for someone who never opens the settings. docs/3d-parity.md lists
+ * version number (`v`). v3 (docs/plan-3d-settings-v3.md) keeps a few clear
+ * choices: one graphics preset instead of quality, particles and Watcher
+ * style, a Besturing group and camera transitions. docs/3d-parity.md lists
  * where each option comes from in the pre-rebuild app.
  */
 import { FAVORITE_HEROES } from './favoriteHeroes'
@@ -13,8 +14,24 @@ export const VIEW3D_SHAPES = ['phase', 'galaxy', 'spiral', 'helix', 'grid', 'sph
 /** The nine Werelden layouts of the pre-rebuild app (usePlanetLayout there). */
 export const WORLDS_LAYOUTS = ['orbital', 'galaxy', 'spiral', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex'] as const
 export const VIEW3D_MOVEMENTS = ['snap', 'free'] as const
+/** Graphics preset (v3): one choice for render quality, particles, Watcher style and drift. */
+export const VIEW3D_GRAPHICS = ['best', 'standard', 'fast'] as const
+/** Which wheel direction steps forward through the timeline (`down` = the usual page direction). */
+export const SCROLL_FORWARDS = ['down', 'up'] as const
+export const SCROLL_SPEEDS = ['calm', 'normal', 'fast'] as const
+/**
+ * Which flick direction steps forward. Physical, not mirrored in RTL: a flick
+ * to the left moves the content left, whatever the reading direction.
+ */
+export const SWIPE_FORWARDS = ['left', 'right'] as const
+/** `focus`: the first tap focuses, a tap on the focused poster opens it; `open`: the first tap opens. */
+export const POSTER_CLICKS = ['focus', 'open'] as const
+/** Where the 3D timeline opens: the first title, the last focused one, "Hier ben je" or the favourite hero. */
+export const START_ATS = ['beginning', 'resume', 'next', 'hero'] as const
+/** Camera flight style between titles (Vloeiend / Vlot / Filmisch / Direct). */
+export const VIEW3D_TRANSITIONS = ['smooth', 'swift', 'cinematic', 'cut'] as const
+/** Render quality and particle density are internal to the graphics profiles since v3. */
 export const VIEW3D_QUALITIES = ['low', 'medium', 'high'] as const
-export const CARD_SIZES = ['small', 'medium', 'large'] as const
 export const PARTICLE_DENSITIES = ['low', 'medium', 'high'] as const
 export const WATCHER_STYLES = ['sprite', '3d'] as const
 /** The six scene themes of the pre-rebuild app; they only colour the 3D scenes, never the UI. */
@@ -26,67 +43,72 @@ export type View3dShape = (typeof VIEW3D_SHAPES)[number]
 export type WorldsLayout = (typeof WORLDS_LAYOUTS)[number]
 /** "Per titel" snaps the camera from title to title; "Vrij" lets the wheel zoom freely. */
 export type View3dMovement = (typeof VIEW3D_MOVEMENTS)[number]
+export type View3dGraphics = (typeof VIEW3D_GRAPHICS)[number]
+export type ScrollForward = (typeof SCROLL_FORWARDS)[number]
+export type ScrollSpeed = (typeof SCROLL_SPEEDS)[number]
+export type SwipeForward = (typeof SWIPE_FORWARDS)[number]
+export type PosterClick = (typeof POSTER_CLICKS)[number]
+export type StartAt = (typeof START_ATS)[number]
+export type View3dTransition = (typeof VIEW3D_TRANSITIONS)[number]
 export type View3dQuality = (typeof VIEW3D_QUALITIES)[number]
-export type CardSize = (typeof CARD_SIZES)[number]
 export type ParticleDensity = (typeof PARTICLE_DENSITIES)[number]
 export type WatcherStyle = (typeof WATCHER_STYLES)[number]
 export type SceneTheme = (typeof SCENE_THEMES)[number]
 export type TimelineView = (typeof TIMELINE_VIEWS)[number]
 
-/** Version of the stored blob; older blobs (no `v`) are read field by field. */
-export const VIEW3D_SETTINGS_VERSION = 2
+/**
+ * Version of the stored blob. v3 folded quality, particle density, Watcher
+ * style and drift into `graphics` and fixed card size, poster titles, phase
+ * labels, prev/next and camera follow. Older blobs are read field by field.
+ */
+export const VIEW3D_SETTINGS_VERSION = 3
 
 export interface View3dSettings {
     /** Weergave */
     shape: View3dShape
+    /** Werelden layout; kept while /explore/worlds exists. */
     worldsLayout: WorldsLayout
-    cardSize: CardSize
-    /** Phase names above the first poster of every phase. */
-    phaseLabels: boolean
-    /** Titels bij posters: the title is drawn on each poster. */
-    posterTitles: boolean
-    /** Camera */
-    movement: View3dMovement
-    /** Vorige/volgende-knoppen. */
-    prevNext: boolean
-    /** The camera follows the chosen title or world; off = it stays where you put it. */
-    cameraAutoReset: boolean
-    /** Posters and worlds float slowly around their place. */
-    layoutDrift: boolean
-    /** Dragging the globe turns it the other way. */
-    invertGlobeDrag: boolean
-    /** Slug of a hero in FAVORITE_HEROES; the 3D timeline opens at that hero's first title. */
-    favoriteHero: string | null
-    /** Sfeer */
     theme: SceneTheme
-    particleDensity: ParticleDensity
-    quality: View3dQuality
-    /** Extra's */
-    watcherStyle: WatcherStyle
+    graphics: View3dGraphics
+    /** Besturing */
+    movement: View3dMovement
+    scrollForward: ScrollForward
+    scrollSpeed: ScrollSpeed
+    swipeForward: SwipeForward
+    posterClick: PosterClick
+    startAt: StartAt
+    /** Slug of a hero in FAVORITE_HEROES; used when `startAt` is `hero`. */
+    favoriteHero: string | null
+    /** Dragging the globe turns it the other way (Aarde only). */
+    invertGlobeDrag: boolean
+    /** Beweging */
+    transition: View3dTransition
 }
 
 export const DEFAULT_VIEW3D_SETTINGS: Readonly<View3dSettings> = Object.freeze({
     shape: 'spiral',
     worldsLayout: 'orbital',
-    cardSize: 'medium',
-    phaseLabels: false,
-    posterTitles: true,
-    movement: 'snap',
-    prevNext: true,
-    cameraAutoReset: true,
-    layoutDrift: false,
-    invertGlobeDrag: false,
-    favoriteHero: null,
     theme: 'default',
-    particleDensity: 'medium',
-    quality: 'medium',
-    watcherStyle: 'sprite',
+    graphics: 'standard',
+    movement: 'snap',
+    scrollForward: 'down',
+    scrollSpeed: 'normal',
+    swipeForward: 'left',
+    posterClick: 'focus',
+    startAt: 'next',
+    favoriteHero: null,
+    invertGlobeDrag: false,
+    transition: 'smooth',
 })
 
 export const DEFAULT_TIMELINE_VIEW: TimelineView = 'list'
 
+function isOneOf<T extends string>(list: readonly T[], value: unknown): value is T {
+    return typeof value === 'string' && (list as readonly string[]).includes(value)
+}
+
 function oneOf<T extends string>(list: readonly T[], value: unknown, fallback: T): T {
-    return typeof value === 'string' && (list as readonly string[]).includes(value) ? (value as T) : fallback
+    return isOneOf(list, value) ? value : fallback
 }
 
 function bool(value: unknown, fallback: boolean): boolean {
@@ -97,26 +119,86 @@ function heroSlug(value: unknown): string | null {
     return typeof value === 'string' && FAVORITE_HEROES.some(hero => hero.slug === value) ? value : null
 }
 
-/** Reads a stored blob (any version); unknown or broken values fall back to the defaults field by field. */
+export interface GraphicsProfile {
+    quality: View3dQuality
+    particles: ParticleDensity
+    watcherStyle: WatcherStyle
+    /** Posters float slowly around their place (never under "Minder beweging"). */
+    drift: boolean
+}
+
+export const GRAPHICS_PROFILES: Readonly<Record<View3dGraphics, GraphicsProfile>> = Object.freeze({
+    best: { quality: 'high', particles: 'high', watcherStyle: '3d', drift: true },
+    standard: { quality: 'medium', particles: 'medium', watcherStyle: '3d', drift: false },
+    fast: { quality: 'low', particles: 'low', watcherStyle: 'sprite', drift: false },
+})
+
+/** v2 defaults, used to fill the fields a pre-v3 blob does not carry. */
+const V2_DEFAULTS: GraphicsProfile = { quality: 'medium', particles: 'medium', watcherStyle: 'sprite', drift: false }
+/** Tie-break order: the default first, then the light preset. */
+const GRAPHICS_TIE_ORDER: readonly View3dGraphics[] = ['standard', 'fast', 'best']
+
+const level = (value: View3dQuality | ParticleDensity) => VIEW3D_QUALITIES.indexOf(value as View3dQuality)
+
+/**
+ * The graphics preset closest to a pre-v3 blob (`quality`, `particleDensity`,
+ * `watcherStyle`, `layoutDrift`). Missing or broken fields take the v2
+ * defaults; the distance is a weighted L1 (quality counts double, it costs
+ * the most frame time). Ties go to standard, then fast. A blob without any of
+ * the four fields maps to standard.
+ */
+export function nearestGraphics(source: Record<string, unknown>): View3dGraphics {
+    const hasQuality = isOneOf(VIEW3D_QUALITIES, source.quality)
+    const hasParticles = isOneOf(PARTICLE_DENSITIES, source.particleDensity)
+    const hasWatcher = isOneOf(WATCHER_STYLES, source.watcherStyle)
+    const hasDrift = typeof source.layoutDrift === 'boolean'
+    if (!hasQuality && !hasParticles && !hasWatcher && !hasDrift) return 'standard'
+    const old: GraphicsProfile = {
+        quality: hasQuality ? source.quality as View3dQuality : V2_DEFAULTS.quality,
+        particles: hasParticles ? source.particleDensity as ParticleDensity : V2_DEFAULTS.particles,
+        watcherStyle: hasWatcher ? source.watcherStyle as WatcherStyle : V2_DEFAULTS.watcherStyle,
+        drift: hasDrift ? source.layoutDrift as boolean : V2_DEFAULTS.drift,
+    }
+    let best: View3dGraphics = 'standard'
+    let bestDistance = Number.POSITIVE_INFINITY
+    for (const key of GRAPHICS_TIE_ORDER) {
+        const profile = GRAPHICS_PROFILES[key]
+        const distance = 2 * Math.abs(level(profile.quality) - level(old.quality))
+            + Math.abs(level(profile.particles) - level(old.particles))
+            + (profile.watcherStyle === old.watcherStyle ? 0 : 1)
+            + (profile.drift === old.drift ? 0 : 1)
+        if (distance < bestDistance) {
+            best = key
+            bestDistance = distance
+        }
+    }
+    return best
+}
+
+/**
+ * Reads a stored blob (any version) field by field; unknown or broken values
+ * fall back to the defaults. Keyed on which fields are present, never on `v`:
+ * the store re-parses its own patched object, which carries no version.
+ */
 export function parseView3dSettings(raw: unknown): View3dSettings {
     const source = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
     const d = DEFAULT_VIEW3D_SETTINGS
+    const favoriteHero = heroSlug(source.favoriteHero)
     return {
         shape: oneOf(VIEW3D_SHAPES, source.shape, d.shape),
         worldsLayout: oneOf(WORLDS_LAYOUTS, source.worldsLayout, d.worldsLayout),
-        cardSize: oneOf(CARD_SIZES, source.cardSize, d.cardSize),
-        phaseLabels: bool(source.phaseLabels, d.phaseLabels),
-        posterTitles: bool(source.posterTitles, d.posterTitles),
-        movement: oneOf(VIEW3D_MOVEMENTS, source.movement, d.movement),
-        prevNext: bool(source.prevNext, d.prevNext),
-        cameraAutoReset: bool(source.cameraAutoReset, d.cameraAutoReset),
-        layoutDrift: bool(source.layoutDrift, d.layoutDrift),
-        invertGlobeDrag: bool(source.invertGlobeDrag, d.invertGlobeDrag),
-        favoriteHero: heroSlug(source.favoriteHero),
         theme: oneOf(SCENE_THEMES, source.theme, d.theme),
-        particleDensity: oneOf(PARTICLE_DENSITIES, source.particleDensity, d.particleDensity),
-        quality: oneOf(VIEW3D_QUALITIES, source.quality, d.quality),
-        watcherStyle: oneOf(WATCHER_STYLES, source.watcherStyle, d.watcherStyle),
+        graphics: isOneOf(VIEW3D_GRAPHICS, source.graphics) ? source.graphics : nearestGraphics(source),
+        movement: oneOf(VIEW3D_MOVEMENTS, source.movement, d.movement),
+        scrollForward: oneOf(SCROLL_FORWARDS, source.scrollForward, d.scrollForward),
+        scrollSpeed: oneOf(SCROLL_SPEEDS, source.scrollSpeed, d.scrollSpeed),
+        swipeForward: oneOf(SWIPE_FORWARDS, source.swipeForward, d.swipeForward),
+        posterClick: oneOf(POSTER_CLICKS, source.posterClick, d.posterClick),
+        // Before v3 a chosen favourite hero meant "start there".
+        startAt: oneOf(START_ATS, source.startAt, favoriteHero ? 'hero' : d.startAt),
+        favoriteHero,
+        invertGlobeDrag: bool(source.invertGlobeDrag, d.invertGlobeDrag),
+        transition: oneOf(VIEW3D_TRANSITIONS, source.transition, d.transition),
     }
 }
 
@@ -128,22 +210,21 @@ export function serializeView3dSettings(settings: View3dSettings): View3dSetting
 /**
  * Maps the pre-rebuild `lorely:settings` blob onto the 3D settings. Language,
  * "Minder beweging" and easter eggs are handled by migrateLegacySettings
- * (utils/storage.ts); autoplayTrailers has no 3D meaning and is dropped.
+ * (utils/storage.ts). Particle density, Watcher style and drift pick the
+ * nearest graphics preset; card size, phase labels, prev/next and camera
+ * follow are fixed since v3, and autoplayTrailers has no 3D meaning.
  */
 export function fromLegacyViewOptions(old: Record<string, unknown>): Partial<View3dSettings> {
     const result: Partial<View3dSettings> = {}
     if (old.scrollBehavior === 'snap' || old.scrollBehavior === 'free') result.movement = old.scrollBehavior
-    if (typeof old.scrollToNextEnabled === 'boolean') result.prevNext = old.scrollToNextEnabled
-    if (typeof old.showPhaseLabels === 'boolean') result.phaseLabels = old.showPhaseLabels
-    if (typeof old.cameraAutoReset === 'boolean') result.cameraAutoReset = old.cameraAutoReset
-    if (typeof old.layoutDrift === 'boolean') result.layoutDrift = old.layoutDrift
     if (typeof old.invertGlobeDrag === 'boolean') result.invertGlobeDrag = old.invertGlobeDrag
-    if ((CARD_SIZES as readonly unknown[]).includes(old.cardSize)) result.cardSize = old.cardSize as CardSize
-    if ((PARTICLE_DENSITIES as readonly unknown[]).includes(old.particleDensity)) result.particleDensity = old.particleDensity as ParticleDensity
-    if ((SCENE_THEMES as readonly unknown[]).includes(old.theme)) result.theme = old.theme as SceneTheme
-    if ((WATCHER_STYLES as readonly unknown[]).includes(old.watcherStyle)) result.watcherStyle = old.watcherStyle as WatcherStyle
+    if (isOneOf(SCENE_THEMES, old.theme)) result.theme = old.theme
+    if ('particleDensity' in old || 'watcherStyle' in old || 'layoutDrift' in old) result.graphics = nearestGraphics(old)
     const hero = heroSlug(old.favoriteCharacter)
-    if (hero) result.favoriteHero = hero
+    if (hero) {
+        result.favoriteHero = hero
+        result.startAt = 'hero'
+    }
     return result
 }
 
@@ -185,8 +266,11 @@ export function scenePreset(quality: View3dQuality, density: ParticleDensity): Q
     }
 }
 
-/** Kaartgrootte: poster scale in the 3D timeline. */
-export const CARD_SCALES: Readonly<Record<CardSize, number>> = Object.freeze({ small: 0.8, medium: 1, large: 1.25 })
+/** Render preset of a graphics choice: its quality with its particle density applied. */
+export function graphicsPreset(graphics: View3dGraphics): QualityPreset {
+    const profile = GRAPHICS_PROFILES[graphics]
+    return scenePreset(profile.quality, profile.particles)
+}
 
 /** Pixel ratio the renderer uses: the device ratio, capped by the preset. */
 export function cappedPixelRatio(quality: View3dQuality, deviceRatio: number): number {
@@ -211,20 +295,96 @@ export function flightDuration(motion: SceneMotion, seconds: number): number {
     return motion.animateCamera ? seconds : 0
 }
 
-export interface SceneBehaviour {
-    /** Posters/worlds drift: the setting, but never under "Minder beweging". */
-    drift: boolean
-    /** The camera follows the focused title or chosen world (it jumps under reduced motion). */
-    follow: boolean
+export interface TransitionProfile {
+    /** GSAP ease of a camera flight. */
+    ease: string
+    /** Multiplier on the scene's own flight durations (0 = the camera cuts). */
+    scale: number
+}
+
+/** "Overgang": smooth is the look before v3 (0.85 s per title, 1.3 s to the overview). */
+export const TRANSITION_PROFILES: Readonly<Record<View3dTransition, TransitionProfile>> = Object.freeze({
+    smooth: { ease: 'power3.inOut', scale: 1 },
+    swift: { ease: 'power2.out', scale: 0.55 },
+    cinematic: { ease: 'sine.inOut', scale: 2 },
+    cut: { ease: 'none', scale: 0 },
+})
+
+/** Rapid stepping (prev/next in quick succession) never flies longer than this, so the camera keeps pace. */
+export const RAPID_FLIGHT_SECONDS = 0.4
+
+export interface FlightProfile {
+    /** Seconds; 0 = set the end state at once. */
+    duration: number
+    ease: string
+}
+
+/**
+ * Duration and ease of one camera flight: the scene's base duration scaled
+ * by the chosen transition, capped at RAPID_FLIGHT_SECONDS (power2.out) while
+ * stepping fast. "Minder beweging" and `cut` always give 0.
+ */
+export function flightProfile(transition: View3dTransition, motion: SceneMotion, baseSeconds: number, rapid = false): FlightProfile {
+    const profile = TRANSITION_PROFILES[transition] ?? TRANSITION_PROFILES.smooth
+    const seconds = baseSeconds * profile.scale
+    if (!motion.animateCamera || seconds <= 0) return { duration: 0, ease: 'none' }
+    if (rapid) return { duration: Math.min(RAPID_FLIGHT_SECONDS, seconds), ease: 'power2.out' }
+    return { duration: seconds, ease: profile.ease }
+}
+
+export interface ScrollProfile {
+    /** Accumulated wheel pixels per title step (Per titel). */
+    step: number
+    /** Milliseconds after a step during which the wheel is ignored. */
+    cooldownMs: number
+    /** Multiplier on free wheel zoom and on the globe zoom. */
+    zoomFactor: number
+}
+
+export const SCROLL_PROFILES: Readonly<Record<ScrollSpeed, ScrollProfile>> = Object.freeze({
+    calm: { step: 100, cooldownMs: 250, zoomFactor: 0.6 },
+    normal: { step: 40, cooldownMs: 0, zoomFactor: 1 },
+    fast: { step: 20, cooldownMs: 0, zoomFactor: 1.7 },
+})
+
+export interface SceneControls {
+    /** Title step for a wheel turn with a positive deltaY (towards the user / "down"). */
+    wheelStep: 1 | -1
+    /** Title step for a flick to the left (physical; not mirrored in RTL). */
+    swipeStep: 1 | -1
+    scroll: ScrollProfile
+    posterClick: PosterClick
     /** +1 or -1: direction the globe turns for a horizontal drag. */
     globeDragDirection: 1 | -1
 }
 
-/** The camera and drift options after "Minder beweging" is applied. */
-export function sceneBehaviour(settings: Pick<View3dSettings, 'layoutDrift' | 'cameraAutoReset' | 'invertGlobeDrag'>, reducedMotion: boolean): SceneBehaviour {
+/**
+ * The "Besturing" settings as numbers for the scenes. Direction is applied
+ * here and by the timeline only, never in the shared pointer composable, so
+ * the globe zoom never flips with the timeline's scroll direction.
+ */
+export function sceneControls(settings: Pick<View3dSettings, 'scrollForward' | 'scrollSpeed' | 'swipeForward' | 'posterClick' | 'invertGlobeDrag'>): SceneControls {
     return {
-        drift: settings.layoutDrift && !reducedMotion,
-        follow: settings.cameraAutoReset,
+        wheelStep: settings.scrollForward === 'up' ? -1 : 1,
+        swipeStep: settings.swipeForward === 'right' ? -1 : 1,
+        scroll: SCROLL_PROFILES[settings.scrollSpeed] ?? SCROLL_PROFILES.normal,
+        posterClick: settings.posterClick,
+        globeDragDirection: settings.invertGlobeDrag ? 1 : -1,
+    }
+}
+
+export interface SceneBehaviour {
+    /** Posters/worlds drift: the graphics preset, but never under "Minder beweging". */
+    drift: boolean
+    /** +1 or -1: direction the globe turns for a horizontal drag. */
+    globeDragDirection: 1 | -1
+}
+
+/** Drift and globe direction after "Minder beweging" is applied. The camera always follows the focused title since v3. */
+export function sceneBehaviour(settings: Pick<View3dSettings, 'graphics' | 'invertGlobeDrag'>, reducedMotion: boolean): SceneBehaviour {
+    const profile = GRAPHICS_PROFILES[settings.graphics] ?? GRAPHICS_PROFILES.standard
+    return {
+        drift: profile.drift && !reducedMotion,
         globeDragDirection: settings.invertGlobeDrag ? 1 : -1,
     }
 }

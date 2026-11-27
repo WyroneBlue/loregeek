@@ -68,6 +68,10 @@
         </SettingsSection>
 
         <SettingsSection :title="$t('settings.sections.about')">
+            <!-- Hunt slot in the free end of the heading row (out of the flow). -->
+            <template #aside>
+                <EasterEggsCollectibleSlot area="settings" spot="about_end" class="absolute end-0 -top-3" />
+            </template>
             <SettingsRow :title="$t('settings.version')" :value="APP_VERSION" />
             <div class="flex items-start gap-4 px-5 py-4 desktop:items-center">
                 <a
@@ -108,6 +112,36 @@
                         :aria-label="$t('settings.externalLink', { label: WATCHER_MODEL_CREDIT.license.label })"
                         class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
                     >{{ WATCHER_MODEL_CREDIT.license.label }}</a>
+                </template>
+            </i18n-t>
+            <!-- CC BY 4.0 attribution for the Infinity Stones' 3D model (public/models/stones/CREDITS.txt). -->
+            <i18n-t keypath="settings.stonesCredit" tag="p" scope="global" class="px-5 py-4 text-sm text-fg-2 desktop:text-ui" data-testid="stones-credit">
+                <template #model>
+                    <a
+                        :href="STONES_MODEL_CREDIT.model.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: STONES_MODEL_CREDIT.model.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ STONES_MODEL_CREDIT.model.label }}</a>
+                </template>
+                <template #author>
+                    <a
+                        :href="STONES_MODEL_CREDIT.author.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: STONES_MODEL_CREDIT.author.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ STONES_MODEL_CREDIT.author.label }}</a>
+                </template>
+                <template #license>
+                    <a
+                        :href="STONES_MODEL_CREDIT.license.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: STONES_MODEL_CREDIT.license.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ STONES_MODEL_CREDIT.license.label }}</a>
                 </template>
             </i18n-t>
             <SettingsRow :title="$t('settings.terms')" to="/terms" />
@@ -170,7 +204,7 @@
 <script setup lang="ts">
 import { ArrowLeft, ChevronDown, ChevronRight } from 'lucide-vue-next'
 import type { PrivacySettings } from '~/stores/profile'
-import { APP_VERSION, TMDB_URL, WATCHER_MODEL_CREDIT } from '~/utils/appInfo'
+import { APP_VERSION, STONES_MODEL_CREDIT, TMDB_URL, WATCHER_MODEL_CREDIT } from '~/utils/appInfo'
 
 const { t } = useI18n()
 const settings = useSettingsStore()

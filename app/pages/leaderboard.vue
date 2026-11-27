@@ -6,6 +6,9 @@
             <h1 class="type-display text-title leading-none text-fg desktop:text-[3.5rem]">{{ $t('social.ranking.title') }}</h1>
         </header>
         <CommunityRankingPanel />
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="community" spot="page_end" class="ms-auto" />
     </div>
 </template>
 

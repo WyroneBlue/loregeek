@@ -15,6 +15,9 @@
             <CommunityFriendsPanel />
             <CommunityRankingPanel v-if="isDesktop" card />
         </div>
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="community" spot="page_end" class="ms-auto" />
     </div>
 </template>
 

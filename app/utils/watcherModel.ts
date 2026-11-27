@@ -71,17 +71,31 @@ export const WATCHER_BUST = Object.freeze({
     centre: 3.2,
     /** Radius of the hit sphere at scale 1. */
     radius: 1.0,
-    /** Distance from the scene centre, and the scale that keeps him large from there. */
+    /** His size in the scene. It is fixed: the further away he stands, the smaller he looks. */
+    scale: 36,
+    /** Designed distance from the scene centre (forced spawns), and at least this far behind the rim of the layout. */
     distance: 150,
-    scale: 30,
-    /** He always stands at least this far behind the rim of the layout. */
     clearance: 90,
+    /**
+     * An unforced spawn picks a depth between these distances from the scene
+     * centre; nearest never closer than `nearClearance` behind the rim of the
+     * layout, so he is never near a card. The camera looks down on the scene,
+     * so the further away he stands, the higher he shows on screen by himself:
+     * near he is large and low behind the cards, far away small and high in
+     * the open sky. The farthest stands `sink` lower in the scene, which keeps
+     * him below the top of the screen.
+     */
+    nearDistance: 110,
+    nearClearance: 60,
+    farDistance: 330,
+    sink: 10,
     /**
      * The middle of the bust lies this far below the spot's height: the camera
      * looks down on the scene, so something that far away would otherwise
-     * stand against the top of the screen.
+     * stand against the top of the screen. Not further down either: his head
+     * stays in the open sky above the cards, which only pass his chest.
      */
-    drop: 50,
+    drop: 25,
     /** How far the head turns after the pointer, in radians (yaw, pitch). */
     headYaw: 12 * Math.PI / 180,
     headPitch: 8 * Math.PI / 180,
@@ -94,23 +108,40 @@ export interface WatcherPlacement {
 
 /**
  * Where the bust stands for a spawn spot (utils/watcherSpawn.ts): in the
- * spot's direction from the scene centre, but WATCHER_BUST.distance away and
- * WATCHER_BUST.scale large, with the middle of the bust WATCHER_BUST.drop
- * below the spot's height. A layout wider than the default distance (zigzag
- * with many titles) pushes him back to `layoutRadius + clearance`; the scale
- * grows with the distance so he looks the same size.
+ * spot's direction from the scene centre, always WATCHER_BUST.scale large.
+ * His size never changes with the distance, so far away he really is smaller.
+ *
+ * With a `depth` (0..1, an unforced spawn) he stands anywhere between near
+ * (depth 0: `nearDistance`, or `nearClearance` behind the rim of a wider
+ * layout), where he is large and low on screen, and far away (depth 1:
+ * `farDistance`), where he is small and high on screen.
+ *
+ * Without a depth (forced spawns: tests, the dev hook) he stands at the
+ * designed place: WATCHER_BUST.distance away, or `clearance` behind the rim of
+ * a wider layout, and then lower in proportion so the camera sees him at the
+ * same angle. In both cases the middle of the bust starts WATCHER_BUST.drop
+ * below the spot's height.
  */
-export function watcherBustPlacement(spot: readonly [number, number, number], layoutRadius = 0): WatcherPlacement {
+export function watcherBustPlacement(spot: readonly [number, number, number], layoutRadius = 0, depth?: number): WatcherPlacement {
     const flat = Math.hypot(spot[0], spot[2])
     const dirX = flat > 0 ? spot[0] / flat : 0
     const dirZ = flat > 0 ? spot[2] / flat : -1
-    const { centre, drop } = WATCHER_BUST
-    const distance = Math.max(WATCHER_BUST.distance, layoutRadius + WATCHER_BUST.clearance)
-    const grow = distance / WATCHER_BUST.distance
-    const scale = WATCHER_BUST.scale * grow
-    // The drop grows with the distance too, so the camera sees him at the designed angle.
+    const { centre, drop, scale } = WATCHER_BUST
+    let distance: number
+    let middle: number
+    if (depth === undefined) {
+        distance = Math.max(WATCHER_BUST.distance, layoutRadius + WATCHER_BUST.clearance)
+        middle = spot[1] - drop * (distance / WATCHER_BUST.distance)
+    }
+    else {
+        const t = Math.min(1, Math.max(0, depth))
+        const nearest = Math.max(WATCHER_BUST.nearDistance, layoutRadius + WATCHER_BUST.nearClearance)
+        const farthest = Math.max(nearest, WATCHER_BUST.farDistance)
+        distance = nearest + (farthest - nearest) * t
+        middle = spot[1] - drop - WATCHER_BUST.sink * t
+    }
     return {
-        position: [dirX * distance, spot[1] - drop * grow - centre * scale, dirZ * distance],
+        position: [dirX * distance, middle - centre * scale, dirZ * distance],
         scale,
     }
 }
@@ -134,7 +165,7 @@ export interface WatcherLook {
     haze: number
 }
 
-export const WATCHER_HIDDEN: Readonly<WatcherLook> = { fill: 0.02, key: 0, rim: 0.3, colour: 0, eyes: 0.32, haze: 1 }
+export const WATCHER_HIDDEN: Readonly<WatcherLook> = { fill: 0.012, key: 0, rim: 0.18, colour: 0, eyes: 0.2, haze: 1 }
 export const WATCHER_REVEALED: Readonly<WatcherLook> = { fill: 0.12, key: 0.3, rim: 1.3, colour: 0.2, eyes: 1, haze: 0.4 }
 
 /** The look for a reveal amount in [0, 1] (0 = hidden, 1 = fully out of the dark). */

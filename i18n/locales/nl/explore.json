@@ -161,7 +161,10 @@
         "title": "Verborgen extra's",
         "breadcrumb": "Ontdek",
         "intro": "Kleine verrassingen die je onderweg tegenkomt. Er is geen haast en niets verloopt.",
-        "stonesHeading": "Infinity Stones",
+        "sets": {
+            "infinity_stones": "Infinity Stones",
+            "other": "Meer vondsten"
+        },
         "stonesCount": "{found} van {total}",
         "foundOn": "Gevonden {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Instellingen",
         "off": "Verborgen extra's staan uit. Je kunt ze weer aanzetten in Instellingen.",
         "notFoundStatus": "Nog niet gevonden",
+        "spotLabel": "Iets verstopts",
         "stones": {
-            "spotLabel": "Een verborgen steen",
-            "button": "Infinity Stone",
             "space_stone": {
-                "name": "Space Stone",
-                "short": "SPACE",
-                "hint": "Bij Ontdek"
+                "name": "Space Stone"
             },
             "mind_stone": {
-                "name": "Mind Stone",
-                "short": "MIND",
-                "hint": "Ergens in de 3D-tijdlijn"
+                "name": "Mind Stone"
             },
             "reality_stone": {
-                "name": "Reality Stone",
-                "short": "REALITY",
-                "hint": "Tussen de werelden"
+                "name": "Reality Stone"
             },
             "power_stone": {
-                "name": "Power Stone",
-                "short": "POWER",
-                "hint": "Rond een planeet"
+                "name": "Power Stone"
             },
             "time_stone": {
-                "name": "Time Stone",
-                "short": "TIME",
-                "hint": "Op aarde"
+                "name": "Time Stone"
             },
             "soul_stone": {
-                "name": "Soul Stone",
-                "short": "SOUL",
-                "hint": "Waar je het minst kijkt"
+                "name": "Soul Stone"
             }
         },
         "moment": {

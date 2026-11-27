@@ -161,7 +161,10 @@
         "title": "Gizli sürprizler",
         "breadcrumb": "Keşfet",
         "intro": "Yol boyunca karşına çıkan küçük sürprizler. Acelesi yok, hiçbir şeyin süresi dolmaz.",
-        "stonesHeading": "Sonsuzluk Taşları",
+        "sets": {
+            "infinity_stones": "Sonsuzluk Taşları",
+            "other": "Diğer buluntular"
+        },
         "stonesCount": "{found}/{total}",
         "foundOn": "Bulundu: {date}",
         "unknownName": "?",
@@ -175,38 +178,25 @@
         "settingsLink": "Ayarlar",
         "off": "Gizli sürprizler kapalı. Ayarlar'dan tekrar açabilirsin.",
         "notFoundStatus": "Henüz bulunmadı",
+        "spotLabel": "Gizli bir şey",
         "stones": {
-            "spotLabel": "Gizli bir taş",
-            "button": "Sonsuzluk Taşı",
             "space_stone": {
-                "name": "Uzay Taşı",
-                "short": "UZAY",
-                "hint": "Keşfet'in yakınında"
+                "name": "Uzay Taşı"
             },
             "mind_stone": {
-                "name": "Zihin Taşı",
-                "short": "ZİHİN",
-                "hint": "3D zaman çizelgesinde bir yerde"
+                "name": "Zihin Taşı"
             },
             "reality_stone": {
-                "name": "Gerçeklik Taşı",
-                "short": "GERÇEKLİK",
-                "hint": "Dünyaların arasında"
+                "name": "Gerçeklik Taşı"
             },
             "power_stone": {
-                "name": "Güç Taşı",
-                "short": "GÜÇ",
-                "hint": "Bir gezegenin etrafında"
+                "name": "Güç Taşı"
             },
             "time_stone": {
-                "name": "Zaman Taşı",
-                "short": "ZAMAN",
-                "hint": "Dünya'da"
+                "name": "Zaman Taşı"
             },
             "soul_stone": {
-                "name": "Ruh Taşı",
-                "short": "RUH",
-                "hint": "En az baktığın yerde"
+                "name": "Ruh Taşı"
             }
         },
         "moment": {

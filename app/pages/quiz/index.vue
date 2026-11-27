@@ -61,6 +61,9 @@
                 </template>
             </li>
         </ul>
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="quiz" spot="page_end" class="ms-auto" />
     </div>
 </template>
 

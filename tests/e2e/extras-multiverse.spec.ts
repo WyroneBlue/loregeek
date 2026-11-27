@@ -40,27 +40,39 @@ async function hasWebgl(page: Page): Promise<boolean> {
 
 const settle = (page: Page) => page.waitForTimeout(300)
 
+/**
+ * An E2E build hides nothing on its own; `?hunt=code:area[:slot]` (honoured in
+ * E2E builds) puts that collectible in that area for the visit.
+ */
+const EXPLORE_WITH_SPACE_STONE = '/explore?hunt=space_stone:explore'
+
 test.describe('Verborgen extra\'s', () => {
-    test('found extras carry a date, unfound ones a spoiler-safe hint', async ({ page }) => {
+    test('found items carry their name and date, hidden ones only a "?", never where they are', async ({ page }) => {
         await seed(page, { extras: { space_stone: { foundAt: AT, count: 1 }, the_watcher: { foundAt: AT, count: 1 }, stan_lee: { foundAt: AT, count: 3 } } })
         await page.goto('/explore/extras')
         await expect(page.getByRole('heading', { level: 1, name: 'Verborgen extra\'s' })).toBeVisible()
-        await expect(page.getByTestId('extras-stone-count')).toHaveText('1 van 6')
+        // One group per set, with its own count.
+        const set = page.getByTestId('extras-set-infinity_stones')
+        await expect(set.getByRole('heading', { level: 2, name: 'Infinity Stones' })).toBeVisible()
+        await expect(page.getByTestId('extras-count-infinity_stones')).toHaveText('1 van 6')
+        await expect(set.locator('[data-testid^="extras-item-"]')).toHaveCount(6)
 
-        const space = page.getByTestId('extras-stone-space_stone')
+        const space = page.getByTestId('extras-item-space_stone')
         await expect(space).toHaveAttribute('data-found', 'true')
-        await expect(space).toContainText('SPACE')
+        await expect(space).toContainText('Space Stone')
         await expect(space).toContainText('Gevonden 25 nov')
 
-        const mind = page.getByTestId('extras-stone-mind_stone')
-        await expect(mind).toHaveAttribute('data-found', 'false')
-        await expect(mind).toContainText('?')
-        await expect(mind).toContainText('Ergens in de 3D-tijdlijn')
-        await expect(mind).not.toContainText('MIND')
-        await expect(page.getByTestId('extras-stone-reality_stone')).toContainText('Tussen de werelden')
-        await expect(page.getByTestId('extras-stone-power_stone')).toContainText('Rond een planeet')
-        await expect(page.getByTestId('extras-stone-time_stone')).toContainText('Op aarde')
-        await expect(page.getByTestId('extras-stone-soul_stone')).toContainText('Waar je het minst kijkt')
+        // Still hidden: a "?" and "Nog niet gevonden", no name and no place.
+        for (const code of ['mind_stone', 'reality_stone', 'power_stone', 'time_stone', 'soul_stone']) {
+            const hidden = page.getByTestId(`extras-item-${code}`)
+            await expect(hidden).toHaveAttribute('data-found', 'false')
+            await expect(hidden).toContainText('?')
+            await expect(hidden).toContainText('Nog niet gevonden')
+            await expect(hidden).not.toContainText('Stone')
+        }
+        for (const hint of ['Bij Ontdek', 'Ergens in de 3D-tijdlijn', 'Tussen de werelden', 'Rond een planeet', 'Op aarde', 'Waar je het minst kijkt']) {
+            await expect(page.getByTestId('extras-page')).not.toContainText(hint)
+        }
 
         await expect(page.getByTestId('extras-row-the_watcher')).toContainText('Gevonden in Werelden · badge + 200 XP')
         await expect(page.getByTestId('extras-row-stan_lee')).toContainText('Kwam 3× langs')
@@ -69,41 +81,81 @@ test.describe('Verborgen extra\'s', () => {
         await expect(page.getByTestId('extras-footnote')).toContainText('mag je één keer knippen')
     })
 
-    test('nothing found: every stone is a hint, counts read 0 van 6', async ({ page }) => {
+    test('nothing found: every item is a "?", counts read 0 van 6', async ({ page }) => {
         await seed(page)
         await page.goto('/explore/extras')
-        await expect(page.getByTestId('extras-stone-count')).toHaveText('0 van 6')
+        await expect(page.getByTestId('extras-count-infinity_stones')).toHaveText('0 van 6')
         await expect(page.locator('[data-found="true"]')).toHaveCount(0)
         await page.goto('/explore')
         await expect(page.getByTestId('hub-extras')).toContainText('0 van 6')
     })
 
-    test('a discovery shows the stone-found moment and is stored on the device', async ({ page }) => {
+    test('a discovery shows the found moment and is stored on the device', async ({ page }) => {
         await seed(page)
-        await page.goto('/explore')
-        await page.getByTestId('stone-space_stone').click()
+        await page.goto(EXPLORE_WITH_SPACE_STONE)
+        // A real button of at least 44px at the slot of the page; its name never says what it is.
+        const spot = page.getByTestId('collectible-space_stone')
+        await expect(spot).toBeVisible()
+        await expect(spot).toHaveAccessibleName('Iets verstopts')
+        await expect(page.locator('html')).toHaveAttribute('data-hunt', 'space_stone@explore:page_end')
+        const box = (await spot.boundingBox())!
+        expect(box.width).toBeGreaterThanOrEqual(44)
+        expect(box.height).toBeGreaterThanOrEqual(44)
+        // It sits after everything else: nothing of the hub lies below it.
+        const hub = (await page.getByTestId('hub-extras').boundingBox())!
+        expect(box.y).toBeGreaterThanOrEqual(hub.y + hub.height - 1)
+        // Keyboard: focus and Enter find it.
+        await spot.focus()
+        await page.keyboard.press('Enter')
         await expect(page.getByText('Je vond de Space Stone · 1 van 6')).toBeVisible()
-        await expect(page.getByTestId('stone-space_stone')).toHaveCount(0)
+        await expect(page.getByTestId('collectible-space_stone')).toHaveCount(0)
+        await expect(page.locator('html')).not.toHaveAttribute('data-hunt', /space_stone/)
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}'))
         expect(stored.found.space_stone.count).toBe(1)
         await page.goto('/explore/extras')
-        await expect(page.getByTestId('extras-stone-count')).toHaveText('1 van 6')
-        await expect(page.getByTestId('extras-stone-space_stone')).toHaveAttribute('data-found', 'true')
+        await expect(page.getByTestId('extras-count-infinity_stones')).toHaveText('1 van 6')
+        await expect(page.getByTestId('extras-item-space_stone')).toHaveAttribute('data-found', 'true')
     })
 
-    test('"Verborgen extra\'s" off: no stone to find', async ({ page }) => {
-        await seed(page, { extra: { 'loregeek:hidden-extras': 'false' } })
+    test('an empty slot takes no room: the hub is as tall with and without a hidden item above the fold', async ({ page }) => {
+        await seed(page)
         await page.goto('/explore')
         await expect(page.getByTestId('explore-hub')).toBeVisible()
-        await expect(page.getByTestId('stone-space_stone')).toHaveCount(0)
+        await expect(page.locator('[data-testid^="collectible-"]')).toHaveCount(0)
+        const before = (await page.getByTestId('hub-extras').boundingBox())!
+        await page.goto(EXPLORE_WITH_SPACE_STONE)
+        await expect(page.getByTestId('collectible-space_stone')).toBeVisible()
+        const after = (await page.getByTestId('hub-extras').boundingBox())!
+        expect(after.y).toBe(before.y)
+        expect(after.height).toBe(before.height)
+    })
+
+    test('the same item can be put on another page, at a slot of that page', async ({ page }) => {
+        await seed(page)
+        await page.goto('/privacy?hunt=soul_stone:legal:page_end')
+        await expect(page.getByTestId('collectible-soul_stone')).toBeVisible()
+        await expect(page.locator('html')).toHaveAttribute('data-hunt', 'soul_stone@legal:page_end')
+        // Asked for another area than this page's: nothing shows here.
+        await page.goto('/privacy?hunt=soul_stone:explore')
+        await expect(page.getByTestId('legal-privacy')).toBeVisible()
+        await settle(page)
+        await expect(page.locator('[data-testid^="collectible-"]')).toHaveCount(0)
+    })
+
+    test('"Verborgen extra\'s" off: nothing to find', async ({ page }) => {
+        await seed(page, { extra: { 'loregeek:hidden-extras': 'false' } })
+        await page.goto(EXPLORE_WITH_SPACE_STONE)
+        await expect(page.getByTestId('explore-hub')).toBeVisible()
+        await settle(page)
+        await expect(page.getByTestId('collectible-space_stone')).toHaveCount(0)
         await page.goto('/explore/extras')
         await expect(page.getByTestId('extras-off')).toBeVisible()
     })
 
     test('the Snap under "Minder beweging" shows only the message', async ({ page }) => {
         await seed(page, { extras: FIVE_STONES, extra: { 'loregeek:reduced-motion': 'true' } })
-        await page.goto('/explore')
-        await page.getByTestId('stone-space_stone').click()
+        await page.goto(EXPLORE_WITH_SPACE_STONE)
+        await page.getByTestId('collectible-space_stone').click()
         const card = page.getByTestId('snap-moment')
         await expect(card).toBeVisible()
         await expect(page.getByTestId('snap-text')).toContainText('Je knipte met je vingers')
@@ -117,8 +169,8 @@ test.describe('Verborgen extra\'s', () => {
 
     test('the Snap with motion thins the list for a few seconds', async ({ page }) => {
         await seed(page, { extras: FIVE_STONES, extra: { 'loregeek:reduced-motion': 'false' } })
-        await page.goto('/explore')
-        await page.getByTestId('stone-space_stone').click()
+        await page.goto(EXPLORE_WITH_SPACE_STONE)
+        await page.getByTestId('collectible-space_stone').click()
         await expect(page.getByTestId('snap-moment')).toBeVisible()
         await expect(page.getByTestId('snap-reduced-note')).toHaveCount(0)
         expect(await page.evaluate(() => document.documentElement.dataset.snap)).toBe('active')
@@ -197,7 +249,7 @@ test.describe('Multiverse', () => {
         await page.goto('/timeline')
         await expect(page.getByTestId('timeline-list')).toBeVisible()
         await expect(page.getByTestId('watched-count').first()).toHaveText('1')
-        await expect(page.getByTestId('watched-total').first()).toContainText('van 61')
+        await expect(page.getByTestId('watched-total').first()).toContainText('van 67')
         const counts: Array<[string, number]> = [['sony-verse', 6], ['raimi-verse', 3], ['webb-verse', 2], ['blade-verse', 3]]
         for (const [code, n] of counts) {
             await page.goto(`/explore/multiverse/${code}`)
@@ -280,8 +332,8 @@ test.describe('screenshots', () => {
             await seed(page, { extras: FIVE_STONES, extra: { 'loregeek:reduced-motion': 'true' } })
             await page.goto('/timeline')
             await expect(page.getByTestId('timeline-list')).toBeVisible()
-            await page.goto('/explore')
-            await page.getByTestId('stone-space_stone').click()
+            await page.goto(EXPLORE_WITH_SPACE_STONE)
+            await page.getByTestId('collectible-space_stone').click()
             await expect(page.getByTestId('snap-moment')).toBeVisible()
             await settle(page)
             await page.screenshot({ path: `${SCRATCHPAD}/phase11-snap-${width}.png` })
@@ -289,7 +341,7 @@ test.describe('screenshots', () => {
             // Stone toast on a fresh device.
             await page.evaluate(() => { localStorage.removeItem('loregeek:extras') })
             await page.reload()
-            await page.getByTestId('stone-space_stone').click()
+            await page.getByTestId('collectible-space_stone').click()
             await expect(page.getByText('Je vond de Space Stone · 1 van 6')).toBeVisible()
             await settle(page)
             await page.screenshot({ path: `${SCRATCHPAD}/phase11-stone-${width}.png` })

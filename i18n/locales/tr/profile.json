@@ -96,6 +96,7 @@
         "tmdbNotice": "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.",
         "tmdbLogo": "TMDB",
         "modelCredit": "The Watcher 3D modeli: {author} tarafından {model} (Sketchfab), {license}, bu uygulama için optimize edildi.",
+        "stonesCredit": "Sonsuzluk Taşları 3D modeli: {author} tarafından {model} (Sketchfab), {license}.",
         "externalLink": "{label}, yeni pencerede açılır",
         "tmdbLink": "TMDB: The Movie Database, yeni pencerede açılır",
         "terms": "Kullanım koşulları",

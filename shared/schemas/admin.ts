@@ -6,7 +6,9 @@
  * These describe database rows (ids, not slugs), unlike the data-file schemas.
  */
 import { z } from 'zod'
+import { isCollectibleArea, isCollectibleSlot, NON_COLLECTIBLE_EXTRA_CODES } from '../catalog/collectibles'
 import { badgeCategorySchema, badgeRuleSchema } from './badge'
+import { collectibleSchema } from './collectible'
 import { codeSchema, isoDateSchema, nonEmptyString, slugSchema } from './common'
 import { QUIZ_DIFFICULTIES } from './quizDifficulty'
 import {
@@ -133,6 +135,29 @@ const adminBadgeShape = z.object({
 
 export const adminBadgeCreateSchema = adminBadgeShape
 export const adminBadgeUpdateSchema = nonEmptyUpdate(adminBadgeShape)
+
+// ---------- collectibles ----------
+
+/**
+ * The contract (collectible.ts) plus what only the catalogue knows: a fixed
+ * place must be an area and slot that exist in code (COLLECTIBLE_AREAS), and
+ * the code may not be one of the extras that are not collectibles. Create and
+ * update both send the whole item; unknown keys are rejected (strict contract).
+ */
+export const adminCollectibleSchema = collectibleSchema.superRefine((value, ctx) => {
+    if ((NON_COLLECTIBLE_EXTRA_CODES as readonly string[]).includes(value.code)) {
+        ctx.addIssue({ code: 'custom', path: ['code'], message: 'Code belongs to another extra' })
+    }
+    if (value.placement.mode !== 'fixed') return
+    const { area, slot } = value.placement
+    if (!isCollectibleArea(area)) {
+        ctx.addIssue({ code: 'custom', path: ['placement', 'area'], message: 'Unknown area' })
+        return
+    }
+    if (slot !== null && !isCollectibleSlot(area, slot)) {
+        ctx.addIssue({ code: 'custom', path: ['placement', 'slot'], message: 'Unknown slot for this area' })
+    }
+})
 
 // ---------- ticket providers ----------
 

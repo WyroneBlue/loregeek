@@ -15,11 +15,11 @@ import { FAVORITE_HEROES, startIndex } from '~/utils/favoriteHeroes'
 import { LEGACY_SETTINGS_KEY, migrateLegacySettings, STORAGE_KEYS, type KeyValueStorage } from '~/utils/storage'
 import { PHASE_CLUSTERS, phaseStarts, timelinePositions, type Vec3 } from '~/utils/timelineLayout'
 import {
-    CARD_SCALES,
     DEFAULT_SCENE_BG,
     DEFAULT_VIEW3D_SETTINGS,
     driftOffset,
     flightDuration,
+    graphicsPreset,
     nebulaTint,
     parseView3dSettings,
     QUALITY_PRESETS,
@@ -35,6 +35,7 @@ import {
 import {
     rollWatcher,
     seededRandom,
+    turnSpot,
     WATCHER_CHANCE_AGAIN,
     WATCHER_CHANCE_FIRST,
     WATCHER_PITY_MISSES,
@@ -68,55 +69,53 @@ describe('3D settings: defaults, persistence and migration', () => {
         setActivePinia(createPinia())
     })
 
-    it('defaults keep the rebuilt look (spiral, orbital, MCU colours, no drift, sprite)', () => {
-        expect(DEFAULT_VIEW3D_SETTINGS).toMatchObject({
+    it('defaults keep the rebuilt look (spiral, orbital, MCU colours, standard graphics, smooth flights)', () => {
+        expect(DEFAULT_VIEW3D_SETTINGS).toEqual({
             shape: 'spiral',
             worldsLayout: 'orbital',
-            cardSize: 'medium',
-            phaseLabels: false,
-            posterTitles: true,
-            movement: 'snap',
-            prevNext: true,
-            cameraAutoReset: true,
-            layoutDrift: false,
-            invertGlobeDrag: false,
-            favoriteHero: null,
             theme: 'default',
-            particleDensity: 'medium',
-            quality: 'medium',
-            watcherStyle: 'sprite',
+            graphics: 'standard',
+            movement: 'snap',
+            scrollForward: 'down',
+            scrollSpeed: 'normal',
+            swipeForward: 'left',
+            posterClick: 'focus',
+            startAt: 'next',
+            favoriteHero: null,
+            invertGlobeDrag: false,
+            transition: 'smooth',
         })
         expect(sceneColors(DEFAULT_VIEW3D_SETTINGS.theme).background).toBe(DEFAULT_SCENE_BG)
-        expect(scenePreset('medium', DEFAULT_VIEW3D_SETTINGS.particleDensity)).toEqual(QUALITY_PRESETS.medium)
-        expect(CARD_SCALES[DEFAULT_VIEW3D_SETTINGS.cardSize]).toBe(1)
+        // Standard renders exactly what the medium quality preset did before v3.
+        expect(graphicsPreset(DEFAULT_VIEW3D_SETTINGS.graphics)).toEqual(QUALITY_PRESETS.medium)
     })
 
     it('reads every option and falls back field by field on broken values', () => {
         const full = {
-            v: 2, shape: 'vortex', worldsLayout: 'ring', cardSize: 'large', phaseLabels: true, posterTitles: false,
-            movement: 'free', prevNext: false, cameraAutoReset: false, layoutDrift: true, invertGlobeDrag: true,
-            favoriteHero: 'loki', theme: 'void', particleDensity: 'high', quality: 'low', watcherStyle: '3d',
+            v: 3, shape: 'vortex', worldsLayout: 'ring', theme: 'void', graphics: 'fast', movement: 'free',
+            scrollForward: 'up', scrollSpeed: 'calm', swipeForward: 'right', posterClick: 'open', startAt: 'resume',
+            favoriteHero: 'loki', invertGlobeDrag: true, transition: 'cinematic',
         }
         const { v: _v, ...expected } = full
         expect(parseView3dSettings(full)).toEqual(expected)
-        expect(parseView3dSettings({ shape: 'cube', theme: 'pink', favoriteHero: 'batman', layoutDrift: 'yes', watcherStyle: 'video' }))
+        expect(parseView3dSettings({ shape: 'cube', theme: 'pink', favoriteHero: 'batman', graphics: 'ultra', transition: 'warp', startAt: 'end' }))
             .toEqual(DEFAULT_VIEW3D_SETTINGS)
-        // A phase 10 blob (no version) still reads.
-        expect(parseView3dSettings({ shape: 'helix', quality: 'low' })).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', quality: 'low' })
+        // A phase 10 blob (no version) still reads; low quality is nearest to Snel.
+        expect(parseView3dSettings({ shape: 'helix', quality: 'low' })).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', graphics: 'fast' })
     })
 
     it('persists per device under loregeek:3d-settings with a version', () => {
         const store = useView3dStore()
         store.hydrate(storage)
-        store.update({ shape: 'phase', theme: 'asgard', watcherStyle: '3d', layoutDrift: true })
+        store.update({ shape: 'phase', theme: 'asgard', graphics: 'best', transition: 'swift' })
         const stored = JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)
         expect(stored.v).toBe(VIEW3D_SETTINGS_VERSION)
-        expect(stored).toMatchObject({ shape: 'phase', theme: 'asgard', watcherStyle: '3d', layoutDrift: true })
+        expect(stored).toMatchObject({ shape: 'phase', theme: 'asgard', graphics: 'best', transition: 'swift' })
 
         setActivePinia(createPinia())
         const again = useView3dStore()
         again.hydrate(storage)
-        expect(again.settings).toMatchObject({ shape: 'phase', theme: 'asgard', watcherStyle: '3d', layoutDrift: true })
+        expect(again.settings).toMatchObject({ shape: 'phase', theme: 'asgard', graphics: 'best', transition: 'swift' })
     })
 
     it('migrates every 3D option of lorely:settings once', () => {
@@ -129,10 +128,12 @@ describe('3D settings: defaults, persistence and migration', () => {
         expect(storage.getItem(LEGACY_SETTINGS_KEY)).toBeNull()
         const store = useView3dStore()
         store.hydrate(storage)
+        // Card size, phase labels, prev/next and camera follow are fixed since v3;
+        // low particles + 3D Watcher + drift is nearest to Standaard.
         expect(store.settings).toEqual({
             ...DEFAULT_VIEW3D_SETTINGS,
-            movement: 'free', prevNext: false, theme: 'quantum-realm', favoriteHero: 'black-widow', phaseLabels: true,
-            cardSize: 'small', particleDensity: 'low', watcherStyle: '3d', invertGlobeDrag: true, layoutDrift: true, cameraAutoReset: false,
+            movement: 'free', theme: 'quantum-realm', favoriteHero: 'black-widow', startAt: 'hero',
+            graphics: 'standard', invertGlobeDrag: true,
         })
         // Once: a second run changes nothing, and existing 3D settings are never overwritten.
         storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ theme: 'void' }))
@@ -248,7 +249,7 @@ describe('scene themes', () => {
 })
 
 describe('"Minder beweging" and the camera options', () => {
-    const settings = { layoutDrift: true, cameraAutoReset: true, invertGlobeDrag: false }
+    const settings = { graphics: 'best' as const, invertGlobeDrag: false }
 
     it('switches drift off and turns flights into jumps', () => {
         expect(sceneBehaviour(settings, false).drift).toBe(true)
@@ -257,8 +258,8 @@ describe('"Minder beweging" and the camera options', () => {
         expect(sceneMotion(true).animateBackground).toBe(false)
     })
 
-    it('keeps follow and globe direction as chosen', () => {
-        expect(sceneBehaviour({ ...settings, cameraAutoReset: false }, true).follow).toBe(false)
+    it('drift comes from the graphics preset; globe direction stays as chosen', () => {
+        expect(sceneBehaviour({ ...settings, graphics: 'standard' }, false).drift).toBe(false)
         expect(sceneBehaviour(settings, false).globeDragDirection).toBe(-1)
         expect(sceneBehaviour({ ...settings, invertGlobeDrag: true }, false).globeDragDirection).toBe(1)
     })
@@ -280,10 +281,11 @@ describe('start at favourite hero', () => {
     const slugs = ['iron-man', 'the-incredible-hulk', 'iron-man-2', 'thor']
 
     it('opens at the hero\'s first title, else at "Hier ben je", else at the start', () => {
-        expect(startIndex(slugs, 'black-widow', 'thor')).toBe(2)
-        expect(startIndex(slugs, 'shang-chi', 'thor')).toBe(3)
-        expect(startIndex(slugs, null, 'the-incredible-hulk')).toBe(1)
-        expect(startIndex(slugs, null, null)).toBe(0)
+        const hero = (favoriteHero: string | null, hereSlug: string | null) => startIndex(slugs, { startAt: 'hero', favoriteHero, hereSlug, lastSlug: null })
+        expect(hero('black-widow', 'thor')).toBe(2)
+        expect(hero('shang-chi', 'thor')).toBe(3)
+        expect(hero(null, 'the-incredible-hulk')).toBe(1)
+        expect(hero(null, null)).toBe(0)
     })
 
     it('every hero starts at a title in the catalogue', () => {
@@ -335,8 +337,34 @@ describe('The Watcher spawn rules', () => {
                 expect(WATCHER_SPOTS[scene].map(key)).toContain(key(roll.position!))
             }
         }
+        // A forced spawn has no depth: the bust stands at its designed place.
         expect(rollWatcher(base({ forced: true, spot: 4 })).position).toEqual(WATCHER_SPOTS.universe[4])
         expect(rollWatcher(base({ scene: 'planet', forced: true, spot: 99, random: () => 0 })).position).toEqual(WATCHER_SPOTS.planet[0])
+    })
+
+    it('an unforced spawn turns the spot to a random direction: same height and distance, another place every visit', () => {
+        for (const scene of ['universe', 'planet'] as const) {
+            const random = seededRandom(11)
+            const directions = new Set<number>()
+            for (let i = 0; i < 400; i++) {
+                const roll = rollWatcher(base({ scene, discovered: true, random }))
+                if (!roll.position) continue
+                const [x, y, z, depth] = roll.position
+                // The 3D bust gets its own depth, anywhere from near to far.
+                expect(depth).toBeGreaterThanOrEqual(0)
+                expect(depth).toBeLessThan(1)
+                const match = WATCHER_SPOTS[scene].some(spot => Math.abs(spot[1] - y) < 1e-9 && Math.abs(Math.hypot(spot[0], spot[2]) - Math.hypot(x, z)) < 1e-9)
+                expect(match, `(${x}, ${y}, ${z}) keeps the height and distance of a spot`).toBe(true)
+                directions.add(Math.round(Math.atan2(x, z) * 180 / Math.PI / 30))
+            }
+            // All around the scene, not only the six directions of the spots.
+            expect(directions.size).toBeGreaterThan(8)
+        }
+        expect(turnSpot([3, 7, 0], 0)).toEqual([3, 7, 0])
+        const quarter = turnSpot([3, 7, 0], 0.25)
+        expect(quarter[0]).toBeCloseTo(0, 9)
+        expect(quarter[1]).toBe(7)
+        expect(quarter[2]).toBeCloseTo(-3, 9)
     })
 
     it('seeded random is deterministic and in [0, 1)', () => {

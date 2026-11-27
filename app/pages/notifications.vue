@@ -59,6 +59,9 @@
                 </UiEmptyState>
             </Transition>
         </template>
+
+        <!-- Hunt slot after everything else, so nothing moves. -->
+        <EasterEggsCollectibleSlot area="notifications" spot="page_end" class="ms-auto" />
     </div>
 </template>
 
