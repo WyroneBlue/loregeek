@@ -15,14 +15,26 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 3,
     "retcon_notes": null,
-    "characters": ["Logan / Wolverine", "Charles Xavier / Professor X", "Erik Lehnsherr / Magneto", "Rogue", "Jean Grey", "Scott Summers / Cyclops", "Storm"],
-    "teams": ["X-Men", "Brotherhood of Mutants"],
+    "characters": [
+      "Logan / Wolverine",
+      "Charles Xavier / Professor X",
+      "Erik Lehnsherr / Magneto",
+      "Rogue",
+      "Jean Grey",
+      "Scott Summers / Cyclops",
+      "Storm"
+    ],
+    "teams": [
+      "X-Men",
+      "Brotherhood of Mutants"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/hRLgrr0jOsQHGKEe10b7CwdQGtt.jpg",
     "overview": "In een wereld waar mutanten — mensen geboren met buitengewone krachten — bestaan en gediscrimineerd worden, verenigen twee facties zich: Professor X's X-Men die vrede nastreven, en Magneto's Broederschap die de mensheid wil domineren.",
     "trailer_url": "https://www.youtube.com/watch?v=gbLmku5QACQ",
     "story_year": "2000",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/3QUVzbcNyfGe3ocWkYAT8emK8Co.jpg"
   },
   {
     "tmdb_id": 36658,
@@ -40,14 +52,25 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 3,
     "retcon_notes": null,
-    "characters": ["Logan / Wolverine", "Charles Xavier / Professor X", "Erik Lehnsherr / Magneto", "Jean Grey", "Storm", "Nightcrawler", "William Stryker"],
-    "teams": ["X-Men"],
+    "characters": [
+      "Logan / Wolverine",
+      "Charles Xavier / Professor X",
+      "Erik Lehnsherr / Magneto",
+      "Jean Grey",
+      "Storm",
+      "Nightcrawler",
+      "William Stryker"
+    ],
+    "teams": [
+      "X-Men"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/rtTZQzEwuVvXgNjLqhIoNGmlXjL.jpg",
     "overview": "De X-Men moeten samenwerken met hun aartsrivaal Magneto wanneer een militaristische anti-mutant-operatie onder leiding van kolonel William Stryker dreigt alle mutanten uit te roeien.",
     "trailer_url": "https://www.youtube.com/watch?v=GcJGF4GKazI",
     "story_year": "2003",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/s8ftvFvafWWEhApISamHx32bx6h.jpg"
   },
   {
     "tmdb_id": 36668,
@@ -65,15 +88,28 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": "Gedeeltelijk geretconned door Days of Future Past",
-    "retcon_mention_slugs": ["x-men-days-of-future-past-fox"],
-    "characters": ["Logan / Wolverine", "Charles Xavier / Professor X", "Erik Lehnsherr / Magneto", "Jean Grey / Phoenix", "Storm", "Beast"],
-    "teams": ["X-Men", "Brotherhood of Mutants"],
+    "retcon_mention_slugs": [
+      "x-men-days-of-future-past-fox"
+    ],
+    "characters": [
+      "Logan / Wolverine",
+      "Charles Xavier / Professor X",
+      "Erik Lehnsherr / Magneto",
+      "Jean Grey / Phoenix",
+      "Storm",
+      "Beast"
+    ],
+    "teams": [
+      "X-Men",
+      "Brotherhood of Mutants"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/qULSMCT1CEOv2ZIPS1U0cYdLlqH.jpg",
     "overview": "Wanneer een 'cure' voor mutaties wordt ontdekt, staan de X-Men voor een moreel dilemma. Ondertussen ontwaak de duistere Phoenix-kracht in Jean Grey, met verwoestende gevolgen.",
     "trailer_url": "https://www.youtube.com/watch?v=dliSn_F49qs",
     "story_year": "2006",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/nLMXULCGLnzRxz11txPzPqbOHSz.jpg"
   },
   {
     "tmdb_id": 2080,
@@ -91,15 +127,26 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": "Deadpool-portrayal volledig geretconned",
-    "retcon_mention_slugs": ["deadpool-fox"],
-    "characters": ["Logan / Wolverine", "Victor Creed / Sabretooth", "Wade Wilson", "William Stryker", "Gambit"],
-    "teams": ["Team X"],
+    "retcon_mention_slugs": [
+      "deadpool-fox"
+    ],
+    "characters": [
+      "Logan / Wolverine",
+      "Victor Creed / Sabretooth",
+      "Wade Wilson",
+      "William Stryker",
+      "Gambit"
+    ],
+    "teams": [
+      "Team X"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/yj8LbTju1MI1GaeCFEcFqLOUYJi.jpg",
     "overview": "Het verhaal van Logan's verleden onthult hoe hij van soldaat in de Burgeroorlog veranderde in het wapen Wolverine, met een adamantium-skelet en gewist geheugen.",
     "trailer_url": "https://www.youtube.com/watch?v=A2o7e6xWVBU",
     "story_year": "1845–1979",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/p4GzAzjlL7lXIVGvayg7zvzGTSi.jpg"
   },
   {
     "tmdb_id": 49538,
@@ -117,14 +164,24 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 3,
     "retcon_notes": null,
-    "characters": ["Charles Xavier", "Erik Lehnsherr", "Raven / Mystique", "Sebastian Shaw", "Moira MacTaggert"],
-    "teams": ["X-Men", "Hellfire Club"],
+    "characters": [
+      "Charles Xavier",
+      "Erik Lehnsherr",
+      "Raven / Mystique",
+      "Sebastian Shaw",
+      "Moira MacTaggert"
+    ],
+    "teams": [
+      "X-Men",
+      "Hellfire Club"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/vkPtvRGJVYUO7dSaNvKuBHOeEhh.jpg",
     "overview": "In 1962, tijdens de Cubacrisis, ontmoeten de jonge Charles Xavier en Erik Lehnsherr elkaar en richten de eerste X-Men op — voordat hun ideologische breuk hen tot vijanden maakt.",
     "trailer_url": "https://www.youtube.com/watch?v=UrbHSUvlhMU",
     "story_year": "1962",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/yhp5Pt4GugkCs5mz63qWz5khHXe.jpg"
   },
   {
     "tmdb_id": 76170,
@@ -142,14 +199,21 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Logan / Wolverine", "Mariko Yashida", "Yukio", "Viper", "Silver Samurai"],
+    "characters": [
+      "Logan / Wolverine",
+      "Mariko Yashida",
+      "Yukio",
+      "Viper",
+      "Silver Samurai"
+    ],
     "teams": [],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/2W4ZvACrwrQs7nNorgzrGBPpnDV.jpg",
     "overview": "Logan reist naar Japan waar hij wordt geconfronteerd met zijn onsterfelijkheid, een verloren liefde en een samurai-erfgenaam. Voor het eerst wordt zijn healing factor bedreigd.",
     "trailer_url": "https://www.youtube.com/watch?v=bQ4y5jfRL1U",
     "story_year": "2013",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/bEAQfLTykGg232kJogBlxRYaRqU.jpg"
   },
   {
     "tmdb_id": 127585,
@@ -167,9 +231,21 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Reset de originele tijdlijn; Last Stand en Origins zijn effectief geretconned",
-    "retcon_mention_slugs": ["x-men-the-last-stand", "x-men-origins-wolverine"],
-    "characters": ["Logan / Wolverine", "Charles Xavier", "Erik Lehnsherr", "Raven / Mystique", "Bolivar Trask"],
-    "teams": ["X-Men", "Sentinels"],
+    "retcon_mention_slugs": [
+      "x-men-the-last-stand",
+      "x-men-origins-wolverine"
+    ],
+    "characters": [
+      "Logan / Wolverine",
+      "Charles Xavier",
+      "Erik Lehnsherr",
+      "Raven / Mystique",
+      "Bolivar Trask"
+    ],
+    "teams": [
+      "X-Men",
+      "Sentinels"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/tYfijzolzgoMOtegh1Y7j2Enorg.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3czpqXzFy5UcNuD1AubecRLWkwD.jpg",
@@ -194,9 +270,19 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 5,
     "retcon_notes": "Oorspronkelijk Fox-universum, nu MCU-adjacent door Deadpool & Wolverine",
-    "retcon_mention_slugs": ["deadpool-and-wolverine"],
-    "characters": ["Wade Wilson / Deadpool", "Vanessa", "Colossus", "Negasonic Teenage Warhead", "Ajax / Francis"],
-    "teams": ["X-Men"],
+    "retcon_mention_slugs": [
+      "deadpool-and-wolverine"
+    ],
+    "characters": [
+      "Wade Wilson / Deadpool",
+      "Vanessa",
+      "Colossus",
+      "Negasonic Teenage Warhead",
+      "Ajax / Francis"
+    ],
+    "teams": [
+      "X-Men"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/jnaahY4s4ThMpCzBE6u0ZXAN8Xy.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/en971MEXui9diirXlogOrPKmsEn.jpg",
@@ -221,14 +307,25 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Charles Xavier", "Erik Lehnsherr / Magneto", "Raven / Mystique", "En Sabah Nur / Apocalypse", "Jean Grey", "Scott Summers"],
-    "teams": ["X-Men", "Four Horsemen"],
+    "characters": [
+      "Charles Xavier",
+      "Erik Lehnsherr / Magneto",
+      "Raven / Mystique",
+      "En Sabah Nur / Apocalypse",
+      "Jean Grey",
+      "Scott Summers"
+    ],
+    "teams": [
+      "X-Men",
+      "Four Horsemen"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/2ex2beA4TFaZOOIJBiJpHxiIqiM.jpg",
     "overview": "De eerste en machtigste mutant ooit, Apocalypse, ontwaakt na millennia en wil de beschaving vernietigen om een nieuwe wereldorde te creëren. De X-Men moeten hem stoppen.",
     "trailer_url": "https://www.youtube.com/watch?v=COvnHv42T-A",
     "story_year": "1983",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/sTQNRqLbfCXolrb5CizAW1dj528.jpg"
   },
   {
     "tmdb_id": 263115,
@@ -246,9 +343,19 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Wolverine's verhaal in Fox-universum. Relevant context voor Deadpool & Wolverine.",
-    "retcon_mention_slugs": ["deadpool-and-wolverine"],
-    "characters": ["Logan / Wolverine", "Charles Xavier", "Laura / X-23", "Donald Pierce", "Caliban"],
-    "teams": ["Reavers"],
+    "retcon_mention_slugs": [
+      "deadpool-and-wolverine"
+    ],
+    "characters": [
+      "Logan / Wolverine",
+      "Charles Xavier",
+      "Laura / X-23",
+      "Donald Pierce",
+      "Caliban"
+    ],
+    "teams": [
+      "Reavers"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/4DZxWNSAyksN6N3JkvpJ53Yq6zU.jpg",
@@ -273,9 +380,20 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 5,
     "retcon_notes": "Zie Deadpool: dit Fox-universum raakt de MCU via Deadpool & Wolverine.",
-    "retcon_mention_slugs": ["deadpool-fox", "deadpool-and-wolverine"],
-    "characters": ["Wade Wilson / Deadpool", "Cable", "Domino", "Russell Collins / Firefist", "Colossus"],
-    "teams": ["X-Force"],
+    "retcon_mention_slugs": [
+      "deadpool-fox",
+      "deadpool-and-wolverine"
+    ],
+    "characters": [
+      "Wade Wilson / Deadpool",
+      "Cable",
+      "Domino",
+      "Russell Collins / Firefist",
+      "Colossus"
+    ],
+    "teams": [
+      "X-Force"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/to0spRl1CMDvyUbOnbb4fTk3VAd.jpg",
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
@@ -300,14 +418,23 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 1,
     "retcon_notes": null,
-    "characters": ["Jean Grey / Phoenix", "Charles Xavier", "Erik Lehnsherr / Magneto", "Raven / Mystique", "Vuk"],
-    "teams": ["X-Men"],
+    "characters": [
+      "Jean Grey / Phoenix",
+      "Charles Xavier",
+      "Erik Lehnsherr / Magneto",
+      "Raven / Mystique",
+      "Vuk"
+    ],
+    "teams": [
+      "X-Men"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/cCTJPelKGLhALq3r51A9uMonxKj.jpg",
     "overview": "Tijdens een reddingsmissie in de ruimte wordt Jean Grey getroffen door een kosmische kracht die haar oneindig machtig maar ook dodelijk instabiel maakt — de Phoenix is ontwaakt.",
     "trailer_url": "https://www.youtube.com/watch?v=1-q8C_c-nlE",
     "story_year": "1992",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/j9ZV0UOagjQ4seR8Hd5N6JfwdTP.jpg"
   },
   {
     "tmdb_id": 340102,
@@ -325,14 +452,23 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 1,
     "retcon_notes": null,
-    "characters": ["Danielle Moonstar", "Rahne Sinclair / Wolfsbane", "Sam Guthrie / Cannonball", "Roberto da Costa / Sunspot", "Illyana Rasputin / Magik"],
-    "teams": ["New Mutants"],
+    "characters": [
+      "Danielle Moonstar",
+      "Rahne Sinclair / Wolfsbane",
+      "Sam Guthrie / Cannonball",
+      "Roberto da Costa / Sunspot",
+      "Illyana Rasputin / Magik"
+    ],
+    "teams": [
+      "New Mutants"
+    ],
     "franchise": "fox-xmen",
     "poster_url": "https://image.tmdb.org/t/p/w500/xZNw9xxtwbEf25NYoz52KdbXHPM.jpg",
     "overview": "Vijf jonge mutanten ontdekken hun krachten terwijl ze gevangen zitten in een geheim instituut. Terwijl ze hun verleden onder ogen zien, moeten ze ontsnappen aan de duistere kracht die het gebouw controleert.",
     "trailer_url": "https://www.youtube.com/watch?v=Wy_tsp7V6cU",
     "story_year": "2020",
-    "universe_code": "fox-verse"
+    "universe_code": "fox-verse",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/1MoeNacOltBWojkStjhT3svBTOK.jpg"
   },
   {
     "tmdb_id": 36647,
@@ -350,12 +486,19 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Eric Brooks / Blade", "Deacon Frost", "Abraham Whistler", "Karen Jenson"],
+    "characters": [
+      "Eric Brooks / Blade",
+      "Deacon Frost",
+      "Abraham Whistler",
+      "Karen Jenson"
+    ],
     "teams": [],
     "franchise": "blade-verse",
     "overview": "Blade, een half-vampier half-mens, beschermt de mensheid tegen vampieren. Met zijn mentor Whistler jaagt hij op Deacon Frost, die een oude vampiergod wil oproepen.",
     "story_year": "1998",
-    "universe_code": "blade-verse"
+    "universe_code": "blade-verse",
+    "poster_url": "https://image.tmdb.org/t/p/w500/oWT70TvbsmQaqyphCZpsnQR7R32.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/7NKfxJrQn053UJeLftlx4m4NTzo.jpg"
   },
   {
     "tmdb_id": 36586,
@@ -373,15 +516,24 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Eric Brooks / Blade", "Abraham Whistler", "Nyssa", "Jared Nomak"],
-    "teams": ["Bloodpack"],
+    "characters": [
+      "Eric Brooks / Blade",
+      "Abraham Whistler",
+      "Nyssa",
+      "Jared Nomak"
+    ],
+    "teams": [
+      "Bloodpack"
+    ],
     "franchise": "blade-verse",
     "overview": "Blade wordt gedwongen een ongemakkelijk bondgenootschap te sluiten met het vampiergenootschap wanneer een nieuwe stam mutant-vampieren — de Reapers — zowel mensen als vampieren bedreigt.",
     "story_year": "2002",
-    "universe_code": "blade-verse"
+    "universe_code": "blade-verse",
+    "poster_url": "https://image.tmdb.org/t/p/w500/wAn6VYamKbnOtfyTZ6arVtkMzDv.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/86b0NGY1i0bt3ckhkcHxiCSMxk1.jpg"
   },
   {
-    "tmdb_id": 36526,
+    "tmdb_id": 36648,
     "type": "movie",
     "title": "Blade: Trinity",
     "slug": "blade-trinity",
@@ -396,12 +548,21 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Eric Brooks / Blade", "Hannibal King", "Abigail Whistler", "Drake / Dracula"],
-    "teams": ["Nightstalkers"],
+    "characters": [
+      "Eric Brooks / Blade",
+      "Hannibal King",
+      "Abigail Whistler",
+      "Drake / Dracula"
+    ],
+    "teams": [
+      "Nightstalkers"
+    ],
     "franchise": "blade-verse",
     "overview": "De vampieren wekken hun oorspronkelijke voorvader Drake op om Blade te vernietigen. Blade sluit zich aan bij de Nightstalkers — een groep jonge vampierjagers — voor het ultieme gevecht.",
     "story_year": "2004",
-    "universe_code": "blade-verse"
+    "universe_code": "blade-verse",
+    "poster_url": "https://image.tmdb.org/t/p/w500/6f7iXvPOnf83MaLB1JmPzUor1rr.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/63eAFgJtN6ZTyFFzlAOoZLhlYqc.jpg"
   },
   {
     "tmdb_id": 335983,
@@ -419,8 +580,15 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 3,
     "retcon_notes": "Sony-universum. Post-credits in Let There Be Carnage en No Way Home suggereren multiverse-connectie.",
-    "retcon_mention_slugs": ["venom-let-there-be-carnage-sony", "spider-man-no-way-home"],
-    "characters": ["Eddie Brock / Venom", "Carlton Drake / Riot", "Anne Weying"],
+    "retcon_mention_slugs": [
+      "venom-let-there-be-carnage-sony",
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Eddie Brock / Venom",
+      "Carlton Drake / Riot",
+      "Anne Weying"
+    ],
     "teams": [],
     "franchise": "ssu",
     "poster_url": "https://image.tmdb.org/t/p/w500/6H7WSV1ecBWauj0XqWYl8BiGQ2L.jpg",
@@ -446,8 +614,15 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Post-credits scène verbindt met MCU Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Eddie Brock / Venom", "Cletus Kasady / Carnage", "Shriek", "Anne Weying"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Eddie Brock / Venom",
+      "Cletus Kasady / Carnage",
+      "Shriek",
+      "Anne Weying"
+    ],
     "teams": [],
     "franchise": "ssu",
     "poster_url": "https://image.tmdb.org/t/p/w500/llKbKViMrfXsHGOB2GBAmYxtE5L.jpg",
@@ -473,7 +648,10 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 3,
     "retcon_notes": null,
-    "characters": ["Eddie Brock / Venom", "Knull"],
+    "characters": [
+      "Eddie Brock / Venom",
+      "Knull"
+    ],
     "teams": [],
     "franchise": "ssu",
     "poster_url": "https://image.tmdb.org/t/p/w500/swi9bJvi1aoyMpW7PpURR9JgOrF.jpg",
@@ -499,7 +677,11 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 2,
     "retcon_notes": null,
-    "characters": ["Michael Morbius", "Milo / Lucian", "Martine Bancroft"],
+    "characters": [
+      "Michael Morbius",
+      "Milo / Lucian",
+      "Martine Bancroft"
+    ],
     "teams": [],
     "franchise": "ssu",
     "poster_url": "https://image.tmdb.org/t/p/w500/rfMwV6rCQ2RMKnk6xsSyDgFnqYl.jpg",
@@ -525,12 +707,19 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 1,
     "retcon_notes": null,
-    "characters": ["Sergei Kravinoff / Kraven", "Nikolai Kravinoff", "Aleksei Sytsevich / Rhino", "Calypso"],
+    "characters": [
+      "Sergei Kravinoff / Kraven",
+      "Nikolai Kravinoff",
+      "Aleksei Sytsevich / Rhino",
+      "Calypso"
+    ],
     "teams": [],
     "franchise": "ssu",
     "overview": "Het origin-verhaal van een van Marvel's meest iconische schurken. Sergei Kravinoff's complexe relatie met zijn meedogenloze vader zet hem op het pad om de grootste jager ter wereld te worden.",
     "story_year": "2024",
-    "universe_code": "sony-verse"
+    "universe_code": "sony-verse",
+    "poster_url": "https://image.tmdb.org/t/p/w500/1GvBhRxY6MELDfxFrete6BNhBB5.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/bGGjyPqtNc8hhGkPo8W8D8t90bW.jpg"
   },
   {
     "tmdb_id": 634492,
@@ -548,7 +737,13 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 1,
     "retcon_notes": null,
-    "characters": ["Cassandra Webb / Madame Web", "Julia Cornwall", "Mattie Franklin", "Anya Corazon", "Ezekiel Sims"],
+    "characters": [
+      "Cassandra Webb / Madame Web",
+      "Julia Cornwall",
+      "Mattie Franklin",
+      "Anya Corazon",
+      "Ezekiel Sims"
+    ],
     "teams": [],
     "franchise": "ssu",
     "poster_url": "https://image.tmdb.org/t/p/w500/1FC91fGkpPwltrqSzvOwC3YLLng.jpg",
@@ -574,8 +769,16 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 5,
     "retcon_notes": "Tobey Maguire's Spider-Man verschijnt in MCU via Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Peter Parker / Spider-Man", "Norman Osborn / Green Goblin", "Mary Jane Watson", "Harry Osborn", "May Parker"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Peter Parker / Spider-Man",
+      "Norman Osborn / Green Goblin",
+      "Mary Jane Watson",
+      "Harry Osborn",
+      "May Parker"
+    ],
     "teams": [],
     "franchise": "raimi-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/gh4cZbhZxyTbgxQPxD0dOudNPTn.jpg",
@@ -601,8 +804,15 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 5,
     "retcon_notes": "Doc Ock verschijnt in MCU via Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Peter Parker / Spider-Man", "Otto Octavius / Doc Ock", "Mary Jane Watson", "Harry Osborn"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Peter Parker / Spider-Man",
+      "Otto Octavius / Doc Ock",
+      "Mary Jane Watson",
+      "Harry Osborn"
+    ],
     "teams": [],
     "franchise": "raimi-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/olxpyq9kJAZ2NU1siLshhhXEPR2.jpg",
@@ -628,8 +838,16 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Sandman verschijnt in MCU via Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Peter Parker / Spider-Man", "Sandman / Flint Marko", "Eddie Brock / Venom", "Harry Osborn / New Goblin", "Mary Jane Watson"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Peter Parker / Spider-Man",
+      "Sandman / Flint Marko",
+      "Eddie Brock / Venom",
+      "Harry Osborn / New Goblin",
+      "Mary Jane Watson"
+    ],
     "teams": [],
     "franchise": "raimi-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg",
@@ -655,8 +873,15 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Andrew Garfield's Spider-Man en Lizard verschijnen in MCU via Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Peter Parker / Spider-Man", "Gwen Stacy", "Dr. Curt Connors / Lizard", "Captain George Stacy"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Peter Parker / Spider-Man",
+      "Gwen Stacy",
+      "Dr. Curt Connors / Lizard",
+      "Captain George Stacy"
+    ],
     "teams": [],
     "franchise": "webb-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/fSbqPbqXa7ePo8bcnZYN9AHv6WA.jpg",
@@ -682,8 +907,15 @@
     "canon_level": "standalone",
     "mcu_relevance_score": 4,
     "retcon_notes": "Electro verschijnt in MCU via Spider-Man: No Way Home",
-    "retcon_mention_slugs": ["spider-man-no-way-home"],
-    "characters": ["Peter Parker / Spider-Man", "Gwen Stacy", "Max Dillon / Electro", "Harry Osborn / Green Goblin"],
+    "retcon_mention_slugs": [
+      "spider-man-no-way-home"
+    ],
+    "characters": [
+      "Peter Parker / Spider-Man",
+      "Gwen Stacy",
+      "Max Dillon / Electro",
+      "Harry Osborn / Green Goblin"
+    ],
     "teams": [],
     "franchise": "webb-spiderman",
     "poster_url": "https://image.tmdb.org/t/p/w500/c3e9e18SSlvFd1cQaGmUhsselE.jpg",
