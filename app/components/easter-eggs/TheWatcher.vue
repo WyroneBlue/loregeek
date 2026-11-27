@@ -1,21 +1,22 @@
 <template>
-    <TheWatcher3D v-if="watcherStyle === '3d'" :position="position" :scale="scale" :motion="motion" />
+    <TheWatcher3D v-if="watcherStyle === '3d'" :position="position" :scale="scale" :motion="motion" @variant="$emit('variant', $event)" />
     <TheWatcherSprite v-else :position="position" :scale="scale" :motion="motion" />
 </template>
 
 <script setup lang="ts">
 /**
- * The Watcher in a 3D scene (inside a TresCanvas): sprite or 3D model, a
+ * The Watcher in a 3D scene (inside a TresCanvas): sprite or 3D model (with
+ * its primitive figure while the model loads or when it cannot), a
  * forgiving click/tap area and, every frame, where he is on screen. The page
  * puts a labelled HTML button there (EasterEggs/WatcherButton), so he can be
  * reached with the keyboard and a screen reader while he is in view.
  */
 import { Raycaster, Vector2, Vector3 } from 'three'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import TheWatcherSprite from './TheWatcherSprite.vue'
 import TheWatcher3D from './TheWatcher3D.vue'
 import type { SceneMotion, WatcherStyle } from '~/utils/view3d'
-import type { WatcherScreen } from '~/types/universe'
+import type { WatcherScreen, WatcherVariant } from '~/types/universe'
 
 const props = withDefaults(defineProps<{
     position: [number, number, number]
@@ -27,7 +28,13 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{
     found: []
     screen: [screen: WatcherScreen | null]
+    /** What is actually shown (test hook data-watcher-variant). */
+    variant: [variant: WatcherVariant]
 }>()
+
+watch(() => props.watcherStyle, (style) => {
+    if (style !== '3d') emit('variant', 'sprite')
+}, { immediate: true })
 
 const { camera, renderer } = useTres()
 
@@ -46,7 +53,7 @@ function onPointerDown(e: PointerEvent) {
 
 function onPointerUp(e: PointerEvent) {
     if (Math.abs(e.clientX - downAt.x) > 5 || Math.abs(e.clientY - downAt.y) > 5) return
-    const canvas = renderer.value?.domElement
+    const canvas = renderer.domElement
     if (!canvas || !camera.value) return
     const rect = canvas.getBoundingClientRect()
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
@@ -57,7 +64,7 @@ function onPointerUp(e: PointerEvent) {
 
 let listening: HTMLCanvasElement | null = null
 onMounted(() => {
-    listening = renderer.value?.domElement ?? null
+    listening = renderer.domElement
     listening?.addEventListener('pointerdown', onPointerDown)
     listening?.addEventListener('pointerup', onPointerUp)
 })
@@ -80,7 +87,7 @@ function sameScreen(a: WatcherScreen | null, b: WatcherScreen | null): boolean {
 
 function measure(): WatcherScreen | null {
     const cam = camera.value
-    const canvas = renderer.value?.domElement
+    const canvas = renderer.domElement
     if (!cam || !canvas) return null
     _projected.copy(centre).project(cam)
     if (_projected.z > 1 || Math.abs(_projected.x) > 1 || Math.abs(_projected.y) > 1) return null
@@ -97,8 +104,8 @@ function measure(): WatcherScreen | null {
     }
 }
 
-const { onLoop } = useRenderLoop()
-onLoop(() => {
+const { onBeforeRender } = useLoop()
+onBeforeRender(() => {
     const next = measure()
     if (sameScreen(next, last)) return
     last = next

@@ -1,0 +1,363 @@
+import type { ConsoleMessage, Locator, Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+
+/**
+ * 3D timeline v2 (design/canon-keeper.pen: XCpku mobile, QSnfV desktop, note
+ * dcgrh callouts 1-6) on Tres 5: the top band and the bottom panel or dock
+ * around the scene, the fixed Infinity Stone button in the band, and the
+ * focused poster at 40% of the viewport height. Positions come from layout
+ * boxes and the dev/E2E test hooks (data-scene-insets, data-focus-y), never
+ * from pixels. These tests need WebGL; they skip when the browser has none.
+ *
+ * E2E_SCREENSHOT_DIR=<dir> also writes tres5-<name>-<width>.png there.
+ */
+
+const SCRATCHPAD = process.env.E2E_SCREENSHOT_DIR
+
+const VIEWPORTS = [
+    { width: 390, height: 844, mobile: true },
+    { width: 1280, height: 900, mobile: false },
+] as const
+
+interface Box { x: number, y: number, width: number, height: number }
+
+async function seed(page: Page, extra: Record<string, string> = {}) {
+    await page.addInitScript((extra) => {
+        if (sessionStorage.getItem('e2e-seeded')) return
+        sessionStorage.setItem('e2e-seeded', '1')
+        localStorage.clear()
+        const at = '2026-11-26T00:00:00.000Z'
+        const entries = { 'iron-man': { status: 'watched', at }, 'the-incredible-hulk': { status: 'watched', at } }
+        localStorage.setItem('loregeek:progress', JSON.stringify({ v: 1, entries, ticks: 0 }))
+        localStorage.setItem('loregeek:locale', '"nl"')
+        localStorage.setItem('loregeek:timeline-view', '"3d"')
+        for (const [key, value] of Object.entries(extra)) localStorage.setItem(key, value)
+    }, extra)
+}
+
+async function skipWithoutWebgl(page: Page) {
+    await page.goto('/explore')
+    const webgl = await page.evaluate(() => {
+        const canvas = document.createElement('canvas')
+        return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    })
+    test.skip(!webgl, 'no WebGL in this headless browser')
+}
+
+/**
+ * Noise from the test harness, not from the app: Playwright blocks service
+ * workers, the fixture aborts images (posters), and the headless GPU driver
+ * reports its own performance notes.
+ */
+const HARNESS_NOISE = [
+    /Service Worker registration blocked by Playwright/,
+    /Failed to load resource: net::ERR_FAILED/,
+    /GL Driver Message/,
+]
+
+/** Every console warning or error while the page is open (Vue, Tres and three.js warnings included). */
+function collectWarnings(page: Page): string[] {
+    const messages: string[] = []
+    page.on('console', (msg: ConsoleMessage) => {
+        if (msg.type() !== 'warning' && msg.type() !== 'error') return
+        if (HARNESS_NOISE.some(pattern => pattern.test(msg.text()))) return
+        messages.push(`${msg.type()}: ${msg.text()}`)
+    })
+    page.on('pageerror', err => messages.push(`pageerror: ${err.message}`))
+    return messages
+}
+
+/** Drags upwards in the free zone: the camera tilts up and looks at the sky above the posters. */
+async function tiltUp(page: Page) {
+    const zone = await freeZone(page)
+    const x = zone.x + zone.width / 2
+    await page.mouse.move(x, zone.y + zone.height - 20)
+    await page.mouse.down()
+    await page.mouse.move(x, zone.y + 20, { steps: 16 })
+    await page.mouse.up()
+    await page.waitForTimeout(1500)
+}
+
+async function shot(page: Page, name: string, width: number) {
+    if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/tres5-${name}-${width}.png` })
+}
+
+/** The free scene zone in page pixels, from the host's data-scene-insets ("top,right,bottom,left"). */
+async function freeZone(page: Page): Promise<Box> {
+    const host = page.locator('[data-scene-insets]').first()
+    await expect(host).toHaveAttribute('data-scene-insets', /^\d+,\d+,\d+,\d+$/)
+    await expect.poll(async () => (await host.getAttribute('data-scene-insets'))?.split(',').map(Number)[0] ?? 0).toBeGreaterThan(0)
+    const [top, right, bottom, left] = (await host.getAttribute('data-scene-insets'))!.split(',').map(Number) as [number, number, number, number]
+    const box = (await host.boundingBox())!
+    return { x: box.x + left, y: box.y + top, width: box.width - left - right, height: box.height - top - bottom }
+}
+
+function intersects(a: Box, b: Box): boolean {
+    return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
+}
+
+async function visibleBox(locator: Locator): Promise<Box> {
+    await expect(locator).toBeVisible()
+    return (await locator.boundingBox())!
+}
+
+/** Background of an element: its colour alpha, and the first gradient stop's alpha if it has one. */
+async function background(locator: Locator) {
+    return locator.evaluate((el) => {
+        const style = getComputedStyle(el)
+        const alpha = (value: string) => {
+            const match = value.match(/rgba?\(([^)]+)\)/)
+            if (!match) return 0
+            const parts = match[1]!.split(/[\s,/]+/).filter(Boolean)
+            return parts.length > 3 ? Number(parts[3]) : 1
+        }
+        return {
+            colorAlpha: alpha(style.backgroundColor),
+            gradient: style.backgroundImage.includes('gradient'),
+            gradientTopAlpha: alpha(style.backgroundImage),
+            filter: `${style.filter} ${style.backdropFilter}`,
+        }
+    })
+}
+
+async function expectFocusAtForty(page: Page, label: string) {
+    const scene = page.getByTestId('timeline-3d')
+    await expect.poll(async () => Number(await scene.getAttribute('data-focus-y') ?? 0), { message: `${label}: focused poster height`, timeout: 6000 })
+        .toBeGreaterThanOrEqual(0.36)
+    await expect.poll(async () => Number(await scene.getAttribute('data-focus-y') ?? 1), { message: `${label}: focused poster height`, timeout: 6000 })
+        .toBeLessThanOrEqual(0.44)
+    return Number(await scene.getAttribute('data-focus-y'))
+}
+
+test.describe('3D timeline v2 (WebGL only)', () => {
+    for (const viewport of VIEWPORTS) {
+        test(`band, panel and stone button at ${viewport.width}`, async ({ page }) => {
+            await page.setViewportSize(viewport)
+            await seed(page)
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+            await page.goto('/timeline')
+            const scene = page.getByTestId('timeline-3d')
+            await expect(scene).toHaveAttribute('data-scene-cards', /\d+/)
+            const zone = await freeZone(page)
+
+            // 1 · Top band: a scrim from the scrim tokens, strong at the top, no blur.
+            const band = page.getByTestId('scene-band').filter({ visible: true }).first()
+            const bandStyle = await background(band)
+            expect(bandStyle.gradient).toBe(true)
+            expect(bandStyle.gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
+            expect(bandStyle.filter).not.toContain('blur')
+            const header = viewport.mobile ? page.getByTestId('phase-chips') : page.getByTestId('scene-side-panel').getByRole('heading', { level: 1 })
+            expect((await visibleBox(header)).y + (await visibleBox(header)).height).toBeLessThanOrEqual(viewport.mobile ? zone.y : viewport.height)
+
+            // 2 · Bottom panel (mobile) or full-width dock (desktop): solid.
+            const panel = page.getByTestId(viewport.mobile ? 'scene-panel' : 'scene-dock')
+            const panelBox = await visibleBox(panel)
+            expect((await background(panel)).colorAlpha).toBe(1)
+            expect(panelBox.y).toBeGreaterThanOrEqual(zone.y + zone.height - 1)
+            if (!viewport.mobile) {
+                expect(panelBox.width).toBeGreaterThanOrEqual(viewport.width - 1)
+                expect((await background(page.getByTestId('scene-side-panel'))).colorAlpha).toBe(1)
+            }
+            // The controls, the selected title, prev/next and the hint all sit in it.
+            const selected = page.getByTestId(viewport.mobile ? 'selected-title' : 'selected-title-desktop')
+            const hint = page.getByTestId(viewport.mobile ? 'scene-hint' : 'scene-hint-desktop')
+            for (const inside of [selected, hint, panel.getByRole('button', { name: 'Naar Hier ben je' })]) {
+                const box = await visibleBox(inside)
+                expect(box.y).toBeGreaterThanOrEqual(panelBox.y)
+                expect(box.y + box.height).toBeLessThanOrEqual(panelBox.y + panelBox.height + 1)
+            }
+
+            // 4 · The Mind Stone: a labelled button in the band, 44px, outside the free zone, keyboard reachable.
+            const stone = page.getByTestId('stone-mind_stone').filter({ visible: true })
+            const stoneBox = await visibleBox(stone)
+            expect(stoneBox.height).toBeGreaterThanOrEqual(44)
+            expect(stoneBox.width).toBeGreaterThanOrEqual(44)
+            await expect(stone).toContainText('Infinity Stone')
+            expect(intersects(stoneBox, zone), `stone ${JSON.stringify(stoneBox)} vs zone ${JSON.stringify(zone)}`).toBe(false)
+            expect(stoneBox.x + stoneBox.width).toBeGreaterThan(viewport.width * 0.6)
+            let reached = false
+            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+            for (let i = 0; i < 40 && !reached; i++) {
+                await page.keyboard.press('Tab')
+                reached = await stone.evaluate(el => el === document.activeElement)
+            }
+            expect(reached, 'the stone button is in the tab order').toBe(true)
+            await shot(page, 'timeline-default', viewport.width)
+            await page.keyboard.press('Enter')
+            await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found?.mind_stone?.count ?? 0).toBe(1)
+            await expect(page.getByTestId('stone-mind_stone')).toHaveCount(0)
+            expect(warnings).toEqual([])
+        })
+
+        test(`the focused poster sits at 40% in all nine layouts at ${viewport.width}`, async ({ page }) => {
+            test.setTimeout(150_000)
+            await page.setViewportSize(viewport)
+            await seed(page, { 'loregeek:hidden-extras': 'false' })
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+            const scene = page.getByTestId('timeline-3d')
+            const measured: Record<string, number> = {}
+            for (const shape of ['spiral', 'phase', 'galaxy', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex']) {
+                await page.evaluate((shape) => {
+                    const stored = JSON.parse(localStorage.getItem('loregeek:3d-settings') ?? '{}')
+                    localStorage.setItem('loregeek:3d-settings', JSON.stringify({ v: 2, ...stored, shape }))
+                }, shape)
+                await page.goto('/timeline')
+                await expect(scene).toHaveAttribute('data-scene-layout', shape)
+                measured[shape] = await expectFocusAtForty(page, shape)
+                if (SCRATCHPAD && (shape === 'phase' || shape === 'grid')) {
+                    await page.waitForTimeout(800)
+                    await shot(page, `timeline-${shape}`, viewport.width)
+                }
+            }
+            // "Naar Hier ben je" and prev/next fly to the same framing.
+            await page.getByTestId(viewport.mobile ? 'focus-next' : 'focus-next-desktop').click()
+            await page.waitForTimeout(1200)
+            measured.next = await expectFocusAtForty(page, 'next')
+            await page.getByRole('button', { name: 'Naar Hier ben je' }).click()
+            await page.waitForTimeout(1200)
+            measured.here = await expectFocusAtForty(page, 'here')
+            test.info().annotations.push({ type: 'focus-y', description: JSON.stringify(measured) })
+            console.log(`focus-y ${viewport.width}: ${JSON.stringify(measured)}`)
+            expect(warnings).toEqual([])
+        })
+    }
+
+    for (const viewport of VIEWPORTS) {
+        test(`Werelden and Aarde: band, solid panels and stones outside the free zone at ${viewport.width}`, async ({ page }) => {
+            await page.setViewportSize(viewport)
+            await seed(page)
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+
+            await page.goto('/explore/worlds')
+            await expect(page.getByTestId('explore-worlds')).toHaveAttribute('data-scene-layout', /.+/)
+            let zone = await freeZone(page)
+            expect((await background(page.getByTestId('scene-band').filter({ visible: true }).first())).gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
+            const reality = page.getByTestId('stone-reality_stone').filter({ visible: true })
+            const realityBox = await visibleBox(reality)
+            expect(realityBox.height).toBeGreaterThanOrEqual(44)
+            expect(intersects(realityBox, zone)).toBe(false)
+            // A world opens its panel; it is solid and the free zone shrinks around it.
+            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
+            await page.keyboard.press('Enter')
+            const worldPanel = page.getByTestId('location-panel')
+            await expect(worldPanel).toBeVisible()
+            expect((await background(worldPanel)).colorAlpha).toBe(1)
+            await page.waitForTimeout(2000)
+            zone = await freeZone(page)
+            expect(intersects(await visibleBox(worldPanel), { ...zone, x: zone.x + 1, y: zone.y + 1, width: zone.width - 2, height: zone.height - 2 })).toBe(false)
+            if (!viewport.mobile) expect((await background(page.getByTestId('scene-side-panel'))).colorAlpha).toBe(1)
+            await shot(page, 'worlds', viewport.width)
+
+            await page.goto('/explore/earth')
+            await expect(page.getByTestId('explore-earth')).toBeVisible()
+            zone = await freeZone(page)
+            const time = page.getByTestId('stone-time_stone').filter({ visible: true })
+            expect(intersects(await visibleBox(time), zone)).toBe(false)
+            await page.getByRole('navigation', { name: 'Aarde' }).getByRole('button', { name: 'New York City', exact: true }).focus()
+            await page.keyboard.press('Enter')
+            const placePanel = page.getByTestId('location-panel')
+            await expect(placePanel).toBeVisible()
+            expect((await background(placePanel)).colorAlpha).toBe(1)
+            await page.waitForTimeout(2000)
+            await shot(page, 'earth', viewport.width)
+            expect(warnings).toEqual([])
+        })
+    }
+
+    /** Tries the six forced spots until his keyboard button is in view; returns whether it was. */
+    async function findWatcher(page: Page, variant: string): Promise<boolean> {
+        const scene = page.getByTestId('timeline-3d')
+        const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
+        for (let spot = 0; spot < 6; spot++) {
+            await page.goto(`/timeline?watcher=1&watcherSpot=${spot}`)
+            await expect(scene).toHaveAttribute('data-watcher', '3d')
+            await expect(scene).toHaveAttribute('data-watcher-variant', variant, { timeout: 15_000 })
+            await page.waitForTimeout(1200)
+            // Reset is labelled "Reset" on mobile and "Camera resetten" (icon only) on desktop; zoom buttons are desktop only.
+            await page.getByRole('button', { name: /^(Reset|Camera resetten)$/ }).filter({ visible: true }).click()
+            await page.waitForTimeout(1800)
+            const zoomOut = page.getByRole('button', { name: 'Uitzoomen' }).filter({ visible: true })
+            if (await zoomOut.count()) {
+                await zoomOut.click()
+                await page.waitForTimeout(1200)
+            }
+            // He stands high in the background: look up (v2 keeps the top band free of posters and of him).
+            await tiltUp(page)
+            if (await button.isVisible()) return true
+        }
+        return false
+    }
+
+    for (const viewport of VIEWPORTS) {
+        test(`The Watcher's 3D model spawns in the free zone and is found through his button at ${viewport.width}`, async ({ page }) => {
+            test.setTimeout(120_000)
+            await page.setViewportSize(viewport)
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+            const modelRequests: string[] = []
+            page.on('request', (request) => {
+                if (request.url().endsWith('/models/watcher/watcher.glb')) modelRequests.push(request.url())
+            })
+            expect(await findWatcher(page, 'model'), 'The Watcher button in view at one of the six spots').toBe(true)
+            const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
+            const zone = await freeZone(page)
+            const box = (await button.boundingBox())!
+            const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+            expect(centre.x).toBeGreaterThanOrEqual(zone.x)
+            expect(centre.x).toBeLessThanOrEqual(zone.x + zone.width)
+            expect(centre.y).toBeGreaterThanOrEqual(zone.y)
+            expect(centre.y).toBeLessThanOrEqual(zone.y + zone.height)
+            await page.waitForTimeout(800)
+            await shot(page, 'watcher-model', viewport.width)
+            await button.focus()
+            await page.keyboard.press('Enter')
+            await expect(page.getByTestId('watcher-moment')).toBeVisible()
+            expect(JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found.the_watcher.count).toBe(1)
+            // Fetched only because he spawned in the 3D style (once per page load, not per frame).
+            expect(modelRequests.length).toBeGreaterThan(0)
+            expect(warnings).toEqual([])
+        })
+    }
+
+    test('without the model file the primitive figure stands in and he is still found', async ({ page }) => {
+        test.setTimeout(120_000)
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await page.route('**/models/watcher/watcher.glb', route => route.abort())
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+        await skipWithoutWebgl(page)
+        expect(await findWatcher(page, 'figure'), 'The Watcher button in view at one of the six spots').toBe(true)
+        // Give a failed load time to settle: the figure stays.
+        await page.waitForTimeout(1500)
+        await expect(page.getByTestId('timeline-3d')).toHaveAttribute('data-watcher-variant', 'figure')
+        await page.getByRole('button', { name: 'Iemand kijkt mee' }).click()
+        await expect(page.getByTestId('watcher-moment')).toBeVisible()
+    })
+
+    test('Settings > Over credits the 3D model (CC BY 4.0)', async ({ page }) => {
+        await seed(page)
+        await page.goto('/settings')
+        const credit = page.getByTestId('model-credit')
+        await expect(credit).toContainText('3D-model van The Watcher')
+        await expect(credit.getByRole('link', { name: /3D MODELS \(@3dworldz\)/ })).toHaveAttribute('href', 'https://sketchfab.com/3dworldz')
+        await expect(credit.getByRole('link', { name: /CC BY 4\.0/ })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/')
+        await expect(credit.getByRole('link', { name: /Watcher\(Textured\)\(Rigged\)/ })).toHaveAttribute('href', /sketchfab\.com\/3d-models\/watchertexturedrigged/)
+    })
+
+    test('the sprite style never loads the model', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: 'sprite' }) })
+        await skipWithoutWebgl(page)
+        const modelRequests: string[] = []
+        page.on('request', (request) => {
+            if (request.url().includes('/models/watcher/')) modelRequests.push(request.url())
+        })
+        await page.goto('/timeline?watcher=1&watcherSpot=0')
+        await expect(page.getByTestId('timeline-3d')).toHaveAttribute('data-watcher-variant', 'sprite')
+        await page.waitForTimeout(1500)
+        expect(modelRequests).toEqual([])
+    })
+})

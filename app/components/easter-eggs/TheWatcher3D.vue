@@ -4,24 +4,29 @@
 
 <script setup lang="ts">
 /**
- * The Watcher as a 3D model (watcherStyle "3d"), lit by its own soft key and
- * fill light. The textured model is loaded from public/models/watcher; the
- * figure built from primitives below (robe, mantle, high collar, bald head)
- * shows at once as a placeholder and stays if the model cannot be loaded.
+ * The Watcher as a 3D model (watcherStyle "3d"), lit by its own soft key, rim
+ * and fill light so he reads on every scene theme. The textured model is
+ * loaded from public/models/watcher, lazily on the first spawn and cached
+ * (utils/watcherModel.ts: GLTFLoader is fetched only then, normalised to
+ * WATCHER_MODEL_HEIGHT with its feet at y = 0). The figure built from
+ * primitives below (robe, mantle, high collar, bald head) shows at once as a
+ * placeholder and stays if the model cannot be loaded.
  * Only standard (lit) materials, no additive blending, no halo or particles.
- * Under reduced motion he does not breathe; he always turns to face the camera.
+ * Calm idle: a slow breath and a small bob; under reduced motion he stands
+ * still. He always turns to face the camera.
  *
- * Model: "Watcher(Textured)(Rigged)" by 3dworldz (Sketchfab), CC BY 4.0.
- * See public/models/watcher/CREDITS.txt.
+ * Model: "Watcher(Textured)(Rigged)" by 3D MODELS (@3dworldz, Sketchfab),
+ * CC BY 4.0, optimised. See public/models/watcher/CREDITS.txt and Settings > Over.
  */
 import {
-    Box3, Group, Mesh, SkinnedMesh, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, Vector3, Object3D,
+    Group, Mesh, SkinnedMesh, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, Object3D,
     MeshStandardMaterial, HemisphereLight, DirectionalLight, DoubleSide,
 } from 'three'
 import type { Material } from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import type { SceneMotion } from '~/utils/view3d'
+import type { WatcherVariant } from '~/types/universe'
+import { loadWatcherModel, watcherIdle, WATCHER_MODEL_HEIGHT } from '~/utils/watcherModel'
 
 const props = withDefaults(defineProps<{
     position: [number, number, number]
@@ -29,17 +34,22 @@ const props = withDefaults(defineProps<{
     motion?: SceneMotion
 }>(), { scale: 8.0, motion: () => ({ animateCamera: true, animateBackground: true }) })
 
+const emit = defineEmits<{
+    /** "figure" while the placeholder shows (loading, or the model failed), "model" once it is in. */
+    variant: [variant: Extract<WatcherVariant, 'model' | 'figure'>]
+}>()
+
 const group = new Group()
 group.position.set(...props.position)
 const s = props.scale
 group.scale.setScalar(s)
 
-const MODEL_URL = '/models/watcher/watcher.glb'
-// Height in local units, feet at y = 0: the sprite and the click area in TheWatcher assume it.
-const FIGURE_HEIGHT = 4
+// Breath and bob move this inner group; the outer one only turns to the camera.
+const body = new Group()
+group.add(body)
 
 const placeholder = new Group()
-group.add(placeholder)
+body.add(placeholder)
 
 // Robe: wide hem, narrowing over the body to the shoulders and neck (4 units tall, like the sprite).
 const robeGeo = new LatheGeometry([
@@ -106,18 +116,24 @@ for (const side of [-1, 1]) {
     placeholder.add(eye)
 }
 
-// Own soft lighting: only these lit materials react; the rest of the scene is unlit.
-const fill = new HemisphereLight('rgb(201, 211, 255)', 'rgb(21, 24, 44)', 0.9)
+// Own soft lighting (the rest of the scene is unlit): a cool hemisphere fill,
+// a warm key from the front and a cool rim from behind for the silhouette, so
+// he reads on all six scene themes (all of them have a dark background).
+const fill = new HemisphereLight('rgb(205, 214, 255)', 'rgb(24, 26, 40)', 1.3)
 group.add(fill)
-const key = new DirectionalLight('rgb(255, 255, 255)', 1.6)
-key.position.set(1.5, 5, 4)
-const keyTarget = new Object3D()
-keyTarget.position.set(0, 2.5, 0)
-group.add(keyTarget)
-key.target = keyTarget
+const lightTarget = new Object3D()
+lightTarget.position.set(0, WATCHER_MODEL_HEIGHT * 0.6, 0)
+group.add(lightTarget)
+const key = new DirectionalLight('rgb(255, 246, 232)', 2.0)
+key.position.set(1.5, WATCHER_MODEL_HEIGHT * 1.25, 4)
+key.target = lightTarget
 group.add(key)
+const rim = new DirectionalLight('rgb(170, 190, 255)', 1.1)
+rim.position.set(-2, WATCHER_MODEL_HEIGHT, -4)
+rim.target = lightTarget
+group.add(rim)
 
-function disposeFigure(root: Object3D) {
+function disposeFigure(root: Pick<Object3D, 'traverse'>) {
     root.traverse((node) => {
         if (!(node instanceof Mesh)) return
         node.geometry.dispose()
@@ -130,45 +146,32 @@ function disposeFigure(root: Object3D) {
     })
 }
 
-/** Scales the loaded model to FIGURE_HEIGHT and stands it on the group's origin. */
-function fitModel(root: Object3D): Group | null {
-    root.updateMatrixWorld(true)
-    const box = new Box3().setFromObject(root, true)
-    const size = box.getSize(new Vector3())
-    if (!Number.isFinite(size.y) || size.y <= 0) return null
-    const centre = box.getCenter(new Vector3())
-    const factor = FIGURE_HEIGHT / size.y
-    const fitted = new Group()
-    fitted.scale.setScalar(factor)
-    fitted.position.set(-centre.x * factor, -box.min.y * factor, -centre.z * factor)
-    fitted.add(root)
-    return fitted
-}
-
-let model: Object3D | null = null
 let unmounted = false
+emit('variant', 'figure')
 
-new GLTFLoader().loadAsync(MODEL_URL).then((gltf) => {
-    const fitted = unmounted ? null : fitModel(gltf.scene)
-    if (!fitted) {
-        disposeFigure(gltf.scene)
-        return
-    }
-    model = gltf.scene
-    group.remove(placeholder)
+// The parsed model is cached and its clones share geometry, materials and
+// textures, so only the placeholder is disposed here, never the model.
+loadWatcherModel().then((model) => {
+    if (unmounted) return
+    body.remove(placeholder)
     disposeFigure(placeholder)
-    group.add(fitted)
-}, () => {
+    body.add(model)
+    emit('variant', 'model')
+}, (error: unknown) => {
     // Offline or missing file: the placeholder figure stays.
+    if (import.meta.dev) console.info('[watcher] 3D model unavailable, the placeholder figure stays', error)
 })
 
 const { camera } = useTres()
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 let elapsed = 0
 
-onLoop(({ delta }) => {
-    if (props.motion.animateBackground) elapsed += delta
-    group.scale.setScalar(s * (1 + Math.sin(elapsed * 0.2 * Math.PI * 2) * 0.01))
+onBeforeRender(({ delta }) => {
+    const animate = props.motion.animateBackground
+    if (animate) elapsed += delta
+    const { breath, bob } = watcherIdle(elapsed, animate)
+    body.scale.set(1, breath, 1)
+    body.position.y = bob
     if (camera.value) {
         const dx = camera.value.position.x - group.position.x
         const dz = camera.value.position.z - group.position.z
@@ -179,7 +182,6 @@ onLoop(({ delta }) => {
 onUnmounted(() => {
     unmounted = true
     disposeFigure(placeholder)
-    if (model) disposeFigure(model)
-    key.dispose(); fill.dispose()
+    key.dispose(); rim.dispose(); fill.dispose()
 })
 </script>

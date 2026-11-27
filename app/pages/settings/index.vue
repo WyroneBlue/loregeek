@@ -76,6 +76,36 @@
                 >{{ $t('settings.tmdbLogo') }}</a>
                 <p class="text-sm text-fg-2 desktop:text-ui" data-testid="tmdb-notice">{{ $t('settings.tmdbNotice') }}</p>
             </div>
+            <!-- CC BY 4.0 attribution for The Watcher's 3D model (public/models/watcher/CREDITS.txt). -->
+            <i18n-t keypath="settings.modelCredit" tag="p" scope="global" class="px-5 py-4 text-sm text-fg-2 desktop:text-ui" data-testid="model-credit">
+                <template #model>
+                    <a
+                        :href="WATCHER_MODEL_CREDIT.model.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: WATCHER_MODEL_CREDIT.model.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ WATCHER_MODEL_CREDIT.model.label }}</a>
+                </template>
+                <template #author>
+                    <a
+                        :href="WATCHER_MODEL_CREDIT.author.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: WATCHER_MODEL_CREDIT.author.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ WATCHER_MODEL_CREDIT.author.label }}</a>
+                </template>
+                <template #license>
+                    <a
+                        :href="WATCHER_MODEL_CREDIT.license.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :aria-label="$t('settings.externalLink', { label: WATCHER_MODEL_CREDIT.license.label })"
+                        class="font-semibold text-fg underline underline-offset-2 hover:text-accent"
+                    >{{ WATCHER_MODEL_CREDIT.license.label }}</a>
+                </template>
+            </i18n-t>
             <SettingsRow :title="$t('settings.terms')" to="/terms" />
             <SettingsRow :title="$t('settings.privacyPolicy')" to="/privacy" />
         </SettingsSection>
@@ -135,7 +165,7 @@
 <script setup lang="ts">
 import { ArrowLeft, ChevronDown, ChevronRight } from 'lucide-vue-next'
 import type { PrivacySettings } from '~/stores/profile'
-import { APP_VERSION, TMDB_URL } from '~/utils/appInfo'
+import { APP_VERSION, TMDB_URL, WATCHER_MODEL_CREDIT } from '~/utils/appInfo'
 
 const { t } = useI18n()
 const settings = useSettingsStore()

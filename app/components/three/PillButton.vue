@@ -1,6 +1,8 @@
 <template>
-    <!-- Floating control over a 3D scene (camera buttons, prev/next).
-         44px high; with `iconOnly` the label becomes the accessible name. -->
+    <!-- Control over or around a 3D scene (camera buttons, prev/next).
+         44px high; with `iconOnly` the label becomes the accessible name.
+         `surface`: on a solid panel or dock (3D timeline v2) instead of
+         floating over the scene. -->
     <component
         :is="to ? NuxtLink : 'button'"
         :to="to"
@@ -8,7 +10,8 @@
         :aria-label="iconOnly ? label : undefined"
         :disabled="to ? undefined : disabled"
         :class="[
-            'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border bg-bg-raised/85 text-meta font-semibold transition-colors duration-150 hover:bg-surface disabled:pointer-events-none disabled:opacity-40',
+            'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border text-meta font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40',
+            surface ? 'bg-surface hover:bg-surface-hover' : 'bg-bg-raised/85 hover:bg-surface',
             iconOnly ? 'px-0' : 'px-3',
             active ? 'border-accent text-accent' : 'border-border text-fg',
         ]"
@@ -33,6 +36,7 @@ withDefaults(defineProps<{
     mirror?: boolean
     active?: boolean
     disabled?: boolean
+    surface?: boolean
     to?: RouteLocationRaw
 }>(), { icon: undefined, to: undefined })
 </script>

@@ -32,6 +32,12 @@ export interface UniverseSceneState {
     cards: number
 }
 
+/**
+ * How The Watcher is drawn: the loaded 3D model, its primitive figure (while
+ * the model loads or when it cannot), or the painted sprite.
+ */
+export type WatcherVariant = 'model' | 'figure' | 'sprite'
+
 /** Where The Watcher is on screen (client pixels), for his HTML button. */
 export interface WatcherScreen {
     x: number

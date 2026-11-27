@@ -96,6 +96,8 @@
         "version": "版本",
         "tmdbNotice": "本产品使用 TMDB API，但未经 TMDB 认可或认证。",
         "tmdbLogo": "TMDB",
+        "modelCredit": "The Watcher 3D 模型：{author}（Sketchfab）的 {model}，{license}，已为本应用优化。",
+        "externalLink": "{label}，在新窗口中打开",
         "tmdbLink": "TMDB：The Movie Database，在新窗口中打开",
         "terms": "服务条款",
         "privacyPolicy": "隐私政策",

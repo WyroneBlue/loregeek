@@ -177,6 +177,7 @@
         "notFoundStatus": "Not found yet",
         "stones": {
             "spotLabel": "A hidden stone",
+            "button": "Infinity Stone",
             "space_stone": {
                 "name": "Space Stone",
                 "short": "SPACE",

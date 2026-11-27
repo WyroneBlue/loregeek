@@ -1,8 +1,18 @@
 watcher.glb
 
-"Watcher(Textured)(Rigged)" by 3dworldz
+"Watcher(Textured)(Rigged)" by 3D MODELS (@3dworldz)
+https://sketchfab.com/3dworldz
 https://sketchfab.com/3d-models/watchertexturedrigged-5c923cf9f5c64190abe79941bfa41c0d
 Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
 
-Used unmodified (Sketchfab GLB conversion); scaled at runtime.
+The GLB metadata still names the author's earlier Sketchfab name (CAPTAAINR);
+the live model page names 3D MODELS (@3dworldz).
+
+Changes: optimised with gltf-transform (textures converted to WebP at their
+original 512 px, meshes quantised, duplicates pruned; 1.63 MB -> 474 KB).
+Geometry, rig and textures are otherwise unchanged; scaled and centred at
+runtime (app/utils/watcherModel.ts).
+
+The figure depicts The Watcher, a Marvel character: it falls under the same
+IP/rights check as the posters (docs/release-checklist.md).

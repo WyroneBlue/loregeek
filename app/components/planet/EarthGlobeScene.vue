@@ -16,7 +16,7 @@ import {
     CylinderGeometry, DoubleSide, FrontSide, BackSide,
     RingGeometry,
 } from 'three'
-import { useRenderLoop, useTres } from '@tresjs/core'
+import { useLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand } from '~/types/universe'
@@ -25,6 +25,7 @@ import {
     latLngToVector3, createEarthTexture, loadEarthTextures,
     createPinGlowTexture, createPinLabelTexture,
 } from '~/composables/useEarthGlobe'
+import type { SceneInsets } from '~/utils/sceneFraming'
 
 const props = defineProps<{
     /** Places on Earth with coordinates. */
@@ -38,6 +39,8 @@ const props = defineProps<{
     command: CameraCommand | null
     colors: SceneColors
     behaviour: SceneBehaviour
+    /** Pixels the HTML covers around the scene; the globe centre lands in the rest. */
+    insets: SceneInsets
 }>()
 
 const emit = defineEmits<{
@@ -176,8 +179,10 @@ const cameraDistanceGoal = ref(START_DISTANCE)
 let idleTime = 0
 let elapsed = 0
 const { camera, renderer } = useTres()
+// The globe centre lands in the free zone between the HTML band and panels.
+useSceneFraming(() => props.insets)
 
-const canvasEl = computed(() => renderer.value?.domElement ?? null)
+const canvasEl = renderer.domElement
 const gesture = usePointerGesture(canvasEl)
 const momentum = { x: 0, y: 0 }
 let wasDragging = false
@@ -475,7 +480,9 @@ function flyCamera(angleX: number, angleY: number, distance: number, seconds: nu
 function flyToPin(pin: PinEntry) {
     const targetAngleY = Math.atan2(pin.surfacePos.x, pin.surfacePos.z)
     const targetAngleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
-    flyCamera(targetAngleX * 0.5, targetAngleY, 12, 1.2)
+    // Face the pin (within the drag limits), so it lands at the focus point of
+    // the free zone (useSceneFraming) instead of under the top band.
+    flyCamera(Math.max(-0.8, Math.min(0.8, targetAngleX)), targetAngleY, 12, 1.2)
 }
 
 watch(() => props.command, (command) => {
@@ -489,9 +496,9 @@ watch(() => props.command, (command) => {
     cameraDistanceGoal.value = Math.max(8, Math.min(30, cameraDistanceGoal.value * factor))
 })
 
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 
-onLoop(({ delta }) => {
+onBeforeRender(({ delta }) => {
     if (!camera.value) return
     const animate = props.motion.animateBackground
     if (animate) elapsed += delta

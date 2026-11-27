@@ -177,6 +177,7 @@
         "notFoundStatus": "未発見",
         "stones": {
             "spotLabel": "隠されたストーン",
+            "button": "インフィニティ・ストーン",
             "space_stone": {
                 "name": "スペース・ストーン",
                 "short": "スペース",

@@ -177,6 +177,7 @@
         "notFoundStatus": "لم يُعثر عليه بعد",
         "stones": {
             "spotLabel": "حجر مخفي",
+            "button": "حجر اللانهاية",
             "space_stone": {
                 "name": "حجر الفضاء",
                 "short": "الفضاء",

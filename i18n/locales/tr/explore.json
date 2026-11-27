@@ -177,6 +177,7 @@
         "notFoundStatus": "Henüz bulunmadı",
         "stones": {
             "spotLabel": "Gizli bir taş",
+            "button": "Sonsuzluk Taşı",
             "space_stone": {
                 "name": "Uzay Taşı",
                 "short": "UZAY",
