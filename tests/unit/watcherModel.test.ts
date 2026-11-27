@@ -1,17 +1,19 @@
 /**
  * The Watcher's 3D model (public/models/watcher/watcher.glb) is off-centre
  * and floats above y = 0; normaliseModel makes it WATCHER_MODEL_HEIGHT tall,
- * centred on x/z and standing on y = 0, so the spawn spots and the hit sphere
- * at y + scale * 2 (TheWatcher.vue) fit it as they fitted the old model.
+ * centred on x/z and standing on y = 0. Only the bust shows, large and deep
+ * in the background (WATCHER_BUST, watcherBustPlacement); hidden he is a dark
+ * shade, and the pointer brings him out (watcherLook, stepReveal).
  */
 import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Box3, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import {
-    normaliseModel, stepReveal, watcherIdle, watcherLook,
-    WATCHER_HIDDEN, WATCHER_MODEL_HEIGHT, WATCHER_MODEL_URL, WATCHER_REVEALED, type BoxLike,
+    normaliseModel, stepReveal, watcherBustPlacement, watcherIdle, watcherLook,
+    WATCHER_BUST, WATCHER_HIDDEN, WATCHER_MODEL_HEIGHT, WATCHER_MODEL_URL, WATCHER_REVEALED, type BoxLike,
 } from '~/utils/watcherModel'
+import { WATCHER_SPOTS } from '~/utils/watcherSpawn'
 
 /** Box after applying the transform (scale, then offset). */
 function apply(box: BoxLike, height = WATCHER_MODEL_HEIGHT) {
@@ -69,6 +71,36 @@ describe('watcherIdle', () => {
     })
 })
 
+describe('the bust', () => {
+    it('shows the head and shoulders only: the cut lies between the feet and the top', () => {
+        expect(WATCHER_BUST.fadeTo).toBeGreaterThan(WATCHER_MODEL_HEIGHT * 0.4)
+        expect(WATCHER_BUST.fadeFrom).toBeGreaterThan(WATCHER_BUST.fadeTo)
+        expect(WATCHER_BUST.fadeFrom).toBeLessThan(WATCHER_MODEL_HEIGHT)
+        expect(WATCHER_BUST.centre).toBeGreaterThan(WATCHER_BUST.fadeFrom)
+        expect(WATCHER_BUST.centre).toBeLessThan(WATCHER_MODEL_HEIGHT)
+    })
+
+    it('stands deep in the background, in the direction of its spawn spot', () => {
+        for (const spots of Object.values(WATCHER_SPOTS)) {
+            for (const spot of spots) {
+                const { position, scale } = watcherBustPlacement(spot)
+                expect(scale).toBe(WATCHER_BUST.scale)
+                expect(Math.hypot(position[0], position[2])).toBeCloseTo(WATCHER_BUST.distance, 6)
+                expect(Math.hypot(position[0], position[2])).toBeGreaterThan(Math.hypot(spot[0], spot[2]) * 2)
+                expect(Math.atan2(position[0], position[2])).toBeCloseTo(Math.atan2(spot[0], spot[2]), 6)
+                // The middle of the bust lies `drop` below the spot's height.
+                expect(position[1] + scale * WATCHER_BUST.centre).toBeCloseTo(spot[1] - WATCHER_BUST.drop, 6)
+            }
+        }
+    })
+
+    it('still gets a place when the spot is right above the centre', () => {
+        const { position } = watcherBustPlacement([0, 12, 0])
+        expect(position[0]).toBe(0)
+        expect(position[2]).toBe(-WATCHER_BUST.distance)
+    })
+})
+
 describe('watcherLook', () => {
     it('hides him at 0 and brings him out at 1, clamped outside that range', () => {
         expect(watcherLook(0)).toEqual(WATCHER_HIDDEN)
@@ -82,6 +114,12 @@ describe('watcherLook', () => {
         expect(WATCHER_HIDDEN.fill).toBeLessThan(0.1)
         expect(WATCHER_HIDDEN.haze).toBeGreaterThan(WATCHER_REVEALED.haze)
         expect(WATCHER_HIDDEN.eyes).toBeLessThan(WATCHER_REVEALED.eyes)
+        expect(WATCHER_HIDDEN.rim).toBeLessThan(WATCHER_REVEALED.rim)
+    })
+
+    it('never shows full colour: he stays a shade when revealed', () => {
+        expect(WATCHER_HIDDEN.colour).toBe(0)
+        expect(WATCHER_REVEALED.colour).toBeLessThan(0.5)
     })
 
     it('moves every value steadily in between', () => {

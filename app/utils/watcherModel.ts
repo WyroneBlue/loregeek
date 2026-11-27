@@ -7,8 +7,8 @@
  *
  * The file is off-centre and does not stand on y = 0, so it is normalised to
  * the size the spawn spots were made for: a figure WATCHER_MODEL_HEIGHT units
- * tall at scale 1, centred on x/z and standing on y = 0 (TheWatcher puts his
- * hit sphere at y + scale * 2, half that height).
+ * tall at scale 1, centred on x/z and standing on y = 0. Only the bust shows
+ * (WATCHER_BUST below); TheWatcher puts his hit sphere at its middle.
  *
  * Loading is lazy: three's GLTFLoader and SkeletonUtils are imported only
  * when the 3D Watcher actually spawns, and the parsed file is cached, so a
@@ -55,23 +55,76 @@ export function watcherIdle(elapsed: number, animate: boolean): { breath: number
 }
 
 /**
- * How much of the 3D Watcher shows. He hides: a dark silhouette in the haze
- * with a faint rim and two small eye lights. With the pointer (or keyboard
- * focus) on him he comes out of the dark.
+ * The 3D Watcher is a bust: head, collar and shoulders of the model, large
+ * and deep in the background; below the chest he dissolves into the haze
+ * (design: "De Watcher · buste in de scène"). Heights are in the normalised
+ * model's own units (0 = feet, WATCHER_MODEL_HEIGHT = top of the head).
+ */
+export const WATCHER_BUST = Object.freeze({
+    /** Above this height he is fully there; at `fadeTo` he has dissolved. */
+    fadeFrom: 2.85,
+    fadeTo: 1.9,
+    /** Middle of what shows: the hit sphere and his button sit here. */
+    centre: 3.2,
+    /** Radius of the hit sphere at scale 1. */
+    radius: 1.0,
+    /** Distance from the scene centre, and the scale that keeps him large from there. */
+    distance: 150,
+    scale: 30,
+    /**
+     * The middle of the bust lies this far below the spot's height: the camera
+     * looks down on the scene, so something that far away would otherwise
+     * stand against the top of the screen.
+     */
+    drop: 50,
+    /** How far the head turns after the pointer, in radians (yaw, pitch). */
+    headYaw: 12 * Math.PI / 180,
+    headPitch: 8 * Math.PI / 180,
+})
+
+export interface WatcherPlacement {
+    position: [number, number, number]
+    scale: number
+}
+
+/**
+ * Where the bust stands for a spawn spot (utils/watcherSpawn.ts): in the
+ * spot's direction from the scene centre, but WATCHER_BUST.distance away and
+ * WATCHER_BUST.scale large, with the middle of the bust WATCHER_BUST.drop
+ * below the spot's height.
+ */
+export function watcherBustPlacement(spot: readonly [number, number, number]): WatcherPlacement {
+    const flat = Math.hypot(spot[0], spot[2])
+    const dirX = flat > 0 ? spot[0] / flat : 0
+    const dirZ = flat > 0 ? spot[2] / flat : -1
+    const { distance, scale, centre, drop } = WATCHER_BUST
+    return {
+        position: [dirX * distance, spot[1] - drop - centre * scale, dirZ * distance],
+        scale,
+    }
+}
+
+/**
+ * How much of the 3D Watcher shows. He hides: a dark shape in the haze with
+ * a thin rim of light and two small eye lights. With the pointer (or keyboard
+ * focus) on him he comes out of the dark, but stays a shade: never full colour.
  */
 export interface WatcherLook {
-    /** Intensity of his own fill, key and rim light (TheWatcher3D). */
+    /** Intensity of his own fill and key light (TheWatcher3D). */
     fill: number
     key: number
+    /** Strength of the rim of light along his outline. */
     rim: number
+    /** How much of the model's own colour shows (0 = a cool grey shade). */
+    colour: number
     /** Opacity of the eye lights. */
     eyes: number
     /** Opacity factor of the haze around him. */
     haze: number
 }
 
-export const WATCHER_HIDDEN: Readonly<WatcherLook> = { fill: 0.05, key: 0, rim: 0.5, eyes: 0.5, haze: 1 }
-export const WATCHER_REVEALED: Readonly<WatcherLook> = { fill: 0.75, key: 1.5, rim: 1.1, eyes: 1, haze: 0.35 }
+export const WATCHER_HIDDEN: Readonly<WatcherLook> = { fill: 0.02, key: 0, rim: 0.3, colour: 0, eyes: 0.32, haze: 1 }
+export const WATCHER_REVEALED: Readonly<WatcherLook> = { fill: 0.12, key: 0.3, rim: 1.3, colour: 0.2, eyes: 1, haze: 0.4 }
 
 /** The look for a reveal amount in [0, 1] (0 = hidden, 1 = fully out of the dark). */
 export function watcherLook(reveal: number): WatcherLook {
@@ -81,6 +134,7 @@ export function watcherLook(reveal: number): WatcherLook {
         fill: mix(WATCHER_HIDDEN.fill, WATCHER_REVEALED.fill),
         key: mix(WATCHER_HIDDEN.key, WATCHER_REVEALED.key),
         rim: mix(WATCHER_HIDDEN.rim, WATCHER_REVEALED.rim),
+        colour: mix(WATCHER_HIDDEN.colour, WATCHER_REVEALED.colour),
         eyes: mix(WATCHER_HIDDEN.eyes, WATCHER_REVEALED.eyes),
         haze: mix(WATCHER_HIDDEN.haze, WATCHER_REVEALED.haze),
     }

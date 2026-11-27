@@ -1,11 +1,12 @@
 <template>
     <TheWatcher3D
         v-if="watcherStyle === '3d'"
-        :position="position"
-        :scale="scale"
+        :position="bust.position"
+        :scale="bust.scale"
         :motion="motion"
         :revealed="revealed"
         :colors="colors"
+        :gaze="gaze"
         @variant="$emit('variant', $event)"
     />
     <TheWatcherSprite v-else :position="position" :scale="scale" :motion="motion" />
@@ -21,6 +22,10 @@
  * He also reports whether the pointer is over him on the canvas (`hover`);
  * the page adds its button's hover and focus and hands back `revealed`, which
  * brings the 3D model out of the dark.
+ *
+ * The sprite stands at the spawn spot itself. The 3D model is a bust, large
+ * and deep in the background in the spot's direction
+ * (utils/watcherModel.ts: watcherBustPlacement); its head follows the pointer.
  */
 import { Raycaster, Vector2, Vector3 } from 'three'
 import { useLoop, useTres } from '@tresjs/core'
@@ -28,6 +33,7 @@ import TheWatcherSprite from './TheWatcherSprite.vue'
 import TheWatcher3D from './TheWatcher3D.vue'
 import type { SceneColors, SceneMotion, WatcherStyle } from '~/utils/view3d'
 import type { WatcherScreen, WatcherVariant } from '~/types/universe'
+import { WATCHER_BUST, watcherBustPlacement } from '~/utils/watcherModel'
 
 const props = withDefaults(defineProps<{
     position: [number, number, number]
@@ -55,13 +61,27 @@ watch(() => props.watcherStyle, (style) => {
 
 const { camera, renderer } = useTres()
 
+const bust = computed(() => watcherBustPlacement(props.position))
+
 // Click detection: instead of raycasting the actual meshes, test the ray
 // against a generous sphere around the figure's visual centre (forgiving
-// for something deliberately hidden in the far background).
+// for something deliberately hidden in the far background): the middle of
+// the sprite, or of the bust.
 const raycaster = new Raycaster()
 const pointer = new Vector2()
-const centre = new Vector3(props.position[0], props.position[1] + props.scale * 2, props.position[2])
-const hitRadius = props.scale * 1.4
+const centre = new Vector3()
+let hitRadius = 0
+watchEffect(() => {
+    if (props.watcherStyle === '3d') {
+        const { position, scale } = bust.value
+        centre.set(position[0], position[1] + scale * WATCHER_BUST.centre, position[2])
+        hitRadius = scale * WATCHER_BUST.radius
+    }
+    else {
+        centre.set(props.position[0], props.position[1] + props.scale * 2, props.position[2])
+        hitRadius = props.scale * 1.4
+    }
+})
 let downAt = { x: 0, y: 0 }
 
 function onPointerDown(e: PointerEvent) {
@@ -84,6 +104,23 @@ function overHim(clientX: number, clientY: number): boolean {
 // every frame, because the camera moves under a pointer that stands still.
 let pointerAt: { x: number, y: number } | null = null
 let hovering = false
+
+// Where the pointer is relative to him (-1..1 per axis, y up): the 3D model's
+// head follows it. Changed in place every frame, never replaced.
+const gaze = { x: 0, y: 0 }
+
+function updateGaze(screen: WatcherScreen | null) {
+    const canvas = renderer.domElement
+    if (!pointerAt || !screen || !canvas) {
+        gaze.x = 0
+        gaze.y = 0
+        return
+    }
+    const rect = canvas.getBoundingClientRect()
+    const reach = Math.max(1, Math.min(rect.width, rect.height) / 2)
+    gaze.x = Math.max(-1, Math.min(1, (pointerAt.x - screen.x) / reach))
+    gaze.y = Math.max(-1, Math.min(1, (screen.y - pointerAt.y) / reach))
+}
 
 function onPointerMove(e: PointerEvent) {
     pointerAt = { x: e.clientX, y: e.clientY }
@@ -156,6 +193,7 @@ onBeforeRender(() => {
         emit('hover', over)
     }
     const next = measure()
+    updateGaze(next)
     if (sameScreen(next, last)) return
     last = next
     emit('screen', next)

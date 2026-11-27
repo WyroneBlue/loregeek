@@ -68,14 +68,33 @@ function collectWarnings(page: Page): string[] {
 }
 
 /** Drags upwards in the free zone: the camera tilts up and looks at the sky above the posters. */
-async function tiltUp(page: Page) {
+/**
+ * Turns the scene with a sideways drag along the bottom edge of the free zone
+ * (clear of the Watcher's button, which would take the drag). Dragging right
+ * moves what stands in the background to the left.
+ */
+async function turnScene(page: Page, dx: number) {
     const zone = await freeZone(page)
     const x = zone.x + zone.width / 2
-    await page.mouse.move(x, zone.y + zone.height - 20)
+    const y = zone.y + zone.height - 20
+    await page.mouse.move(x, y)
     await page.mouse.down()
-    await page.mouse.move(x, zone.y + 20, { steps: 16 })
+    await page.mouse.move(x + dx, y, { steps: 8 })
     await page.mouse.up()
-    await page.waitForTimeout(1500)
+    await page.waitForTimeout(900)
+}
+
+/** Brings the Watcher's button away from the edge of the free zone, where the idle drift would take it out of view again. */
+async function centreWatcher(page: Page) {
+    const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
+    for (let turn = 0; turn < 3; turn++) {
+        const box = await button.boundingBox({ timeout: 2000 }).catch(() => null)
+        if (!box) return
+        const zone = await freeZone(page)
+        const at = (box.x + box.width / 2 - zone.x) / zone.width
+        if (at > 0.3 && at < 0.7) return
+        await turnScene(page, at >= 0.7 ? 20 : -20)
+    }
 }
 
 async function shot(page: Page, name: string, width: number) {
@@ -267,11 +286,17 @@ test.describe('3D timeline v2 (WebGL only)', () => {
         })
     }
 
-    /** Tries the six forced spots until his keyboard button is in view; returns whether it was. */
+    /**
+     * Tries the six forced spots until his keyboard button is in view; returns
+     * whether it was. The 3D bust stands deep in the background at the height
+     * of the scene, so after a reset he is in view or a small turn away (no
+     * tilting up, as for the sprite). Spots 2 and 4 lie behind the scene for
+     * the reset camera and go first.
+     */
     async function findWatcher(page: Page, variant: string): Promise<boolean> {
         const scene = page.getByTestId('timeline-3d')
         const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
-        for (let spot = 0; spot < 6; spot++) {
+        for (const spot of [2, 4, 0, 1, 3, 5]) {
             await page.goto(`/timeline?watcher=1&watcherSpot=${spot}`)
             await expect(scene).toHaveAttribute('data-watcher', '3d')
             await expect(scene).toHaveAttribute('data-watcher-variant', variant, { timeout: 15_000 })
@@ -284,9 +309,13 @@ test.describe('3D timeline v2 (WebGL only)', () => {
                 await zoomOut.click()
                 await page.waitForTimeout(1200)
             }
-            // He stands high in the background: look up (v2 keeps the top band free of posters and of him).
-            await tiltUp(page)
-            if (await button.isVisible()) return true
+            // Look around a little: first to one side, then back past the start to the other.
+            for (const dx of [0, 40, 40, -120, -40]) {
+                if (dx !== 0) await turnScene(page, dx)
+                if (!(await button.isVisible())) continue
+                await centreWatcher(page)
+                if (await button.isVisible()) return true
+            }
         }
         return false
     }

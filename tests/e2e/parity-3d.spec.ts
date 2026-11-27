@@ -144,13 +144,17 @@ test.describe('3D parity (WebGL only)', () => {
             await page.setViewportSize({ width: 1280, height: 900 })
             await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: style }) })
             await skipWithoutWebgl(page)
-            // He stands high in the background; which of the six spots is in view
-            // depends on the camera angle, so try the spots until one is. Since
-            // the v2 top band his button only shows in the free scene zone, so
-            // the camera also tilts up (a drag upwards over the scene).
+            // Which of the six spots is in view depends on the camera angle, so
+            // try the spots until one is. The sprite stands high in the
+            // background and, since the v2 top band, his button only shows in
+            // the free scene zone, so the camera also tilts up (a drag upwards
+            // over the scene). The 3D bust stands deep in the background at
+            // the height of the scene: no tilting, and spots 2 and 4 (behind
+            // the scene for the reset camera) go first.
             const button = page.getByRole('button', { name: 'Iemand kijkt mee' })
             let found = false
-            for (let spot = 0; spot < 6 && !found; spot++) {
+            for (const spot of style === '3d' ? [2, 4, 0, 1, 3, 5] : [0, 1, 2, 3, 4, 5]) {
+                if (found) break
                 await page.goto(`/timeline?watcher=1&watcherSpot=${spot}`)
                 await expect(scene(page)).toHaveAttribute('data-watcher', style)
                 // Let each flight finish first: a zoom during a flight stops it.
@@ -159,7 +163,7 @@ test.describe('3D parity (WebGL only)', () => {
                 await page.waitForTimeout(1800)
                 await page.getByRole('button', { name: 'Uitzoomen' }).click()
                 await page.waitForTimeout(1200)
-                await tiltUp(page)
+                if (style === 'sprite') await tiltUp(page)
                 found = await button.isVisible()
             }
             expect(found, 'The Watcher button in view at one of the six spots').toBe(true)
