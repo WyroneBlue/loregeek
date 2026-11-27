@@ -1,25 +1,22 @@
 /**
  * Platform gating for the native (Capacitor) features of phase 13.
  *
- * Everything SpoilerGuard-related exists only on Android; web and iOS never
- * show or schedule any of it. Not a Nuxt plugin: files in app/plugins/<dir>/
+ * The widget and the local plan reminders exist only on Android; web and
+ * iOS never schedule any of it. Not a Nuxt plugin: files in app/plugins/<dir>/
  * are only auto-registered when named index.ts, so these modules are
  * imported explicitly.
  *
  * E2E hook: builds with LOREGEEK_DEV_PAGES=1 (runtimeConfig.public.nativeStub)
- * honour `window.__LOREGEEK_NATIVE_STUB__`, so Playwright can render the
- * Android screens with a stubbed plugin. Production builds ignore it.
+ * honour `window.__LOREGEEK_NATIVE_STUB__`, so Playwright can drive the
+ * Android bridges with stubbed plugins. Production builds ignore it.
  */
 import { Capacitor } from '@capacitor/core'
-import type { SpoilerGuardStatus } from './spoilerGuard'
 import type { WidgetPayload } from '~/utils/widgetPayload'
 
 export type NativePlatform = 'android' | 'ios' | 'web'
 
 export interface NativeStub {
     platform?: NativePlatform
-    /** Status returned by the web SpoilerGuard implementation. */
-    spoilerGuard?: Partial<SpoilerGuardStatus>
     /** Every plugin call made through the web implementations (for assertions). */
     calls?: Array<{ plugin: string, method: string, args: unknown }>
     /** Last widget payload sent through the web WidgetBridge. */
@@ -58,7 +55,7 @@ export function nativePlatform(): NativePlatform {
     return resolvePlatform(Capacitor.getPlatform(), nativeStub()?.platform ?? null)
 }
 
-/** SpoilerGuard, the widget bridge and local plan reminders: Android only. */
+/** The widget bridge and local plan reminders: Android only. */
 export function isAndroidApp(): boolean {
     return nativePlatform() === 'android'
 }

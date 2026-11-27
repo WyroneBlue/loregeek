@@ -16,7 +16,6 @@
             </ul>
             <UiButton block :loading="downloading" data-testid="data-download" @click="download">{{ $t('account.data.download') }}</UiButton>
             <p v-if="failed" class="text-sm text-danger" role="alert" data-testid="data-error">{{ $t('account.data.failed') }}</p>
-            <p class="text-sm text-fg-muted">{{ $t('account.data.note') }}</p>
         </div>
     </div>
 </template>

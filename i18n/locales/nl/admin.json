@@ -400,9 +400,9 @@
             "modeLabel": "Naam",
             "modeDescription": "Omschrijving",
             "spoilerguard": "SpoilerGuard",
-            "downloadLink": "Downloadlink",
-            "downloadLinkMeta": "spoilerguard_download_url · leeg = 'Nog niet openbaar beschikbaar'",
-            "downloadLinkPlaceholder": "https://...",
+            "websiteLink": "Website-link",
+            "websiteLinkMeta": "spoilerguard_url · leeg = 'Binnenkort beschikbaar'",
+            "websiteLinkPlaceholder": "https://...",
             "legacy": "Verouderd",
             "legacyReason": {
                 "theme": "Vervangen door de design-tokens in de app",

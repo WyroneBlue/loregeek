@@ -86,7 +86,6 @@
         },
         "hideSummaries": "あらすじを隠す",
         "hideSummariesMeta": "まだ観ていない作品のあらすじ",
-        "androidOnly": "他のアプリでのネタバレブロックは Android でのみ使えます。設定はスマートフォンのアプリで行います。",
         "language": "言語",
         "languageChange": "言語を変更（現在：{language}）",
         "reducedMotion": "モーションを減らす",
@@ -155,7 +154,6 @@
             "itemActivity": "レビュー、評価、クイズのスコア、バッジ、XP",
             "itemFriends": "フレンドとリクエスト",
             "download": "ダウンロード（JSON）",
-            "note": "スマートフォンのネタバレ対策は SpoilerGuard に保存されており、含まれません。",
             "done": "データをダウンロードしました",
             "failed": "ダウンロードできませんでした。もう一度お試しください。"
         },

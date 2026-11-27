@@ -46,7 +46,7 @@ describe('title edit form (client mirrors the server schema)', () => {
         }
         const ok = parseForm(adminTitleUpdateSchema, { ...titleToForm(agentCarterRow), poster_url: 'https://image.tmdb.org/p.jpg' }, TITLE_NUMERIC_FIELDS)
         expect(ok.errors).toBeNull()
-        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('http://example.com/app.apk').success).toBe(false)
+        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_url!.safeParse('http://example.com/app.apk').success).toBe(false)
     })
 
     it('a bad slug and an empty title get their own messages; empty optional fields become null', () => {

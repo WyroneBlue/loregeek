@@ -58,15 +58,15 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 
 ## SpoilerGuard
 
-- [ ] `docs/spoilerguard-contract.md` goedkeuren.
-- [ ] Certificaat-pin (contract sectie 4.1): Loregeek praat alleen met een SpoilerGuard die getekend is met een gepinde sleutel. Standaard is dat de huidige debug-sleutel van SpoilerGuard (`4f8a62d1…a08c86`). **TODO:** krijgt SpoilerGuard een echte (store) sleutel, bouw Loregeek dan met `./gradlew bundleRelease -PspoilerGuardCertSha256=<release-digest>,<debug-digest>`; anders toont de app "Werk SpoilerGuard bij".
-- [ ] Ontvangende kant bouwen in de SpoilerGuard-repo (`~/Private Projects/spoiler-guard`). Tot die klaar is toont Loregeek de "te oud"-status.
+Loregeek linkt alleen naar de website van SpoilerGuard; er worden geen gegevens uitgewisseld.
+
+- [ ] `spoilerguard_url` in app_config (admin > Instellingen > SpoilerGuard) op de website van SpoilerGuard zetten. Leeg = "Binnenkort beschikbaar" zonder knop.
 
 ## Echte apparaten
 
 - [ ] Home-screen widget.
 - [ ] Plan-herinneringen (lokale notificaties).
-- [ ] SpoilerGuard-koppeling.
+- [ ] "Naar SpoilerGuard" opent de website in de externe browser (Android).
 
 ## Echte browser
 

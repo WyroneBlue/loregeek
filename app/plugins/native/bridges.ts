@@ -4,39 +4,30 @@
  *
  * After each tick (progress.statusMap changes) and on mode, plan and
  * language changes it:
- *   1. syncs SpoilerGuard (debounced 1.5 s, batched, only differences);
- *   2. refreshes the home-screen widgets (debounced 0.4 s);
- *   3. reschedules the watch plan reminders (debounced 1 s).
- * The widget also refreshes daily on its own (updatePeriodMillis), and the
- * SpoilerGuard status is re-read whenever the app comes back to the front.
+ *   1. refreshes the home-screen widgets (debounced 0.4 s);
+ *   2. reschedules the watch plan reminders (debounced 1 s).
+ * The widget also refreshes daily on its own (updatePeriodMillis) and
+ * whenever the app comes back to the front.
+ *
+ * SpoilerGuard is not part of this: Loregeek only links to its website
+ * (components/settings/SpoilerGuardSheet.vue).
  */
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { watch } from 'vue'
 import { sortTitles } from '#shared/catalog'
 import { isAndroidApp } from './platform'
-import { SpoilerGuard } from './spoilerGuard'
 import { WidgetBridge } from './widgetBridge'
 import { DEFAULT_PREFERENCES, shortTime } from '~/composables/useNotificationPreferences'
 import { REMINDER_ID_BASE, REMINDER_ID_MAX, reminderSchedule, type ReminderPrefs } from '~/utils/planReminders'
-import {
-    acceptedIds,
-    applyAccepted,
-    batches,
-    desiredTitles,
-    hasOps,
-    planSync,
-} from '~/utils/spoilerGuardSync'
 import { buildWidgetPayload, type WidgetTranslate } from '~/utils/widgetPayload'
 import { hereAnchorSlug } from '~/utils/jumpIn'
 import { safeRedirect } from '~/utils/authErrors'
 import type { Database } from '~~/types/supabase'
 import type { useCatalogStore } from '~/stores/catalog'
-import type { usePhoneProtectionStore } from '~/stores/phoneProtection'
 import type { useProgressStore } from '~/stores/progress'
 import type { useSettingsStore } from '~/stores/settings'
 import type { useWatchPlanStore } from '~/stores/watchPlan'
 
-export const SYNC_DEBOUNCE_MS = 1500
 const WIDGET_DEBOUNCE_MS = 400
 const REMINDER_DEBOUNCE_MS = 1000
 
@@ -45,7 +36,6 @@ export interface NativeStores {
     settings: ReturnType<typeof useSettingsStore>
     progress: ReturnType<typeof useProgressStore>
     watchPlan: ReturnType<typeof useWatchPlanStore>
-    phone: ReturnType<typeof usePhoneProtectionStore>
 }
 
 let reminderRefresh: (() => void) | null = null
@@ -67,8 +57,7 @@ function debounce(fn: () => void, ms: number): () => void {
 }
 
 export function startNativeBridges(stores: NativeStores): void {
-    const { catalog, settings, progress, watchPlan, phone } = stores
-    phone.ensureHydrated()
+    const { catalog, settings, progress, watchPlan } = stores
     if (!isAndroidApp()) return
 
     const nuxtApp = useNuxtApp()
@@ -78,59 +67,6 @@ export function startNativeBridges(stores: NativeStores): void {
 
     const modeTitles = () => catalog.forMode(settings.mode)
     const planNextSlug = () => watchPlan.viewAt(new Date())?.nextSlug ?? null
-
-    // ---- SpoilerGuard ------------------------------------------------------
-    let syncing = false
-    let again = false
-
-    async function runSync(): Promise<void> {
-        if (syncing) {
-            again = true
-            return
-        }
-        syncing = true
-        try {
-            await phone.refreshStatus()
-            if (!phone.syncable) return
-            const desired = desiredTitles({
-                modeTitles: modeTitles(),
-                lookup: slug => catalog.title(slug),
-                prefs: phone.prefs,
-                watchStatusOf: progress.watchStatusOf,
-                watchedAt: slug => progress.entries[slug]?.at,
-                today: new Date(),
-            })
-            const ops = planSync(desired, phone.synced)
-            if (!hasOps(ops)) return
-            const accepted = { upserts: new Set<string>(), watched: new Set<string>(), removes: new Set<string>() }
-            for (const ids of batches(ops.removes)) {
-                const result = await SpoilerGuard.removeTitle({ ids })
-                for (const id of acceptedIds(ids, result.ok, result.results)) accepted.removes.add(id)
-            }
-            for (const titles of batches(ops.upserts)) {
-                const ids = titles.map(title => title.id)
-                const result = await SpoilerGuard.upsertTitle({ titles })
-                for (const id of acceptedIds(ids, result.ok, result.results)) accepted.upserts.add(id)
-            }
-            for (const items of batches(ops.watched)) {
-                const ids = items.map(item => item.id)
-                const result = await SpoilerGuard.setWatched({ items })
-                for (const id of acceptedIds(ids, result.ok, result.results)) accepted.watched.add(id)
-            }
-            phone.setSynced(applyAccepted(phone.synced, ops, accepted))
-        }
-        catch {
-            // The bridge never rejects by contract; anything else retries on the next change.
-        }
-        finally {
-            syncing = false
-            if (again) {
-                again = false
-                scheduleSync()
-            }
-        }
-    }
-    const scheduleSync = debounce(() => void runSync(), SYNC_DEBOUNCE_MS)
 
     // ---- Widget ------------------------------------------------------------
     function refreshWidget(): void {
@@ -216,21 +152,11 @@ export function startNativeBridges(stores: NativeStores): void {
         openRoute((action.notification.extra as { route?: unknown } | undefined)?.route)
     }).catch(() => {})
 
-    // ---- App download URL (empty = "Nog niet openbaar beschikbaar") ---------
-    void phone.loadDownloadUrl(async () => {
-        const { data, error } = await client.from('app_config').select('value').eq('key', 'spoilerguard_download_url').maybeSingle()
-        if (error) throw error
-        return data?.value ?? ''
-    })
-
     // ---- Triggers ------------------------------------------------------------
-    watch(() => [progress.statusMap, settings.mode, catalog.titles, phone.revision], scheduleSync, { immediate: true })
     watch(() => [progress.statusMap, settings.mode, catalog.titles, watchPlan.plan, settings.locale, settings.jumpInTarget, progress.hereSlug], scheduleWidget, { immediate: true })
     watch(() => [watchPlan.plan, progress.statusMap, settings.locale, user.value?.id], scheduleReminders, { immediate: true })
 
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState !== 'visible') return
-        scheduleSync()
-        scheduleWidget()
+        if (document.visibilityState === 'visible') scheduleWidget()
     })
 }

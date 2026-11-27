@@ -178,10 +178,8 @@ export function useAuth() {
     /**
      * Signs out and removes this account's local caches (every
      * `loregeek:*:<userId>` key: progress, plan, badges), the pending e-mail
-     * (sessionStorage) and the account's watched states in the SpoilerGuard
-     * sync record, so the next person on a shared device starts from the
-     * guest state. Device preferences,
-     * guest data and the catalogue overlay stay. Callers flush pending
+     * (sessionStorage), so the next person on a shared device starts from
+     * the guest state. Device preferences, guest data and the catalogue overlay stay. Callers flush pending
      * changes first and warn when some could not be sent (settings page).
      */
     async function signOut() {
@@ -190,7 +188,6 @@ export function useAuth() {
         const { error } = await client.auth.signOut().catch((caught: unknown) => ({ error: caught }))
         if (error) await client.auth.signOut({ scope: 'local' }).catch(() => {})
         clearSignOutStorage(getStorage() as ListableStorage | null, sessionStore(), userId)
-        usePhoneProtectionStore().forgetAccountSync()
         await navigateTo('/login')
     }
 

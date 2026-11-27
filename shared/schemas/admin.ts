@@ -209,7 +209,7 @@ export const adminEnrichSchema = z.object({
 /** Known keys get a value schema; other keys accept any JSON value. */
 export const CONFIG_VALUE_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
     features: z.record(z.string(), z.boolean()),
-    spoilerguard_download_url: z.union([z.literal(''), httpsUrlSchema]),
+    spoilerguard_url: z.union([z.literal(''), httpsUrlSchema]),
 }
 
 export const adminConfigBodySchema = z.object({

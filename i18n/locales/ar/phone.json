@@ -1,98 +1,14 @@
 {
-    "phoneProtection": {
-        "title": "حرق الأحداث على هاتفك",
-        "back": "العودة إلى الإعدادات",
-        "loading": "جارٍ التحقق من SpoilerGuard",
-        "status": {
-            "active": {
-                "title": "SpoilerGuard يعمل",
-                "body": "تُغطّى المنشورات عن الأعمال أدناه في التطبيقات التي اخترتها في SpoilerGuard.",
-                "action": "فتح SpoilerGuard"
-            },
-            "off": {
-                "title": "SpoilerGuard متوقف",
-                "body": "أُوقفت خدمة إمكانية الوصول، مثلًا بعد تحديث. ما دامت متوقفة فلن يُحجب أي شيء.",
-                "action": "التشغيل في SpoilerGuard"
-            },
-            "revoked": {
-                "title": "Loregeek متوقف في SpoilerGuard",
-                "body": "فعّل Loregeek ضمن التطبيقات المتصلة في SpoilerGuard. حتى ذلك الحين لن تُضاف أعمال جديدة.",
-                "action": "فتح SpoilerGuard"
-            }
-        },
-        "install": {
-            "title": "ثبّت SpoilerGuard أولًا",
-            "body": "SpoilerGuard هو تطبيقنا المجاني لـ Android. يغطّي المنشورات عن الأفلام التي لم تشاهدها بعد في تطبيقات مثل YouTube وReddit وWhatsApp.",
-            "steps": {
-                "download": "نزّل SpoilerGuard",
-                "service": "فعّل خدمة إمكانية الوصول (يشرح التطبيق السبب)",
-                "back": "عُد إلى هنا واختر الأعمال التي تريد حجبها"
-            },
-            "download": "تنزيل SpoilerGuard",
-            "notPublic": "غير متاح للعامة بعد",
-            "note": "مجاني · Android فقط · بلا اتصال بالإنترنت",
-            "newWindow": "(يُفتح في متصفحك)"
-        },
-        "outdated": {
-            "title": "حدّث SpoilerGuard",
-            "body": "هذا الإصدار من SpoilerGuard لا يستطيع استقبال الأعمال من Loregeek بعد. ثبّت أحدث إصدار ثم عُد إلى هنا.",
-            "download": "تنزيل أحدث إصدار"
-        },
-        "sections": {
-            "blocked": "محجوبة",
-            "paused": "متوقفة مؤقتًا",
-            "auto": "تلقائي"
-        },
-        "row": {
-            "blockedUntil": "محجوب بالكامل · حتى {date}",
-            "paused": "متوقف مؤقتًا حتى تشغّل الخدمة",
-            "emptyTitle": "لا شيء محجوب بعد",
-            "emptyBody": "افتح عملًا واضغط على «حرق الأحداث على هاتفك»."
-        },
-        "auto": {
-            "releases": "حجب الإصدارات الجديدة",
-            "releasesMeta": "يُضاف كل فيلم أو مسلسل سيصدر قريبًا تلقائيًا.",
-            "stopOnWatched": "أوقف الحجب عندما أحدد شيئًا كمُشاهَد"
-        },
-        "settingsRow": {
-            "active": "يعمل",
-            "off": "SpoilerGuard متوقف",
-            "notInstalled": "ثبّت SpoilerGuard أولًا",
-            "outdated": "حدّث SpoilerGuard",
-            "revoked": "Loregeek متوقف في SpoilerGuard"
-        },
-        "sheet": {
-            "title": "احجب حرق الأحداث على هاتفك",
-            "body": "يتولى ذلك SpoilerGuard، تطبيقنا المجاني لـ Android. يغطّي المنشورات التي تحتوي على هذه الكلمات في تطبيقات مثل YouTube وReddit وWhatsApp. اضغط على كلمة لإيقافها.",
-            "keywords": "الكلمات التي تُغطّى",
-            "keywordsCoverTitle": "الكلمات مخفية",
-            "keywordsCoverBody": "تذكر شخصيات وفرقًا من هذا العمل. يحجبها SpoilerGuard حتى لو لم تطّلع عليها.",
-            "blocks": "يبدأ الحجب",
-            "blocksValue": "من الآن",
-            "stops": "يتوقف",
-            "stopsWatched": "عندما تحدده كمُشاهَد",
-            "stopsDate": "في اليوم الأخير",
-            "until": "على الأكثر",
-            "confirm": "احجب حرق الأحداث",
-            "remove": "أوقف الحجب",
-            "privacy": "Android فقط. لا يُرسل أي شيء إلى الإنترنت.",
-            "allOff": "فعّل كلمة واحدة على الأقل للحجب."
-        },
-        "titleRow": {
-            "title": "حرق الأحداث على هاتفك",
-            "sub": "احجب هذا العمل في تطبيقات مثل YouTube وReddit",
-            "blocked": "محجوب على هاتفك",
-            "blockedSub": "حتى تحدده كمُشاهَد · عبر SpoilerGuard",
-            "blockedSubUntil": "حتى {date} · عبر SpoilerGuard",
-            "paused": "متوقف مؤقتًا على هاتفك",
-            "pausedSub": "شغّل الخدمة في SpoilerGuard",
-            "installSub": "ثبّت SpoilerGuard أولًا"
-        },
-        "onboarding": {
-            "title": "احجب حرق الأحداث في تطبيقات أخرى أيضًا",
-            "body": "مع SpoilerGuard، تطبيقنا المجاني لـ Android، تُغطّى المنشورات عن الأفلام التي لم تشاهدها بعد في YouTube وReddit وWhatsApp.",
-            "note": "Android فقط"
-        }
+    "spoilerGuard": {
+        "title": "الحرق خارج Loregeek",
+        "rowMeta": "في متصفحك أو على Android، مع SpoilerGuard",
+        "body": "يحجب SpoilerGuard الحرق في متصفحك بالكامل أو على هاتف Android. اختر من الموقع ما يناسبك: إضافة للمتصفح أو تطبيق Android.",
+        "note": "SpoilerGuard تطبيق منفصل. لا يشارك Loregeek أي بيانات معه.",
+        "open": "الانتقال إلى SpoilerGuard",
+        "newWindow": "(يفتح في نافذة جديدة)",
+        "soon": "متاح قريبًا",
+        "loading": "جارٍ تحميل الرابط",
+        "onboarding": "هل تريد حجب الحرق خارج Loregeek أيضًا، في متصفحك أو على Android؟ هذا ما يفعله SpoilerGuard."
     },
     "widget": {
         "next": "شاهد بعد ذلك",

@@ -86,7 +86,6 @@
         },
         "hideSummaries": "Hide summaries",
         "hideSummariesMeta": "Of titles you haven't watched yet",
-        "androidOnly": "Blocking spoilers in other apps only works on Android. You set that up in the app on your phone.",
         "language": "Language",
         "languageChange": "Change language, now {language}",
         "reducedMotion": "Reduce motion",
@@ -155,7 +154,6 @@
             "itemActivity": "Reviews, ratings, quiz scores, badges and XP",
             "itemFriends": "Friends and requests",
             "download": "Download (JSON)",
-            "note": "Spoilers on your phone live in SpoilerGuard and are not included.",
             "done": "Your data has been downloaded",
             "failed": "Couldn't download. Please try again."
         },

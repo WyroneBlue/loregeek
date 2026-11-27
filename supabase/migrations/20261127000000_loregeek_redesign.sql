@@ -435,7 +435,7 @@ delete from ticket_providers where current_setting('loregeek.first_run') = 'on' 
 
 -- ---------- app_config ----------
 insert into app_config (key, value, description)
-values ('spoilerguard_download_url', '""'::jsonb, 'Download URL of the SpoilerGuard Android app; empty means not publicly available yet')
+values ('spoilerguard_url', '""'::jsonb, 'SpoilerGuard website (browser extension and Android app); empty means coming soon')
 on conflict (key) do nothing;
 delete from app_config where current_setting('loregeek.first_run') = 'on' and key in ('badge_icons', 'theme');
 

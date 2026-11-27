@@ -86,7 +86,6 @@
         },
         "hideSummaries": "Verberg samenvattingen",
         "hideSummariesMeta": "Van titels die je nog niet hebt gezien",
-        "androidOnly": "Spoilers in andere apps blokkeren kan alleen op Android. Dat stel je in via de app op je telefoon.",
         "language": "Taal",
         "languageChange": "Taal wijzigen, nu {language}",
         "reducedMotion": "Minder beweging",
@@ -155,7 +154,6 @@
             "itemActivity": "Reviews, cijfers, quizscores, badges en XP",
             "itemFriends": "Vrienden en verzoeken",
             "download": "Download (JSON)",
-            "note": "Spoilers op je telefoon staan in SpoilerGuard en zitten hier niet in.",
             "done": "Je gegevens zijn gedownload",
             "failed": "Downloaden lukte niet. Probeer het opnieuw."
         },

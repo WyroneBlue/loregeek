@@ -1,98 +1,14 @@
 {
-    "phoneProtection": {
-        "title": "手机防剧透",
-        "back": "返回设置",
-        "loading": "正在检查 SpoilerGuard",
-        "status": {
-            "active": {
-                "title": "SpoilerGuard 已开启",
-                "body": "在你于 SpoilerGuard 中选择的应用里，有关下列作品的内容会被遮挡。",
-                "action": "打开 SpoilerGuard"
-            },
-            "off": {
-                "title": "SpoilerGuard 已关闭",
-                "body": "无障碍服务已被关闭，例如在系统更新之后。服务关闭期间，不会屏蔽任何内容。",
-                "action": "在 SpoilerGuard 中开启"
-            },
-            "revoked": {
-                "title": "Loregeek 在 SpoilerGuard 中已关闭",
-                "body": "请在 SpoilerGuard 的“已连接的应用”中开启 Loregeek。在此之前，不会添加新作品。",
-                "action": "打开 SpoilerGuard"
-            }
-        },
-        "install": {
-            "title": "请先安装 SpoilerGuard",
-            "body": "SpoilerGuard 是我们的免费 Android 应用。它会在 YouTube、Reddit、WhatsApp 等应用中遮挡你还没看过的电影的相关内容。",
-            "steps": {
-                "download": "下载 SpoilerGuard",
-                "service": "开启无障碍服务（应用内会说明原因）",
-                "back": "回到这里，选择要屏蔽的作品"
-            },
-            "download": "下载 SpoilerGuard",
-            "notPublic": "暂未公开发布",
-            "note": "免费 · 仅限 Android · 无需联网",
-            "newWindow": "（在浏览器中打开）"
-        },
-        "outdated": {
-            "title": "更新 SpoilerGuard",
-            "body": "此版本的 SpoilerGuard 还无法接收来自 Loregeek 的作品。请安装最新版本后再回来。",
-            "download": "下载最新版本"
-        },
-        "sections": {
-            "blocked": "已屏蔽",
-            "paused": "已暂停",
-            "auto": "自动"
-        },
-        "row": {
-            "blockedUntil": "完全屏蔽 · 至 {date}",
-            "paused": "已暂停，开启服务后恢复",
-            "emptyTitle": "尚未屏蔽任何作品",
-            "emptyBody": "打开一部作品，点按“手机防剧透”即可。"
-        },
-        "auto": {
-            "releases": "屏蔽新上映作品",
-            "releasesMeta": "即将上映的电影或剧集都会自动添加。",
-            "stopOnWatched": "标记为已观看后停止屏蔽"
-        },
-        "settingsRow": {
-            "active": "已开启",
-            "off": "SpoilerGuard 已关闭",
-            "notInstalled": "请先安装 SpoilerGuard",
-            "outdated": "更新 SpoilerGuard",
-            "revoked": "Loregeek 在 SpoilerGuard 中已关闭"
-        },
-        "sheet": {
-            "title": "在手机上屏蔽剧透",
-            "body": "这由我们的免费 Android 应用 SpoilerGuard 完成。它会在 YouTube、Reddit、WhatsApp 等应用中遮挡包含这些词的内容。点按某个词即可将其关闭。",
-            "keywords": "会被遮挡的词",
-            "keywordsCoverTitle": "词语已隐藏",
-            "keywordsCoverBody": "这些词提到了本作品中的角色和团队。即使你不查看，SpoilerGuard 也会屏蔽它们。",
-            "blocks": "开始屏蔽",
-            "blocksValue": "从现在起",
-            "stops": "停止屏蔽",
-            "stopsWatched": "标记为已观看时",
-            "stopsDate": "最后一天",
-            "until": "最晚至",
-            "confirm": "屏蔽剧透",
-            "remove": "停止屏蔽",
-            "privacy": "仅限 Android。不会上传任何数据。",
-            "allOff": "请至少开启一个要屏蔽的词。"
-        },
-        "titleRow": {
-            "title": "手机防剧透",
-            "sub": "在 YouTube、Reddit 等应用中屏蔽此作品",
-            "blocked": "已在手机上屏蔽",
-            "blockedSub": "直到你标记为已观看 · 通过 SpoilerGuard",
-            "blockedSubUntil": "至 {date} · 通过 SpoilerGuard",
-            "paused": "手机上已暂停",
-            "pausedSub": "请在 SpoilerGuard 中开启服务",
-            "installSub": "请先安装 SpoilerGuard"
-        },
-        "onboarding": {
-            "title": "在其他应用中也屏蔽剧透",
-            "body": "借助我们的免费 Android 应用 SpoilerGuard，你还没看过的电影的相关内容会在 YouTube、Reddit 和 WhatsApp 中被遮挡。",
-            "note": "仅限 Android"
-        }
+    "spoilerGuard": {
+        "title": "Loregeek 之外的剧透",
+        "rowMeta": "在浏览器或 Android 上，使用 SpoilerGuard",
+        "body": "SpoilerGuard 可在整个浏览器或你的 Android 手机上屏蔽剧透。在官网上选择适合你的方式：浏览器扩展或 Android 应用。",
+        "note": "SpoilerGuard 是一款独立的应用。Loregeek 不会与它共享任何数据。",
+        "open": "前往 SpoilerGuard",
+        "newWindow": "（在新窗口中打开）",
+        "soon": "即将推出",
+        "loading": "正在加载链接",
+        "onboarding": "想在 Loregeek 之外也屏蔽剧透，比如在浏览器或 Android 上？SpoilerGuard 可以做到。"
     },
     "widget": {
         "next": "接下来看",

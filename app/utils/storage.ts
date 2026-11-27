@@ -69,10 +69,6 @@ export const STORAGE_KEYS = {
     timelineView: 'loregeek:timeline-view',
     /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
     installDismissed: 'loregeek:install-dismissed',
-    /** Android "Spoilers op je telefoon" choices (stores/phoneProtection.ts); per device. */
-    phoneProtection: 'loregeek:phone-protection',
-    /** What was last sent to SpoilerGuard (slug -> hash + watched), so only changes are sent. */
-    spoilerGuardSynced: 'loregeek:spoilerguard-synced',
 } as const
 
 /** The nine interface languages; `ar` is right-to-left. */
@@ -182,9 +178,7 @@ export function clearAccountStorage(storage: ListableStorage | null, userId: str
 
 /**
  * Everything sign-out clears besides the per-account keys: the e-mail address
- * a link was last sent to (sessionStorage, check-email page). The SpoilerGuard
- * sync record is reset by the phone-protection store (forgetAccountSync).
- * Returns the removed keys.
+ * a link was last sent to (sessionStorage, check-email page). Returns the removed keys.
  */
 export function clearSignOutStorage(local: ListableStorage | null, session: KeyValueStorage | null, userId: string | null | undefined): string[] {
     const removed = clearAccountStorage(local, userId)
@@ -202,6 +196,34 @@ export function clearSignOutStorage(local: ListableStorage | null, session: KeyV
 
 /** Pre-rebuild keys, read once and then deleted. */
 export const LEGACY_KEYS = ['ck:mode', 'experience_mode', 'ck:sortBy', 'ck:viewMode'] as const
+
+/**
+ * Keys of retired features, deleted on start. The old SpoilerGuard sync
+ * (phase 13, replaced by a link to the SpoilerGuard website on 2026-11-27)
+ * wrote the phone-protection choices and the record of synced titles.
+ */
+export const RETIRED_KEYS = ['loregeek:phone-protection', 'loregeek:spoilerguard-synced'] as const
+
+/**
+ * Removes RETIRED_KEYS. Not behind the `loregeek:migrated` flag, because
+ * existing installs already have that flag; removing a missing key is a
+ * no-op, so after the first run this does nothing. Returns the removed keys.
+ */
+export function removeRetiredKeys(storage: KeyValueStorage | null): string[] {
+    if (!storage) return []
+    const removed: string[] = []
+    try {
+        for (const key of RETIRED_KEYS) {
+            if (storage.getItem(key) === null) continue
+            storage.removeItem(key)
+            removed.push(key)
+        }
+    }
+    catch {
+        // Storage became unavailable: try again on the next start.
+    }
+    return removed
+}
 
 /** localStorage when it exists and accepts writes (private mode can throw), else null. */
 export function getStorage(): KeyValueStorage | null {

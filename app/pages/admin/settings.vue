@@ -41,27 +41,27 @@
 
             <section class="flex flex-col gap-3" aria-labelledby="admin-spoilerguard-heading">
                 <h2 id="admin-spoilerguard-heading" class="type-display text-[1.625rem] leading-none text-fg">{{ $t('admin.settings.spoilerguard') }}</h2>
-                <form class="flex flex-col gap-4 rounded-card border border-border bg-surface px-5 py-4 tablet:flex-row tablet:items-start" novalidate @submit.prevent="saveDownloadUrl">
+                <form class="flex flex-col gap-4 rounded-card border border-border bg-surface px-5 py-4 tablet:flex-row tablet:items-start" novalidate @submit.prevent="saveWebsiteUrl">
                     <div class="flex min-w-0 flex-1 flex-col pt-1">
-                        <label for="admin-spoilerguard-url" class="text-base text-fg">{{ $t('admin.settings.downloadLink') }}</label>
-                        <span class="text-meta text-fg-2">{{ $t('admin.settings.downloadLinkMeta') }}</span>
+                        <label for="admin-spoilerguard-url" class="text-base text-fg">{{ $t('admin.settings.websiteLink') }}</label>
+                        <span class="text-meta text-fg-2">{{ $t('admin.settings.websiteLinkMeta') }}</span>
                     </div>
                     <div class="flex flex-col gap-1.5 tablet:w-96">
                         <div class="flex gap-2">
                             <input
                                 id="admin-spoilerguard-url"
-                                v-model="downloadUrl"
+                                v-model="websiteUrl"
                                 type="url"
                                 inputmode="url"
-                                :placeholder="$t('admin.settings.downloadLinkPlaceholder')"
-                                :aria-invalid="downloadError ? 'true' : undefined"
+                                :placeholder="$t('admin.settings.websiteLinkPlaceholder')"
+                                :aria-invalid="websiteError ? 'true' : undefined"
                                 aria-describedby="admin-spoilerguard-message"
-                                :class="['h-11 min-w-0 flex-1 rounded-control border bg-surface-2 px-3.5 text-ui text-fg placeholder:text-fg-muted', downloadError ? 'border-danger' : 'border-border-strong hover:border-border-hover']"
+                                :class="['h-11 min-w-0 flex-1 rounded-control border bg-surface-2 px-3.5 text-ui text-fg placeholder:text-fg-muted', websiteError ? 'border-danger' : 'border-border-strong hover:border-border-hover']"
                                 data-testid="admin-spoilerguard-url"
                             >
-                            <UiButton type="submit" variant="secondary" size="sm" :loading="savingUrl" :disabled="downloadUrl === savedDownloadUrl">{{ $t('common.save') }}</UiButton>
+                            <UiButton type="submit" variant="secondary" size="sm" :loading="savingUrl" :disabled="websiteUrl === savedWebsiteUrl">{{ $t('common.save') }}</UiButton>
                         </div>
-                        <AdminFieldMessage id="admin-spoilerguard-message" :error="downloadError" />
+                        <AdminFieldMessage id="admin-spoilerguard-message" :error="websiteError" />
                     </div>
                 </form>
             </section>
@@ -143,8 +143,8 @@ const failed = ref(false)
 
 const flags = ref<FeatureFlags | null>(null)
 const modes = ref<Record<string, ModeValue> | null>(null)
-const downloadUrl = ref('')
-const savedDownloadUrl = ref('')
+const websiteUrl = ref('')
+const savedWebsiteUrl = ref('')
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -160,9 +160,9 @@ async function load() {
         flags.value = isRecord(features) ? Object.fromEntries(Object.entries(features).filter(([, v]) => typeof v === 'boolean')) as FeatureFlags : null
         const experience = value('experience_modes')
         modes.value = isRecord(experience) ? experience as Record<string, ModeValue> : null
-        const url = value('spoilerguard_download_url')
-        savedDownloadUrl.value = typeof url === 'string' ? url : ''
-        downloadUrl.value = savedDownloadUrl.value
+        const url = value('spoilerguard_url')
+        savedWebsiteUrl.value = typeof url === 'string' ? url : ''
+        websiteUrl.value = savedWebsiteUrl.value
     }
     catch {
         failed.value = true
@@ -255,24 +255,24 @@ async function saveMode() {
     }
 }
 
-// ---------- SpoilerGuard download link ----------
+// ---------- SpoilerGuard website link ----------
 
-const downloadError = ref<FieldMessage | null>(null)
+const websiteError = ref<FieldMessage | null>(null)
 const savingUrl = ref(false)
 
-async function saveDownloadUrl() {
-    const value = downloadUrl.value.trim()
-    const parsed = CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse(value)
+async function saveWebsiteUrl() {
+    const value = websiteUrl.value.trim()
+    const parsed = CONFIG_VALUE_SCHEMAS.spoilerguard_url!.safeParse(value)
     if (!parsed.success) {
-        downloadError.value = fieldMessagesFromZod(parsed.error)._ ?? { key: 'admin.errors.httpsUrl' }
+        websiteError.value = fieldMessagesFromZod(parsed.error)._ ?? { key: 'admin.errors.httpsUrl' }
         return
     }
-    downloadError.value = null
+    websiteError.value = null
     savingUrl.value = true
     try {
-        await putConfig('spoilerguard_download_url', value)
-        savedDownloadUrl.value = value
-        downloadUrl.value = value
+        await putConfig('spoilerguard_url', value)
+        savedWebsiteUrl.value = value
+        websiteUrl.value = value
         toast.show({ tone: 'success', message: t('admin.common.saved') })
     }
     catch {
