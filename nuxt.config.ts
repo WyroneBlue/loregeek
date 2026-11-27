@@ -210,6 +210,7 @@ export default defineNuxtConfig({
     },
 
     tres: {
-        devtools: true
+        // The Tres devtools read back GPU pixels every frame (GPU stall warnings); opt in when needed.
+        devtools: process.env.TRES_DEVTOOLS === '1',
     }
 })
