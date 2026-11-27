@@ -7,7 +7,7 @@
  */
 import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
-import { localizeTitles, titlesForMode, type ExperienceMode } from '#shared/catalog'
+import { LOCALIZED_TITLE_LOCALES, localizeTitles, titlesForMode, type ExperienceMode, type LocalizedTextsBySlug, type LocalizedTitleLocale } from '#shared/catalog'
 import { OVERLAY_FIELDS, overlayTitles } from '#shared/catalog/overlay'
 import type { McuTitle, MultiverseTitle } from '#shared/schemas'
 import { mcuTitles, multiverseTitles } from '~/data/catalog'
@@ -17,6 +17,25 @@ import { readJson, removeKey, STORAGE_KEYS, writeJson, type KeyValueStorage } fr
 export const OVERLAY_SELECT = ['slug', ...OVERLAY_FIELDS].join(', ')
 
 const OVERLAY_CACHE_VERSION = 1
+
+/**
+ * Posters and synopses per language, one lazy chunk each
+ * (scripts/lib/catalogLocalizedPlugin.ts keeps them out of the entry bundle).
+ */
+const LOCALIZED_LOADERS: Record<LocalizedTitleLocale, () => Promise<{ default: LocalizedTextsBySlug }>> = {
+    nl: () => import('virtual:catalog-localized/nl'),
+    es: () => import('virtual:catalog-localized/es'),
+    pt: () => import('virtual:catalog-localized/pt'),
+    it: () => import('virtual:catalog-localized/it'),
+    tr: () => import('virtual:catalog-localized/tr'),
+    ar: () => import('virtual:catalog-localized/ar'),
+    zh: () => import('virtual:catalog-localized/zh'),
+    ja: () => import('virtual:catalog-localized/ja'),
+}
+
+function isLocalizedLocale(code: string): code is LocalizedTitleLocale {
+    return (LOCALIZED_TITLE_LOCALES as readonly string[]).includes(code)
+}
 
 export interface TitleIdRow {
     id: number
@@ -28,10 +47,13 @@ export const useCatalogStore = defineStore('catalog', () => {
     const baseTitles = shallowRef<readonly McuTitle[]>(mcuTitles)
     /** Interface language; set by plugins/i18n-sync.client.ts. */
     const locale = ref('en')
+    /** Bundled posters and synopses of `locale` (lazy chunk); empty until loaded and for English. */
+    const localizedTexts = shallowRef<LocalizedTextsBySlug>({})
+    const loadedTexts = new Map<LocalizedTitleLocale, LocalizedTextsBySlug>()
     /** Titles with the poster and synopsis of the active language (English fallback). */
-    const titles = computed<readonly McuTitle[]>(() => localizeTitles(baseTitles.value, locale.value))
+    const titles = computed<readonly McuTitle[]>(() => localizeTitles(baseTitles.value, locale.value, localizedTexts.value))
     /** Titles outside Earth-616 (bundled only, no overlay), localized the same way. */
-    const multiverse = computed<readonly MultiverseTitle[]>(() => localizeTitles(multiverseTitles, locale.value))
+    const multiverse = computed<readonly MultiverseTitle[]>(() => localizeTitles(multiverseTitles, locale.value, localizedTexts.value))
     const idBySlug = shallowRef<ReadonlyMap<string, number>>(new Map())
     const idsLoaded = ref(false)
     const overlayApplied = ref(false)
@@ -95,8 +117,25 @@ export const useCatalogStore = defineStore('catalog', () => {
         }
     }
 
-    function setLocale(code: string): void {
+    /**
+     * Switches the language right away (DB-overlay translations apply at once)
+     * and loads the bundled posters and synopses of that language. Resolves
+     * when they are in; a failing load keeps the English defaults.
+     */
+    async function setLocale(code: string): Promise<void> {
         locale.value = code
+        // Never show another language's texts while this one loads.
+        localizedTexts.value = (isLocalizedLocale(code) && loadedTexts.get(code)) || {}
+        if (!isLocalizedLocale(code) || loadedTexts.has(code)) return
+        try {
+            const texts = (await LOCALIZED_LOADERS[code]()).default
+            loadedTexts.set(code, texts)
+            // A later switch wins over a slow load of an earlier language.
+            if (locale.value === code) localizedTexts.value = texts
+        }
+        catch {
+            // Offline before the chunk was cached: keep the English defaults.
+        }
     }
 
     return { titles, multiverse, locale, idBySlug, slugById, idsLoaded, overlayApplied, title, forMode, setTitleIds, loadTitleIds, applyOverlay, loadOverlay, setLocale }

@@ -132,9 +132,21 @@ async function signIn(page: Page, social: Social = {}, redirect = '/profile'): P
     return stub
 }
 
-const NOTIFICATIONS = [
-    { id: 1, type: 'friend', data: { kind: 'request', user_id: FRIEND_ID }, read: false, created_at: minutesAgo(10), title: null },
-    { id: 2, type: 'badge', data: { badge_code: 'watcher_found' }, read: false, created_at: minutesAgo(180), title: null },
+/**
+ * Like minutesAgo(), but never before local midnight (+ `order` seconds), so a
+ * "today" row stays in the "Vandaag" group when the suite runs just after
+ * midnight. A larger `order` keeps the row newer, so the list order holds.
+ */
+function todayMinutesAgo(n: number, order: number): string {
+    const now = new Date()
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+    return new Date(Math.max(now.getTime() - n * 60_000, midnight + order * 1000)).toISOString()
+}
+
+/** Built per test, so the "today" rows are relative to when the test runs. */
+const notificationRows = () => [
+    { id: 1, type: 'friend', data: { kind: 'request', user_id: FRIEND_ID }, read: false, created_at: todayMinutesAgo(10, 2), title: null },
+    { id: 2, type: 'badge', data: { badge_code: 'watcher_found' }, read: false, created_at: todayMinutesAgo(180, 1), title: null },
     { id: 3, type: 'new_release', data: { slug: 'avengers-doomsday', days_until: 23 }, read: true, created_at: minutesAgo(60 * 24 * 3), title: null },
     { id: 4, type: 'ticket_available', data: { slug: 'avengers-doomsday' }, read: true, created_at: minutesAgo(60 * 24 * 4), title: null },
     { id: 5, type: 'level_up', data: { level: 2, previous_level: 1 }, read: true, created_at: minutesAgo(60 * 24 * 5), title: null },
@@ -200,7 +212,7 @@ test.describe('mobile 390', () => {
     })
 
     test('notifications: list rendered from type + data, grouped, mark all read', async ({ page }) => {
-        const stub = await signIn(page, { notifications: NOTIFICATIONS, friends: [PENDING_FRIEND] }, '/notifications')
+        const stub = await signIn(page, { notifications: notificationRows(), friends: [PENDING_FRIEND] }, '/notifications')
         const rows = page.getByTestId('notification-row')
         await expect(rows).toHaveCount(5)
         await expect(rows.nth(0)).toContainText('Mila wil je vriend worden')
@@ -337,7 +349,7 @@ test.describe('desktop 1280', () => {
 
     test('notifications dropdown (qp6sb) marks an item read and opens it', async ({ page }) => {
         const errors = trackErrors(page)
-        const stub = await signIn(page, { notifications: NOTIFICATIONS, friends: [PENDING_FRIEND] }, '/profile')
+        const stub = await signIn(page, { notifications: notificationRows(), friends: [PENDING_FRIEND] }, '/profile')
         await expect(page.getByTestId('notifications-dot')).toBeVisible()
         await page.getByTestId('notifications-bell').click()
         const menu = page.getByTestId('notifications-menu')
@@ -382,7 +394,7 @@ test.describe('screenshots', () => {
     for (const width of [390, 1280]) {
         test(`phase 8 screens ${width}`, async ({ page }) => {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
-            await signIn(page, { notifications: NOTIFICATIONS, friends: FRIENDS, ranking: RANKING, earned: EARNED }, '/profile/badges')
+            await signIn(page, { notifications: notificationRows(), friends: FRIENDS, ranking: RANKING, earned: EARNED }, '/profile/badges')
             await settle(page)
             await page.screenshot({ path: `${SCRATCHPAD}/phase8-badges-${width}.png`, fullPage: true })
             await page.locator('[data-testid="badge-tile"][data-code="caps_shield"]').click()

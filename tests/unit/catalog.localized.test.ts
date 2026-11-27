@@ -2,11 +2,13 @@
  * Posters and synopses per interface language: TMDB extraction, the overlay
  * keeping bundled translations, and the catalog store following the locale.
  */
+import { fileURLToPath } from 'node:url'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { localizeTitle } from '#shared/catalog/localized'
 import { overlayTitle } from '#shared/catalog/overlay'
 import { mcuTitleSchema } from '#shared/schemas'
+import { catalogLocalizedPlugin } from '../../scripts/lib/catalogLocalizedPlugin'
 import { extractTmdbLocalized } from '../../shared/tmdbLocalized'
 import { mcuTitles } from '~/data/catalog'
 import { useCatalogStore } from '~/stores/catalog'
@@ -42,6 +44,14 @@ describe('localizeTitle', () => {
     it('returns the same object for English and for languages without a translation', () => {
         expect(localizeTitle(localizedThor, 'en')).toBe(localizedThor)
         expect(localizeTitle(localizedThor, 'tr')).toBe(localizedThor)
+    })
+
+    it('uses the lazily loaded texts when the title carries no localized (client bundle)', () => {
+        const { localized: _, ...bare } = localizedThor
+        const texts = { thor: { overview: 'Uit de taalchunk.' } }
+        expect(localizeTitle(bare, 'nl', texts).overview).toBe('Uit de taalchunk.')
+        expect(localizeTitle(localizedThor, 'nl', texts).overview).toBe('Nederlandse samenvatting.')
+        expect(localizeTitle(bare, 'en', texts)).toBe(bare)
     })
 
     it('passes the title schema', () => {
@@ -114,5 +124,29 @@ describe('overlay and store', () => {
 
         store.setLocale('en')
         expect(store.title('thor')?.overview).toBe('English synopsis.')
+    })
+})
+
+describe('catalogLocalizedPlugin (keeps eight languages out of the entry bundle)', () => {
+    type Hook = (this: { addWatchFile: () => void, error: (message: string) => never }, ...args: string[]) => unknown
+    const plugin = catalogLocalizedPlugin()
+    const context = { addWatchFile: () => {}, error: (message: string): never => { throw new Error(message) } }
+    const mcuPath = fileURLToPath(new URL('../../data/mcu-titles.json', import.meta.url))
+
+    it('strips localized from the bundled catalogue files only', () => {
+        const json = JSON.stringify([{ slug: 'thor', overview: 'x', localized: { nl: { overview: 'y' } } }])
+        const stripped = (plugin.transform as Hook).call(context, json, mcuPath) as { code: string }
+        expect(JSON.parse(stripped.code)).toEqual([{ slug: 'thor', overview: 'x' }])
+        expect((plugin.transform as Hook).call(context, json, '/elsewhere/other.json')).toBeUndefined()
+    })
+
+    it('serves one language per virtual module, keyed by slug', () => {
+        const id = (plugin.resolveId as Hook).call(context, 'virtual:catalog-localized/nl') as string
+        const code = (plugin.load as Hook).call(context, id) as string
+        const texts = JSON.parse(code.replace(/^export default /, '')) as Record<string, { overview?: string }>
+        const withNl = mcuTitles.filter(title => title.localized?.nl)
+        expect(withNl.length).toBeGreaterThan(0)
+        for (const title of withNl) expect(texts[title.slug]).toEqual(title.localized!.nl)
+        expect(() => (plugin.load as Hook).call(context, '\0virtual:catalog-localized/xx')).toThrow('Unknown catalogue locale')
     })
 })

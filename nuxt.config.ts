@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { BASE_SECURITY_HEADERS } from './shared/securityHeaders'
+import { catalogLocalizedPlugin } from './scripts/lib/catalogLocalizedPlugin'
 
 // E2E builds (see playwright.config.ts) use their own build and output dirs so
 // a running dev server and its .nuxt are never touched.
@@ -205,7 +206,9 @@ export default defineNuxtConfig({
         },
         plugins: [
             tailwindcss(),
-            tsconfigPaths()
+            tsconfigPaths(),
+            // Per-language posters and synopses out of the entry bundle, loaded lazily per locale.
+            catalogLocalizedPlugin(),
         ]
     },
 

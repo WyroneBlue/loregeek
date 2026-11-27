@@ -115,7 +115,7 @@ test.describe('mobile 390', () => {
         await openTimeline(page)
         await page.getByTestId('filter-open').click()
         await page.getByTestId('filter-sheet').getByRole('button', { name: /^Series/ }).click()
-        await expect(page.getByTestId('filter-apply')).toHaveText('Show 20 titles')
+        await expect(page.getByTestId('filter-apply')).toHaveText('Show 22 titles')
         await page.getByTestId('filter-apply').click()
         await expect(row(page, 'iron-man')).toHaveCount(0)
         await expect(row(page, 'loki')).toBeVisible()
@@ -131,17 +131,17 @@ test.describe('mobile 390', () => {
         await page.getByTestId('order-control').getByRole('radio', { name: 'Chronological' }).click()
         await expect(firstRow).toHaveAttribute('data-slug', 'captain-america-the-first-avenger')
         await expect(page.getByText('In story order. The year is when it takes place.')).toBeVisible()
-        await expect(firstRow.getByTestId('here-marker')).toContainText('first one you haven\'t seen')
+        await expect(firstRow.getByTestId('here-marker')).toContainText('after the last one you watched')
         expect(await page.evaluate(() => localStorage.getItem('loregeek:order'))).toBe('"story"')
         await page.getByTestId('order-control').getByRole('radio', { name: 'Release' }).click()
         await expect(firstRow).toHaveAttribute('data-slug', 'iron-man')
     })
 
-    test('mode switch in the sheet changes the counts (61 -> 40 -> 68)', async ({ page }) => {
+    test('mode switch in the sheet changes the counts (67 -> 40 -> 79)', async ({ page }) => {
         await seed(page, {})
         await openTimeline(page)
         await expect(page.getByTestId('watched-total')).toHaveText('of 67 watched')
-        for (const [label, total] of [['Core films', '40'], ['Everything', '68']] as const) {
+        for (const [label, total] of [['Core films', '40'], ['Everything', '79']] as const) {
             await page.getByTestId('filter-open').click()
             await page.getByTestId('filter-sheet').getByRole('radio', { name: label }).click()
             await page.getByTestId('filter-apply').click()

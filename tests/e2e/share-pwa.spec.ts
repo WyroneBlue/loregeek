@@ -154,8 +154,9 @@ test.describe('share card', () => {
     })
 
     test('a finished Phase 1 is shared as a phase card with the badge name', async ({ page }) => {
+        // Phase 1 of Hoofdverhaal: the six films plus the extended one-shot The Consultant (catalogue update).
         const phase1: Seed = Object.fromEntries(
-            ['iron-man', 'the-incredible-hulk', 'iron-man-2', 'thor', 'captain-america-the-first-avenger', 'the-avengers'].map(slug => [slug, 'watched' as const]),
+            ['iron-man', 'the-incredible-hulk', 'iron-man-2', 'thor', 'captain-america-the-first-avenger', 'one-shot-the-consultant', 'the-avengers'].map(slug => [slug, 'watched' as const]),
         )
         await seed(page, phase1, NL)
         await stubPosters(page)

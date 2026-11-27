@@ -136,7 +136,10 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('upcoming-panel')).toContainText('In 22 days')
         await expect(page.getByTestId('readiness')).toContainText('These 8 titles help most to follow Doomsday')
         await expect(page.getByTestId('mark-watched')).toHaveCount(0)
-        await expect(page.getByText('There\'s no summary yet. It will appear around the release.')).toBeVisible()
+        // The TMDB enrichment filled Doomsday's overview, so the summary now sits behind
+        // the spoiler cover (every earlier title is unwatched) instead of the "no summary yet" line.
+        await expect(page.getByTestId('synopsis-cover')).toContainText(/You haven't watched \d+ earlier titles yet\./)
+        await expect(page.getByTestId('synopsis')).toHaveCount(0)
 
         // d3TY0: no published recap for Doomsday, so no "What came before" row.
         await expect(page.getByTestId('open-recap')).toHaveCount(0)

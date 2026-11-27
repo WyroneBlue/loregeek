@@ -250,9 +250,9 @@ test.describe('mobile 390', () => {
         expect(leftover).toEqual([])
     })
 
-    test('journey complete opens once after the 61st tick and stays reachable from the profile', async ({ page }) => {
+    test('journey complete opens once after the 67th tick and stays reachable from the profile', async ({ page }) => {
         const main = MAIN_STORY
-        expect(main).toHaveLength(61)
+        expect(main).toHaveLength(67)
         const at = '2026-11-26T00:00:00.000Z'
         const entries = Object.fromEntries(main.filter(title => title.slug !== 'iron-man').map(title => [title.slug, { status: 'watched', at }]))
         await freshDevice(page, { 'loregeek:progress': JSON.stringify({ v: 1, entries, ticks: 0 }) })
@@ -260,7 +260,7 @@ test.describe('mobile 390', () => {
         await page.locator('[data-testid="title-row"][data-slug="iron-man"] button[aria-pressed]').click()
         await expect(page).toHaveURL(/\/journey-complete$/)
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('You finished the main story')
-        await expect(page.getByTestId('journey-continue')).toHaveText('Continue with Everything · 7 titles')
+        await expect(page.getByTestId('journey-continue')).toHaveText('Continue with Everything · 12 titles')
 
         // Shown once: un-tick and tick again does not open it a second time.
         await page.goto('/timeline')

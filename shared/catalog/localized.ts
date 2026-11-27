@@ -3,6 +3,11 @@
  * the English defaults; `localized` holds the TMDB poster and synopsis for the
  * other interface languages, only where TMDB has one. The client swaps them in
  * for the active locale (stores/catalog.ts) and falls back to the default.
+ *
+ * In the client bundle the titles carry no `localized` (it would put all eight
+ * languages in the entry chunk); the active language is loaded lazily as a
+ * slug -> text map (scripts/lib/catalogLocalizedPlugin.ts) and passed as
+ * `fallback`. A `localized` on the title itself (DB overlay) wins.
  */
 
 /** Interface languages that can carry their own poster or synopsis (English is the default). */
@@ -26,10 +31,13 @@ function isLocalizedLocale(locale: string): locale is LocalizedTitleLocale {
     return (LOCALIZED_TITLE_LOCALES as readonly string[]).includes(locale)
 }
 
+/** Poster and synopsis of one language per slug (the lazily loaded bundle). */
+export type LocalizedTextsBySlug = Readonly<Record<string, LocalizedTitleText>>
+
 /** The title with the poster and synopsis of `locale`; the same object when nothing changes. */
-export function localizeTitle<T extends LocalizableTitle>(title: T, locale: string): T {
-    if (!title.localized || !isLocalizedLocale(locale)) return title
-    const text = title.localized[locale]
+export function localizeTitle<T extends LocalizableTitle & { slug?: string }>(title: T, locale: string, fallback?: LocalizedTextsBySlug): T {
+    if (!isLocalizedLocale(locale)) return title
+    const text = title.localized?.[locale] ?? (title.slug ? fallback?.[title.slug] : undefined)
     if (!text?.poster_url && !text?.overview) return title
     return {
         ...title,
@@ -38,6 +46,6 @@ export function localizeTitle<T extends LocalizableTitle>(title: T, locale: stri
     }
 }
 
-export function localizeTitles<T extends LocalizableTitle>(titles: readonly T[], locale: string): T[] {
-    return titles.map(title => localizeTitle(title, locale))
+export function localizeTitles<T extends LocalizableTitle & { slug?: string }>(titles: readonly T[], locale: string, fallback?: LocalizedTextsBySlug): T[] {
+    return titles.map(title => localizeTitle(title, locale, fallback))
 }
