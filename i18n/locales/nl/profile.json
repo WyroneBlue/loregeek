@@ -206,8 +206,6 @@
         "completionist": "Hoofdverhaal uit"
     },
     "legal": {
-        "concept": "Concept",
-        "conceptNote": "Deze tekst is een concept en nog niet goedgekeurd. Er kan nog van alles veranderen.",
         "back": "Terug",
         "contactPlaceholder": "[contact e-mail]",
         "controllerPlaceholder": "[naam verantwoordelijke]",
@@ -240,6 +238,10 @@
                     "title": "Account verwijderen",
                     "body": "Je kunt je account altijd zelf verwijderen via Instellingen > Account verwijderen. Daarmee wissen we je account en alle gegevens die eraan hangen. Dat kan niet ongedaan worden gemaakt."
                 },
+                "law": {
+                    "title": "Toepasselijk recht",
+                    "body": "Op deze voorwaarden en je gebruik van Loregeek is Nederlands recht van toepassing. Geschillen leggen we voor aan de bevoegde rechter in Nederland. Woon je in een ander EU-land, dan houd je de bescherming die het dwingende consumentenrecht van dat land je geeft, en mag je ook naar de rechter in dat land."
+                },
                 "changes": {
                     "title": "Wijzigingen",
                     "body": "Als deze voorwaarden veranderen, laten we dat in de app weten. Gebruik je Loregeek daarna nog, dan gelden de nieuwe voorwaarden."
@@ -257,7 +259,7 @@
             "sections": {
                 "controller": {
                     "title": "Wie is verantwoordelijk",
-                    "body": "Loregeek is een onafhankelijk fanproject van {controller}. Die is volgens de AVG verantwoordelijk voor je gegevens. Je bereikt ons via {email}."
+                    "body": "Loregeek is een onafhankelijk fanproject van {controller}, gevestigd in Nederland. Die is volgens de AVG verantwoordelijk voor je gegevens. Je bereikt ons via {email}."
                 },
                 "account": {
                     "title": "Met een account",
@@ -285,7 +287,7 @@
                 },
                 "services": {
                     "title": "Diensten die voor ons werken",
-                    "body": "Supabase (inloggen en database), Vercel (hosting van de app en de server) en Anthropic (AI voor reviews en recaps) verwerken gegevens in onze opdracht. Vercel ziet daarbij technische gegevens zoals je IP-adres; onze server gebruikt dat alleen kort om misbruik te beperken. Sommige van deze diensten zitten in de Verenigde Staten. Voor gegevens die de EU verlaten gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie."
+                    "body": "Supabase (inloggen en database), Vercel (hosting van de app en de server) en Anthropic (AI voor reviews en recaps) verwerken gegevens in onze opdracht. Vercel ziet daarbij technische gegevens zoals je IP-adres; onze server gebruikt dat alleen kort om misbruik te beperken. Deze diensten kunnen gegevens binnen of buiten de EU verwerken. Voor gegevens die de EU verlaten gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie."
                 },
                 "external": {
                     "title": "Andere partijen",
@@ -305,7 +307,7 @@
                 },
                 "retention": {
                     "title": "Hoe lang",
-                    "body": "We bewaren je gegevens zolang je account bestaat. Voor de limieten op reviews en AI-recaps houden we bij wanneer je een review plaatste of een recap aanvroeg; ook dat bewaren we zolang je account bestaat. Na verwijderen zijn je gegevens direct uit onze database weg. Back-ups bij Supabase kunnen ze nog korte tijd bevatten."
+                    "body": "We bewaren je gegevens zolang je account bestaat. Voor de limieten op reviews en AI-recaps houden we bij wanneer je een review plaatste of een recap aanvroeg; die registraties wissen we automatisch na 90 dagen. Na het verwijderen van je account zijn je gegevens direct uit onze database weg. Back-ups bij Supabase kunnen ze nog korte tijd bevatten."
                 },
                 "age": {
                     "title": "Leeftijd",
@@ -313,7 +315,7 @@
                 },
                 "contact": {
                     "title": "Contact en je rechten",
-                    "body": "Je mag je gegevens inzien, laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken en je gegevens meenemen (dat laatste kan ook zelf met de download). Vragen of verzoeken? Mail naar {email}; we reageren binnen een maand. Ben je niet tevreden, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens of bij de privacytoezichthouder in je eigen land."
+                    "body": "Je mag je gegevens inzien, laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken en je gegevens meenemen (dat laatste kan ook zelf met de download). Vragen of verzoeken? Mail naar {email}; we reageren binnen een maand. Ben je niet tevreden, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens, de Nederlandse privacytoezichthouder, of bij de toezichthouder in het land waar je woont."
                 }
             }
         }

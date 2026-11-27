@@ -206,8 +206,6 @@
         "completionist": "Ana hikâye tamam"
     },
     "legal": {
-        "concept": "Taslak",
-        "conceptNote": "Bu metin bir taslaktır ve henüz onaylanmadı. Her şey hâlâ değişebilir.",
         "back": "Geri",
         "contactPlaceholder": "[iletişim e-postası]",
         "controllerPlaceholder": "[veri sorumlusunun adı]",
@@ -240,6 +238,10 @@
                     "title": "Hesabını silme",
                     "body": "Hesabını istediğin zaman Ayarlar > Hesabı sil bölümünden kendin silebilirsin. Bu, hesabını ve ona bağlı tüm verileri siler. Geri alınamaz."
                 },
+                "law": {
+                    "title": "Uygulanacak hukuk",
+                    "body": "Bu koşullar ve Loregeek'i kullanman Hollanda hukukuna tabidir. Uyuşmazlıklar Hollanda'daki yetkili mahkemede görülür. Başka bir AB ülkesinde yaşıyorsan, o ülkenin emredici tüketici hukukunun sana sağladığı korumayı korursun ve oradaki mahkemeye de başvurabilirsin."
+                },
                 "changes": {
                     "title": "Değişiklikler",
                     "body": "Bu koşullar değişirse sana uygulamada haber veririz. Sonrasında Loregeek'i kullanmaya devam edersen yeni koşullar geçerli olur."
@@ -257,7 +259,7 @@
             "sections": {
                 "controller": {
                     "title": "Sorumlu kim",
-                    "body": "Loregeek, {controller} tarafından yürütülen bağımsız bir hayran projesidir; GDPR kapsamında verilerinden o sorumludur. Bize {email} adresinden ulaşabilirsin."
+                    "body": "Loregeek, Hollanda'da yerleşik {controller} tarafından yürütülen bağımsız bir hayran projesidir; GDPR kapsamında verilerinden o sorumludur. Bize {email} adresinden ulaşabilirsin."
                 },
                 "account": {
                     "title": "Hesapla",
@@ -285,7 +287,7 @@
                 },
                 "services": {
                     "title": "Bizim için çalışan hizmetler",
-                    "body": "Supabase (giriş ve veritabanı), Vercel (uygulamanın ve sunucunun barındırılması) ve Anthropic (incelemeler ve özetler için yapay zekâ) verileri bizim adımıza işler. Vercel, IP adresin gibi teknik verileri görür; sunucumuz bunu yalnızca kısa süreliğine kötüye kullanımı sınırlamak için kullanır. Bu hizmetlerin bazıları Amerika Birleşik Devletleri'ndedir. AB dışına çıkan veriler, Avrupa Komisyonu'nun standart sözleşme maddeleri gibi uygun güvencelerle korunur."
+                    "body": "Supabase (giriş ve veritabanı), Vercel (uygulamanın ve sunucunun barındırılması) ve Anthropic (incelemeler ve özetler için yapay zekâ) verileri bizim adımıza işler. Vercel, IP adresin gibi teknik verileri görür; sunucumuz bunu yalnızca kısa süreliğine kötüye kullanımı sınırlamak için kullanır. Bu hizmetler verileri AB içinde veya dışında işleyebilir. AB dışına çıkan veriler, Avrupa Komisyonu'nun standart sözleşme maddeleri gibi uygun güvencelerle korunur."
                 },
                 "external": {
                     "title": "Diğer taraflar",
@@ -305,7 +307,7 @@
                 },
                 "retention": {
                     "title": "Ne kadar süre",
-                    "body": "Verilerini hesabın var olduğu sürece saklarız. İncelemeler ve yapay zekâ özetleri için sınırlar nedeniyle ne zaman inceleme yayımladığını veya özet istediğini kaydederiz; bunu da hesabın var olduğu sürece saklarız. Silme işleminden sonra verilerin veritabanımızdan hemen kaldırılır. Supabase yedeklerinde kısa bir süre daha bulunabilirler."
+                    "body": "Verilerini hesabın var olduğu sürece saklarız. İncelemeler ve yapay zekâ özetleri için sınırlar nedeniyle ne zaman inceleme yayımladığını veya özet istediğini kaydederiz; bu kayıtlar 90 gün sonra otomatik olarak silinir. Hesabını sildikten sonra verilerin veritabanımızdan hemen kaldırılır. Supabase yedeklerinde kısa bir süre daha bulunabilirler."
                 },
                 "age": {
                     "title": "Yaş",
@@ -313,7 +315,7 @@
                 },
                 "contact": {
                     "title": "İletişim ve hakların",
-                    "body": "Verilerini görüntüleyebilir, düzeltebilir veya silebilir, kullanımını kısıtlayabilir veya itiraz edebilir ve verilerini yanında götürebilirsin (bunu indirme ile kendin de yapabilirsin). Soruların ya da taleplerin mi var? {email} adresine e-posta gönder; bir ay içinde yanıt veririz. Verilerinin işlenmesinden memnun değilsen, Hollanda'daki Autoriteit Persoonsgegevens veya kendi ülkendeki veri koruma otoritesi gibi bir kuruma şikâyette bulunabilirsin."
+                    "body": "Verilerini görüntüleyebilir, düzeltebilir veya silebilir, kullanımını kısıtlayabilir veya itiraz edebilir ve verilerini yanında götürebilirsin (bunu indirme ile kendin de yapabilirsin). Soruların ya da taleplerin mi var? {email} adresine e-posta gönder; bir ay içinde yanıt veririz. Verilerinin işlenmesinden memnun değilsen, Hollanda veri koruma otoritesi Autoriteit Persoonsgegevens'e veya yaşadığın ülkedeki veri koruma otoritesine şikâyette bulunabilirsin."
                 }
             }
         }

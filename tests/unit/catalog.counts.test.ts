@@ -1,7 +1,7 @@
 /**
  * Acceptance counts for phase 0 (docs/build-plan.md, section 3).
- * Tests marked "draft content" depend on editorial drafts in docs/content-drafts.md
- * and are green on draft content until the user approves them.
+ * The Doomsday, quiz-term, retcon and location tests pin editorial content from
+ * docs/content-drafts.md (approved 2026-11-27).
  */
 import { describe, expect, it } from 'vitest'
 import {
@@ -125,12 +125,12 @@ describe('prerequisites', () => {
         expect(directPrerequisites('black-panther', index)).toEqual(['captain-america-civil-war'])
     })
 
-    it('Doomsday chain is 8 titles (draft content)', () => {
+    it('Doomsday chain is 8 titles', () => {
         expect(prerequisiteChain('avengers-doomsday', index)).toHaveLength(8)
     })
 })
 
-describe('quiz spoiler terms (draft content)', () => {
+describe('quiz spoiler terms', () => {
     it('no question or option names a term from a later title', () => {
         expect(findQuizSpoilerLeaks(quizQuestions, spoilerTerms, releaseOrder)).toEqual([])
     })
@@ -145,7 +145,7 @@ describe('quiz spoiler terms (draft content)', () => {
     })
 })
 
-describe('retcon visibility (draft content)', () => {
+describe('retcon visibility', () => {
     const hulk = catalog.mcuTitles.find(t => t.slug === 'the-incredible-hulk')
     const bnd = catalog.mcuTitles.find(t => t.slug === 'spider-man-brand-new-day')
 
@@ -169,7 +169,7 @@ describe('retcon visibility (draft content)', () => {
     })
 })
 
-describe('location visibility (draft content)', () => {
+describe('location visibility', () => {
     const vormir = catalog.locations.find(l => l.id === 'vormir')
 
     it('shows the extended Vormir text only after its spoiler title or with the filter off', () => {

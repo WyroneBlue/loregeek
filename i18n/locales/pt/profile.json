@@ -206,8 +206,6 @@
         "completionist": "História principal concluída"
     },
     "legal": {
-        "concept": "Rascunho",
-        "conceptNote": "Este texto é um rascunho e ainda não foi aprovado. Tudo ainda pode mudar.",
         "back": "Voltar",
         "contactPlaceholder": "[e-mail de contato]",
         "controllerPlaceholder": "[nome do controlador]",
@@ -240,6 +238,10 @@
                     "title": "Excluir sua conta",
                     "body": "Você pode excluir sua conta a qualquer momento em Configurações > Excluir conta. Isso apaga sua conta e todos os dados ligados a ela. Não dá para desfazer."
                 },
+                "law": {
+                    "title": "Lei aplicável",
+                    "body": "Estes termos e o seu uso do Loregeek são regidos pela lei holandesa. Disputas são levadas ao tribunal competente nos Países Baixos. Se você mora em outro país da UE, mantém a proteção que a legislação obrigatória de defesa do consumidor desse país lhe dá e também pode recorrer a um tribunal de lá."
+                },
                 "changes": {
                     "title": "Alterações",
                     "body": "Se estes termos mudarem, avisaremos você no app. Se você continuar usando o Loregeek depois disso, valem os novos termos."
@@ -257,7 +259,7 @@
             "sections": {
                 "controller": {
                     "title": "Quem é o responsável",
-                    "body": "O Loregeek é um projeto de fãs independente de {controller}, responsável pelos seus dados nos termos do RGPD. Fale conosco em {email}."
+                    "body": "O Loregeek é um projeto de fãs independente de {controller}, sediado nos Países Baixos, responsável pelos seus dados nos termos do RGPD. Fale conosco em {email}."
                 },
                 "account": {
                     "title": "Com uma conta",
@@ -285,7 +287,7 @@
                 },
                 "services": {
                     "title": "Serviços que trabalham para nós",
-                    "body": "Supabase (login e banco de dados), Vercel (hospedagem do app e do servidor) e Anthropic (IA para críticas e recapitulações) tratam dados em nosso nome. A Vercel vê dados técnicos como seu endereço IP; nosso servidor só o usa por pouco tempo para limitar abusos. Alguns desses serviços ficam nos Estados Unidos. Dados que saem da UE são protegidos por garantias adequadas, como as cláusulas contratuais-padrão da Comissão Europeia."
+                    "body": "Supabase (login e banco de dados), Vercel (hospedagem do app e do servidor) e Anthropic (IA para críticas e recapitulações) tratam dados em nosso nome. A Vercel vê dados técnicos como seu endereço IP; nosso servidor só o usa por pouco tempo para limitar abusos. Esses serviços podem tratar dados dentro ou fora da UE. Dados que saem da UE são protegidos por garantias adequadas, como as cláusulas contratuais-padrão da Comissão Europeia."
                 },
                 "external": {
                     "title": "Outras partes",
@@ -305,7 +307,7 @@
                 },
                 "retention": {
                     "title": "Por quanto tempo",
-                    "body": "Guardamos seus dados enquanto sua conta existir. Para os limites de críticas e recapitulações com IA, registramos quando você publicou uma crítica ou pediu uma recapitulação; isso também fica guardado enquanto sua conta existir. Depois da exclusão, seus dados somem na hora do nosso banco de dados. Backups do Supabase ainda podem contê-los por pouco tempo."
+                    "body": "Guardamos seus dados enquanto sua conta existir. Para os limites de críticas e recapitulações com IA, registramos quando você publicou uma crítica ou pediu uma recapitulação; esses registros são apagados automaticamente após 90 dias. Depois da exclusão da conta, seus dados somem na hora do nosso banco de dados. Backups do Supabase ainda podem contê-los por pouco tempo."
                 },
                 "age": {
                     "title": "Idade",
@@ -313,7 +315,7 @@
                 },
                 "contact": {
                     "title": "Contato e seus direitos",
-                    "body": "Você pode ver, corrigir ou excluir seus dados, limitar o uso deles ou se opor a ele, e levá-los com você (isso também dá para fazer sozinho com o download). Dúvidas ou pedidos? Mande um e-mail para {email}; respondemos em até um mês. Se não estiver satisfeito com o tratamento dos seus dados, você pode reclamar a uma autoridade de proteção de dados, como a holandesa Autoriteit Persoonsgegevens ou a do seu país."
+                    "body": "Você pode ver, corrigir ou excluir seus dados, limitar o uso deles ou se opor a ele, e levá-los com você (isso também dá para fazer sozinho com o download). Dúvidas ou pedidos? Mande um e-mail para {email}; respondemos em até um mês. Se não estiver satisfeito com o tratamento dos seus dados, você pode reclamar à Autoriteit Persoonsgegevens, a autoridade holandesa de proteção de dados, ou à autoridade do país onde você mora."
                 }
             }
         }

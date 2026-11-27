@@ -70,7 +70,7 @@ describe('location texts (spoiler-safe)', () => {
     })
 
     it('Asgard stays hidden for someone who only watched the first Thor films', () => {
-        // The gating title is draft content (lane E); the rule holds whichever title it is.
+        // The gating title is editorial content (docs/content-drafts.md); the rule holds whichever title it is.
         const asgard = locations.find(location => location.id === 'asgard')
         expect(asgard?.spoiler_after_slug).toBeTruthy()
         expect(locationTexts(asgard!, guest).extended).toBeNull()

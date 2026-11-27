@@ -206,8 +206,6 @@
         "completionist": "Main story done"
     },
     "legal": {
-        "concept": "Draft",
-        "conceptNote": "This text is a draft and has not been approved yet. Anything may still change.",
         "back": "Back",
         "contactPlaceholder": "[contact e-mail]",
         "controllerPlaceholder": "[name of controller]",
@@ -240,6 +238,10 @@
                     "title": "Deleting your account",
                     "body": "You can delete your account yourself at any time under Settings > Delete account. This erases your account and all data linked to it. It cannot be undone."
                 },
+                "law": {
+                    "title": "Applicable law",
+                    "body": "These terms and your use of Loregeek are governed by Dutch law. Disputes go to the competent court in the Netherlands. If you live in another EU country, you keep the protection that the mandatory consumer law of that country gives you, and you may also go to a court there."
+                },
                 "changes": {
                     "title": "Changes",
                     "body": "If these terms change, we will let you know in the app. If you keep using Loregeek after that, the new terms apply."
@@ -257,7 +259,7 @@
             "sections": {
                 "controller": {
                     "title": "Who is responsible",
-                    "body": "Loregeek is an independent fan project by {controller}, who is responsible for your data under the GDPR. You can reach us at {email}."
+                    "body": "Loregeek is an independent fan project by {controller}, based in the Netherlands, who is responsible for your data under the GDPR. You can reach us at {email}."
                 },
                 "account": {
                     "title": "With an account",
@@ -285,7 +287,7 @@
                 },
                 "services": {
                     "title": "Services that work for us",
-                    "body": "Supabase (sign-in and database), Vercel (hosting of the app and server) and Anthropic (AI for reviews and recaps) process data on our behalf. Vercel sees technical data such as your IP address; our server only uses it briefly to limit abuse. Some of these services are based in the United States. Data that leaves the EU is covered by appropriate safeguards, such as the European Commission's standard contractual clauses."
+                    "body": "Supabase (sign-in and database), Vercel (hosting of the app and server) and Anthropic (AI for reviews and recaps) process data on our behalf. Vercel sees technical data such as your IP address; our server only uses it briefly to limit abuse. These services may process data inside or outside the EU. Data that leaves the EU is covered by appropriate safeguards, such as the European Commission's standard contractual clauses."
                 },
                 "external": {
                     "title": "Other parties",
@@ -305,7 +307,7 @@
                 },
                 "retention": {
                     "title": "How long",
-                    "body": "We keep your data as long as your account exists. For the limits on reviews and AI recaps we record when you posted a review or asked for a recap; we keep that as long as your account exists too. After deletion your data is gone from our database right away. Backups at Supabase may still contain it for a short time."
+                    "body": "We keep your data as long as your account exists. For the limits on reviews and AI recaps we record when you posted a review or asked for a recap; those records are deleted automatically after 90 days. After you delete your account your data is gone from our database right away. Backups at Supabase may still contain it for a short time."
                 },
                 "age": {
                     "title": "Age",
@@ -313,7 +315,7 @@
                 },
                 "contact": {
                     "title": "Contact and your rights",
-                    "body": "You may view, correct or delete your data, restrict or object to its use, and take it with you (you can also do that yourself with the download). Questions or requests? Email {email}; we reply within one month. If you are not happy with how we handle your data, you can complain to a data protection authority, such as the Dutch Autoriteit Persoonsgegevens or the one in your country."
+                    "body": "You may view, correct or delete your data, restrict or object to its use, and take it with you (you can also do that yourself with the download). Questions or requests? Email {email}; we reply within one month. If you are not happy with how we handle your data, you can complain to the Autoriteit Persoonsgegevens, the Dutch data protection authority, or to the authority in the country where you live."
                 }
             }
         }

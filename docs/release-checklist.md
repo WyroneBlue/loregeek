@@ -18,7 +18,16 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 - [ ] pg_cron aanzetten (Database > Extensions). De migratie `20261127000000_loregeek_redesign.sql` plant alleen als de extensie al bestaat:
   - `loregeek-release-notifications` (`5 6 * * *`) roept `public.fn_dispatch_release_notifications()` aan.
   - `loregeek-plan-reminders` (`*/15 * * * *`) roept `public.fn_dispatch_plan_reminders()` aan.
-  - [ ] Controleer na de push in `cron.job` dat beide bestaan; zo niet, extensie aanzetten en het scheduling-blok handmatig draaien.
+  - `loregeek-purge-rate-limit-logs` (`30 3 * * *`) roept `public.fn_purge_rate_limit_logs()` aan: wist rijen in `review_submissions` en `ai_requests` ouder dan 90 dagen. De privacytekst belooft die 90 dagen, dus **zonder pg_cron klopt de privacytekst niet**.
+  - [ ] Controleer na de push in `cron.job` dat alle drie bestaan; zo niet, extensie aanzetten en het scheduling-blok handmatig draaien.
+- [ ] Supabase-regio van het project controleren. De privacytekst zegt nu neutraal "binnen of buiten de EU" met passende waarborgen. Staat alles (Supabase én Vercel-functies) in de EU, dan mag je dat specifieker maken; anders laten zoals het is.
+
+## Verwerkers (AVG)
+
+- [ ] Verwerkersovereenkomst (DPA) met Supabase accepteren/ondertekenen (dashboard > Legal Documents).
+- [ ] DPA met Vercel accepteren (Vercel DPA, onderdeel van de voorwaarden; controleer dat die op je team/account van toepassing is).
+- [ ] DPA met Anthropic controleren (onderdeel van de Commercial Terms voor API-gebruik) en bevestigen dat API-data niet voor training wordt gebruikt.
+- [ ] Bij alle drie: doorgifte buiten de EU gedekt met standaardcontractbepalingen (SCC's) of het EU-VS Data Privacy Framework; de privacytekst noemt SCC's als voorbeeld van een passende waarborg.
 
 ## Vercel
 
@@ -65,8 +74,11 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 
 ## Content sign-off
 
-- [ ] Statustabel bovenaan `docs/content-drafts.md`: alle drafts daar zijn release blockers tot jij ze goedkeurt.
-- [ ] `[contact e-mail]` vervangen in de juridische teksten; Concept-label en -noot uit `Document.vue` na goedkeuring.
+- [x] Statustabel bovenaan `docs/content-drafts.md`: alle blokken goedgekeurd op 2026-11-27 (gedelegeerd aan Claude door de gebruiker). Concept-label en -noot zijn uit `Document.vue`.
+- [ ] **Laatste release blocker: de twee placeholders invullen**, in alle 9 locales (`i18n/locales/*/profile.json`):
+  - `legal.contactPlaceholder` = `[contact e-mail]` (nl/en; per taal vertaald, bv. es `[correo de contacto]`) → het echte contactadres.
+  - `legal.controllerPlaceholder` = `[naam verantwoordelijke]` (nl) / `[name of controller]` (en; per taal vertaald) → naam van de verantwoordelijke (persoon of bedrijf), gevestigd in Nederland.
+  - Zolang een waarde nog de vorm `[...]` heeft, toont `/terms` en `/privacy` hem als gemarkeerde placeholder (`app/components/legal/Value.vue`); na invullen verdwijnt de markering vanzelf. Pas daarna de e2e-test `approved terms and privacy` in `tests/e2e/profile-settings.spec.ts` aan.
 
 ## Domeinen, handles, merk
 

@@ -219,6 +219,35 @@ describe('ai_requests in the migration and the export', () => {
     })
 })
 
+describe('90-day retention of the rate-limit logs', () => {
+    const sql = read('supabase/migrations/20261127000000_loregeek_redesign.sql')
+    const fn = sql.slice(sql.indexOf('create or replace function fn_purge_rate_limit_logs('))
+    const body = fn.slice(0, fn.indexOf('$$;'))
+
+    it('purges both logs after 90 days, server only', () => {
+        expect(body).toContain("default interval '90 days'")
+        expect(body).toMatch(/security definer\s+set search_path = public, pg_temp/)
+        expect(body).toContain('delete from review_submissions where created_at < now() - p_older_than;')
+        expect(body).toContain('delete from ai_requests where created_at < now() - p_older_than;')
+        expect(sql).toContain('revoke execute on function fn_purge_rate_limit_logs(interval) from public, anon, authenticated;')
+        expect(sql).toContain('grant execute on function fn_purge_rate_limit_logs(interval) to service_role;')
+    })
+
+    it('is scheduled daily only when pg_cron exists, next to the dispatchers', () => {
+        const scheduling = sql.slice(sql.indexOf("if exists (select 1 from pg_extension where extname = 'pg_cron') then"))
+        const block = scheduling.slice(0, scheduling.indexOf('end if;'))
+        expect(block).toContain("cron.schedule('loregeek-purge-rate-limit-logs', '30 3 * * *', 'select public.fn_purge_rate_limit_logs()')")
+        expect(block).toContain("cron.schedule('loregeek-plan-reminders'")
+    })
+
+    it('the privacy text states 90 days in every locale', () => {
+        for (const locale of ['nl', 'en', 'es', 'pt', 'it', 'tr', 'ar', 'zh', 'ja']) {
+            const profile = JSON.parse(read(`i18n/locales/${locale}/profile.json`)) as { legal: { privacy: { sections: { retention: { body: string } } } } }
+            expect(profile.legal.privacy.sections.retention.body, locale).toMatch(/90/)
+        }
+    })
+})
+
 // ---------- SHOULD 3: reviews are server-only ----------
 
 describe('reviews table has no client access', () => {

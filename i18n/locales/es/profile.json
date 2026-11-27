@@ -206,8 +206,6 @@
         "completionist": "Historia principal completa"
     },
     "legal": {
-        "concept": "Borrador",
-        "conceptNote": "Este texto es un borrador y aún no se ha aprobado. Todavía puede cambiar.",
         "back": "Atrás",
         "contactPlaceholder": "[correo de contacto]",
         "controllerPlaceholder": "[nombre del responsable]",
@@ -240,6 +238,10 @@
                     "title": "Eliminar tu cuenta",
                     "body": "Puedes eliminar tu cuenta cuando quieras en Ajustes > Eliminar cuenta. Esto borra tu cuenta y todos los datos vinculados a ella. No se puede deshacer."
                 },
+                "law": {
+                    "title": "Ley aplicable",
+                    "body": "Estas condiciones y tu uso de Loregeek se rigen por la legislación neerlandesa. Los litigios se someten al tribunal competente de los Países Bajos. Si vives en otro país de la UE, conservas la protección que te da la legislación imperativa de consumo de ese país y también puedes acudir a sus tribunales."
+                },
                 "changes": {
                     "title": "Cambios",
                     "body": "Si estas condiciones cambian, te avisaremos en la app. Si sigues usando Loregeek después, se aplican las nuevas condiciones."
@@ -257,7 +259,7 @@
             "sections": {
                 "controller": {
                     "title": "Quién es responsable",
-                    "body": "Loregeek es un proyecto de fans independiente de {controller}, responsable de tus datos según el RGPD. Puedes contactarnos en {email}."
+                    "body": "Loregeek es un proyecto de fans independiente de {controller}, con sede en los Países Bajos, responsable de tus datos según el RGPD. Puedes contactarnos en {email}."
                 },
                 "account": {
                     "title": "Con una cuenta",
@@ -285,7 +287,7 @@
                 },
                 "services": {
                     "title": "Servicios que trabajan para nosotros",
-                    "body": "Supabase (inicio de sesión y base de datos), Vercel (alojamiento de la app y del servidor) y Anthropic (IA para reseñas y repasos) tratan datos por encargo nuestro. Vercel ve datos técnicos como tu dirección IP; nuestro servidor solo la usa brevemente para limitar abusos. Algunos de estos servicios están en Estados Unidos. Los datos que salen de la UE están cubiertos por garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea."
+                    "body": "Supabase (inicio de sesión y base de datos), Vercel (alojamiento de la app y del servidor) y Anthropic (IA para reseñas y repasos) tratan datos por encargo nuestro. Vercel ve datos técnicos como tu dirección IP; nuestro servidor solo la usa brevemente para limitar abusos. Estos servicios pueden tratar datos dentro o fuera de la UE. Los datos que salen de la UE están cubiertos por garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea."
                 },
                 "external": {
                     "title": "Otras partes",
@@ -305,7 +307,7 @@
                 },
                 "retention": {
                     "title": "Cuánto tiempo",
-                    "body": "Guardamos tus datos mientras exista tu cuenta. Para los límites de reseñas y repasos con IA registramos cuándo publicaste una reseña o pediste un repaso; eso también lo guardamos mientras exista tu cuenta. Tras eliminarla, tus datos desaparecen de inmediato de nuestra base de datos. Las copias de seguridad de Supabase pueden conservarlos durante poco tiempo."
+                    "body": "Guardamos tus datos mientras exista tu cuenta. Para los límites de reseñas y repasos con IA registramos cuándo publicaste una reseña o pediste un repaso; esos registros se eliminan automáticamente a los 90 días. Tras eliminar tu cuenta, tus datos desaparecen de inmediato de nuestra base de datos. Las copias de seguridad de Supabase pueden conservarlos durante poco tiempo."
                 },
                 "age": {
                     "title": "Edad",
@@ -313,7 +315,7 @@
                 },
                 "contact": {
                     "title": "Contacto y tus derechos",
-                    "body": "Puedes consultar, corregir o eliminar tus datos, limitar su uso u oponerte a él, y llevártelos (esto último también puedes hacerlo tú con la descarga). ¿Preguntas o solicitudes? Escribe a {email}; respondemos en el plazo de un mes. Si no estás conforme con cómo tratamos tus datos, puedes presentar una reclamación ante una autoridad de protección de datos, como la neerlandesa Autoriteit Persoonsgegevens o la de tu país."
+                    "body": "Puedes consultar, corregir o eliminar tus datos, limitar su uso u oponerte a él, y llevártelos (esto último también puedes hacerlo tú con la descarga). ¿Preguntas o solicitudes? Escribe a {email}; respondemos en el plazo de un mes. Si no estás conforme con cómo tratamos tus datos, puedes presentar una reclamación ante la Autoriteit Persoonsgegevens, la autoridad neerlandesa de protección de datos, o ante la autoridad del país donde vives."
                 }
             }
         }

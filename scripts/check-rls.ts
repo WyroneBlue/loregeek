@@ -389,6 +389,31 @@ async function main(): Promise<void> {
     const { count: submissionRows } = await service.from('review_submissions').select('*', { count: 'exact', head: true }).eq('user_id', b.user.id)
     check('fn_claim_review_submission: 8 parallel claims, limit 3 -> exactly 3 granted and logged', reviewGranted === 3 && submissionRows === 3, JSON.stringify({ reviewGranted, submissionRows }))
 
+    // ---------- retention of the rate-limit logs (90 days, privacy text) ----------
+    for (const [label, client] of [['user', a.client], ['anon', anon]] as const) {
+        const purge = await client.rpc('fn_purge_rate_limit_logs')
+        check(`${label} cannot call fn_purge_rate_limit_logs`, purge.error !== null)
+    }
+    const shortWindow = await service.rpc('fn_purge_rate_limit_logs', { p_older_than: '1 hour' })
+    check('fn_purge_rate_limit_logs refuses a window shorter than a day', shortWindow.error !== null)
+    const old = new Date(Date.now() - 91 * 86_400_000).toISOString()
+    const recent = new Date(Date.now() - 89 * 86_400_000).toISOString()
+    const seeded = await Promise.all([
+        service.from('review_submissions').insert([{ user_id: a.user.id, title_id: ironMan, created_at: old }, { user_id: a.user.id, title_id: ironMan, created_at: recent }]),
+        service.from('ai_requests').insert([{ user_id: b.user.id, kind: 'recap', created_at: old }, { user_id: b.user.id, kind: 'recap', created_at: recent }]),
+    ])
+    const countLogs = async (table: string, userId: string) =>
+        (await service.from(table).select('*', { count: 'exact', head: true }).eq('user_id', userId)).count ?? -1
+    const before90 = { reviews: await countLogs('review_submissions', a.user.id), ai: await countLogs('ai_requests', b.user.id) }
+    const purged = await service.rpc('fn_purge_rate_limit_logs')
+    const after90 = { reviews: await countLogs('review_submissions', a.user.id), ai: await countLogs('ai_requests', b.user.id) }
+    check(
+        'fn_purge_rate_limit_logs deletes only rows older than 90 days in both logs',
+        seeded.every(r => r.error === null) && purged.error === null && (purged.data as number) >= 2
+        && after90.reviews === before90.reviews - 1 && after90.ai === before90.ai - 1,
+        JSON.stringify({ errors: [...seeded.map(r => r.error?.message), purged.error?.message].filter(Boolean), purged: purged.data, before90, after90 }),
+    )
+
     for (const table of ['admin_audit_log', 'generated_recaps', 'review_submissions', 'ai_requests']) {
         const res = await a.client.from(table).select('*').limit(1)
         check(`user cannot read ${table}`, res.error !== null || res.data.length === 0)

@@ -1,32 +1,37 @@
 # Content drafts (phase 0, block 8 from phase 5)
 
-Every editorial text written during phase 0 is a **DRAFT** until you approve it. Approve or change per block; each block names the file and field it lives in.
+Every editorial text written during phase 0 started as a **draft**. All blocks are now **approved** (2026-11-27; the user delegated the sign-off to Claude). Each block names the file and field it lives in; what changed at approval is listed under **Approval 2026-11-27**.
 
-**Tests on draft content.** These tests are green, but only on the drafts below. Report them as "green on draft content" until the matching block is approved:
+**Tests on editorial content.** These tests pin the approved content and are regular tests now:
 
 | Test (file `tests/unit/catalog.counts.test.ts`) | Depends on block |
 |---|---|
-| `Doomsday chain is 8 titles (draft content)` | 1 |
-| `quiz spoiler terms (draft content)` | 4, 5 |
-| `retcon visibility (draft content)` | 2, 3 |
-| `location visibility (draft content)` | 6 |
+| `Doomsday chain is 8 titles` | 1 |
+| `quiz spoiler terms` | 4, 5 |
+| `retcon visibility` | 2, 3 |
+| `location visibility` | 6 |
 
-Spoiler rule used for every draft: a text may only reveal what the title it belongs to (or the title in `spoiler_after_slug` / `retcon_mention_slugs`) reveals, measured in release order.
+Spoiler rule used for every text: a text may only reveal what the title it belongs to (or the title in `spoiler_after_slug` / `retcon_mention_slugs`) reveals, measured in release order.
 
-## Status: release blockers
+## Status
 
-Everything below is still a draft and blocks the release until you approve it. Fill in the last column when you do.
+**Only remaining release blocker: the two placeholders in the legal texts.** Fill them in yourself in all 9 locales (`i18n/locales/*/profile.json`); they were never invented:
 
-Content review on 2026-11-26 (facts, spoiler safety, wording): every block below was checked and clear errors were fixed in the data. Each block lists what changed under **Review 2026-11-26**. Facts after mid-2026 (Brand New Day plot, Doomsday cast since then) could not be checked and are marked "uncertain".
+- `legal.contactPlaceholder`: `[contact e-mail]` (translated per locale) → the real contact address.
+- `legal.controllerPlaceholder`: `[naam verantwoordelijke]` / `[name of controller]` (translated per locale) → the name of the controller, established in the Netherlands.
 
-| Item | Block | File / field | Status | Still your call | Approved |
+Until then `/terms` and `/privacy` show each unfilled `[...]` value as a highlighted mark (`app/components/legal/Value.vue`), so it cannot be missed; the "Concept" label and note are gone. See also `docs/release-checklist.md` (Content sign-off, Verwerkers, pg_cron).
+
+Content review on 2026-11-26 (facts, spoiler safety, wording): every block below was checked and clear errors were fixed in the data (**Review 2026-11-26**). Facts after mid-2026 (Brand New Day plot, Doomsday cast since then) could not be checked and stay marked "uncertain".
+
+| Item | Block | File / field | Status | Decided at approval | Approved |
 |---|---|---|---|---|---|
-| Legal text (terms + privacy), incl. placeholders `[contact e-mail]` and `[naam verantwoordelijke]` | 8 | `i18n/locales/*/profile.json` `legal.*` | Reviewed against the code and rewritten for GDPR (all 9 locales). Still a draft and a release blocker | Controller name, age 16, the authority line, supervisory-authority wording, retention of the two logs, processor agreements (DPAs) | |
-| 49 location texts (`description_safe`, `spoiler_after_slug`) | 6 | `data/locations.json` | Reviewed. 7 texts fixed, title lists completed. Still a release blocker | Rename Tulsa to Tamaha; Asgard, Jotunheim, Hel and Tarnax IV details | |
-| Quiz distractors; Q6, Q9, Q12 and Q30 are called out: the question itself changed or is optional | 4 | `data/quiz-questions.json` | Reviewed. Q6/Q9/Q12/Q30 correct; Q2, Q5, Q17, Q21, Q27, Q32 and Q35 improved. Still a release blocker | Q30 (optional change) | |
-| Doomsday 8 prerequisites | 1 | `data/context-summaries.json` entry `avengers-doomsday` | Reviewed. Matches the cast announced up to mid-2026. Still a release blocker | Whether to add Thor: Love and Thunder or The Marvels (the count then stops being 8) | |
-| Brand New Day retcon note | 2 | `data/mcu-titles.json` `spider-man-brand-new-day.retcon_notes` | Reviewed and safe. "Jean Grey" removed from `characters`. Still a release blocker | None | |
-| Retcon mention lists | 3 + appendix | `data/mcu-titles.json` `retcon_mention_slugs` | Reviewed. What If...? now names and points to Multiverse of Madness, and 4 notes were corrected. Still a release blocker | Jessica Jones, once its MCU return is confirmed | |
+| Legal text (terms + privacy), incl. placeholders `[contact e-mail]` and `[naam verantwoordelijke]` | 8 | `i18n/locales/*/profile.json` `legal.*` | Approved. **Release blocker until both placeholders are filled in** | Age 16; established in NL, complaints to the Autoriteit Persoonsgegevens; Dutch law and court added; logs purged after 90 days; region worded neutrally; DPAs and region are checklist items | Approved 2026-11-27 (delegated to Claude by the user) |
+| 49 location texts (`description_safe`, `spoiler_after_slug`) | 6 | `data/locations.json` | Approved | Tulsa → Tamaha, Oklahoma; Hel and Tarnax IV texts corrected; Asgard, Jotunheim and Missouri unchanged | Approved 2026-11-27 (delegated to Claude by the user) |
+| Quiz distractors; Q6, Q9, Q12 and Q30 are called out: the question itself changed or is optional | 4 | `data/quiz-questions.json` | Approved | Q30 change kept | Approved 2026-11-27 (delegated to Claude by the user) |
+| Doomsday 8 prerequisites | 1 | `data/context-summaries.json` entry `avengers-doomsday` | Approved | Keep the 8; no Love and Thunder or The Marvels; release date 18 Dec 2026 | Approved 2026-11-27 (delegated to Claude by the user) |
+| Brand New Day retcon note | 2 | `data/mcu-titles.json` `spider-man-brand-new-day.retcon_notes` | Approved | None | Approved 2026-11-27 (delegated to Claude by the user) |
+| Retcon mention lists | 3 + appendix | `data/mcu-titles.json` `retcon_mention_slugs` | Approved | Jessica Jones stays empty until its MCU return is confirmed | Approved 2026-11-27 (delegated to Claude by the user) |
 
 ## 1. Avengers: Doomsday prerequisites
 
@@ -53,6 +58,8 @@ Alternatives you might prefer: Avengers: Endgame (would pull in the whole Infini
 - **Steve Rogers (uncertain).** Chris Evans' return was teased in late 2025; that would argue for Endgame.
 - **Release date (uncertain after mid-2026).** 18 December 2026 matches the latest date I know (moved from 1 May 2026).
 
+**Approval 2026-11-27.** Keep the current 8 titles: they match the approved design and the home line "Nog 8 titels vóór Doomsday". Thor: Love and Thunder and The Marvels are not added. The release date stays 18 December 2026.
+
 ## 2. Spider-Man: Brand New Day retcon note
 
 File `data/mcu-titles.json`, `spider-man-brand-new-day.retcon_notes`.
@@ -67,6 +74,8 @@ Only uses what the official overview already says. Note: `characters` of this ti
 - **The note is accurate and safe.** It only repeats the official synopsis and the No Way Home ending, and it stays hidden until No Way Home is watched.
 - **"Jean Grey" removed from `characters`.** Sadie Sink's role was never officially confirmed (only rumoured as Jean Grey or Rachel Grey), and if it were true it would be a spoiler.
 - **Uncertain, left in.** "Mac Gargan / Scorpion" (reported, not seen confirmed) and "Bruce Banner / Hulk" (reported mid-2025). `streaming_platform: "Disney+"` and `teams: ["Avengers"]` are doubtful for a Sony film.
+
+**Approval 2026-11-27.** Approved as reviewed.
 
 ## 3. Retcon mention lists
 
@@ -84,6 +93,8 @@ Judgement calls:
 - **`ms-marvel`.** The mutant hint is in the finale itself, not a post-credits scene. New note: "Kamala Khans krachten hebben een andere oorsprong dan in de comics; de finale hint dat ze een mutant is."
 - **`daredevil-born-again`.** It is a continuation, not a reboot. New note: "Vervolg op Daredevil (Netflix); de Netflix-seizoenen tellen nu officieel als MCU-canon."
 - **`deadpool-2-fox`.** Cable does not appear in the MCU. New note: "Zie Deadpool: dit Fox-universum raakt de MCU via Deadpool & Wolverine."
+
+**Approval 2026-11-27.** Approved as reviewed. `jessica-jones` keeps an empty list until its MCU return is confirmed.
 
 ## 4. Quiz distractors
 
@@ -184,6 +195,8 @@ All 35 checked. Every correct answer is right, and every question can be answere
   - **Q32.** "Wie eet shawarma met de Avengers" did not fit the answer "Het hele team". Now: "Wie eten er shawarma in de scène na de aftiteling?"
   - **Q35.** "De nieuwe He Who Remains" could also be argued (Loki takes his seat). Replaced by "Een gevangene in de Void".
 
+**Approval 2026-11-27.** Approved as reviewed, including the optional Q30 change.
+
 ## 5. Spoiler terms
 
 New file `data/spoiler-terms.json`: term → slug of the title that introduces it (104 terms). The check in `shared/catalog/quiz.ts` (`findQuizSpoilerLeaks`) fails when a question or option contains a term introduced by a title released after the question's title. Matching is case-insensitive on whole words.
@@ -194,6 +207,8 @@ Choices to confirm:
 - Only terms we are sure of are listed; the list is not a full glossary.
 
 **Review 2026-11-26.** "Thanos" now points to `guardians-of-the-galaxy`. In The Avengers he only appears, unnamed, in the mid-credits scene, and Guardians of the Galaxy is the first film that names him. No question changes because of this.
+
+**Approval 2026-11-27.** Approved as reviewed: "later" stays release order.
 
 ## 6. Locations: safe texts and spoiler_after_slug
 
@@ -213,7 +228,7 @@ Possible data errors in the existing extended texts (flagged in phase 0; the fir
 - **`quantum-realm`.** Chronopolis is from the comics, not the MCU. The text now ends with "Home to a hidden civilization and the place where Kang the Conqueror was exiled."
 - **`malibu`.** The attack is only claimed by the Mandarin. Text: "Destroyed in an attack claimed by the Mandarin." `iron-man-2` added.
 - **`macau`.** Now: "Where Shang-Chi tracks down his sister at her underground fight club, and the Ten Rings catch up with them."
-- **`tulsa`.** Tulsa is not in the Choctaw Nation. The texts now say only "Oklahoma": safe "A corner of Oklahoma with deep Native American roots." and extended "In Oklahoma, Maya Lopez reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire." **Your call:** Echo is set in Tamaha, Oklahoma (fairly sure, not certain); consider renaming the location (name plus lat/lng; the id can stay).
+- **`tulsa`.** Tulsa is not in the Choctaw Nation. The texts now say only "Oklahoma": safe "A corner of Oklahoma with deep Native American roots." and extended "In Oklahoma, Maya Lopez reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire." Renamed at approval, see below.
 - **Title lists, wrong titles fixed:**
   - `london`: `thor` → `thor-the-dark-world`.
   - `korea` (Seoul): `black-panther` removed; its Korea chase is in Busan.
@@ -225,13 +240,16 @@ Possible data errors in the existing extended texts (flagged in phase 0; the fir
   - `earth`: `thor-the-dark-world`, `the-marvels`, `wonder-man`, `daredevil-born-again-season-2`, `eyes-of-wakanda`, `spider-man-brand-new-day`.
   - Single additions: `the-void` + `deadpool-and-wolverine`; `wakanda` + `eyes-of-wakanda`; `hells-kitchen` + `daredevil-born-again-season-2`; `san-francisco` + `ant-man-and-the-wasp-quantumania`; `washington-dc` + `spider-man-homecoming`; `sokovia` + `wandavision`.
 - **`morag`.** "Power Stone" is a later term under block 5's rule, so the text now reads "found the Orb, with an Infinity Stone hidden inside" and keeps `guardians-of-the-galaxy`.
-- **Open, unchanged (uncertain or pinned by tests):**
-  - `asgard` lists `avengers-infinity-war`, which opens on the refugee ship, not on Asgard. 7 titles are pinned in `tests/unit/extras.multiverse.phase11.test.ts` and `tests/e2e/extras-multiverse.spec.ts`.
-  - `jotunheim` lists Thor: The Dark World; I don't think it appears there.
-  - `hel`: "ruled by Hela" is the comics version; in the films she is locked away.
-  - `tarnax-iv`: the films may never name the Skrull homeworld.
-  - `new-asgard`: like `ego` and `citadel-end-of-time`, the name hints at a reveal (Asgard is lost).
-  - The Punisher special is not in any list, because its setting is unknown to me.
+- **Left open in the review:** `asgard` + Infinity War, `jotunheim` + The Dark World, `hel` "ruled by Hela", the name Tarnax IV, Vol. 3 at `missouri`, the Tulsa rename. All settled at approval below.
+
+**Approval 2026-11-27.** Re-checked the open items against Wikipedia (plots of Echo, Thor: The Dark World, Thor: Ragnarok, The Marvels, Guardians Vol. 3) and fixed only what was clearly wrong:
+- **`tulsa` → Tamaha, Oklahoma.** Wikipedia (Echo, Tamaha) confirms Maya's hometown is Tamaha, Haskell County. Name "Tulsa" → "Tamaha, Oklahoma"; lat/lng 36.15, -95.99 → 35.40, -94.99 (Tamaha is at 35.3975 N, 94.9875 W). Safe text "A corner of Oklahoma…" → "A small Oklahoma town with deep Native American roots."; extended text now starts "Maya Lopez's hometown, where…". The id stays `tulsa`.
+- **`hel`.** In Thor: Ragnarok Hel is the prison Odin sealed Hela in; she never rules it. Extended text "…ruled by Hela before her defeat during Ragnarök." → "The Asgardian realm of the dead, and the prison where Odin sealed away his firstborn, Hela, long ago." Still gated by `thor-ragnarok`.
+- **`tarnax-iv`.** Tarnax is not the Skrull homeworld: in The Marvels it is the Skrull refugee colony Carol helped found, whose atmosphere Dar-Benn drains. Captain Marvel and Secret Invasion are not set there. Extended text → "A Skrull refugee colony that Carol Danvers helped found. Peace talks with the Kree end in disaster when the Kree drain the planet's atmosphere."; `spoiler_after_slug` `captain-marvel` → `the-marvels`; titles `captain-marvel`, `secret-invasion` → `the-marvels`. The name Tarnax IV stays (Wikipedia's plot says "Tarnax", MCU sources use "Tarnax IV"; not clearly wrong). Safe text unchanged.
+- **`asgard` unchanged.** Infinity War stays in its list (the opening deals with Asgard's aftermath; 7 titles pinned by tests).
+- **`jotunheim` unchanged.** In The Dark World's final battle Thor and Malekith fall through a portal into Jotunheim and a Frost Beast follows them to London, so the title belongs (fan wikis and press, not the Wikipedia plot; brief appearance).
+- **`missouri` unchanged.** Guardians Vol. 3 ends with Quill visiting his grandfather on Earth, but no source I found names Missouri, so Vol. 3 is not added.
+- Still not in any list: the Punisher special (setting unknown). `new-asgard`, `ego` and `citadel-end-of-time` keep their names.
 
 ### All 49 locations
 
@@ -240,7 +258,7 @@ Possible data errors in the existing extended texts (flagged in phase 0; the fir
 | `earth` | Humanity's home world, where most of the saga's stories begin. | The Avengers (`the-avengers`) | Humanity's home world and the most contested planet in the universe. Home to the Avengers, S.H.I.E.L.D., and countless heroes. |
 | `asgard` | Home of the Asgardians and one of the Nine Realms. | Avengers: Endgame (`avengers-endgame`) | Home of the Asgardians, connected to the Nine Realms through the Bifrost. Destroyed during Ragnarök, its people now reside in New Asgard on Earth. |
 | `jotunheim` | Frozen realm of the Frost Giants, one of the Nine Realms. | Thor (`thor`) | Frozen realm of the Frost Giants, one of the Nine Realms connected to Asgard. |
-| `hel` | The Asgardian realm of the dead. | Thor: Ragnarok (`thor-ragnarok`) | The Asgardian realm of the dead, ruled by Hela before her defeat during Ragnarök. |
+| `hel` | The Asgardian realm of the dead. | Thor: Ragnarok (`thor-ragnarok`) | The Asgardian realm of the dead, and the prison where Odin sealed away his firstborn, Hela, long ago. |
 | `svartalfheim` | A dark, barren world and one of the Nine Realms. | Thor: The Dark World (`thor-the-dark-world`) | Dark world of the Dark Elves, led by Malekith. One of the Nine Realms. |
 | `muspelheim` | Realm of fire and one of the Nine Realms. | Thor: Ragnarok (`thor-ragnarok`) | Realm of fire, home to the fire demon Surtur. Played a key role in the destruction of Asgard. |
 | `nidavellir` | Home of the Dwarves and a legendary forge, one of the Nine Realms. | Avengers: Infinity War (`avengers-infinity-war`) | Home of the Dwarves and the forge of Eitri, where Stormbreaker and the Infinity Gauntlet were created. |
@@ -255,7 +273,7 @@ Possible data errors in the existing extended texts (flagged in phase 0; the fir
 | `morag` | An abandoned, flooded planet that was once home to an ancient civilization. | Guardians of the Galaxy (`guardians-of-the-galaxy`) | Abandoned planet where Star-Lord found the Orb, with an Infinity Stone hidden inside. |
 | `contraxia` | An icy pleasure planet frequented by the Ravagers. | Guardians of the Galaxy Vol. 2 (`guardians-of-the-galaxy-vol-2`) | An icy pleasure planet frequented by the Ravagers. |
 | `hala` | Homeworld of the Kree, a militaristic alien civilization. | Captain Marvel (`captain-marvel`) | Homeworld of the Kree Empire, a militaristic alien civilization. |
-| `tarnax-iv` | A distant world of the Skrulls. | Captain Marvel (`captain-marvel`) | Homeworld of the Skrulls before its destruction, sparking the Skrull refugee crisis. |
+| `tarnax-iv` | A distant world of the Skrulls. | The Marvels (`the-marvels`) | A Skrull refugee colony that Carol Danvers helped found. Peace talks with the Kree end in disaster when the Kree drain the planet's atmosphere. |
 | `quantum-realm` | A subatomic dimension that can only be reached by shrinking down. | Ant-Man and the Wasp: Quantumania (`ant-man-and-the-wasp-quantumania`) | A subatomic dimension beyond time and space, accessible through Pym Particles. Home to a hidden civilization and the place where Kang the Conqueror was exiled. |
 | `mirror-dimension` | A parallel dimension where reality bends like folding glass. | Doctor Strange (`doctor-strange`) | A parallel dimension used by sorcerers for training and containment. Reality bends like folding glass. |
 | `dark-dimension` | A dimension beyond time, feared by sorcerers. | Doctor Strange (`doctor-strange`) | A dimension beyond time ruled by Dormammu. Source of forbidden power for dark sorcerers. |
@@ -282,7 +300,7 @@ Possible data errors in the existing extended texts (flagged in phase 0; the fir
 | `new-asgard` | A small Norwegian fishing town. | Avengers: Endgame (`avengers-endgame`) | A small Norwegian fishing town where the surviving Asgardians settled after Ragnarök. Led by Valkyrie. |
 | `westview` | A quiet New Jersey suburb with picture-perfect, sitcom-like charm. | WandaVision (`wandavision`) | A small New Jersey town trapped in Wanda Maximoff's Hex, transformed into a sitcom reality by her grief. |
 | `jersey-city` | Home of Kamala Khan, a teenager with big dreams. | Ms. Marvel (`ms-marvel`) | Home of Kamala Khan and her family, where she learns to use her new powers and becomes the neighborhood's own hero, Ms. Marvel. |
-| `tulsa` | A corner of Oklahoma with deep Native American roots. | Echo (`echo`) | In Oklahoma, Maya Lopez reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire. |
+| `tulsa` (Tamaha, Oklahoma) | A small Oklahoma town with deep Native American roots. | Echo (`echo`) | Maya Lopez's hometown, where she reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire. |
 | `missouri` | A Midwestern U.S. state. | Guardians of the Galaxy Vol. 2 (`guardians-of-the-galaxy-vol-2`) | Birthplace of Peter Quill, and where Ego came to Earth and met Quill's mother. |
 | `korea` | South Korea's capital, home to cutting-edge science labs. | Avengers: Age of Ultron (`avengers-age-of-ultron`) | Where Ultron attempted to create a new synthetic body at Dr. Cho's lab, leading to the creation of Vision. |
 | `germany` | A German city with a busy international airport. | Captain America: Civil War (`captain-america-civil-war`) | Site of the iconic airport battle between Team Iron Man and Team Cap during the Avengers' civil war. |
@@ -296,11 +314,13 @@ File `data/badges-seed.json`: 17 badges, 200 XP each, mode-independent fixed lis
 - Icon keys (no emoji): shield, hammer, eye, web, herb, atom, rings, book, cube, gauntlet, play, watcher, half, infinity, orbit, scroll, trophy.
 - The old "Nano Gauntlet" description ("the snap that brought everyone back") was an Endgame spoiler and is gone.
 
+**Approval 2026-11-27.** Wording approved as is.
+
 ## 8. Legal pages: terms and privacy (phase 5)
 
-Files: `i18n/locales/*/profile.json` under `legal.*`, shown on `/terms` and `/privacy` (`app/components/legal/Document.vue`). Both pages carry a visible **Concept** label (`legal.concept`) and a draft note until you approve this block; remove the label and note in `Document.vue` after approval.
+Files: `i18n/locales/*/profile.json` under `legal.*`, shown on `/terms` and `/privacy` (`app/components/legal/Document.vue`). The **Concept** label and draft note (`legal.concept`, `legal.conceptNote`) were removed at approval. Unfilled `[...]` placeholders render as a highlighted mark (`app/components/legal/Value.vue`, `data-testid="legal-placeholder"`) until you fill them in.
 
-- **Placeholders.** The contact address is `[contact e-mail]` (`legal.contactPlaceholder`) and the controller is `[naam verantwoordelijke]` / `[name of controller]` (`legal.controllerPlaceholder`, new). Replace both yourself; no address or name was invented.
+- **Placeholders.** The contact address is `[contact e-mail]` (`legal.contactPlaceholder`) and the controller is `[naam verantwoordelijke]` / `[name of controller]` (`legal.controllerPlaceholder`, new). Replace both yourself in all 9 locales; no address or name was invented. **These two are the only remaining release blocker.**
 - **TMDB wording.** The TMDB sentence follows the required TMDB attribution wording (en: "This product uses the TMDB API but is not endorsed or certified by TMDB.").
 - **Not legal advice.** Have the final text checked for GDPR/AVG before launch.
 
@@ -317,13 +337,15 @@ Files: `i18n/locales/*/profile.json` under `legal.*`, shown on `/terms` and `/pr
   - The rate-limit logs `review_submissions` and `ai_requests`, review reports and the offline copy of progress.
 - **Added: GDPR basics.** Controller (placeholder), legal bases (contract, legitimate interest, own choice), all rights including restriction, objection and portability, a complaint to a data protection authority, transfers outside the EU (standard contractual clauses) and a minimum age.
 - **Confirmed in the code.** No analytics or tracking (no SDKs; the CSP only allows self, Supabase, TMDB and youtube-nocookie). Export and deletion cover every user table, and remote push is not used (only `push_enabled` is stored).
-- **Your call.**
-  - **Age 16.** This is the AVG age of consent in NL; pick your own.
-  - **"Autoriteit Persoonsgegevens".** This assumes the controller is in NL.
-  - **The two logs.** `review_submissions` and `ai_requests` have no purge job and stay as long as the account exists. Only 1 h and 24 h are needed; a cron purge would let the retention text be shorter.
-  - **Processor agreements.** Check the DPAs with Supabase, Vercel and Anthropic, and the Supabase region. The text names standard contractual clauses as the safeguard.
+- **Settled at approval (2026-11-27).**
+  - **Age 16** (the Dutch AVG age) stays, in terms `account` and privacy `age`.
+  - **Established in the Netherlands.** Privacy `controller` now says the controller is established in NL; complaints go to the Autoriteit Persoonsgegevens or the authority where you live (privacy `contact`).
+  - **Applicable law.** New terms section `law` ("Toepasselijk recht"): Dutch law, competent court in the Netherlands, while keeping the mandatory consumer protection (and courts) of an EU resident's own country. `Document.vue` lists it before `changes`.
+  - **The two logs.** `review_submissions` and `ai_requests` are purged after 90 days: `fn_purge_rate_limit_logs()` plus a daily pg_cron job `loregeek-purge-rate-limit-logs`, scheduled only when pg_cron exists (migration `20261127000000_loregeek_redesign.sql`; checked by `scripts/check-rls.ts`). Privacy `retention` says "90 dagen". pg_cron must be enabled (release checklist).
+  - **Region.** No region is configured in the repo, so privacy `services` says neutrally that these services may process data inside or outside the EU, with appropriate safeguards (SCCs). DPAs with Supabase, Vercel and Anthropic and the Supabase region are your checklist items (`docs/release-checklist.md`, Verwerkers).
+  - **SpoilerGuard paragraph** (privacy `android`) unchanged for now; the SpoilerGuard simplification may still ask for new wording.
   - **Unused columns.** `profiles.city` and `country_code` exist but are never filled; if that ever changes, update the privacy text.
-  - **Governing law and liability.** The terms name no governing law and have no liability clause.
+  - **Liability.** No separate liability clause; `availability` already says the app may have errors or stop. Have the final text checked for GDPR/AVG if you want legal certainty.
 
 ### Terms / Voorwaarden
 
@@ -337,6 +359,7 @@ Fijn dat je Loregeek gebruikt. Dit zijn de afspraken die daarbij horen.
 - **Inhoud van anderen.** Titelinformatie en afbeeldingen komen van TMDB. Deze app gebruikt de TMDB API, maar is niet goedgekeurd of gecertificeerd door TMDB. Namen, merken en afbeeldingen zijn van hun eigenaars.
 - **Beschikbaarheid.** We doen ons best, maar kunnen niet beloven dat Loregeek altijd werkt, foutloos is of altijd blijft bestaan. Releasedata en kijkvolgordes kunnen veranderen, en recaps die met AI zijn gemaakt kunnen fouten bevatten.
 - **Account verwijderen.** Je kunt je account altijd zelf verwijderen via Instellingen > Account verwijderen. Daarmee wissen we je account en alle gegevens die eraan hangen. Dat kan niet ongedaan worden gemaakt.
+- **Toepasselijk recht.** Op deze voorwaarden en je gebruik van Loregeek is Nederlands recht van toepassing. Geschillen leggen we voor aan de bevoegde rechter in Nederland. Woon je in een ander EU-land, dan houd je de bescherming die het dwingende consumentenrecht van dat land je geeft, en mag je ook naar de rechter in dat land.
 - **Wijzigingen.** Als deze voorwaarden veranderen, laten we dat in de app weten. Gebruik je Loregeek daarna nog, dan gelden de nieuwe voorwaarden.
 - **Contact.** Vragen over deze voorwaarden? Mail naar [contact e-mail].
 
@@ -350,6 +373,7 @@ Thanks for using Loregeek. These are the terms that come with it.
 - **Content from others.** Title information and images come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Names, trademarks and images belong to their owners.
 - **Availability.** We do our best, but cannot promise that Loregeek always works, is free of errors or will always exist. Release dates and watch orders can change, and recaps made with AI can contain mistakes.
 - **Deleting your account.** You can delete your account yourself at any time under Settings > Delete account. This erases your account and all data linked to it. It cannot be undone.
+- **Applicable law.** These terms and your use of Loregeek are governed by Dutch law. Disputes go to the competent court in the Netherlands. If you live in another EU country, you keep the protection that the mandatory consumer law of that country gives you, and you may also go to a court there.
 - **Changes.** If these terms change, we will let you know in the app. If you keep using Loregeek after that, the new terms apply.
 - **Contact.** Questions about these terms? Email [contact e-mail].
 
@@ -359,41 +383,41 @@ Thanks for using Loregeek. These are the terms that come with it.
 
 Loregeek bewaart zo weinig mogelijk. Hier lees je wat we bewaren, waarom, met wie we het delen en wat je zelf kunt doen.
 
-- **Wie is verantwoordelijk.** Loregeek is een onafhankelijk fanproject van [naam verantwoordelijke]. Die is volgens de AVG verantwoordelijk voor je gegevens. Je bereikt ons via [contact e-mail].
+- **Wie is verantwoordelijk.** Loregeek is een onafhankelijk fanproject van [naam verantwoordelijke], gevestigd in Nederland. Die is volgens de AVG verantwoordelijk voor je gegevens. Je bereikt ons via [contact e-mail].
 - **Met een account.** Je e-mailadres, gebruikersnaam, weergavenaam, de poster die je als avatar kiest en je instellingen (kijkvolgorde, 'Verberg samenvattingen' en je privacykeuzes). Log je in met Google of Apple, dan krijgen we van hen je e-mailadres en soms je naam. Bij het inloggen legt Supabase ook technische gegevens vast, zoals je IP-adres en browser, om je sessie te beveiligen.
 - **Je voortgang.** Welke titels je hebt gezien, aan het kijken bent, in je wachtrij zet of overslaat, met de datum, en waar je nu bent in je kijkvolgorde. Daarnaast je cijfers en reviews, reviews die je meldt, quizantwoorden en -scores, badges en XP, gelezen recaps, gevonden extra's, kijkplannen en herinneringen, vrienden en verzoeken, meldingen en meldingsvoorkeuren.
 - **Op je apparaat.** Zonder account bewaren we je voortgang en instellingen (taal, kijkvolgorde, 'Verberg samenvattingen', minder beweging) alleen in de lokale opslag van je browser of app; ze gaan niet naar onze servers. Log je in, dan zetten we je voortgang over naar je account. Met een account bewaart de app een kopie van je voortgang op het apparaat, zodat hij ook offline werkt. Bij uitloggen wissen we die kopie.
 - **Waarvoor en op welke grond.** We gebruiken je gegevens alleen om Loregeek te laten werken: je voortgang tonen, spoilers verbergen, badges, quiz en ranglijsten bijhouden, reviews tonen en herinneringen sturen. Dat is nodig voor de dienst die je met je account gebruikt (uitvoering van de overeenkomst). Reviews controleren, limieten bewaken en misbruik tegengaan doen we op grond van ons gerechtvaardigd belang bij een veilige app. Functies zoals de ranglijst voor iedereen en SpoilerGuard staan alleen aan als jij ze aanzet, en je kunt ze altijd weer uitzetten. We tonen geen advertenties, gebruiken geen analytics of tracking-cookies en verkopen geen gegevens.
 - **Wie wat ziet.** Je e-mailadres is privé. Wie je gebruikersnaam kent, kan je een vriendschapsverzoek sturen en ziet dan je gebruikersnaam, weergavenaam en avatar. Vrienden zien daarnaast je level, XP en welke titels je hebt gezien; dat staat standaard aan en kun je in Instellingen uitzetten. In de ranglijst voor iedereen sta je, met je naam, avatar en XP, alleen als je dat zelf aanzet. Goedgekeurde reviews zijn openbaar, met je weergavenaam, gebruikersnaam, avatar en je cijfer voor die titel.
 - **AI.** Nieuwe reviews worden gecontroleerd door een AI-model van Anthropic. Daarvoor sturen we alleen de tekst van je review, de titel en de taal, niet je naam of e-mailadres. Het model kan een review goedkeuren, weigeren of doorsturen naar een mens. Vraag je een recap aan, dan schrijft een AI-model van Anthropic die op basis van de samenvattingen van de titels; bij 'Voor mij' sturen we ook mee welke van die titels je al hebt gezien, maar niets waaraan je te herkennen bent.
-- **Diensten die voor ons werken.** Supabase (inloggen en database), Vercel (hosting van de app en de server) en Anthropic (AI voor reviews en recaps) verwerken gegevens in onze opdracht. Vercel ziet daarbij technische gegevens zoals je IP-adres; onze server gebruikt dat alleen kort om misbruik te beperken. Sommige van deze diensten zitten in de Verenigde Staten. Voor gegevens die de EU verlaten gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.
+- **Diensten die voor ons werken.** Supabase (inloggen en database), Vercel (hosting van de app en de server) en Anthropic (AI voor reviews en recaps) verwerken gegevens in onze opdracht. Vercel ziet daarbij technische gegevens zoals je IP-adres; onze server gebruikt dat alleen kort om misbruik te beperken. Deze diensten kunnen gegevens binnen of buiten de EU verwerken. Voor gegevens die de EU verlaten gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.
 - **Andere partijen.** Je apparaat laadt posters en achtergronden rechtstreeks bij TMDB, en een trailer pas bij YouTube (youtube-nocookie.com, van Google) als je op afspelen drukt. Inloggen met Google of Apple loopt via die bedrijven. Zij zien dan je IP-adres en volgen hun eigen privacybeleid. Knoppen voor je agenda of kaartjes openen alleen een link; daarbij sturen we geen gegevens over jou mee.
 - **Op Android.** Zet je 'Spoilers op je telefoon' aan, dan stuurt Loregeek de titels die je wilt afschermen naar de app SpoilerGuard op je telefoon: de titelnaam, zoekwoorden zoals namen van personages, de releasedatum en of je de titel al hebt gezien. Dat gaat rechtstreeks van app naar app, niet via onze servers. De widget en kijkherinneringen werken op je telefoon zelf; de widget haalt alleen de poster op bij TMDB.
 - **Je gegevens downloaden.** Via Instellingen > Download je gegevens krijg je één bestand (JSON) met alles wat Loregeek op de server van je bewaart.
 - **Account verwijderen.** Via Instellingen > Account verwijderen wis je je account en alle gegevens die eraan hangen, ook je reviews. Ook wat Loregeek op dit apparaat heeft opgeslagen wordt gewist. Dat kan niet ongedaan worden gemaakt. Wat je naar SpoilerGuard hebt gestuurd, verwijder je in die app.
-- **Hoe lang.** We bewaren je gegevens zolang je account bestaat. Voor de limieten op reviews en AI-recaps houden we bij wanneer je een review plaatste of een recap aanvroeg; ook dat bewaren we zolang je account bestaat. Na verwijderen zijn je gegevens direct uit onze database weg. Back-ups bij Supabase kunnen ze nog korte tijd bevatten.
+- **Hoe lang.** We bewaren je gegevens zolang je account bestaat. Voor de limieten op reviews en AI-recaps houden we bij wanneer je een review plaatste of een recap aanvroeg; die registraties wissen we automatisch na 90 dagen. Na het verwijderen van je account zijn je gegevens direct uit onze database weg. Back-ups bij Supabase kunnen ze nog korte tijd bevatten.
 - **Leeftijd.** Loregeek is bedoeld voor iedereen vanaf 16 jaar. Ben je jonger, maak dan alleen een account met toestemming van je ouder of voogd.
-- **Contact en je rechten.** Je mag je gegevens inzien, laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken en je gegevens meenemen (dat laatste kan ook zelf met de download). Vragen of verzoeken? Mail naar [contact e-mail]; we reageren binnen een maand. Ben je niet tevreden, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens of bij de privacytoezichthouder in je eigen land.
+- **Contact en je rechten.** Je mag je gegevens inzien, laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken en je gegevens meenemen (dat laatste kan ook zelf met de download). Vragen of verzoeken? Mail naar [contact e-mail]; we reageren binnen een maand. Ben je niet tevreden, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens, de Nederlandse privacytoezichthouder, of bij de toezichthouder in het land waar je woont.
 
 #### Privacy (en)
 
 Loregeek stores as little as possible. Here is what we store, why, who we share it with, and what you can do yourself.
 
-- **Who is responsible.** Loregeek is an independent fan project by [name of controller], who is responsible for your data under the GDPR. You can reach us at [contact e-mail].
+- **Who is responsible.** Loregeek is an independent fan project by [name of controller], based in the Netherlands, who is responsible for your data under the GDPR. You can reach us at [contact e-mail].
 - **With an account.** Your email address, username, display name, the poster you pick as your avatar and your settings (watch order, 'Hide summaries' and your privacy choices). If you sign in with Google or Apple, we receive your email address and sometimes your name from them. When you sign in, Supabase also records technical data such as your IP address and browser to secure your session.
 - **Your progress.** Which titles you watched, are watching, queued or skipped, with the date, and where you are in your watch order. Also your ratings and reviews, reviews you report, quiz answers and scores, badges and XP, recaps read, extras found, watch plans and reminders, friends and requests, notifications and notification preferences.
 - **On your device.** Without an account we keep your progress and settings (language, watch order, 'Hide summaries', reduced motion) only in your browser's or app's local storage; they do not go to our servers. When you sign in, we move your progress into your account. With an account the app keeps a copy of your progress on the device so it also works offline. Signing out erases that copy.
 - **What for, and on what basis.** We only use your data to make Loregeek work: showing your progress, hiding spoilers, keeping track of badges, the quiz and rankings, showing reviews and sending reminders. That is needed for the service you use with your account (performance of a contract). Checking reviews, enforcing limits and preventing abuse rest on our legitimate interest in a safe app. Features such as the ranking for everyone and SpoilerGuard are only on if you turn them on, and you can turn them off at any time. We show no ads, use no analytics or tracking cookies and sell no data.
 - **Who sees what.** Your email address is private. Anyone who knows your username can send you a friend request and then sees your username, display name and avatar. Friends also see your level, XP and which titles you watched; this is on by default and you can turn it off in Settings. You only appear in the ranking for everyone, with your name, avatar and XP, if you turn that on yourself. Approved reviews are public, with your display name, username, avatar and your rating for that title.
 - **AI.** New reviews are checked by an AI model from Anthropic. For that we only send the text of your review, the title and the language, not your name or email address. The model can approve a review, refuse it or pass it on to a person. When you ask for a recap, an AI model from Anthropic writes it from the summaries of the titles involved; with 'For me' we also send which of those titles you already watched, but nothing that identifies you.
-- **Services that work for us.** Supabase (sign-in and database), Vercel (hosting of the app and server) and Anthropic (AI for reviews and recaps) process data on our behalf. Vercel sees technical data such as your IP address; our server only uses it briefly to limit abuse. Some of these services are based in the United States. Data that leaves the EU is covered by appropriate safeguards, such as the European Commission's standard contractual clauses.
+- **Services that work for us.** Supabase (sign-in and database), Vercel (hosting of the app and server) and Anthropic (AI for reviews and recaps) process data on our behalf. Vercel sees technical data such as your IP address; our server only uses it briefly to limit abuse. These services may process data inside or outside the EU. Data that leaves the EU is covered by appropriate safeguards, such as the European Commission's standard contractual clauses.
 - **Other parties.** Your device loads posters and backdrops directly from TMDB, and a trailer from YouTube (youtube-nocookie.com, owned by Google) only when you press play. Signing in with Google or Apple goes through those companies. They see your IP address and follow their own privacy policies. Calendar and ticket buttons only open a link; we send no data about you with it.
 - **On Android.** If you turn on 'Spoilers on your phone', Loregeek sends the titles you want to shield to the SpoilerGuard app on your phone: the title name, keywords such as character names, the release date and whether you watched it. This goes straight from app to app, not through our servers. The widget and watch reminders work on your phone itself; the widget only fetches the poster from TMDB.
 - **Downloading your data.** Under Settings > Download your data you get one file (JSON) with everything Loregeek stores about you on its server.
 - **Deleting your account.** Under Settings > Delete account you erase your account and all data linked to it, including your reviews. Whatever Loregeek stored on this device is erased too. It cannot be undone. Anything you sent to SpoilerGuard you remove in that app.
-- **How long.** We keep your data as long as your account exists. For the limits on reviews and AI recaps we record when you posted a review or asked for a recap; we keep that as long as your account exists too. After deletion your data is gone from our database right away. Backups at Supabase may still contain it for a short time.
+- **How long.** We keep your data as long as your account exists. For the limits on reviews and AI recaps we record when you posted a review or asked for a recap; those records are deleted automatically after 90 days. After you delete your account your data is gone from our database right away. Backups at Supabase may still contain it for a short time.
 - **Age.** Loregeek is meant for people aged 16 and over. If you are younger, only create an account with permission from a parent or guardian.
-- **Contact and your rights.** You may view, correct or delete your data, restrict or object to its use, and take it with you (you can also do that yourself with the download). Questions or requests? Email [contact e-mail]; we reply within one month. If you are not happy with how we handle your data, you can complain to a data protection authority, such as the Dutch Autoriteit Persoonsgegevens or the one in your country.
+- **Contact and your rights.** You may view, correct or delete your data, restrict or object to its use, and take it with you (you can also do that yourself with the download). Questions or requests? Email [contact e-mail]; we reply within one month. If you are not happy with how we handle your data, you can complain to the Autoriteit Persoonsgegevens, the Dutch data protection authority, or to the authority in the country where you live.
 
 ## Appendix: retcon mention lists (block 3)
 

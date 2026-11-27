@@ -133,14 +133,18 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('error-page')).toHaveCount(0)
     })
 
-    test('terms and privacy show the Concept label', async ({ page }) => {
+    test('approved terms and privacy: no Concept label, unfilled placeholders stay highlighted', async ({ page }) => {
         await freshDevice(page, NL)
         await page.goto('/terms')
-        await expect(page.getByTestId('legal-concept')).toHaveText('Concept')
-        await expect(page.getByTestId('legal-terms')).toContainText('[contact e-mail]')
+        await expect(page.getByTestId('legal-terms')).toBeVisible()
+        await expect(page.getByText('Concept', { exact: true })).toHaveCount(0)
+        await expect(page.getByTestId('legal-terms').getByTestId('legal-placeholder').first()).toHaveText('[contact e-mail]')
+        await expect(page.getByRole('heading', { level: 2, name: 'Toepasselijk recht' })).toBeVisible()
+        await expect(page.getByTestId('legal-terms')).toContainText('Nederlands recht')
         await page.goto('/privacy')
-        await expect(page.getByTestId('legal-concept')).toHaveText('Concept')
         await expect(page.getByTestId('legal-privacy')).toContainText('lokale opslag')
+        await expect(page.getByTestId('legal-privacy')).toContainText('90 dagen')
+        await expect(page.getByTestId('legal-privacy').getByTestId('legal-placeholder').filter({ hasText: '[naam verantwoordelijke]' })).toHaveCount(1)
     })
 
     test('settings are reachable from the profile (mobile gear)', async ({ page }) => {

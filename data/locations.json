@@ -71,7 +71,7 @@
     "realm": "hel",
     "universe_code": "earth-616",
     "description_safe": "The Asgardian realm of the dead.",
-    "description": "The Asgardian realm of the dead, ruled by Hela before her defeat during Ragnarök.",
+    "description": "The Asgardian realm of the dead, and the prison where Odin sealed away his firstborn, Hela, long ago.",
     "spoiler_after_slug": "thor-ragnarok",
     "color": "#48BB78",
     "position_3d": [0, -8, -10],
@@ -299,13 +299,13 @@
     "realm": null,
     "universe_code": "earth-616",
     "description_safe": "A distant world of the Skrulls.",
-    "description": "Homeworld of the Skrulls before its destruction, sparking the Skrull refugee crisis.",
-    "spoiler_after_slug": "captain-marvel",
+    "description": "A Skrull refugee colony that Carol Danvers helped found. Peace talks with the Kree end in disaster when the Kree drain the planet's atmosphere.",
+    "spoiler_after_slug": "the-marvels",
     "color": "#68D391",
     "position_3d": [-16, -2, -18],
     "radius": 0.5,
     "parent_code": null,
-    "title_slugs": ["captain-marvel", "secret-invasion"]
+    "title_slugs": ["the-marvels"]
   },
   {
     "id": "quantum-realm",
@@ -757,20 +757,20 @@
   },
   {
     "id": "tulsa",
-    "name": "Tulsa",
+    "name": "Tamaha, Oklahoma",
     "type": "region",
     "realm": null,
     "universe_code": "earth-616",
-    "description_safe": "A corner of Oklahoma with deep Native American roots.",
-    "description": "In Oklahoma, Maya Lopez reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire.",
+    "description_safe": "A small Oklahoma town with deep Native American roots.",
+    "description": "Maya Lopez's hometown, where she reconnects with her Choctaw family and heritage and confronts the Kingpin's criminal empire.",
     "spoiler_after_slug": "echo",
     "color": "#9F7AEA",
     "position_3d": [-3, 0.5, 4],
     "radius": 0.3,
     "parent_code": "earth",
     "title_slugs": ["echo"],
-    "lat": 36.15,
-    "lng": -95.99
+    "lat": 35.4,
+    "lng": -94.99
   },
   {
     "id": "missouri",
