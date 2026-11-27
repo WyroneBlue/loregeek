@@ -207,9 +207,9 @@ export default defineNuxtPlugin(() => {
         void watchPlan.checkCompletion()
     }, { immediate: true })
 
-    // Android (phase 13): SpoilerGuard sync, widget refresh and plan
-    // reminders after each tick; does nothing on web and iOS.
-    startNativeBridges({ catalog, settings, progress, watchPlan, phone: usePhoneProtectionStore() })
+    // Android (phase 13): widget refresh and plan reminders after each
+    // tick; does nothing on web and iOS.
+    startNativeBridges({ catalog, settings, progress, watchPlan })
 
     // Back online: the slug <-> id map may still be missing (offline start),
     // then queued progress and the "Hier ben je" anchor are sent.

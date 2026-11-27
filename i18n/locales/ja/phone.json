@@ -1,98 +1,14 @@
 {
-    "phoneProtection": {
-        "title": "スマートフォンのネタバレ対策",
-        "back": "設定に戻る",
-        "loading": "SpoilerGuard を確認中",
-        "status": {
-            "active": {
-                "title": "SpoilerGuard はオンです",
-                "body": "以下の作品に関する投稿は、SpoilerGuard で選んだアプリで隠されます。",
-                "action": "SpoilerGuard を開く"
-            },
-            "off": {
-                "title": "SpoilerGuard はオフです",
-                "body": "アップデート後などに、ユーザー補助サービスがオフになりました。オフの間は何もブロックされません。",
-                "action": "SpoilerGuard でオンにする"
-            },
-            "revoked": {
-                "title": "SpoilerGuard で Loregeek がオフになっています",
-                "body": "SpoilerGuard の「連携アプリ」で Loregeek をオンにしてください。それまでは新しい作品は追加されません。",
-                "action": "SpoilerGuard を開く"
-            }
-        },
-        "install": {
-            "title": "まず SpoilerGuard をインストール",
-            "body": "SpoilerGuard は無料の Android アプリです。YouTube、Reddit、WhatsApp などのアプリで、まだ観ていない映画に関する投稿を隠します。",
-            "steps": {
-                "download": "SpoilerGuard をダウンロード",
-                "service": "ユーザー補助サービスをオンにする（理由はアプリで説明されます）",
-                "back": "ここに戻って、ブロックする作品を選ぶ"
-            },
-            "download": "SpoilerGuard をダウンロード",
-            "notPublic": "まだ一般公開されていません",
-            "note": "無料 · Android のみ · インターネット接続なし",
-            "newWindow": "（ブラウザで開きます）"
-        },
-        "outdated": {
-            "title": "SpoilerGuard をアップデート",
-            "body": "このバージョンの SpoilerGuard は、Loregeek から作品を受け取れません。最新バージョンをインストールして、戻ってきてください。",
-            "download": "最新バージョンをダウンロード"
-        },
-        "sections": {
-            "blocked": "ブロック中",
-            "paused": "一時停止中",
-            "auto": "自動"
-        },
-        "row": {
-            "blockedUntil": "完全にブロック · {date}まで",
-            "paused": "サービスをオンにするまで一時停止中",
-            "emptyTitle": "まだ何もブロックしていません",
-            "emptyBody": "作品を開いて「スマートフォンのネタバレ対策」をタップしてください。"
-        },
-        "auto": {
-            "releases": "新作をブロック",
-            "releasesMeta": "まもなく公開される映画やシリーズが自動で追加されます。",
-            "stopOnWatched": "視聴済みにしたらブロックを終了"
-        },
-        "settingsRow": {
-            "active": "オン",
-            "off": "SpoilerGuard はオフです",
-            "notInstalled": "まず SpoilerGuard をインストール",
-            "outdated": "SpoilerGuard をアップデート",
-            "revoked": "SpoilerGuard で Loregeek がオフになっています"
-        },
-        "sheet": {
-            "title": "スマートフォンでネタバレをブロック",
-            "body": "無料の Android アプリ SpoilerGuard がブロックします。YouTube、Reddit、WhatsApp などのアプリで、これらの単語を含む投稿を隠します。単語をタップするとオフにできます。",
-            "keywords": "隠される単語",
-            "keywordsCoverTitle": "ワードは非表示です",
-            "keywordsCoverBody": "この作品のキャラクターやチーム名が含まれます。表示しなくても SpoilerGuard がブロックします。",
-            "blocks": "ブロック開始",
-            "blocksValue": "今すぐ",
-            "stops": "ブロック終了",
-            "stopsWatched": "視聴済みにしたとき",
-            "stopsDate": "最終日",
-            "until": "遅くとも",
-            "confirm": "ネタバレをブロック",
-            "remove": "ブロックを解除",
-            "privacy": "Android のみ。データはインターネットに送信されません。",
-            "allOff": "ブロックするには、少なくとも1つの単語をオンにしてください。"
-        },
-        "titleRow": {
-            "title": "スマートフォンのネタバレ対策",
-            "sub": "YouTube や Reddit などのアプリでこの作品をブロック",
-            "blocked": "スマートフォンでブロック中",
-            "blockedSub": "視聴済みにするまで · SpoilerGuard 経由",
-            "blockedSubUntil": "{date}まで · SpoilerGuard 経由",
-            "paused": "スマートフォンで一時停止中",
-            "pausedSub": "SpoilerGuard でサービスをオンにしてください",
-            "installSub": "まず SpoilerGuard をインストール"
-        },
-        "onboarding": {
-            "title": "他のアプリでもネタバレをブロック",
-            "body": "無料の Android アプリ SpoilerGuard を使えば、YouTube、Reddit、WhatsApp で、まだ観ていない映画に関する投稿が隠されます。",
-            "note": "Android のみ"
-        }
+    "spoilerGuard": {
+        "title": "Loregeek 以外でのネタバレ",
+        "rowMeta": "ブラウザや Android で、SpoilerGuard を使って",
+        "body": "SpoilerGuard はブラウザ全体や Android スマートフォンでネタバレをブロックします。ブラウザ拡張機能か Android アプリか、合うほうをウェブサイトで選んでください。",
+        "note": "SpoilerGuard は別のアプリです。Loregeek がデータを共有することはありません。",
+        "open": "SpoilerGuard へ",
+        "newWindow": "（新しいウィンドウで開きます）",
+        "soon": "近日公開",
+        "loading": "リンクを読み込み中",
+        "onboarding": "Loregeek 以外でも、ブラウザや Android でネタバレをブロックしたいですか？それなら SpoilerGuard です。"
     },
     "widget": {
         "next": "次に観る",

@@ -486,16 +486,4 @@ describe('native hardening', () => {
         }
         expect(read('android/app/src/main/res/xml/backup_rules.xml')).toContain('<exclude domain="root" path="app_webview/" />')
     })
-
-    it('SpoilerGuard is only called when its signing certificate is pinned', () => {
-        const plugin = read('android/app/src/main/java/com/loregeek/mcu/plugins/SpoilerGuardPlugin.java')
-        expect(plugin).toContain('hasSigningCertificate(PACKAGE, hexToBytes(digest), PackageManager.CERT_INPUT_SHA256)')
-        expect(plugin).toContain('BuildConfig.SPOILERGUARD_CERT_SHA256')
-        expect(plugin).toMatch(/if \(!isTrustedSigner\(context\)\) return status;\s+int version = providerVersion\(context\);/)
-        expect(plugin).toContain('!isTrustedSigner(context) || providerVersion(context) < PROTOCOL_VERSION')
-        const gradle = read('android/app/build.gradle')
-        expect(gradle).toContain("project.findProperty('spoilerGuardCertSha256') ?: '4f8a62d1ab894ae01c2e359aed9c11b5d1ab9e7c7c5a845fc12bb7b877a08c86'")
-        expect(gradle).toMatch(/buildFeatures \{\s+buildConfig true\s+\}/)
-        expect(read('docs/spoilerguard-contract.md')).toContain('### 4.1 The pin in the other direction')
-    })
 })

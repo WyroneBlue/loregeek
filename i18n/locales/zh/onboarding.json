@@ -51,8 +51,7 @@
             "show": {
                 "name": "全部显示",
                 "desc": "所有地方都显示完整简介。"
-            },
-            "androidNote": "在 Android 上，你还可以用 SpoilerGuard 屏蔽其他应用中的剧透。请在手机上的应用里进行设置。"
+            }
         },
         "account": {
             "title": "保存你的进度",

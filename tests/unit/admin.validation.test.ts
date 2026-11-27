@@ -126,7 +126,7 @@ describe('admin URL fields are https only', () => {
 
     it('the shared https schema rejects javascript: (z.url() alone accepts it)', () => {
         expect(httpsUrlSchema.safeParse('javascript:alert(1)').success).toBe(false)
-        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('javascript:alert(1)').success).toBe(false)
+        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_url!.safeParse('javascript:alert(1)').success).toBe(false)
     })
 })
 
@@ -151,8 +151,8 @@ describe('other admin schemas', () => {
     it('config: known keys validate their value', () => {
         expect(adminConfigBodySchema.safeParse({ description: 'x' }).success).toBe(false)
         expect(CONFIG_VALUE_SCHEMAS.features!.safeParse({ quizzes_enabled: 'yes' }).success).toBe(false)
-        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('').success).toBe(true)
-        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_download_url!.safeParse('ftp:/nope').success).toBe(false)
+        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_url!.safeParse('').success).toBe(true)
+        expect(CONFIG_VALUE_SCHEMAS.spoilerguard_url!.safeParse('ftp:/nope').success).toBe(false)
     })
 })
 

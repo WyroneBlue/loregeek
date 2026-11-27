@@ -9,7 +9,7 @@ Loregeek (formerly Canon Keeper) helps you watch the MCU in the right order with
 - `@nuxtjs/i18n` (en/nl, plus es/pt/it/tr/ar/zh/ja)
 - TresJS / three.js (lazy-loaded 3D views)
 - `@vite-pwa/nuxt` (PWA)
-- Capacitor 7 (Android: SpoilerGuard plugin, home-screen widget, local notifications)
+- Capacitor 7 (Android: home-screen widget, local notifications)
 - Zod, Anthropic SDK (review moderation and recap drafts, server only), TMDB (server proxy)
 - Vitest, Playwright (+ axe)
 
@@ -83,7 +83,6 @@ App id: `com.loregeek.mcu`. Release steps are in the release checklist.
 
 - [docs/build-plan.md](docs/build-plan.md): phases, decisions and review rules
 - [docs/content-drafts.md](docs/content-drafts.md): editorial drafts and their approval status
-- [docs/spoilerguard-contract.md](docs/spoilerguard-contract.md): proposed Loregeek to SpoilerGuard integration
 - [docs/release-checklist.md](docs/release-checklist.md): everything to do before going live
 - [docs/PLAN-MULTI-FRANCHISE.md](docs/PLAN-MULTI-FRANCHISE.md): older (Dutch) plan for supporting other franchises beyond the MCU
 

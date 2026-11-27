@@ -86,7 +86,6 @@
         },
         "hideSummaries": "Ocultar resumos",
         "hideSummariesMeta": "De títulos que você ainda não assistiu",
-        "androidOnly": "Bloquear spoilers em outros apps só funciona no Android. Isso é configurado no app do seu celular.",
         "language": "Idioma",
         "languageChange": "Mudar idioma, atual: {language}",
         "reducedMotion": "Reduzir movimento",
@@ -155,7 +154,6 @@
             "itemActivity": "Críticas, notas, pontuações de quiz, insígnias e XP",
             "itemFriends": "Amigos e pedidos",
             "download": "Baixar (JSON)",
-            "note": "Os spoilers no seu celular ficam no SpoilerGuard e não estão incluídos.",
             "done": "Seus dados foram baixados",
             "failed": "Não foi possível baixar. Tente de novo."
         },

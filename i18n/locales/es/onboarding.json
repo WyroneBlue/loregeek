@@ -51,8 +51,7 @@
             "show": {
                 "name": "Mostrar todo",
                 "desc": "Verás el resumen completo en todas partes."
-            },
-            "androidNote": "En Android también puedes bloquear spoilers en otras apps con SpoilerGuard. Lo configuras en la app de tu teléfono."
+            }
         },
         "account": {
             "title": "Guarda tu progreso",

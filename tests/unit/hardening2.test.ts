@@ -6,7 +6,6 @@ import {
     badgeCopyValues,
     canShowKeyArt,
     canShowTitleBackdrop,
-    isCastVisible,
     isRelatedAllowed,
     recapNoteKey,
     recapRowLevel,
@@ -23,9 +22,7 @@ import {
 } from '#shared/catalog'
 import { badges, mcuTitles, multiverseTitles } from '~/data/catalog'
 import { resetPageState } from '~/utils/passwordRecovery'
-import { forgetSyncedState, planSync, titleHash, titleKeywords, type SyncedTitles } from '~/utils/spoilerGuardSync'
 import { clearSignOutStorage, STORAGE_KEYS, type ListableStorage } from '~/utils/storage'
-import type { SpoilerGuardTitle } from '~/plugins/native/spoilerGuard'
 
 const LOCALES = ['nl', 'en', 'es', 'pt', 'it', 'tr', 'ar', 'zh', 'ja']
 const loadLocale = (locale: string, file: string) =>
@@ -61,21 +58,6 @@ class MemoryStorage implements ListableStorage {
         this.map.delete(key)
     }
 }
-
-describe('SpoilerGuard words follow the cast rule (review MUST 2)', () => {
-    it('Endgame for a Phase 1 viewer: the words name Spider-Man, and the cast rule covers them', () => {
-        const words = titleKeywords(title('avengers-endgame'))
-        expect(words).toContain('Spider-Man')
-        expect(words).toContain('Peter Parker')
-        // Not watched, not next up, not revealed, filter on: covered (sheet renders UiSpoilerCover).
-        expect(isCastVisible({ spoilerFilterOn: true, watched: false, isHere: false, revealed: false })).toBe(false)
-    })
-
-    it('Deadpool & Wolverine and Multiverse of Madness carry the reported spoiler words', () => {
-        expect(titleKeywords(title('deadpool-and-wolverine')).join(' ')).toMatch(/Elektra|Blade|Gambit|X-23/)
-        expect(titleKeywords(title('doctor-strange-in-the-multiverse-of-madness'))).toContain('Illuminati')
-    })
-})
 
 describe('recap row and note (review SHOULD 9)', () => {
     const text = (slug: string) => ({ slug, summary: 'recap', watched: false })
@@ -264,32 +246,5 @@ describe('sign-out leftovers (review SMALL)', () => {
         expect(session.getItem(STORAGE_KEYS.pendingEmail)).toBeNull()
         expect(local.getItem(STORAGE_KEYS.locale)).toBe('"nl"')
         expect(clearSignOutStorage(null, null, USER)).toEqual([])
-    })
-
-    it('forgets the account\'s watched states in the SpoilerGuard record, but can still remove titles', () => {
-        const guardTitle = (id: string, watched: boolean): SpoilerGuardTitle => ({
-            id,
-            name: id,
-            type: 'movie',
-            keywords: [id],
-            disabledKeywords: [],
-            releaseAt: 0,
-            expiresAt: 1,
-            watched,
-            watchedAt: watched ? 1 : null,
-            deepLink: `loregeek://title/${id}`,
-        })
-        const synced: SyncedTitles = {
-            'avengers-doomsday': { hash: titleHash(guardTitle('avengers-doomsday', true)), watched: true },
-            'old-title': { hash: titleHash(guardTitle('old-title', false)), watched: false },
-        }
-        const forgotten = forgetSyncedState(synced)
-        expect(forgotten).toEqual({ 'avengers-doomsday': { hash: '', watched: false }, 'old-title': { hash: '', watched: false } })
-        expect(JSON.stringify(forgotten)).not.toContain('true')
-        // Next person: Doomsday is re-sent with their state, the title they do not want is removed.
-        const ops = planSync(new Map([['avengers-doomsday', guardTitle('avengers-doomsday', false)]]), forgotten)
-        expect(ops.upserts.map(entry => entry.id)).toEqual(['avengers-doomsday'])
-        expect(ops.removes).toEqual(['old-title'])
-        expect(forgetSyncedState({})).toEqual({})
     })
 })

@@ -16,15 +16,19 @@
                 testid="toggle-spoiler-filter"
                 @update:model-value="settings.setSpoilerFilter($event)"
             />
-            <!-- "Spoilers op je telefoon" (SpoilerGuard): a row on Android, a note on web and iOS. -->
+            <!-- "Spoilers buiten Loregeek": a link to the SpoilerGuard website, on every platform. -->
             <SettingsRow
-                v-if="phone.visible"
-                :title="$t('phoneProtection.title')"
-                :meta="phoneMeta"
-                to="/settings/phone-protection"
-                data-testid="settings-phone-protection"
-            />
-            <template v-if="!phone.visible" #note>{{ $t('settings.androidOnly') }}</template>
+                :title="$t('spoilerGuard.title')"
+                :meta="$t('spoilerGuard.rowMeta')"
+                button
+                aria-haspopup="dialog"
+                data-testid="settings-spoilerguard"
+                @click="spoilerGuardOpen = true"
+            >
+                <template #trailing>
+                    <ChevronRight class="size-4.5 shrink-0 text-fg-muted rtl:-scale-x-100" aria-hidden="true" />
+                </template>
+            </SettingsRow>
         </SettingsSection>
 
         <SettingsSection v-if="signedIn" :title="$t('settings.sections.notifications')">
@@ -149,6 +153,7 @@
         </SettingsSection>
 
         <SettingsLanguageSheet v-model:open="languageOpen" />
+        <SettingsSpoilerGuardSheet v-model:open="spoilerGuardOpen" />
 
         <!-- Sign-out with changes that could not be sent: say so before they are dropped. -->
         <UiDialog v-model:open="signOutOpen" :title="$t('settings.signOutConfirm.title')" data-testid="sign-out-dialog">
@@ -178,23 +183,7 @@ const { reduced: reducedMotion } = useReducedMotion()
 
 useHead({ title: () => t('settings.pageTitle') })
 
-const phone = usePhoneProtectionStore()
-phone.ensureHydrated()
-const PHONE_META = {
-    'active': 'phoneProtection.settingsRow.active',
-    'service-off': 'phoneProtection.settingsRow.off',
-    'not-installed': 'phoneProtection.settingsRow.notInstalled',
-    'outdated': 'phoneProtection.settingsRow.outdated',
-    'revoked': 'phoneProtection.settingsRow.revoked',
-} as const
-const phoneMeta = computed(() => {
-    const state = phone.state
-    return state === 'hidden' || state === 'loading' ? undefined : t(PHONE_META[state])
-})
-onMounted(() => {
-    if (phone.visible) void phone.refreshStatus()
-})
-
+const spoilerGuardOpen = ref(false)
 const languageOpen = ref(false)
 const languageLabelId = `language-label-${useId()}`
 

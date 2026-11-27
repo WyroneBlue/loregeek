@@ -199,7 +199,7 @@
 
 **`ticket_providers`:** add `is_active boolean not null default true`; delete `vue_uk` and `uci` to match the 10 in the seed file.
 
-**`app_config`:** insert `spoilerguard_download_url` = `""`; delete the unused `badge_icons` and `theme`.
+**`app_config`:** insert `spoilerguard_url` = `""` (the SpoilerGuard website; renamed from `spoilerguard_download_url` on 2026-11-27, before the migration ever ran remotely); delete the unused `badge_icons` and `theme`.
 
 **`title_rating_stats`:** recreate without `security_invoker`, so aggregates still work once `ratings` is own-rows only.
 
@@ -394,6 +394,7 @@
 - **Tier:** sonnet; all three parts are parallel.
 
 ### Phase 13: Android — SpoilerGuard + widget
+> Superseded for SpoilerGuard by the user decision of 2026-11-27 (section 8): SpoilerGuard is only a link. The widget and plan reminders below still apply.
 - **Screens:** ga4Vw, T3LI4R, eTuRM, Uo70z, cyArJ, CPlGQ.
 - **Create:** `android/` via `cap add android`; local plugins `SpoilerGuardPlugin` and `WidgetBridgePlugin` with web stubs in `app/plugins/native/`; `app/pages/settings/phone-protection.vue`; `app/components/title/PhoneProtectionSheet.vue`.
 - **Logic:**
@@ -465,7 +466,7 @@
 | Calendar | 12 |
 | 3D settings and reduced motion | 10 |
 | Admin recaps as draft | 1, 14 |
-| `spoilerguard_download_url` | 1, 13 |
+| `spoilerguard_url` (was `spoilerguard_download_url`) | 1, 13 |
 | Recap exception after jump-in | 6 |
 | Feature flag confirmation | 14 |
 | Brand: name Loregeek / LOREGEEK | 0 (user-facing only; rest is question 1) |
@@ -572,6 +573,14 @@
 ### Review decision after hardening 2
 - **SpoilerGuard sync record on sign-out:** `loregeek:spoilerguard-synced` is kept until its title list is empty. Sign-out wipes the account's watched state but keeps the list of synced titles, so the next sync resends everything and removes what is no longer wanted. Hard-deleting it would orphan blocks in SpoilerGuard, because the sync only sends changes. The kept data is the list of synced titles, not the watch history.
 - **Unknown API paths** return a 404 JSON error (`server/api/[...].ts`) instead of the SPA page.
+
+### User decision 2026-11-27: SpoilerGuard is a link
+- **SpoilerGuard is a separate product with its own website.** Loregeek links to the SpoilerGuard website; no data is exchanged. People choose there between the browser extension and the Android app.
+- **One block, every platform** (web, Android, iOS), in `app/components/settings/SpoilerGuardSheet.vue`: the copy "SpoilerGuard blokkeert spoilers in je hele browser of op je Android-telefoon. Kies op de website wat bij je past: browserextensie of Android-app." and a secondary "Naar SpoilerGuard" link (new tab / system browser, `rel="noopener noreferrer"`). Empty URL: "Binnenkort beschikbaar", no link.
+- **Where:** Settings > Spoilers, row "Spoilers buiten Loregeek" (opens the sheet); onboarding step 4, one muted line with the link under the filter choice (never the primary action). The title page row "Spoilers op je telefoon" is removed, to keep the title page focused.
+- **URL:** `app_config.spoilerguard_url` (renamed in place in the redesign migration, which never ran remotely), read once per session by `useSpoilerGuardUrl`; admin validation is "empty or https".
+- **Removed:** the native `SpoilerGuardPlugin` and its ContentProvider contract (`docs/spoilerguard-contract.md`), the manifest `<queries>`, the signing-certificate pin and the `spoilerGuardCertSha256` build property, the sync and batching, the phone-protection store, composable, status page and states, the keyword sheet and title row, and the sign-out handling of `loregeek:spoilerguard-synced`. Existing installs drop that key and `loregeek:phone-protection` once on start (`removeRetiredKeys` in `app/utils/storage.ts`, run by the settings store hydrate). This replaces the phase 13 SpoilerGuard plan, open question 5 and the hardening 2 review decision on the sync record.
+- **Kept:** `WidgetBridgePlugin`, the home-screen widget and the local plan reminders.
 
 ### User decision 2026-11-27: Watcher glow exception
 - The Watcher hides as a dark silhouette with two small additive eye lights and soft nebula-tinted haze; pointer hover or keyboard focus on him (or his button) brings his own lights up and thins the haze. The eye lights and haze are additive "glow", which the no-glow rule otherwise forbids. The user explicitly accepted this as an exception for the Watcher only (it recreates the hide-and-seek feel of the old app). Everything else keeps the no-glow rule.

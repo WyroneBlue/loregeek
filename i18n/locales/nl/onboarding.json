@@ -51,8 +51,7 @@
             "show": {
                 "name": "Laat alles zien",
                 "desc": "Je ziet overal de volledige samenvatting."
-            },
-            "androidNote": "Op Android kun je ook spoilers in andere apps blokkeren met SpoilerGuard. Dat stel je in via de app op je telefoon."
+            }
         },
         "account": {
             "title": "Bewaar je voortgang",

@@ -104,7 +104,7 @@ const SUMMARIES = [
 const CONFIG = [
     { key: 'features', value: { quizzes_enabled: true, leaderboard_enabled: true, friends_enabled: true, tickets_enabled: true, notifications_enabled: true }, description: 'Feature flags', updated_at: null },
     { key: 'experience_modes', value: { simple: { label: 'Kernfilms', description: 'Alleen de films die het grote verhaal vertellen' }, in_depth: { label: 'Hoofdverhaal', description: 'De films plus de series die ertoe doen' }, extreme: { label: 'Alles', description: 'Ook Agents of S.H.I.E.L.D. en de Netflix-series' } }, description: null, updated_at: null },
-    { key: 'spoilerguard_download_url', value: '', description: null, updated_at: null },
+    { key: 'spoilerguard_url', value: '', description: null, updated_at: null },
     { key: 'theme', value: {}, description: null, updated_at: null },
     { key: 'badge_icons', value: {}, description: null, updated_at: null },
 ]

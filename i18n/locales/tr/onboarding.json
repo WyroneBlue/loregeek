@@ -51,8 +51,7 @@
             "show": {
                 "name": "Her şeyi göster",
                 "desc": "Her yerde özetin tamamını görürsün."
-            },
-            "androidNote": "Android'de SpoilerGuard ile diğer uygulamalardaki spoiler'ları da engelleyebilirsin. Bunu telefonundaki uygulamadan ayarlarsın."
+            }
         },
         "account": {
             "title": "İlerlemeni kaydet",

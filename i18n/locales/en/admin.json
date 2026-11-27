@@ -400,9 +400,9 @@
             "modeLabel": "Name",
             "modeDescription": "Description",
             "spoilerguard": "SpoilerGuard",
-            "downloadLink": "Download link",
-            "downloadLinkMeta": "spoilerguard_download_url · empty = 'Not publicly available yet'",
-            "downloadLinkPlaceholder": "https://...",
+            "websiteLink": "Website link",
+            "websiteLinkMeta": "spoilerguard_url · empty = 'Coming soon'",
+            "websiteLinkPlaceholder": "https://...",
             "legacy": "Outdated",
             "legacyReason": {
                 "theme": "Replaced by the design tokens in the app",

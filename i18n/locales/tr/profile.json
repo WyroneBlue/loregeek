@@ -86,7 +86,6 @@
         },
         "hideSummaries": "Özetleri gizle",
         "hideSummariesMeta": "Henüz izlemediğin yapımların",
-        "androidOnly": "Diğer uygulamalarda spoiler engelleme sadece Android'de çalışır. Bunu telefonundaki uygulamadan ayarlarsın.",
         "language": "Dil",
         "languageChange": "Dili değiştir, şu an {language}",
         "reducedMotion": "Hareketi azalt",
@@ -155,7 +154,6 @@
             "itemActivity": "İncelemeler, puanlar, quiz skorları, rozetler ve XP",
             "itemFriends": "Arkadaşlar ve istekler",
             "download": "İndir (JSON)",
-            "note": "Telefonundaki spoiler ayarları SpoilerGuard'da durur ve dahil değildir.",
             "done": "Verilerin indirildi",
             "failed": "İndirilemedi. Tekrar dene."
         },

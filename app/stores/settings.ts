@@ -17,6 +17,7 @@ import {
     type AppLocale,
     isSortOrder,
     migrateLegacyStorage,
+    removeRetiredKeys,
     readJson,
     removeKey,
     STORAGE_KEYS,
@@ -78,6 +79,7 @@ export const useSettingsStore = defineStore('settings', () => {
         storage = target
         migrateLegacyStorage(storage)
         migrateLegacySettings(storage)
+        removeRetiredKeys(storage)
         const storedMode = readJson<unknown>(storage, STORAGE_KEYS.mode, null)
         const storedOrder = readJson<unknown>(storage, STORAGE_KEYS.order, null)
         mode.value = isExperienceMode(storedMode) ? storedMode : DEFAULT_MODE

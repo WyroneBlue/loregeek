@@ -86,7 +86,6 @@
         },
         "hideSummaries": "隐藏简介",
         "hideSummariesMeta": "针对你还没看的作品",
-        "androidOnly": "在其他应用中屏蔽剧透仅支持 Android。请在手机上的应用里进行设置。",
         "language": "语言",
         "languageChange": "更改语言，当前为{language}",
         "reducedMotion": "减弱动态效果",
@@ -155,7 +154,6 @@
             "itemActivity": "影评、评分、测验得分、徽章和 XP",
             "itemFriends": "好友和请求",
             "download": "下载 (JSON)",
-            "note": "手机防剧透的数据保存在 SpoilerGuard 中，不包含在内。",
             "done": "你的数据已下载",
             "failed": "下载失败，请重试。"
         },
