@@ -3,7 +3,7 @@
          scene fills the viewport behind the navigation; three.js loads lazily. -->
     <ThreeStage>
         <div class="fixed inset-0 z-0 bg-bg" data-testid="explore-earth">
-            <div ref="sceneHost" class="absolute inset-0" aria-hidden="true" :data-scene-insets="insetsAttr">
+            <div ref="sceneHost" class="absolute inset-0" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
                 <EarthCanvas
                     :places="earthPlaces"
                     :labels="sceneLabels"

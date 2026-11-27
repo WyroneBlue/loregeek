@@ -19,7 +19,7 @@
             :data-scene-insets="insetsAttr"
             :data-focus-y="focusY ?? undefined"
         >
-            <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-0" aria-hidden="true" data-scene-layer>
                 <UniverseCanvas
                     v-if="items.length > 0"
                     :items="sceneItems"

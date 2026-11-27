@@ -12,7 +12,7 @@
             :data-watcher-revealed="watcherVisible && watcherRevealed ? 'true' : undefined"
         >
             <!-- The scene starts below the top navigation (tablet and up), so no label sits under it. -->
-            <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" :data-scene-insets="insetsAttr">
+            <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
                 <WorldsCanvas
                     :worlds="worlds"
                     :labels="sceneLabels"
