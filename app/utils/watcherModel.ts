@@ -54,15 +54,15 @@ export function watcherIdle(elapsed: number, animate: boolean): { breath: number
     }
 }
 
+/** Smallest target for the Watcher's keyboard button; with less room in the free zone it hides. */
+export const WATCHER_BUTTON_MIN = 44
+
 /**
  * The 3D Watcher is a bust: head, collar and shoulders of the model, large
  * and deep in the background; below the chest he dissolves into the haze
  * (design: "De Watcher · buste in de scène"). Heights are in the normalised
  * model's own units (0 = feet, WATCHER_MODEL_HEIGHT = top of the head).
  */
-/** Smallest target for the Watcher's keyboard button; with less room in the free zone it hides. */
-export const WATCHER_BUTTON_MIN = 44
-
 export const WATCHER_BUST = Object.freeze({
     /** Above this height he is fully there; at `fadeTo` he has dissolved. */
     fadeFrom: 2.85,
