@@ -37,7 +37,6 @@
             </div>
             <!-- An action at the end of the head ("Hele aarde" on the globe). -->
             <slot name="head-end" />
-            <UiIconButton v-if="closable" :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
             <!-- The location screen: the panel folds to its head (a chevron on touch, the panel icon on desktop). -->
             <button
                 v-if="collapsible"
@@ -87,7 +86,7 @@
             </div>
         </template>
 
-        <!-- Werelden: posters (5 per row on mobile, 4 on desktop). -->
+        <!-- A world: posters (5 per row on mobile, 4 on desktop). -->
         <ul v-if="variant === 'posters' && titles.length > 0" class="grid grid-cols-5 gap-2 desktop:grid-cols-4" :aria-label="$t('location.posters')">
             <li v-for="title in titles" :key="title.slug">
                 <NuxtLink :to="`/title/${title.slug}`" class="block rounded-poster" :aria-label="title.slug === originSlug ? `${title.title}, ${$t('location.cameFrom')}` : title.title" :data-origin="title.slug === originSlug ? 'true' : undefined">
@@ -96,7 +95,7 @@
             </li>
         </ul>
 
-        <!-- Aarde: rows with a watched toggle. -->
+        <!-- A place on Earth: rows with a watched toggle. -->
         <template v-else-if="variant === 'rows' && titles.length > 0">
             <ul class="flex flex-col" :aria-label="$t('location.posters')">
                 <li v-for="title in shownRows" :key="title.slug" class="flex items-center gap-3 py-1">
@@ -131,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown, ChevronUp, EyeOff, Film, PanelRightClose, PanelRightOpen, X } from 'lucide-vue-next'
+import { ChevronDown, ChevronUp, EyeOff, Film, PanelRightClose, PanelRightOpen } from 'lucide-vue-next'
 import { isOriginOf, locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
 import { locationLabel } from '~/utils/locationScreen'
@@ -145,21 +144,17 @@ const props = withDefaults(defineProps<{
     nameLocked?: boolean
     /** "Verborgen plek" or "Verborgen plek 2" while the name is locked. */
     hiddenLabel?: string
-    /** Shows the × (Werelden). Temporary: removed with Werelden in phase 6. */
-    closable?: boolean
     headingTag?: 'h1' | 'h2'
     /** The panel is the page (no WebGL): no drag handle, no height cap. */
     asPage?: boolean
     /** Shows the fold toggle (the location screen); `v-model:collapsed` holds the state. */
     collapsible?: boolean
-}>(), { variant: 'posters', fromSlug: null, nameLocked: false, hiddenLabel: '', closable: true, headingTag: 'h2', asPage: false, collapsible: false })
+}>(), { variant: 'posters', fromSlug: null, nameLocked: false, hiddenLabel: '', headingTag: 'h2', asPage: false, collapsible: false })
 
 /** "Toch tonen" for this panel: reveals the extended text and, while locked, the name and the world. */
 const revealed = defineModel<boolean>('revealed', { default: false })
 /** Folded to its head (only with `collapsible`). */
 const collapsed = defineModel<boolean>('collapsed', { default: false })
-
-defineEmits<{ close: [] }>()
 
 const { t } = useI18n()
 const catalog = useCatalogStore()

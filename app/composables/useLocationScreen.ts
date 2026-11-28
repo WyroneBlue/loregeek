@@ -1,8 +1,7 @@
 import { EARTH_ID, isNameLocked, isOnEarth, locationRouteKey, type TitleLocationChip } from '#shared/catalog'
 import type { Location } from '#shared/schemas'
-import { orderLocationsByChronology } from '~/composables/usePlanetMode'
 import { locations as allLocations } from '~/data/catalog'
-import { firstQueryValue, locationLabel, locationScreenRoute, locationScreenState } from '~/utils/locationScreen'
+import { firstQueryValue, locationLabel, locationScreenRoute, locationScreenState, orderLocationsByChronology } from '~/utils/locationScreen'
 
 export interface LocationSwitcherItem {
     id: string

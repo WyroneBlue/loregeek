@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { locationTexts } from '#shared/catalog'
 import { locations, mcuTitles } from '~/data/catalog'
 import { useView3dStore } from '~/stores/view3d'
-import { countByLocationType, orderLocationsByChronology, WORLD_TYPES } from '~/composables/usePlanetMode'
-import { orbitalLayout, ORBITAL_RINGS } from '~/composables/usePlanetLayout'
 import { detectWebglSupport } from '~/composables/useWebglSupport'
 import {
     boundsOf,
@@ -17,6 +15,7 @@ import {
     stepIndex,
     timelinePositions,
 } from '~/utils/timelineLayout'
+import { orderLocationsByChronology } from '~/utils/locationScreen'
 import { STORAGE_KEYS, migrateLegacySettings, LEGACY_SETTINGS_KEY, type KeyValueStorage } from '~/utils/storage'
 import {
     cappedPixelRatio,
@@ -202,30 +201,20 @@ describe('3D timeline layout', () => {
     })
 })
 
-describe('Werelden and Aarde data', () => {
+describe('location data (worlds and places on Earth)', () => {
     const worlds = locations.filter(location => location.parent_code === null)
     const earth = locations.filter(location => location.parent_code === 'earth' && location.lat != null && location.lng != null)
 
-    it('matches the frames: 28 worlds (10 / 8 / 6 / 4) and 21 places on Earth', () => {
+    it('has 28 worlds (10 planets / 8 realms / 6 dimensions / 4 constructs) and 21 places on Earth', () => {
         expect(worlds).toHaveLength(28)
         expect(earth).toHaveLength(21)
-        const counts = countByLocationType(worlds)
-        expect(WORLD_TYPES.map(type => counts[type])).toEqual([10, 8, 6, 4])
+        const counts = (['planet', 'realm', 'dimension', 'construct'] as const).map(type => worlds.filter(world => world.type === type).length)
+        expect(counts).toEqual([10, 8, 6, 4])
     })
 
     it('orders locations by their earliest title in story order', () => {
         const ordered = orderLocationsByChronology(worlds, mcuTitles)
         expect(ordered).toHaveLength(worlds.length)
         expect(ordered[0]?.id).toBe('earth')
-    })
-
-    it('puts the busiest world in the middle of the orbital rings', () => {
-        const positions = orbitalLayout(worlds)
-        const busiest = worlds.reduce((best, world, index) => (world.title_slugs.length > worlds[best]!.title_slugs.length ? index : best), 0)
-        expect(positions[busiest]).toEqual([0, 0, 0])
-        const keys = new Set(positions.map(p => p.map(v => v.toFixed(3)).join(',')))
-        expect(keys.size).toBe(worlds.length)
-        const maxRadius = Math.max(...positions.map(([x, , z]) => Math.hypot(x, z)))
-        expect(maxRadius).toBeCloseTo(ORBITAL_RINGS.at(-1)!.radius, 5)
     })
 })

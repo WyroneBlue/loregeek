@@ -2,13 +2,7 @@
     "explore": {
         "title": "Explore",
         "back": "Back to Explore",
-        "worlds": {
-            "title": "Worlds",
-            "body": "Travel to {n} places in the MCU, from Asgard to New York, and see which films are set there.",
-            "open": "Open in 3D"
-        },
         "earth": {
-            "title": "Earth",
             "hint": "{n} places on Earth. Click a pin to switch.",
             "hintTouch": "{n} places on Earth. Tap a pin to switch."
         },
@@ -26,20 +20,6 @@
             "title": "Hidden extras",
             "body": "Easter eggs you find along the way",
             "meta": "{found} of {total}"
-        },
-        "scope": {
-            "label": "Space or Earth",
-            "space": "Space",
-            "earth": "Earth"
-        },
-        "types": {
-            "label": "Show",
-            "all": "All",
-            "withCount": "{label} · {n}"
-        },
-        "unavailable": {
-            "body": "Your device does not support 3D. The timeline and the title pages still work and show the same titles.",
-            "action": "Back to Explore"
         }
     },
     "location": {
@@ -48,20 +28,13 @@
         "type_dimension": "Dimension",
         "type_construct": "Construct",
         "type_region": "Region",
-        "type_planets": "Planets",
-        "type_realms": "Realms",
-        "type_dimensions": "Dimensions",
-        "type_constructs": "Constructs",
-        "type_regions": "Regions",
         "titles": "{n} title | {n} titles",
         "watched": "{n} watched",
         "meta": "{type} · {titles} · {watched}",
-        "sceneLabel": "{titles} · {type}",
         "hiddenMore": "More info unlocks after a title in Phase {phase}",
         "reveal": "Show anyway",
         "showAll": "Show all {n}",
         "showLess": "Show less",
-        "close": "Close",
         "posters": "Titles at this place",
         "noTitles": "No titles at this place",
         "hiddenMoreOther": "More info unlocks after a later title",
@@ -132,8 +105,7 @@
                 "sphere": "Sphere",
                 "ring": "Ring",
                 "zigzag": "Zigzag",
-                "vortex": "Vortex",
-                "orbital": "Orbits"
+                "vortex": "Vortex"
             },
             "invertGlobeDrag": "Invert globe drag",
             "invertGlobeDragMeta": "Dragging turns the Earth the other way.",
@@ -234,8 +206,8 @@
         "foundOn": "Found {date}",
         "unknownName": "?",
         "othersHeading": "Also found",
-        "watcherFound": "Found in Worlds · badge + {xp} XP",
-        "watcherHint": "He watches from the distance, somewhere in the 3D views",
+        "watcherFound": "Found in the 3D timeline · badge + {xp} XP",
+        "watcherHint": "He watches from the distance, somewhere in the 3D timeline",
         "stanLeeFound": "Dropped by {n}× · he sometimes just shows up",
         "stanLeeHint": "He sometimes just shows up",
         "snapFound": "All six stones · found {date}",

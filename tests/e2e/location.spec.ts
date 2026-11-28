@@ -1002,7 +1002,11 @@ test.describe('travel to a location', () => {
         await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
         const stop = await recordTravel(page)
         await page.getByTestId('location-back').filter({ visible: true }).click()
+        // Wait on state, never on a moment: the kind is set, the title's return has started, then all motion has ended.
+        await expect(page.locator('html')).toHaveAttribute('data-vt', 'travel-back')
         await expect(page).toHaveURL(/\/title\/thor$/)
+        await expect.poll(() => page.evaluate(() => (window as unknown as { __travel: TravelSample[] }).__travel
+            .some(s => s.anims.some(a => a.includes('lg-travel-return'))))).toBe(true)
         await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
         const samples = await stop()
         const back = samples.filter(s => s.phase === 'back')
@@ -1012,7 +1016,7 @@ test.describe('travel to a location', () => {
         // Reversed: the world shrinks away.
         const scales = back.map(s => Number(s.scene === 'none' ? 1 : s.scene))
         expect(scales.at(-1)!).toBeLessThan(scales[0]!)
-        expect(await page.evaluate(() => document.documentElement.dataset.vt)).toBe('travel-back')
+        await expect(page.locator('html')).toHaveAttribute('data-vt', 'travel-back')
         expect(samples.some(s => s.anims.some(a => a.startsWith('::view-transition-new(root)|200|lg-travel-return'))), 'title returns in the View Transition').toBe(true)
         // At most 400 ms of motion: the live reverse (200 ms) plus the title's return (200 ms, checked
         // above). Rendering the title page in between is paused time, not part of the animation.

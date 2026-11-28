@@ -1,5 +1,5 @@
 <template>
-    <!-- WebGL part of Aarde; only loaded through defineAsyncComponent.
+    <!-- WebGL part of the Earth location screen; only loaded through defineAsyncComponent.
          The graphics preset and scene theme remount the canvas. -->
     <TresCanvas
         :key="canvasKey"

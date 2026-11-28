@@ -99,8 +99,20 @@ describe('parseView3dSettings (v3)', () => {
         }
         expect(parseView3dSettings(v2)).toEqual({
             ...DEFAULT_VIEW3D_SETTINGS,
-            shape: 'vortex', worldsLayout: 'ring', movement: 'free', invertGlobeDrag: true, theme: 'void', graphics: 'best',
+            shape: 'vortex', movement: 'free', invertGlobeDrag: true, theme: 'void', graphics: 'best',
         })
+    })
+
+    it('ignores the retired Werelden layout in a stored blob and never writes it back', () => {
+        const stored = { v: 3, ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', worldsLayout: 'vortex', theme: 'asgard' }
+        const parsed = parseView3dSettings(stored)
+        expect(parsed).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', theme: 'asgard' })
+        expect(parsed).not.toHaveProperty('worldsLayout')
+        expect(serializeView3dSettings(parsed)).not.toHaveProperty('worldsLayout')
+        // Any value of the old field, also a broken one, reads the same.
+        for (const worldsLayout of ['orbital', 'ring', 42, null, { x: 1 }]) {
+            expect(parseView3dSettings({ ...stored, worldsLayout })).toEqual(parsed)
+        }
     })
 
     it('keys on the fields present, not on v: a re-parsed store object keeps graphics', () => {

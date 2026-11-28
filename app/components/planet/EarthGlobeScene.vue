@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 /**
- * Aarde (zsPX2 / f4RRnq): the globe with a pin per place on Earth. Loaded
+ * The Earth globe (zsPX2 / f4RRnq) of the location screen, with a pin per place on Earth. Loaded
  * lazily through EarthCanvas; never import this from a page. Under reduced
  * motion the camera jumps and the sun, clouds, pins and stars stand still.
  */

@@ -295,7 +295,6 @@
                             :from-slug="originSlug"
                             :name-locked="locked"
                             :hidden-label="hiddenLabel"
-                            :closable="false"
                             collapsible
                             heading-tag="h1"
                             class="lg-travel-panel pointer-events-auto min-h-0 desktop:shadow-raised"
@@ -368,7 +367,6 @@
                         :from-slug="originSlug"
                         :name-locked="locked"
                         :hidden-label="hiddenLabel"
-                        :closable="false"
                         heading-tag="h1"
                         as-page
                     >

@@ -5,8 +5,10 @@ import { E2E_OUTPUT_DIR } from '../../playwright.config'
 import { expect, test } from './fixtures'
 
 /**
- * Phase 10: Ontdek hub, Werelden / Aarde, the List | 3D toggle on /timeline,
- * the "3D werkt hier niet" fallback and the lazy three.js bundle. None of
+ * Phase 10 (updated when Werelden and Aarde were retired, locations phase 6):
+ * the Ontdek hub with its three cards, the redirects of the retired routes,
+ * the List | 3D toggle on /timeline, the "3D werkt hier niet" fallback and
+ * the lazy three.js bundle. None of
  * these checks depend on rendered pixels: headless WebGL may be missing, so
  * the fallback is forced by stubbing getContext, and the scene tests only
  * run (and only look at HTML) when the browser really has WebGL.
@@ -55,8 +57,10 @@ test.describe('Ontdek hub', () => {
         await page.goto('/explore')
         await expect(page.getByTestId('explore-hub')).toBeVisible()
         await expect(page.getByRole('heading', { level: 1, name: 'Ontdek' })).toBeVisible()
-        await expect(page.getByTestId('hub-worlds')).toContainText('49 plekken')
-        await expect(page.getByTestId('hub-worlds-link')).toHaveAttribute('href', '/explore/worlds')
+        // Three cards (m5Zfm): no Werelden card any more.
+        await expect(page.getByTestId('explore-hub').getByRole('link')).toHaveCount(3)
+        await expect(page.getByTestId('hub-worlds')).toHaveCount(0)
+        await expect(page.getByTestId('explore-hub')).not.toContainText('Werelden')
         await expect(page.getByTestId('hub-quiz')).toHaveAttribute('href', '/quiz')
         await expect(page.getByTestId('hub-multiverse')).toHaveAttribute('href', '/explore/multiverse')
         await expect(page.getByTestId('hub-multiverse')).toContainText('5 universums')
@@ -70,46 +74,45 @@ test.describe('Ontdek hub', () => {
         await expect(page).toHaveURL(/\/explore$/)
     })
 
-    test('one primary action on desktop and 44px targets', async ({ page }) => {
+    test('desktop: the three cards side by side (OCyUX), 44px targets', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
         await seed(page)
         await page.goto('/explore')
-        await expect(page.getByTestId('hub-worlds-button')).toBeVisible()
-        await expect(page.getByTestId('hub-worlds-link')).toBeHidden()
-        for (const id of ['hub-worlds-button', 'hub-quiz', 'hub-multiverse', 'hub-extras']) {
-            const box = await page.getByTestId(id).boundingBox()
-            expect(box!.height).toBeGreaterThanOrEqual(44)
+        const boxes = []
+        for (const id of ['hub-quiz', 'hub-multiverse', 'hub-extras']) {
+            const box = (await page.getByTestId(id).boundingBox())!
+            expect(box.height).toBeGreaterThanOrEqual(44)
+            boxes.push(box)
+        }
+        // One row of equal cards, in this order.
+        expect(new Set(boxes.map(box => Math.round(box.y))).size).toBe(1)
+        expect(new Set(boxes.map(box => Math.round(box.height))).size).toBe(1)
+        expect(boxes[0]!.x).toBeLessThan(boxes[1]!.x)
+        expect(boxes[1]!.x).toBeLessThan(boxes[2]!.x)
+    })
+
+    test('retired routes land on the hub, also old deep links with a query (never a 404)', async ({ page }) => {
+        await seed(page)
+        await disableWebgl(page)
+        for (const path of ['/planet', '/explore/worlds', '/explore/worlds/', '/explore/worlds?watcher=1&watcherSpot=1']) {
+            await page.goto(path)
+            await expect(page, path).toHaveURL(/\/explore$/)
+            await expect(page.getByTestId('explore-hub')).toBeVisible()
+            await expect(page.getByRole('heading', { level: 1, name: 'Ontdek' })).toBeVisible()
         }
     })
 
-    test('/planet redirects to Werelden', async ({ page }) => {
+    test('an old Aarde bookmark lands on the globe screen, query dropped (never a 404)', async ({ page }) => {
         await seed(page)
         await disableWebgl(page)
-        await page.goto('/planet')
-        await expect(page).toHaveURL(/\/explore\/worlds$/)
-        await expect(page.getByTestId('explore-worlds-unavailable')).toBeVisible()
+        for (const path of ['/explore/earth', '/explore/earth/', '/explore/earth?hunt=time_stone:scene_earth&stones=0.5,0.5,0.5']) {
+            await page.goto(path)
+            await expect(page, path).toHaveURL(/\/location\/earth$/)
+        }
     })
 })
 
 test.describe('without WebGL', () => {
-    test('Werelden and Aarde show the fallback (zEyZR)', async ({ page }) => {
-        const errors: string[] = []
-        page.on('pageerror', err => errors.push(err.message))
-        await seed(page)
-        await disableWebgl(page)
-        await page.goto('/explore/worlds')
-        const fallback = page.getByTestId('explore-worlds-unavailable')
-        await expect(fallback).toBeVisible()
-        await expect(fallback.getByRole('heading', { name: '3D werkt hier niet' })).toBeVisible()
-        await expect(page.locator('canvas')).toHaveCount(0)
-        await page.goto('/explore/earth')
-        const earthFallback = page.getByTestId('explore-earth-unavailable')
-        await expect(earthFallback).toBeVisible()
-        await earthFallback.getByRole('link', { name: 'Terug naar Ontdek' }).last().click()
-        await expect(page).toHaveURL(/\/explore$/)
-        expect(errors).toEqual([])
-    })
-
     test('timeline 3D shows the fallback, and "Naar de lijst" goes back to the list', async ({ page }) => {
         await seed(page, { 'loregeek:timeline-view': '"3d"' })
         await disableWebgl(page)
@@ -186,21 +189,20 @@ test.describe('with WebGL (only when the headless browser has it)', () => {
         await seed(page)
         await page.goto('/explore')
         test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
-        await page.goto('/explore/worlds')
-        await expect(page.getByTestId('explore-worlds')).toBeVisible()
-        // Keyboard list of worlds (the canvas itself is pointer-only).
-        await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
-        await page.keyboard.press('Enter')
-        const panel = page.getByTestId('location-panel')
+        // Werelden is gone: a world opens as a location screen from its title.
+        await page.goto('/location/asgard?from=thor')
+        await expect(page.getByTestId('location-screen')).toBeVisible()
+        const panel = page.getByTestId('location-panel').filter({ visible: true })
         await expect(panel).toBeVisible()
-        await expect(panel.getByRole('heading', { name: 'Asgard' })).toBeFocused()
+        await expect(panel.getByRole('heading', { level: 1, name: 'Asgard' })).toBeVisible()
         await expect(panel.getByTestId('location-safe')).not.toBeEmpty()
         await expect(panel.getByTestId('location-extended')).toHaveCount(0)
         await expect(panel.getByTestId('location-hidden')).toContainText('Meer info komt vrij na een titel in Fase 3')
         await panel.getByTestId('location-reveal').click()
         await expect(panel.getByTestId('location-extended')).toBeVisible()
+        // Esc at rest goes back to the title the screen came from.
         await page.keyboard.press('Escape')
-        await expect(panel).toHaveCount(0)
+        await expect(page).toHaveURL(/\/title\/thor$/)
     })
 })
 
@@ -279,17 +281,14 @@ test.describe('screenshots', () => {
             await settle(page)
             await page.screenshot({ path: `${SCRATCHPAD}/phase10-settings-${width}.png` })
 
-            await page.goto('/explore/worlds')
-            await expect(page.getByTestId('explore-worlds')).toBeVisible()
-            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
-        await page.keyboard.press('Enter')
+            // The worlds and the globe live on the location screens now.
+            await page.goto('/location/asgard?from=thor')
+            await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'world')
             await page.waitForTimeout(2500)
             await page.screenshot({ path: `${SCRATCHPAD}/phase10-worlds-${width}.png` })
 
-            await page.goto('/explore/earth')
-            await expect(page.getByTestId('explore-earth')).toBeVisible()
-            await page.getByRole('navigation', { name: 'Aarde' }).getByRole('button', { name: 'New York City', exact: true }).focus()
-            await page.keyboard.press('Enter')
+            await page.goto('/location/new-york-sanctum?from=the-avengers')
+            await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'earth')
             await page.waitForTimeout(2500)
             await page.screenshot({ path: `${SCRATCHPAD}/phase10-earth-${width}.png` })
         })

@@ -370,32 +370,30 @@ test.describe('3D parity (WebGL only)', () => {
         await expect(page.getByTestId('watcher-button')).toHaveCount(0)
     })
 
-    test('Werelden and Aarde: their own settings, layouts and globe drag', async ({ page }) => {
+    test('location screens: their own settings and globe drag, no Watcher (Werelden and Aarde are gone)', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
         await seed(page)
         await skipWithoutWebgl(page)
-        await page.goto('/explore/worlds?watcher=1&watcherSpot=1')
-        const worlds = page.getByTestId('explore-worlds')
-        await expect(worlds).toHaveAttribute('data-scene-layout', 'orbital')
-        // Standaard graphics: the 3D Watcher (3D settings v3).
-        await expect(worlds).toHaveAttribute('data-watcher', '3d')
+        // A world: theme and graphics, no layout, no controls group, and The Watcher never comes here.
+        await page.goto('/location/asgard?from=thor&watcher=1&watcherSpot=1')
+        await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'world')
+        await expect(page.getByTestId('watcher-button')).toHaveCount(0)
         await page.getByTestId('view3d-settings-open').click()
         const sheet = page.getByTestId('view3d-settings-sheet')
-        await expect(sheet.getByTestId('view3d-worlds-layout').getByRole('radio')).toHaveCount(9)
+        await expect(sheet.getByTestId('view3d-group-display')).toHaveCount(1)
+        await expect(sheet.getByTestId('view3d-shape')).toHaveCount(0)
+        await expect(sheet.getByTestId('view3d-worlds-layout')).toHaveCount(0)
         await expect(sheet.getByTestId('view3d-invertGlobeDrag')).toHaveCount(0)
-        await sheet.getByRole('radio', { name: 'Draaikolk' }).click()
-        await expect(worlds).toHaveAttribute('data-scene-layout', 'vortex')
         await sheet.getByRole('radio', { name: 'De Leegte' }).click()
-        await expect(worlds).toHaveAttribute('data-scene-bg', '#020504')
         await page.keyboard.press('Escape')
         await page.waitForTimeout(2000)
-        await shot(page, 'worlds-vortex', 390)
+        await shot(page, 'location-world-void', 390)
 
-        await page.goto('/explore/earth')
-        await expect(page.getByTestId('explore-earth')).toBeVisible()
+        await page.goto('/location/new-york-sanctum?from=the-avengers')
+        await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'earth')
         await page.getByTestId('view3d-settings-open').click()
         const earthSheet = page.getByTestId('view3d-settings-sheet')
-        // Aarde: theme and graphics, no layout; Besturing has the zoom speed and the globe drag.
+        // The globe: theme and graphics, no layout; Besturing has the zoom speed and the globe drag.
         await expect(earthSheet.getByTestId('view3d-group-display')).toHaveCount(1)
         await expect(earthSheet.getByTestId('view3d-shape')).toHaveCount(0)
         await expect(earthSheet.getByTestId('view3d-worlds-layout')).toHaveCount(0)
@@ -404,7 +402,8 @@ test.describe('3D parity (WebGL only)', () => {
         await earthSheet.getByTestId('view3d-invertGlobeDrag').scrollIntoViewIfNeeded()
         await earthSheet.getByTestId('view3d-invertGlobeDrag').click()
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
-        expect(stored).toMatchObject({ worldsLayout: 'vortex', theme: 'void', invertGlobeDrag: true })
+        expect(stored).toMatchObject({ theme: 'void', invertGlobeDrag: true })
+        expect(stored).not.toHaveProperty('worldsLayout')
     })
 })
 

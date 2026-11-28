@@ -1,7 +1,7 @@
 /**
  * One world for the location screen (uTVdg callout 3): the planet, realm,
- * dimension and construct looks, copied out of SolarSystemScene.vue (which
- * stays as it is until Werelden is removed), plus the neutral mist sphere for
+ * dimension and construct looks, copied out of the retired Werelden scene
+ * (SolarSystemScene.vue, removed in phase 6), plus the neutral mist sphere for
  * places whose name is locked (callout 9: the same silhouette in fog for every
  * hidden place) and a star field. three.js only: import this from the lazily
  * loaded scene components, never from a page.
@@ -52,7 +52,7 @@ function createHaloTexture(color: string, stops: Array<[number, number]>): Canva
 
 const HALO_STOPS: Array<[number, number]> = [[0, 0.7], [0.15, 0.3], [0.4, 0.08], [0.7, 0.02]]
 
-// --- Shaders per location type (as in SolarSystemScene.vue) ---
+// --- Shaders per location type (as in the retired Werelden scene) ---
 
 const planetVertexShader = `
     varying vec3 vNormal;

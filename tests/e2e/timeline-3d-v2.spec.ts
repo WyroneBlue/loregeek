@@ -101,12 +101,11 @@ async function centreWatcher(page: Page) {
 
 /**
  * Places for the hidden items (`?stones=turn,depth,height`, honoured in E2E
- * builds): beyond the layout opposite the start camera on the timeline and
- * in Werelden, and on the camera's side of the globe on Aarde. Which item it
+ * builds): beyond the layout opposite the start camera on the timeline, and
+ * on the camera's side of the globe on an Earth location screen. Which item it
  * is comes from `?hunt=code:area` (an E2E build hides nothing on its own).
  */
 const STONES_BEHIND_SCENE = '0.5,0.3,0.6'
-const STONES_BEFORE_GLOBE = '0,0.5,0.5'
 
 /**
  * Resets the camera (when the page has a reset button), then turns the scene
@@ -362,53 +361,32 @@ test.describe('3D timeline v2 (WebGL only)', () => {
     })
 
     for (const viewport of VIEWPORTS) {
-        test(`Werelden and Aarde: band, solid panels and hidden items in the free zone at ${viewport.width}`, async ({ page }) => {
+        test(`location screens (Werelden and Aarde retired): solid panels outside the free zone at ${viewport.width}`, async ({ page }) => {
             await page.setViewportSize(viewport)
             await seed(page)
             await skipWithoutWebgl(page)
             const warnings = collectWarnings(page)
 
-            await page.goto(`/explore/worlds?hunt=reality_stone:scene_worlds&stones=${STONES_BEHIND_SCENE}`)
-            const worlds = page.getByTestId('explore-worlds')
-            await expect(worlds).toHaveAttribute('data-scene-layout', /.+/)
-            let zone = await freeZone(page)
-            expect((await background(page.getByTestId('scene-band').filter({ visible: true }).first())).gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
-            // The item asked for with ?hunt= hides in the scene, its button only over the free zone.
-            await expect(worlds).toHaveAttribute('data-stones', 'reality_stone')
-            await expect(worlds).toHaveAttribute('data-hunt', 'reality_stone@scene_worlds:scene')
-            await expectInZone(page, await findSpot(page, 'collectible-reality_stone'))
-            // A world opens its panel; it is solid and the free zone shrinks around it.
-            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Titan', exact: true }).focus()
-            await page.keyboard.press('Enter')
-            const worldPanel = page.getByTestId('location-panel')
-            await expect(worldPanel).toBeVisible()
+            // A world: the place panel is solid and never reaches into the free zone.
+            await page.goto('/location/titan?from=avengers-infinity-war')
+            await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'world')
+            if (viewport.mobile) expect((await background(page.getByTestId('scene-band').filter({ visible: true }).first())).gradientTopAlpha).toBeGreaterThanOrEqual(0.85)
+            const worldPanel = page.getByTestId('location-panel').filter({ visible: true })
             expect((await background(worldPanel)).colorAlpha).toBe(1)
             await page.waitForTimeout(2000)
-            zone = await freeZone(page)
+            let zone = await freeZone(page)
             expect(intersects(await visibleBox(worldPanel), { ...zone, x: zone.x + 1, y: zone.y + 1, width: zone.width - 2, height: zone.height - 2 })).toBe(false)
-            if (!viewport.mobile) expect((await background(page.getByTestId('scene-side-panel'))).colorAlpha).toBe(1)
-            // One item per scene: choosing a planet hides nothing more.
-            await expect(worlds).toHaveAttribute('data-stones', 'reality_stone')
-            await shot(page, 'worlds', viewport.width)
+            await shot(page, 'location-world', viewport.width)
 
-            await page.goto(`/explore/earth?hunt=time_stone:scene_earth&stones=${STONES_BEFORE_GLOBE}`)
-            const earth = page.getByTestId('explore-earth')
-            await expect(earth).toBeVisible()
-            await expect(earth).toHaveAttribute('data-stones', 'time_stone')
-            const time = await findSpot(page, 'collectible-time_stone')
-            await expectInZone(page, time)
-            // The globe turns, so the button moves with it: find it with the keyboard.
-            await time.focus()
-            await page.keyboard.press('Enter')
-            await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found?.time_stone?.count ?? 0).toBe(1)
-            await expect(earth).not.toHaveAttribute('data-stones', /time_stone/)
-            await page.getByRole('navigation', { name: 'Aarde' }).getByRole('button', { name: 'New York City', exact: true }).focus()
-            await page.keyboard.press('Enter')
-            const placePanel = page.getByTestId('location-panel')
-            await expect(placePanel).toBeVisible()
+            // A place on Earth: the globe on its pin, with the same solid panel.
+            await page.goto('/location/new-york-sanctum?from=the-avengers')
+            await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene', 'earth')
+            const placePanel = page.getByTestId('location-panel').filter({ visible: true })
             expect((await background(placePanel)).colorAlpha).toBe(1)
             await page.waitForTimeout(2000)
-            await shot(page, 'earth', viewport.width)
+            zone = await freeZone(page)
+            expect(intersects(await visibleBox(placePanel), { ...zone, x: zone.x + 1, y: zone.y + 1, width: zone.width - 2, height: zone.height - 2 })).toBe(false)
+            await shot(page, 'location-earth', viewport.width)
             expect(warnings).toEqual([])
         })
     }

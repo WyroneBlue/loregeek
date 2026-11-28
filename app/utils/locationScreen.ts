@@ -121,3 +121,32 @@ export function firstQueryValue(value: unknown): string | null {
     const first = Array.isArray(value) ? value[0] : value
     return typeof first === 'string' && first.length > 0 ? first : null
 }
+
+interface ChronoTitle {
+    slug: string
+    chronology_index: number
+}
+
+/**
+ * Story order: each location sorts by the earliest title that plays there, so
+ * stepping through them walks the timeline (Earth/Iron Man, Asgard/Thor, ...).
+ * Locations without known titles keep their relative order at the end.
+ */
+export function orderLocationsByChronology<T extends Pick<Location, 'title_slugs'>>(
+    locations: readonly T[],
+    titles: readonly ChronoTitle[],
+): T[] {
+    const chronoBySlug = new Map(titles.map(title => [title.slug, title.chronology_index]))
+    const first = (location: T) => {
+        let min = Infinity
+        for (const slug of location.title_slugs) {
+            const chrono = chronoBySlug.get(slug)
+            if (chrono !== undefined && chrono < min) min = chrono
+        }
+        return min
+    }
+    return locations
+        .map((location, index) => ({ location, index, key: first(location) }))
+        .sort((a, b) => (a.key !== b.key ? a.key - b.key : a.index - b.index))
+        .map(entry => entry.location)
+}

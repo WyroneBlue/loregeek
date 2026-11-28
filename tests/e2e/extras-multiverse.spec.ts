@@ -31,13 +31,6 @@ async function seed(page: Page, options: { extras?: Record<string, unknown>, wat
     }, { extras: options.extras ?? {}, watched: options.watched ?? ['iron-man'], extra: options.extra ?? {} })
 }
 
-async function hasWebgl(page: Page): Promise<boolean> {
-    return page.evaluate(() => {
-        const canvas = document.createElement('canvas')
-        return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    })
-}
-
 const settle = (page: Page) => page.waitForTimeout(300)
 
 /**
@@ -74,7 +67,7 @@ test.describe('Verborgen extra\'s', () => {
             await expect(page.getByTestId('extras-page')).not.toContainText(hint)
         }
 
-        await expect(page.getByTestId('extras-row-the_watcher')).toContainText('Gevonden in Werelden · badge + 200 XP')
+        await expect(page.getByTestId('extras-row-the_watcher')).toContainText('Gevonden in de 3D-tijdlijn · badge + 200 XP')
         await expect(page.getByTestId('extras-row-stan_lee')).toContainText('Kwam 3× langs')
         // The Snap stays a surprise until it happened.
         await expect(page.getByTestId('extras-row-snap')).toHaveCount(0)
@@ -265,18 +258,14 @@ test.describe('Multiverse', () => {
     })
 })
 
-test.describe('location lock names no title (WebGL only)', () => {
+test.describe('location lock names no title (location screen, with or without WebGL)', () => {
     for (const [name, size] of [['mobile', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]] as const) {
         test(`Alfheim at ${name}: phase only, no title name in the panel`, async ({ page }) => {
             await page.setViewportSize(size)
             await seed(page)
-            await page.goto('/explore')
-            test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
-            await page.goto('/explore/worlds')
-            await expect(page.getByTestId('explore-worlds')).toBeVisible()
-            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Alfheim', exact: true }).focus()
-            await page.keyboard.press('Enter')
-            const panel = page.getByTestId('location-panel')
+            // Werelden is gone: the place opens as its location screen (no ?from=, so no origin title).
+            await page.goto('/location/alfheim')
+            const panel = page.getByTestId('location-panel').filter({ visible: true })
             await expect(panel).toBeVisible()
             await expect(panel.getByTestId('location-hidden-text')).toHaveText('Meer info komt vrij na een titel in Fase 1')
             // Alfheim unlocks after Thor (Phase 1): neither the title nor "Verborgen tot" copy appears.
@@ -287,13 +276,8 @@ test.describe('location lock names no title (WebGL only)', () => {
         test(`Asgard at ${name}: later titles are a count, not names or posters`, async ({ page }) => {
             await page.setViewportSize(size)
             await seed(page)
-            await page.goto('/explore')
-            test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
-            await page.goto('/explore/worlds')
-            await expect(page.getByTestId('explore-worlds')).toBeVisible()
-            await page.getByRole('navigation', { name: 'Werelden' }).getByRole('button', { name: 'Asgard', exact: true }).focus()
-            await page.keyboard.press('Enter')
-            const panel = page.getByTestId('location-panel')
+            await page.goto('/location/asgard')
+            const panel = page.getByTestId('location-panel').filter({ visible: true })
             await expect(panel).toBeVisible()
             await expect(panel).toContainText('7 titels')
             await expect(panel.getByTestId('location-later')).toHaveText('+7 latere titels')

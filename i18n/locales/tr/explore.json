@@ -2,13 +2,7 @@
     "explore": {
         "title": "Keşfet",
         "back": "Keşfet'e dön",
-        "worlds": {
-            "title": "Dünyalar",
-            "body": "Asgard'dan New York'a MCU'daki {n} yeri gez ve hangi filmlerin orada geçtiğini gör.",
-            "open": "3D'de aç"
-        },
         "earth": {
-            "title": "Dünya",
             "hint": "Dünya'da {n} yer. Değiştirmek için bir işarete tıkla.",
             "hintTouch": "Dünya'da {n} yer. Değiştirmek için bir işarete dokun."
         },
@@ -26,20 +20,6 @@
             "title": "Gizli sürprizler",
             "body": "Yolda bulduğun easter egg'ler",
             "meta": "{found}/{total}"
-        },
-        "scope": {
-            "label": "Uzay veya Dünya",
-            "space": "Uzay",
-            "earth": "Dünya"
-        },
-        "types": {
-            "label": "Göster",
-            "all": "Tümü",
-            "withCount": "{label} · {n}"
-        },
-        "unavailable": {
-            "body": "Cihazın 3D'yi desteklemiyor. Zaman çizelgesi ve yapım sayfaları yine çalışır ve aynı yapımları gösterir.",
-            "action": "Keşfet'e dön"
         }
     },
     "location": {
@@ -48,20 +28,13 @@
         "type_dimension": "Boyut",
         "type_construct": "Yapı",
         "type_region": "Bölge",
-        "type_planets": "Gezegenler",
-        "type_realms": "Diyarlar",
-        "type_dimensions": "Boyutlar",
-        "type_constructs": "Yapılar",
-        "type_regions": "Bölgeler",
         "titles": "{n} yapım | {n} yapım",
         "watched": "{n} izlendi",
         "meta": "{type} · {titles} · {watched}",
-        "sceneLabel": "{titles} · {type}",
         "hiddenMore": "Daha fazla bilgi Phase {phase} içindeki bir yapımdan sonra açılır",
         "reveal": "Yine de göster",
         "showAll": "Tümünü göster ({n})",
         "showLess": "Daha az göster",
-        "close": "Kapat",
         "posters": "Bu yerdeki yapımlar",
         "noTitles": "Bu yerde yapım yok",
         "hiddenMoreOther": "Daha fazla bilgi sonraki bir yapımdan sonra açılır",
@@ -132,8 +105,7 @@
                 "sphere": "Küre",
                 "ring": "Halka",
                 "zigzag": "Zikzak",
-                "vortex": "Girdap",
-                "orbital": "Yörüngeler"
+                "vortex": "Girdap"
             },
             "invertGlobeDrag": "Küre sürükleme yönünü ters çevir",
             "invertGlobeDragMeta": "Sürüklediğinde Dünya öbür yöne döner.",
@@ -234,8 +206,8 @@
         "foundOn": "Bulundu: {date}",
         "unknownName": "?",
         "othersHeading": "Bunlar da bulundu",
-        "watcherFound": "Dünyalar'da bulundu · rozet + {xp} XP",
-        "watcherHint": "3D görünümlerde bir yerden, uzaktan izliyor",
+        "watcherFound": "3D zaman çizelgesinde bulundu · rozet + {xp} XP",
+        "watcherHint": "3D zaman çizelgesinde bir yerden, uzaktan izliyor",
         "stanLeeFound": "{n}× uğradı · bazen öylece ortaya çıkıyor",
         "stanLeeHint": "Bazen öylece ortaya çıkıyor",
         "snapFound": "Altı taşın hepsi · bulundu: {date}",

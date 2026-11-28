@@ -2,13 +2,7 @@
     "explore": {
         "title": "探索",
         "back": "返回探索",
-        "worlds": {
-            "title": "世界",
-            "body": "游历 MCU 中的 {n} 个地点，从阿斯加德到纽约，看看哪些电影的故事发生在那里。",
-            "open": "在 3D 中打开"
-        },
         "earth": {
-            "title": "地球",
             "hint": "地球上的 {n} 个地点。点击图钉即可切换。",
             "hintTouch": "地球上的 {n} 个地点。点按图钉即可切换。"
         },
@@ -26,20 +20,6 @@
             "title": "隐藏彩蛋",
             "body": "沿途发现的彩蛋",
             "meta": "{found}/{total}"
-        },
-        "scope": {
-            "label": "太空或地球",
-            "space": "太空",
-            "earth": "地球"
-        },
-        "types": {
-            "label": "显示",
-            "all": "全部",
-            "withCount": "{label} · {n}"
-        },
-        "unavailable": {
-            "body": "你的设备不支持 3D。时间线和作品页面仍可正常使用，并显示相同的作品。",
-            "action": "返回探索"
         }
     },
     "location": {
@@ -48,20 +28,13 @@
         "type_dimension": "维度",
         "type_construct": "构造体",
         "type_region": "区域",
-        "type_planets": "星球",
-        "type_realms": "国度",
-        "type_dimensions": "维度",
-        "type_constructs": "构造体",
-        "type_regions": "区域",
         "titles": "{n} 部作品 | {n} 部作品",
         "watched": "已观看 {n} 部",
         "meta": "{type} · {titles} · {watched}",
-        "sceneLabel": "{titles} · {type}",
         "hiddenMore": "看完 Phase {phase} 中的一部作品后解锁更多信息",
         "reveal": "仍然显示",
         "showAll": "显示全部 {n} 部",
         "showLess": "收起",
-        "close": "关闭",
         "posters": "此地点的作品",
         "noTitles": "此地点暂无作品",
         "hiddenMoreOther": "看完后续作品后解锁更多信息",
@@ -132,8 +105,7 @@
                 "sphere": "球体",
                 "ring": "环形",
                 "zigzag": "之字形",
-                "vortex": "漩涡",
-                "orbital": "轨道"
+                "vortex": "漩涡"
             },
             "invertGlobeDrag": "反转地球拖动方向",
             "invertGlobeDragMeta": "拖动时地球朝反方向转动。",
@@ -234,8 +206,8 @@
         "foundOn": "{date} 发现",
         "unknownName": "?",
         "othersHeading": "其他发现",
-        "watcherFound": "在“世界”中发现 · 徽章 + {xp} XP",
-        "watcherHint": "他在远处注视着，就在某个 3D 视图里",
+        "watcherFound": "在 3D 时间线中发现 · 徽章 + {xp} XP",
+        "watcherHint": "他在远处注视着，就在 3D 时间线的某处",
         "stanLeeFound": "来客串了 {n} 次 · 他有时会突然现身",
         "stanLeeHint": "他有时会突然现身",
         "snapFound": "集齐六颗宝石 · {date} 发现",

@@ -70,7 +70,7 @@ Loregeek linkt alleen naar de website van SpoilerGuard; er worden geen gegevens 
 
 ## Echte browser
 
-- [ ] 3D-onderkant clip op `/timeline` (3D-view) en `/explore/worlds` (headless kan WebGL-rendering niet verifiëren).
+- [ ] 3D-onderkant clip op `/timeline` (3D-view) en een locatiescherm (`/location/asgard?from=thor`; headless kan WebGL-rendering niet verifiëren).
 
 ## Content sign-off
 

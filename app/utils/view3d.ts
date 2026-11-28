@@ -11,8 +11,6 @@ import { FAVORITE_HEROES } from './favoriteHeroes'
 
 /** The nine 3D timeline layouts of the pre-rebuild app (types/universe.ts there). */
 export const VIEW3D_SHAPES = ['phase', 'galaxy', 'spiral', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex'] as const
-/** The nine Werelden layouts of the pre-rebuild app (usePlanetLayout there). */
-export const WORLDS_LAYOUTS = ['orbital', 'galaxy', 'spiral', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex'] as const
 export const VIEW3D_MOVEMENTS = ['snap', 'free'] as const
 /** Graphics preset (v3): one choice for render quality, particles, Watcher style and drift. */
 export const VIEW3D_GRAPHICS = ['best', 'standard', 'fast'] as const
@@ -40,7 +38,6 @@ export const TIMELINE_VIEWS = ['list', '3d'] as const
 
 /** Layout of the 3D timeline. */
 export type View3dShape = (typeof VIEW3D_SHAPES)[number]
-export type WorldsLayout = (typeof WORLDS_LAYOUTS)[number]
 /** "Per titel" snaps the camera from title to title; "Vrij" lets the wheel zoom freely. */
 export type View3dMovement = (typeof VIEW3D_MOVEMENTS)[number]
 export type View3dGraphics = (typeof VIEW3D_GRAPHICS)[number]
@@ -66,8 +63,6 @@ export const VIEW3D_SETTINGS_VERSION = 3
 export interface View3dSettings {
     /** Weergave */
     shape: View3dShape
-    /** Werelden layout; kept while /explore/worlds exists. */
-    worldsLayout: WorldsLayout
     theme: SceneTheme
     graphics: View3dGraphics
     /** Besturing */
@@ -87,7 +82,6 @@ export interface View3dSettings {
 
 export const DEFAULT_VIEW3D_SETTINGS: Readonly<View3dSettings> = Object.freeze({
     shape: 'spiral',
-    worldsLayout: 'orbital',
     theme: 'default',
     graphics: 'standard',
     movement: 'snap',
@@ -170,8 +164,10 @@ export function nearestGraphics(source: Record<string, unknown>): View3dGraphics
 
 /**
  * Reads a stored blob (any version) field by field; unknown or broken values
- * fall back to the defaults. Keyed on which fields are present, never on `v`:
- * the store re-parses its own patched object, which carries no version.
+ * fall back to the defaults, and retired fields are ignored (`worldsLayout`,
+ * the layout of the removed Werelden screen). Keyed on which fields are
+ * present, never on `v`: the store re-parses its own patched object, which
+ * carries no version.
  */
 export function parseView3dSettings(raw: unknown): View3dSettings {
     const source = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
@@ -179,7 +175,6 @@ export function parseView3dSettings(raw: unknown): View3dSettings {
     const favoriteHero = heroSlug(source.favoriteHero)
     return {
         shape: oneOf(VIEW3D_SHAPES, source.shape, d.shape),
-        worldsLayout: oneOf(WORLDS_LAYOUTS, source.worldsLayout, d.worldsLayout),
         theme: oneOf(SCENE_THEMES, source.theme, d.theme),
         graphics: isOneOf(VIEW3D_GRAPHICS, source.graphics) ? source.graphics : nearestGraphics(source),
         movement: oneOf(VIEW3D_MOVEMENTS, source.movement, d.movement),
@@ -372,7 +367,7 @@ export function sceneControls(settings: Pick<View3dSettings, 'scrollForward' | '
 }
 
 export interface SceneBehaviour {
-    /** Posters/worlds drift: the graphics preset, but never under "Minder beweging". */
+    /** Posters drift: the graphics preset, but never under "Minder beweging". */
     drift: boolean
     /** +1 or -1: direction the globe turns for a horizontal drag. */
     globeDragDirection: 1 | -1

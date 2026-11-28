@@ -42,7 +42,7 @@ describe('screen transition kind (k0Y7sK, FRQTB)', () => {
     it('maps paths to their tab', () => {
         expect(tabOf('/')).toBe('home')
         expect(tabOf('/title/thor')).toBe('timeline')
-        expect(tabOf('/explore/worlds')).toBe('explore')
+        expect(tabOf('/explore/multiverse')).toBe('explore')
         expect(tabOf('/profile/badges')).toBe('profile')
         expect(tabOf('/settings')).toBeNull()
     })

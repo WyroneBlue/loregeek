@@ -1,5 +1,5 @@
 <template>
-    <!-- One entry on the Ontdek hub (u7ZLCF row card / gqSgh column card).
+    <!-- One entry on the Ontdek hub (m5Zfm row card / OCyUX column card).
          The whole card is the link. -->
     <NuxtLink
         :to="to"
@@ -10,14 +10,14 @@
             <component :is="icon" class="size-5.5 text-accent" aria-hidden="true" />
         </span>
         <span class="flex min-w-0 flex-1 flex-col gap-0.5 desktop:w-full desktop:gap-2.5">
-            <!-- Mobile: title, body, meta. Desktop: title and meta on one row, body below. -->
+            <!-- Mobile: title and body, the meta at the end before the chevron. Desktop: title and meta on one row, body below. -->
             <span class="flex items-end justify-between gap-3">
                 <span class="font-poster text-2xl leading-none font-extrabold text-fg uppercase desktop:text-[1.875rem] desktop:tracking-display">{{ title }}</span>
                 <span v-if="meta" class="hidden shrink-0 text-meta font-semibold whitespace-nowrap text-fg-2 desktop:inline" data-testid="hub-card-meta">{{ meta }}</span>
             </span>
             <span class="text-meta text-fg-muted desktop:text-sm">{{ body }}</span>
-            <span v-if="meta" class="text-meta font-semibold text-fg-2 desktop:hidden">{{ meta }}</span>
         </span>
+        <span v-if="meta" class="shrink-0 text-meta font-semibold whitespace-nowrap text-fg-2 desktop:hidden">{{ meta }}</span>
         <ChevronRight class="size-5 shrink-0 text-fg-muted rtl:-scale-x-100 desktop:hidden" aria-hidden="true" />
     </NuxtLink>
 </template>

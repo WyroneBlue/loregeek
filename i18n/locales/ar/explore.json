@@ -2,13 +2,7 @@
     "explore": {
         "title": "استكشف",
         "back": "العودة إلى استكشف",
-        "worlds": {
-            "title": "العوالم",
-            "body": "سافر إلى {n} من أماكن MCU، من Asgard إلى نيويورك، واكتشف الأفلام التي تدور أحداثها فيها.",
-            "open": "فتح بتقنية 3D"
-        },
         "earth": {
-            "title": "الأرض",
             "hint": "{n} من الأماكن على الأرض. انقر على دبوس للتبديل.",
             "hintTouch": "{n} من الأماكن على الأرض. اضغط على دبوس للتبديل."
         },
@@ -26,20 +20,6 @@
             "title": "إضافات مخفية",
             "body": "مفاجآت مخفية تجدها في طريقك",
             "meta": "{found} من {total}"
-        },
-        "scope": {
-            "label": "الفضاء أو الأرض",
-            "space": "الفضاء",
-            "earth": "الأرض"
-        },
-        "types": {
-            "label": "عرض",
-            "all": "الكل",
-            "withCount": "{label} · {n}"
-        },
-        "unavailable": {
-            "body": "جهازك لا يدعم 3D. الخط الزمني وصفحات الأعمال ما زالت تعمل وتعرض الأعمال نفسها.",
-            "action": "العودة إلى استكشف"
         }
     },
     "location": {
@@ -48,20 +28,13 @@
         "type_dimension": "بُعد",
         "type_construct": "بنية",
         "type_region": "منطقة",
-        "type_planets": "كواكب",
-        "type_realms": "ممالك",
-        "type_dimensions": "أبعاد",
-        "type_constructs": "بُنى",
-        "type_regions": "مناطق",
         "titles": "لا أعمال | عمل واحد | عملان | {n} أعمال | {n} عملًا | {n} عمل",
         "watched": "شاهدت {n}",
         "meta": "{type} · {titles} · {watched}",
-        "sceneLabel": "{titles} · {type}",
         "hiddenMore": "تُفتح معلومات إضافية بعد عمل من المرحلة {phase}",
         "reveal": "أظهره على أي حال",
         "showAll": "عرض الكل ({n})",
         "showLess": "عرض أقل",
-        "close": "إغلاق",
         "posters": "الأعمال في هذا المكان",
         "noTitles": "لا أعمال في هذا المكان",
         "hiddenMoreOther": "تُفتح معلومات إضافية بعد عمل لاحق",
@@ -132,8 +105,7 @@
                 "sphere": "كرة",
                 "ring": "حلقة",
                 "zigzag": "متعرّج",
-                "vortex": "دوّامة",
-                "orbital": "مدارات"
+                "vortex": "دوّامة"
             },
             "invertGlobeDrag": "عكس اتجاه سحب الكرة الأرضية",
             "invertGlobeDragMeta": "السحب يدير الأرض في الاتجاه المعاكس.",
@@ -234,8 +206,8 @@
         "foundOn": "عُثر عليه في {date}",
         "unknownName": "?",
         "othersHeading": "عُثر عليه أيضًا",
-        "watcherFound": "في العوالم · شارة + {xp} XP",
-        "watcherHint": "يراقب من بعيد، في مكان ما داخل عروض 3D",
+        "watcherFound": "في الخط الزمني ثلاثي الأبعاد · شارة + {xp} XP",
+        "watcherHint": "يراقب من بعيد، في مكان ما داخل الخط الزمني ثلاثي الأبعاد",
         "stanLeeFound": "مرّ {n}× · يظهر أحيانًا فجأة",
         "stanLeeHint": "يظهر أحيانًا فجأة",
         "snapFound": "الأحجار الستة كلها · عُثر عليها في {date}",

@@ -1,6 +1,6 @@
 /**
  * 3D and Watcher parity with the pre-rebuild app (docs/3d-parity.md):
- * settings persistence and migration, the nine layouts per view, scene theme
+ * settings persistence and migration, the nine timeline layouts, scene theme
  * colours, the Watcher spawn rules and the "Minder beweging" overrides.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
@@ -8,9 +8,8 @@ import { join, resolve } from 'node:path'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { PhaseLabel } from '#shared/schemas'
-import { locations, mcuTitles } from '~/data/catalog'
+import { mcuTitles } from '~/data/catalog'
 import { useView3dStore } from '~/stores/view3d'
-import { worldsLayoutPositions } from '~/composables/usePlanetLayout'
 import { FAVORITE_HEROES, startIndex } from '~/utils/favoriteHeroes'
 import { LEGACY_SETTINGS_KEY, migrateLegacySettings, STORAGE_KEYS, type KeyValueStorage } from '~/utils/storage'
 import { PHASE_CLUSTERS, phaseStarts, timelinePositions, type Vec3 } from '~/utils/timelineLayout'
@@ -30,7 +29,6 @@ import {
     scenePreset,
     VIEW3D_SETTINGS_VERSION,
     VIEW3D_SHAPES,
-    WORLDS_LAYOUTS,
 } from '~/utils/view3d'
 import {
     rollWatcher,
@@ -69,10 +67,9 @@ describe('3D settings: defaults, persistence and migration', () => {
         setActivePinia(createPinia())
     })
 
-    it('defaults keep the rebuilt look (spiral, orbital, MCU colours, standard graphics, smooth flights)', () => {
+    it('defaults keep the rebuilt look (spiral, MCU colours, standard graphics, smooth flights)', () => {
         expect(DEFAULT_VIEW3D_SETTINGS).toEqual({
             shape: 'spiral',
-            worldsLayout: 'orbital',
             theme: 'default',
             graphics: 'standard',
             movement: 'snap',
@@ -92,7 +89,7 @@ describe('3D settings: defaults, persistence and migration', () => {
 
     it('reads every option and falls back field by field on broken values', () => {
         const full = {
-            v: 3, shape: 'vortex', worldsLayout: 'ring', theme: 'void', graphics: 'fast', movement: 'free',
+            v: 3, shape: 'vortex', theme: 'void', graphics: 'fast', movement: 'free',
             scrollForward: 'up', scrollSpeed: 'calm', swipeForward: 'right', posterClick: 'open', startAt: 'resume',
             favoriteHero: 'loki', invertGlobeDrag: true, transition: 'cinematic',
         }
@@ -183,30 +180,6 @@ describe('3D timeline: the nine layouts', () => {
     it('phase labels sit at the first title of each phase run', () => {
         expect(phaseStarts(['Phase 1', 'Phase 1', 'Phase 2', null, null, 'Phase 1'])).toEqual([0, 2, 3, 5])
         expect(phaseStarts([])).toEqual([])
-    })
-})
-
-describe('Werelden: the nine layouts', () => {
-    const worlds = locations.filter(location => location.type !== 'region')
-
-    it('offers orbital plus the eight other old planet layouts', () => {
-        expect([...WORLDS_LAYOUTS]).toEqual(['orbital', 'galaxy', 'spiral', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex'])
-    })
-
-    for (const layout of WORLDS_LAYOUTS) {
-        it(`${layout}: one finite, distinct position per world`, () => {
-            const positions = worldsLayoutPositions(layout, worlds)
-            expect(positions).toHaveLength(worlds.length)
-            expect(positions.every(isFiniteVec)).toBe(true)
-            expect(new Set(positions.map(key)).size).toBe(worlds.length)
-        })
-    }
-
-    it('galaxy puts the busiest world in the core', () => {
-        const positions = worldsLayoutPositions('galaxy', worlds)
-        const busiest = worlds.reduce((best, w, i) => (w.title_slugs.length > worlds[best]!.title_slugs.length ? i : best), 0)
-        const radii = positions.map(p => Math.hypot(p[0], p[2]))
-        expect(radii[busiest]).toBe(Math.min(...radii))
     })
 })
 
@@ -330,7 +303,7 @@ describe('The Watcher spawn rules', () => {
     })
 
     it('stands on one of the six spots of the scene; forced and fixed spot for tests', () => {
-        for (const scene of ['universe', 'planet'] as const) {
+        for (const scene of ['universe'] as const) {
             const random = seededRandom(3)
             for (let i = 0; i < 50; i++) {
                 const roll = rollWatcher(base({ scene, forced: true, random }))
@@ -339,11 +312,13 @@ describe('The Watcher spawn rules', () => {
         }
         // A forced spawn has no depth: the bust stands at its designed place.
         expect(rollWatcher(base({ forced: true, spot: 4 })).position).toEqual(WATCHER_SPOTS.universe[4])
-        expect(rollWatcher(base({ scene: 'planet', forced: true, spot: 99, random: () => 0 })).position).toEqual(WATCHER_SPOTS.planet[0])
+        expect(rollWatcher(base({ forced: true, spot: 99, random: () => 0 })).position).toEqual(WATCHER_SPOTS.universe[0])
+        // The Watcher only hides in the 3D timeline since Werelden was retired.
+        expect(Object.keys(WATCHER_SPOTS)).toEqual(['universe'])
     })
 
     it('an unforced spawn turns the spot to a random direction: same height and distance, another place every visit', () => {
-        for (const scene of ['universe', 'planet'] as const) {
+        for (const scene of ['universe'] as const) {
             const random = seededRandom(11)
             const directions = new Set<number>()
             for (let i = 0; i < 400; i++) {

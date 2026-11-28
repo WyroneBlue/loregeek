@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<{
     /** Weergave in the toolbar: it toggles the popover itself and gets focus back. */
     trigger: HTMLElement | null
     id: string
-    scene?: 'timeline' | 'worlds' | 'earth' | 'location'
+    scene?: 'timeline' | 'earth' | 'location'
 }>(), { scene: 'timeline' })
 
 const emit = defineEmits<{ 'update:open': [open: boolean] }>()

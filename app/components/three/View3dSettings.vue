@@ -16,25 +16,14 @@
         <!-- Weergave -->
         <section class="flex flex-col gap-3" :aria-labelledby="`${uid}-display`" data-testid="view3d-group-display">
             <h3 :id="`${uid}-display`" class="text-base font-semibold text-fg">{{ $t('three.settings.groups.display') }}</h3>
-            <div v-if="scene === 'timeline' || scene === 'worlds'" class="flex flex-col gap-2">
+            <div v-if="scene === 'timeline'" class="flex flex-col gap-2">
                 <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.shape') }}</p>
                 <ThreeOptionGrid
-                    v-if="scene === 'timeline'"
                     :model-value="settings.shape"
                     :options="shapeOptions"
                     :label="$t('three.settings.shape')"
                     data-testid="view3d-shape"
                     @update:model-value="store.update({ shape: $event as View3dShape })"
-                >
-                    <template #visual="{ option }"><ThreeLayoutIcon :layout="option.value" /></template>
-                </ThreeOptionGrid>
-                <ThreeOptionGrid
-                    v-else
-                    :model-value="settings.worldsLayout"
-                    :options="worldsLayoutOptions"
-                    :label="$t('three.settings.shape')"
-                    data-testid="view3d-worlds-layout"
-                    @update:model-value="store.update({ worldsLayout: $event as WorldsLayout })"
                 >
                     <template #visual="{ option }"><ThreeLayoutIcon :layout="option.value" /></template>
                 </ThreeOptionGrid>
@@ -197,7 +186,7 @@
             <!-- Animatie -->
             <section class="flex flex-col gap-3" :aria-labelledby="`${uid}-motion-group`" data-testid="view3d-group-motion">
                 <h3 :id="`${uid}-motion-group`" class="text-base font-semibold text-fg">{{ $t('three.settings.groups.motion') }}</h3>
-                <div v-if="scene !== 'worlds'" class="flex flex-col gap-2">
+                <div class="flex flex-col gap-2">
                     <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.transition.label') }}</p>
                     <!-- "Minder beweging" forces "Direct": the choice stays visible but cannot change. -->
                     <UiSegmentedControl
@@ -268,9 +257,9 @@ import { Info, RotateCcw, Undo2 } from 'lucide-vue-next'
 import { FAVORITE_HEROES } from '~/utils/favoriteHeroes'
 import {
     POSTER_CLICKS, SCENE_THEMES, SCROLL_FORWARDS, SCROLL_SPEEDS, START_ATS, SWIPE_FORWARDS,
-    VIEW3D_GRAPHICS, VIEW3D_SHAPES, VIEW3D_TRANSITIONS, WORLDS_LAYOUTS, sceneColors,
+    VIEW3D_GRAPHICS, VIEW3D_SHAPES, VIEW3D_TRANSITIONS, sceneColors,
     type PosterClick, type SceneTheme, type ScrollForward, type ScrollSpeed, type StartAt, type SwipeForward,
-    type View3dGraphics, type View3dMovement, type View3dShape, type View3dTransition, type WorldsLayout,
+    type View3dGraphics, type View3dMovement, type View3dShape, type View3dTransition,
 } from '~/utils/view3d'
 
 withDefaults(defineProps<{
@@ -279,7 +268,7 @@ withDefaults(defineProps<{
      * hidden. `earth`: the globe (also on a location screen); `location`: a
      * world on a location screen (no shape, no controls group).
      */
-    scene?: 'timeline' | 'worlds' | 'earth' | 'location'
+    scene?: 'timeline' | 'earth' | 'location'
     /** `stack`: one column with the reset button at the bottom; `columns`: the desktop popover's three columns. */
     layout?: 'stack' | 'columns'
 }>(), { scene: 'timeline', layout: 'stack' })
@@ -294,7 +283,6 @@ const uid = useId()
 const labelled = (group: string, keys: readonly string[]) => keys.map(value => ({ value, label: t(`three.settings.${group}.${value}`) }))
 
 const shapeOptions = computed(() => VIEW3D_SHAPES.map(value => ({ value, label: t(`three.settings.layouts.${value}`) })))
-const worldsLayoutOptions = computed(() => WORLDS_LAYOUTS.map(value => ({ value, label: t(`three.settings.layouts.${value}`) })))
 const themeOptions = computed(() => SCENE_THEMES.map(value => ({ value, label: t(`three.settings.themes.${value}`) })))
 const swatch = (theme: string) => sceneColors(theme as SceneTheme)
 const graphicsOptions = computed(() => labelled('graphics', VIEW3D_GRAPHICS))

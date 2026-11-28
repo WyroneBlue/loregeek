@@ -1,8 +1,8 @@
 /**
  * When and where The Watcher shows up (pure; useWatcherSpawn wraps it). The
  * rules of the pre-rebuild app (composables/useWatcherSpawn there):
- * - one roll per visit of the 3D timeline or Werelden, never with the hidden
- *   extras off;
+ * - one roll per visit of the 3D timeline (the only scene he hides in since
+ *   Werelden was retired), never with the hidden extras off;
  * - not found yet: 15% chance, and a guaranteed visit after 5 misses in a row
  *   (the 6th scene), with the miss counter kept on this device;
  * - found before: 20% chance, so he still watches now and then;
@@ -16,7 +16,7 @@
  */
 import type { Vec3 } from './timelineLayout'
 
-export type WatcherScene = 'universe' | 'planet'
+export type WatcherScene = 'universe'
 
 export const WATCHER_SPOTS: Readonly<Record<WatcherScene, readonly Vec3[]>> = {
     universe: [
@@ -26,14 +26,6 @@ export const WATCHER_SPOTS: Readonly<Record<WatcherScene, readonly Vec3[]>> = {
         [55, 10, -8],
         [20, 18, -38],
         [-40, 11, 5],
-    ],
-    planet: [
-        [-25, 12, -15],
-        [22, 18, -25],
-        [-15, 20, -35],
-        [30, 14, -12],
-        [0, 22, -40],
-        [-30, 10, 8],
     ],
 }
 

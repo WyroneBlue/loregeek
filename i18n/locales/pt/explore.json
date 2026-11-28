@@ -2,13 +2,7 @@
     "explore": {
         "title": "Explorar",
         "back": "Voltar para Explorar",
-        "worlds": {
-            "title": "Mundos",
-            "body": "Viaje por {n} lugares do MCU, de Asgard a Nova York, e veja quais filmes se passam lá.",
-            "open": "Abrir em 3D"
-        },
         "earth": {
-            "title": "Terra",
             "hint": "{n} lugares na Terra. Clique em um marcador para trocar.",
             "hintTouch": "{n} lugares na Terra. Toque em um marcador para trocar."
         },
@@ -26,20 +20,6 @@
             "title": "Extras escondidos",
             "body": "Easter eggs que você encontra pelo caminho",
             "meta": "{found} de {total}"
-        },
-        "scope": {
-            "label": "Espaço ou Terra",
-            "space": "Espaço",
-            "earth": "Terra"
-        },
-        "types": {
-            "label": "Mostrar",
-            "all": "Todos",
-            "withCount": "{label} · {n}"
-        },
-        "unavailable": {
-            "body": "Seu aparelho não é compatível com 3D. A linha do tempo e as páginas dos títulos continuam funcionando e mostram os mesmos títulos.",
-            "action": "Voltar para Explorar"
         }
     },
     "location": {
@@ -48,20 +28,13 @@
         "type_dimension": "Dimensão",
         "type_construct": "Construto",
         "type_region": "Região",
-        "type_planets": "Planetas",
-        "type_realms": "Reinos",
-        "type_dimensions": "Dimensões",
-        "type_constructs": "Construtos",
-        "type_regions": "Regiões",
         "titles": "{n} título | {n} títulos",
         "watched": "{n} assistidos",
         "meta": "{type} · {titles} · {watched}",
-        "sceneLabel": "{titles} · {type}",
         "hiddenMore": "Mais informações liberadas depois de um título da Fase {phase}",
         "reveal": "Mostrar mesmo assim",
         "showAll": "Mostrar todos os {n}",
         "showLess": "Mostrar menos",
-        "close": "Fechar",
         "posters": "Títulos neste lugar",
         "noTitles": "Nenhum título neste lugar",
         "hiddenMoreOther": "Mais informações liberadas depois de um título posterior",
@@ -132,8 +105,7 @@
                 "sphere": "Esfera",
                 "ring": "Anel",
                 "zigzag": "Zigue-zague",
-                "vortex": "Vórtice",
-                "orbital": "Órbitas"
+                "vortex": "Vórtice"
             },
             "invertGlobeDrag": "Inverter o arrasto do globo",
             "invertGlobeDragMeta": "Ao arrastar, a Terra gira para o outro lado.",
@@ -234,8 +206,8 @@
         "foundOn": "Encontrada em {date}",
         "unknownName": "?",
         "othersHeading": "Também encontrados",
-        "watcherFound": "Encontrado em Mundos · insígnia + {xp} XP",
-        "watcherHint": "Ele observa de longe, em algum lugar das visualizações 3D",
+        "watcherFound": "Encontrado na linha do tempo 3D · insígnia + {xp} XP",
+        "watcherHint": "Ele observa de longe, em algum lugar da linha do tempo 3D",
         "stanLeeFound": "Apareceu {n}× · às vezes ele simplesmente aparece",
         "stanLeeHint": "Às vezes ele simplesmente aparece",
         "snapFound": "Todas as seis joias · encontradas em {date}",

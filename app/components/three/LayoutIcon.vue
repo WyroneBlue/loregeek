@@ -1,6 +1,6 @@
 <template>
-    <!-- Small line drawing per 3D layout (LayoutIcon of the pre-rebuild app,
-         plus "orbital" for Werelden). Decorative: the option label names it. -->
+    <!-- Small line drawing per 3D timeline layout (LayoutIcon of the
+         pre-rebuild app). Decorative: the option label names it. -->
     <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <template v-if="layout === 'phase'">
             <circle cx="7" cy="8" r="1.5" fill="currentColor" stroke="none" />
@@ -64,14 +64,6 @@
             <circle cx="8" cy="8" r="0.7" fill="currentColor" stroke="none" />
             <circle cx="16" cy="12" r="0.8" fill="currentColor" stroke="none" />
             <circle cx="12" cy="20" r="0.9" fill="currentColor" stroke="none" />
-        </template>
-        <template v-else>
-            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
-            <circle cx="12" cy="12" r="6" stroke-width="0.8" opacity="0.5" />
-            <circle cx="12" cy="12" r="10" stroke-width="0.8" opacity="0.35" />
-            <circle cx="18" cy="12" r="1" fill="currentColor" stroke="none" />
-            <circle cx="6" cy="6" r="0.8" fill="currentColor" stroke="none" />
-            <circle cx="3" cy="14" r="0.7" fill="currentColor" stroke="none" />
         </template>
     </svg>
 </template>
