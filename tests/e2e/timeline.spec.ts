@@ -231,6 +231,9 @@ test.describe('desktop 1280', () => {
 })
 
 test.describe('title pages', () => {
+    /** From the English synopsis of Thor (data/mcu-titles.json). */
+    const SYNOPSIS_PHRASE = 'recklessly reignites an ancient war'
+
     test.use({ viewport: { width: 390, height: 844 } })
 
     test('old slug /title/logan redirects to /title/logan-fox', async ({ page }) => {
@@ -244,14 +247,15 @@ test.describe('title pages', () => {
         const cover = page.getByRole('button', { name: 'Show anyway' })
         await expect(cover).toBeVisible()
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
-        expect(await page.content()).not.toContain('Asgard')
+        // A phrase only the synopsis has: location chips (e.g. "Asgard") are not spoilers and stay visible.
+        expect(await page.content()).not.toContain(SYNOPSIS_PHRASE)
         await cover.click()
         await expect(page.getByTestId('synopsis')).toBeVisible()
 
         // The timeline never renders synopses at all.
         await page.goto('/timeline')
         await expect(page.getByTestId('timeline-list')).toBeVisible()
-        expect(await page.content()).not.toContain('Asgard')
+        expect(await page.content()).not.toContain(SYNOPSIS_PHRASE)
     })
 })
 
