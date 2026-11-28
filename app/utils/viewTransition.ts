@@ -26,7 +26,7 @@ function normalize(path: string): string {
 export function tabOf(path: string): Tab | null {
     const p = normalize(path)
     if (p === '/') return 'home'
-    if (p === '/timeline' || p.startsWith('/title/')) return 'timeline'
+    if (p === '/timeline' || p.startsWith('/title/') || p.startsWith('/location/')) return 'timeline'
     if (p === '/explore' || p.startsWith('/explore/')) return 'explore'
     if (p === '/profile' || p.startsWith('/profile/')) return 'profile'
     return null

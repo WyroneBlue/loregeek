@@ -2,45 +2,75 @@
     <!-- Location panel (o782P / gdXg9 posters, zsPX2 / f4RRnq rows). The
          spoiler-free base text always shows; the extended text only once
          spoiler_after_slug is watched or the spoiler filter is off. "Toch
-         tonen" reveals it for this panel only. Hidden text is never in the DOM. -->
+         tonen" reveals it for this panel only. Hidden text is never in the DOM.
+         Name lock (uTVdg rule 9): the heading shows "Verborgen plek" and the
+         neutral locked text replaces even the base text, until "Toch tonen"
+         reveals the name, the text and the world at once. -->
     <section
         data-zoomable
         :aria-labelledby="headingId"
-        class="flex max-h-[min(60dvh,32rem)] flex-col gap-3 overflow-y-auto rounded-t-sheet border-t border-border bg-bg-raised px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:gap-5 desktop:rounded-sheet desktop:border desktop:border-border desktop:p-6"
+        :class="[
+            'flex flex-col gap-3 bg-bg-raised desktop:gap-5',
+            asPage
+                ? 'rounded-sheet border border-border p-5 desktop:p-6'
+                : 'max-h-[min(60dvh,32rem)] overflow-y-auto rounded-t-sheet border-t border-border px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:rounded-sheet desktop:border desktop:border-border desktop:p-6',
+        ]"
         data-testid="location-panel"
     >
-        <div class="flex justify-center desktop:hidden" aria-hidden="true">
+        <div v-if="!asPage" class="flex justify-center desktop:hidden" aria-hidden="true">
             <div class="h-1 w-9 rounded-full bg-border-strong" />
         </div>
         <div class="flex items-end justify-between gap-2 desktop:items-start">
             <div class="flex min-w-0 flex-col gap-0.5 desktop:gap-1">
-                <h2 :id="headingId" ref="headingEl" tabindex="-1" class="type-display text-title leading-none text-fg focus:outline-none desktop:text-[3.25rem]">
-                    {{ location.name }}
-                </h2>
+                <component
+                    :is="headingTag"
+                    :id="headingId"
+                    ref="headingEl"
+                    tabindex="-1"
+                    class="type-display text-title leading-none text-balance text-fg focus:outline-none desktop:text-[3.25rem]"
+                    data-testid="location-heading"
+                >
+                    {{ showLocked ? hiddenLabel : location.name }}
+                </component>
                 <p class="text-meta font-medium text-fg-2 desktop:text-sm">{{ meta }}</p>
             </div>
-            <UiIconButton :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
+            <UiIconButton v-if="closable" :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
         </div>
 
-        <p class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-safe">{{ texts.safe }}</p>
-        <p v-if="extended" class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-extended">{{ extended }}</p>
-        <div v-else-if="hiddenBy" class="flex items-center gap-2" data-testid="location-hidden">
-            <EyeOff class="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
-            <p class="flex-1 text-meta text-fg-muted" data-testid="location-hidden-text">{{ lockText }}</p>
-            <button
-                type="button"
-                class="-my-2 inline-flex min-h-11 items-center text-meta font-semibold text-accent hover:text-accent-hover"
-                data-testid="location-reveal"
-                @click="revealed = true"
-            >
-                {{ $t('location.reveal') }}
-            </button>
-        </div>
+        <template v-if="showLocked">
+            <p class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-locked-text">{{ lockedText }}</p>
+            <div class="flex items-center">
+                <button
+                    type="button"
+                    class="-my-2 inline-flex min-h-11 items-center text-meta font-semibold text-accent hover:text-accent-hover"
+                    data-testid="location-reveal"
+                    @click="revealed = true"
+                >
+                    {{ $t('location.reveal') }}
+                </button>
+            </div>
+        </template>
+        <template v-else>
+            <p class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-safe">{{ texts.safe }}</p>
+            <p v-if="extended" class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-extended">{{ extended }}</p>
+            <div v-else-if="hiddenBy" class="flex items-center gap-2" data-testid="location-hidden">
+                <EyeOff class="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
+                <p class="flex-1 text-meta text-fg-muted" data-testid="location-hidden-text">{{ lockText }}</p>
+                <button
+                    type="button"
+                    class="-my-2 inline-flex min-h-11 items-center text-meta font-semibold text-accent hover:text-accent-hover"
+                    data-testid="location-reveal"
+                    @click="revealed = true"
+                >
+                    {{ $t('location.reveal') }}
+                </button>
+            </div>
+        </template>
 
         <!-- Werelden: posters (5 per row on mobile, 4 on desktop). -->
         <ul v-if="variant === 'posters' && titles.length > 0" class="grid grid-cols-5 gap-2 desktop:grid-cols-4" :aria-label="$t('location.posters')">
             <li v-for="title in titles" :key="title.slug">
-                <NuxtLink :to="`/title/${title.slug}`" class="block rounded-poster" :aria-label="title.title">
+                <NuxtLink :to="`/title/${title.slug}`" class="block rounded-poster" :aria-label="title.slug === originSlug ? `${title.title}, ${$t('location.cameFrom')}` : title.title" :data-origin="title.slug === originSlug ? 'true' : undefined">
                     <UiPoster :src="title.poster_url" alt="" size="fill" />
                 </NuxtLink>
             </li>
@@ -81,13 +111,27 @@
 
 <script setup lang="ts">
 import { EyeOff, Film, X } from 'lucide-vue-next'
-import { locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
+import { isOriginOf, locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
 
 const props = withDefaults(defineProps<{
     location: Location
     variant?: 'posters' | 'rows'
-}>(), { variant: 'posters' })
+    /** The title the screen was opened from (?from=); only counts when this place lists it. */
+    fromSlug?: string | null
+    /** The name lock holds (isNameLocked): "Verborgen plek" and the neutral text until revealed. */
+    nameLocked?: boolean
+    /** "Verborgen plek" or "Verborgen plek 2" while the name is locked. */
+    hiddenLabel?: string
+    /** Shows the × (Werelden). Temporary: removed with Werelden in phase 6. */
+    closable?: boolean
+    headingTag?: 'h1' | 'h2'
+    /** The panel is the page (no WebGL): no drag handle, no height cap. */
+    asPage?: boolean
+}>(), { variant: 'posters', fromSlug: null, nameLocked: false, hiddenLabel: '', closable: true, headingTag: 'h2', asPage: false })
+
+/** "Toch tonen" for this panel: reveals the extended text and, while locked, the name and the world. */
+const revealed = defineModel<boolean>('revealed', { default: false })
 
 defineEmits<{ close: [] }>()
 
@@ -100,7 +144,6 @@ const { width } = useViewport()
 const headingId = `location-${useId()}`
 const headingEl = ref<HTMLElement | null>(null)
 
-const revealed = ref(false)
 const showAllRows = ref(false)
 watch(() => props.location.id, () => {
     revealed.value = false
@@ -116,12 +159,19 @@ const watched = computed(() => {
 const texts = computed(() => locationTexts(props.location, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter }))
 const extended = computed(() => texts.value.extended ?? (revealed.value ? props.location.description : null))
 
+/** The name lock is showing (not yet revealed in this panel). */
+const showLocked = computed(() => props.nameLocked && !revealed.value)
+
 // The lock never names the title that unlocks the text, only its phase.
 const hiddenBy = computed(() => props.location.spoiler_after_slug)
 const lockPhase = computed(() => locationLockPhase(props.location, slug => catalog.title(slug)?.phase ?? null))
 const lockText = computed(() => (lockPhase.value === null
     ? t('location.hiddenMoreOther')
     : t('location.hiddenMore', { phase: lockPhase.value })))
+/** Replaces the base text while the name is locked: it may describe the name. */
+const lockedText = computed(() => (lockPhase.value === null
+    ? t('location.lockedTextOther')
+    : t('location.lockedText', { phase: lockPhase.value })))
 
 /** Earth-616 titles at this place, in story order (multiverse titles are not in the catalogue). */
 const allTitles = computed<McuTitle[]>(() =>
@@ -133,7 +183,14 @@ const allTitles = computed<McuTitle[]>(() =>
 
 /** "Hier ben je" (next up, from the jump-in anchor when there is one): visible by name, never in "+N latere titels". */
 const here = useHereSlug()
-const split = computed(() => splitLocationTitles(allTitles.value, { watched: watched.value, spoilerFilterOn: settings.spoilerFilter, hereSlug: here.value }))
+/** The origin title (?from=) is always listed, but only when this place really lists it. */
+const originSlug = computed(() => (isOriginOf(props.fromSlug, props.location) ? props.fromSlug : null))
+const split = computed(() => splitLocationTitles(allTitles.value, {
+    watched: watched.value,
+    spoilerFilterOn: settings.spoilerFilter,
+    hereSlug: here.value,
+    ...(originSlug.value ? { fromSlug: originSlug.value } : {}),
+}))
 /** Titles shown by name and poster; the rest is just "+N latere titels". */
 const titles = computed(() => split.value.visible)
 const hiddenCount = computed(() => split.value.hidden)
@@ -150,7 +207,9 @@ const rowLimit = computed(() => (width.value >= 1200 ? 5 : 3))
 const shownRows = computed(() => (showAllRows.value ? titles.value : titles.value.slice(0, rowLimit.value)))
 
 function rowMeta(title: McuTitle): string {
-    return [title.release_date.slice(0, 4), t(typeLabelKey(title.type))].join(' · ')
+    const parts = [title.release_date.slice(0, 4), t(typeLabelKey(title.type))]
+    if (title.slug === originSlug.value) parts.push(t('location.cameFrom'))
+    return parts.join(' · ')
 }
 
 function toggle(title: McuTitle) {

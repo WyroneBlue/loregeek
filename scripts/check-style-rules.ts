@@ -111,6 +111,12 @@ export const SCOPED_FILES = [
     'app/plugins/native',
     'app/utils/widgetPayload.ts',
     'app/utils/planReminders.ts',
+    // Locations from the title page (docs/plan-locations.md). The WebGL scene
+    // files (LocationWorldScene.vue, LocationWorldCanvas.vue, utils/worldMesh.ts) stay out.
+    'app/pages/location',
+    'app/components/location',
+    'app/composables/useLocationScreen.ts',
+    'app/utils/locationScreen.ts',
 ]
 
 interface Rule {

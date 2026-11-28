@@ -84,3 +84,43 @@ test.describe('axe on the 3D settings (v3)', () => {
         })
     }
 })
+
+/**
+ * Locations phase 2: axe on the location screen (Asgard from Thor, and a
+ * place whose name is locked) at 390 and 1280. Runs with or without WebGL:
+ * without it the panel is the page.
+ */
+test.describe('axe on the location screen', () => {
+    const cases = [
+        { name: 'open', path: '/location/asgard?from=thor' },
+        { name: 'name-locked', path: '/location/the-void?from=loki' },
+    ]
+    for (const width of [390, 1280]) {
+        for (const entry of cases) {
+            test(`location ${entry.name} at ${width}`, async ({ page }) => {
+                await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+                await page.addInitScript(() => {
+                    if (sessionStorage.getItem('e2e-seeded')) return
+                    sessionStorage.setItem('e2e-seeded', '1')
+                    localStorage.clear()
+                    localStorage.setItem('loregeek:locale', '"nl"')
+                    localStorage.setItem('loregeek:reduced-motion', 'true')
+                })
+                await page.goto(entry.path)
+                await expect(page.getByTestId('location-panel')).toBeVisible()
+                await page.waitForTimeout(400)
+                const { violations } = await new AxeBuilder({ page })
+                    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+                    .analyze()
+                for (const violation of violations) {
+                    const targets = violation.nodes.slice(0, 3).map(node => node.target.join(' ')).join(' | ')
+                    console.log(`axe location-${entry.name}@${width}: ${violation.id} (${violation.impact}) x${violation.nodes.length} ${targets}`)
+                }
+                const blocking = violations
+                    .filter(violation => BLOCKING.has(violation.impact ?? ''))
+                    .map(violation => `${violation.id} (${violation.impact}): ${violation.nodes.map(node => node.target.join(' ')).join(', ')}`)
+                expect(blocking).toEqual([])
+            })
+        }
+    }
+})
