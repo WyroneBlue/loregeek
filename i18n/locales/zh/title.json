@@ -58,6 +58,12 @@
         "cast": {
             "heading": "主演"
         },
+        "locations": {
+            "heading": "地点",
+            "more": "另外 {n} 个",
+            "less": "收起",
+            "open": "打开地点 {name}"
+        },
         "related": {
             "heading": "相关作品",
             "reason": "相同角色"

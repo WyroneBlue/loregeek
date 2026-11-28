@@ -58,6 +58,12 @@
         "cast": {
             "heading": "Starring"
         },
+        "locations": {
+            "heading": "Locations",
+            "more": "+{n} more",
+            "less": "Show less",
+            "open": "Open location {name}"
+        },
         "related": {
             "heading": "Related",
             "reason": "Same characters"

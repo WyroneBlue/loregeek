@@ -179,6 +179,9 @@
                         </UiSpoilerCover>
                     </section>
 
+                    <!-- Locations (DsG3b / w6tAG): after the summary on mobile and tablet; in the aside on desktop. -->
+                    <LocationsBlock v-if="!isDesktopLayout" :slug="title.slug" />
+
                     <!--
                         Cast: shown for watched titles and the "Hier ben je" title. For a later
                         unwatched title it is not rendered until the synopsis cover is revealed
@@ -209,6 +212,8 @@
                         <UiPoster :src="title.poster_url" :alt="title.title" size="fill" eager />
                     </div>
                     <TitleFacts :facts="facts" />
+                    <!-- Locations (u9ipde): under the facts on desktop. -->
+                    <LocationsBlock v-if="isDesktopLayout" :slug="title.slug" />
                 </aside>
             </div>
 
@@ -247,9 +252,16 @@ import {
 } from '#shared/catalog'
 import type { AnyTitle, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
+import LocationsBlock from '~/components/location/LocationsBlock.vue'
 import { contextSummaries } from '~/data/catalog'
+import { isLocationChipReturn, readLocationChipReturn } from '~/utils/locationChips'
+import { getSessionStorage } from '~/utils/timelinePosition'
 
-definePageMeta({ layoutWidth: 'full' })
+definePageMeta({
+    layoutWidth: 'full',
+    // Back from a location screen opened by a chip here: LocationsBlock restores the scroll and the focus.
+    scrollToTop: (to, from) => !isLocationChipReturn(readLocationChipReturn(getSessionStorage()), String(to.params.slug ?? ''), from.path),
+})
 
 const prerequisiteIndex = buildPrerequisiteIndex(contextSummaries)
 
@@ -265,6 +277,9 @@ const { online } = useOnlineStatus()
 const { formatRuntime, formatDate } = useFormat()
 const { isCovered, reveal, conceal, isRevealed } = useSpoilerFilter()
 const { fetchCredits } = useTMDB()
+/** The Locations block sits in the aside from 1200 px (desktop), else after the summary. */
+const { width: viewportWidth } = useViewport()
+const isDesktopLayout = computed(() => viewportWidth.value >= 1200)
 
 const slug = computed(() => String(route.params.slug ?? ''))
 const title = computed<AnyTitle | undefined>(() => catalog.title(slug.value) ?? catalog.multiverse.find(entry => entry.slug === slug.value))

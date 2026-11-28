@@ -58,6 +58,12 @@
         "cast": {
             "heading": "Elenco"
         },
+        "locations": {
+            "heading": "Lugares",
+            "more": "+{n} mais",
+            "less": "Mostrar menos",
+            "open": "Abrir lugar {name}"
+        },
         "related": {
             "heading": "Relacionados",
             "reason": "Mesmos personagens"

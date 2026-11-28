@@ -378,3 +378,178 @@ test.describe('Earth variant', () => {
         }
     })
 })
+
+/**
+ * Locations phase 4: the Locations block on the title page (design DsG3b /
+ * w6tAG / u9ipde, states fxqS9). At most two rows of chips, "+N meer" that
+ * expands in place, the name lock on the chips, and Back from the location
+ * screen putting focus back on the chip that was opened.
+ */
+test.describe('Locations block on the title page', () => {
+    /** True when node a comes before node b in the document. */
+    async function isBefore(page: Page, a: string, b: string): Promise<boolean> {
+        return page.evaluate(([first, second]) => {
+            const x = document.querySelector(first!)
+            const y = document.querySelector(second!)
+            if (!x || !y) throw new Error(`missing ${x ? second : first}`)
+            return Boolean(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING)
+        }, [a, b])
+    }
+
+    const BLOCK = '[data-testid="title-locations"]'
+    const SUMMARY = 'section[aria-labelledby="synopsis-heading"]'
+
+    test('block after Summary on mobile, side column on desktop', async ({ page }) => {
+        // The static E2E build has no /api: an empty review list lets the reviews block render.
+        await page.route(url => url.pathname === '/api/reviews/mine', route => route.fulfill({ json: { review: null } }))
+        await page.route(url => url.pathname === '/api/reviews', route => route.fulfill({ json: { title_id: 0, total: 0, stats: { avg: null, count: 0 }, reviews: [] } }))
+        await seed(page)
+        await page.goto('/title/thor')
+        const block = page.getByTestId('title-locations')
+        await expect(block).toBeVisible()
+        await expect(block.getByRole('heading', { level: 2, name: 'Locaties' })).toBeVisible()
+        await expect(block).toHaveCount(1)
+        expect(await isBefore(page, SUMMARY, BLOCK)).toBe(true)
+        // Thor is not watched yet: the reviews come after the summary, and after the block.
+        await expect(page.getByTestId('title-reviews')).toBeAttached()
+        expect(await isBefore(page, BLOCK, '[data-testid="title-reviews"]')).toBe(true)
+        expect(await block.evaluate(node => node.closest('aside') === null)).toBe(true)
+
+        await page.setViewportSize({ width: 768, height: 1024 })
+        await expect(block).toHaveCount(1)
+        expect(await isBefore(page, SUMMARY, BLOCK)).toBe(true)
+        expect(await block.evaluate(node => node.closest('aside') === null)).toBe(true)
+
+        await page.setViewportSize({ width: 1280, height: 900 })
+        // In the aside, under the title facts (one block: the main-column one is gone).
+        await expect(page.locator(`aside ${BLOCK}`)).toBeVisible()
+        await expect(page.getByTestId('title-locations')).toHaveCount(1)
+        expect(await isBefore(page, 'aside [data-testid="title-facts"]', BLOCK)).toBe(true)
+    })
+
+    test('no block without locations', async ({ page }) => {
+        await seed(page)
+        await page.goto('/title/i-am-groot')
+        await expect(page.getByTestId('title-heading')).toBeVisible()
+        await expect(page.getByTestId('title-locations')).toHaveCount(0)
+        await expect(page.getByRole('heading', { name: 'Locaties' })).toHaveCount(0)
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await expect(page.getByTestId('title-heading')).toBeVisible()
+        await expect(page.getByTestId('title-locations')).toHaveCount(0)
+    })
+
+    test('Earth chip only without a specific Earth place', async ({ page }) => {
+        await seed(page)
+        await page.goto('/title/thor')
+        const thor = page.getByTestId('title-locations-list')
+        await expect(thor.getByRole('link')).toHaveText(['Aarde', 'Asgard', 'Jotunheim'])
+        const earth = thor.getByRole('link', { name: 'Open locatie Aarde' })
+        await expect(earth).toHaveAttribute('href', '/location/earth?from=thor')
+        await expect(thor.getByRole('link', { name: 'Open locatie Asgard' })).toHaveAttribute('href', '/location/asgard?from=thor')
+
+        // Iron Man 3: Earth and Malibu in the data, so only Malibu, with a muted "Aarde".
+        await page.goto('/title/iron-man-3')
+        const im3 = page.getByTestId('title-locations-list')
+        await expect(im3.getByRole('link')).toHaveCount(1)
+        const malibu = im3.getByRole('link', { name: 'Open locatie Malibu' })
+        await expect(malibu).toHaveAttribute('href', '/location/malibu?from=iron-man-3')
+        await expect(malibu).toContainText('Malibu')
+        await expect(malibu.locator('.text-fg-muted')).toHaveText('Aarde')
+        await expect(im3.getByRole('link', { name: 'Open locatie Aarde' })).toHaveCount(0)
+    })
+
+    test('+N more expands in place and Show less collapses', async ({ page }) => {
+        await seed(page)
+        await page.goto('/title/avengers-infinity-war')
+        const list = page.getByTestId('title-locations-list')
+        const toggle = page.getByTestId('title-locations-toggle')
+        await expect(toggle).toBeVisible()
+        const shown = await list.getByRole('link').count()
+        expect(shown).toBeGreaterThan(0)
+        expect(shown).toBeLessThan(10)
+        await expect(toggle).toHaveText(`+${10 - shown} meer`)
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        await expect(toggle).toHaveAttribute('aria-controls', 'title-locations-list')
+
+        // Two rows at most: the more chip closes row 2.
+        const first = await list.getByRole('link').first().boundingBox()
+        const more = await toggle.boundingBox()
+        expect(Math.round((more?.y ?? 0) - (first?.y ?? 0))).toBe(44)
+
+        const url = page.url()
+        await toggle.click()
+        await expect(list.getByRole('link')).toHaveCount(10)
+        await expect(toggle).toHaveText('Toon minder')
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        await expect(toggle).toBeFocused()
+        expect(page.url()).toBe(url)
+        // "Toon minder" is the last chip.
+        expect(await list.evaluate(node => node.lastElementChild?.querySelector('[data-testid="title-locations-toggle"]') !== null)).toBe(true)
+
+        await toggle.click()
+        await expect(list.getByRole('link')).toHaveCount(shown)
+        await expect(toggle).toHaveText(`+${10 - shown} meer`)
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+        // Tablet: all 10 fit in two rows, so no "+N meer" (the rule is rows, not chips).
+        await page.setViewportSize({ width: 768, height: 1024 })
+        await expect(list.getByRole('link')).toHaveCount(10)
+        await expect(toggle).toHaveCount(0)
+    })
+
+    test('Loki shows Verborgen plek 1 and 2 and no locked name in the DOM', async ({ page }) => {
+        await seed(page)
+        await page.goto('/title/loki')
+        const list = page.getByTestId('title-locations-list')
+        await expect(list.getByRole('link')).toHaveText(['Aarde', 'Asgard', 'Verborgen plek 1', 'Verborgen plek 2', 'Time Variance Authority'])
+        const hidden1 = list.getByRole('link', { name: 'Open locatie Verborgen plek 1' })
+        const hidden2 = list.getByRole('link', { name: 'Open locatie Verborgen plek 2' })
+        await expect(hidden1).toHaveAttribute('data-kind', 'locked')
+        await expect(hidden1).toHaveAttribute('href', `/location/${VOID_ALIAS}?from=loki`)
+        await expect(hidden2).toHaveAttribute('href', `/location/${locationAlias('citadel-end-of-time')}?from=loki`)
+        await expect(hidden1).toHaveAttribute('id', `location-chip-${VOID_ALIAS}`)
+        expect(await page.getByTestId('title-locations').evaluate(node => node.outerHTML)).not.toMatch(NAME_LEAK)
+        expect(await visibleMarkup(page)).not.toMatch(NAME_LEAK)
+    })
+
+    test('Back returns focus to the chip and restores scroll', async ({ page }) => {
+        await seed(page)
+        await page.goto('/title/thor')
+        const chip = page.getByTestId('title-locations-list').getByRole('link', { name: 'Open locatie Asgard' })
+        await expect(chip).toHaveAttribute('id', 'location-chip-asgard')
+        await chip.scrollIntoViewIfNeeded()
+        await page.evaluate(() => window.scrollBy(0, 40))
+        const scroll = await page.evaluate(() => Math.round(window.scrollY))
+        expect(scroll).toBeGreaterThan(0)
+
+        // History back (the location screen's Back button when the title is the previous entry).
+        await chip.click()
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        await page.getByTestId('location-back').filter({ visible: true }).click()
+        await expect(page).toHaveURL(/\/title\/thor$/)
+        await expect(page.locator('#location-chip-asgard')).toBeFocused()
+        await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(scroll)
+        // The router does not scroll to the top afterwards.
+        await page.waitForTimeout(600)
+        expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(scroll)
+        await expect(page.locator('#location-chip-asgard')).toBeFocused()
+
+        // Push (the location screen opened in a fresh entry, so Back pushes the title).
+        await page.locator('#location-chip-asgard').click()
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        await page.goto('/location/asgard?from=thor')
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+        await page.getByTestId('location-back').filter({ visible: true }).click()
+        await expect(page).toHaveURL(/\/title\/thor$/)
+        await expect(page.locator('#location-chip-asgard')).toBeFocused()
+        await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(scroll)
+        await page.waitForTimeout(600)
+        expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(scroll)
+
+        // A fresh visit (not from the location screen) does not restore anything.
+        await page.goto('/timeline')
+        await page.goto('/title/thor')
+        await expect(page.getByTestId('title-locations')).toBeVisible()
+        await expect(page.locator('#location-chip-asgard')).not.toBeFocused()
+    })
+})

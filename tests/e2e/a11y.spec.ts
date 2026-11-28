@@ -124,3 +124,43 @@ test.describe('axe on the location screen', () => {
         }
     }
 })
+
+/**
+ * Locations phase 4: axe on the title page with the Locations block in its
+ * collapsed ("+N meer", Avengers: Infinity War) and locked ("Verborgen plek",
+ * Loki) states, at 390 (after the summary) and 1280 (in the aside).
+ */
+test.describe('axe on the title page Locations block', () => {
+    const cases = [
+        { name: 'collapsed', path: '/title/avengers-infinity-war' },
+        { name: 'locked', path: '/title/loki' },
+    ]
+    for (const width of [390, 1280]) {
+        for (const entry of cases) {
+            test(`locations ${entry.name} at ${width}`, async ({ page }) => {
+                await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+                await page.addInitScript(() => {
+                    if (sessionStorage.getItem('e2e-seeded')) return
+                    sessionStorage.setItem('e2e-seeded', '1')
+                    localStorage.clear()
+                    localStorage.setItem('loregeek:locale', '"nl"')
+                    localStorage.setItem('loregeek:reduced-motion', 'true')
+                })
+                await page.goto(entry.path)
+                await expect(page.getByTestId('title-locations')).toBeVisible()
+                await page.waitForTimeout(400)
+                const { violations } = await new AxeBuilder({ page })
+                    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+                    .analyze()
+                for (const violation of violations) {
+                    const targets = violation.nodes.slice(0, 3).map(node => node.target.join(' ')).join(' | ')
+                    console.log(`axe title-locations-${entry.name}@${width}: ${violation.id} (${violation.impact}) x${violation.nodes.length} ${targets}`)
+                }
+                const blocking = violations
+                    .filter(violation => BLOCKING.has(violation.impact ?? ''))
+                    .map(violation => `${violation.id} (${violation.impact}): ${violation.nodes.map(node => node.target.join(' ')).join(', ')}`)
+                expect(blocking).toEqual([])
+            })
+        }
+    }
+})

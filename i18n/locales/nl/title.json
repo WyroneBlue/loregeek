@@ -58,6 +58,12 @@
         "cast": {
             "heading": "Met"
         },
+        "locations": {
+            "heading": "Locaties",
+            "more": "+{n} meer",
+            "less": "Toon minder",
+            "open": "Open locatie {name}"
+        },
         "related": {
             "heading": "Hoort bij",
             "reason": "Zelfde personages"

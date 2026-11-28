@@ -58,6 +58,12 @@
         "cast": {
             "heading": "出演"
         },
+        "locations": {
+            "heading": "場所",
+            "more": "他 {n} 件",
+            "less": "閉じる",
+            "open": "場所「{name}」を開く"
+        },
         "related": {
             "heading": "関連作品",
             "reason": "同じキャラクター"

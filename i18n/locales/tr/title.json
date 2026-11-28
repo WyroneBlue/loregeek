@@ -58,6 +58,12 @@
         "cast": {
             "heading": "Oyuncular"
         },
+        "locations": {
+            "heading": "Yerler",
+            "more": "+{n} daha",
+            "less": "Daha az göster",
+            "open": "{name} yerini aç"
+        },
         "related": {
             "heading": "İlgili",
             "reason": "Aynı karakterler"

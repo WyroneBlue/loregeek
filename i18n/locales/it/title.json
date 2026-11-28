@@ -58,6 +58,12 @@
         "cast": {
             "heading": "Con"
         },
+        "locations": {
+            "heading": "Luoghi",
+            "more": "Altri {n}",
+            "less": "Mostra meno",
+            "open": "Apri luogo {name}"
+        },
         "related": {
             "heading": "Correlati",
             "reason": "Stessi personaggi"

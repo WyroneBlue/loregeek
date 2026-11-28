@@ -22,6 +22,17 @@ function durationMs(name: string, fallback: number): number {
     return raw.endsWith('ms') ? value : value * 1000
 }
 
+/**
+ * Duration and easing of the list motion (grow open 250 ms ease-out, collapse
+ * 200 ms ease-in; 1 ms with reduced motion), for a block that grows or
+ * collapses in place as a whole (the Locations chips).
+ */
+export function listMotionTiming(kind: ListMotionKind): { duration: number, easing: string } {
+    return kind === 'enter'
+        ? { duration: durationMs('--lg-dur-list-in', 250), easing: cssToken('--lg-ease-out', 'ease-out') }
+        : { duration: durationMs('--lg-dur-list-out', 200), easing: cssToken('--lg-ease-in', 'ease-in') }
+}
+
 /** Pure bulk rule, shared with the unit tests. */
 export function listChangeAnimates(changedRows: number): boolean {
     return changedRows > 0 && changedRows <= LIST_BULK_LIMIT

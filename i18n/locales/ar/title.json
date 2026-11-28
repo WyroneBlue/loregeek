@@ -58,6 +58,12 @@
         "cast": {
             "heading": "بطولة"
         },
+        "locations": {
+            "heading": "الأماكن",
+            "more": "+{n} أخرى",
+            "less": "عرض أقل",
+            "open": "فتح المكان {name}"
+        },
         "related": {
             "heading": "ذو صلة",
             "reason": "الشخصيات نفسها"
