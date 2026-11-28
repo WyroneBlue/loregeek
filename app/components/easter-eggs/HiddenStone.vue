@@ -7,7 +7,7 @@
  * A hidden collectible in a 3D scene (inside a TresCanvas; an Infinity Stone
  * for the MCU): its real 3D model (utils/stoneModel.ts, the file and node the
  * collectible names, lit in its own colour), small and faint, somewhere
- * outside the layout or around the globe (stonePlacement), with one soft
+ * outside the layout, behind a world's rim or around the globe (stonePlacement), with one soft
  * glint that twinkles slowly. It spins slowly and bobs a little; under
  * reduced motion it stands still and only the reveal remains.
  *
@@ -21,7 +21,7 @@
  * reports whether the pointer is over it (`hover`, re-tested every frame,
  * because the camera moves under a pointer that stands still) and, only when
  * it changes, where it is on screen (`screen`), so the page can put a
- * labelled HTML button there (EasterEggs/SpotButton). On Aarde the globe
+ * labelled HTML button there (EasterEggs/SpotButton). On an Earth location screen the globe
  * hides a stone behind it: then it can neither be clicked nor gets a button.
  */
 import {
@@ -112,7 +112,7 @@ watchEffect(() => {
     group.scale.setScalar(size)
     hitRadius = size * STONE_HIT_RADIUS
 })
-/** The globe hides what lies behind it (Aarde only). */
+/** The globe hides what lies behind it (the Earth globe only; a world only covers part of its stone, by depth). */
 const occluderRadius = computed(() => (props.scene === 'earth' ? STONE_EARTH.globeRadius : 0))
 
 /** Whether the globe stands between the camera and the stone. */

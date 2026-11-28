@@ -21,9 +21,11 @@ export interface CollectibleArea {
     /** Slot codes in this area, in the order the admin panel lists them. */
     slots: readonly string[]
     /**
-     * Weight in the daily draw of random items. The 3D scenes weigh more, so on
-     * most days one to three items hide in a 3D view (the real 3D models are the
-     * showpiece), and the rest spread over the pages.
+     * Weight in the daily draw of random items. The 3D timeline and the
+     * location screens weigh more, so on most days one to three items hide in
+     * a 3D view (the real 3D models are the showpiece), and the rest spread
+     * over the pages. The Earth globe weighs as a page: it is one of the
+     * location screens too, and every place on Earth shares it.
      */
     weight: number
 }
@@ -43,8 +45,10 @@ export const COLLECTIBLE_AREAS = {
     'community': { kind: 'page', audience: 'account', slots: ['page_end'], weight: 1 },
     'notifications': { kind: 'page', audience: 'account', slots: ['page_end'], weight: 1 },
     'scene_universe': { kind: 'scene', audience: 'all', slots: ['scene'], weight: 4 },
-    'scene_worlds': { kind: 'scene', audience: 'all', slots: ['scene'], weight: 3 },
-    'scene_earth': { kind: 'scene', audience: 'all', slots: ['scene'], weight: 3 },
+    /** A world on a location screen (/location/<id>): the hunt also picks which one (LOCATION_AREA). */
+    'scene_location': { kind: 'scene', audience: 'all', slots: ['scene'], weight: 3 },
+    /** The Earth globe on a location screen (any place on Earth). */
+    'scene_earth': { kind: 'scene', audience: 'all', slots: ['scene'], weight: 1 },
 } as const satisfies Record<string, CollectibleArea>
 
 export type CollectibleAreaId = keyof typeof COLLECTIBLE_AREAS
@@ -53,6 +57,43 @@ export const COLLECTIBLE_AREA_IDS = Object.keys(COLLECTIBLE_AREAS) as Collectibl
 
 export function isCollectibleArea(value: unknown): value is CollectibleAreaId {
     return typeof value === 'string' && Object.hasOwn(COLLECTIBLE_AREAS, value)
+}
+
+/**
+ * The area that lives on many screens, one per world: an item planned there
+ * also gets the one location it hides at today (utils/collectibleHunt.ts).
+ */
+export const LOCATION_AREA = 'scene_location' satisfies CollectibleAreaId
+
+/**
+ * Where each built-in item lives in the story (location ids from
+ * data/locations.json). The hunt never hides an item on its own story
+ * location: finding the Soul Stone on Vormir would be no find at all.
+ * Editorial choice, by the films:
+ * - space_stone: the Tesseract sits in Asgard's vault (Thor: The Dark World,
+ *   Ragnarok) and on Earth with S.H.I.E.L.D., opening the portal over New York
+ *   (The Avengers).
+ * - mind_stone: Loki's sceptre and Vision, all on Earth: New York (The
+ *   Avengers), Sokovia (Age of Ultron) and Wakanda, where Thanos takes it
+ *   (Infinity War).
+ * - reality_stone: the Aether on Svartalfheim and in Greenwich, London (The
+ *   Dark World), then with the Collector on Knowhere (Infinity War).
+ * - power_stone: the Orb on Morag and kept by the Nova Corps on Xandar
+ *   (Guardians of the Galaxy).
+ * - time_stone: the Eye of Agamotto at Kamar-Taj and the New York Sanctum
+ *   (Doctor Strange), handed to Thanos on Titan (Infinity War).
+ * - soul_stone: Vormir.
+ * Places on Earth never get the item anyway (the pool is the worlds off
+ * Earth), but they are listed so the table reads true. Admin items without an
+ * entry have no story location.
+ */
+export const COLLECTIBLE_STORY_LOCATIONS: Readonly<Record<string, readonly string[]>> = {
+    space_stone: ['asgard', 'earth', 'new-york-sanctum'],
+    mind_stone: ['earth', 'new-york-sanctum', 'sokovia', 'wakanda'],
+    reality_stone: ['svartalfheim', 'london', 'knowhere'],
+    power_stone: ['morag', 'xandar'],
+    time_stone: ['kamar-taj', 'new-york-sanctum', 'titan'],
+    soul_stone: ['vormir'],
 }
 
 /** Whether `slot` is one of `area`'s slots. */

@@ -14,13 +14,20 @@
  *   never moves the others.
  * - Guests never get an `account` area and a device without WebGL never gets
  *   a `scene` area.
+ * - The location screens (`scene_location`, LOCATION_AREA) are one area on
+ *   many screens: an item planned there also gets the one world it hides on
+ *   today, from `locationPool` (the worlds this person has reached) minus the
+ *   item's story locations (COLLECTIBLE_STORY_LOCATIONS). The world with the
+ *   highest hash of `seedKey|day|code|id` wins, so it stays put as the pool
+ *   grows (only a new world can take over). With no world left for an item,
+ *   the area is closed for that item.
  *
  * In an area the item shows at another slot every visit (pickSlot). The
  * seed key is the account id (or a random seed kept on the device), so two
  * people have different hunts and nobody can tell another where to look.
  */
 import {
-    COLLECTIBLE_AREA_IDS, COLLECTIBLE_AREAS, isCollectibleArea, isCollectibleSlot,
+    COLLECTIBLE_AREA_IDS, COLLECTIBLE_AREAS, COLLECTIBLE_STORY_LOCATIONS, isCollectibleArea, isCollectibleSlot, LOCATION_AREA,
     type CollectibleArea, type CollectibleAreaId,
 } from '#shared/catalog/collectibles'
 import type { Collectible } from '#shared/schemas/collectible'
@@ -29,6 +36,8 @@ export interface HuntPlace {
     area: CollectibleAreaId
     /** The slot the admin fixed, or null for a random slot of the area every visit. */
     slot: string | null
+    /** LOCATION_AREA only: the location id of the world it hides on today. */
+    location?: string
 }
 
 /** Where every item that can still be found hides today, by code. */
@@ -44,6 +53,12 @@ export interface HuntInput {
     day: string
     signedIn: boolean
     webgl: boolean
+    /**
+     * Location ids of the worlds a LOCATION_AREA item may hide on (the worlds
+     * off Earth with a title this person watched or is at). Empty or absent:
+     * that area is closed.
+     */
+    locationPool?: readonly string[]
 }
 
 /** A number in (0, 1) from a string, the same on every device (FNV-1a with a final mix). */
@@ -89,30 +104,63 @@ export function rankAreas(code: string, seedKey: string, day: string, areas: rea
         .map(entry => entry.area)
 }
 
+/** The worlds of the pool an item may hide on: never one of its story locations. */
+export function locationCandidates(code: string, pool: readonly string[]): string[] {
+    const story = COLLECTIBLE_STORY_LOCATIONS[code] ?? []
+    return [...new Set(pool)].filter(id => !story.includes(id))
+}
+
+/**
+ * The world an item hides on today: the candidate with the highest hash of
+ * `seedKey|day|code|id` (ties by id). Null without candidates.
+ */
+export function pickLocation(code: string, seedKey: string, day: string, candidates: readonly string[]): string | null {
+    let best: { id: string, key: number } | null = null
+    for (const id of candidates) {
+        const key = hashUnit(`${seedKey}|${day}|${code}|${id}`)
+        if (!best || key > best.key || (key === best.key && id < best.id)) best = { id, key }
+    }
+    return best?.id ?? null
+}
+
 export function planHunt(input: HuntInput): HuntPlan {
     const open = COLLECTIBLE_AREA_IDS.filter(area => areaOpen(area, input.signedIn, input.webgl))
+    const pool = input.locationPool ?? []
     const items = input.items
         .filter(item => item.enabled)
         .sort((a, b) => a.sort_order - b.sort_order || a.code.localeCompare(b.code))
     const taken = new Map<CollectibleAreaId, number>()
     const places = new Map<string, HuntPlace>()
 
+    /** The world for an item on the location screens, or null when that area is closed for it. */
+    function locationFor(code: string): string | null {
+        return pickLocation(code, input.seedKey, input.day, locationCandidates(code, pool))
+    }
+
+    /** The open areas for one item: the location screens only while a world is left for it. */
+    function openFor(code: string): CollectibleAreaId[] {
+        return open.filter(area => area !== LOCATION_AREA || locationFor(code) !== null)
+    }
+
     function take(code: string, area: CollectibleAreaId, slot: string | null) {
         taken.set(area, (taken.get(area) ?? 0) + 1)
-        places.set(code, { area, slot })
+        const location = area === LOCATION_AREA ? locationFor(code) : null
+        places.set(code, location ? { area, slot, location } : { area, slot })
     }
 
     // Fixed items first: they reserve their area, whatever the order of the items.
     for (const item of items) {
         if (item.placement.mode !== 'fixed') continue
         const { area, slot } = item.placement
-        if (!isCollectibleArea(area) || !open.includes(area)) continue
+        if (!isCollectibleArea(area) || !openFor(item.code).includes(area)) continue
         take(item.code, area, slot !== null && isCollectibleSlot(area, slot) ? slot : null)
     }
 
     for (const item of items) {
-        if (item.placement.mode !== 'random' || open.length === 0) continue
-        const ranked = rankAreas(item.code, input.seedKey, input.day, open)
+        if (item.placement.mode !== 'random') continue
+        const itemOpen = openFor(item.code)
+        if (itemOpen.length === 0) continue
+        const ranked = rankAreas(item.code, input.seedKey, input.day, itemOpen)
         // The best free area; with every area taken, the best of the least crowded ones.
         const fewest = Math.min(...ranked.map(area => taken.get(area) ?? 0))
         const area = ranked.find(candidate => (taken.get(candidate) ?? 0) === fewest)!
@@ -170,6 +218,8 @@ export function parseHuntForce(value: string): HuntForce | null {
 export interface HuntEntry {
     item: Collectible
     slot: string | null
+    /** LOCATION_AREA: the only world it shows on (absent: any world, as for a forced item). */
+    location?: string
 }
 
 /**
@@ -195,16 +245,18 @@ export function areaEntries(
     for (const item of items) {
         if (item === forced || found.has(item.code)) continue
         const place = plan[item.code]
-        if (place?.area === area) entries.push({ item, slot: place.slot })
+        if (place?.area !== area) continue
+        entries.push(place.location ? { item, slot: place.slot, location: place.location } : { item, slot: place.slot })
     }
     return entries
 }
 
-/** An item that is on screen: at this slot of this area. */
+/** An item that is on screen: at this slot of this area (and on this world, for LOCATION_AREA). */
 export interface HuntShown {
     item: Collectible
     area: CollectibleAreaId
     slot: string
+    location?: string
 }
 
 /**
@@ -212,12 +264,22 @@ export interface HuntShown {
  * mounted slot picked by the visit's own random number (`visit`, one per
  * visit of the area) and the item's code, so the slot stays put for the whole
  * visit and differs from visit to visit. Nothing while no slot is mounted.
+ * An item bound to a world only shows while that world is on screen
+ * (`locations`: the location ids of the mounted location screens).
  */
-export function areaShown(area: CollectibleAreaId, entries: readonly HuntEntry[], mounted: readonly string[], visit: number): HuntShown[] {
+export function areaShown(
+    area: CollectibleAreaId,
+    entries: readonly HuntEntry[],
+    mounted: readonly string[],
+    visit: number,
+    locations: readonly string[] = [],
+): HuntShown[] {
     const shown: HuntShown[] = []
     for (const entry of entries) {
+        if (entry.location !== undefined && !locations.includes(entry.location)) continue
         const slot = pickSlot(area, entry.slot, mounted, hashUnit(`${visit}|${entry.item.code}`))
-        if (slot !== null) shown.push({ item: entry.item, area, slot })
+        if (slot === null) continue
+        shown.push(entry.location !== undefined ? { item: entry.item, area, slot, location: entry.location } : { item: entry.item, area, slot })
     }
     return shown
 }

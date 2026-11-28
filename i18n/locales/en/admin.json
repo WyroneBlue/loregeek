@@ -410,7 +410,7 @@
                 "community": "Community (account only)",
                 "notifications": "Notifications (account only)",
                 "scene_universe": "3D timeline",
-                "scene_worlds": "3D worlds",
+                "scene_location": "Location screen",
                 "scene_earth": "3D earth"
             },
             "slots": {

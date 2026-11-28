@@ -15,9 +15,10 @@
  * dimension is 1 unit (normaliseStone). The scene gives it its size.
  *
  * Where an item hides in a scene is decided once per page visit by a seed
- * (rollStoneSeed, stonePlacement): always outside the layout of cards or
- * worlds, or around the globe on Aarde, and always somewhere the page's own
- * camera controls can bring into view. How much it shows comes from
+ * (rollStoneSeed, stonePlacement): always outside the layout of cards on the
+ * 3D timeline, peeking out from behind the rim of the world on a location
+ * screen, or around the globe on an Earth location screen, and always
+ * somewhere the page's own camera controls can bring into view. How much it shows comes from
  * stoneLook; the reveal easing is the Watcher's (stepReveal).
  *
  * Loading is lazy: three's GLTFLoader is imported only when an item is
@@ -41,8 +42,8 @@ export function glintTint(colour: string): string {
     return `rgb(${r}, ${g}, ${b})`
 }
 
-/** The 3D scenes a stone can hide in. */
-export type StoneScene = 'universe' | 'planet' | 'earth'
+/** The 3D scenes a stone can hide in: the 3D timeline, a world and the Earth globe on a location screen. */
+export type StoneScene = 'universe' | 'location' | 'earth'
 
 /** Where a stone hides, each value 0..1 (values outside are clamped). */
 export interface StoneSeed {
@@ -72,9 +73,9 @@ export interface StonePlacement {
 }
 
 /**
- * The 3D timeline and Werelden: a stone stands outside the whole layout
- * (`layoutRadius`, the reach of the cards or worlds from the scene centre),
- * never between the cards or worlds, at least `clearance` beyond the rim.
+ * The 3D timeline: a stone stands outside the whole layout (`layoutRadius`,
+ * the reach of the cards from the scene centre), never between the cards, at
+ * least `clearance` beyond the rim.
  */
 export const STONE_SPACE = Object.freeze({
     clearance: 10,
@@ -87,7 +88,27 @@ export const STONE_SPACE = Object.freeze({
 })
 
 /**
- * Aarde: the camera orbits the globe (EarthGlobeScene.vue: any direction
+ * A world on a location screen (LocationWorldScene.vue): the camera stays on
+ * the axis in front of the world and only zooms in and out (dragging turns
+ * the world, not the camera), between about 5 and 35 units away. So a stone
+ * peeks out from behind the world's rim: `rimNearest` to `rimFarthest` world
+ * radii from the view axis, `behind` the world's centre plane. At every one of
+ * those distances part of it hides behind the world and part of it shows past
+ * the rim, and it never pokes into the world itself (its centre is at least
+ * radius + size / 2 from the world centre). The atmosphere shell is
+ * see-through and never hides it.
+ */
+export const STONE_LOCATION = Object.freeze({
+    /** RADIUS in LocationWorldScene.vue. */
+    worldRadius: 2,
+    rimNearest: 1.09,
+    rimFarthest: 1.14,
+    behind: 0.6,
+    size: 0.5,
+})
+
+/**
+ * An Earth location screen: the camera orbits the globe (EarthGlobeScene.vue: any direction
  * around it, a pitch of at most ±`cameraPitch`, distance 8 to 30, 14 at the
  * start and after a reset), so a stone floats anywhere around the globe,
  * between `nearest` and `farthest` from its centre: outside the globe and its
@@ -143,14 +164,23 @@ export function parseStoneSeed(value: string): StoneSeed | null {
  * Where a stone hides in a scene. Directions follow the scenes' camera orbit:
  * `turn` t points the same way as a camera yaw of t × 2π (x = sin, z = cos).
  *
- * - universe, planet: `layoutRadius` + clearance + depth × 35 from the scene
- *   centre, between 6 below and 12 above it, 1.6 units large.
+ * - universe: `layoutRadius` + clearance + depth × 35 from the scene centre,
+ *   between 6 below and 12 above it, 1.6 units large.
+ * - location: around the world's rim in the plane facing the camera (`turn`
+ *   0 is to the right, 0.25 straight up), further out with `depth`, 0.6
+ *   behind the world's centre, 0.5 units large; `height` is not used, as the
+ *   camera never leaves the view axis.
  * - earth: 7 to 10 units from the globe centre at an elevation of at most
  *   ±0.6 rad, 0.45 units large (see STONE_EARTH for why it is always reachable).
  */
 export function stonePlacement(scene: StoneScene, seed: StoneSeed, layoutRadius = 0): StonePlacement {
     const { turn, depth, height } = clampStoneSeed(seed)
     const yaw = turn * Math.PI * 2
+    if (scene === 'location') {
+        const { worldRadius, rimNearest, rimFarthest, behind, size } = STONE_LOCATION
+        const fromAxis = worldRadius * (rimNearest + (rimFarthest - rimNearest) * depth)
+        return { position: [Math.cos(yaw) * fromAxis, Math.sin(yaw) * fromAxis, -behind], size }
+    }
     if (scene === 'earth') {
         const { nearest, farthest, tilt, size } = STONE_EARTH
         const distance = nearest + (farthest - nearest) * depth

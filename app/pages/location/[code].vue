@@ -46,6 +46,8 @@
                 :data-focus-mode="focusMode ? 'on' : undefined"
                 :data-spin="spinning ? 'on' : undefined"
                 :data-camera-zoom="cameraZoom === null ? undefined : cameraZoom.toFixed(2)"
+                :data-stones="isEarth ? globeStonesAttr : worldStonesAttr"
+                :data-hunt="isEarth ? globeHuntAttr : worldHuntAttr"
             >
                 <!-- The scene starts below the top navigation (tablet and up). -->
                 <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
@@ -67,13 +69,16 @@
                             :recentre="recentreAt"
                             :auto-rotate="spinning"
                             :insets="insets"
-                            :stones="NO_STONES"
+                            :stones="globeStones"
                             :unlabelled-codes="lockedPinIds"
                             entry
                             :entry-flight="entryFlight"
                             @hover="hoveredCode = $event"
                             @select="onPinSelect"
                             @zoom="cameraZoom = $event"
+                            @stone-found="onStoneFound"
+                            @stone-screen="onGlobeStoneScreen"
+                            @stone-hover="onGlobeStoneHover"
                         />
                         <LocationWorldCanvas
                             v-else
@@ -83,8 +88,12 @@
                             :command="command"
                             :recentre="recentreAt"
                             :auto-rotate="spinning"
+                            :stones="worldStones"
                             @state="sceneWorld = $event.world"
                             @zoom="cameraZoom = $event"
+                            @stone-found="onStoneFound"
+                            @stone-screen="onWorldStoneScreen"
+                            @stone-hover="onWorldStoneHover"
                         />
                     </div>
                 </div>
@@ -93,6 +102,17 @@
                 <div v-if="signature" class="pointer-events-none absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true">
                     <PlanetTravelSignature :layer="signature" :progress="travel.signatureProgress" :insets="insets" />
                 </div>
+
+                <!-- Hidden extra: whatever the hunt hides on this world or globe today; a labelled button over it while it is in view (not during the flight). -->
+                <EasterEggsSpotButton
+                    v-for="stone in stoneButtons"
+                    :key="stone.code"
+                    :screen="stone.screen"
+                    :label="$t('extras.spotLabel')"
+                    :testid="`collectible-${stone.code}`"
+                    @found="onStoneFound(stone.code)"
+                    @reveal="onStonePeek(stone.code, $event)"
+                />
 
                 <!-- Focus mode: only the scene and this way back. -->
                 <ThreeFocusExit v-if="focusMode" ref="focusExit" @exit="exitFocusMode" />
@@ -398,7 +418,6 @@ import type { CameraCommand } from '~/types/universe'
 import { flightSeconds } from '~/utils/locationTravel'
 import { locationPageKey } from '~/utils/locationScreen'
 import { SCENE_PANEL_TOP, SCENE_TOOLBAR, SCENE_TOOLBAR_BUTTON, SCENE_TOP } from '~/utils/sceneChrome'
-import type { SceneStone } from '~/utils/stoneModel'
 import { signatureLayer } from '~/utils/travelPresets'
 import { TRANSITION_PROFILES } from '~/utils/view3d'
 import { travelKind, viewTransitionControl } from '~/utils/viewTransition'
@@ -561,8 +580,44 @@ onBeforeRouteLeave(async (to, from) => {
     await travel.back({ reduced: view3d.reduced.value, scale })
 })
 
-/** Earth: the collectibles hunt comes to this screen in phase 7. */
-const NO_STONES: SceneStone[] = []
+/**
+ * The collectibles hunt (utils/collectibleHunt.ts): a world is the location
+ * screens' area (scene_location), and only the item planned for this very
+ * world shows; the globe is scene_earth, on every place on Earth. One page
+ * shows one of the two scenes, so only that one has its slot on screen, and
+ * none on the page without WebGL (it has no scene).
+ */
+const { supported: webgl } = useWebglSupport()
+/**
+ * Distance from a viewport point to the edge of the measured free zone. Not
+ * useSceneInsets' freeZoneClearance: that one keeps at least a third of the
+ * screen as zone, and on a phone the place panel takes more, so a stone's
+ * button would land on the island's camera row and take its taps.
+ */
+function stoneClearance(clientX: number, clientY: number): number {
+    const host = sceneHost.value
+    if (!host) return 0
+    const box = host.getBoundingClientRect()
+    const { top, right, bottom, left } = insets.value
+    return Math.min(clientX - box.left - left, box.right - right - clientX, clientY - box.top - top, box.bottom - bottom - clientY)
+}
+const {
+    sceneStones: worldStones, stoneButtons: worldStoneButtons, stonesAttr: worldStonesAttr, huntAttr: worldHuntAttr,
+    onFound: onStoneFound, onScreen: onWorldStoneScreen, onHover: onWorldStoneHover, onPeek: onWorldStonePeek,
+} = useSceneCollectibles('scene_location', stoneClearance, {
+    locationId: () => location.value?.id ?? null,
+    active: () => webgl.value === true && location.value !== null && !isEarth.value,
+})
+const {
+    sceneStones: globeStones, stoneButtons: globeStoneButtons, stonesAttr: globeStonesAttr, huntAttr: globeHuntAttr,
+    onScreen: onGlobeStoneScreen, onHover: onGlobeStoneHover, onPeek: onGlobeStonePeek,
+} = useSceneCollectibles('scene_earth', stoneClearance, { active: () => webgl.value === true && isEarth.value })
+/** The buttons over the items in view; none while the flight scales the scene (their place would be off). */
+const stoneButtons = computed(() => (travelling.value ? [] : isEarth.value ? globeStoneButtons.value : worldStoneButtons.value))
+function onStonePeek(code: string, on: boolean) {
+    if (isEarth.value) onGlobeStonePeek(code, on)
+    else onWorldStonePeek(code, on)
+}
 const hoveredCode = ref<string | null>(null)
 
 /**

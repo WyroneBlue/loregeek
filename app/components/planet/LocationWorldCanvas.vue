@@ -24,14 +24,31 @@
             @state="$emit('state', $event)"
             @zoom="$emit('zoom', $event)"
         />
+        <!-- Hidden collectibles (the hunt, useSceneCollectibles): peeking out from behind the world's rim (utils/stoneModel.ts, STONE_LOCATION). -->
+        <HiddenStone
+            v-for="stone in stones ?? []"
+            :key="stone.code"
+            :code="stone.code"
+            :model="stone.model"
+            :colour="stone.colour"
+            :seed="stone.seed"
+            scene="location"
+            :motion="motion"
+            :revealed="stone.revealed"
+            @found="$emit('stoneFound', stone.code)"
+            @screen="$emit('stoneScreen', stone.code, $event)"
+            @hover="$emit('stoneHover', stone.code, $event)"
+        />
     </TresCanvas>
 </template>
 
 <script setup lang="ts">
 import LocationWorldScene from './LocationWorldScene.vue'
+import HiddenStone from '../easter-eggs/HiddenStone.vue'
 import type { Location } from '#shared/schemas'
-import type { CameraCommand } from '~/types/universe'
+import type { CameraCommand, WatcherScreen } from '~/types/universe'
 import type { SceneInsets } from '~/utils/sceneFraming'
+import type { SceneStone } from '~/utils/stoneModel'
 
 defineProps<{
     /** The world to draw (ignored in mist mode, so a locked place never reaches the scene). */
@@ -45,9 +62,17 @@ defineProps<{
     recentre?: number
     /** Keep turning the world (play). */
     autoRotate?: boolean
+    /** Collectibles hidden in this scene (useSceneCollectibles). */
+    stones?: SceneStone[]
 }>()
 
-defineEmits<{ state: [state: { world: 'mist' | 'world' | 'none' }], zoom: [factor: number] }>()
+defineEmits<{
+    state: [state: { world: 'mist' | 'world' | 'none' }]
+    zoom: [factor: number]
+    stoneFound: [code: string]
+    stoneScreen: [code: string, screen: WatcherScreen | null]
+    stoneHover: [code: string, over: boolean]
+}>()
 
 const { preset, motion, colors, canvasKey } = useView3d()
 </script>

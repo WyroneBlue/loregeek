@@ -1,7 +1,7 @@
 /**
  * The collectibles as 3D models (utils/stoneModel.ts): where a seed hides
- * one in a scene (never between the cards or worlds, always reachable on the
- * globe), how much it shows (stoneLook), and the model file of the built-in
+ * one in a scene (never between the cards, peeking out from behind a world's
+ * rim, always reachable on the globe), how much it shows (stoneLook), and the model file of the built-in
  * stones itself (public/models/stones/infinity-stones.glb, used unmodified,
  * CC BY 4.0), read through the node every collectible names.
  */
@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_COLLECTIBLES } from '#shared/catalog'
 import {
     blockedBySphere, buildStone, clampStoneSeed, glintTint, modelSource, normaliseStone, parseStoneSeed, rollStoneSeed, stoneIdle,
-    stoneLook, stonePlacement, STONE_EARTH, STONE_HIDDEN, STONE_REVEALED, STONE_SPACE,
+    stoneLook, stonePlacement, STONE_EARTH, STONE_HIDDEN, STONE_LOCATION, STONE_REVEALED, STONE_SPACE,
     type StoneSeed,
 } from '~/utils/stoneModel'
 import { seededRandom } from '~/utils/watcherSpawn'
@@ -29,12 +29,12 @@ function seedGrid(steps = 4): StoneSeed[] {
 const flat = (p: readonly number[]) => Math.hypot(p[0]!, p[2]!)
 const xyz = (p: readonly number[]) => ({ x: p[0]!, y: p[1]!, z: p[2]! })
 
-describe('stonePlacement: the 3D timeline and Werelden', () => {
+describe('stonePlacement: the 3D timeline', () => {
     it('always stands outside every timeline layout, at least the clearance beyond the rim', () => {
         for (const shape of VIEW3D_SHAPES) {
             for (const count of [68, 61, 12]) {
                 const radius = layoutReach(timelinePositions(shape, count))
-                for (const scene of ['universe', 'planet'] as const) {
+                for (const scene of ['universe'] as const) {
                     for (const seed of seedGrid(3)) {
                         const { position, size } = stonePlacement(scene, seed, radius)
                         const distance = flat(position)
@@ -58,6 +58,48 @@ describe('stonePlacement: the 3D timeline and Werelden', () => {
         expect(at({ turn: 0.3, depth: 0.5, height: 0 })[1]).toBeCloseTo(-6, 6)
         expect(at({ turn: 0.3, depth: 0.5, height: 1 })[1]).toBeCloseTo(12, 6)
         expect(at({ turn: 0.3, depth: 0.5, height: 0.5 })[1]).toBeCloseTo(3, 6)
+    })
+})
+
+describe('stonePlacement: a location screen', () => {
+    const R = STONE_LOCATION.worldRadius
+    /** Angle between the view axis and a point, seen from a camera on the axis at distance `d` (LocationWorldScene.vue). */
+    const angleFrom = (d: number, p: readonly number[]) => Math.atan2(Math.hypot(p[0]!, p[1]!), d - p[2]!)
+
+    it('stands just outside the world\'s rim, behind its centre, never in front of it', () => {
+        for (const seed of seedGrid()) {
+            const { position, size } = stonePlacement('location', seed)
+            const fromAxis = Math.hypot(position[0], position[1])
+            expect(fromAxis).toBeGreaterThanOrEqual(R * STONE_LOCATION.rimNearest - 1e-9)
+            expect(fromAxis).toBeLessThanOrEqual(R * STONE_LOCATION.rimFarthest + 1e-9)
+            expect(position[2]).toBeCloseTo(-STONE_LOCATION.behind, 9)
+            // It never pokes into the world itself.
+            expect(Math.hypot(...position) - size / 2).toBeGreaterThan(R)
+            expect(size).toBe(STONE_LOCATION.size)
+        }
+    })
+
+    it('is half behind the rim at every zoom the screen allows: part hidden by the world, part in view', () => {
+        // From the closest zoom (about 5) to a far one on a phone with a tall panel (about 35).
+        for (const distance of [5, 6, 8, 10, 14, 20, 35]) {
+            const rim = Math.asin(R / distance)
+            for (const seed of seedGrid()) {
+                const { position, size } = stonePlacement('location', seed)
+                const centre = angleFrom(distance, position)
+                const radius = Math.atan2(size / 2, distance - position[2])
+                expect(centre - radius, `d ${distance}, seed ${JSON.stringify(seed)}: some of it hides behind the world`).toBeLessThan(rim)
+                expect(centre + radius, `d ${distance}, seed ${JSON.stringify(seed)}: some of it shows past the rim`).toBeGreaterThan(rim)
+            }
+        }
+    })
+
+    it('goes all the way round the world with turn, and further out with depth', () => {
+        const at = (seed: StoneSeed) => stonePlacement('location', seed).position
+        expect(at({ turn: 0, depth: 0, height: 0.5 })[0]).toBeCloseTo(R * STONE_LOCATION.rimNearest, 9)
+        expect(at({ turn: 0.25, depth: 0, height: 0.5 })[1]).toBeCloseTo(R * STONE_LOCATION.rimNearest, 9)
+        expect(at({ turn: 0.5, depth: 1, height: 0.5 })[0]).toBeCloseTo(-R * STONE_LOCATION.rimFarthest, 9)
+        // The world stays still while it is dragged (only it turns), so the stone needs no other axis.
+        expect(at({ turn: 0.3, depth: 0.4, height: 0 })).toEqual(at({ turn: 0.3, depth: 0.4, height: 1 }))
     })
 })
 
@@ -108,14 +150,14 @@ describe('stonePlacement: Aarde', () => {
 describe('seeds', () => {
     it('clamps values outside 0..1 (and non-numbers to 0)', () => {
         expect(clampStoneSeed({ turn: -1, depth: 2, height: Number.NaN })).toEqual({ turn: 0, depth: 1, height: 0 })
-        for (const scene of ['universe', 'planet', 'earth'] as const) {
+        for (const scene of ['universe', 'location', 'earth'] as const) {
             expect(stonePlacement(scene, { turn: -3, depth: 9, height: -0.5 }, 20)).toEqual(stonePlacement(scene, { turn: 0, depth: 1, height: 0 }, 20))
         }
     })
 
     it('different seeds hide a stone in different places', () => {
         const random = seededRandom(42)
-        for (const scene of ['universe', 'planet', 'earth'] as const) {
+        for (const scene of ['universe', 'location', 'earth'] as const) {
             const places = Array.from({ length: 20 }, () => stonePlacement(scene, rollStoneSeed(random), 25).position)
             const keys = new Set(places.map(p => p.map(v => v.toFixed(3)).join(',')))
             expect(keys.size).toBe(places.length)

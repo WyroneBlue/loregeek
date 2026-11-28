@@ -4,8 +4,9 @@
  * admin/test hook `?hunt=`.
  */
 import { describe, expect, it } from 'vitest'
-import { COLLECTIBLE_AREA_IDS, COLLECTIBLE_AREAS, DEFAULT_COLLECTIBLES, type CollectibleAreaId } from '#shared/catalog'
+import { COLLECTIBLE_AREA_IDS, COLLECTIBLE_AREAS, COLLECTIBLE_STORY_LOCATIONS, DEFAULT_COLLECTIBLES, isOnEarth, type CollectibleAreaId } from '#shared/catalog'
 import type { Collectible } from '#shared/schemas'
+import { locations } from '~/data/catalog'
 import {
     areaEntries, areaOpen, areaShown, hashUnit, huntLabel, localDay, parseHuntForce, pickSlot, planHunt, rankAreas,
     type HuntInput, type HuntPlan,
@@ -13,9 +14,11 @@ import {
 
 const SEEDS = Array.from({ length: 1000 }, (_, i) => `seed-${i}`)
 const NO_ONE_FOUND: ReadonlySet<string> = new Set()
+/** Every world off Earth: the pool of someone who has watched everything. */
+const ALL_WORLDS = locations.filter(location => !isOnEarth(location)).map(location => location.id)
 
 function input(overrides: Partial<HuntInput> = {}): HuntInput {
-    return { items: DEFAULT_COLLECTIBLES, found: NO_ONE_FOUND, seedKey: 'user-1', day: '2026-11-27', signedIn: true, webgl: true, ...overrides }
+    return { items: DEFAULT_COLLECTIBLES, found: NO_ONE_FOUND, seedKey: 'user-1', day: '2026-11-27', signedIn: true, webgl: true, locationPool: ALL_WORLDS, ...overrides }
 }
 
 function fixed(code: string, area: string, slot: string | null): Collectible {
@@ -147,7 +150,7 @@ describe('planHunt', () => {
         expect(1 - share(0)).toBeGreaterThan(0.8)
         // A heavier area is used more often than a page.
         expect(used.get('scene_universe')!).toBeGreaterThan(used.get('home')! * 1.5)
-        expect(used.get('scene_worlds')!).toBeGreaterThan(used.get('home')!)
+        expect(used.get('scene_location')!).toBeGreaterThan(used.get('home')!)
     })
 
     it('a fixed item takes its area and slot, and reserves the area before the random items', () => {
@@ -170,8 +173,10 @@ describe('planHunt', () => {
         const community = [fixed('space_stone', 'community', 'page_end')]
         expect(planHunt(input({ items: community, signedIn: false }))).toEqual({})
         expect(planHunt(input({ items: community }))).toEqual({ space_stone: { area: 'community', slot: 'page_end' } })
-        const scene = [fixed('space_stone', 'scene_worlds', 'scene')]
+        const scene = [fixed('space_stone', 'scene_earth', 'scene')]
         expect(planHunt(input({ items: scene, webgl: false }))).toEqual({})
+        // The retired Werelden area is unknown now (the migration moved fixed rows to scene_location).
+        expect(planHunt(input({ items: [fixed('space_stone', 'scene_worlds', 'scene')] }))).toEqual({})
         expect(planHunt(input({ items: [fixed('space_stone', 'nowhere', null)] }))).toEqual({})
         expect(planHunt(input({ items: [fixed('space_stone', 'home', 'attic')] }))).toEqual({ space_stone: { area: 'home', slot: null } })
     })
@@ -185,6 +190,96 @@ describe('planHunt', () => {
         expect(counts.size).toBe(COLLECTIBLE_AREA_IDS.length)
         expect(Math.max(...counts.values())).toBe(3)
         expect(Math.min(...counts.values())).toBe(2)
+    })
+})
+
+describe('planHunt: the location screens (scene_location)', () => {
+    const locationPlaces = (pool: readonly string[], seeds = SEEDS) => seeds.flatMap((seedKey) => {
+        const plan = planHunt(input({ seedKey, locationPool: pool }))
+        return Object.entries(plan).filter(([, place]) => place.area === 'scene_location').map(([code, place]) => ({ code, location: place.location, seedKey }))
+    })
+
+    it('every item placed there gets one location; other areas get none', () => {
+        let placed = 0
+        for (const seedKey of SEEDS) {
+            for (const place of Object.values(planHunt(input({ seedKey })))) {
+                if (place.area === 'scene_location') {
+                    placed++
+                    expect(typeof place.location).toBe('string')
+                }
+                else expect(place).not.toHaveProperty('location')
+            }
+        }
+        expect(placed).toBeGreaterThan(0)
+    })
+
+    it('never on its story location', () => {
+        const places = locationPlaces(ALL_WORLDS)
+        expect(places.length).toBeGreaterThan(100)
+        for (const { code, location } of places) expect(COLLECTIBLE_STORY_LOCATIONS[code] ?? [], `${code} at ${location}`).not.toContain(location)
+        // The Soul Stone is never on Vormir, the Power Stone never on Morag or Xandar.
+        expect(places.filter(place => place.code === 'soul_stone').map(place => place.location)).not.toContain('vormir')
+        expect(places.filter(place => place.code === 'power_stone').some(place => place.location === 'morag' || place.location === 'xandar')).toBe(false)
+    })
+
+    it('only pool locations, and with a small pool every location gets its turn', () => {
+        const pool = ['asgard', 'sakaar', 'titan']
+        const places = locationPlaces(pool)
+        for (const { location } of places) expect(pool).toContain(location)
+        expect(new Set(places.map(place => place.location))).toEqual(new Set(pool))
+    })
+
+    it('an empty pool closes the area', () => {
+        for (const seedKey of SEEDS) {
+            const plan = planHunt(input({ seedKey, locationPool: [] }))
+            expect(Object.values(plan).map(place => place.area)).not.toContain('scene_location')
+            expect(Object.keys(plan)).toHaveLength(DEFAULT_COLLECTIBLES.length)
+        }
+        // Without the input at all too.
+        const { locationPool: _pool, ...withoutPool } = input()
+        expect(Object.values(planHunt(withoutPool)).map(place => place.area)).not.toContain('scene_location')
+    })
+
+    it('a pool of only story locations closes the area for that item, not for the others', () => {
+        const places = locationPlaces(['vormir'])
+        expect(places.length).toBeGreaterThan(0)
+        for (const { code, location } of places) {
+            expect(code).not.toBe('soul_stone')
+            expect(location).toBe('vormir')
+        }
+    })
+
+    it('the location is stable for the day and stays put as the pool grows (or moves to the new place)', () => {
+        const small = ['asgard', 'sakaar', 'titan', 'hala']
+        for (const seedKey of SEEDS.slice(0, 300)) {
+            const before = planHunt(input({ seedKey, locationPool: small }))
+            expect(planHunt(input({ seedKey, locationPool: [...small].reverse() }))).toEqual(before)
+            for (const extra of ['vanaheim', 'ego', 'tva']) {
+                const after = planHunt(input({ seedKey, locationPool: [...small, extra] }))
+                for (const [code, place] of Object.entries(before)) {
+                    if (place.area !== 'scene_location' || after[code]?.area !== 'scene_location') continue
+                    expect([place.location, extra]).toContain(after[code]!.location)
+                }
+            }
+        }
+    })
+
+    it('a fixed item there gets a location too, and is skipped when the pool has none for it', () => {
+        const items = [fixed('reality_stone', 'scene_location', null)]
+        const plan = planHunt(input({ items }))
+        expect(plan.reality_stone!.area).toBe('scene_location')
+        expect(ALL_WORLDS).toContain(plan.reality_stone!.location)
+        expect(['svartalfheim', 'knowhere']).not.toContain(plan.reality_stone!.location)
+        expect(planHunt(input({ items, locationPool: ['svartalfheim', 'knowhere'] }))).toEqual({})
+        expect(planHunt(input({ items, locationPool: [] }))).toEqual({})
+    })
+
+    it('the story locations are real places', () => {
+        const ids = new Set(locations.map(location => location.id))
+        for (const item of DEFAULT_COLLECTIBLES) expect(COLLECTIBLE_STORY_LOCATIONS[item.code]?.length ?? 0, item.code).toBeGreaterThan(0)
+        for (const [code, places] of Object.entries(COLLECTIBLE_STORY_LOCATIONS)) {
+            for (const id of places) expect(ids.has(id), `${code}: ${id}`).toBe(true)
+        }
     })
 })
 
@@ -204,7 +299,7 @@ describe('areaOpen and rankAreas', () => {
             expect([...ranked].sort()).toEqual([...COLLECTIBLE_AREA_IDS].sort())
             first.set(ranked[0]!, (first.get(ranked[0]!) ?? 0) + 1)
         }
-        // Weights 4 : 1 of 23 in total: about 174 and 43 of 1000.
+        // Weights 4 : 1 of 21 in total: about 190 and 48 of 1000.
         expect(first.get('scene_universe')!).toBeGreaterThan(120)
         expect(first.get('scene_universe')!).toBeLessThan(230)
         expect(first.get('home')!).toBeGreaterThan(20)
@@ -280,6 +375,12 @@ describe('areaEntries: what hides in an area, and the forced item', () => {
         for (const area of ['home', 'explore', 'scene_earth'] as const) expect(codesIn(area, items, plan, NO_ONE_FOUND, force)).toEqual(['power_stone'])
     })
 
+    it('an item on a location screen carries its location; a forced one has none (any location)', () => {
+        const located: HuntPlan = { ...plan, reality_stone: { area: 'scene_location', slot: null, location: 'sakaar' } }
+        expect(areaEntries('scene_location', items, located, NO_ONE_FOUND, null)).toEqual([{ item: byCode('reality_stone'), slot: null, location: 'sakaar' }])
+        expect(areaEntries('scene_location', items, located, NO_ONE_FOUND, parseHuntForce('power_stone:scene_location'))).toEqual([{ item: byCode('power_stone'), slot: null }])
+    })
+
     it('a found item stays gone when forced, and a code that is not an enabled item forces nothing', () => {
         expect(areaEntries('explore', items, plan, new Set(['mind_stone']), parseHuntForce('mind_stone:explore'))).toEqual([])
         expect(codesIn('explore', items, plan, NO_ONE_FOUND, parseHuntForce('caps_shield:explore'))).toEqual(['space_stone'])
@@ -315,6 +416,14 @@ describe('areaShown: the slot of this visit', () => {
             expect(areaShown('home', [soul], ['page_end', 'section_heading'], visit)[0]!.slot).toBe('section_heading')
             expect(areaShown('home', [soul], ['page_end'], visit)[0]!.slot).toBe('page_end')
         }
+    })
+
+    it('a location screen only shows an item planned for a location that is on screen; one without a location shows anywhere', () => {
+        const atSakaar = { ...space, location: 'sakaar' }
+        expect(areaShown('scene_location', [atSakaar], ['scene'], 0.3)).toEqual([])
+        expect(areaShown('scene_location', [atSakaar], ['scene'], 0.3, ['asgard'])).toEqual([])
+        expect(areaShown('scene_location', [atSakaar], ['scene'], 0.3, ['asgard', 'sakaar'])).toEqual([{ item: space.item, area: 'scene_location', slot: 'scene', location: 'sakaar' }])
+        expect(areaShown('scene_location', [space], ['scene'], 0.3, ['asgard'])).toEqual([{ item: space.item, area: 'scene_location', slot: 'scene' }])
     })
 
     it('a scene shows every item of its area at its one slot', () => {

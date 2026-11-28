@@ -7,7 +7,12 @@
  *   area every day and two people never share a hunt;
  * - the slots that are on screen (EasterEggs/CollectibleSlot on a page, the
  *   one `scene` slot of a 3D view): an item shows at one of the mounted slots
- *   of its area, another one every visit.
+ *   of its area, another one every visit;
+ * - the worlds an item may hide on (the location screens, LOCATION_AREA): the
+ *   worlds off Earth with a title that is watched or is "Hier ben je", so the
+ *   hunt only sends people to places they have reached. A location screen
+ *   mounts its slot with its location id, and an item planned for another
+ *   world does not show there.
  *
  * Nothing hides while "Verborgen extra's" is off, or before the first
  * component has mounted (the extras are read from storage on the client).
@@ -22,7 +27,9 @@
  * was found already stays gone.
  */
 import { COLLECTIBLE_AREA_IDS, type CollectibleAreaId } from '#shared/catalog/collectibles'
+import { isOnEarth } from '#shared/catalog/locations'
 import type { Collectible } from '#shared/schemas/collectible'
+import { locations as allLocations } from '~/data/catalog'
 import {
     areaEntries, areaShown, huntLabel, localDay, parseHuntForce, planHunt,
     type HuntEntry, type HuntForce, type HuntPlan, type HuntShown,
@@ -33,6 +40,22 @@ interface HuntMount {
     id: number
     area: CollectibleAreaId
     slot: string
+    /** The location id of a location screen (LOCATION_AREA), else null. */
+    location: string | null
+}
+
+/** The worlds off Earth, once (the catalogue is static). */
+const WORLDS = allLocations.filter(location => !isOnEarth(location))
+
+/**
+ * The worlds an item may hide on: off Earth, with a title that is watched or
+ * is "Hier ben je" (`here`). Sorted ids, so equal pools compare equal.
+ */
+export function huntLocationPool(watched: ReadonlySet<string>, here: string | null): string[] {
+    return WORLDS
+        .filter(world => world.title_slugs.some(slug => watched.has(slug) || slug === here))
+        .map(world => world.id)
+        .sort()
 }
 
 interface HuntState {
@@ -77,6 +100,8 @@ export function useCollectibleHunt() {
     const route = useRoute()
     const forcing = useForcedExtras()
     const config = useRuntimeConfig()
+    const progress = useProgressStore()
+    const here = useHereSlug()
     const { supported: webgl } = useWebglSupport()
     /** An automated test build: only forced items show. */
     const planless = config.public.nativeStub === true
@@ -94,6 +119,11 @@ export function useCollectibleHunt() {
     const seedKey = computed(() => user.value?.id ?? state.value.deviceSeed ?? '')
     const active = computed(() => state.value.ready && settings.hiddenExtras && state.value.day !== null)
     const found = computed(() => new Set(extras.codes))
+    const locationPool = computed(() => {
+        const watched = new Set<string>()
+        for (const [slug, status] of progress.statusMap) if (status === 'watched') watched.add(slug)
+        return huntLocationPool(watched, here.value)
+    })
 
     /** Where every item that is still to find hides today. */
     const plan = computed<HuntPlan>(() => (active.value && !planless
@@ -104,6 +134,7 @@ export function useCollectibleHunt() {
                 day: state.value.day!,
                 signedIn: Boolean(user.value),
                 webgl: webgl.value === true,
+                locationPool: locationPool.value,
             })
         : {}))
 
@@ -142,9 +173,10 @@ export function useCollectibleHunt() {
 
     /** The items of an area with the slot each shows at this visit (none while no slot of it is mounted). */
     function shownIn(area: CollectibleAreaId): HuntShown[] {
-        const mounted = state.value.mounts.filter(mount => mount.area === area).map(mount => mount.slot)
-        if (mounted.length === 0) return []
-        return areaShown(area, entriesFor(area), mounted, state.value.visits[area] ?? 0)
+        const mounts = state.value.mounts.filter(mount => mount.area === area)
+        if (mounts.length === 0) return []
+        const locations = mounts.flatMap(mount => (mount.location === null ? [] : [mount.location]))
+        return areaShown(area, entriesFor(area), mounts.map(mount => mount.slot), state.value.visits[area] ?? 0, locations)
     }
 
     /** The item a slot shows (the first, should two items pick the same slot). */
@@ -152,12 +184,16 @@ export function useCollectibleHunt() {
         return shownIn(area).find(entry => entry.slot === slot)?.item ?? null
     }
 
-    /** A slot came on screen; returns the id to hand to unmount. The first slot of an area starts a new visit. */
-    function mount(area: CollectibleAreaId, slot: string): number {
+    /**
+     * A slot came on screen (on a location screen: with its location id);
+     * returns the id to hand to unmount. The first slot of an area starts a
+     * new visit.
+     */
+    function mount(area: CollectibleAreaId, slot: string, location: string | null = null): number {
         const id = state.value.nextId + 1
         state.value.nextId = id
         if (!state.value.mounts.some(entry => entry.area === area)) state.value.visits[area] = Math.random()
-        state.value.mounts.push({ id, area, slot })
+        state.value.mounts.push({ id, area, slot, location })
         return id
     }
 

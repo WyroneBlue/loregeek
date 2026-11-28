@@ -101,11 +101,21 @@ async function centreWatcher(page: Page) {
 
 /**
  * Places for the hidden items (`?stones=turn,depth,height`, honoured in E2E
- * builds): beyond the layout opposite the start camera on the timeline, and
- * on the camera's side of the globe on an Earth location screen. Which item it
+ * builds): beyond the layout opposite the start camera on the timeline, at
+ * the rim of the world on a location screen, and on the camera's side of the
+ * globe on an Earth location screen. Which item it
  * is comes from `?hunt=code:area` (an E2E build hides nothing on its own).
  */
 const STONES_BEHIND_SCENE = '0.5,0.3,0.6'
+const STONES_BEFORE_GLOBE = '0,0.5,0.5'
+/** A location screen: at the world's right-hand rim (turn 0), halfway out. */
+const STONES_AT_RIM = '0,0.5,0.5'
+/**
+ * The Earth location screen: in front of the globe at the reset camera's
+ * pitch (0.3 rad = height 0.75), nearest, so it sits on the line of sight in
+ * the smaller free zone there (at the equator it would fall below the zone).
+ */
+const STONES_AT_CAMERA_PITCH = '0,0,0.75'
 
 /**
  * Resets the camera (when the page has a reset button), then turns the scene
@@ -133,6 +143,11 @@ async function expectInZone(page: Page, button: Locator) {
     expect(x >= zone.x && x <= zone.x + zone.width && y >= zone.y && y <= zone.y + zone.height, `button ${JSON.stringify(box)} vs zone ${JSON.stringify(zone)}`).toBe(true)
     expect(box.width).toBeGreaterThanOrEqual(44)
     expect(box.height).toBeGreaterThanOrEqual(44)
+}
+
+/** How often an extra was found on this device. */
+async function foundCount(page: Page, code: string): Promise<number> {
+    return JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:extras') ?? '{}')).found?.[code]?.count ?? 0
 }
 
 async function shot(page: Page, name: string, width: number) {
@@ -391,6 +406,67 @@ test.describe('3D timeline v2 (WebGL only)', () => {
         })
     }
 
+    for (const viewport of VIEWPORTS) {
+        test(`hunt on a location screen: a forced item peeks out from behind the world's rim at ${viewport.width}`, async ({ page }) => {
+            await page.setViewportSize(viewport)
+            await seed(page)
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+
+            // A world (scene_location): the forced item peeks out from behind the rim, its button only over the free zone.
+            await page.goto(`/location/sakaar?from=thor-ragnarok&hunt=reality_stone:scene_location&stones=${STONES_AT_RIM}`)
+            const screen = page.getByTestId('location-screen')
+            await expect(screen).toHaveAttribute('data-scene', 'world')
+            await expect(screen).toHaveAttribute('data-stones', 'reality_stone')
+            await expect(screen).toHaveAttribute('data-hunt', 'reality_stone@scene_location:scene')
+            await expect(page.locator('html')).toHaveAttribute('data-hunt', 'reality_stone@scene_location:scene')
+            const reality = await findSpot(page, 'collectible-reality_stone')
+            await expectInZone(page, reality)
+            await reality.focus()
+            await page.keyboard.press('Enter')
+            await expect.poll(() => foundCount(page, 'reality_stone')).toBe(1)
+            await expect(screen).not.toHaveAttribute('data-stones', /reality_stone/)
+            await shot(page, 'location-hunt-world', viewport.width)
+
+            // The globe is its own area: an item forced onto a world never shows on Earth, and the other way round.
+            await page.goto(`/location/new-york-sanctum?from=the-avengers&hunt=power_stone:scene_location&stones=${STONES_BEFORE_GLOBE}`)
+            await expect(screen).toHaveAttribute('data-scene', 'earth')
+            await expect(screen).toHaveAttribute('data-stones', '')
+            await page.goto(`/location/titan?from=avengers-infinity-war&hunt=soul_stone:scene_earth&stones=${STONES_AT_RIM}`)
+            await expect(screen).toHaveAttribute('data-scene', 'world')
+            await expect(screen).toHaveAttribute('data-stones', '')
+            expect(warnings).toEqual([])
+        })
+
+        test(`hunt on a location screen: a forced item floats around the Earth globe at ${viewport.width}`, async ({ page }) => {
+            await page.setViewportSize(viewport)
+            await seed(page)
+            await skipWithoutWebgl(page)
+            const warnings = collectWarnings(page)
+            await page.goto(`/location/earth?from=the-avengers&hunt=time_stone:scene_earth&stones=${STONES_AT_CAMERA_PITCH}`)
+            const screen = page.getByTestId('location-screen')
+            await expect(screen).toHaveAttribute('data-pin', 'none')
+            await expect(screen).toHaveAttribute('data-stones', 'time_stone')
+            await expect(screen).toHaveAttribute('data-hunt', 'time_stone@scene_earth:scene')
+            if (viewport.mobile) {
+                // On a phone the globe's centre sits behind the island and the tall place panel, and so does
+                // the item: it gets no button there (never over the camera row), until the globe is tilted.
+                await page.waitForTimeout(1500)
+                await expect(page.getByTestId('collectible-time_stone')).toHaveCount(0)
+                expect(warnings).toEqual([])
+                return
+            }
+            const time = await findSpot(page, 'collectible-time_stone')
+            await expectInZone(page, time)
+            await time.focus()
+            await page.keyboard.press('Enter')
+            await expect.poll(() => foundCount(page, 'time_stone')).toBe(1)
+            await expect(screen).not.toHaveAttribute('data-stones', /time_stone/)
+            await shot(page, 'location-hunt-earth', viewport.width)
+            expect(warnings).toEqual([])
+        })
+    }
+
     /**
      * Tries the six forced spots until his keyboard button is in view; returns
      * whether it was. The 3D bust stands deep in the background at the height
@@ -493,5 +569,27 @@ test.describe('3D timeline v2 (WebGL only)', () => {
         await expect(page.getByTestId('timeline-3d')).toHaveAttribute('data-watcher-variant', 'sprite')
         await page.waitForTimeout(1500)
         expect(modelRequests).toEqual([])
+    })
+})
+
+test.describe('hunt on the location screens without WebGL', () => {
+    test('a forced item hides nowhere on the fallback page (no scene, no button)', async ({ page }) => {
+        await page.addInitScript(() => {
+            const original = HTMLCanvasElement.prototype.getContext
+            HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string, ...rest: unknown[]) {
+                if (/webgl/i.test(id)) return null
+                return (original as (...args: unknown[]) => unknown).call(this, id, ...rest)
+            } as typeof original
+        })
+        await seed(page)
+        await page.goto(`/location/sakaar?from=thor-ragnarok&hunt=reality_stone:scene_location&stones=${STONES_AT_RIM}`)
+        await expect(page.getByTestId('location-fallback')).toBeVisible()
+        // Positive control first: the same force on a page area does show, so the force has been checked by now.
+        await page.goto('/explore?hunt=reality_stone:explore')
+        await expect(page.locator('html')).toHaveAttribute('data-hunt', 'reality_stone@explore:page_end')
+        await page.goto(`/location/sakaar?from=thor-ragnarok&hunt=reality_stone:scene_location&stones=${STONES_AT_RIM}`)
+        await expect(page.getByTestId('location-fallback')).toBeVisible()
+        await expect(page.getByTestId('collectible-reality_stone')).toHaveCount(0)
+        await expect(page.locator('html')).not.toHaveAttribute('data-hunt', /reality_stone/)
     })
 })

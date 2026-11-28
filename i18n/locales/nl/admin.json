@@ -410,7 +410,7 @@
                 "community": "Community (alleen met account)",
                 "notifications": "Meldingen (alleen met account)",
                 "scene_universe": "3D-tijdlijn",
-                "scene_worlds": "3D-werelden",
+                "scene_location": "Locatiescherm",
                 "scene_earth": "3D-aarde"
             },
             "slots": {
