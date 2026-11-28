@@ -10,7 +10,12 @@ move behind one Graphics preset; a new Controls group; camera transition modes.
 
 ## Decisions (fixed)
 
-- Graphics `best | standard | fast` (labels Best / Standaard / Snel), default `standard`.
+- Review round 1 (canon-keeper-3c), applied: group "Beweging" is called "Animatie";
+  Weergave order Vorm, Graphics, Thema; Graphics label "Snel" became "Licht" (key stays
+  `fast`); desktop popover max-width min(1000px, 100vw - 48px), 2 columns below 1200px,
+  internal scroll, Esc/outside click closes, focus returns to the trigger; the focused
+  poster is never dimmed and watched keeps its mark; title counts always come from the data.
+- Graphics `best | standard | fast` (labels Best / Standaard / Licht), default `standard`.
   - best: quality high, particles high, watcher `3d`, drift on
   - standard: quality medium, particles medium, watcher `3d`, drift off
   - fast: quality low, particles low, watcher `sprite`, drift off
@@ -40,7 +45,7 @@ move behind one Graphics preset; a new Controls group; camera transition modes.
 - Start at: `resume` = last focused title (stored `loregeek:3d-last-title`); `next` =
   today's "Hier ben je"; changing it while the view is open jumps there.
   Fallback chain: chosen target → hereSlug → 0.
-- FPS hint: < 30 fps for a 4 s window after 3 s warm-up (deltas > 0.25 s reset the
+- FPS hint: < 30 fps for a 4 s window after 3 s warm-up (frames up to 1 s count as slow frames; deltas > 1 s reset the
   window) → toast "Loopt het stroef? Zet graphics op Snel." with action "Zet op Snel"
   (sets graphics `fast`), duration 10 s. Once, then 30 days snoozed
   (`loregeek:3d-fps-hint`). Skip when already `fast`, when `document.hidden`, and in

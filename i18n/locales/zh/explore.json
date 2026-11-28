@@ -65,7 +65,18 @@
         "posters": "此地点的作品",
         "noTitles": "此地点暂无作品",
         "hiddenMoreOther": "看完后续作品后解锁更多信息",
-        "laterTitles": "+{n} 部后续作品 | +{n} 部后续作品"
+        "laterTitles": "+{n} 部后续作品 | +{n} 部后续作品",
+        "back": "返回{title}",
+        "backTimeline": "返回时间线",
+        "inTitle": "{title}中的地点",
+        "hiddenName": "隐藏地点",
+        "hiddenNameNumbered": "隐藏地点 {n}",
+        "lockedText": "一个你以后才会认识的地方。看完 Phase {phase} 中的一部作品后解锁更多信息。",
+        "lockedTextOther": "一个你以后才会认识的地方。看完后续作品后解锁更多信息。",
+        "cameFrom": "你从这里来",
+        "onEarth": "地球",
+        "notFoundTitle": "未找到地点",
+        "notFoundBody": "这个地点不存在或已移动。"
     },
     "three": {
         "loading": "正在加载 3D",
@@ -91,18 +102,12 @@
             "movement": "移动方式",
             "snap": "逐部作品",
             "free": "自由",
-            "quality": "画质",
-            "low": "低",
-            "medium": "中",
-            "high": "高",
-            "prevNext": "上一部/下一部按钮",
-            "posterTitles": "海报上显示作品名",
             "reducedMotion": "开启“减弱动态效果”后，镜头会直接跳转而不是飞行，星星、星云和漂移也会静止。此设置适用于整个应用。",
             "close": "关闭",
             "groups": {
                 "display": "显示",
-                "camera": "镜头",
-                "mood": "氛围",
+                "controls": "操作",
+                "motion": "动画",
                 "extras": "彩蛋"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "漩涡",
                 "orbital": "轨道"
             },
-            "cardSize": "卡片大小",
-            "cardSizes": {
-                "small": "小",
-                "medium": "标准",
-                "large": "大"
-            },
-            "phaseLabels": "阶段标签",
-            "cameraAutoReset": "镜头自动归位",
-            "cameraAutoResetMeta": "镜头会飞向所选作品或世界。关闭后，镜头停在你放置的位置。",
-            "layoutDrift": "漂移",
-            "layoutDriftMeta": "海报和世界会在原位附近缓缓漂浮。",
             "invertGlobeDrag": "反转地球拖动方向",
             "invertGlobeDragMeta": "拖动时地球朝反方向转动。",
-            "favoriteHero": "从最喜欢的英雄开始",
-            "favoriteHeroNone": "无（从“你在这里”开始）",
+            "favoriteHero": "最喜欢的英雄",
             "favoriteHeroMeta": "3D 时间线会从这位英雄的第一部作品打开。",
             "theme": "场景主题",
             "themeMeta": "只改变 3D 空间的颜色，应用其余部分保持不变。",
@@ -143,18 +136,71 @@
                 "asgard": "阿斯加德",
                 "void": "虚空"
             },
-            "particles": "粒子密度",
-            "particleLevels": {
-                "low": "少",
-                "medium": "标准",
-                "high": "多"
-            },
             "reducedMotionToggle": "减弱动态效果",
             "easterEggs": "隐藏彩蛋",
             "easterEggsMeta": "无限宝石、观察者和 Stan Lee",
-            "watcherStyle": "观察者样式",
-            "watcherSprite": "手绘",
-            "watcher3d": "3D 模型"
+            "favoriteHeroPlaceholder": "选择一位英雄",
+            "graphics": {
+                "label": "画质",
+                "best": "最佳",
+                "standard": "标准",
+                "fast": "轻量",
+                "meta": "运行卡顿？选择轻量。"
+            },
+            "scrollForward": {
+                "label": "滚动方向",
+                "down": "向下",
+                "up": "向上",
+                "meta": "滚动到下一部作品的方向。"
+            },
+            "scrollSpeed": {
+                "label": "滚动速度",
+                "labelZoom": "缩放速度",
+                "calm": "平缓",
+                "normal": "正常",
+                "fast": "快速"
+            },
+            "swipeForward": {
+                "label": "滑动方向",
+                "left": "向左",
+                "right": "向右",
+                "meta": "滑到下一部作品的方向。"
+            },
+            "posterClick": {
+                "label": "点击海报",
+                "focus": "先选中",
+                "open": "直接打开",
+                "meta": {
+                    "focus": "第一次点按选中作品，再点按一次打开。",
+                    "open": "点按一次即打开作品页面。"
+                }
+            },
+            "startAt": {
+                "label": "起始位置",
+                "beginning": "从头开始",
+                "resume": "上次停留处",
+                "next": "你在这里",
+                "hero": "最喜欢的英雄"
+            },
+            "transition": {
+                "label": "过渡",
+                "smooth": "平滑",
+                "swift": "轻快",
+                "cinematic": "电影感",
+                "cut": "直接"
+            },
+            "transitionReducedMeta": "已开启“减少动态效果”，镜头始终直接跳转。",
+            "reset": "恢复默认",
+            "resetDone": "3D 设置已恢复默认",
+            "fpsHint": {
+                "message": "运行卡顿？把画质设为轻量。",
+                "action": "设为轻量"
+            },
+            "tour": {
+                "start": "巡览",
+                "stop": "停止巡览",
+                "status": "巡览 · 第 {n} 部，共 {total} 部 · 点按停止"
+            }
         }
     },
     "extras": {

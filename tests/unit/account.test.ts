@@ -187,15 +187,15 @@ describe('journey complete (Hoofdverhaal, 67 titles)', () => {
 })
 
 describe('local storage: legacy settings and clearing after delete', () => {
-    it('moves lorely:settings into loregeek:* keys once', () => {
+    it('moves lorely:settings into loregeek:* keys once (graphics from the fields present only)', () => {
         const storage = new MemoryStorage()
         storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ language: 'ar', reducedMotion: true, showEasterEggs: false, theme: 'asgard', layoutDrift: true, scrollBehavior: 'free', particleDensity: 'high' }))
         expect(migrateLegacySettings(storage)).toEqual({ locale: 'ar', reducedMotion: true, hiddenExtras: false })
         expect(storage.getItem(LEGACY_SETTINGS_KEY)).toBeNull()
         expect(storage.getItem(STORAGE_KEYS.locale)).toBe('"ar"')
         // The 3D options move over (versioned); language/motion/extras went to their own keys.
-        // Particles and drift become the nearest graphics preset (v3; a tie goes to Standaard).
-        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 3, movement: 'free', graphics: 'standard', theme: 'asgard' })
+        // Particles and drift become the nearest graphics preset (v3): many particles + drift is Best.
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 3, movement: 'free', graphics: 'best', theme: 'asgard' })
         expect(migrateLegacySettings(storage)).toEqual({})
     })
 

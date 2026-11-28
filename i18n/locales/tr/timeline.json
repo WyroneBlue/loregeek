@@ -126,8 +126,10 @@
             "markWatched": "İzlendi olarak işaretle",
             "watched": "İzlendi",
             "open": "Aç",
-            "hint": "Döndürmek için sürükle · yakınlaştırmak için kaydır · bir postere tıkla · önceki ve sonraki için ← →",
-            "hintTouch": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
+            "hintSnap": "Sonraki yapım için kaydır · döndürmek için sürükle · bir postere tıkla · ilk ve son için Home/End",
+            "hintFree": "Yakınlaştırmak için kaydır · döndürmek için sürükle · bir postere tıkla · önceki ve sonraki için ← →",
+            "hintTouchSnap": "Sonraki yapım için hızlıca kaydır · döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
+            "hintTouchFree": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
             "empty": "3D'de gösterilecek yapım yok. Listeden filtreleri değiştir."
         },
         "overview": {

@@ -65,7 +65,18 @@
         "posters": "Títulos en este lugar",
         "noTitles": "No hay títulos en este lugar",
         "hiddenMoreOther": "Más info se desbloquea tras un título posterior",
-        "laterTitles": "+{n} título posterior | +{n} títulos posteriores"
+        "laterTitles": "+{n} título posterior | +{n} títulos posteriores",
+        "back": "Volver a {title}",
+        "backTimeline": "Volver a la línea temporal",
+        "inTitle": "Lugares en {title}",
+        "hiddenName": "Lugar oculto",
+        "hiddenNameNumbered": "Lugar oculto {n}",
+        "lockedText": "Un lugar que conocerás más adelante. Más tras un título de la Fase {phase}.",
+        "lockedTextOther": "Un lugar que conocerás más adelante. Más tras un título posterior.",
+        "cameFrom": "vienes de aquí",
+        "onEarth": "Tierra",
+        "notFoundTitle": "Lugar no encontrado",
+        "notFoundBody": "Este lugar no existe o se ha movido."
     },
     "three": {
         "loading": "Cargando 3D",
@@ -91,18 +102,12 @@
             "movement": "Movimiento",
             "snap": "Por título",
             "free": "Libre",
-            "quality": "Calidad",
-            "low": "Baja",
-            "medium": "Media",
-            "high": "Alta",
-            "prevNext": "Botones anterior/siguiente",
-            "posterTitles": "Títulos en los pósteres",
             "reducedMotion": "Con 'Reducir movimiento' activado, la cámara salta en lugar de volar y las estrellas, nebulosas y la deriva se quedan quietas. Se aplica a toda la app.",
             "close": "Cerrar",
             "groups": {
                 "display": "Vista",
-                "camera": "Cámara",
-                "mood": "Ambiente",
+                "controls": "Controles",
+                "motion": "Animación",
                 "extras": "Extras"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "Vórtice",
                 "orbital": "Órbitas"
             },
-            "cardSize": "Tamaño de las tarjetas",
-            "cardSizes": {
-                "small": "Pequeño",
-                "medium": "Normal",
-                "large": "Grande"
-            },
-            "phaseLabels": "Etiquetas de fase",
-            "cameraAutoReset": "Recolocar la cámara",
-            "cameraAutoResetMeta": "La cámara vuela al título o mundo elegido. Desactivado: se queda donde la dejes.",
-            "layoutDrift": "Deriva",
-            "layoutDriftMeta": "Los pósteres y los mundos flotan despacio alrededor de su sitio.",
             "invertGlobeDrag": "Invertir el arrastre del globo",
             "invertGlobeDragMeta": "Al arrastrar, la Tierra gira hacia el otro lado.",
-            "favoriteHero": "Empezar por tu héroe favorito",
-            "favoriteHeroNone": "Ninguno (empezar en Estás aquí)",
+            "favoriteHero": "Héroe favorito",
             "favoriteHeroMeta": "La línea temporal 3D se abre en el primer título de este héroe.",
             "theme": "Tema de la escena",
             "themeMeta": "Solo colorea el espacio 3D; el resto de la app no cambia.",
@@ -143,18 +136,71 @@
                 "asgard": "Asgard",
                 "void": "El Vacío"
             },
-            "particles": "Densidad de partículas",
-            "particleLevels": {
-                "low": "Pocas",
-                "medium": "Normal",
-                "high": "Muchas"
-            },
             "reducedMotionToggle": "Reducir movimiento",
             "easterEggs": "Extras ocultos",
             "easterEggsMeta": "Gemas del Infinito, El Vigilante y Stan Lee",
-            "watcherStyle": "Estilo del Vigilante",
-            "watcherSprite": "Dibujo",
-            "watcher3d": "Modelo 3D"
+            "favoriteHeroPlaceholder": "Elige un héroe",
+            "graphics": {
+                "label": "Gráficos",
+                "best": "Máximo",
+                "standard": "Estándar",
+                "fast": "Ligero",
+                "meta": "¿Va lento? Elige Ligero."
+            },
+            "scrollForward": {
+                "label": "Dirección de desplazamiento",
+                "down": "Abajo",
+                "up": "Arriba",
+                "meta": "La dirección de desplazamiento que lleva al siguiente título."
+            },
+            "scrollSpeed": {
+                "label": "Velocidad de desplazamiento",
+                "labelZoom": "Velocidad de zoom",
+                "calm": "Suave",
+                "normal": "Normal",
+                "fast": "Rápida"
+            },
+            "swipeForward": {
+                "label": "Dirección del deslizamiento",
+                "left": "Izquierda",
+                "right": "Derecha",
+                "meta": "La dirección de deslizamiento que lleva al siguiente título."
+            },
+            "posterClick": {
+                "label": "Clic en un póster",
+                "focus": "Seleccionar primero",
+                "open": "Abrir directamente",
+                "meta": {
+                    "focus": "El primer toque selecciona el título; un segundo toque lo abre.",
+                    "open": "Un toque abre la página del título al instante."
+                }
+            },
+            "startAt": {
+                "label": "Empezar en",
+                "beginning": "El principio",
+                "resume": "Donde lo dejaste",
+                "next": "Estás aquí",
+                "hero": "Héroe favorito"
+            },
+            "transition": {
+                "label": "Transición",
+                "smooth": "Fluida",
+                "swift": "Ágil",
+                "cinematic": "Cine",
+                "cut": "Directa"
+            },
+            "transitionReducedMeta": "'Reducir movimiento' está activado, así que la cámara siempre salta.",
+            "reset": "Restablecer",
+            "resetDone": "Ajustes 3D restablecidos",
+            "fpsHint": {
+                "message": "¿Va lento? Pon los gráficos en Ligero.",
+                "action": "Poner en Ligero"
+            },
+            "tour": {
+                "start": "Recorrido",
+                "stop": "Detener recorrido",
+                "status": "Recorrido · {n} de {total} · toca para detener"
+            }
         }
     },
     "extras": {

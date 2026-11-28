@@ -126,8 +126,10 @@
             "markWatched": "Marcar como visto",
             "watched": "Visto",
             "open": "Abrir",
-            "hint": "Arrastra para girar · desplaza para hacer zoom · haz clic en un póster · ← → para anterior y siguiente",
-            "hintTouch": "Arrastra para girar · pellizca para hacer zoom · toca un póster",
+            "hintSnap": "Desplázate para el siguiente título · arrastra para girar · haz clic en un póster · Inicio/Fin para el primero y el último",
+            "hintFree": "Desplázate para hacer zoom · arrastra para girar · haz clic en un póster · ← → para anterior y siguiente",
+            "hintTouchSnap": "Desliza para el siguiente título · arrastra para girar · pellizca para hacer zoom · toca un póster",
+            "hintTouchFree": "Arrastra para girar · pellizca para hacer zoom · toca un póster",
             "empty": "No hay títulos que mostrar en 3D. Cambia los filtros en la lista."
         },
         "overview": {

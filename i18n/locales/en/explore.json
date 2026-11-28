@@ -65,7 +65,18 @@
         "posters": "Titles at this place",
         "noTitles": "No titles at this place",
         "hiddenMoreOther": "More info unlocks after a later title",
-        "laterTitles": "+{n} later title | +{n} later titles"
+        "laterTitles": "+{n} later title | +{n} later titles",
+        "back": "Back to {title}",
+        "backTimeline": "Back to timeline",
+        "inTitle": "Locations in {title}",
+        "hiddenName": "Hidden place",
+        "hiddenNameNumbered": "Hidden place {n}",
+        "lockedText": "A place you'll get to know later. More after a title in Phase {phase}.",
+        "lockedTextOther": "A place you'll get to know later. More after a later title.",
+        "cameFrom": "you came from here",
+        "onEarth": "Earth",
+        "notFoundTitle": "Place not found",
+        "notFoundBody": "This place doesn't exist or has moved."
     },
     "three": {
         "loading": "Loading 3D",
@@ -91,18 +102,12 @@
             "movement": "Movement",
             "snap": "Per title",
             "free": "Free",
-            "quality": "Quality",
-            "low": "Low",
-            "medium": "Medium",
-            "high": "High",
-            "prevNext": "Previous/next buttons",
-            "posterTitles": "Titles on posters",
             "reducedMotion": "With 'Reduce motion' on, the camera jumps instead of flying and stars, nebulae and drift stand still. This applies to the whole app.",
             "close": "Close",
             "groups": {
                 "display": "Display",
-                "camera": "Camera",
-                "mood": "Mood",
+                "controls": "Controls",
+                "motion": "Animation",
                 "extras": "Extras"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "Vortex",
                 "orbital": "Orbits"
             },
-            "cardSize": "Card size",
-            "cardSizes": {
-                "small": "Small",
-                "medium": "Regular",
-                "large": "Large"
-            },
-            "phaseLabels": "Phase labels",
-            "cameraAutoReset": "Auto-reset camera",
-            "cameraAutoResetMeta": "The camera flies to the chosen title or world. Off: it stays where you put it.",
-            "layoutDrift": "Drift",
-            "layoutDriftMeta": "Posters and worlds float slowly around their place.",
             "invertGlobeDrag": "Invert globe drag",
             "invertGlobeDragMeta": "Dragging turns the Earth the other way.",
-            "favoriteHero": "Start at favourite hero",
-            "favoriteHeroNone": "None (start at You are here)",
+            "favoriteHero": "Favourite hero",
             "favoriteHeroMeta": "The 3D timeline opens at this hero's first title.",
             "theme": "Scene theme",
             "themeMeta": "Only colours the 3D space; the rest of the app stays the same.",
@@ -143,18 +136,71 @@
                 "asgard": "Asgard",
                 "void": "The Void"
             },
-            "particles": "Particle density",
-            "particleLevels": {
-                "low": "Few",
-                "medium": "Normal",
-                "high": "Many"
-            },
             "reducedMotionToggle": "Reduce motion",
             "easterEggs": "Hidden extras",
             "easterEggsMeta": "Infinity Stones, The Watcher and Stan Lee",
-            "watcherStyle": "Watcher style",
-            "watcherSprite": "Drawing",
-            "watcher3d": "3D model"
+            "favoriteHeroPlaceholder": "Choose a hero",
+            "graphics": {
+                "label": "Graphics",
+                "best": "Best",
+                "standard": "Standard",
+                "fast": "Light",
+                "meta": "Running sluggishly? Choose Light."
+            },
+            "scrollForward": {
+                "label": "Scroll direction",
+                "down": "Down",
+                "up": "Up",
+                "meta": "The wheel direction that goes to the next title."
+            },
+            "scrollSpeed": {
+                "label": "Scroll speed",
+                "labelZoom": "Zoom speed",
+                "calm": "Calm",
+                "normal": "Normal",
+                "fast": "Fast"
+            },
+            "swipeForward": {
+                "label": "Swipe direction",
+                "left": "Left",
+                "right": "Right",
+                "meta": "The swipe direction that goes to the next title."
+            },
+            "posterClick": {
+                "label": "Click on poster",
+                "focus": "Select first",
+                "open": "Open right away",
+                "meta": {
+                    "focus": "The first tap selects the title, a second tap opens it.",
+                    "open": "A tap opens the title page right away."
+                }
+            },
+            "startAt": {
+                "label": "Start at",
+                "beginning": "The beginning",
+                "resume": "Where you left off",
+                "next": "You are here",
+                "hero": "Favourite hero"
+            },
+            "transition": {
+                "label": "Transition",
+                "smooth": "Smooth",
+                "swift": "Swift",
+                "cinematic": "Cinematic",
+                "cut": "Direct"
+            },
+            "transitionReducedMeta": "'Reduce motion' is on, so the camera always jumps.",
+            "reset": "Restore defaults",
+            "resetDone": "3D settings restored to their defaults",
+            "fpsHint": {
+                "message": "Running sluggishly? Set graphics to Light.",
+                "action": "Set to Light"
+            },
+            "tour": {
+                "start": "Tour",
+                "stop": "Stop tour",
+                "status": "Tour · {n} of {total} · tap to stop"
+            }
         }
     },
     "extras": {

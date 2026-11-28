@@ -3,7 +3,11 @@
  * migration of v2 and legacy blobs onto it, transition profiles, scroll and
  * swipe controls and the behaviour after "Minder beweging".
  */
-import { describe, expect, it } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { useView3dStore } from '~/stores/view3d'
+import { STORAGE_KEYS, type KeyValueStorage } from '~/utils/storage'
+import { isSoftwareRenderer, looksWeakDevice } from '~/utils/weakDevice'
 import {
     DEFAULT_VIEW3D_SETTINGS,
     flightProfile,
@@ -64,19 +68,24 @@ describe('nearestGraphics (v2 blobs)', () => {
         expect(nearestGraphics({ quality: 'low', particleDensity: 'low', watcherStyle: 'sprite', layoutDrift: false })).toBe('fast')
     })
 
-    it('weighs quality double and fills missing fields with the v2 defaults', () => {
-        // Only quality low: (low, medium, sprite, off) is 1 from fast, 3 from standard.
+    it('weighs quality double and counts only the fields present', () => {
+        // Only quality low: 0 from fast, 2 from standard.
         expect(nearestGraphics({ quality: 'low' })).toBe('fast')
-        // Only quality high: (high, medium, sprite, off) is 3 from standard, 3 from best: a tie goes to standard.
-        expect(nearestGraphics({ quality: 'high' })).toBe('standard')
-        // High quality, many particles and drift: 1 from best, 5 from standard.
+        // Only quality high: 0 from best, 2 from standard.
+        expect(nearestGraphics({ quality: 'high' })).toBe('best')
+        // High quality, many particles and drift: 0 from best.
         expect(nearestGraphics({ quality: 'high', particleDensity: 'high', layoutDrift: true })).toBe('best')
     })
 
+    it('keeps a legacy light choice light (no quality field in the old app)', () => {
+        // Few particles + the sprite Watcher: 0 from fast, 2 from standard.
+        expect(nearestGraphics({ particleDensity: 'low', watcherStyle: 'sprite' })).toBe('fast')
+    })
+
     it('lands mixed blobs on the closest preset', () => {
-        // (medium, low, 3d, on): best 2+2+0+0 = 4, standard 0+1+0+1 = 2, fast 2+0+1+1 = 4 -> standard.
+        // (-, low, 3d, on): best 2+0+0 = 2, standard 1+0+1 = 2, fast 0+1+1 = 2 -> a tie goes to standard.
         expect(nearestGraphics({ particleDensity: 'low', watcherStyle: '3d', layoutDrift: true })).toBe('standard')
-        // (low, high, sprite, on): best 4+0+1+0 = 5, standard 2+1+1+1 = 5, fast 0+2+0+1 = 3 -> fast.
+        // (low, high, -, on): best 4+0+0 = 4, standard 2+1+1 = 4, fast 0+2+1 = 3 -> fast.
         expect(nearestGraphics({ quality: 'low', particleDensity: 'high', layoutDrift: true })).toBe('fast')
     })
 })
@@ -119,9 +128,9 @@ describe('fromLegacyViewOptions', () => {
     it('keeps movement, globe drag, theme and hero; graphics only when one of its sources is set', () => {
         expect(fromLegacyViewOptions({ scrollBehavior: 'snap', invertGlobeDrag: true, theme: 'asgard', favoriteCharacter: 'hulk' }))
             .toEqual({ movement: 'snap', invertGlobeDrag: true, theme: 'asgard', favoriteHero: 'hulk', startAt: 'hero' })
-        // The old app had no quality setting, so it counts as medium: Standaard is always within reach.
-        expect(fromLegacyViewOptions({ watcherStyle: 'sprite', particleDensity: 'low' })).toEqual({ graphics: 'standard' })
-        expect(fromLegacyViewOptions({ watcherStyle: '3d', particleDensity: 'high', layoutDrift: true })).toEqual({ graphics: 'standard' })
+        // The old app had no quality setting; only the fields it had count, so a light choice stays light.
+        expect(fromLegacyViewOptions({ watcherStyle: 'sprite', particleDensity: 'low' })).toEqual({ graphics: 'fast' })
+        expect(fromLegacyViewOptions({ watcherStyle: '3d', particleDensity: 'high', layoutDrift: true })).toEqual({ graphics: 'best' })
         expect(fromLegacyViewOptions({ cardSize: 'large', showPhaseLabels: false, scrollToNextEnabled: false, cameraAutoReset: false })).toEqual({})
     })
 })
@@ -175,5 +184,75 @@ describe('scene controls', () => {
         expect(sceneBehaviour({ graphics: 'best', invertGlobeDrag: false }, false)).toEqual({ drift: true, globeDragDirection: -1 })
         expect(sceneBehaviour({ graphics: 'best', invertGlobeDrag: false }, true).drift).toBe(false)
         expect(sceneBehaviour({ graphics: 'fast', invertGlobeDrag: true }, false)).toEqual({ drift: false, globeDragDirection: 1 })
+    })
+})
+
+class MemoryStorage implements KeyValueStorage {
+    data = new Map<string, string>()
+    getItem(key: string) {
+        return this.data.get(key) ?? null
+    }
+
+    setItem(key: string, value: string) {
+        this.data.set(key, value)
+    }
+
+    removeItem(key: string) {
+        this.data.delete(key)
+    }
+}
+
+describe('store: reset and first-visit auto-pick', () => {
+    let storage: MemoryStorage
+
+    beforeEach(() => {
+        storage = new MemoryStorage()
+        setActivePinia(createPinia())
+    })
+
+    it('reset restores every default and returns the settings before, for undo', () => {
+        const store = useView3dStore()
+        store.hydrate(storage)
+        store.update({ graphics: 'best', transition: 'cut', posterClick: 'open', theme: 'void' })
+        const before = store.reset()
+        expect(store.settings).toEqual(DEFAULT_VIEW3D_SETTINGS)
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!)).toEqual({ v: 3, ...DEFAULT_VIEW3D_SETTINGS })
+        store.update(before)
+        expect(store.settings).toMatchObject({ graphics: 'best', transition: 'cut', posterClick: 'open', theme: 'void' })
+    })
+
+    it('a weak device starts on fast on the first visit only, and stores it', () => {
+        const store = useView3dStore()
+        store.hydrate(storage)
+        store.autoPickGraphics(() => true)
+        expect(store.settings.graphics).toBe('fast')
+        expect(JSON.parse(storage.getItem(STORAGE_KEYS.settings3d)!).graphics).toBe('fast')
+    })
+
+    it('never overrides stored settings and probes at most once', () => {
+        storage.setItem(STORAGE_KEYS.settings3d, JSON.stringify({ v: 3, graphics: 'best' }))
+        const store = useView3dStore()
+        store.hydrate(storage)
+        let probes = 0
+        store.autoPickGraphics(() => ++probes > 0)
+        expect(probes).toBe(0)
+        expect(store.settings.graphics).toBe('best')
+
+        setActivePinia(createPinia())
+        const fresh = useView3dStore()
+        fresh.hydrate(new MemoryStorage())
+        fresh.autoPickGraphics(() => ++probes > 0 && false)
+        fresh.autoPickGraphics(() => ++probes > 0)
+        expect(probes).toBe(1)
+        expect(fresh.settings.graphics).toBe('standard')
+    })
+
+    it('recognises software renderers and the data saver', () => {
+        expect(isSoftwareRenderer('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)')).toBe(true)
+        expect(isSoftwareRenderer('llvmpipe (LLVM 15.0.7, 256 bits)')).toBe(true)
+        expect(isSoftwareRenderer('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)')).toBe(false)
+        expect(isSoftwareRenderer(null)).toBe(false)
+        expect(looksWeakDevice({ renderer: 'Apple M2', saveData: true })).toBe(true)
+        expect(looksWeakDevice({ renderer: 'Apple M2', saveData: false })).toBe(false)
     })
 })

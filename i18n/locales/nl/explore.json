@@ -65,7 +65,18 @@
         "posters": "Titels op deze plek",
         "noTitles": "Geen titels op deze plek",
         "hiddenMoreOther": "Meer info komt vrij na een volgende titel",
-        "laterTitles": "+{n} latere titel | +{n} latere titels"
+        "laterTitles": "+{n} latere titel | +{n} latere titels",
+        "back": "Terug naar {title}",
+        "backTimeline": "Terug naar tijdlijn",
+        "inTitle": "Locaties in {title}",
+        "hiddenName": "Verborgen plek",
+        "hiddenNameNumbered": "Verborgen plek {n}",
+        "lockedText": "Een plek die je later leert kennen. Meer na een titel in Fase {phase}.",
+        "lockedTextOther": "Een plek die je later leert kennen. Meer na een latere titel.",
+        "cameFrom": "je kwam hiervandaan",
+        "onEarth": "Aarde",
+        "notFoundTitle": "Plek niet gevonden",
+        "notFoundBody": "Deze plek bestaat niet of is verplaatst."
     },
     "three": {
         "loading": "3D laden",
@@ -91,18 +102,12 @@
             "movement": "Bewegen",
             "snap": "Per titel",
             "free": "Vrij",
-            "quality": "Kwaliteit",
-            "low": "Laag",
-            "medium": "Gemiddeld",
-            "high": "Hoog",
-            "prevNext": "Vorige/volgende-knoppen",
-            "posterTitles": "Titels bij posters",
             "reducedMotion": "Met 'Minder beweging' aan springt de camera in plaats van te vliegen en staan sterren, nevels en drift stil. Dit geldt voor de hele app.",
             "close": "Sluiten",
             "groups": {
                 "display": "Weergave",
-                "camera": "Camera",
-                "mood": "Sfeer",
+                "controls": "Besturing",
+                "motion": "Animatie",
                 "extras": "Extra's"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "Draaikolk",
                 "orbital": "Banen"
             },
-            "cardSize": "Kaartgrootte",
-            "cardSizes": {
-                "small": "Klein",
-                "medium": "Middel",
-                "large": "Groot"
-            },
-            "phaseLabels": "Fase-labels",
-            "cameraAutoReset": "Automatisch terugzetten",
-            "cameraAutoResetMeta": "De camera vliegt naar de gekozen titel of wereld. Uit: hij blijft staan waar jij hem zet.",
-            "layoutDrift": "Drift",
-            "layoutDriftMeta": "Posters en werelden zweven langzaam rond hun plek.",
             "invertGlobeDrag": "Globe-sleeprichting omkeren",
             "invertGlobeDragMeta": "Slepen draait de aarde de andere kant op.",
-            "favoriteHero": "Start bij favoriete held",
-            "favoriteHeroNone": "Geen (start bij Hier ben je)",
+            "favoriteHero": "Favoriete held",
             "favoriteHeroMeta": "De 3D-tijdlijn opent bij de eerste titel van deze held.",
             "theme": "Scènethema",
             "themeMeta": "Kleurt alleen de 3D-ruimte; de rest van de app blijft hetzelfde.",
@@ -143,18 +136,71 @@
                 "asgard": "Asgard",
                 "void": "De Leegte"
             },
-            "particles": "Deeltjesdichtheid",
-            "particleLevels": {
-                "low": "Weinig",
-                "medium": "Normaal",
-                "high": "Veel"
-            },
             "reducedMotionToggle": "Minder beweging",
             "easterEggs": "Verborgen extra's",
             "easterEggsMeta": "Infinity Stones, De Watcher en Stan Lee",
-            "watcherStyle": "Watcher-stijl",
-            "watcherSprite": "Tekening",
-            "watcher3d": "3D-model"
+            "favoriteHeroPlaceholder": "Kies een held",
+            "graphics": {
+                "label": "Graphics",
+                "best": "Best",
+                "standard": "Standaard",
+                "fast": "Licht",
+                "meta": "Loopt het stroef? Kies Licht."
+            },
+            "scrollForward": {
+                "label": "Scrollrichting",
+                "down": "Omlaag",
+                "up": "Omhoog",
+                "meta": "De scrollrichting naar de volgende titel."
+            },
+            "scrollSpeed": {
+                "label": "Scrollsnelheid",
+                "labelZoom": "Zoomsnelheid",
+                "calm": "Rustig",
+                "normal": "Normaal",
+                "fast": "Snel"
+            },
+            "swipeForward": {
+                "label": "Veegrichting",
+                "left": "Links",
+                "right": "Rechts",
+                "meta": "De veegrichting naar de volgende titel."
+            },
+            "posterClick": {
+                "label": "Klik op poster",
+                "focus": "Eerst selecteren",
+                "open": "Direct openen",
+                "meta": {
+                    "focus": "De eerste tik selecteert de titel, een tweede tik opent hem.",
+                    "open": "Een tik opent meteen de titelpagina."
+                }
+            },
+            "startAt": {
+                "label": "Starten bij",
+                "beginning": "Het begin",
+                "resume": "Verder waar je was",
+                "next": "Hier ben je",
+                "hero": "Favoriete held"
+            },
+            "transition": {
+                "label": "Overgang",
+                "smooth": "Vloeiend",
+                "swift": "Vlot",
+                "cinematic": "Filmisch",
+                "cut": "Direct"
+            },
+            "transitionReducedMeta": "'Minder beweging' staat aan, dus de camera springt altijd.",
+            "reset": "Standaard herstellen",
+            "resetDone": "3D-instellingen teruggezet naar standaard",
+            "fpsHint": {
+                "message": "Loopt het stroef? Zet graphics op Licht.",
+                "action": "Zet op Licht"
+            },
+            "tour": {
+                "start": "Tour",
+                "stop": "Stop tour",
+                "status": "Tour · {n} van {total} · tik om te stoppen"
+            }
         }
     },
     "extras": {

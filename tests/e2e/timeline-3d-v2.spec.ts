@@ -312,7 +312,7 @@ test.describe('3D timeline v2 (WebGL only)', () => {
             for (const shape of ['spiral', 'phase', 'galaxy', 'helix', 'grid', 'sphere', 'ring', 'zigzag', 'vortex']) {
                 await page.evaluate((shape) => {
                     const stored = JSON.parse(localStorage.getItem('loregeek:3d-settings') ?? '{}')
-                    localStorage.setItem('loregeek:3d-settings', JSON.stringify({ v: 2, ...stored, shape }))
+                    localStorage.setItem('loregeek:3d-settings', JSON.stringify({ v: 3, ...stored, shape }))
                 }, shape)
                 await page.goto('/timeline')
                 await expect(scene).toHaveAttribute('data-scene-layout', shape)
@@ -342,7 +342,8 @@ test.describe('3D timeline v2 (WebGL only)', () => {
 
     test('with layout drift on, the focused poster stays put', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
-        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, layoutDrift: true }) })
+        // Drift comes with the Best graphics preset since 3D settings v3.
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: 'best' }) })
         await skipWithoutWebgl(page)
         await page.goto('/timeline')
         await expect(page.getByTestId('timeline-3d')).toHaveAttribute('data-scene-layout', /.+/)
@@ -450,7 +451,7 @@ test.describe('3D timeline v2 (WebGL only)', () => {
         test(`The Watcher's 3D model spawns in the free zone and is found through his button at ${viewport.width}`, async ({ page }) => {
             test.setTimeout(120_000)
             await page.setViewportSize(viewport)
-            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: 'standard' }) })
             await skipWithoutWebgl(page)
             const warnings = collectWarnings(page)
             const modelRequests: string[] = []
@@ -482,7 +483,7 @@ test.describe('3D timeline v2 (WebGL only)', () => {
         test.setTimeout(120_000)
         await page.setViewportSize({ width: 1280, height: 900 })
         await page.route('**/models/watcher/watcher.glb', route => route.abort())
-        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: 'standard' }) })
         await skipWithoutWebgl(page)
         expect(await findWatcher(page, 'figure'), 'The Watcher button in view at one of the six spots').toBe(true)
         // Give a failed load time to settle: the figure stays.
@@ -504,7 +505,7 @@ test.describe('3D timeline v2 (WebGL only)', () => {
 
     test('the sprite style never loads the model', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
-        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: 'sprite' }) })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: 'fast' }) })
         await skipWithoutWebgl(page)
         const modelRequests: string[] = []
         page.on('request', (request) => {

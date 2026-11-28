@@ -58,7 +58,7 @@ async function tiltUp(page: Page) {
 }
 
 test.describe('3D parity (WebGL only)', () => {
-    test('settings sheet shows all four groups; layout and theme change the scene', async ({ page }) => {
+    test('settings sheet shows the four v3 groups; layout, theme and graphics change the scene', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
         await seed(page)
         await skipWithoutWebgl(page)
@@ -71,15 +71,28 @@ test.describe('3D parity (WebGL only)', () => {
 
         await page.getByTestId('view3d-settings-open').click()
         const sheet = page.getByTestId('view3d-settings-sheet')
-        for (const group of ['Weergave', 'Camera', 'Sfeer', 'Extra\'s']) {
+        for (const group of ['Weergave', 'Besturing', 'Animatie', 'Extra\'s']) {
+            await sheet.getByRole('heading', { level: 3, name: group, exact: true }).scrollIntoViewIfNeeded()
             await expect(sheet.getByRole('heading', { level: 3, name: group, exact: true })).toBeVisible()
         }
         // All nine layouts and six scene themes are offered.
         await expect(sheet.getByTestId('view3d-shape').getByRole('radio')).toHaveCount(9)
         await expect(sheet.getByTestId('view3d-theme').getByRole('radio')).toHaveCount(6)
-        for (const id of ['view3d-card-size', 'view3d-phase-labels', 'view3d-cameraAutoReset', 'view3d-layoutDrift', 'view3d-invertGlobeDrag', 'view3d-favorite-hero', 'view3d-particles', 'view3d-quality', 'view3d-reduced-motion', 'view3d-easter-eggs', 'view3d-watcher-style']) {
+        await expect(sheet.getByTestId('view3d-graphics').getByRole('radio')).toHaveText(['Best', 'Standaard', 'Licht'])
+        await expect(sheet.getByTestId('view3d-transition').getByRole('radio')).toHaveText(['Vloeiend', 'Vlot', 'Filmisch', 'Direct'])
+        for (const id of ['view3d-movement', 'view3d-scroll-forward', 'view3d-scroll-speed', 'view3d-swipe-forward', 'view3d-poster-click', 'view3d-start-at', 'view3d-reduced-motion', 'view3d-easter-eggs', 'view3d-reset']) {
             await expect(sheet.getByTestId(id)).toHaveCount(1)
         }
+        // The options v3 removed (fixed now, or part of the graphics preset), and the Earth-only globe drag.
+        for (const id of ['view3d-card-size', 'view3d-phase-labels', 'view3d-cameraAutoReset', 'view3d-layoutDrift', 'view3d-particles', 'view3d-quality', 'view3d-watcher-style', 'view3d-invertGlobeDrag']) {
+            await expect(sheet.getByTestId(id)).toHaveCount(0)
+        }
+        // A mouse is the only pointer here: the wheel rows show, the swipe row does not.
+        await expect(sheet.getByTestId('view3d-scroll-forward')).toBeAttached()
+        expect(await sheet.getByTestId('view3d-scroll-forward').evaluate(el => getComputedStyle(el.parentElement!).display)).not.toBe('none')
+        expect(await sheet.getByTestId('view3d-swipe-forward').evaluate(el => getComputedStyle(el.parentElement!).display)).toBe('none')
+        // The hero picker only shows with "Starten bij: Favoriete held".
+        await expect(sheet.getByTestId('view3d-favorite-hero')).toHaveCount(0)
         await shot(page, 'settings', 390)
 
         await sheet.getByRole('radio', { name: 'Fases' }).click()
@@ -95,13 +108,13 @@ test.describe('3D parity (WebGL only)', () => {
         expect(uiBg.toLowerCase()).toBe('#070a12')
 
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
-        expect(stored).toMatchObject({ v: 2, shape: 'grid', theme: 'quantum-realm' })
+        expect(stored).toMatchObject({ v: 3, shape: 'grid', theme: 'quantum-realm', graphics: 'standard' })
 
-        // Watcher style is only offered while the hidden extras are on.
-        await sheet.getByTestId('view3d-easter-eggs').click()
-        await expect(sheet.getByTestId('view3d-watcher-style')).toHaveCount(0)
-        await sheet.getByTestId('view3d-easter-eggs').click()
-        await expect(sheet.getByTestId('view3d-watcher-style')).toBeVisible()
+        // Graphics "Licht" (key fast) is stored and remounts the scene (same layout and theme).
+        await sheet.getByTestId('view3d-graphics').getByRole('radio', { name: 'Licht' }).click()
+        await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}')).graphics).toBe('fast')
+        await expect(scene(page)).toHaveAttribute('data-scene-layout', 'grid')
+        await expect(scene(page)).toHaveAttribute('data-scene-bg', '#020208')
         await page.keyboard.press('Escape')
 
         // Layouts survive a reload and still work with the phase chips and prev/next.
@@ -116,6 +129,7 @@ test.describe('3D parity (WebGL only)', () => {
 
     test('favourite hero, focus mode and the keyboard', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
+        // A v2 blob: a stored favourite hero still means "start there" (startAt hero) in v3.
         await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, favoriteHero: 'black-panther', shape: 'phase' }) })
         await skipWithoutWebgl(page)
         await page.goto('/timeline')
@@ -142,7 +156,7 @@ test.describe('3D parity (WebGL only)', () => {
     for (const style of ['3d', 'sprite'] as const) {
         test(`The Watcher (${style}): forced spawn, found with the keyboard, discovery recorded`, async ({ page }) => {
             await page.setViewportSize({ width: 1280, height: 900 })
-            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: style }) })
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: style === '3d' ? 'standard' : 'fast' }) })
             await skipWithoutWebgl(page)
             // Which of the six spots is in view depends on the camera angle, so
             // try the spots until one is. The sprite stands high in the
@@ -192,7 +206,7 @@ test.describe('3D parity (WebGL only)', () => {
     test('The Watcher button never lies over the band, panel or dock on a phone', async ({ page }) => {
         test.setTimeout(120_000)
         await page.setViewportSize({ width: 390, height: 844 })
-        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, watcherStyle: '3d' }) })
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, graphics: 'standard' }) })
         await skipWithoutWebgl(page)
         const button = page.getByTestId('watcher-button')
         let checked = false
@@ -257,9 +271,22 @@ test.describe('3D parity (WebGL only)', () => {
         // A choice inside keeps it open.
         await popover.getByRole('radio').nth(1).click()
         await expect(popover).toBeVisible()
-        // A press outside (on the Overzicht panel) closes it.
-        await page.getByTestId('overview-progress').click()
+        // A press on the empty scene (bottom start, beside the dock) closes it; focus goes back to the trigger.
+        await page.mouse.click(140, 820)
         await expect(popover).toBeHidden()
+        await expect(trigger).toBeFocused()
+        // A press on another control closes it too and leaves the focus on that control.
+        await trigger.click()
+        await expect(popover).toBeVisible()
+        await page.getByTestId('overview-toggle').click()
+        await expect(popover).toBeHidden()
+        await expect(page.getByTestId('overview-toggle')).toBeFocused()
+        // Esc closes it and returns focus to the trigger.
+        await trigger.click()
+        await expect(popover).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(popover).toBeHidden()
+        await expect(trigger).toBeFocused()
         // The trigger still toggles.
         await trigger.click()
         await expect(popover).toBeVisible()
@@ -272,8 +299,9 @@ test.describe('3D parity (WebGL only)', () => {
         const list = page.getByTestId('view3d-favorite-hero-list')
 
         // Phone: the list opens over the sheet (teleported into its <dialog>), unclipped.
+        // The hero picker belongs to "Starten bij: Favoriete held" (3D settings v3).
         await page.setViewportSize({ width: 390, height: 844 })
-        await seed(page)
+        await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3, startAt: 'hero' }) })
         await skipWithoutWebgl(page)
         await page.goto('/timeline')
         await page.getByTestId('view3d-settings-open').click()
@@ -282,7 +310,7 @@ test.describe('3D parity (WebGL only)', () => {
         await input.scrollIntoViewIfNeeded()
         await input.click()
         await expect(list).toBeVisible()
-        await expect(list.getByRole('option')).toHaveCount(18)
+        await expect(list.getByRole('option')).toHaveCount(17)
         const first = list.getByRole('option').first()
         const hit = await first.evaluate((el) => {
             const box = el.getBoundingClientRect()
@@ -325,10 +353,11 @@ test.describe('3D parity (WebGL only)', () => {
         await desktopInput.press('Escape')
         await expect(list).toBeHidden()
         await expect(popover).toBeVisible()
-        // The "None" option clears the choice.
-        await desktopInput.click()
-        await list.getByRole('option').first().click()
-        await expect.poll(storedHero).toBe(null)
+        // Another "Starten bij" hides the hero picker; the hero is kept for later.
+        await popover.getByTestId('view3d-start-at').getByRole('combobox').click()
+        await page.getByTestId('view3d-start-at-list').getByRole('option', { name: 'Hier ben je' }).click()
+        await expect(popover.getByTestId('view3d-favorite-hero')).toHaveCount(0)
+        await expect.poll(storedHero).toBe('loki')
     })
 
     test('The Watcher stays away with the hidden extras off', async ({ page }) => {
@@ -348,7 +377,8 @@ test.describe('3D parity (WebGL only)', () => {
         await page.goto('/explore/worlds?watcher=1&watcherSpot=1')
         const worlds = page.getByTestId('explore-worlds')
         await expect(worlds).toHaveAttribute('data-scene-layout', 'orbital')
-        await expect(worlds).toHaveAttribute('data-watcher', 'sprite')
+        // Standaard graphics: the 3D Watcher (3D settings v3).
+        await expect(worlds).toHaveAttribute('data-watcher', '3d')
         await page.getByTestId('view3d-settings-open').click()
         const sheet = page.getByTestId('view3d-settings-sheet')
         await expect(sheet.getByTestId('view3d-worlds-layout').getByRole('radio')).toHaveCount(9)
@@ -365,7 +395,13 @@ test.describe('3D parity (WebGL only)', () => {
         await expect(page.getByTestId('explore-earth')).toBeVisible()
         await page.getByTestId('view3d-settings-open').click()
         const earthSheet = page.getByTestId('view3d-settings-sheet')
-        await expect(earthSheet.getByTestId('view3d-group-display')).toHaveCount(0)
+        // Aarde: theme and graphics, no layout; Besturing has the zoom speed and the globe drag.
+        await expect(earthSheet.getByTestId('view3d-group-display')).toHaveCount(1)
+        await expect(earthSheet.getByTestId('view3d-shape')).toHaveCount(0)
+        await expect(earthSheet.getByTestId('view3d-worlds-layout')).toHaveCount(0)
+        await expect(earthSheet.getByTestId('view3d-scroll-speed')).toHaveCount(1)
+        await expect(earthSheet.getByTestId('view3d-poster-click')).toHaveCount(0)
+        await earthSheet.getByTestId('view3d-invertGlobeDrag').scrollIntoViewIfNeeded()
         await earthSheet.getByTestId('view3d-invertGlobeDrag').click()
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
         expect(stored).toMatchObject({ worldsLayout: 'vortex', theme: 'void', invertGlobeDrag: true })
@@ -378,7 +414,7 @@ test.describe('parity screenshots', () => {
     for (const width of [390, 1280]) {
         test(`settings and layouts at ${width}`, async ({ page }) => {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
-            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 2, phaseLabels: true }) })
+            await seed(page, { 'loregeek:3d-settings': JSON.stringify({ v: 3 }) })
             await skipWithoutWebgl(page)
             await page.goto('/timeline')
             await expect(scene(page)).toHaveAttribute('data-scene-cards', /\d+/)

@@ -20,7 +20,10 @@ import { useLoop, useTres } from '@tresjs/core'
 import gsap from 'gsap'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand } from '~/types/universe'
-import { flightDuration, type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion } from '~/utils/view3d'
+import {
+    flightDuration, flightProfile,
+    type QualityPreset, type SceneBehaviour, type SceneColors, type SceneControls, type SceneMotion, type View3dTransition,
+} from '~/utils/view3d'
 import {
     latLngToVector3, createEarthTexture, loadEarthTextures,
     createPinGlowTexture, createPinLabelTexture,
@@ -39,6 +42,10 @@ const props = defineProps<{
     command: CameraCommand | null
     colors: SceneColors
     behaviour: SceneBehaviour
+    /** Scroll speed (zoom factor) from "Besturing". */
+    controls: SceneControls
+    /** Camera flight style ("Overgang"). */
+    transition: View3dTransition
     /** Pixels the HTML covers around the scene; the globe centre lands in the rest. */
     insets: SceneInsets
 }>()
@@ -465,16 +472,16 @@ function flyCamera(angleX: number, angleY: number, distance: number, seconds: nu
     gsap.killTweensOf(cameraGoal)
     gsap.killTweensOf(cameraDistanceGoal)
     idleTime = 0
-    const duration = flightDuration(props.motion, seconds)
+    const { duration, ease } = flightProfile(props.transition, props.motion, seconds)
     if (duration === 0) {
-        // Reduced motion: jump.
+        // Reduced motion or "Direct": jump.
         cameraGoal.x = cameraAngle.x = angleX
         cameraGoal.y = cameraAngle.y = angleY
         cameraDistanceGoal.value = cameraDistance.value = distance
         return
     }
-    gsap.to(cameraGoal, { x: angleX, y: angleY, duration, ease: 'power3.inOut' })
-    gsap.to(cameraDistanceGoal, { value: distance, duration, ease: 'power3.inOut' })
+    gsap.to(cameraGoal, { x: angleX, y: angleY, duration, ease })
+    gsap.to(cameraDistanceGoal, { value: distance, duration, ease })
 }
 
 function flyToPin(pin: PinEntry) {
@@ -530,7 +537,8 @@ onBeforeRender(({ delta }) => {
 
     const wheel = gesture.consumeWheel()
     if (wheel.delta !== 0) {
-        const speed = wheel.ctrl ? 0.003 : 0.015
+        // Scroll speed scales the zoom; the direction never flips here (only the timeline applies it).
+        const speed = (wheel.ctrl ? 0.003 : 0.015) * props.controls.scroll.zoomFactor
         cameraDistanceGoal.value = Math.max(8, Math.min(30, cameraDistanceGoal.value + wheel.delta * speed))
         idleTime = 0
     }

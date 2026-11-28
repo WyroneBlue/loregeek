@@ -7,7 +7,7 @@
             data-testid="explore-worlds"
             :data-scene-layout="sceneState?.layout"
             :data-scene-bg="sceneState?.background"
-            :data-watcher="watcherVisible ? view3d.settings.watcherStyle : undefined"
+            :data-watcher="watcherVisible ? GRAPHICS_PROFILES[view3d.settings.graphics].watcherStyle : undefined"
             :data-watcher-variant="watcherVisible ? watcherVariant ?? undefined : undefined"
             :data-watcher-revealed="watcherVisible && watcherRevealed ? 'true' : undefined"
             :data-stones="stonesAttr"
@@ -151,6 +151,7 @@ import type { ComponentPublicInstance } from 'vue'
 import { ArrowLeft, SlidersHorizontal } from 'lucide-vue-next'
 import type { LocationType } from '#shared/schemas'
 import type { UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
+import { GRAPHICS_PROFILES } from '~/utils/view3d'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 definePageMeta({ layoutWidth: 'full' })

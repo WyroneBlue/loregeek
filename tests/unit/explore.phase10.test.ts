@@ -110,9 +110,10 @@ describe('3D settings', () => {
         expect(again.timelineView).toBe('3d')
     })
 
-    it('carries the legacy view options over once', () => {
-        // Particle density and drift pick the nearest graphics preset; prev/next is fixed since v3 (docs/3d-parity.md).
-        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', graphics: 'standard' })
+    it('carries the legacy view options over once (graphics from the fields present only)', () => {
+        // Particle density and drift pick the nearest graphics preset (low particles weigh most: Licht);
+        // prev/next is fixed since v3 (docs/3d-parity.md).
+        expect(fromLegacyViewOptions({ scrollBehavior: 'free', scrollToNextEnabled: false, particleDensity: 'low', layoutDrift: true })).toEqual({ movement: 'free', graphics: 'fast' })
         storage.setItem(LEGACY_SETTINGS_KEY, JSON.stringify({ scrollBehavior: 'free' }))
         migrateLegacySettings(storage)
         const store = useView3dStore()

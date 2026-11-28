@@ -1,6 +1,6 @@
 <template>
     <!-- WebGL part of Aarde; only loaded through defineAsyncComponent.
-         Quality, particle density and scene theme remount the canvas. -->
+         The graphics preset and scene theme remount the canvas. -->
     <TresCanvas
         :key="canvasKey"
         :clear-color="colors.background"
@@ -20,6 +20,8 @@
             :command="command"
             :colors="colors"
             :behaviour="behaviour"
+            :controls="controls"
+            :transition="transition"
             :insets="insets"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
@@ -40,12 +42,15 @@
             @screen="$emit('stoneScreen', stone.code, $event)"
             @hover="$emit('stoneHover', stone.code, $event)"
         />
+        <!-- "Loopt het stroef?": suggests "Licht" once when the scene stays below 30 fps (useSlowGraphicsHint). -->
+        <FpsGuard v-if="fpsHintEnabled" :min-fps="fpsMinFps" @slow="onSlowFrames" />
     </TresCanvas>
 </template>
 
 <script setup lang="ts">
 import EarthGlobeScene from './EarthGlobeScene.vue'
 import HiddenStone from '../easter-eggs/HiddenStone.vue'
+import FpsGuard from '../three/FpsGuard.vue'
 import type { Location } from '#shared/schemas'
 import type { CameraCommand, WatcherScreen } from '~/types/universe'
 import type { SceneInsets } from '~/utils/sceneFraming'
@@ -70,7 +75,8 @@ defineEmits<{
     stoneHover: [code: string, over: boolean]
 }>()
 
-const { preset, motion, behaviour, colors, canvasKey } = useView3d()
+const { preset, motion, behaviour, controls, transition, colors, canvasKey } = useView3d()
+const { enabled: fpsHintEnabled, minFps: fpsMinFps, onSlow: onSlowFrames } = useSlowGraphicsHint()
 </script>
 
 <style scoped>

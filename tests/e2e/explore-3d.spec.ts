@@ -173,9 +173,10 @@ test.describe('with WebGL (only when the headless browser has it)', () => {
         const sheet = page.getByTestId('view3d-settings-sheet')
         await expect(sheet).toBeVisible()
         await sheet.getByRole('radio', { name: 'Helix' }).click()
-        await sheet.getByRole('radio', { name: 'Laag' }).click()
+        // Quality is part of the graphics preset since 3D settings v3.
+        await sheet.getByTestId('view3d-graphics').getByRole('radio', { name: 'Licht' }).click()
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
-        expect(stored).toMatchObject({ shape: 'helix', quality: 'low' })
+        expect(stored).toMatchObject({ shape: 'helix', graphics: 'fast' })
         await page.keyboard.press('Escape')
         await expect(page.locator('canvas')).toHaveCount(1)
         expect(errors).toEqual([])

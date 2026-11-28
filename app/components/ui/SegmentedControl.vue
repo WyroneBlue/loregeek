@@ -3,7 +3,8 @@
         ref="groupEl"
         role="radiogroup"
         :aria-label="label"
-        class="flex w-full gap-0.5 rounded-control bg-surface-2 p-0.75"
+        :aria-disabled="disabled || undefined"
+        :class="['flex w-full gap-0.5 rounded-control bg-surface-2 p-0.75', disabled && 'opacity-40']"
         @keydown="onKeydown"
     >
         <!-- Equal widths while the labels fit (flex-1); a longer label, such as
@@ -16,6 +17,7 @@
             role="radio"
             :aria-checked="modelValue === opt.value"
             :tabindex="opt.value === focusValue ? 0 : -1"
+            :disabled="disabled"
             :class="[
                 'h-11 min-w-fit flex-1 rounded-control-inner border px-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 modelValue === opt.value
@@ -36,6 +38,8 @@ const props = defineProps<{
     options: { value: string, label: string }[]
     /** Accessible name of the group. */
     label?: string
+    /** Shown but not changeable (e.g. overridden by "Minder beweging"); say why next to it. */
+    disabled?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -54,6 +58,7 @@ function select(value: string) {
 }
 
 function onKeydown(event: KeyboardEvent) {
+    if (props.disabled) return
     const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End']
     if (!keys.includes(event.key)) return
     event.preventDefault()

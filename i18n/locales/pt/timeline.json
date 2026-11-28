@@ -126,8 +126,10 @@
             "markWatched": "Marcar como assistido",
             "watched": "Assistido",
             "open": "Abrir",
-            "hint": "Arraste para girar · role para dar zoom · clique em um pôster · ← → para anterior e próximo",
-            "hintTouch": "Arraste para girar · faça pinça para dar zoom · toque em um pôster",
+            "hintSnap": "Role para o próximo título · arraste para girar · clique em um pôster · Home/End para o primeiro e o último",
+            "hintFree": "Role para dar zoom · arraste para girar · clique em um pôster · ← → para anterior e próximo",
+            "hintTouchSnap": "Deslize para o próximo título · arraste para girar · faça pinça para dar zoom · toque em um pôster",
+            "hintTouchFree": "Arraste para girar · faça pinça para dar zoom · toque em um pôster",
             "empty": "Nenhum título para mostrar em 3D. Mude os filtros na lista."
         },
         "overview": {

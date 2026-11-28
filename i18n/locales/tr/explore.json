@@ -65,7 +65,18 @@
         "posters": "Bu yerdeki yapımlar",
         "noTitles": "Bu yerde yapım yok",
         "hiddenMoreOther": "Daha fazla bilgi sonraki bir yapımdan sonra açılır",
-        "laterTitles": "+{n} sonraki yapım | +{n} sonraki yapım"
+        "laterTitles": "+{n} sonraki yapım | +{n} sonraki yapım",
+        "back": "{title} sayfasına dön",
+        "backTimeline": "Zaman çizelgesine dön",
+        "inTitle": "{title} içindeki yerler",
+        "hiddenName": "Gizli yer",
+        "hiddenNameNumbered": "Gizli yer {n}",
+        "lockedText": "Daha sonra tanıyacağın bir yer. Phase {phase} içindeki bir yapımdan sonra daha fazlası.",
+        "lockedTextOther": "Daha sonra tanıyacağın bir yer. Sonraki bir yapımdan sonra daha fazlası.",
+        "cameFrom": "buradan geldin",
+        "onEarth": "Dünya",
+        "notFoundTitle": "Yer bulunamadı",
+        "notFoundBody": "Bu yer yok ya da taşındı."
     },
     "three": {
         "loading": "3D yükleniyor",
@@ -91,18 +102,12 @@
             "movement": "Hareket",
             "snap": "Yapım yapım",
             "free": "Serbest",
-            "quality": "Kalite",
-            "low": "Düşük",
-            "medium": "Orta",
-            "high": "Yüksek",
-            "prevNext": "Önceki/sonraki düğmeleri",
-            "posterTitles": "Posterlerde yapım adları",
             "reducedMotion": "'Hareketi azalt' açıkken kamera uçmak yerine atlar; yıldızlar, bulutsular ve süzülme sabit durur. Bu tüm uygulama için geçerlidir.",
             "close": "Kapat",
             "groups": {
                 "display": "Görünüm",
-                "camera": "Kamera",
-                "mood": "Atmosfer",
+                "controls": "Kontroller",
+                "motion": "Animasyon",
                 "extras": "Ekstralar"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "Girdap",
                 "orbital": "Yörüngeler"
             },
-            "cardSize": "Kart boyutu",
-            "cardSizes": {
-                "small": "Küçük",
-                "medium": "Normal",
-                "large": "Büyük"
-            },
-            "phaseLabels": "Evre etiketleri",
-            "cameraAutoReset": "Kamerayı otomatik taşı",
-            "cameraAutoResetMeta": "Kamera seçilen yapıma veya dünyaya uçar. Kapalı: bıraktığın yerde kalır.",
-            "layoutDrift": "Süzülme",
-            "layoutDriftMeta": "Afişler ve dünyalar yerlerinin etrafında yavaşça süzülür.",
             "invertGlobeDrag": "Küre sürükleme yönünü ters çevir",
             "invertGlobeDragMeta": "Sürüklediğinde Dünya öbür yöne döner.",
-            "favoriteHero": "Favori kahramanla başla",
-            "favoriteHeroNone": "Yok (Buradasın'dan başla)",
+            "favoriteHero": "Favori kahraman",
             "favoriteHeroMeta": "3D zaman çizelgesi bu kahramanın ilk yapımında açılır.",
             "theme": "Sahne teması",
             "themeMeta": "Yalnızca 3D uzayı renklendirir; uygulamanın geri kalanı aynı kalır.",
@@ -143,18 +136,71 @@
                 "asgard": "Asgard",
                 "void": "Boşluk"
             },
-            "particles": "Parçacık yoğunluğu",
-            "particleLevels": {
-                "low": "Az",
-                "medium": "Normal",
-                "high": "Çok"
-            },
             "reducedMotionToggle": "Hareketi azalt",
             "easterEggs": "Gizli sürprizler",
             "easterEggsMeta": "Sonsuzluk Taşları, Gözcü ve Stan Lee",
-            "watcherStyle": "Gözcü stili",
-            "watcherSprite": "Çizim",
-            "watcher3d": "3D model"
+            "favoriteHeroPlaceholder": "Bir kahraman seç",
+            "graphics": {
+                "label": "Grafik",
+                "best": "En iyi",
+                "standard": "Standart",
+                "fast": "Hafif",
+                "meta": "Takılıyor mu? Hafif'i seç."
+            },
+            "scrollForward": {
+                "label": "Kaydırma yönü",
+                "down": "Aşağı",
+                "up": "Yukarı",
+                "meta": "Sonraki yapıma götüren kaydırma yönü."
+            },
+            "scrollSpeed": {
+                "label": "Kaydırma hızı",
+                "labelZoom": "Yakınlaştırma hızı",
+                "calm": "Sakin",
+                "normal": "Normal",
+                "fast": "Hızlı"
+            },
+            "swipeForward": {
+                "label": "Kaydırma hareketi yönü",
+                "left": "Sola",
+                "right": "Sağa",
+                "meta": "Sonraki yapıma götüren kaydırma hareketi yönü."
+            },
+            "posterClick": {
+                "label": "Postere tıklama",
+                "focus": "Önce seç",
+                "open": "Hemen aç",
+                "meta": {
+                    "focus": "İlk dokunuş yapımı seçer, ikinci dokunuş açar.",
+                    "open": "Bir dokunuş yapım sayfasını hemen açar."
+                }
+            },
+            "startAt": {
+                "label": "Başlangıç",
+                "beginning": "En baştan",
+                "resume": "Kaldığın yerden",
+                "next": "Buradasın",
+                "hero": "Favori kahraman"
+            },
+            "transition": {
+                "label": "Geçiş",
+                "smooth": "Akıcı",
+                "swift": "Çevik",
+                "cinematic": "Sinematik",
+                "cut": "Doğrudan"
+            },
+            "transitionReducedMeta": "'Hareketi azalt' açık, bu yüzden kamera her zaman atlar.",
+            "reset": "Varsayılana dön",
+            "resetDone": "3D ayarları varsayılana döndü",
+            "fpsHint": {
+                "message": "Takılıyor mu? Grafiği Hafif yap.",
+                "action": "Hafif yap"
+            },
+            "tour": {
+                "start": "Tur",
+                "stop": "Turu durdur",
+                "status": "Tur · {n}/{total} · durdurmak için dokun"
+            }
         }
     },
     "extras": {

@@ -1,4 +1,20 @@
 import { ref, toValue, watch, onUnmounted, type MaybeRef } from 'vue'
+import { flickDirection, type FlickDirection } from '~/utils/flick'
+
+/** CSS pixels per wheel line (deltaMode 1, Firefox with a mouse wheel). */
+const WHEEL_LINE_PX = 16
+
+/**
+ * Wheel delta in CSS pixels whatever the device reports: lines (deltaMode 1)
+ * and pages (2) become pixels, so thresholds mean the same everywhere. The
+ * direction is never changed here; only the timeline applies "scroll
+ * direction", so the globe zoom never flips.
+ */
+export function wheelPixels(deltaY: number, deltaMode: number, pageHeight: number): number {
+  if (deltaMode === 1) return deltaY * WHEEL_LINE_PX
+  if (deltaMode === 2) return deltaY * pageHeight
+  return deltaY
+}
 
 export interface GestureState {
   isDragging: boolean
@@ -16,6 +32,11 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
   let dragStartPos = { x: 0, y: 0 }
   let prevPos = { x: 0, y: 0 }
   let wasTap = false
+  /** performance.now() at pointer down, for the flick test. */
+  let downAt = 0
+  /** Most fingers down during this gesture; a pinch never counts as a flick. */
+  let gesturePointers = 0
+  let flick: FlickDirection | null = null
 
   const frameDelta = { x: 0, y: 0 }
   const velocityEMA = { x: 0, y: 0 }
@@ -42,6 +63,14 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     velocityEMA.y = 0
 
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (activePointers.size === 1) {
+      downAt = performance.now()
+      gesturePointers = 1
+      flick = null
+    }
+    else {
+      gesturePointers = Math.max(gesturePointers, activePointers.size)
+    }
     if (activePointers.size === 2) {
       prevPinchDist = getPinchDist()
     }
@@ -86,6 +115,7 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
       try { target.releasePointerCapture(e.pointerId) } catch { /* pointer already released */ }
     }
 
+    const single = activePointers.size === 1 && gesturePointers === 1
     activePointers.delete(e.pointerId)
     prevPinchDist = 0
 
@@ -94,6 +124,10 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
       const dy = Math.abs(e.clientY - dragStartPos.y)
       const threshold = pointerType.value === 'touch' ? 15 : 5
       wasTap = dx < threshold && dy < threshold
+      // A cancelled pointer (the browser took the gesture over) never flicks.
+      flick = single && e.type === 'pointerup'
+        ? flickDirection(e.clientX - dragStartPos.x, e.clientY - dragStartPos.y, performance.now() - downAt, e.pointerType)
+        : null
 
       isDragging.value = false
     }
@@ -108,7 +142,7 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
 
   function onWheel(e: WheelEvent) {
     e.preventDefault()
-    frameWheelDelta += e.deltaY
+    frameWheelDelta += wheelPixels(e.deltaY, e.deltaMode, window.innerHeight)
     frameWheelCtrl = e.ctrlKey || e.metaKey
   }
 
@@ -144,6 +178,13 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     const t = wasTap
     wasTap = false
     return t
+  }
+
+  /** The flick of the last single-finger touch gesture, once ('left' / 'right' physically), else null. */
+  function consumeFlick(): FlickDirection | null {
+    const f = flick
+    flick = null
+    return f
   }
 
   function getVelocity() {
@@ -194,6 +235,7 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     consumeWheel,
     consumePinch,
     consumeTap,
+    consumeFlick,
     getVelocity,
   }
 }

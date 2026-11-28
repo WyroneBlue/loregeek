@@ -629,9 +629,8 @@ function flyToOverview() {
     flyGoal(new Vector3(...center), Math.max(OVERVIEW_DISTANCE, overviewDistance(radius, 50, 12, 80)), 1.0)
 }
 
-// The camera follows the chosen world unless "Automatisch terugzetten" is off.
+// The camera follows the chosen world (always, since 3D settings v3).
 watch(() => props.selectedCode, (code) => {
-    if (!props.behaviour.follow) return
     const entry = code ? locationMeshes.find(e => e.code === code) : undefined
     if (entry) flyGoal(entry.basePos.clone(), Math.max(6, entry.radius * 8), 1.2)
     else flyToOverview()

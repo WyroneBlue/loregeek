@@ -24,10 +24,14 @@ export const useView3dStore = defineStore('view3d', () => {
     const overviewOpen = ref(true)
     const hydrated = ref(false)
     let storage: KeyValueStorage | null = null
+    /** Nothing was stored under `loregeek:3d-settings` at hydration: the first-visit auto-pick may still run. */
+    let firstVisit = false
 
     function hydrate(target: KeyValueStorage | null = getStorage()): void {
         storage = target
-        settings.value = parseView3dSettings(readJson<unknown>(storage, STORAGE_KEYS.settings3d, null))
+        const stored = readJson<unknown>(storage, STORAGE_KEYS.settings3d, null)
+        firstVisit = stored === null
+        settings.value = parseView3dSettings(stored)
         timelineView.value = parseTimelineView(readJson<unknown>(storage, STORAGE_KEYS.timelineView, null))
         overviewOpen.value = readJson<unknown>(storage, STORAGE_KEYS.timelineOverview, true) !== false
         hydrated.value = true
@@ -39,8 +43,32 @@ export const useView3dStore = defineStore('view3d', () => {
 
     function update(patch: Partial<View3dSettings>): void {
         ensureHydrated()
+        firstVisit = false
         settings.value = parseView3dSettings({ ...settings.value, ...patch })
         writeJson(storage, STORAGE_KEYS.settings3d, serializeView3dSettings(settings.value))
+    }
+
+    /**
+     * "Standaard herstellen": every 3D setting back to its default. Returns the
+     * settings before the reset, so the toast's "Ongedaan maken" can restore them.
+     */
+    function reset(): View3dSettings {
+        const before = { ...settings.value }
+        update({ ...DEFAULT_VIEW3D_SETTINGS })
+        return before
+    }
+
+    /**
+     * First visit on a weak device (software WebGL, data saver): start on
+     * "Licht" (key `fast`) and store it, so the menu shows what is used. Runs at most once,
+     * and never once settings are stored. `weakDevice` is only called when it
+     * can still matter, because probing WebGL costs a context.
+     */
+    function autoPickGraphics(weakDevice: () => boolean): void {
+        ensureHydrated()
+        if (!firstVisit) return
+        firstVisit = false
+        if (weakDevice()) update({ graphics: 'fast' })
     }
 
     function setTimelineView(view: TimelineView): void {
@@ -55,5 +83,5 @@ export const useView3dStore = defineStore('view3d', () => {
         writeJson(storage, STORAGE_KEYS.timelineOverview, open)
     }
 
-    return { settings, timelineView, overviewOpen, hydrated, hydrate, ensureHydrated, update, setTimelineView, setOverviewOpen }
+    return { settings, timelineView, overviewOpen, hydrated, hydrate, ensureHydrated, update, reset, autoPickGraphics, setTimelineView, setOverviewOpen }
 })

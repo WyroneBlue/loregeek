@@ -133,8 +133,6 @@ export const GRAPHICS_PROFILES: Readonly<Record<View3dGraphics, GraphicsProfile>
     fast: { quality: 'low', particles: 'low', watcherStyle: 'sprite', drift: false },
 })
 
-/** v2 defaults, used to fill the fields a pre-v3 blob does not carry. */
-const V2_DEFAULTS: GraphicsProfile = { quality: 'medium', particles: 'medium', watcherStyle: 'sprite', drift: false }
 /** Tie-break order: the default first, then the light preset. */
 const GRAPHICS_TIE_ORDER: readonly View3dGraphics[] = ['standard', 'fast', 'best']
 
@@ -142,10 +140,11 @@ const level = (value: View3dQuality | ParticleDensity) => VIEW3D_QUALITIES.index
 
 /**
  * The graphics preset closest to a pre-v3 blob (`quality`, `particleDensity`,
- * `watcherStyle`, `layoutDrift`). Missing or broken fields take the v2
- * defaults; the distance is a weighted L1 (quality counts double, it costs
- * the most frame time). Ties go to standard, then fast. A blob without any of
- * the four fields maps to standard.
+ * `watcherStyle`, `layoutDrift`). Only the fields present count: filling
+ * missing ones with defaults would pull a "low particles + sprite" choice
+ * (a weak device) towards standard. The distance is a weighted L1 (quality
+ * counts double, it costs the most frame time). Ties go to standard, then
+ * fast. A blob without any of the four fields maps to standard.
  */
 export function nearestGraphics(source: Record<string, unknown>): View3dGraphics {
     const hasQuality = isOneOf(VIEW3D_QUALITIES, source.quality)
@@ -153,20 +152,14 @@ export function nearestGraphics(source: Record<string, unknown>): View3dGraphics
     const hasWatcher = isOneOf(WATCHER_STYLES, source.watcherStyle)
     const hasDrift = typeof source.layoutDrift === 'boolean'
     if (!hasQuality && !hasParticles && !hasWatcher && !hasDrift) return 'standard'
-    const old: GraphicsProfile = {
-        quality: hasQuality ? source.quality as View3dQuality : V2_DEFAULTS.quality,
-        particles: hasParticles ? source.particleDensity as ParticleDensity : V2_DEFAULTS.particles,
-        watcherStyle: hasWatcher ? source.watcherStyle as WatcherStyle : V2_DEFAULTS.watcherStyle,
-        drift: hasDrift ? source.layoutDrift as boolean : V2_DEFAULTS.drift,
-    }
     let best: View3dGraphics = 'standard'
     let bestDistance = Number.POSITIVE_INFINITY
     for (const key of GRAPHICS_TIE_ORDER) {
         const profile = GRAPHICS_PROFILES[key]
-        const distance = 2 * Math.abs(level(profile.quality) - level(old.quality))
-            + Math.abs(level(profile.particles) - level(old.particles))
-            + (profile.watcherStyle === old.watcherStyle ? 0 : 1)
-            + (profile.drift === old.drift ? 0 : 1)
+        const distance = (hasQuality ? 2 * Math.abs(level(profile.quality) - level(source.quality as View3dQuality)) : 0)
+            + (hasParticles ? Math.abs(level(profile.particles) - level(source.particleDensity as ParticleDensity)) : 0)
+            + (hasWatcher && profile.watcherStyle !== source.watcherStyle ? 1 : 0)
+            + (hasDrift && profile.drift !== source.layoutDrift ? 1 : 0)
         if (distance < bestDistance) {
             best = key
             bestDistance = distance
@@ -309,6 +302,11 @@ export const TRANSITION_PROFILES: Readonly<Record<View3dTransition, TransitionPr
     cinematic: { ease: 'sine.inOut', scale: 2 },
     cut: { ease: 'none', scale: 0 },
 })
+
+/** Base ("smooth") flight to a title in the 3D timeline, in seconds. */
+export const TITLE_FLIGHT_SECONDS = 0.85
+/** Base ("smooth") flight to the overview of the whole layout, in seconds. */
+export const OVERVIEW_FLIGHT_SECONDS = 1.3
 
 /** Rapid stepping (prev/next in quick succession) never flies longer than this, so the camera keeps pace. */
 export const RAPID_FLIGHT_SECONDS = 0.4

@@ -1,6 +1,6 @@
 <template>
     <!-- WebGL part of Werelden; only loaded through defineAsyncComponent.
-         Quality, particle density and scene theme remount the canvas. -->
+         The graphics preset and scene theme remount the canvas. -->
     <TresCanvas
         :key="canvasKey"
         :clear-color="colors.background"
@@ -31,7 +31,7 @@
         <TheWatcher
             v-if="watcherPosition"
             :position="watcherPosition"
-            :watcher-style="settings.watcherStyle"
+            :watcher-style="profile.watcherStyle"
             :motion="motion"
             :revealed="watcherRevealed"
             :colors="colors"
@@ -101,7 +101,7 @@ defineEmits<{
     stoneHover: [code: string, over: boolean]
 }>()
 
-const { settings, preset, motion, behaviour, colors, canvasKey } = useView3d()
+const { settings, profile, preset, motion, behaviour, colors, canvasKey } = useView3d()
 
 // The Watcher's bust and the stones stand behind every world, however wide the layout is.
 const layoutRadius = computed(() => layoutReach(worldsLayoutPositions(settings.value.worldsLayout, props.worlds)))

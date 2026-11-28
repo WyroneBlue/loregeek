@@ -126,8 +126,10 @@
             "markWatched": "Markeer als gezien",
             "watched": "Gezien",
             "open": "Open",
-            "hint": "Sleep om te draaien · scroll om te zoomen · klik op een poster · ← → voor vorige en volgende",
-            "hintTouch": "Sleep om te draaien · knijp om te zoomen · tik op een poster",
+            "hintSnap": "Scroll voor de volgende titel · sleep om te draaien · klik op een poster · Home/End voor eerste en laatste",
+            "hintFree": "Scroll om te zoomen · sleep om te draaien · klik op een poster · ← → voor vorige en volgende",
+            "hintTouchSnap": "Veeg voor de volgende titel · sleep om te draaien · knijp om te zoomen · tik op een poster",
+            "hintTouchFree": "Sleep om te draaien · knijp om te zoomen · tik op een poster",
             "empty": "Geen titels om in 3D te tonen. Pas de filters aan in de lijst."
         },
         "overview": {

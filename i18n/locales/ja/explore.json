@@ -65,7 +65,18 @@
         "posters": "この場所の作品",
         "noTitles": "この場所の作品はありません",
         "hiddenMoreOther": "後の作品を観ると詳細が解放されます",
-        "laterTitles": "+後の作品{n}本 | +後の作品{n}本"
+        "laterTitles": "+後の作品{n}本 | +後の作品{n}本",
+        "back": "{title}に戻る",
+        "backTimeline": "タイムラインに戻る",
+        "inTitle": "{title}の場所",
+        "hiddenName": "隠された場所",
+        "hiddenNameNumbered": "隠された場所 {n}",
+        "lockedText": "後で知ることになる場所です。フェーズ{phase}の作品を観ると詳細が解放されます。",
+        "lockedTextOther": "後で知ることになる場所です。後の作品を観ると詳細が解放されます。",
+        "cameFrom": "ここから来ました",
+        "onEarth": "地球",
+        "notFoundTitle": "場所が見つかりません",
+        "notFoundBody": "この場所は存在しないか、移動しました。"
     },
     "three": {
         "loading": "3Dを読み込み中",
@@ -91,18 +102,12 @@
             "movement": "動き",
             "snap": "1作品ずつ",
             "free": "自由",
-            "quality": "画質",
-            "low": "低",
-            "medium": "中",
-            "high": "高",
-            "prevNext": "前へ/次へボタン",
-            "posterTitles": "ポスターに作品名を表示",
             "reducedMotion": "「モーションを減らす」がオンの場合、カメラは飛ばずにジャンプし、星や星雲、ドリフトは静止します。アプリ全体に適用されます。",
             "close": "閉じる",
             "groups": {
                 "display": "表示",
-                "camera": "カメラ",
-                "mood": "雰囲気",
+                "controls": "操作",
+                "motion": "アニメーション",
                 "extras": "エクストラ"
             },
             "layouts": {
@@ -117,21 +122,9 @@
                 "vortex": "渦",
                 "orbital": "軌道"
             },
-            "cardSize": "カードのサイズ",
-            "cardSizes": {
-                "small": "小",
-                "medium": "標準",
-                "large": "大"
-            },
-            "phaseLabels": "フェーズラベル",
-            "cameraAutoReset": "カメラを自動で戻す",
-            "cameraAutoResetMeta": "カメラが選んだ作品や世界へ移動します。オフにすると、置いた位置にとどまります。",
-            "layoutDrift": "ドリフト",
-            "layoutDriftMeta": "ポスターや世界がその場でゆっくり漂います。",
             "invertGlobeDrag": "地球のドラッグ方向を反転",
             "invertGlobeDragMeta": "ドラッグすると地球が逆向きに回ります。",
-            "favoriteHero": "お気に入りのヒーローから始める",
-            "favoriteHeroNone": "なし（現在地から始める）",
+            "favoriteHero": "お気に入りのヒーロー",
             "favoriteHeroMeta": "3Dタイムラインがこのヒーローの最初の作品から開きます。",
             "theme": "シーンテーマ",
             "themeMeta": "3D空間の色だけが変わり、アプリのほかの部分はそのままです。",
@@ -143,18 +136,71 @@
                 "asgard": "アスガルド",
                 "void": "ヴォイド"
             },
-            "particles": "パーティクルの密度",
-            "particleLevels": {
-                "low": "少なめ",
-                "medium": "標準",
-                "high": "多め"
-            },
             "reducedMotionToggle": "モーションを減らす",
             "easterEggs": "隠し要素",
             "easterEggsMeta": "インフィニティ・ストーン、ウォッチャー、スタン・リー",
-            "watcherStyle": "ウォッチャーの表示",
-            "watcherSprite": "イラスト",
-            "watcher3d": "3Dモデル"
+            "favoriteHeroPlaceholder": "ヒーローを選ぶ",
+            "graphics": {
+                "label": "グラフィック",
+                "best": "最高",
+                "standard": "標準",
+                "fast": "ライト",
+                "meta": "動きが重いですか？ライトを選んでください。"
+            },
+            "scrollForward": {
+                "label": "スクロール方向",
+                "down": "下",
+                "up": "上",
+                "meta": "次の作品へ進むスクロール方向です。"
+            },
+            "scrollSpeed": {
+                "label": "スクロール速度",
+                "labelZoom": "ズーム速度",
+                "calm": "ゆっくり",
+                "normal": "標準",
+                "fast": "速い"
+            },
+            "swipeForward": {
+                "label": "スワイプ方向",
+                "left": "左",
+                "right": "右",
+                "meta": "次の作品へ進むスワイプ方向です。"
+            },
+            "posterClick": {
+                "label": "ポスターのクリック",
+                "focus": "まず選択",
+                "open": "すぐ開く",
+                "meta": {
+                    "focus": "1回目のタップで作品を選び、2回目で開きます。",
+                    "open": "1回のタップで作品ページをすぐ開きます。"
+                }
+            },
+            "startAt": {
+                "label": "開始位置",
+                "beginning": "最初から",
+                "resume": "前回の続き",
+                "next": "現在地",
+                "hero": "お気に入りのヒーロー"
+            },
+            "transition": {
+                "label": "切り替え",
+                "smooth": "なめらか",
+                "swift": "軽快",
+                "cinematic": "映画風",
+                "cut": "即時"
+            },
+            "transitionReducedMeta": "「モーションを減らす」がオンのため、カメラは常にジャンプします。",
+            "reset": "初期設定に戻す",
+            "resetDone": "3D設定を初期設定に戻しました",
+            "fpsHint": {
+                "message": "動きが重いですか？グラフィックをライトにしましょう。",
+                "action": "ライトにする"
+            },
+            "tour": {
+                "start": "ツアー",
+                "stop": "ツアーを停止",
+                "status": "ツアー · {n}/{total} · タップで停止"
+            }
         }
     },
     "extras": {

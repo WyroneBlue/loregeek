@@ -2,9 +2,9 @@
 
 Every 3D and Watcher feature of the pre-rebuild app (commit `1403ab2`) next to the rebuilt app. Status: **present** (was already there after the rebuild), **restored** (was missing, brought back in this round), **changed** (on purpose different, reason given), **not restored** (with the alternative).
 
-Settings live per device in `loregeek:3d-settings` (`utils/view3d.ts`, versioned with `v: 2`). Defaults equal the rebuilt look, so nothing changes until someone opens the settings. The old `lorely:settings` blob is migrated once (`migrateLegacySettings` in `utils/storage.ts`).
+Settings live per device in `loregeek:3d-settings` (`utils/view3d.ts`, versioned with `v: 3` since 3D settings v3, see the last section). v2 blobs and the old `lorely:settings` blob are read field by field; the old blob is migrated once (`migrateLegacySettings` in `utils/storage.ts`).
 
-The settings are in the 3D settings sheet (mobile/tablet) and popover (desktop) of the 3D timeline, grouped as **Weergave**, **Camera**, **Sfeer** and **Extra's** (`components/three/View3dSettings.vue`). Werelden and Aarde now have the same sheet (dialog on desktop) with the options that apply there.
+The settings are in the 3D settings sheet (mobile/tablet) and the popover (desktop: three columns from 1200px, two below; max width min(1000px, 100vw - 48px), scrolls inside, closes on Esc and outside click, focus back to the trigger) of the 3D timeline, grouped as **Weergave** (Vorm, Graphics, Thema), **Besturing**, **Animatie** and **Extra's** (`components/three/View3dSettings.vue`). Werelden and Aarde have the same sheet (dialog on desktop) with the options that apply there.
 
 ## Layouts
 
@@ -20,21 +20,21 @@ The settings are in the 3D settings sheet (mobile/tablet) and popover (desktop) 
 | Old setting | Old behaviour | Now |
 |---|---|---|
 | `theme` (6 scene themes, `THEME_CONFIG`) | Recoloured the scene background and, via CSS variables, much of the UI | **Restored as scene theme** (Sfeer → Scènethema): background, nebulae, stars and timeline path of all three 3D scenes. **Changed:** never the UI tokens; the app keeps the MCU tokens. "Diepe ruimte" (default) is the rebuilt look. |
-| `favoriteCharacter` + `startFromSlug` (17 heroes) | The 3D timeline opened at the hero's first title | **Restored** (Camera → Start bij favoriete held). "Naar Hier ben je" still jumps to the anchor. |
-| `showPhaseLabels` | Phase headers in the old list | **Restored for 3D** (Weergave → Fase-labels): a name plate above the first poster of each phase. Default off (the rebuilt look). The list always shows its phase headers (approved design). |
-| `cardSize` (small/medium/large) | Size of the old list cards | **Restored for 3D** (Weergave → Kaartgrootte): poster scale 0.8 / 1 / 1.25; the camera distance follows. The list keeps its approved row design. |
-| `particleDensity` | Number of background particles | **Restored** (Sfeer → Deeltjesdichtheid): multiplies stars and path sparkles of the quality preset (0.45 / 1 / 1.6). Phase 10 had folded it into Kwaliteit; both exist again. |
+| `favoriteCharacter` + `startFromSlug` (17 heroes) | The 3D timeline opened at the hero's first title | **Restored**, since v3 as Besturing → Starten bij → Favoriete held (with the hero picker). "Naar Hier ben je" still jumps to the anchor. |
+| `showPhaseLabels` | Phase headers in the old list | **Changed in v3:** phase name plates above the first poster of each phase are always on (no setting). The list always shows its phase headers (approved design). |
+| `cardSize` (small/medium/large) | Size of the old list cards | **Changed in v3:** fixed at the medium poster scale (1); the framing maths keep the factor. The list keeps its approved row design. |
+| `particleDensity` | Number of background particles | **Changed in v3:** part of the graphics preset (Best high, Standaard medium, Licht low); the factors stay 0.45 / 1 / 1.6. |
 | `showEasterEggs` | Hidden extras on/off | **Present** as "Verborgen extra's" (`loregeek:hidden-extras`); now also in Extra's in the 3D sheet |
-| `watcherStyle` (sprite / 3d) | Sprite or 3D model of The Watcher | **Restored** (Extra's → Watcher-stijl, shown while extras are on) |
-| `invertGlobeDrag` | Drag direction on the Earth globe | **Restored** (Camera → Globe-sleeprichting omkeren; in the Aarde sheet and the timeline sheet) |
-| `layoutDrift` | Posters/worlds float slowly around their place | **Restored** (Camera → Drift) on the 3D timeline and Werelden; off under "Minder beweging" |
-| `cameraAutoReset` | Camera flies to the focused title / world | **Restored** (Camera → Automatisch terugzetten), default on. Off: prev/next and picking change the selection but the camera stays. |
+| `watcherStyle` (sprite / 3d) | Sprite or 3D model of The Watcher | **Changed in v3:** part of the graphics preset (Best and Standaard the 3D bust, Licht the sprite) |
+| `invertGlobeDrag` | Drag direction on the Earth globe | **Restored** (Besturing → Globe-sleeprichting omkeren; Aarde only since v3) |
+| `layoutDrift` | Posters/worlds float slowly around their place | **Changed in v3:** on with the Best graphics preset only; off under "Minder beweging" |
+| `cameraAutoReset` | Camera flies to the focused title / world | **Changed in v3:** always on (no setting). |
 | `scrollBehavior` (snap / free) | Wheel steps per title, or pans freely | **Present** as Bewegen (Per titel / Vrij). **Changed:** Vrij zooms instead of panning sideways; panning only suited the wide Phase Clusters layout, zoom works for all nine. |
-| `scrollToNextEnabled` | Prev/next buttons | **Present** (Vorige/volgende-knoppen) |
-| `reducedMotion` | Turned the 3D view off entirely | **Present and changed** in phase 10: camera jumps, stars, nebulae and drift freeze. Now also a toggle in the 3D sheet (Sfeer → Minder beweging), same app-wide setting. |
+| `scrollToNextEnabled` | Prev/next buttons | **Changed in v3:** always shown (no setting) |
+| `reducedMotion` | Turned the 3D view off entirely | **Present and changed** in phase 10: camera jumps, stars, nebulae and drift freeze. Also a toggle in the 3D sheet (Animatie → Minder beweging), same app-wide setting; it forces the transition to Direct. |
 | `language`, `autoplayTrailers` | Not 3D | Language is in Settings; autoplay trailers is outside this scope (no 3D meaning) |
 
-New in phase 10 and kept: Kwaliteit (low/medium/high presets with pixel ratio and particle caps), Titels bij posters.
+New in phase 10: Kwaliteit (low/medium/high presets with pixel ratio and particle caps), now inside the graphics preset; Titels bij posters, always on since v3.
 
 ## Camera behaviour
 
@@ -44,7 +44,7 @@ New in phase 10 and kept: Kwaliteit (low/medium/high presets with pixel ratio an
 | Auto-reset | **Restored**, see above |
 | Drift | **Restored**, see above |
 | Focus mode (fullscreen scene, Esc leaves) | **Restored** on the 3D timeline: Focusmodus button in the camera controls; hides navigation and panels, "Focus uit" button and Esc bring them back |
-| Keyboard: ←/→ and ↑/↓ prev/next, Enter opens the detail panel, Esc closes panel / focus mode | ←/→ **present**, ↑/↓ **restored**, Esc for focus mode **restored**. **Changed:** Enter is not needed; the selected-title card is always visible and its links/buttons are in the tab order. |
+| Keyboard: ←/→ and ↑/↓ prev/next, Enter opens the detail panel, Esc closes panel / focus mode | ←/→ **present**, ↑/↓ **restored**, Esc for focus mode **restored**. v3: Enter opens the focused title page, Home/End jump to the first/last title. |
 | Reset camera | **Present** (Reset, plus zoom in/out buttons on desktop) |
 | Invert globe drag | **Restored**, see above |
 
@@ -79,5 +79,18 @@ Design: `design/canon-keeper.pen`, XCpku (mobile), QSnfV (desktop), note dcgrh (
 | 2 Bottom panel / dock | Mobile: solid `bg-raised` panel with the camera buttons, selected title, prev/next and hint. Desktop: full-width solid dock and a solid side panel. Werelden and Aarde: their location panel is solid too. |
 | 3 Focus higher | The camera keeps looking at the focused poster, the frustum is shifted (`setViewOffset`) so it lands at 40% of the viewport height, centred in the free zone (`utils/sceneFraming.ts`, `composables/useSceneFraming.ts`). Applies to all nine layouts, Naar Hier ben je, prev/next, auto-reset and the overview. |
 | 4 Infinity Stone | **Changed:** no button in the band any more; the Mind Stone hides in the scene as a 3D gem (see "Other old extras"). |
-| 5 Hint | In the panel (mobile, under prev/next) and in the dock (desktop, under the camera buttons). |
+| 5 Hint | In the panel (mobile, under prev/next). Since v3 the text follows Bewegen (Per titel: swipe/scroll for the next title; Vrij: zoom). Desktop variant A shows no hint line; the same text describes the dock for assistive tech. |
 | 6 Free zone | The page measures the band and panels (`composables/useSceneInsets.ts`) and passes them to the scene as insets; the poster framing (three wide, two tall) is fitted into that zone. Dev/E2E builds expose `data-scene-insets` and `data-focus-y`. |
+
+## 3D settings v3
+
+Plan: `docs/plan-3d-settings-v3.md`; design: section "3D-INSTELLINGEN V3" in `design/canon-keeper.pen`. Fewer, clearer options.
+
+| Group | Option | Notes |
+|---|---|---|
+| Weergave | Vorm (timeline) / layout (Werelden), Graphics Best / Standaard / Licht (key `fast`), Scènethema | Graphics bundles quality, particles, Watcher style and drift (`GRAPHICS_PROFILES`). Default Standaard (= the old medium look, 3D Watcher). v2 blobs map to the nearest preset (`nearestGraphics`: weighted L1, quality counts double, ties to Standaard then Licht). A first visit on a weak device (software WebGL, data saver) starts on Licht (`utils/weakDevice.ts`; test builds only with `?autoGraphics=1`). |
+| Besturing | Bewegen, Scrollrichting, Scrollsnelheid (Aarde: zoomsnelheid), Veegrichting, Klik op poster, Starten bij (+ favoriete held), Globe-sleeprichting (Aarde) | Wheel rows only on `(any-pointer: fine)`, the swipe row only on `(any-pointer: coarse)`. Wheel deltas are normalised to pixels (`deltaMode`); direction is applied by the timeline only. Scroll speed: Rustig 100 px per step + 250 ms cooldown + zoom ×0.6, Normaal 40 px, Snel 20 px + zoom ×1.7. A quick touch flick (≥ 48 px, mostly sideways, ≤ 300 ms) steps one title in Per titel (`utils/flick.ts`); swipe direction is physical, not mirrored in RTL. Klik op poster: Eerst selecteren (second tap opens) or Direct openen. Starten bij: Het begin, Verder waar je was (`loregeek:3d-last-title`), Hier ben je (default), Favoriete held; fallback is always Hier ben je, then the first title; changing it while the view is open jumps there. |
+| Animatie | Overgang Vloeiend / Vlot / Filmisch / Direct, Minder beweging | `TRANSITION_PROFILES` / `flightProfile`: Vloeiend = the old flights (power3.inOut, 0.85 s per title, 1.3 s overview), Vlot ×0.55 power2.out, Filmisch ×2 sine.inOut, Direct 0. Rapid stepping caps at 0.4 s. Minder beweging forces Direct; the control is then disabled with a note. |
+| Extra's | Verborgen extra's | Unchanged |
+
+Also new in v3: "Standaard herstellen" (header of the desktop popover, bottom of the sheet) with an undo toast; the FPS hint "Loopt het stroef? Zet graphics op Licht." (action "Zet op Licht") (below 30 fps for a 4 s window after a 3 s warm-up, once per 30 days, `loregeek:3d-fps-hint`, `components/three/FpsGuard.vue`; test builds only with `?fpsHint=1`, which counts every window as slow); the auto-tour (Tour button next to Reset; flight per transition plus 2.5 s; any tap, wheel, key or drag stops it); watched posters slightly dimmed (never the focused one; the check mark and brighter halo stay). The graphics labels live only in i18n (key `fast`, label Licht). Removed settings: card size, phase labels, poster titles, prev/next, camera follow, drift, particles, quality and Watcher style.

@@ -8,9 +8,10 @@
  * layouts, in the timeline's own order, with a softly lit path between them.
  * Loaded lazily through UniverseCanvas; never import this from a page.
  *
- * Quality and particle density cap the star, nebula and sparkle counts and
- * the scene theme sets the colours (the canvas remounts the scene when one of
- * them changes). Under reduced motion the camera jumps instead of flying and
+ * The graphics preset caps the star, nebula and sparkle counts and the scene
+ * theme sets the colours (the canvas remounts the scene when one of them
+ * changes). Camera flights follow the chosen transition (utils/view3d.ts,
+ * flightProfile); under reduced motion the camera jumps instead of flying and
  * stars, nebulae and posters stand still (no drift either).
  *
  * Framing: the camera target lands at the centre of the free zone
@@ -36,8 +37,9 @@ import {
     type FocusPose, type SceneInsets,
 } from '~/utils/sceneFraming'
 import {
-    driftOffset, flightDuration, nebulaTint,
-    type QualityPreset, type SceneBehaviour, type SceneColors, type SceneMotion, type View3dMovement, type View3dShape,
+    driftOffset, flightProfile, nebulaTint, OVERVIEW_FLIGHT_SECONDS, TITLE_FLIGHT_SECONDS,
+    type QualityPreset, type SceneBehaviour, type SceneColors, type SceneControls, type SceneMotion,
+    type View3dMovement, type View3dShape, type View3dTransition,
 } from '~/utils/view3d'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState } from '~/types/universe'
 
@@ -47,13 +49,16 @@ const props = defineProps<{
     hoveredSlug: string | null
     shape: View3dShape
     movement: View3dMovement
-    posterTitles: boolean
     motion: SceneMotion
     preset: QualityPreset
     command: CameraCommand | null
     colors: SceneColors
     behaviour: SceneBehaviour
-    /** Poster scale (Kaartgrootte). */
+    /** "Besturing": wheel and swipe steps, scroll speed. */
+    controls: SceneControls
+    /** Camera flight style ("Overgang"). */
+    transition: View3dTransition
+    /** Poster scale; fixed at 1 since 3D settings v3 (the framing maths keep the factor). */
     cardScale: number
     /** Translated phase names at the first poster of each phase; empty = off. */
     phaseMarkers: PhaseMarker[]
@@ -182,23 +187,22 @@ function createPosterTexture(item: UniverseItem, img?: HTMLImageElement): Canvas
         }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h)
 
-        if (props.posterTitles) {
-            const shade = ctx.createLinearGradient(0, h * 0.55, 0, h)
-            shade.addColorStop(0, 'rgba(0,0,0,0)')
-            shade.addColorStop(0.4, 'rgba(0,0,0,0.6)')
-            shade.addColorStop(1, 'rgba(0,0,0,0.92)')
-            ctx.fillStyle = shade
-            ctx.fillRect(0, h * 0.55, w, h * 0.45)
-            ctx.font = 'bold 16px system-ui'
-            ctx.textAlign = 'center'
-            ctx.textBaseline = 'bottom'
-            const lines = wrapLines(ctx, name, w - 30).slice(0, 2)
-            lines.forEach((line, i) => {
-                const y = h - 14 - (lines.length - 1 - i) * 20
-                ctx.fillStyle = '#ffffff'
-                ctx.fillText(line, w / 2, y, w - 30)
-            })
-        }
+        // The title is always drawn on the poster (a fixed choice since 3D settings v3).
+        const shade = ctx.createLinearGradient(0, h * 0.55, 0, h)
+        shade.addColorStop(0, 'rgba(0,0,0,0)')
+        shade.addColorStop(0.4, 'rgba(0,0,0,0.6)')
+        shade.addColorStop(1, 'rgba(0,0,0,0.92)')
+        ctx.fillStyle = shade
+        ctx.fillRect(0, h * 0.55, w, h * 0.45)
+        ctx.font = 'bold 16px system-ui'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'bottom'
+        const lines = wrapLines(ctx, name, w - 30).slice(0, 2)
+        lines.forEach((line, i) => {
+            const y = h - 14 - (lines.length - 1 - i) * 20
+            ctx.fillStyle = '#ffffff'
+            ctx.fillText(line, w / 2, y, w - 30)
+        })
     }
     else {
         // No image (offline, blocked or missing): a phase-tinted card that
@@ -264,6 +268,19 @@ function createSoftDiscTexture(): CanvasTexture {
     const tex = new CanvasTexture(canvas)
     tex.minFilter = LinearFilter
     return tex
+}
+
+/**
+ * Resting opacity of a poster that is neither focused nor hovered (the
+ * focused one is never dimmed). Watched titles are slightly dimmed (3D
+ * settings v3, no setting), so what is still to watch stands out; their
+ * check mark and brighter halo stay, so dimming is never the only signal.
+ * Skipped ones fade much further.
+ */
+function restingOpacity(status: UniverseItem['status'] | undefined): number {
+    if (status === 'skipped') return 0.25
+    if (status === 'watched') return 0.62
+    return 0.88
 }
 
 const scene = new Group()
@@ -543,7 +560,7 @@ function buildCards() {
         const pos = positions[index] ?? new Vector3()
         const cardMat = new MeshBasicMaterial({
             map: posterTexture(item), transparent: true,
-            opacity: item.status === 'skipped' ? 0.3 : 0.95,
+            opacity: index === props.focusedIndex ? 1 : restingOpacity(item.status),
             side: FrontSide, depthWrite: false,
         })
         cardDisposables.push(cardMat)
@@ -586,7 +603,7 @@ watch(() => props.items, (next, prev) => {
     if (signature(next) !== signature(prev ?? [])) {
         buildCards()
         buildPhaseLabels()
-        if (props.behaviour.follow) flyToCard(props.focusedIndex)
+        flyToCard(props.focusedIndex)
         return
     }
     // Status changes only swap the affected poster texture.
@@ -599,19 +616,6 @@ watch(() => props.items, (next, prev) => {
         mat.needsUpdate = true
     }
     lastStatus = new Map(next.map(item => [item.slug, item.status]))
-})
-
-watch(() => props.posterTitles, () => {
-    posterTexCache.forEach(tex => tex.dispose())
-    posterTexCache.clear()
-    for (const entry of cardMeshes) {
-        const item = props.items[entry.index]
-        if (!item) continue
-        const img = item.posterUrl ? posterImageCache.get(posterProxyUrl(item.posterUrl)) : undefined
-        const mat = entry.card.material as MeshBasicMaterial
-        mat.map = posterTexture(item, img)
-        mat.needsUpdate = true
-    }
 })
 
 watch(() => props.shape, () => {
@@ -746,15 +750,24 @@ function handOverFlight() {
     cameraTweening = false
 }
 
-interface FlyTarget { center?: Vector3, distance?: number, angleX?: number, angleY?: number, duration?: number, ease?: string }
+interface FlyTarget {
+    center?: Vector3
+    distance?: number
+    angleX?: number
+    angleY?: number
+    /** Base duration in seconds (the "smooth" look); the transition scales it. */
+    duration?: number
+    /** Rapid stepping: capped short flight (RAPID_FLIGHT_SECONDS). */
+    rapid?: boolean
+}
 
 function flyTo(opts: FlyTarget) {
     killCameraTweens()
     idleTime = 0
-    const duration = flightDuration(props.motion, opts.duration ?? 1.1)
+    const { duration, ease } = flightProfile(props.transition, props.motion, opts.duration ?? 1.1, opts.rapid)
     const angleX = opts.angleX != null ? shortestAngle(camState.angleX, opts.angleX) : undefined
     if (duration === 0) {
-        // Reduced motion: the camera jumps to the end state.
+        // Reduced motion or "Direct": the camera jumps to the end state.
         if (opts.center) cameraCenter.copy(opts.center)
         if (opts.distance != null) camState.distance = opts.distance
         if (opts.angleY != null) camState.angleY = opts.angleY
@@ -767,7 +780,6 @@ function flyTo(opts: FlyTarget) {
     flightEnd.distance = opts.distance ?? camState.distance
     flightEnd.angleX = angleX ?? camState.angleX
     flightEnd.angleY = opts.angleY ?? camState.angleY
-    const ease = opts.ease ?? 'power3.inOut'
     camTl = gsap.timeline({ onComplete: () => {
         camTl = null
         syncTargetsAndRelease()
@@ -801,19 +813,19 @@ function flyToCard(index: number) {
         distance: pose.distance,
         angleX: pose.angleX,
         angleY: pose.angleY,
-        duration: rapid ? 0.4 : 0.85,
-        ease: rapid ? 'power2.out' : 'power3.inOut',
+        duration: TITLE_FLIGHT_SECONDS,
+        rapid,
     })
 }
 
 function flyToOverview() {
     const { center, radius } = boundsOf(positions.map(p => [p.x, p.y, p.z]))
-    flyTo({ center: new Vector3(...center), distance: overviewDistance(radius, FOV), angleY: 0.28, duration: 1.3 })
+    flyTo({ center: new Vector3(...center), distance: overviewDistance(radius, FOV), angleY: 0.28, duration: OVERVIEW_FLIGHT_SECONDS })
 }
 
-// Camera follows the focused title unless "Automatisch terugzetten" is off.
+// The camera always follows the focused title (a fixed choice since 3D settings v3).
 watch(() => props.focusedIndex, (index) => {
-    if (props.behaviour.follow) flyToCard(index)
+    flyToCard(index)
 })
 
 watch(() => props.command, (command) => {
@@ -853,6 +865,14 @@ onUnmounted(() => {
 })
 
 let wheelAccum = 0
+/** performance.now() until which the wheel is ignored after a title step (scroll speed "Rustig"). */
+let wheelCooldownUntil = 0
+
+/** One title forward (+1) or back (-1) from the focused one, as the user asked by wheel or flick. */
+function stepFocus(delta: number) {
+    const next = stepIndex(props.focusedIndex, delta, cardMeshes.length)
+    if (next !== props.focusedIndex) emit('update:focusedIndex', next)
+}
 
 const _rigCam: [number, number, number] = [0, 0, 0]
 const _dollyPoint = new Vector3()
@@ -946,11 +966,16 @@ const _projected = new Vector3()
 let focusReportIn = 0
 let lastFocusY = -1
 
+/** Below this opacity a poster has faded out of the way (it stands in front of the focused one) and lets taps through. */
+const PICKABLE_OPACITY = 0.15
+
 function pick(): number | null {
     if (!camera.value) return null
     pointerVec.set(gesture.pointer.x, gesture.pointer.y)
     raycaster.setFromCamera(pointerVec, camera.value)
-    const hit = raycaster.intersectObjects(clickTargets, false).find(i => typeof i.object.userData.index === 'number')
+    const hit = raycaster.intersectObjects(clickTargets, false).find(i =>
+        typeof i.object.userData.index === 'number'
+        && ((i.object as Mesh).material as MeshBasicMaterial).opacity >= PICKABLE_OPACITY)
     return hit ? (hit.object.userData.index as number) : null
 }
 
@@ -983,16 +1008,26 @@ onBeforeRender(({ delta }) => {
             zoomBy(Math.max(0.05, 1 + (wheel.delta * 0.004) / Math.max(1, targetDistance)), props.movement === 'snap' ? 'focused' : 'cursor')
         }
         else if (props.movement === 'snap') {
-            wheelAccum += wheel.delta
-            if (Math.abs(wheelAccum) >= 40) {
-                const next = stepIndex(props.focusedIndex, wheelAccum > 0 ? 1 : -1, cardMeshes.length)
+            // Per titel: wheel pixels add up to one step ("Scrollsnelheid"); the
+            // direction setting decides which way is forward. During the
+            // cooldown after a step the rest of a long trackpad swipe is dropped.
+            const { step, cooldownMs } = props.controls.scroll
+            const now = performance.now()
+            if (now < wheelCooldownUntil) {
                 wheelAccum = 0
-                if (next !== props.focusedIndex) emit('update:focusedIndex', next)
+            }
+            else {
+                wheelAccum += wheel.delta
+                if (Math.abs(wheelAccum) >= step) {
+                    stepFocus((wheelAccum > 0 ? 1 : -1) * props.controls.wheelStep)
+                    wheelAccum = 0
+                    wheelCooldownUntil = now + cooldownMs
+                }
             }
         }
         else {
             // A fast inward flick can push the factor to 0 or below; keep a small positive step (as pinch does).
-            zoomBy(Math.max(0.05, 1 + (wheel.delta * 0.02) / Math.max(1, targetDistance)), 'cursor')
+            zoomBy(Math.max(0.05, 1 + (wheel.delta * 0.02 * props.controls.scroll.zoomFactor) / Math.max(1, targetDistance)), 'cursor')
         }
     }
 
@@ -1007,6 +1042,15 @@ onBeforeRender(({ delta }) => {
         momentum.y = vel.y
     }
     wasDraggingPrev = gesture.isDragging.value
+
+    // Swipe: a quick sideways touch flick steps one title in Per titel (its
+    // short drag is undone by the flight); in Vrij it stays a rotation.
+    const flick = gesture.consumeFlick()
+    if (flick && props.movement === 'snap') {
+        momentum.x = 0
+        momentum.y = 0
+        stepFocus(flick === 'left' ? props.controls.swipeStep : -props.controls.swipeStep)
+    }
 
     if (!gesture.isDragging.value && !cameraTweening && (Math.abs(momentum.x) > 0.0001 || Math.abs(momentum.y) > 0.0001)) {
         targetAngle.x -= momentum.x * sens
@@ -1103,7 +1147,7 @@ onBeforeRender(({ delta }) => {
         card.scale.lerp(_scaleTarget.set(targetScale, targetScale, 1), damp(focused ? 0.18 : 0.12, delta))
         halo.scale.copy(card.scale)
 
-        const baseOpacity = focused || hover ? 1 : item?.status === 'skipped' ? 0.25 : 0.88
+        const baseOpacity = focused || hover ? 1 : restingOpacity(item?.status)
         const targetOpacity = baseOpacity * (1 - occlude * 0.97)
         cardMat.opacity += (targetOpacity - cardMat.opacity) * damp(0.18, delta)
 
@@ -1129,7 +1173,7 @@ onBeforeRender(({ delta }) => {
         })
     }
 
-    // Test hook (dev/E2E builds): where the focused poster sits on screen.
+    // Test hook (dev/E2E builds): where the focused poster (and the next one) sit on screen.
     if (testHooks && focusedEntry && camera.value && (focusReportIn -= delta) <= 0) {
         focusReportIn = 0.2
         camera.value.updateMatrixWorld()
@@ -1138,6 +1182,17 @@ onBeforeRender(({ delta }) => {
         // Both axes on the canvas itself (the host only carries data-focus-y).
         canvasEl.dataset.focusX = String(Math.round(((_projected.x + 1) / 2) * 1000) / 1000)
         canvasEl.dataset.focusY = String(ratio)
+        // The next poster too, so poster-click tests can tap a title that is not focused.
+        const nextEntry = cardMeshes[props.focusedIndex + 1]
+        if (nextEntry) {
+            _projected.copy(nextEntry.card.position).project(camera.value)
+            canvasEl.dataset.nextX = String(Math.round(((_projected.x + 1) / 2) * 1000) / 1000)
+            canvasEl.dataset.nextY = String(Math.round(((1 - _projected.y) / 2) * 1000) / 1000)
+        }
+        else {
+            delete canvasEl.dataset.nextX
+            delete canvasEl.dataset.nextY
+        }
         if (ratio !== lastFocusY) {
             lastFocusY = ratio
             emit('focusY', ratio)
