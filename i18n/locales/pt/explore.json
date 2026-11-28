@@ -203,6 +203,12 @@
                 "start": "Tour",
                 "stop": "Parar tour",
                 "status": "Tour · {n} de {total} · toque para parar"
+            },
+            "dock": {
+                "label": "Barra inferior",
+                "detailed": "Detalhada",
+                "simple": "Simples",
+                "meta": "Detalhada mostra a linha do tempo inteira: visto, perdido, pulado e onde você está."
             }
         }
     },

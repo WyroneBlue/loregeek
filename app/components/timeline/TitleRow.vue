@@ -27,8 +27,12 @@
                             data-testid="row-title"
                         >{{ title.title }}</span>
                         <span class="text-meta text-fg-muted desktop:text-sm">{{ meta }}</span>
+                        <span v-if="missed" class="flex items-center gap-1.5 text-meta font-semibold text-accent" data-testid="row-missed">
+                            <CircleX class="size-3.5 shrink-0" aria-hidden="true" />
+                            {{ $t('timeline.row.missed') }}
+                        </span>
                         <span
-                            v-if="status === 'queued' || status === 'skipped'"
+                            v-else-if="status === 'queued' || status === 'skipped'"
                             :class="['flex items-center gap-1.5 text-meta font-semibold', status === 'queued' ? 'text-queued' : 'text-skipped']"
                         >
                             <component :is="TITLE_STATUS_ICON[status]" class="size-3.5 shrink-0" aria-hidden="true" />
@@ -43,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { CircleX } from 'lucide-vue-next'
 import type { McuTitle } from '#shared/schemas'
 import { TimelineHereMarker } from '#components'
 
@@ -53,10 +58,12 @@ withDefaults(defineProps<{
     meta: string
     /** Renders the "Hier ben je" card around the row. */
     here?: boolean
+    /** Passed without watching (before the last watched title). */
+    missed?: boolean
     hereLabel?: string
     /** Line segment colour: done = before the marker, here = the marker, todo = after it. */
     line?: 'done' | 'here' | 'todo'
-}>(), { here: false, hereLabel: '', line: 'todo' })
+}>(), { here: false, missed: false, hereLabel: '', line: 'todo' })
 
 defineEmits<{ toggle: [] }>()
 

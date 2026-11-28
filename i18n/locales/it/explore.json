@@ -203,6 +203,12 @@
                 "start": "Tour",
                 "stop": "Ferma tour",
                 "status": "Tour · {n} di {total} · tocca per fermare"
+            },
+            "dock": {
+                "label": "Barra inferiore",
+                "detailed": "Dettagliata",
+                "simple": "Semplice",
+                "meta": "Dettagliata mostra tutta la timeline: visti, persi, saltati e dove sei."
             }
         }
     },

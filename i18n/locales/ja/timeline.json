@@ -79,11 +79,12 @@
         },
         "here": {
             "label": "現在地",
-            "labelStory": "現在地 · まだ観ていない最初の作品"
+            "labelStory": "現在地 · 最後に観た作品の次"
         },
         "row": {
             "queued": "視聴予定に追加済み",
             "skipped": "スキップ済み · 進捗に含まれません",
+            "missed": "見逃し",
             "released": "{year}年公開"
         },
         "empty": {
@@ -119,6 +120,8 @@
             "3d": "3D",
             "previous": "前へ：{title}",
             "next": "次へ：{title}",
+            "previousShort": "前へ",
+            "nextShort": "次へ",
             "hereLabel": "現在地 · {phase}",
             "hereLabelLong": "現在地 · {phase}、作品 {n}/{total}",
             "phaseLabelLong": "{phase}、作品 {n}/{total}",

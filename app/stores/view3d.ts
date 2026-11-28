@@ -22,6 +22,8 @@ export const useView3dStore = defineStore('view3d', () => {
     const timelineView = ref<TimelineView>(DEFAULT_TIMELINE_VIEW)
     /** Desktop 3D timeline: the "Overzicht" panel; open unless the user collapsed it. */
     const overviewOpen = ref(true)
+    /** Desktop 3D timeline: the island shows the scrubber with legend, or just previous/next. */
+    const dockMode = ref<'detailed' | 'simple'>('detailed')
     const hydrated = ref(false)
     let storage: KeyValueStorage | null = null
     /** Nothing was stored under `loregeek:3d-settings` at hydration: the first-visit auto-pick may still run. */
@@ -34,6 +36,7 @@ export const useView3dStore = defineStore('view3d', () => {
         settings.value = parseView3dSettings(stored)
         timelineView.value = parseTimelineView(readJson<unknown>(storage, STORAGE_KEYS.timelineView, null))
         overviewOpen.value = readJson<unknown>(storage, STORAGE_KEYS.timelineOverview, true) !== false
+        dockMode.value = readJson<unknown>(storage, STORAGE_KEYS.timelineDock, 'detailed') === 'simple' ? 'simple' : 'detailed'
         hydrated.value = true
     }
 
@@ -83,5 +86,11 @@ export const useView3dStore = defineStore('view3d', () => {
         writeJson(storage, STORAGE_KEYS.timelineOverview, open)
     }
 
-    return { settings, timelineView, overviewOpen, hydrated, hydrate, ensureHydrated, update, reset, autoPickGraphics, setTimelineView, setOverviewOpen }
+    function setDockMode(mode: 'detailed' | 'simple'): void {
+        ensureHydrated()
+        dockMode.value = mode
+        writeJson(storage, STORAGE_KEYS.timelineDock, mode)
+    }
+
+    return { settings, timelineView, overviewOpen, dockMode, hydrated, hydrate, ensureHydrated, update, reset, autoPickGraphics, setTimelineView, setOverviewOpen, setDockMode }
 })

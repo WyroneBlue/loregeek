@@ -331,22 +331,46 @@
     from { transform: translateX(calc(-30% * var(--lg-vt-dir, 1))); filter: brightness(0.6); }
 }
 
-/* Poster morph (shared element, useSharedPoster): the timeline row's poster
-   grows into the title page's poster (desktop) or its full-bleed hero
-   (phone, tablet), and back. It flies above the screen transition with the
-   push duration; both snapshots cover the morphing box, so a portrait poster
-   and a landscape hero crossfade without stretching. */
+/* Poster morph (shared element, useSharedPoster): the poster (a timeline
+   row, or the focused 3D card) grows into the title page's poster (desktop)
+   or its full-bleed hero (phone, tablet), and back. A calm 520 ms flight with
+   a soft landing; both snapshots cover the morphing box, so a portrait poster
+   and a landscape hero crossfade without stretching. The old image fades out
+   early and the new one in late, so the two never show as a double image. */
 ::view-transition-group(title-poster) {
-    animation-duration: var(--lg-dur-push);
-    animation-timing-function: var(--lg-ease-out);
+    animation-duration: var(--lg-dur-morph);
+    animation-timing-function: var(--lg-ease-morph);
 }
 
 ::view-transition-old(title-poster),
 ::view-transition-new(title-poster) {
     height: 100%;
     object-fit: cover;
-    animation-duration: var(--lg-dur-push);
-    animation-timing-function: var(--lg-ease-out);
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(title-poster) {
+    animation: lg-morph-out calc(var(--lg-dur-morph) * 0.6) var(--lg-ease-in) both;
+}
+
+::view-transition-new(title-poster) {
+    animation: lg-morph-in calc(var(--lg-dur-morph) * 0.6) var(--lg-ease-out) calc(var(--lg-dur-morph) * 0.25) both;
+}
+
+@keyframes lg-morph-out {
+    to { opacity: 0; }
+}
+
+@keyframes lg-morph-in {
+    from { opacity: 0; }
+}
+
+/* While a poster morphs, the screen behind it moves with it (same duration
+   and curve) instead of flashing past in 150 ms. */
+:root[data-vt-morph]::view-transition-old(root),
+:root[data-vt-morph]::view-transition-new(root) {
+    animation-duration: var(--lg-dur-morph);
+    animation-timing-function: var(--lg-ease-morph);
 }
 
 /* Right-to-left locales push from the left. */

@@ -34,6 +34,9 @@
     --lg-dur-toast-out: 200ms;
     --lg-dur-tab: 150ms;
     --lg-dur-push: 350ms;
+    /* Poster morph (shared element): a longer, calmer flight; the screen behind follows it. */
+    --lg-dur-morph: 520ms;
+    --lg-ease-morph: cubic-bezier(0.2, 0, 0, 1);
     --lg-dur-list-in: 250ms;
     --lg-dur-list-out: 200ms;
     --lg-dur-stagger: 30ms;
@@ -55,6 +58,7 @@
         --lg-dur-toast-out: 1ms;
         --lg-dur-tab: 1ms;
         --lg-dur-push: 1ms;
+        --lg-dur-morph: 1ms;
         --lg-dur-list-in: 1ms;
         --lg-dur-list-out: 1ms;
         --lg-dur-stagger: 0ms;
@@ -71,6 +75,7 @@
     --lg-dur-toast-out: 1ms;
     --lg-dur-tab: 1ms;
     --lg-dur-push: 1ms;
+    --lg-dur-morph: 1ms;
     --lg-dur-list-in: 1ms;
     --lg-dur-list-out: 1ms;
     --lg-dur-stagger: 0ms;

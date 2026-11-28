@@ -41,7 +41,7 @@ import {
     type QualityPreset, type SceneBehaviour, type SceneColors, type SceneControls, type SceneMotion,
     type View3dMovement, type View3dShape, type View3dTransition,
 } from '~/utils/view3d'
-import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState } from '~/types/universe'
+import type { CameraCommand, PhaseMarker, ScreenRect, UniverseItem, UniverseSceneState } from '~/types/universe'
 
 const props = defineProps<{
     items: UniverseItem[]
@@ -74,6 +74,8 @@ const emit = defineEmits<{
     state: [state: UniverseSceneState]
     /** Dev/E2E builds only: the focused poster's height on screen as a share of the canvas. */
     focusY: [ratio: number]
+    /** Where the focused poster sits on screen (CSS px), for the poster morph to the title page. */
+    focusRect: [rect: ScreenRect]
 }>()
 
 const { showFps, sample } = useRenderStats()
@@ -965,6 +967,10 @@ const _orbit: [number, number, number] = [0, 0, 0]
 const _projected = new Vector3()
 let focusReportIn = 0
 let lastFocusY = -1
+const _corner = new Vector3()
+let rectReportIn = 0
+let lastRectKey = ''
+const CARD_CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const
 
 /** Below this opacity a poster has faded out of the way (it stands in front of the focused one) and lets taps through. */
 const PICKABLE_OPACITY = 0.15
@@ -1196,6 +1202,39 @@ onBeforeRender(({ delta }) => {
         if (ratio !== lastFocusY) {
             lastFocusY = ratio
             emit('focusY', ratio)
+        }
+    }
+
+    // The focused poster's box on screen: the page lays an HTML copy over it
+    // while it morphs into the title page (useSharedPoster).
+    if (focusedEntry && camera.value && (rectReportIn -= delta) <= 0) {
+        rectReportIn = 0.15
+        camera.value.updateMatrixWorld()
+        const card = focusedEntry.card
+        card.updateMatrixWorld()
+        const box = canvasEl.getBoundingClientRect()
+        let minX = Infinity
+        let minY = Infinity
+        let maxX = -Infinity
+        let maxY = -Infinity
+        let inFront = true
+        for (const [cx, cy] of CARD_CORNERS) {
+            _corner.set((cx * CARD_W) / 2, (cy * CARD_H) / 2, 0).applyMatrix4(card.matrixWorld).project(camera.value)
+            if (_corner.z > 1) inFront = false
+            const px = box.left + ((_corner.x + 1) / 2) * box.width
+            const py = box.top + ((1 - _corner.y) / 2) * box.height
+            minX = Math.min(minX, px)
+            minY = Math.min(minY, py)
+            maxX = Math.max(maxX, px)
+            maxY = Math.max(maxY, py)
+        }
+        if (inFront) {
+            const rect = { x: Math.round(minX), y: Math.round(minY), width: Math.round(maxX - minX), height: Math.round(maxY - minY) }
+            const key = `${rect.x},${rect.y},${rect.width},${rect.height}`
+            if (key !== lastRectKey) {
+                lastRectKey = key
+                emit('focusRect', rect)
+            }
         }
     }
 

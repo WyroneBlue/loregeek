@@ -79,11 +79,12 @@
         },
         "here": {
             "label": "Buradasın",
-            "labelStory": "Buradasın · izlemediğin ilk yapım"
+            "labelStory": "Buradasın · son izlediğinden sonra"
         },
         "row": {
             "queued": "Sıranda",
             "skipped": "Atlandı · sayılmaz",
+            "missed": "Kaçırıldı",
             "released": "çıkış {year}"
         },
         "empty": {
@@ -119,6 +120,8 @@
             "3d": "3D",
             "previous": "Önceki: {title}",
             "next": "Sonraki: {title}",
+            "previousShort": "Önceki",
+            "nextShort": "Sonraki",
             "hereLabel": "Buradasın · {phase}",
             "hereLabelLong": "Buradasın · {phase}, yapım {n}/{total}",
             "phaseLabelLong": "{phase}, yapım {n}/{total}",

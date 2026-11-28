@@ -23,7 +23,7 @@
         >
             <div class="absolute inset-0" aria-hidden="true" data-scene-layer>
                 <UniverseCanvas
-                    v-if="items.length > 0"
+                    v-if="items.length > 0 && !deferScene"
                     :items="sceneItems"
                     :focused-index="focusedIndex"
                     :hovered-slug="hoveredSlug"
@@ -38,6 +38,7 @@
                     @update:focused-index="focus($event)"
                     @state="sceneState = $event"
                     @focus-y="focusY = $event"
+                    @focus-rect="sceneRect = $event"
                     @watcher-found="onWatcherFound"
                     @watcher-screen="watcherScreen = $event"
                     @watcher-variant="watcherVariant = $event"
@@ -46,6 +47,12 @@
                     @stone-screen="onStoneScreen"
                     @stone-hover="onStoneHover"
                 />
+            </div>
+
+            <!-- Poster morph (useSharedPoster): while the focused poster flies to or
+                 from its title page, an HTML copy lies exactly over the WebGL card. -->
+            <div v-if="posterGhost" class="pointer-events-none fixed overflow-hidden rounded-poster" :style="posterGhost.style" aria-hidden="true" data-testid="poster-ghost">
+                <img v-if="posterGhost.src" :src="posterGhost.src" alt="" class="size-full object-cover" decoding="sync">
             </div>
 
             <!-- The Watcher, when he is in view: a labelled button over him. -->
@@ -156,7 +163,7 @@
                             data-testid="selected-title"
                         >
                             <NuxtLink :to="`/title/${focused.title.slug}`" class="flex min-w-0 flex-1 items-center gap-3 rounded-control-inner">
-                                <span class="w-13 shrink-0" :style="posterStyle(focused.title.slug)"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
+                                <span class="w-13 shrink-0"><UiPoster :src="focused.title.poster_url" alt="" size="fill" /></span>
                                 <span class="flex min-w-0 flex-1 flex-col gap-0.75">
                                     <span class="text-xs font-semibold text-accent">{{ focusLabel(false) }}</span>
                                     <span class="truncate text-[1.0625rem] font-semibold text-fg" data-testid="selected-title-name">{{ focused.title.title }}</span>
@@ -345,7 +352,7 @@
                         :aria-label="focused.title.title"
                         data-testid="selected-title-desktop"
                     >
-                        <NuxtLink :to="`/title/${focused.title.slug}`" class="w-12 shrink-0 rounded-poster" tabindex="-1" aria-hidden="true" :style="posterStyle(focused.title.slug)">
+                        <NuxtLink :to="`/title/${focused.title.slug}`" class="w-12 shrink-0 rounded-poster" tabindex="-1" aria-hidden="true">
                             <UiPoster :src="focused.title.poster_url" alt="" size="fill" />
                         </NuxtLink>
                         <div class="flex min-w-0 flex-1 flex-col gap-1">
@@ -375,23 +382,32 @@
                         <button
                             type="button"
                             :disabled="!previous"
-                            class="flex h-12 shrink-0 items-center gap-1.5 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible"
+                            :class="[DOCK_STEP, simpleDock ? 'min-w-0 max-w-[45%] pe-3' : 'shrink-0']"
                             :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
                             data-testid="focus-prev-desktop"
                             @click="step(-1)"
                         >
                             <ChevronLeft class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                             <span class="w-7 shrink-0"><UiPoster :src="previous?.title.poster_url" alt="" size="fill" /></span>
+                            <span v-if="simpleDock" class="flex min-w-0 flex-col items-start text-start">
+                                <span class="text-xs text-fg-muted">{{ $t('timeline.view.previousShort') }}</span>
+                                <span class="max-w-full truncate text-sm font-semibold">{{ previous?.title.title }}</span>
+                            </span>
                         </button>
-                        <TimelineUniverseScrubber :items="items" :groups="phases" :focused-index="focusedIndex" :here-slug="hereSlug" @focus="focus" />
+                        <TimelineUniverseScrubber v-if="!simpleDock" :items="items" :groups="phases" :focused-index="focusedIndex" :here-slug="hereSlug" @focus="focus" />
+                        <span v-else class="flex-1" />
                         <button
                             type="button"
                             :disabled="!next"
-                            class="flex h-12 shrink-0 items-center gap-1.5 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible"
+                            :class="[DOCK_STEP, simpleDock ? 'min-w-0 max-w-[45%] ps-3' : 'shrink-0']"
                             :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
                             data-testid="focus-next-desktop"
                             @click="step(1)"
                         >
+                            <span v-if="simpleDock" class="flex min-w-0 flex-col items-end text-end">
+                                <span class="text-xs text-fg-muted">{{ $t('timeline.view.nextShort') }}</span>
+                                <span class="max-w-full truncate text-sm font-semibold">{{ next?.title.title }}</span>
+                            </span>
                             <span class="w-7 shrink-0"><UiPoster :src="next?.title.poster_url" alt="" size="fill" /></span>
                             <ChevronRight class="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                         </button>
@@ -523,7 +539,22 @@ watch(() => props.items[focusedIndex.value]?.title.slug, (slug) => {
 watch(() => `${settings.value.startAt}|${settings.value.favoriteHero ?? ''}`, () => {
     focus(openingIndex())
 })
-const { posterStyle } = useSharedPoster()
+const { slug: morphingSlug, sceneRect, posterStyle } = useSharedPoster()
+/** The focused 3D poster's box while it morphs to or from the title page (an HTML copy over the WebGL card). */
+// Arriving with a poster morph (back from its title page), the scene starts
+// only after the transition: building it would stall the animation. The HTML
+// copy keeps standing in for the poster until the scene has drawn.
+const deferScene = ref(Boolean(morphingSlug.value))
+const holdGhost = ref(Boolean(morphingSlug.value))
+watch(morphingSlug, (slug) => {
+    if (!slug) deferScene.value = false
+})
+const posterGhost = computed(() => {
+    const entry = focused.value
+    const rect = sceneRect.value
+    if (!entry || !rect || (morphingSlug.value !== entry.title.slug && !holdGhost.value)) return null
+    return { src: entry.title.poster_url, style: { left: `${rect.x}px`, top: `${rect.y}px`, width: `${rect.width}px`, height: `${rect.height}px`, ...posterStyle(entry.title.slug) } }
+})
 // The HTML around the scene (with the poster that morphs) is ready on mount;
 // the scene itself fades in, so the screen transition need not wait for it.
 onMounted(() => nextTick(() => viewTransitionControl.ready()))
@@ -539,6 +570,13 @@ watch(() => props.items.map(entry => entry.title.slug), (slugs, previous) => {
 })
 
 const sceneState = ref<UniverseSceneState | null>(null)
+// The scene's first report: it has drawn, so the morph's stand-in can go.
+watch(sceneState, (state) => {
+    if (state && holdGhost.value && !morphingSlug.value) holdGhost.value = false
+})
+watch(morphingSlug, (slug) => {
+    if (!slug && sceneState.value) holdGhost.value = false
+})
 
 // Phase labels: the translated phase name at the first poster of each phase (always on since 3D settings v3).
 const phaseMarkers = computed<PhaseMarker[]>(() => {
@@ -571,6 +609,10 @@ const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
 /** Key caps shown next to Focus and Focus uit (key names, not translated). */
 const FOCUS_KEY = 'F'
 const EXIT_KEY = 'Esc'
+
+/** Bottom island: the full scrubber, or just previous/next with their titles (Weergave → Onderbalk). */
+const simpleDock = computed(() => view3d.dockMode === 'simple')
+const DOCK_STEP = 'flex h-12 items-center gap-2 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible'
 
 /** Desktop variant A: one style for every floating toolbar and its buttons. */
 const TOOLBAR = 'pointer-events-auto absolute flex items-center gap-1 rounded-card border border-border bg-bg-raised p-1 shadow-raised'

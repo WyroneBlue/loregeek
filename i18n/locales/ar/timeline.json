@@ -79,11 +79,12 @@
         },
         "here": {
             "label": "أنت هنا",
-            "labelStory": "أنت هنا · أول عمل لم تشاهده"
+            "labelStory": "أنت هنا · بعد آخر عمل شاهدته"
         },
         "row": {
             "queued": "في قائمة انتظارك",
             "skipped": "تم التخطي · لا يُحتسب",
+            "missed": "فاتك",
             "released": "إصدار {year}"
         },
         "empty": {
@@ -119,6 +120,8 @@
             "3d": "3D",
             "previous": "السابق: {title}",
             "next": "التالي: {title}",
+            "previousShort": "السابق",
+            "nextShort": "التالي",
             "hereLabel": "أنت هنا · {phase}",
             "hereLabelLong": "أنت هنا · {phase}، العمل {n} من {total}",
             "phaseLabelLong": "{phase}، العمل {n} من {total}",

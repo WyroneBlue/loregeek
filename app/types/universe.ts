@@ -38,6 +38,14 @@ export interface UniverseSceneState {
  */
 export type WatcherVariant = 'model' | 'figure' | 'sprite'
 
+/** A box on screen in CSS pixels (viewport coordinates). */
+export interface ScreenRect {
+    x: number
+    y: number
+    width: number
+    height: number
+}
+
 /** Where The Watcher is on screen (client pixels), for his HTML button. */
 export interface WatcherScreen {
     x: number

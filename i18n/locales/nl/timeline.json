@@ -79,11 +79,12 @@
         },
         "here": {
             "label": "Hier ben je",
-            "labelStory": "Hier ben je · eerste die je nog niet zag"
+            "labelStory": "Hier ben je · na de laatste die je zag"
         },
         "row": {
             "queued": "In wachtrij",
             "skipped": "Overgeslagen · telt niet mee",
+            "missed": "Gemist",
             "released": "uit {year}"
         },
         "empty": {
@@ -119,6 +120,8 @@
             "3d": "3D",
             "previous": "Vorige: {title}",
             "next": "Volgende: {title}",
+            "previousShort": "Vorige",
+            "nextShort": "Volgende",
             "hereLabel": "Hier ben je · {phase}",
             "hereLabelLong": "Hier ben je · {phase}, titel {n} van {total}",
             "phaseLabelLong": "{phase}, titel {n} van {total}",

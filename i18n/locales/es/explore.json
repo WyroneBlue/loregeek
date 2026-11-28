@@ -203,6 +203,12 @@
                 "start": "Recorrido",
                 "stop": "Detener recorrido",
                 "status": "Recorrido · {n} de {total} · toca para detener"
+            },
+            "dock": {
+                "label": "Barra inferior",
+                "detailed": "Detallada",
+                "simple": "Sencilla",
+                "meta": "Detallada muestra toda la línea temporal: visto, perdido, omitido y dónde estás."
             }
         }
     },

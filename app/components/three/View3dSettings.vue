@@ -52,6 +52,19 @@
                 <!-- The way out when the scene stutters; nothing to suggest once Licht is on. Labels live only in i18n (key `fast`). -->
                 <p v-if="settings.graphics !== 'fast'" :id="`${uid}-graphics-meta`" class="text-meta text-fg-muted">{{ $t('three.settings.graphics.meta') }}</p>
             </div>
+            <!-- Desktop only: the bottom island (variant A) in full or plain. -->
+            <div v-if="scene === 'timeline'" class="hidden flex-col gap-2 desktop:flex">
+                <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.dock.label') }}</p>
+                <UiSegmentedControl
+                    :model-value="store.dockMode"
+                    :options="dockOptions"
+                    :label="$t('three.settings.dock.label')"
+                    :aria-describedby="`${uid}-dock-meta`"
+                    data-testid="view3d-dock"
+                    @update:model-value="store.setDockMode($event === 'simple' ? 'simple' : 'detailed')"
+                />
+                <p :id="`${uid}-dock-meta`" class="text-meta text-fg-muted">{{ $t('three.settings.dock.meta') }}</p>
+            </div>
             <div class="flex flex-col gap-2">
                 <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.theme') }}</p>
                 <ThreeOptionGrid
@@ -281,6 +294,10 @@ const worldsLayoutOptions = computed(() => WORLDS_LAYOUTS.map(value => ({ value,
 const themeOptions = computed(() => SCENE_THEMES.map(value => ({ value, label: t(`three.settings.themes.${value}`) })))
 const swatch = (theme: string) => sceneColors(theme as SceneTheme)
 const graphicsOptions = computed(() => labelled('graphics', VIEW3D_GRAPHICS))
+const dockOptions = computed(() => [
+    { value: 'detailed', label: t('three.settings.dock.detailed') },
+    { value: 'simple', label: t('three.settings.dock.simple') },
+])
 const movementOptions = computed(() => [
     { value: 'snap', label: t('three.settings.snap') },
     { value: 'free', label: t('three.settings.free') },

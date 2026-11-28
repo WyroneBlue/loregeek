@@ -10,6 +10,7 @@ import {
     resolveOldSlug,
     sagasIn,
     selectHereSlug,
+    selectMissedSlugs,
     sortTitles,
     titleRedirectPath,
     titlesForMode,
@@ -46,6 +47,20 @@ describe('"Hier ben je"', () => {
     it('starts at profiles.here_title_id and leaves earlier titles open', () => {
         expect(selectHereSlug(release, lookup({}), 'black-panther')).toBe('black-panther')
         expect(selectHereSlug(release, lookup({ 'black-panther': 'watched' }), 'black-panther')).not.toBe('iron-man')
+    })
+
+    it('sits right after the last watched title; open titles before it are missed', () => {
+        const status = lookup({ 'iron-man': 'watched', 'thor': 'watched' })
+        expect(selectHereSlug(release, status)).toBe('captain-america-the-first-avenger')
+        expect([...selectMissedSlugs(release, status)]).toEqual(['the-incredible-hulk', 'iron-man-2'])
+    })
+
+    it('never counts skipped titles or titles before a jump-in anchor as missed', () => {
+        const status = lookup({ 'iron-man': 'watched', 'the-incredible-hulk': 'skipped', 'thor': 'watched' })
+        expect([...selectMissedSlugs(release, status)]).toEqual(['iron-man-2'])
+        const jumped = lookup({ 'black-panther': 'watched' })
+        expect(selectMissedSlugs(release, jumped, 'black-panther').size).toBe(0)
+        expect(selectMissedSlugs(release, lookup({})).size).toBe(0)
     })
 
     it('ignores titles that are not released yet', () => {

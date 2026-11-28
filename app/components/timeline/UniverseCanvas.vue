@@ -34,6 +34,7 @@
             @update:focused-index="$emit('update:focusedIndex', $event)"
             @state="$emit('state', $event)"
             @focus-y="$emit('focusY', $event)"
+            @focus-rect="$emit('focusRect', $event)"
         />
         <TheWatcher
             v-if="watcherPosition"
@@ -75,7 +76,7 @@ import TheWatcher from '../easter-eggs/TheWatcher.vue'
 import HiddenStone from '../easter-eggs/HiddenStone.vue'
 import FpsGuard from '../three/FpsGuard.vue'
 import type { SceneStone } from '~/utils/stoneModel'
-import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
+import type { CameraCommand, PhaseMarker, ScreenRect, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
 import type { WatcherPlace } from '~/utils/watcherSpawn'
 import { layoutReach, timelinePositions } from '~/utils/timelineLayout'
 import type { SceneInsets } from '~/utils/sceneFraming'
@@ -100,6 +101,7 @@ defineEmits<{
     'update:focusedIndex': [index: number]
     state: [state: UniverseSceneState]
     focusY: [ratio: number]
+    focusRect: [rect: ScreenRect]
     watcherFound: []
     watcherScreen: [screen: WatcherScreen | null]
     watcherVariant: [variant: WatcherVariant]

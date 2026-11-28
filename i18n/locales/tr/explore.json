@@ -203,6 +203,12 @@
                 "start": "Tur",
                 "stop": "Turu durdur",
                 "status": "Tur · {n}/{total} · durdurmak için dokun"
+            },
+            "dock": {
+                "label": "Alt çubuk",
+                "detailed": "Ayrıntılı",
+                "simple": "Basit",
+                "meta": "Ayrıntılı, tüm zaman çizelgesini gösterir: izlenen, kaçırılan, atlanan ve bulunduğun yer."
             }
         }
     },

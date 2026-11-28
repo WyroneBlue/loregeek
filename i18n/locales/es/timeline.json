@@ -79,11 +79,12 @@
         },
         "here": {
             "label": "Estás aquí",
-            "labelStory": "Estás aquí · el primero que no has visto"
+            "labelStory": "Estás aquí · después del último que viste"
         },
         "row": {
             "queued": "En tu cola",
             "skipped": "Omitido · no cuenta",
+            "missed": "Te lo saltaste",
             "released": "estreno {year}"
         },
         "empty": {
@@ -119,6 +120,8 @@
             "3d": "3D",
             "previous": "Anterior: {title}",
             "next": "Siguiente: {title}",
+            "previousShort": "Anterior",
+            "nextShort": "Siguiente",
             "hereLabel": "Estás aquí · {phase}",
             "hereLabelLong": "Estás aquí · {phase}, título {n} de {total}",
             "phaseLabelLong": "{phase}, título {n} de {total}",

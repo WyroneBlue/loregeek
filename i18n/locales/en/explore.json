@@ -203,6 +203,12 @@
                 "start": "Tour",
                 "stop": "Stop tour",
                 "status": "Tour · {n} of {total} · tap to stop"
+            },
+            "dock": {
+                "label": "Bottom bar",
+                "detailed": "Detailed",
+                "simple": "Simple",
+                "meta": "Detailed shows the whole timeline: watched, missed, skipped and where you are."
             }
         }
     },

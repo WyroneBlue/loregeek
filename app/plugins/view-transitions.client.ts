@@ -43,6 +43,9 @@ export default defineNuxtPlugin((nuxtApp) => {
             if (involves3d(to.path) && !sharedPosterSlug(from.path, to.path)) return
 
             finish?.()
+            // A poster morphs in this navigation: the screen behind it follows its timing (motion.css).
+            if (sharedPoster.value) root.dataset.vtMorph = ''
+            else delete root.dataset.vtMorph
             let changeRoute!: () => void
             const ready = new Promise<void>((resolve) => {
                 changeRoute = resolve
@@ -64,6 +67,7 @@ export default defineNuxtPlugin((nuxtApp) => {
             transition.finished.finally(() => {
                 finish?.()
                 sharedPoster.value = null
+                delete root.dataset.vtMorph
             })
             return ready
         })

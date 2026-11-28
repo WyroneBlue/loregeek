@@ -203,6 +203,12 @@
                 "start": "Tour",
                 "stop": "Stop tour",
                 "status": "Tour · {n} van {total} · tik om te stoppen"
+            },
+            "dock": {
+                "label": "Onderbalk",
+                "detailed": "Uitgebreid",
+                "simple": "Eenvoudig",
+                "meta": "Uitgebreid toont de hele tijdlijn: gezien, gemist, overgeslagen en waar je bent."
             }
         }
     },

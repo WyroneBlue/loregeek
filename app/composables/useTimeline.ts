@@ -9,6 +9,7 @@ import {
     pruneFilters,
     sagasIn,
     selectHereSlug,
+    selectMissedSlugs,
     sortTitles,
     type ExperienceMode,
     type SortOrder,
@@ -22,6 +23,8 @@ export interface TimelineItem {
     status: TitleStatus
     meta: string
     here: boolean
+    /** Passed without watching: open or queued, before the last watched title (not skipped). */
+    missed: boolean
     line: 'done' | 'here' | 'todo'
 }
 
@@ -69,6 +72,7 @@ export function useTimeline() {
     const anchor = useHereAnchor()
     const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, anchor.value))
     const hereIndex = computed(() => (hereSlug.value ? ordered.value.findIndex(title => title.slug === hereSlug.value) : -1))
+    const missedSlugs = computed(() => selectMissedSlugs(ordered.value, progress.watchStatusOf, anchor.value))
     const orderIndex = computed(() => new Map(ordered.value.map((title, index) => [title.slug, index])))
 
     const filtered = computed(() => applyFilters(ordered.value, filters.value, progress.watchStatusOf))
@@ -97,7 +101,7 @@ export function useTimeline() {
 
     function item(title: McuTitle): TimelineItem {
         const here = title.slug === hereSlug.value
-        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), here, line: lineFor(title.slug) }
+        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), here, missed: missedSlugs.value.has(title.slug), line: lineFor(title.slug) }
     }
 
     const items = computed(() => filtered.value.map(item))

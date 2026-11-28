@@ -93,21 +93,53 @@ export interface HereCandidate {
 }
 
 /**
- * The "Hier ben je" marker: the first released title in the given order that
- * is neither watched nor skipped. With an anchor (profiles.here_title_id, set
- * by jump-in) the search starts at the anchor, so earlier open titles stay
- * open without moving the marker back. Null when nothing is left.
+ * The "Hier ben je" marker: right after the last watched title. It is the
+ * first released title after that one that is neither watched nor skipped;
+ * with nothing watched yet, the first such title from the start. Open titles
+ * before the marker stay open: they are "gemist" (selectMissedSlugs). With an
+ * anchor (profiles.here_title_id, set by jump-in) everything before the
+ * anchor is left out, so earlier titles never count and never pull the
+ * marker back. Null when nothing is left.
  */
 export function selectHereSlug(ordered: readonly HereCandidate[], statusOf: StatusLookup, anchorSlug?: string | null): string | null {
-    const anchorIndex = anchorSlug ? ordered.findIndex(title => title.slug === anchorSlug) : -1
-    const start = Math.max(0, anchorIndex)
-    for (let i = start; i < ordered.length; i++) {
+    const start = anchorStart(ordered, anchorSlug)
+    for (let i = afterLastWatched(ordered, statusOf, start); i < ordered.length; i++) {
         const title = ordered[i]!
         if (title.release_status !== 'released') continue
         const status = statusOf(title.slug)
         if (status !== 'watched' && status !== 'skipped') return title.slug
     }
     return null
+}
+
+/**
+ * Titles the user passed without watching: released, open or queued (not
+ * skipped, which is a choice) and before the last watched title. Titles
+ * before a jump-in anchor never count.
+ */
+export function selectMissedSlugs(ordered: readonly HereCandidate[], statusOf: StatusLookup, anchorSlug?: string | null): Set<string> {
+    const start = anchorStart(ordered, anchorSlug)
+    const missed = new Set<string>()
+    const end = afterLastWatched(ordered, statusOf, start) - 1
+    for (let i = start; i < end; i++) {
+        const title = ordered[i]!
+        if (title.release_status !== 'released') continue
+        const status = statusOf(title.slug)
+        if (status !== 'watched' && status !== 'skipped') missed.add(title.slug)
+    }
+    return missed
+}
+
+function anchorStart(ordered: readonly HereCandidate[], anchorSlug?: string | null): number {
+    return Math.max(0, anchorSlug ? ordered.findIndex(title => title.slug === anchorSlug) : -1)
+}
+
+/** Index after the last watched title from `start` on; `start` when none is watched. */
+function afterLastWatched(ordered: readonly HereCandidate[], statusOf: StatusLookup, start: number): number {
+    for (let i = ordered.length - 1; i >= start; i--) {
+        if (statusOf(ordered[i]!.slug) === 'watched') return i + 1
+    }
+    return start
 }
 
 // ---------------------------------------------------------------------------

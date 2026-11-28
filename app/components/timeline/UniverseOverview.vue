@@ -61,11 +61,15 @@
                                 >
                                     <span class="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
                                         <Check v-if="row.watched" class="size-3.5 text-watched" />
-                                        <span v-else :class="['size-1.5 rounded-full', row.here ? 'bg-accent' : 'bg-fg-muted']" />
+                                        <MapPin v-else-if="row.here" class="size-4 fill-accent text-bg-raised" stroke-width="2.5" />
+                                        <X v-else-if="row.missed" class="size-3.5 text-accent" stroke-width="3" />
+                                        <span v-else :class="['size-1.5 rounded-full', row.skipped ? 'bg-border-strong' : 'bg-fg-muted']" />
                                     </span>
-                                    <span class="min-w-0 flex-1 truncate">{{ row.title }}</span>
-                                    <span v-if="row.watched" class="sr-only">{{ $t('timeline.view.watched') }}</span>
+                                    <span :class="['min-w-0 flex-1 truncate', row.skipped && 'text-fg-muted line-through']">{{ row.title }}</span>
+                                    <span v-if="row.watched" class="sr-only">{{ $t('timeline.statusFilter.watched') }}</span>
+                                    <span v-else-if="row.skipped" class="sr-only">{{ $t('components.statusCheck.skipped') }}</span>
                                     <span v-if="row.here" class="shrink-0 text-meta font-semibold text-accent">{{ $t('timeline.here.label') }}</span>
+                                    <span v-else-if="row.missed" class="shrink-0 text-meta font-semibold text-accent">{{ $t('timeline.row.missed') }}</span>
                                 </button>
                             </li>
                         </ul>
@@ -77,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { Check, ChevronDown, ChevronRight } from 'lucide-vue-next'
+import { Check, ChevronDown, ChevronRight, MapPin, X } from 'lucide-vue-next'
 import type { PhaseLabel, Saga } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
 
@@ -136,6 +140,8 @@ const focusedRows = computed(() => {
             slug: entry.title.slug,
             title: entry.title.title,
             watched: entry.status === 'watched',
+            skipped: entry.status === 'skipped',
+            missed: entry.missed,
             here: entry.title.slug === props.hereSlug,
         }))
 })
