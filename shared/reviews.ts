@@ -37,6 +37,21 @@ export interface PublicReviewList {
     stats: RatingStats | null
 }
 
+/**
+ * True when a GET /api/reviews body has the list shape. A static host or CDN
+ * can answer 200 with the SPA fallback HTML; that must become the reviews
+ * error state, not a crash in the reviews block.
+ */
+export function isPublicReviewList(value: unknown): value is PublicReviewList {
+    if (typeof value !== 'object' || value === null) return false
+    const list = value as Record<string, unknown>
+    if (typeof list.title_id !== 'number' || !Array.isArray(list.reviews) || typeof list.total !== 'number') return false
+    if (list.stats === null) return true
+    if (typeof list.stats !== 'object') return false
+    const stats = list.stats as Record<string, unknown>
+    return typeof stats.avg === 'number' && typeof stats.count === 'number'
+}
+
 /** Review body limits (also enforced by the reviews table check). */
 export const REVIEW_MIN_LENGTH = 10
 export const REVIEW_MAX_LENGTH = 2000

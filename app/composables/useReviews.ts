@@ -1,4 +1,4 @@
-import type { MyReview, PublicReviewList } from '#shared/reviews'
+import { isPublicReviewList, type MyReview, type PublicReviewList } from '#shared/reviews'
 
 export type { MyReview } from '#shared/reviews'
 
@@ -15,8 +15,11 @@ export function useReviews() {
     const user = useSupabaseUser()
     const { api } = useApi()
 
+    /** Throws on a body without the list shape, so the reviews block shows its error state. */
     async function getReviews(slug: string): Promise<PublicReviewList> {
-        return api<PublicReviewList>('/api/reviews', { query: { slug }, auth: 'none' })
+        const list = await api<unknown>('/api/reviews', { query: { slug }, auth: 'none' })
+        if (!isPublicReviewList(list)) throw new Error('Malformed review list')
+        return list
     }
 
     async function getMyReview(titleId: number): Promise<MyReview | null> {

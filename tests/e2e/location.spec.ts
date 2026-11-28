@@ -399,10 +399,20 @@ test.describe('Locations block on the title page', () => {
     const BLOCK = '[data-testid="title-locations"]'
     const SUMMARY = 'section[aria-labelledby="synopsis-heading"]'
 
+    test('a malformed reviews response shows the reviews error state, not a crash', async ({ page }) => {
+        const errors: string[] = []
+        page.on('pageerror', error => errors.push(error.message))
+        // A static host or CDN answering with the SPA fallback HTML.
+        await page.route(url => url.pathname === '/api/reviews', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!DOCTYPE html><html><body></body></html>' }))
+        await seed(page)
+        await page.goto('/title/thor')
+        await expect(page.getByTestId('reviews-error')).toBeVisible()
+        await expect(page.getByTestId('title-locations')).toBeVisible()
+        expect(errors.filter(message => message.includes('filter'))).toEqual([])
+    })
+
     test('block after Summary on mobile, side column on desktop', async ({ page }) => {
-        // The static E2E build has no /api: an empty review list lets the reviews block render.
-        await page.route(url => url.pathname === '/api/reviews/mine', route => route.fulfill({ json: { review: null } }))
-        await page.route(url => url.pathname === '/api/reviews', route => route.fulfill({ json: { title_id: 0, total: 0, stats: { avg: null, count: 0 }, reviews: [] } }))
+        // No /api stub: without an API the reviews block shows its error state instead of crashing.
         await seed(page)
         await page.goto('/title/thor')
         const block = page.getByTestId('title-locations')
