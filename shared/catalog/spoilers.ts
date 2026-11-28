@@ -133,15 +133,23 @@ export interface LocationTitleViewer {
     spoilerFilterOn: boolean
     /** The "Hier ben je" (next up) title, if any. */
     hereSlug: string | null
+    /**
+     * The title the location screen was opened from (?from=). The viewer is on
+     * its page already, so it is never a spoiler. Pass it only when the location
+     * lists that title (isOriginOf), so a crafted link cannot confirm a link.
+     */
+    fromSlug?: string | null
 }
 
 /**
- * Titles of a place the viewer may see by name and poster: the watched ones and
- * the "Hier ben je" title. Later titles are only counted ("+N latere titels").
- * With the spoiler filter off everything is visible.
+ * Titles of a place the viewer may see by name and poster: the watched ones,
+ * the "Hier ben je" title and the origin title. Later titles are only counted
+ * ("+N latere titels"). With the spoiler filter off everything is visible.
  */
 export function splitLocationTitles<T extends { slug: string }>(titles: readonly T[], viewer: LocationTitleViewer): { visible: T[], hidden: number } {
     if (!viewer.spoilerFilterOn) return { visible: [...titles], hidden: 0 }
-    const visible = titles.filter(title => viewer.watched.has(title.slug) || title.slug === viewer.hereSlug)
+    const from = viewer.fromSlug ?? null
+    const visible = titles.filter(title =>
+        viewer.watched.has(title.slug) || title.slug === viewer.hereSlug || (from !== null && title.slug === from))
     return { visible, hidden: titles.length - visible.length }
 }

@@ -29,7 +29,8 @@
       "eyes-of-wakanda", "spider-man-brand-new-day"
     ],
     "lat": 0,
-    "lng": 0
+    "lng": 0,
+    "transition_preset": "earth"
   },
   {
     "id": "asgard",
@@ -47,7 +48,8 @@
     "title_slugs": [
       "thor", "thor-the-dark-world", "thor-ragnarok", "avengers-infinity-war",
       "avengers-endgame", "thor-love-and-thunder", "loki"
-    ]
+    ],
+    "transition_preset": "asgard"
   },
   {
     "id": "jotunheim",
@@ -122,7 +124,8 @@
     "position_3d": [8, 8, -6],
     "radius": 0.4,
     "parent_code": null,
-    "title_slugs": ["avengers-infinity-war"]
+    "title_slugs": ["avengers-infinity-war"],
+    "transition_preset": "nidavellir"
   },
   {
     "id": "vanaheim",
@@ -167,7 +170,8 @@
     "position_3d": [15, -3, -10],
     "radius": 0.7,
     "parent_code": null,
-    "title_slugs": ["thor-ragnarok"]
+    "title_slugs": ["thor-ragnarok"],
+    "transition_preset": "sakaar"
   },
   {
     "id": "titan",
@@ -182,7 +186,8 @@
     "position_3d": [-12, 2, -15],
     "radius": 0.7,
     "parent_code": null,
-    "title_slugs": ["avengers-infinity-war", "eternals"]
+    "title_slugs": ["avengers-infinity-war", "eternals"],
+    "transition_preset": "titan"
   },
   {
     "id": "xandar",
@@ -215,7 +220,8 @@
     "title_slugs": [
       "guardians-of-the-galaxy", "avengers-infinity-war",
       "guardians-of-the-galaxy-vol-3", "what-if"
-    ]
+    ],
+    "transition_preset": "knowhere"
   },
   {
     "id": "vormir",
@@ -230,7 +236,8 @@
     "position_3d": [-15, -5, -20],
     "radius": 0.5,
     "parent_code": null,
-    "title_slugs": ["avengers-infinity-war", "avengers-endgame"]
+    "title_slugs": ["avengers-infinity-war", "avengers-endgame"],
+    "transition_preset": "vormir"
   },
   {
     "id": "ego",
@@ -245,7 +252,8 @@
     "position_3d": [20, 3, -8],
     "radius": 0.8,
     "parent_code": null,
-    "title_slugs": ["guardians-of-the-galaxy-vol-2"]
+    "title_slugs": ["guardians-of-the-galaxy-vol-2"],
+    "name_spoiler": true
   },
   {
     "id": "morag",
@@ -323,7 +331,8 @@
     "title_slugs": [
       "ant-man", "ant-man-and-the-wasp", "avengers-endgame",
       "ant-man-and-the-wasp-quantumania"
-    ]
+    ],
+    "transition_preset": "quantum"
   },
   {
     "id": "mirror-dimension",
@@ -457,7 +466,8 @@
     "position_3d": [-20, -6, -5],
     "radius": 0.6,
     "parent_code": null,
-    "title_slugs": ["loki", "loki-season-2", "deadpool-and-wolverine"]
+    "title_slugs": ["loki", "loki-season-2", "deadpool-and-wolverine"],
+    "name_spoiler": true
   },
   {
     "id": "citadel-end-of-time",
@@ -472,7 +482,8 @@
     "position_3d": [-22, -4, -3],
     "radius": 0.5,
     "parent_code": null,
-    "title_slugs": ["loki", "loki-season-2"]
+    "title_slugs": ["loki", "loki-season-2"],
+    "name_spoiler": true
   },
   {
     "id": "tva",
@@ -719,7 +730,8 @@
     "parent_code": "earth",
     "title_slugs": ["avengers-endgame", "thor-love-and-thunder"],
     "lat": 61.0,
-    "lng": 7.0
+    "lng": 7.0,
+    "name_spoiler": true
   },
   {
     "id": "westview",
