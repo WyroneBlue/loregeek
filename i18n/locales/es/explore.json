@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "Tierra",
-            "hint": "{n} lugares en la Tierra. Haz clic en un marcador.",
-            "hintTouch": "{n} lugares en la Tierra. Toca un marcador."
+            "hint": "{n} lugares en la Tierra. Haz clic en un marcador para cambiar.",
+            "hintTouch": "{n} lugares en la Tierra. Toca un marcador para cambiar."
         },
         "quiz": {
             "title": "Quiz",
@@ -76,7 +76,10 @@
         "cameFrom": "vienes de aquí",
         "onEarth": "Tierra",
         "notFoundTitle": "Lugar no encontrado",
-        "notFoundBody": "Este lugar no existe o se ha movido."
+        "notFoundBody": "Este lugar no existe o se ha movido.",
+        "wholeEarth": "Toda la Tierra",
+        "wholeEarthHint": "«Toda la Tierra» suelta el marcador.",
+        "earthPlaces": "Lugares en la Tierra"
     },
     "three": {
         "loading": "Cargando 3D",

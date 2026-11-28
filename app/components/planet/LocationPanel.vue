@@ -13,9 +13,10 @@
             'flex flex-col gap-3 bg-bg-raised desktop:gap-5',
             asPage
                 ? 'rounded-sheet border border-border p-5 desktop:p-6'
-                : 'max-h-[min(60dvh,32rem)] overflow-y-auto rounded-t-sheet border-t border-border px-5 pt-2.5 pb-4 desktop:max-h-[calc(100dvh-8.75rem)] desktop:rounded-sheet desktop:border desktop:border-border desktop:p-6',
+                : 'max-h-[min(60dvh,32rem)] overflow-y-auto rounded-t-sheet border-t border-border px-5 pt-2.5 pb-4 tablet:px-8 tablet:pb-7 desktop:max-h-[calc(100dvh-8.75rem)] desktop:rounded-sheet desktop:border desktop:border-border desktop:p-6',
         ]"
         data-testid="location-panel"
+        :data-variant="variant"
     >
         <div v-if="!asPage" class="flex justify-center desktop:hidden" aria-hidden="true">
             <div class="h-1 w-9 rounded-full bg-border-strong" />
@@ -30,10 +31,12 @@
                     class="type-display text-title leading-none text-balance text-fg focus:outline-none desktop:text-[3.25rem]"
                     data-testid="location-heading"
                 >
-                    {{ showLocked ? hiddenLabel : location.name }}
+                    {{ showLocked ? hiddenLabel : locationLabel(location, t) }}
                 </component>
                 <p class="text-meta font-medium text-fg-2 desktop:text-sm">{{ meta }}</p>
             </div>
+            <!-- An action at the end of the head ("Hele aarde" on the globe). -->
+            <slot name="head-end" />
             <UiIconButton v-if="closable" :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
         </div>
 
@@ -113,6 +116,7 @@
 import { EyeOff, Film, X } from 'lucide-vue-next'
 import { isOriginOf, locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
+import { locationLabel } from '~/utils/locationScreen'
 
 const props = withDefaults(defineProps<{
     location: Location

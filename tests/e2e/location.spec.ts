@@ -249,3 +249,132 @@ test.describe('no WebGL', () => {
         await expect(page.getByTestId('location-still')).toHaveAttribute('data-still', 'world')
     })
 })
+
+/**
+ * Phase 3, the Earth variant (design yKIOC / y7Mlt / AMhEe, rules uTVdg 6, 9
+ * and 10): the globe on the pin, the rows panel, "Hele aarde", pin switches
+ * as a replace, the masked pin of a locked place and the localized Earth.
+ */
+const NY = '/location/new-york-sanctum?from=the-avengers'
+const NEW_ASGARD_LEAK = /new[ -]asgard/i
+
+test.describe('Earth variant', () => {
+    test('Earth place shows rows and Hele aarde, no close button', async ({ page }) => {
+        await seed(page)
+        await page.goto(NY)
+        const panel = page.getByTestId('location-panel').filter({ visible: true })
+        await expect(panel).toHaveAttribute('data-variant', 'rows')
+        await expect(page.getByRole('heading', { level: 1, name: 'New York City' })).toBeVisible()
+        await expect(panel.getByRole('button', { name: 'Hele aarde' })).toBeVisible()
+        // The origin title is a row, even unwatched (rule 10).
+        await expect(panel.locator('a[href="/title/the-avengers"]')).toContainText('je kwam hiervandaan')
+        await expect(page.getByRole('button', { name: 'Sluiten' })).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Terug naar The Avengers' }).filter({ visible: true })).toHaveCount(1)
+        if (await hasWebgl(page)) {
+            const screen = page.getByTestId('location-screen')
+            await expect(screen).toHaveAttribute('data-scene', 'earth')
+            await expect(screen).toHaveAttribute('data-pin', 'selected')
+            // The globe settings stay reachable (and with them the FPS hint).
+            await page.getByTestId('view3d-settings-open').click()
+            await expect(page.getByTestId('view3d-settings-sheet').filter({ visible: true }).first()).toBeVisible()
+        }
+    })
+
+    test('pin switch replaces the URL and Back still returns to the title', async ({ page }) => {
+        await seed(page)
+        await page.goto(NY)
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+        test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+        await expect(page.locator('canvas')).toHaveCount(1, { timeout: 15_000 })
+        // Marks the globe, to see that a pin switch keeps it mounted.
+        await page.locator('canvas').evaluate((canvas) => {
+            canvas.setAttribute('data-e2e-globe', 'kept')
+        })
+        const entries = await page.evaluate(() => window.history.length)
+
+        // The canvas is pointer-only; the place list is the keyboard way to every pin.
+        const london = page.getByTestId('location-earth-places').getByRole('button', { name: 'London' })
+        await london.focus()
+        await page.keyboard.press('Enter')
+        await expect(page).toHaveURL(/\/location\/london\?from=the-avengers$/)
+        await expect(page.getByRole('heading', { level: 1, name: 'London' })).toBeVisible()
+        await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+        await expect(page.locator('canvas[data-e2e-globe="kept"]')).toHaveCount(1)
+        expect(await page.evaluate(() => window.history.length)).toBe(entries)
+
+        // London does not list The Avengers, but Back still leads to it.
+        await page.getByRole('button', { name: 'Terug naar The Avengers' }).filter({ visible: true }).click()
+        await expect(page).toHaveURL(/\/title\/the-avengers$/)
+    })
+
+    test('Hele aarde goes to /location/earth and shows the Earth panel', async ({ page }) => {
+        await seed(page)
+        await page.goto(NY)
+        await page.getByTestId('location-panel').filter({ visible: true }).getByRole('button', { name: 'Hele aarde' }).click()
+        await expect(page).toHaveURL(/\/location\/earth\?from=the-avengers$/)
+        const panel = page.getByTestId('location-panel').filter({ visible: true })
+        await expect(page.getByRole('heading', { level: 1, name: 'Aarde' })).toBeVisible()
+        await expect(panel).toHaveAttribute('data-variant', 'rows')
+        await expect(page.getByRole('button', { name: 'Hele aarde' })).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Sluiten' })).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Terug naar The Avengers' }).filter({ visible: true })).toHaveCount(1)
+        if (await hasWebgl(page)) {
+            await expect(page.getByTestId('location-screen')).toHaveAttribute('data-pin', 'none')
+        }
+    })
+
+    test('locked pin has no label and the name is not in the DOM', async ({ page }) => {
+        // New Asgard is locked until Avengers: Endgame is watched.
+        await seed(page)
+        await page.goto(NY)
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+        test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+        await expect(page.getByTestId('location-screen')).toHaveAttribute('data-unlabelled-pins', '1')
+        const list = page.getByTestId('location-earth-places')
+        await expect(list.getByRole('button', { name: 'Verborgen plek' })).toHaveCount(1)
+        expect(await visibleMarkup(page)).not.toMatch(NEW_ASGARD_LEAK)
+
+        // Opening the locked pin: the alias in the URL, the neutral heading and tab title.
+        await list.getByRole('button', { name: 'Verborgen plek' }).focus()
+        await page.keyboard.press('Enter')
+        await expect(page).toHaveURL(new RegExp(`/location/${locationAlias('new-asgard')}\\?from=the-avengers$`))
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Verborgen plek')
+        await expect(page).toHaveTitle(/Verborgen plek/)
+        expect(await page.title()).not.toMatch(NEW_ASGARD_LEAK)
+        expect(await visibleMarkup(page)).not.toMatch(NEW_ASGARD_LEAK)
+    })
+
+    test('Earth label is localized (nl: Aarde)', async ({ page }) => {
+        await seed(page)
+        await page.goto('/location/earth?from=thor')
+        await expect(page.getByRole('heading', { level: 1, name: 'Aarde' })).toBeVisible()
+        await expect(page).toHaveTitle(/Aarde/)
+        const switcher = page.getByTestId('location-switcher').filter({ visible: true })
+        await expect(switcher.locator('[aria-current="page"]')).toHaveText('Aarde')
+        expect(await page.getByTestId('location-panel').filter({ visible: true }).innerText()).not.toMatch(/\bEarth\b/)
+    })
+
+    test('Earth label follows the language (en: Earth)', async ({ page }) => {
+        await seed(page, ['iron-man'], { 'loregeek:locale': '"en"' })
+        await page.goto('/location/asgard?from=thor')
+        const switcher = page.getByTestId('location-switcher').filter({ visible: true })
+        await expect(switcher.getByRole('link', { name: 'Earth' })).toBeVisible()
+        await switcher.getByRole('link', { name: 'Earth' }).click()
+        await expect(page.getByRole('heading', { level: 1, name: 'Earth' })).toBeVisible()
+    })
+
+    test('tablet panel is a full-width sheet', async ({ page }) => {
+        await page.setViewportSize({ width: 768, height: 1024 })
+        await seed(page)
+        for (const path of ['/location/asgard?from=thor', NY]) {
+            await page.goto(path)
+            const panel = page.getByTestId('location-panel').filter({ visible: true })
+            await expect(panel).toBeVisible()
+            test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+            const box = await panel.boundingBox()
+            expect(box?.x).toBe(0)
+            expect(box?.width).toBe(768)
+            expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(1024)
+        }
+    })
+})

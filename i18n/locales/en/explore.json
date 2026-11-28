@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "Earth",
-            "hint": "{n} places on Earth. Click a pin.",
-            "hintTouch": "{n} places on Earth. Tap a pin."
+            "hint": "{n} places on Earth. Click a pin to switch.",
+            "hintTouch": "{n} places on Earth. Tap a pin to switch."
         },
         "quiz": {
             "title": "Quiz",
@@ -76,7 +76,10 @@
         "cameFrom": "you came from here",
         "onEarth": "Earth",
         "notFoundTitle": "Place not found",
-        "notFoundBody": "This place doesn't exist or has moved."
+        "notFoundBody": "This place doesn't exist or has moved.",
+        "wholeEarth": "Whole Earth",
+        "wholeEarthHint": "'Whole Earth' lets go of the pin.",
+        "earthPlaces": "Places on Earth"
     },
     "three": {
         "loading": "Loading 3D",

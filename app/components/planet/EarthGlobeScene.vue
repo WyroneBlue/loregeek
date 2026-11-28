@@ -48,6 +48,10 @@ const props = defineProps<{
     transition: View3dTransition
     /** Pixels the HTML covers around the scene; the globe centre lands in the rest. */
     insets: SceneInsets
+    /** Pins drawn without a label (a locked name on the location screen, uTVdg rule 9). */
+    unlabelledCodes?: readonly string[]
+    /** Start the camera on selectedCode when the scene builds (the location screen opens on a pin). */
+    entry?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -426,6 +430,7 @@ function buildScene() {
         const labelMesh = new Mesh(labelGeo, labelMat)
         labelMesh.position.copy(pinTop.clone().add(surfaceNormal.clone().multiplyScalar(0.4)))
         labelMesh.renderOrder = 6
+        labelMesh.visible = !props.unlabelledCodes?.includes(loc.id)
         scene.add(labelMesh)
         disposables.push(labelTex, labelGeo, labelMat)
 
@@ -444,6 +449,10 @@ function buildScene() {
             index: i,
         })
     }
+
+    // Entry on a pin: the camera starts there (a cut through flyCamera, no flight).
+    const entryPin = props.entry && props.selectedCode ? pins.find(p => p.code === props.selectedCode) : undefined
+    if (entryPin) startOnPin(entryPin)
 }
 
 onMounted(() => {
@@ -490,6 +499,13 @@ function flyToPin(pin: PinEntry) {
     // Face the pin (within the drag limits), so it lands at the focus point of
     // the free zone (useSceneFraming) instead of under the top band.
     flyCamera(Math.max(-0.8, Math.min(0.8, targetAngleX)), targetAngleY, 12, 1.2)
+}
+
+/** Puts the camera on a pin at once (entry), at the same angle and distance as flyToPin. */
+function startOnPin(pin: PinEntry) {
+    const angleY = Math.atan2(pin.surfacePos.x, pin.surfacePos.z)
+    const angleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
+    flyCamera(Math.max(-0.8, Math.min(0.8, angleX)), angleY, 12, 0)
 }
 
 watch(() => props.command, (command) => {

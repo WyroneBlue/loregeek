@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "Dünya",
-            "hint": "Dünya'da {n} yer. Bir işarete tıkla.",
-            "hintTouch": "Dünya'da {n} yer. Bir işarete dokun."
+            "hint": "Dünya'da {n} yer. Değiştirmek için bir işarete tıkla.",
+            "hintTouch": "Dünya'da {n} yer. Değiştirmek için bir işarete dokun."
         },
         "quiz": {
             "title": "Quiz",
@@ -76,7 +76,10 @@
         "cameFrom": "buradan geldin",
         "onEarth": "Dünya",
         "notFoundTitle": "Yer bulunamadı",
-        "notFoundBody": "Bu yer yok ya da taşındı."
+        "notFoundBody": "Bu yer yok ya da taşındı.",
+        "wholeEarth": "Tüm Dünya",
+        "wholeEarthHint": "'Tüm Dünya' işareti bırakır.",
+        "earthPlaces": "Dünya'daki yerler"
     },
     "three": {
         "loading": "3D yükleniyor",

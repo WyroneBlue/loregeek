@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "Terra",
-            "hint": "{n} luoghi sulla Terra. Clicca un segnaposto.",
-            "hintTouch": "{n} luoghi sulla Terra. Tocca un segnaposto."
+            "hint": "{n} luoghi sulla Terra. Clicca un segnaposto per cambiare.",
+            "hintTouch": "{n} luoghi sulla Terra. Tocca un segnaposto per cambiare."
         },
         "quiz": {
             "title": "Quiz",
@@ -76,7 +76,10 @@
         "cameFrom": "vieni da qui",
         "onEarth": "Terra",
         "notFoundTitle": "Luogo non trovato",
-        "notFoundBody": "Questo luogo non esiste o è stato spostato."
+        "notFoundBody": "Questo luogo non esiste o è stato spostato.",
+        "wholeEarth": "Tutta la Terra",
+        "wholeEarthHint": "«Tutta la Terra» rilascia il segnaposto.",
+        "earthPlaces": "Luoghi sulla Terra"
     },
     "three": {
         "loading": "Caricamento 3D",

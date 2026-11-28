@@ -1,6 +1,7 @@
 <template>
     <!-- Location screen (B2Kjx / rr8w5 / T8jWMT, name lock k49s3l / RTLCm,
-         rules uTVdg): one world in the free zone, Back to the origin title,
+         Earth yKIOC / y7Mlt / AMhEe, rules uTVdg): one world in the free zone
+         (a place on Earth: the globe on its pin), Back to the origin title,
          the other places of that title and the LocationPanel. The key in the
          URL is the neutral alias while the name is locked for this viewer. -->
     <div
@@ -26,10 +27,33 @@
         </div>
 
         <ThreeStage v-else>
-            <div class="fixed inset-0 z-0 bg-bg" data-testid="location-screen" :data-scene-world="sceneWorld ?? undefined">
+            <div
+                class="fixed inset-0 z-0 bg-bg"
+                data-testid="location-screen"
+                :data-scene="isEarth ? 'earth' : 'world'"
+                :data-scene-world="isEarth ? undefined : sceneWorld ?? undefined"
+                :data-pin="isEarth ? (selectedPin ? 'selected' : 'none') : undefined"
+                :data-unlabelled-pins="isEarth ? lockedPinIds.length : undefined"
+            >
                 <!-- The scene starts below the top navigation (tablet and up). -->
                 <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
+                    <!-- Earth (uTVdg callout 6): the globe turned to the pin; a locked pin has no label (rule 9). -->
+                    <EarthCanvas
+                        v-if="isEarth"
+                        :places="globePlaces"
+                        :labels="globeLabels"
+                        :hovered-code="hoveredCode"
+                        :selected-code="selectedPin"
+                        :command="globeCommand"
+                        :insets="insets"
+                        :stones="NO_STONES"
+                        :unlabelled-codes="lockedPinIds"
+                        entry
+                        @hover="hoveredCode = $event"
+                        @select="onPinSelect"
+                    />
                     <LocationWorldCanvas
+                        v-else
                         :location="showMist ? null : sceneWorldData"
                         :mist="showMist"
                         :insets="insets"
@@ -59,6 +83,13 @@
                                 class="-ms-2 w-[calc(100%+1.5rem)] ps-4 tablet:ms-auto tablet:w-auto tablet:min-w-0 tablet:ps-0"
                             />
                         </header>
+                        <!-- Earth: the hint on the whole globe, and the 3D settings (as on Aarde before). -->
+                        <template v-if="isEarth">
+                            <p v-if="!selectedPin" class="px-5 text-meta text-fg-muted tablet:px-8">{{ $t('explore.earth.hintTouch', { n: globePlaces.length }) }}</p>
+                            <div class="pointer-events-auto flex items-center justify-end gap-1 px-4 pt-2 tablet:px-8" data-testid="scene-tools">
+                                <ThreePillButton :icon="SlidersHorizontal" :label="$t('three.settings.open')" icon-only :active="settingsOpen" data-testid="view3d-settings-open" @click="settingsOpen = true" />
+                            </div>
+                        </template>
                     </TimelineUniverseBand>
                 </div>
 
@@ -77,20 +108,84 @@
                         {{ backLabel }}
                     </button>
                     <LocationSwitcher :items="switcherItems" :heading="switcherHeading" variant="list" />
+                    <!-- Earth: "Hele aarde" sits here on desktop (the panel head is too narrow), plus the 3D settings. -->
+                    <template v-if="isEarth">
+                        <p class="text-meta text-fg-muted">
+                            {{ $t('explore.earth.hint', { n: globePlaces.length }) }}
+                            <template v-if="selectedPin">{{ $t('location.wholeEarthHint') }}</template>
+                        </p>
+                        <button
+                            v-if="selectedPin"
+                            type="button"
+                            class="-my-2 inline-flex min-h-11 w-fit items-center gap-1.5 text-meta font-semibold text-accent hover:text-accent-hover"
+                            data-testid="location-whole-earth-desktop"
+                            @click="showWholeEarth"
+                        >
+                            <Globe class="size-4 shrink-0" aria-hidden="true" />
+                            {{ $t('location.wholeEarth') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="inline-flex min-h-11 w-fit items-center gap-2 rounded-control border border-accent bg-surface px-3 text-sm font-semibold text-accent hover:bg-surface-hover"
+                            data-testid="view3d-settings-open-desktop"
+                            @click="settingsOpen = true"
+                        >
+                            <SlidersHorizontal class="size-4" aria-hidden="true" />
+                            {{ $t('three.settings.open') }}
+                        </button>
+                    </template>
                 </aside>
 
+                <!-- Earth: keyboard and screen-reader access to every pin (the canvas is pointer-only); locked names stay masked. -->
+                <nav
+                    v-if="isEarth"
+                    class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:start-4 focus-within:top-20 focus-within:z-20 focus-within:max-h-[60dvh] focus-within:overflow-y-auto focus-within:rounded-card focus-within:bg-bg-raised focus-within:p-2 desktop:focus-within:start-90 desktop:focus-within:top-25"
+                    :aria-label="$t('location.earthPlaces')"
+                    data-testid="location-earth-places"
+                >
+                    <ul>
+                        <li v-for="item in earthPlaceItems" :key="item.id">
+                            <button
+                                type="button"
+                                class="flex min-h-11 w-full items-center px-3 text-start text-sm text-fg hover:bg-surface"
+                                :aria-current="item.current ? 'location' : undefined"
+                                @click="goToPin(item.id, true)"
+                            >
+                                {{ item.label }}
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Tablet: a full-width bottom sheet (rr8w5); desktop: the end panel. -->
                 <PlanetLocationPanel
                     ref="panel"
                     v-model:revealed="revealed"
                     :location="location"
-                    variant="posters"
+                    :variant="isEarth ? 'rows' : 'posters'"
                     :from-slug="originSlug"
                     :name-locked="locked"
                     :hidden-label="hiddenLabel"
                     :closable="false"
                     heading-tag="h1"
-                    class="absolute inset-x-0 bottom-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:bottom-0 tablet:mx-auto tablet:max-w-xl desktop:inset-x-auto desktop:end-10 desktop:top-25 desktop:bottom-auto desktop:mx-0 desktop:w-95"
-                />
+                    class="absolute inset-x-0 bottom-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:bottom-0 desktop:inset-x-auto desktop:end-10 desktop:top-25 desktop:bottom-auto desktop:w-95"
+                >
+                    <template v-if="isEarth && selectedPin" #head-end>
+                        <button
+                            type="button"
+                            class="-me-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-meta font-semibold text-accent hover:text-accent-hover desktop:hidden"
+                            data-testid="location-whole-earth"
+                            @click="showWholeEarth"
+                        >
+                            <Globe class="size-4 shrink-0" aria-hidden="true" />
+                            {{ $t('location.wholeEarth') }}
+                        </button>
+                    </template>
+                </PlanetLocationPanel>
+
+                <UiResponsiveSheet v-if="isEarth" :open="settingsOpen" :title="$t('three.settings.title')" data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
+                    <ThreeView3dSettings scene="earth" />
+                </UiResponsiveSheet>
             </div>
 
             <!-- No WebGL (uTVdg callout 8): the panel becomes the page, with a still look of the world. -->
@@ -120,14 +215,26 @@
                     <PlanetLocationPanel
                         v-model:revealed="revealed"
                         :location="location"
-                        variant="posters"
+                        :variant="isEarth ? 'rows' : 'posters'"
                         :from-slug="originSlug"
                         :name-locked="locked"
                         :hidden-label="hiddenLabel"
                         :closable="false"
                         heading-tag="h1"
                         as-page
-                    />
+                    >
+                        <template v-if="isEarth && selectedPin" #head-end>
+                            <button
+                                type="button"
+                                class="-me-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-meta font-semibold text-accent hover:text-accent-hover"
+                                data-testid="location-whole-earth"
+                                @click="showWholeEarth"
+                            >
+                                <Globe class="size-4 shrink-0" aria-hidden="true" />
+                                {{ $t('location.wholeEarth') }}
+                            </button>
+                        </template>
+                    </PlanetLocationPanel>
                 </div>
             </template>
         </ThreeStage>
@@ -136,13 +243,23 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { ArrowLeft, MapPinOff } from 'lucide-vue-next'
+import { ArrowLeft, Globe, MapPinOff, SlidersHorizontal } from 'lucide-vue-next'
 import ThreeLoading from '~/components/three/Loading.vue'
+import { locations as allLocations } from '~/data/catalog'
+import type { CameraCommand } from '~/types/universe'
+import { locationPageKey } from '~/utils/locationScreen'
+import type { SceneStone } from '~/utils/stoneModel'
 
-definePageMeta({ layoutWidth: 'full' })
+// One page instance for every place on the globe, so a pin switch flies the camera instead of remounting.
+definePageMeta({ layoutWidth: 'full', key: route => locationPageKey(String(route.params.code ?? ''), allLocations) })
 
 const LocationWorldCanvas = defineAsyncComponent({
     loader: () => import('~/components/planet/LocationWorldCanvas.vue'),
+    loadingComponent: ThreeLoading,
+    delay: 150,
+})
+const EarthCanvas = defineAsyncComponent({
+    loader: () => import('~/components/planet/EarthCanvas.vue'),
     loadingComponent: ThreeLoading,
     delay: 150,
 })
@@ -151,6 +268,7 @@ const router = useRouter()
 const {
     location, sceneLocation, locked, hiddenLabel, originSlug, canonicalKey,
     backPath, backLabel, backShortLabel, switcherHeading, switcherItems, documentTitle,
+    isEarth, selectedPin, globePlaces, globeLabels, lockedPinIds, earthPlaceItems, pinRoute, wholeEarthRoute,
 } = useLocationScreen()
 
 // Never the name while the lock holds, also after "Toch tonen" (the reveal is for this panel only).
@@ -176,7 +294,7 @@ const sceneHost = ref<HTMLElement | null>(null)
 const mobileBand = ref<ComponentPublicInstance | null>(null)
 const desktopBand = ref<ComponentPublicInstance | null>(null)
 const desktopAside = ref<HTMLElement | null>(null)
-const panel = ref<ComponentPublicInstance | null>(null)
+const panel = ref<(ComponentPublicInstance & { focusHeading: () => void }) | null>(null)
 const panelBottom = computed(() => (isDesktop.value ? null : panel.value))
 const panelEnd = computed(() => (isDesktop.value ? panel.value : null))
 const { insets, insetsAttr } = useSceneInsets({
@@ -187,6 +305,36 @@ const { insets, insetsAttr } = useSceneInsets({
     right: [panelEnd],
     deps: [() => location.value?.id, revealed],
 })
+
+/** Earth: the collectibles hunt comes to this screen in phase 7. */
+const NO_STONES: SceneStone[] = []
+const hoveredCode = ref<string | null>(null)
+const settingsOpen = ref(false)
+/** "Hele aarde" and any other way back to the whole globe: the existing reset flight. */
+const globeCommand = ref<CameraCommand | null>(null)
+watch(selectedPin, (pin, previous) => {
+    if (!pin && previous) globeCommand.value = { kind: 'reset', at: Date.now() }
+})
+
+/**
+ * Another pin (uTVdg callout 6): the panel and the URL follow, as a replace
+ * that keeps ?from=, so Back still leads to the title. From the keyboard
+ * list, focus moves to the new panel heading.
+ */
+function goToPin(id: string, fromKeyboard = false) {
+    const to = pinRoute(id)
+    if (!to) return
+    const done = id === location.value?.id ? Promise.resolve() : router.replace(to)
+    if (fromKeyboard) void done.then(() => nextTick(() => panel.value?.focusHeading()))
+}
+function onPinSelect(code: string | null) {
+    // A tap beside the globe keeps the pin; "Hele aarde" is the way to let go.
+    if (code && code !== location.value?.id) goToPin(code)
+}
+/** "Hele aarde": no pin, the globe unfocused, and the panel shows Earth. */
+function showWholeEarth() {
+    void router.replace(wholeEarthRoute.value)
+}
 
 /**
  * Back (uTVdg callout 1): the origin title, else the timeline. When that is

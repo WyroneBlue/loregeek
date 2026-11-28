@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 import { locationAlias } from '#shared/catalog'
 import { locations, mcuTitles } from '~/data/catalog'
-import { firstQueryValue, locationScreenRoute, locationScreenState, titlePath } from '~/utils/locationScreen'
+import { firstQueryValue, locationLabel, locationPageKey, locationScreenRoute, locationScreenState, titlePath } from '~/utils/locationScreen'
 import { tabOf } from '~/utils/viewTransition'
 
 const slugs = new Set(mcuTitles.map(title => title.slug))
@@ -90,6 +90,45 @@ describe('location screen state', () => {
         expect(open('atlantis', 'thor')).toMatchObject({ location: null, canonicalKey: null, backPath: '/title/thor' })
         expect(open('atlantis', 'no-such-title').backPath).toBe('/timeline')
         expect(open('hidden-zzzz', null).location).toBeNull()
+    })
+})
+
+describe('location screen, Earth variant (phase 3)', () => {
+    it('keeps Back on the title after a pin switch to a place that title does not list', () => {
+        // The Avengers plays in New York; London is another pin on the same globe.
+        const ny = open('new-york-sanctum', 'the-avengers')
+        expect(ny.originSlug).toBe('the-avengers')
+        expect(ny.backSlug).toBe('the-avengers')
+        const london = open('london', 'the-avengers')
+        expect(london.originSlug).toBeNull()
+        expect(london.backSlug).toBe('the-avengers')
+        expect(london.backPath).toBe('/title/the-avengers')
+        // The whole globe lists the title itself.
+        expect(open('earth', 'the-avengers').originSlug).toBe('the-avengers')
+    })
+
+    it('still ignores ?from= off Earth, or for a title that never plays on Earth', () => {
+        expect(open('asgard', 'iron-man').backSlug).toBeNull()
+        const offEarth = mcuTitles.find(title => !locations.some(location => (location.id === 'earth' || location.parent_code === 'earth') && location.title_slugs.includes(title.slug)))
+        expect(offEarth).toBeDefined()
+        expect(open('london', offEarth!.slug).backPath).toBe('/timeline')
+        expect(open('london', 'no-such-title').backSlug).toBeNull()
+    })
+
+    it('shows Earth in the viewer\'s language and every other place as in the data', () => {
+        const t = (key: string) => (key === 'location.onEarth' ? 'Aarde' : key)
+        expect(locationLabel({ id: 'earth', name: 'Earth' }, t)).toBe('Aarde')
+        expect(locationLabel({ id: 'london', name: 'London' }, t)).toBe('London')
+        expect(locationLabel({ id: 'new-york-sanctum', name: 'New York City' }, t)).toBe('New York City')
+    })
+
+    it('gives every place on the globe one page key, so a pin switch keeps the globe', () => {
+        expect(locationPageKey('new-york-sanctum', locations)).toBe('location:earth')
+        expect(locationPageKey('earth', locations)).toBe('location:earth')
+        expect(locationPageKey(locationAlias('new-asgard'), locations)).toBe('location:earth')
+        expect(locationPageKey('asgard', locations)).toBe('location:asgard')
+        expect(locationPageKey('jotunheim', locations)).toBe('location:jotunheim')
+        expect(locationPageKey('atlantis', locations)).toBe('location:atlantis')
     })
 })
 

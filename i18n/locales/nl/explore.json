@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "Aarde",
-            "hint": "{n} plekken op aarde. Klik op een pin.",
-            "hintTouch": "{n} plekken op aarde. Tik op een pin."
+            "hint": "{n} plekken op aarde. Klik op een pin om te wisselen.",
+            "hintTouch": "{n} plekken op aarde. Tik op een pin om te wisselen."
         },
         "quiz": {
             "title": "Quiz",
@@ -76,7 +76,10 @@
         "cameFrom": "je kwam hiervandaan",
         "onEarth": "Aarde",
         "notFoundTitle": "Plek niet gevonden",
-        "notFoundBody": "Deze plek bestaat niet of is verplaatst."
+        "notFoundBody": "Deze plek bestaat niet of is verplaatst.",
+        "wholeEarth": "Hele aarde",
+        "wholeEarthHint": "'Hele aarde' laat de pin los.",
+        "earthPlaces": "Plekken op aarde"
     },
     "three": {
         "loading": "3D laden",

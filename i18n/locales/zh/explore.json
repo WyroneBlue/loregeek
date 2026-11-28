@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "地球",
-            "hint": "地球上的 {n} 个地点。点击一个图钉。",
-            "hintTouch": "地球上的 {n} 个地点。点按一个图钉。"
+            "hint": "地球上的 {n} 个地点。点击图钉即可切换。",
+            "hintTouch": "地球上的 {n} 个地点。点按图钉即可切换。"
         },
         "quiz": {
             "title": "测验",
@@ -76,7 +76,10 @@
         "cameFrom": "你从这里来",
         "onEarth": "地球",
         "notFoundTitle": "未找到地点",
-        "notFoundBody": "这个地点不存在或已移动。"
+        "notFoundBody": "这个地点不存在或已移动。",
+        "wholeEarth": "整个地球",
+        "wholeEarthHint": "“整个地球”会取消选中图钉。",
+        "earthPlaces": "地球上的地点"
     },
     "three": {
         "loading": "正在加载 3D",

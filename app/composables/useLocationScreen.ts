@@ -1,7 +1,8 @@
-import { EARTH_ID, isOnEarth, type TitleLocationChip } from '#shared/catalog'
+import { EARTH_ID, isNameLocked, isOnEarth, locationRouteKey, type TitleLocationChip } from '#shared/catalog'
 import type { Location } from '#shared/schemas'
+import { orderLocationsByChronology } from '~/composables/usePlanetMode'
 import { locations as allLocations } from '~/data/catalog'
-import { firstQueryValue, locationScreenRoute, locationScreenState } from '~/utils/locationScreen'
+import { firstQueryValue, locationLabel, locationScreenRoute, locationScreenState } from '~/utils/locationScreen'
 
 export interface LocationSwitcherItem {
     id: string
@@ -12,6 +13,15 @@ export interface LocationSwitcherItem {
     typeLabel: string
     /** Muted "Aarde" after a pin on Earth (never on a locked chip). */
     parentLabel: string | null
+    to: ReturnType<typeof locationScreenRoute>
+    current: boolean
+}
+
+/** A pin on the globe, for the keyboard and screen-reader place list. */
+export interface EarthPlaceItem {
+    id: string
+    /** The place name, or "Verborgen plek" while its name is locked. */
+    label: string
     to: ReturnType<typeof locationScreenRoute>
     current: boolean
 }
@@ -52,6 +62,9 @@ export function useLocationScreen() {
     const locked = computed(() => state.value.locked)
     const originSlug = computed(() => state.value.originSlug)
     const originTitle = computed(() => (originSlug.value ? catalog.title(originSlug.value) ?? null : null))
+    /** The title Back leads to (also after a pin switch on the globe). */
+    const backSlug = computed(() => state.value.backSlug)
+    const backSlugTitle = computed(() => (backSlug.value ? catalog.title(backSlug.value) ?? null : null))
 
     /** "Verborgen plek", numbered when the origin title has two or more locked places. */
     function hiddenName(index: number | null): string {
@@ -62,7 +75,7 @@ export function useLocationScreen() {
     /** Back target of the not-found state too (the title the link came from, if it exists). */
     const backPath = computed(() => state.value.backPath)
     const backTitle = computed(() => {
-        if (originTitle.value) return originTitle.value.title
+        if (backSlugTitle.value) return backSlugTitle.value.title
         const slug = backPath.value.startsWith('/title/') ? from.value : null
         return slug ? catalog.title(slug)?.title ?? null : null
     })
@@ -70,7 +83,7 @@ export function useLocationScreen() {
     /** Mobile pill: just the title name (or "Tijdlijn"). */
     const backShortLabel = computed(() => backTitle.value ?? t('nav.timeline'))
 
-    const switcherHeading = computed(() => (originTitle.value ? t('location.inTitle', { title: originTitle.value.title }) : ''))
+    const switcherHeading = computed(() => (backSlugTitle.value ? t('location.inTitle', { title: backSlugTitle.value.title }) : ''))
     const switcherItems = computed<LocationSwitcherItem[]>(() => state.value.switcher.flatMap((chip) => {
         const place = allLocations.find(entry => entry.id === chip.id)
         if (!place) return []
@@ -78,28 +91,78 @@ export function useLocationScreen() {
         return [{
             id: chip.id,
             kind: chip.kind,
-            label: hidden ? hiddenName(chip.hiddenIndex) : place.name,
+            label: hidden ? hiddenName(chip.hiddenIndex) : locationLabel(place, t),
             typeLabel: t(`location.type_${place.type}`),
             parentLabel: !hidden && chip.onEarth ? t('location.onEarth') : null,
-            to: locationScreenRoute(chip.key, originSlug.value),
+            to: locationScreenRoute(chip.key, backSlug.value),
             current: chip.id === location.value?.id,
         }]
     }))
 
-    /**
-     * The world the scene draws. Phase 3 gives places on Earth the globe; until
-     * then they show the Earth itself.
-     */
+    /** The world the scene draws; a place on Earth (or Earth itself) gets the globe. */
     const sceneLocation = computed<Location | null>(() => {
         const place = location.value
         if (!place || !isOnEarth(place)) return place
         return allLocations.find(entry => entry.id === EARTH_ID) ?? place
     })
 
+    /** Earth variant (uTVdg callout 6): the globe with a pin per place. */
+    const isEarth = computed(() => Boolean(location.value && isOnEarth(location.value)))
+    /** The pin on the globe: none in the whole-Earth state (the earth location itself). */
+    const selectedPin = computed(() => (location.value && location.value.id !== EARTH_ID && isEarth.value ? location.value.id : null))
+
+    /** Places on Earth with coordinates, in story order (the pins). */
+    const earthPins = computed(() => orderLocationsByChronology(
+        allLocations.filter(place => place.parent_code === EARTH_ID && place.lat != null && place.lng != null),
+        catalog.titles,
+    ))
+    const viewer = computed(() => ({ watched: watched.value, spoilerFilterOn: settings.spoilerFilter }))
+    /** Ids of the pins whose name is locked for this viewer (no label on the globe, uTVdg rule 9). */
+    const lockedPinIds = computed(() => earthPins.value.filter(place => isNameLocked(place, viewer.value)).map(place => place.id))
+    /**
+     * What the globe draws with: a locked place loses its name and texts before
+     * it reaches the scene, so no label texture can ever contain the name.
+     */
+    const globePlaces = computed<Location[]>(() => {
+        const lockedIds = new Set(lockedPinIds.value)
+        return earthPins.value.map(place => (lockedIds.has(place.id)
+            ? { ...place, name: '', description_safe: '', description: '' }
+            : place))
+    })
+    /** Second label line per pin ("17 titels"); empty for a locked pin. */
+    const globeLabels = computed<Record<string, string>>(() => {
+        const lockedIds = new Set(lockedPinIds.value)
+        return Object.fromEntries(earthPins.value.map((place) => {
+            if (lockedIds.has(place.id)) return [place.id, '']
+            const n = place.title_slugs.filter(slug => catalog.title(slug)).length
+            return [place.id, t('location.titles', { n }, n)]
+        }))
+    })
+    /** The keyboard and screen-reader list of every pin, masked while locked. */
+    const earthPlaceItems = computed<EarthPlaceItem[]>(() => {
+        const lockedIds = new Set(lockedPinIds.value)
+        return earthPins.value.map((place) => {
+            const hidden = lockedIds.has(place.id)
+            const current = place.id === location.value?.id
+            return {
+                id: place.id,
+                label: hidden ? (current ? hiddenLabel.value : t('location.hiddenName')) : locationLabel(place, t),
+                to: locationScreenRoute(locationRouteKey(place, hidden), backSlug.value),
+                current,
+            }
+        })
+    })
+    /** Route of a pin by id (a click on the globe); null for an unknown id. */
+    function pinRoute(id: string): ReturnType<typeof locationScreenRoute> | null {
+        return earthPlaceItems.value.find(item => item.id === id)?.to ?? null
+    }
+    /** "Hele aarde": the earth location, keeping the title Back leads to. */
+    const wholeEarthRoute = computed(() => locationScreenRoute(EARTH_ID, backSlug.value))
+
     /** Tab title: never the name while the lock holds, even after "Toch tonen". */
     const documentTitle = computed(() => {
         if (!location.value) return t('location.notFoundTitle')
-        return locked.value ? hiddenLabel.value : location.value.name
+        return locked.value ? hiddenLabel.value : locationLabel(location.value, t)
     })
 
     // Canonical key in the address bar (also when the lock changes while the screen is open).
@@ -115,6 +178,15 @@ export function useLocationScreen() {
         hiddenLabel,
         originSlug,
         originTitle,
+        backSlug,
+        isEarth,
+        selectedPin,
+        globePlaces,
+        globeLabels,
+        lockedPinIds,
+        earthPlaceItems,
+        pinRoute,
+        wholeEarthRoute,
         backPath,
         backLabel,
         backShortLabel,

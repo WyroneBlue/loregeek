@@ -23,6 +23,8 @@
             :controls="controls"
             :transition="transition"
             :insets="insets"
+            :unlabelled-codes="unlabelledCodes"
+            :entry="entry"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
         />
@@ -65,6 +67,10 @@ defineProps<{
     insets: SceneInsets
     /** Collectibles hidden in this scene (useSceneCollectibles). */
     stones: SceneStone[]
+    /** Pins drawn without a label (a locked name on the location screen). */
+    unlabelledCodes?: readonly string[]
+    /** Start the camera on selectedCode (the location screen opens on a pin). */
+    entry?: boolean
 }>()
 
 defineEmits<{

@@ -9,8 +9,8 @@
         },
         "earth": {
             "title": "地球",
-            "hint": "地球上の{n}か所。ピンをクリックしてください。",
-            "hintTouch": "地球上の{n}か所。ピンをタップしてください。"
+            "hint": "地球上の{n}か所。ピンをクリックして切り替えます。",
+            "hintTouch": "地球上の{n}か所。ピンをタップして切り替えます。"
         },
         "quiz": {
             "title": "クイズ",
@@ -76,7 +76,10 @@
         "cameFrom": "ここから来ました",
         "onEarth": "地球",
         "notFoundTitle": "場所が見つかりません",
-        "notFoundBody": "この場所は存在しないか、移動しました。"
+        "notFoundBody": "この場所は存在しないか、移動しました。",
+        "wholeEarth": "地球全体",
+        "wholeEarthHint": "「地球全体」でピンの選択を解除します。",
+        "earthPlaces": "地球上の場所"
     },
     "three": {
         "loading": "3Dを読み込み中",
