@@ -15,6 +15,14 @@ const MAX_WAIT_MS = 1500
  * scenes), so those never stall or flash. One exception: between the 3D
  * timeline and a title page, where the selected title's poster morphs
  * (useSharedPoster) and the scene simply fades with the screen.
+ *
+ * Travel exception (tuvfg): `travel` and `travel-back` always run, also with a
+ * canvas on the location side. The View Transition only covers the title
+ * page going out (about 250 ms) or coming back (200 ms); the flight, the
+ * signature, the arrival and the panel run in the live page
+ * (useLocationTravel), so WebGL is never inside a snapshot for long. The
+ * location screen ends the update itself once it is mounted
+ * (viewTransitionControl.ready), so the departure starts at once.
  */
 export default defineNuxtPlugin((nuxtApp) => {
     const router = useRouter()
@@ -40,7 +48,8 @@ export default defineNuxtPlugin((nuxtApp) => {
             if (!kind || kind === 'none' || to.path === from.path) return
             if (document.visibilityState !== 'visible') return
             if (document.querySelector('dialog[open]')) return
-            if (involves3d(to.path) && !sharedPosterSlug(from.path, to.path)) return
+            const travel = kind === 'travel' || kind === 'travel-back'
+            if (!travel && involves3d(to.path) && !sharedPosterSlug(from.path, to.path)) return
 
             finish?.()
             // A poster morphs in this navigation: the screen behind it follows its timing (motion.css).
@@ -58,6 +67,14 @@ export default defineNuxtPlugin((nuxtApp) => {
                     resolve()
                 }
             })
+            if (kind === 'travel-back') {
+                // The title page renders live inside the new snapshot: no wait for
+                // page:finish, so Back stays within its 400 ms (tuvfg).
+                const stop = router.afterEach(() => {
+                    stop()
+                    void nextTick(() => finish?.())
+                })
+            }
             const transition = document.startViewTransition(() => {
                 changeRoute()
                 return pageDone

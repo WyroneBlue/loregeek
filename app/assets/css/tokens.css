@@ -40,6 +40,20 @@
     --lg-dur-list-in: 250ms;
     --lg-dur-list-out: 200ms;
     --lg-dur-stagger: 30ms;
+    /* Locations travel (phase 5): travel to a location (Beweging 09 tuvfg, tokens v7xzfp; utils/locationTravel.ts
+       mirrors the numbers): the camera eases in-out; in 1300, back 400, a repeat
+       visit 600, a switch between places 700. The View Transition only plays the
+       departure (250) and the title page returning (200). Reduced motion keeps
+       one exception (LlpRf / YQVcO): a 150 ms opacity-only crossfade, because
+       the whole background changes and a hard cut flashes. */
+    --lg-ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+    --lg-dur-travel-in: 1300ms;
+    --lg-dur-travel-out: 400ms;
+    --lg-dur-travel-short: 600ms;
+    --lg-dur-travel-switch: 700ms;
+    --lg-dur-travel-depart: 250ms;
+    --lg-dur-travel-return: 200ms;
+    --lg-dur-travel-reduced: 150ms;
     /* Start scale of popovers (from the trigger) and of menus opened from a button. */
     --lg-scale-popover: 0.95;
     --lg-scale-menu: 0.92;
@@ -62,6 +76,14 @@
         --lg-dur-list-in: 1ms;
         --lg-dur-list-out: 1ms;
         --lg-dur-stagger: 0ms;
+        /* Locations travel (phase 5) */
+        --lg-dur-travel-in: 1ms;
+        --lg-dur-travel-out: 1ms;
+        --lg-dur-travel-short: 1ms;
+        --lg-dur-travel-switch: 1ms;
+        --lg-dur-travel-depart: 1ms;
+        --lg-dur-travel-return: 1ms;
+        /* --lg-dur-travel-reduced stays 150ms: the recorded exception. */
     }
 }
 
@@ -79,6 +101,14 @@
     --lg-dur-list-in: 1ms;
     --lg-dur-list-out: 1ms;
     --lg-dur-stagger: 0ms;
+    /* Locations travel (phase 5) */
+    --lg-dur-travel-in: 1ms;
+    --lg-dur-travel-out: 1ms;
+    --lg-dur-travel-short: 1ms;
+    --lg-dur-travel-switch: 1ms;
+    --lg-dur-travel-depart: 1ms;
+    --lg-dur-travel-return: 1ms;
+    /* --lg-dur-travel-reduced stays 150ms: the recorded exception. */
 }
 
 :root,

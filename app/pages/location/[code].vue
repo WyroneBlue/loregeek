@@ -27,42 +27,65 @@
         </div>
 
         <ThreeStage v-else>
+            <!-- Travel (tuvfg / F9pCA): useLocationTravel drives the scene, the
+                 signature layer, the UI and the reduced-motion fade through CSS
+                 variables (motion.css); the data attributes expose the state. -->
             <div
-                class="fixed inset-0 z-0 bg-bg"
+                ref="screen"
+                class="lg-travel-screen fixed inset-0 z-0 bg-bg"
+                :style="travelling ? { backgroundColor: sceneBackground } : undefined"
                 data-testid="location-screen"
                 :data-scene="isEarth ? 'earth' : 'world'"
                 :data-scene-world="isEarth ? undefined : sceneWorld ?? undefined"
                 :data-pin="isEarth ? (selectedPin ? 'selected' : 'none') : undefined"
                 :data-unlabelled-pins="isEarth ? lockedPinIds.length : undefined"
+                :data-travel-phase="travel.phase.value"
+                :data-travel-mode="travel.mode.value ?? undefined"
+                :data-travel-preset="travel.mode.value ? travel.effect.value : undefined"
+                :data-travel-duration="travel.duration.value ?? undefined"
             >
                 <!-- The scene starts below the top navigation (tablet and up). -->
                 <div ref="sceneHost" class="absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true" data-scene-layer :data-scene-insets="insetsAttr">
-                    <!-- Earth (uTVdg callout 6): the globe turned to the pin; a locked pin has no label (rule 9). -->
-                    <EarthCanvas
-                        v-if="isEarth"
-                        :places="globePlaces"
-                        :labels="globeLabels"
-                        :hovered-code="hoveredCode"
-                        :selected-code="selectedPin"
-                        :command="globeCommand"
-                        :insets="insets"
-                        :stones="NO_STONES"
-                        :unlabelled-codes="lockedPinIds"
-                        entry
-                        @hover="hoveredCode = $event"
-                        @select="onPinSelect"
-                    />
-                    <LocationWorldCanvas
-                        v-else
-                        :location="showMist ? null : sceneWorldData"
-                        :mist="showMist"
-                        :insets="insets"
-                        @state="sceneWorld = $event.world"
-                    />
+                    <!-- The flight scales this layer from the free-zone centre, where the world lands. -->
+                    <div
+                        class="lg-travel-scene absolute inset-0"
+                        :style="{ transformOrigin: sceneOrigin, '--lg-travel-origin': sceneOrigin }"
+                        :data-travelling="travelling ? 'true' : undefined"
+                        data-testid="travel-scene"
+                    >
+                        <!-- Earth (uTVdg callout 6): the globe turned to the pin; a locked pin has no label (rule 9). -->
+                        <EarthCanvas
+                            v-if="isEarth"
+                            :places="globePlaces"
+                            :labels="globeLabels"
+                            :hovered-code="hoveredCode"
+                            :selected-code="selectedPin"
+                            :command="globeCommand"
+                            :insets="insets"
+                            :stones="NO_STONES"
+                            :unlabelled-codes="lockedPinIds"
+                            entry
+                            :entry-flight="entryFlight"
+                            @hover="hoveredCode = $event"
+                            @select="onPinSelect"
+                        />
+                        <LocationWorldCanvas
+                            v-else
+                            :location="showMist ? null : sceneWorldData"
+                            :mist="showMist"
+                            :insets="insets"
+                            @state="sceneWorld = $event.world"
+                        />
+                    </div>
+                </div>
+
+                <!-- The signature of this place (F9pCA), between the scene and the UI; never for a locked place (uTVdg 9). -->
+                <div v-if="signature" class="pointer-events-none absolute inset-0 tablet:top-(--lg-nav-height)" aria-hidden="true">
+                    <PlanetTravelSignature :layer="signature" :progress="travel.signatureProgress" :insets="insets" />
                 </div>
 
                 <!-- Mobile and tablet: Back and the switcher chips on the top band. -->
-                <div class="pointer-events-none absolute inset-0 flex flex-col desktop:hidden">
+                <div class="lg-travel-ui pointer-events-none absolute inset-0 flex flex-col desktop:hidden">
                     <TimelineUniverseBand ref="mobileBand" class="pb-1 tablet:pt-16">
                         <header class="pointer-events-auto flex flex-wrap items-center gap-y-1 py-1.5 ps-2 pe-4 tablet:flex-nowrap tablet:gap-x-4 tablet:py-4 tablet:ps-6 tablet:pe-8">
                             <button
@@ -94,10 +117,10 @@
                 </div>
 
                 <!-- Desktop: the top band under the navigation (a scrim; the free zone starts below it). -->
-                <TimelineUniverseBand ref="desktopBand" class="pointer-events-none absolute inset-x-0 top-0 hidden h-44 desktop:flex" />
+                <TimelineUniverseBand ref="desktopBand" class="lg-travel-ui pointer-events-none absolute inset-x-0 top-0 hidden h-44 desktop:flex" />
 
                 <!-- Desktop: Back and the places of the origin title. -->
-                <aside ref="desktopAside" class="absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-zoomable data-testid="location-aside">
+                <aside ref="desktopAside" class="lg-travel-ui absolute start-10 top-25 hidden w-75 flex-col gap-5 rounded-sheet border border-border bg-bg-raised p-6 desktop:flex" data-zoomable data-testid="location-aside">
                     <button
                         type="button"
                         class="-ms-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-control-inner px-1 text-sm font-medium text-fg-2 transition-colors duration-150 hover:text-fg"
@@ -168,7 +191,7 @@
                     :hidden-label="hiddenLabel"
                     :closable="false"
                     heading-tag="h1"
-                    class="absolute inset-x-0 bottom-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:bottom-0 desktop:inset-x-auto desktop:end-10 desktop:top-25 desktop:bottom-auto desktop:w-95"
+                    class="lg-travel-panel absolute inset-x-0 bottom-[calc(var(--lg-nav-height)+env(safe-area-inset-bottom,0px))] tablet:bottom-0 desktop:inset-x-auto desktop:end-10 desktop:top-25 desktop:bottom-auto desktop:w-95"
                 >
                     <template v-if="isEarth && selectedPin" #head-end>
                         <button
@@ -182,6 +205,16 @@
                         </button>
                     </template>
                 </PlanetLocationPanel>
+
+                <!-- A tap or click anywhere skips the travel to its end state, from the first frame (note up1h3). -->
+                <button
+                    v-if="skippable"
+                    type="button"
+                    class="absolute inset-0 z-30 cursor-default"
+                    :aria-label="$t('location.skipTravel')"
+                    data-testid="travel-skip"
+                    @click="travel.skip()"
+                />
 
                 <UiResponsiveSheet v-if="isEarth" :open="settingsOpen" :title="$t('three.settings.title')" data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
                     <ThreeView3dSettings scene="earth" />
@@ -245,10 +278,15 @@
 import type { ComponentPublicInstance } from 'vue'
 import { ArrowLeft, Globe, MapPinOff, SlidersHorizontal } from 'lucide-vue-next'
 import ThreeLoading from '~/components/three/Loading.vue'
+import { markVisited, takeTravelIntent, useLocationTravel } from '~/composables/useLocationTravel'
 import { locations as allLocations } from '~/data/catalog'
 import type { CameraCommand } from '~/types/universe'
+import { flightSeconds } from '~/utils/locationTravel'
 import { locationPageKey } from '~/utils/locationScreen'
 import type { SceneStone } from '~/utils/stoneModel'
+import { signatureLayer } from '~/utils/travelPresets'
+import { TRANSITION_PROFILES } from '~/utils/view3d'
+import { travelKind, viewTransitionControl } from '~/utils/viewTransition'
 
 // One page instance for every place on the globe, so a pin switch flies the camera instead of remounting.
 definePageMeta({ layoutWidth: 'full', key: route => locationPageKey(String(route.params.code ?? ''), allLocations) })
@@ -297,13 +335,75 @@ const desktopAside = ref<HTMLElement | null>(null)
 const panel = ref<(ComponentPublicInstance & { focusHeading: () => void }) | null>(null)
 const panelBottom = computed(() => (isDesktop.value ? null : panel.value))
 const panelEnd = computed(() => (isDesktop.value ? panel.value : null))
-const { insets, insetsAttr } = useSceneInsets({
+
+/**
+ * Travel (tuvfg, F9pCA): the run the navigation planned plays here, in the
+ * live page. While it runs the panels move with a transform, so the insets
+ * are measured at rest just before it starts and again when it ends.
+ */
+const screen = ref<HTMLElement | null>(null)
+const travel = useLocationTravel(screen)
+const travelling = computed(() => travel.phase.value !== 'done')
+/**
+ * Tap, click or Esc skips the travel in. Not a switch between places: the UI
+ * stays in place and usable then (Esc goes back as usual), nor the way back.
+ */
+const skippable = computed(() => travelling.value && travel.phase.value !== 'back' && travel.mode.value !== 'switch')
+const { insets, insetsAttr, measure } = useSceneInsets({
     container: sceneHost,
     top: [mobileBand, desktopBand],
     bottom: [panelBottom],
     left: [desktopAside],
     right: [panelEnd],
-    deps: [() => location.value?.id, revealed],
+    deps: [() => location.value?.id, revealed, travelling],
+    paused: () => travelling.value,
+})
+/** The flight grows the world out of the centre of the free zone. */
+const sceneOrigin = computed(() => {
+    const { top, right, bottom, left } = insets.value
+    return `calc(${Math.round(left)}px + (100% - ${Math.round(left + right)}px) / 2) calc(${Math.round(top)}px + (100% - ${Math.round(top + bottom)}px) / 2)`
+})
+const view3d = useView3d()
+/** During the flight the screen takes the scene's own background, so the scaled canvas has no visible edge. */
+const sceneBackground = computed(() => view3d.colors.value.background)
+const signature = computed(() => (travel.signatureOn.value ? signatureLayer(travel.effect.value, view3d.settings.value.graphics) : null))
+/** Earth: seconds of the globe's own approach flight onto the pin (0 = the existing cut). */
+const entryFlight = ref(0)
+watch(travelling, (running) => {
+    if (!running) entryFlight.value = 0
+})
+
+/** Starts the travel the navigation handed over for this place (once), and marks the place visited. */
+function arrive(id: string, sameInstance: boolean) {
+    const next = takeTravelIntent(id)
+    markVisited(id)
+    if (!next || !screen.value) return
+    measure()
+    // A pin switch keeps the same globe, which flies there itself: no scene scale.
+    travel.start(next, { sceneMotion: !sameInstance })
+    entryFlight.value = isEarth.value && !sameInstance ? flightSeconds(next.mode) : 0
+    // The departure starts now: the View Transition stops waiting for the page.
+    viewTransitionControl.ready()
+}
+onMounted(() => {
+    if (location.value) arrive(location.value.id, false)
+})
+watch(() => location.value?.id, (id, previous) => {
+    if (id && previous && id !== previous) arrive(id, true)
+})
+
+/**
+ * Back to the title (button, system Back or Esc at rest), also mid-flight:
+ * the reverse plays from what is on screen (at most 400 ms, no signature),
+ * then the title page returns in the View Transition (travel-back).
+ */
+onBeforeRouteLeave(async (to, from) => {
+    if (!screen.value || travelKind(from.path, to.path) !== 'travel-back') {
+        travel.finish()
+        return
+    }
+    const scale = (TRANSITION_PROFILES[view3d.settings.value.transition] ?? TRANSITION_PROFILES.smooth).scale
+    await travel.back({ reduced: view3d.reduced.value, scale })
 })
 
 /** Earth: the collectibles hunt comes to this screen in phase 7. */
@@ -349,6 +449,13 @@ function goBack() {
 
 function onKeydown(event: KeyboardEvent) {
     if (event.key !== 'Escape' || event.defaultPrevented) return
+    // Esc during the travel skips it; Esc at rest goes back (note up1h3).
+    if (skippable.value) {
+        event.preventDefault()
+        travel.skip()
+        return
+    }
+    if (travel.phase.value === 'back') return
     // An open dialog or sheet closes first; a field (the search box) keeps its own Esc.
     if (document.querySelector('dialog[open], [role="dialog"]')) return
     const target = event.target instanceof Element ? event.target : null

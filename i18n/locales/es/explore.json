@@ -79,7 +79,8 @@
         "notFoundBody": "Este lugar no existe o se ha movido.",
         "wholeEarth": "Toda la Tierra",
         "wholeEarthHint": "«Toda la Tierra» suelta el marcador.",
-        "earthPlaces": "Lugares en la Tierra"
+        "earthPlaces": "Lugares en la Tierra",
+        "skipTravel": "Saltar la transición"
     },
     "three": {
         "loading": "Cargando 3D",

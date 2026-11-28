@@ -79,7 +79,8 @@
         "notFoundBody": "Deze plek bestaat niet of is verplaatst.",
         "wholeEarth": "Hele aarde",
         "wholeEarthHint": "'Hele aarde' laat de pin los.",
-        "earthPlaces": "Plekken op aarde"
+        "earthPlaces": "Plekken op aarde",
+        "skipTravel": "Overgang overslaan"
     },
     "three": {
         "loading": "3D laden",

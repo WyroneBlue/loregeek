@@ -79,7 +79,8 @@
         "notFoundBody": "この場所は存在しないか、移動しました。",
         "wholeEarth": "地球全体",
         "wholeEarthHint": "「地球全体」でピンの選択を解除します。",
-        "earthPlaces": "地球上の場所"
+        "earthPlaces": "地球上の場所",
+        "skipTravel": "トランジションをスキップ"
     },
     "three": {
         "loading": "3Dを読み込み中",

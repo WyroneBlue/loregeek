@@ -79,7 +79,8 @@
         "notFoundBody": "Questo luogo non esiste o è stato spostato.",
         "wholeEarth": "Tutta la Terra",
         "wholeEarthHint": "«Tutta la Terra» rilascia il segnaposto.",
-        "earthPlaces": "Luoghi sulla Terra"
+        "earthPlaces": "Luoghi sulla Terra",
+        "skipTravel": "Salta la transizione"
     },
     "three": {
         "loading": "Caricamento 3D",

@@ -4,7 +4,7 @@
  * <html data-vt>; plugins/view-transitions.client.ts runs the View Transition
  * and assets/css/motion.css animates it.
  */
-export type ViewTransitionKind = 'tab' | 'push' | 'pop' | 'fade' | 'none'
+export type ViewTransitionKind = 'tab' | 'push' | 'pop' | 'fade' | 'none' | 'travel' | 'travel-back'
 
 /** From this width (desktop, 75rem) every route change is a crossfade. */
 export const VIEW_TRANSITION_WIDE_PX = 1200
@@ -45,15 +45,43 @@ export interface ViewTransitionInput {
     forward: boolean
     /** Viewport is desktop-wide. */
     wide: boolean
+    /**
+     * Title <-> location may travel (design tuvfg). False gives the plain
+     * kind, the fallback when the screen is not ready in time.
+     */
+    travel?: boolean
+}
+
+function isLocationPath(path: string): boolean {
+    return normalize(path).startsWith('/location/')
+}
+
+/**
+ * Travel between a title page and a location screen (Beweging 09): `travel`
+ * from a title to one of its places (also a history step forward),
+ * `travel-back` from a place to a title page. Between two places the screen
+ * plays its own switch, so the router does no transition (`none`).
+ * Null for every other navigation.
+ */
+export function travelKind(from: string, to: string): 'travel' | 'travel-back' | 'none' | null {
+    const fromPlace = isLocationPath(from)
+    const toPlace = isLocationPath(to)
+    if (fromPlace && toPlace) return 'none'
+    if (toPlace && titleSlugOf(from)) return 'travel'
+    if (fromPlace && titleSlugOf(to)) return 'travel-back'
+    return null
 }
 
 /**
  * Tab switch: crossfade. Going deeper: push; back (history or up to a shallower
  * screen in the same tab): pop. Desktop: always a crossfade. A query-only
- * change (filters, search) does not transition.
+ * change (filters, search) does not transition. Title <-> location travels
+ * at every width (travelKind).
  */
-export function viewTransitionKind({ from, to, back, forward, wide }: ViewTransitionInput): ViewTransitionKind {
+export function viewTransitionKind({ from, to, back, forward, wide, travel = true }: ViewTransitionInput): ViewTransitionKind {
     if (normalize(from) === normalize(to)) return 'none'
+    const travelling = travelKind(from, to)
+    if (travelling === 'none' || (travel && travelling)) return travelling
     if (wide) return 'fade'
     if (back) return 'pop'
     if (forward) return 'push'

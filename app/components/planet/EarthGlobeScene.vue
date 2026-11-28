@@ -52,6 +52,13 @@ const props = defineProps<{
     unlabelledCodes?: readonly string[]
     /** Start the camera on selectedCode when the scene builds (the location screen opens on a pin). */
     entry?: boolean
+    /**
+     * Travel to the location screen (tuvfg / F9pCA "Aarde"): base seconds of
+     * an approach from further out onto the entry pin, through flyCamera (so
+     * "Overgang" and reduced motion apply). 0 or absent keeps the cut; going
+     * to 0 mid-flight (skip) lands at once.
+     */
+    entryFlight?: number
 }>()
 
 const emit = defineEmits<{
@@ -453,6 +460,7 @@ function buildScene() {
     // Entry on a pin: the camera starts there (a cut through flyCamera, no flight).
     const entryPin = props.entry && props.selectedCode ? pins.find(p => p.code === props.selectedCode) : undefined
     if (entryPin) startOnPin(entryPin)
+    if (props.entry && props.entryFlight) approachOnEntry(props.entryFlight)
 }
 
 onMounted(() => {
@@ -507,6 +515,26 @@ function startOnPin(pin: PinEntry) {
     const angleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
     flyCamera(Math.max(-0.8, Math.min(0.8, angleX)), angleY, 12, 0)
 }
+
+/** Where the travel approach lands (the entry pin, or the whole globe). */
+let entryGoal: { x: number, y: number, distance: number } | null = null
+
+/** Travel approach: from further out and a little to the side onto the entry goal. */
+function approachOnEntry(seconds: number) {
+    entryGoal = { x: cameraGoal.x, y: cameraGoal.y, distance: cameraDistanceGoal.value }
+    cameraGoal.x = cameraAngle.x = entryGoal.x * 0.4
+    cameraGoal.y = cameraAngle.y = entryGoal.y - 0.9
+    cameraDistanceGoal.value = cameraDistance.value = entryGoal.distance * 1.8
+    flyCamera(entryGoal.x, entryGoal.y, entryGoal.distance, seconds)
+}
+
+// Skip (the travel ends early): land on the entry goal at once if the approach still runs.
+watch(() => props.entryFlight, (seconds) => {
+    if (seconds || !entryGoal) return
+    const goal = entryGoal
+    entryGoal = null
+    if (gsap.isTweening(cameraGoal) || gsap.isTweening(cameraDistanceGoal)) flyCamera(goal.x, goal.y, goal.distance, 0)
+})
 
 watch(() => props.command, (command) => {
     if (!command) return

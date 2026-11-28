@@ -205,7 +205,12 @@
    The --lg-dur-* tokens drop to 1ms in tokens.css; this catches every other
    transition and animation. 1ms (not none) keeps transitionend/animationend
    firing. Spinners and progress indicators (.animate-spin, .animate-pulse,
-   [data-keep-motion]) keep moving. */
+   [data-keep-motion]) keep moving.
+   Locations travel (phase 5), one recorded exception (v7xzfp LlpRf / YQVcO): travel between a title and
+   a location stays a 150 ms opacity-only crossfade. Its View Transition
+   pseudo-elements are not matched by `*`, its token --lg-dur-travel-reduced
+   is not zeroed (tokens.css), and the location screen's fade is written by
+   useLocationTravel as a variable, so nothing here shortens it. */
 @media (prefers-reduced-motion: reduce) {
     :root:not([data-reduced-motion="false"]) *:not(.animate-spin, .animate-pulse, [data-keep-motion]),
     :root:not([data-reduced-motion="false"]) *::before,

@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { sheetReleaseOutcome, SHEET_CLOSE_RATIO, SHEET_FLICK_PX_PER_MS } from '../../app/composables/useSheetDrag'
 import { LIST_BULK_LIMIT, listChangeAnimates } from '../../app/composables/useListMotion'
-import { sharedPosterSlug, tabOf, titleSlugOf, viewTransitionKind } from '../../app/utils/viewTransition'
+import { sharedPosterSlug, tabOf, titleSlugOf, travelKind, viewTransitionKind } from '../../app/utils/viewTransition'
 
 describe('sheet drag-to-dismiss release (Xqtlv)', () => {
     const height = 600
@@ -62,6 +64,43 @@ describe('screen transition kind (k0Y7sK, FRQTB)', () => {
         expect(viewTransitionKind({ ...base, wide: true, from: '/', to: '/title/thor' })).toBe('fade')
         expect(viewTransitionKind({ ...base, wide: true, from: '/title/thor', to: '/', back: true })).toBe('fade')
         expect(viewTransitionKind({ ...base, from: '/search', to: '/search/' })).toBe('none')
+    })
+})
+
+describe('travel between a title and a location (tuvfg)', () => {
+    const base = { back: false, forward: false, wide: false }
+
+    it('travels from a title to its place and back, at every width', () => {
+        expect(viewTransitionKind({ ...base, from: '/title/thor', to: '/location/asgard' })).toBe('travel')
+        expect(viewTransitionKind({ ...base, wide: true, from: '/title/thor', to: '/location/asgard' })).toBe('travel')
+        expect(viewTransitionKind({ ...base, from: '/location/asgard', to: '/title/thor', back: true })).toBe('travel-back')
+        expect(viewTransitionKind({ ...base, wide: true, from: '/location/asgard', to: '/title/thor' })).toBe('travel-back')
+    })
+
+    it('does no router transition between two places (the screen plays its switch)', () => {
+        expect(travelKind('/location/asgard', '/location/vormir')).toBe('none')
+        expect(viewTransitionKind({ ...base, from: '/location/asgard', to: '/location/vormir' })).toBe('none')
+    })
+
+    it('falls back to the plain push or crossfade when the screen is not ready', () => {
+        expect(viewTransitionKind({ ...base, travel: false, from: '/title/thor', to: '/location/asgard' })).toBe('push')
+        expect(viewTransitionKind({ ...base, travel: false, wide: true, from: '/title/thor', to: '/location/asgard' })).toBe('fade')
+    })
+
+    it('keeps the normal kinds elsewhere', () => {
+        expect(travelKind('/location/asgard', '/timeline')).toBeNull()
+        expect(travelKind('/search', '/location/asgard')).toBeNull()
+        expect(viewTransitionKind({ ...base, from: '/location/asgard', to: '/timeline' })).toBe('pop')
+    })
+
+    it('keeps the 150 ms reduced-motion exception out of the 1 ms rule', () => {
+        const tokens = readFileSync(resolve(__dirname, '../../app/assets/css/tokens.css'), 'utf8')
+        const reducedBlocks = tokens.split('@media (prefers-reduced-motion: reduce)')[1]!
+        expect(tokens).toMatch(/--lg-dur-travel-reduced:\s*150ms/)
+        expect(reducedBlocks).toMatch(/--lg-dur-travel-in:\s*1ms/)
+        expect(reducedBlocks).not.toMatch(/--lg-dur-travel-reduced:\s*1ms/)
+        const motion = readFileSync(resolve(__dirname, '../../app/assets/css/motion.css'), 'utf8')
+        expect(motion).toMatch(/data-travel-mode="reduced"\]::view-transition-old\(root\)[^{]*\{\s*animation: lg-fade-out var\(--lg-dur-travel-reduced\) linear both;/)
     })
 })
 

@@ -25,6 +25,7 @@
             :insets="insets"
             :unlabelled-codes="unlabelledCodes"
             :entry="entry"
+            :entry-flight="entryFlight"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
         />
@@ -71,6 +72,8 @@ defineProps<{
     unlabelledCodes?: readonly string[]
     /** Start the camera on selectedCode (the location screen opens on a pin). */
     entry?: boolean
+    /** Travel to the location screen: base seconds of the approach onto the entry pin (0 = the cut). */
+    entryFlight?: number
 }>()
 
 defineEmits<{

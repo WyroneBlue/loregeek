@@ -123,6 +123,47 @@ Tests: `locationTravel.test.ts`, `motion.polish.test.ts`, `motion.spec.ts`.
 
 Risk: highest of the plan. Headless runs usually have no WebGL, so the flight can only be checked through state attributes.
 
+Later, not built in phase 5:
+- Faint idle effects after arrival (design F9pCA).
+- The pin drop and ring pulse on Earth.
+
+## Phase 5b: the 3D timeline chrome on the location screens
+The user asked on 2026-11-28 for the views and navigation of the other 3D screens to match the 3D timeline, and left it to us to drop options that do not apply.
+
+Chrome, reusing the timeline's variant A (Rwxnh / zUSUN / n6XCJ3):
+- A floating top toolbar holds Back, the place label and the settings button.
+- The panel floats like "Overzicht".
+- The switcher becomes a bottom island in the position of the timeline scrubber.
+- The settings use the same popover on desktop and the same sheet on touch.
+
+The location screens use one `location` scene for the settings.
+
+Options kept:
+- theme
+- zoom speed (globe)
+- invert globe drag (globe)
+- transition
+- reduced motion
+- easter eggs
+
+Options dropped as timeline-only:
+- shape/layout
+- card size
+- snap/free movement
+- favourite hero
+- auto-tour
+
+No new design round: the approved timeline chrome is reused as it is.
+
+How the timeline chrome maps onto the location screen (from the user's reference screenshots of the 3D timeline and the London screen):
+- **Top left:** a floating toolbar with the panel toggle and "← Back to <title>". It sits where List | 3D sits on the timeline.
+- **Left panel:** a collapsible floating panel like Overview, titled "Locaties in <title>", listing the places with their type. It also holds the Earth hint and Whole Earth.
+- **Top right:** a floating toolbar with View (the settings popover, location scene) and Focus mode (F hides the panels).
+- **Bottom right:** a camera rail like the timeline's: recentre on the pin or world, zoom + and −, reset (on Earth: Whole Earth), and an auto-rotate play button.
+- **Bottom island:** like the timeline's selected-title island. It shows the current place (name, type, titles and watched count) with Previous and Next place of the origin title, so the island replaces the switcher.
+- **Right panel:** the place's info panel (text, spoiler lock, titles) stays as a floating panel on the right and can be collapsed.
+- **Mobile:** follows how the 3D timeline handles phones (panels become sheets, toolbars collapse).
+
 ## Phase 6: Worlds removal (a), not gated
 Delete:
 - `app/pages/explore/worlds.vue` and `earth.vue`

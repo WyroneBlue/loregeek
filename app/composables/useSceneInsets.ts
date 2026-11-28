@@ -16,6 +16,12 @@ export interface SceneInsetSources {
     right?: ElementRef[]
     /** Extra reasons to measure again (focus mode, a panel opening). */
     deps?: WatchSource[]
+    /**
+     * While true, measurements keep the last value (the location screen's
+     * travel moves the panels with a transform; list it in `deps` too, so the
+     * insets are measured again when it ends).
+     */
+    paused?: () => boolean
 }
 
 /** Breathing room between the HTML and the free scene zone (design: 4-16 px). */
@@ -50,6 +56,7 @@ export function useSceneInsets(sources: SceneInsetSources) {
     const all = [sources.container, ...(sources.top ?? []), ...(sources.bottom ?? []), ...(sources.left ?? []), ...(sources.right ?? [])]
 
     function measure() {
+        if (sources.paused?.()) return
         const host = elementOf(sources.container.value)
         if (!host) return
         const box = host.getBoundingClientRect()

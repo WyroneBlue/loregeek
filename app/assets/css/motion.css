@@ -377,3 +377,108 @@
 :root[dir="rtl"] {
     --lg-vt-dir: -1;
 }
+
+/* ── Locations travel (phase 5): travel to a location (Beweging 09 tuvfg, presets F9pCA) ──────────────
+ * <html data-vt="travel|travel-back" data-travel-mode="full|short|reduced|back"
+ * data-travel-preset="…"> (middleware/view-transition.global.ts). The View
+ * Transition only plays the title page: going out (scale 1 → 0.94, opacity
+ * 1 → 0, 250 ms ease-in) and coming back at the end of Back (scale 0.96 → 1,
+ * 200 ms ease-out). The location side shows live underneath: the flight,
+ * the signature layer, the arrival and the panel run in the page
+ * (useLocationTravel writes the variables below). Header and tab bar stay put
+ * (their own view-transition-name, above). */
+:root[data-vt="travel"]::view-transition-old(root) {
+    z-index: 1;
+    animation: lg-travel-depart var(--lg-dur-travel-depart) var(--lg-ease-in) both;
+}
+
+:root[data-vt="travel"]::view-transition-new(root) {
+    animation: none;
+}
+
+/* Quantum (F9pCA, note iBSk3): the title page shrinks to a point instead of 0.94. */
+:root[data-vt="travel"][data-travel-preset="quantum"]:not([data-travel-mode="short"], [data-travel-mode="reduced"])::view-transition-old(root) {
+    animation: lg-travel-shrink calc(var(--lg-dur-travel-depart) * 1.8) var(--lg-ease-travel) both;
+}
+
+/* The root group (no size change) ends with the title page, not after the UA's 250 ms. */
+:root[data-vt="travel"]::view-transition-group(root) {
+    animation-duration: var(--lg-dur-travel-depart);
+}
+
+:root[data-vt="travel-back"]::view-transition-group(root) {
+    animation-duration: var(--lg-dur-travel-return);
+}
+
+:root[data-vt="travel"][data-travel-mode="reduced"]::view-transition-group(root),
+:root[data-vt="travel-back"][data-travel-mode="reduced"]::view-transition-group(root) {
+    animation-duration: var(--lg-dur-travel-reduced);
+}
+
+:root[data-vt="travel-back"]::view-transition-old(root) {
+    animation: lg-fade-out var(--lg-dur-travel-return) var(--lg-ease-in) both;
+}
+
+:root[data-vt="travel-back"]::view-transition-new(root) {
+    animation: lg-travel-return var(--lg-dur-travel-return) var(--lg-ease-out) both;
+}
+
+/* Reduced motion (exception LlpRf / YQVcO): an opacity-only crossfade of
+   150 ms both ways. --lg-dur-travel-reduced never drops to 1 ms, and the
+   catch-all in main.css does not reach view-transition pseudo-elements. */
+:root[data-vt="travel"][data-travel-mode="reduced"]::view-transition-old(root),
+:root[data-vt="travel-back"][data-travel-mode="reduced"]::view-transition-old(root) {
+    animation: lg-fade-out var(--lg-dur-travel-reduced) linear both;
+}
+
+:root[data-vt="travel-back"][data-travel-mode="reduced"]::view-transition-new(root) {
+    animation: lg-fade-in var(--lg-dur-travel-reduced) linear both;
+}
+
+@keyframes lg-travel-depart {
+    to { opacity: 0; transform: scale(0.94); }
+}
+
+@keyframes lg-travel-shrink {
+    55% { opacity: 1; transform: scale(0.35); }
+    to { opacity: 0; transform: scale(0.04); }
+}
+
+@keyframes lg-travel-return {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+/* The live location screen during a travel. Rest values are 1, so nothing
+   changes when no travel runs. `scale` and `translate` (not `transform`) so
+   they stack with the panel's own drag transform. */
+.lg-travel-screen {
+    opacity: var(--lg-travel-fade, 1);
+}
+
+.lg-travel-scene {
+    scale: var(--lg-travel-scene, 1);
+    opacity: var(--lg-travel-scene-opacity, 1);
+}
+
+.lg-travel-scene[data-travelling] {
+    /* While it is scaled, the canvas has no visible edge: a round mask around
+       the free-zone centre that opens with the scale. */
+    mask-image: radial-gradient(circle at var(--lg-travel-origin, 50% 50%), #000 calc(var(--lg-travel-scene, 1) * 55%), transparent calc(var(--lg-travel-scene, 1) * 55% + 45%));
+}
+
+.lg-travel-ui {
+    opacity: var(--lg-travel-ui, 1);
+}
+
+/* Phone and tablet: the panel slides up from below (translateY 100% → 0). */
+.lg-travel-panel {
+    translate: 0 calc((1 - var(--lg-travel-ui, 1)) * 100%);
+}
+
+/* Desktop: the panels fade in and the end panel comes 24 px from the end side. */
+@media (width >= 75rem) {
+    .lg-travel-panel {
+        translate: calc((1 - var(--lg-travel-ui, 1)) * 24px * var(--lg-vt-dir, 1)) 0;
+        opacity: var(--lg-travel-ui, 1);
+    }
+}

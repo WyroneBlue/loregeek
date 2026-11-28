@@ -79,7 +79,8 @@
         "notFoundBody": "Bu yer yok ya da taşındı.",
         "wholeEarth": "Tüm Dünya",
         "wholeEarthHint": "'Tüm Dünya' işareti bırakır.",
-        "earthPlaces": "Dünya'daki yerler"
+        "earthPlaces": "Dünya'daki yerler",
+        "skipTravel": "Geçişi atla"
     },
     "three": {
         "loading": "3D yükleniyor",

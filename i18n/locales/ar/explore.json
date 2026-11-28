@@ -79,7 +79,8 @@
         "notFoundBody": "هذا المكان غير موجود أو نُقل.",
         "wholeEarth": "الأرض كلها",
         "wholeEarthHint": "«الأرض كلها» يلغي تحديد الدبوس.",
-        "earthPlaces": "أماكن على الأرض"
+        "earthPlaces": "أماكن على الأرض",
+        "skipTravel": "تخطي الانتقال"
     },
     "three": {
         "loading": "جارٍ تحميل 3D",

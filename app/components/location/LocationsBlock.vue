@@ -17,6 +17,9 @@
                     :to="item.to"
                     :aria-label="$t('titlePage.locations.open', { name: item.label })"
                     @click="rememberChip(item.key)"
+                    @pointerenter="preload(item.to)"
+                    @focus="preload(item.to)"
+                    @touchstart.passive="preload(item.to)"
                 />
             </li>
             <li v-if="overflow" key="toggle">
@@ -48,6 +51,7 @@
 
 <script setup lang="ts">
 import { titleLocationChips, type TitleLocationChip } from '#shared/catalog'
+import { useLocationTravelPreload } from '~/composables/useLocationTravel'
 import { locations as allLocations } from '~/data/catalog'
 import {
     fitChips,
@@ -64,6 +68,8 @@ const props = defineProps<{ slug: string }>()
 const MAX_ROWS = 2
 
 const { t } = useI18n()
+/** Travel (note v6QQc): the location screen and its 3D chunk start loading on hover, focus or touchstart. */
+const preload = useLocationTravelPreload()
 const progress = useProgressStore()
 const settings = useSettingsStore()
 

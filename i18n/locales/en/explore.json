@@ -79,7 +79,8 @@
         "notFoundBody": "This place doesn't exist or has moved.",
         "wholeEarth": "Whole Earth",
         "wholeEarthHint": "'Whole Earth' lets go of the pin.",
-        "earthPlaces": "Places on Earth"
+        "earthPlaces": "Places on Earth",
+        "skipTravel": "Skip the transition"
     },
     "three": {
         "loading": "Loading 3D",

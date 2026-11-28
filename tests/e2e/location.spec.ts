@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { join } from 'node:path'
 import { locationAlias } from '../../shared/catalog/locations'
 import { expect, test } from './fixtures'
 
@@ -562,4 +563,261 @@ test.describe('Locations block on the title page', () => {
         await expect(page.getByTestId('title-locations')).toBeVisible()
         await expect(page.locator('#location-chip-asgard')).not.toBeFocused()
     })
+})
+
+/**
+ * Phase 5, travel (design tuvfg / F9pCA / v7xzfp): title -> location plays
+ * the departure as a View Transition and the flight, signature, arrival and
+ * panel in the live page. Headless runs cannot judge pixels, so the state is
+ * read from <html data-vt / data-travel-*> and the screen's
+ * data-travel-phase / -mode / -preset / -duration, sampled every frame.
+ */
+interface TravelSample {
+    t: number
+    vt: string | null
+    phase: string | null
+    mode: string | null
+    preset: string | null
+    duration: string | null
+    signature: boolean
+    scene: string | null
+    opacity: string | null
+    /** The live fade variable (reduced motion), '' when not set. */
+    fade: string
+    anims: string[]
+}
+
+const SHOT_DIR = process.env.E2E_TRAVEL_SHOTS
+
+/** Samples the travel state on every animation frame until `stop()`. */
+async function recordTravel(page: Page): Promise<() => Promise<TravelSample[]>> {
+    await page.evaluate(() => {
+        const w = window as unknown as { __travel: unknown[], __travelStop: boolean }
+        w.__travel = []
+        w.__travelStop = false
+        const tick = () => {
+            const screen = document.querySelector<HTMLElement>('[data-testid="location-screen"]')
+            const scene = screen?.querySelector<HTMLElement>('[data-testid="travel-scene"]')
+            const anims = document.getAnimations().flatMap((animation) => {
+                const effect = animation.effect as KeyframeEffect | null
+                if (!effect?.pseudoElement?.startsWith('::view-transition-')) return []
+                const name = (animation as CSSAnimation).animationName ?? ''
+                return [`${effect.pseudoElement}|${Math.round(Number(effect.getComputedTiming().duration))}|${name}`]
+            })
+            w.__travel.push({
+                t: performance.now(),
+                vt: document.documentElement.dataset.vt ?? null,
+                phase: screen?.dataset.travelPhase ?? null,
+                mode: screen?.dataset.travelMode ?? null,
+                preset: screen?.dataset.travelPreset ?? null,
+                duration: screen?.dataset.travelDuration ?? null,
+                signature: document.querySelector('[data-testid="travel-signature"]') !== null,
+                scene: scene ? getComputedStyle(scene).scale : null,
+                opacity: screen ? getComputedStyle(screen).opacity : null,
+                fade: screen?.style.getPropertyValue('--lg-travel-fade') ?? '',
+                anims,
+            })
+            if (!w.__travelStop && w.__travel.length < 900) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+    })
+    return () => page.evaluate(() => {
+        const w = window as unknown as { __travel: TravelSample[], __travelStop: boolean }
+        w.__travelStop = true
+        return w.__travel
+    })
+}
+
+/** Opens a title page and lets the chip preload the location screen (hover). */
+async function readyChip(page: Page, slug: string, chipId: string) {
+    await page.goto(`/title/${slug}`)
+    const chip = page.locator(`#location-chip-${chipId}`)
+    await expect(page.getByTestId('title-locations')).toBeVisible()
+    // A chip behind "+N more" (a narrow side column): expand first.
+    if (await chip.count() === 0) await page.getByTestId('title-locations-toggle').click()
+    await expect(chip).toBeVisible()
+    test.skip(!(await hasWebgl(page)), 'no WebGL in this browser')
+    test.skip(!(await page.evaluate(() => typeof document.startViewTransition === 'function')), 'View Transitions API not available')
+    await chip.scrollIntoViewIfNeeded()
+    await chip.hover()
+    await page.waitForLoadState('networkidle')
+    return chip
+}
+
+const screenOf = (page: Page) => page.getByTestId('location-screen')
+
+test.describe('travel to a location', () => {
+    for (const width of [390, 1280]) {
+        test(`travel sets data-vt at ${width}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 860 })
+            await seed(page)
+            const chip = await readyChip(page, 'thor', 'asgard')
+            const stop = await recordTravel(page)
+            await chip.click()
+            await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+            await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
+            const samples = await stop()
+            expect(await page.evaluate(() => document.documentElement.dataset.vt)).toBe('travel')
+            expect(await page.evaluate(() => document.documentElement.dataset.travelPreset)).toBe('asgard')
+            await expect(screenOf(page)).toHaveAttribute('data-travel-mode', 'full')
+            await expect(screenOf(page)).toHaveAttribute('data-travel-duration', '1300')
+            const phases = new Set(samples.map(s => s.phase))
+            expect([...phases]).toEqual(expect.arrayContaining(['flight', 'arrival', 'panel', 'done']))
+            expect(samples.some(s => s.signature && s.preset === 'asgard'), 'signature layer on screen').toBe(true)
+            expect(samples.some(s => s.scene !== null && s.scene !== 'none' && Number(s.scene) < 0.5), 'world starts small').toBe(true)
+            expect(samples.some(s => s.anims.some(a => a.startsWith('::view-transition-old(root)|250|lg-travel-depart'))), 'departure in the View Transition').toBe(true)
+            // At rest: no variables left, the panel in place, no skip layer.
+            await expect(page.getByTestId('travel-skip')).toHaveCount(0)
+            await expect(page.getByTestId('travel-signature')).toHaveCount(0)
+            expect(await screenOf(page).evaluate(el => el.style.getPropertyValue('--lg-travel-ui'))).toBe('')
+        })
+    }
+
+    test('a repeat visit is short and has no signature', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'thor', 'asgard')
+        await chip.click()
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
+        await page.getByTestId('location-back').filter({ visible: true }).click()
+        await expect(page).toHaveURL(/\/title\/thor$/)
+        const stop = await recordTravel(page)
+        await page.locator('#location-chip-asgard').click()
+        await expect(screenOf(page)).toHaveAttribute('data-travel-mode', 'short')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-duration', '600')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
+        expect((await stop()).some(s => s.signature)).toBe(false)
+    })
+
+    test('tap skips to the end state', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'thor', 'asgard')
+        // Click the skip layer on the very first frame it exists.
+        const firstFrame = page.evaluate(() => new Promise<{ before: string, after: string }>((resolve) => {
+            const check = () => {
+                const skip = document.querySelector<HTMLButtonElement>('[data-testid="travel-skip"]')
+                const screen = document.querySelector<HTMLElement>('[data-testid="location-screen"]')
+                if (!skip || !screen) {
+                    requestAnimationFrame(check)
+                    return
+                }
+                const before = screen.dataset.travelPhase ?? ''
+                skip.click()
+                requestAnimationFrame(() => resolve({ before, after: screen.dataset.travelPhase ?? '' }))
+            }
+            requestAnimationFrame(check)
+        }))
+        await chip.click()
+        const result = await firstFrame
+        expect(result.before).toBe('departure')
+        expect(result.after).toBe('done')
+        await expect(page.getByTestId('travel-skip')).toHaveCount(0)
+        await expect(page.getByTestId('travel-signature')).toHaveCount(0)
+        expect(await page.getByTestId('travel-scene').evaluate(el => getComputedStyle(el).scale)).toMatch(/^(none|1)$/)
+        // The panel is in place and usable at once.
+        await expect(page.getByRole('heading', { level: 1, name: 'Asgard' })).toBeVisible()
+        await page.getByTestId('location-back').filter({ visible: true }).click({ timeout: 1000 })
+        await expect(page).toHaveURL(/\/title\/thor$/)
+    })
+
+    test('Esc mid-flight skips, Esc at rest goes back', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'thor', 'asgard')
+        await chip.click()
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', /departure|flight/)
+        await page.keyboard.press('Escape')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 300 })
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        await page.keyboard.press('Escape')
+        await expect(page).toHaveURL(/\/title\/thor$/)
+    })
+
+    test('back is short and reversed', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'thor', 'asgard')
+        await chip.click()
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
+        const stop = await recordTravel(page)
+        await page.getByTestId('location-back').filter({ visible: true }).click()
+        await expect(page).toHaveURL(/\/title\/thor$/)
+        await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0)
+        const samples = await stop()
+        const back = samples.filter(s => s.phase === 'back')
+        expect(back.length, 'reverse frames in the live page').toBeGreaterThan(0)
+        expect(Number(back[0]!.duration)).toBeLessThanOrEqual(400)
+        expect(back.every(s => !s.signature), 'no signature on the way back').toBe(true)
+        // Reversed: the world shrinks away.
+        const scales = back.map(s => Number(s.scene === 'none' ? 1 : s.scene))
+        expect(scales.at(-1)!).toBeLessThan(scales[0]!)
+        expect(await page.evaluate(() => document.documentElement.dataset.vt)).toBe('travel-back')
+        expect(samples.some(s => s.anims.some(a => a.startsWith('::view-transition-new(root)|200|lg-travel-return'))), 'title returns in the View Transition').toBe(true)
+        // At most 400 ms of motion: the live reverse (200 ms) plus the title's return (200 ms, checked
+        // above). Rendering the title page in between is paused time, not part of the animation.
+        expect(back.at(-1)!.t - back[0]!.t).toBeLessThanOrEqual(200 + 40)
+        const vtFrames = samples.filter(s => s.anims.some(a => a.includes('lg-travel-return')))
+        expect(vtFrames.at(-1)!.t - vtFrames[0]!.t).toBeLessThanOrEqual(200 + 40)
+        if (process.env.E2E_DEBUG) console.log(`back: live ${Math.round(back.at(-1)!.t - back[0]!.t)} ms, paused ${Math.round(vtFrames[0]!.t - back.at(-1)!.t)} ms, title ${Math.round(vtFrames.at(-1)!.t - vtFrames[0]!.t)} ms`)
+        await expect(page.locator('#location-chip-asgard')).toBeFocused()
+    })
+
+    test('locked place has no signature layer', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'loki', VOID_ALIAS)
+        const stop = await recordTravel(page)
+        await chip.click()
+        await expect(page).toHaveURL(new RegExp(`/location/${VOID_ALIAS}\\?from=loki$`))
+        await expect(screenOf(page)).toHaveAttribute('data-travel-mode', 'full')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-preset', 'none')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 4000 })
+        const samples = await stop()
+        expect(samples.some(s => s.phase === 'flight'), 'it still travels').toBe(true)
+        expect(samples.some(s => s.signature), 'no signature layer').toBe(false)
+        expect(await page.evaluate(() => document.documentElement.dataset.travelPreset)).toBe('none')
+        await expect(screenOf(page)).toHaveAttribute('data-scene-world', 'mist')
+    })
+})
+
+test.describe('travel with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+
+    test('reduced motion is an opacity crossfade', async ({ page }) => {
+        await seed(page)
+        const chip = await readyChip(page, 'thor', 'asgard')
+        const stop = await recordTravel(page)
+        await chip.click()
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        await expect(screenOf(page)).toHaveAttribute('data-travel-mode', 'reduced')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-duration', '150')
+        await expect(screenOf(page)).toHaveAttribute('data-travel-phase', 'done', { timeout: 2000 })
+        const samples = await stop()
+        expect(samples.some(s => s.anims.some(a => a.startsWith('::view-transition-old(root)|150|lg-fade-out'))), '150 ms fade of the title page').toBe(true)
+        expect(samples.every(s => !s.signature), 'no signature').toBe(true)
+        expect(samples.every(s => s.scene === null || s.scene === 'none' || s.scene === '1'), 'no scale').toBe(true)
+        // The screen itself fades in from 0 (the live part of the crossfade).
+        expect(samples.some(s => s.fade !== '' && Number(s.fade) < 1), 'the screen fades in').toBe(true)
+        expect(samples.every(s => s.phase === null || s.phase === 'fade' || s.phase === 'done')).toBe(true)
+    })
+})
+
+/** Screenshots mid-flight (E2E_TRAVEL_SHOTS=<dir>): Vormir, Asgard, Quantum and Earth at 390 and 1280. */
+test.describe('travel screenshots', () => {
+    const SHOTS: { slug: string, chip: string, preset: string, at: number }[] = [
+        { slug: 'avengers-infinity-war', chip: 'vormir', preset: 'vormir', at: 520 },
+        { slug: 'thor', chip: 'asgard', preset: 'asgard', at: 560 },
+        { slug: 'ant-man', chip: 'quantum-realm', preset: 'quantum', at: 560 },
+        { slug: 'the-avengers', chip: 'new-york-sanctum', preset: 'earth', at: 640 },
+    ]
+    for (const width of [390, 1280]) {
+        for (const shot of SHOTS) {
+            test(`${shot.preset} mid-flight at ${width}`, async ({ page }) => {
+                test.skip(!SHOT_DIR, 'set E2E_TRAVEL_SHOTS to take screenshots')
+                await page.setViewportSize({ width, height: width === 390 ? 844 : 860 })
+                await seed(page)
+                const chip = await readyChip(page, shot.slug, shot.chip)
+                await chip.click()
+                await expect(screenOf(page)).toHaveAttribute('data-travel-preset', shot.preset)
+                await page.waitForTimeout(shot.at - 250)
+                await page.screenshot({ path: join(SHOT_DIR!, `travel-${shot.preset}-${width}.png`) })
+            })
+        }
+    }
 })
