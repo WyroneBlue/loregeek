@@ -6,7 +6,7 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 
 - [ ] Backup/dump van het remote project maken, voor alles.
 - [ ] Migratie-push alleen na expliciete go, nooit impliciet (local-first regel, build-plan sectie 8 MUST 1). Lokaal getest: `npx supabase@2 db reset`, `npm run db:seed`, `npm run db:check-rls`.
-- [ ] Build-plan risico 6: bevestig dat er geen echte gebruikers zijn (de migratie verwijdert XP, badges en dubbele titels).
+- [x] Build-plan risico 6: bevestig dat er geen echte gebruikers zijn (de migratie verwijdert XP, badges en dubbele titels). Bevestigd door de gebruiker op 2026-11-28.
 - [ ] Auth, redirect URLs toevoegen: `https://mcu.loregeek.com/confirm` en `https://mcu.loregeek.com/reset-password`.
   - De app gebruikt `window.location.origin` (`app/composables/useAuth.ts`). In de Android-app is dat `https://localhost` (`androidScheme: 'https'` in `capacitor.config.ts`); er is geen eigen app-scheme of deep link.
   - [ ] **Nooit `https://localhost` (of `http://localhost`) toevoegen** aan de Supabase redirect URLs: elke app of webpagina op een toestel kan die origin claimen en zo een inloglink of reset-token onderscheppen. E-mail-links werken daarom alleen op het web.
