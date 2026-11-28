@@ -4,6 +4,31 @@ Design: `design/canon-keeper.pen`, section BWdUo "LOCATIES · VANAF DE TITELPAGI
 
 One phase = one reviewable commit. Local only: no push, no remote DB. New migrations only; never edit `20261127000000_loregeek_redesign.sql`.
 
+## Status: done (2026-11-28)
+Every phase is built and committed, and each one was approved by the review chat canon-keeper-3c.
+
+| Phase | Commit | Contents |
+|---|---|---|
+| 1 | d06dc81 | Data, schema, chip logic, name lock, URL alias, travel presets |
+| 2 | e0cc401 | Location screen (world variant), name lock, neutral URL, Back/Esc, not-found |
+| 3 | d268925 | Earth variant: the globe on the pin, Hele aarde, Earth localized, tablet sheet |
+| 4 | bd43df9 | Locations block on the title page |
+| — | 7055309 | Fix: reviews block shows its error state on a malformed list |
+| 5 | 2295686 | Travel transitions |
+| 5b | 708a0d6 | The 3D timeline chrome on the location screens |
+| 6 (+8) | 323fb94 | Worlds canvas and the worlds settings retired; Ontdek has three cards; redirects |
+| 7 | c7b34e9 | Collectibles hide on the location screens; migration 20261128010000 |
+
+Remote database (the user's step; only the local database was touched):
+- Push `20261127000000_loregeek_redesign.sql` first.
+- Then push `20261128010000_collectibles_scene_location.sql`.
+- Back up first (docs/release-checklist.md).
+
+Later (not built):
+- Faint idle effects after arrival (design F9pCA).
+- The pin drop and ring pulse on Earth.
+- Phone globe framing: on phones the globe centre sits behind the island and the place sheet, so a pinned globe is tight, and a stone on the globe needs a tilt before its button appears.
+
 ## Facts the plan rests on
 - Locations use `id` (not `code`) and the fields `description_safe`, `description`, `spoiler_after_slug`, `parent_code`, `title_slugs`.
 - 49 locations; 62 of 79 titles have at least one; after the Earth rule a title has 1 to 10 chips.
