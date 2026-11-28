@@ -15,6 +15,7 @@
 import { Group } from 'three'
 import { useLoop, useTres } from '@tresjs/core'
 import type { Location } from '#shared/schemas'
+import type { CameraCommand } from '~/types/universe'
 import type { QualityPreset, SceneColors, SceneMotion } from '~/utils/view3d'
 import type { SceneInsets } from '~/utils/sceneFraming'
 import { fitDistanceInZone } from '~/utils/sceneFraming'
@@ -29,11 +30,19 @@ const props = defineProps<{
     colors: SceneColors
     /** Pixels the HTML covers around the scene; the world lands in the rest. */
     insets: SceneInsets
+    /** The camera rail: zoom in, zoom out, reset (turn and zoom back to rest). */
+    command?: CameraCommand | null
+    /** A new value (a timestamp) turns the world back to the front, keeping the zoom. */
+    recentre?: number
+    /** Turn the world around (the camera rail's play button); never under reduced motion. */
+    autoRotate?: boolean
 }>()
 
 const emit = defineEmits<{
     /** What the scene shows (test hook: data attributes on the page). */
     state: [state: { world: 'mist' | 'world' | 'none' }]
+    /** The zoom factor a command aims for (test hook of the camera rail). */
+    zoom: [factor: number]
 }>()
 
 /** World radius in scene units. */
@@ -48,6 +57,10 @@ const FOV = 45
 /** Slow spin around the axis, radians per second. */
 const SPIN = 0.08
 const TILT_LIMIT = 0.6
+/** Turn speed while auto-rotate plays, radians per second. */
+const AUTO_TURN = 0.25
+/** The resting turn (a little from above, facing the front). */
+const REST_TURN = { x: 0.25, y: 0 }
 
 const scene = new Group()
 const starfield = createWorldStarfield(Math.round(props.preset.stars * 0.6), props.colors.stars)
@@ -80,8 +93,8 @@ const { camera, renderer } = useTres()
 const framing = useSceneFraming(() => props.insets, { anchor: 'zone-centre' })
 const gesture = usePointerGesture(renderer.domElement)
 
-const turn = { x: 0.25, y: 0 }
-const turnGoal = { x: 0.25, y: 0 }
+const turn = { ...REST_TURN }
+const turnGoal = { ...REST_TURN }
 /** Zoom factor on the fitted distance (1 = the world fits the free zone). */
 let zoom = 1
 let zoomGoal = 1
@@ -113,6 +126,30 @@ function rotate(dx: number, dy: number, sens: number) {
     turnGoal.x = Math.max(-TILT_LIMIT, Math.min(TILT_LIMIT, turnGoal.x + dy * sens))
 }
 
+/** Back to the front, the shortest way round (whole turns made by dragging are dropped). */
+function faceFront() {
+    const full = Math.PI * 2
+    const offset = Math.round((turnGoal.y - REST_TURN.y) / full) * full
+    turnGoal.x = REST_TURN.x
+    turnGoal.y = REST_TURN.y + offset
+    momentum.x = 0
+    momentum.y = 0
+}
+
+watch(() => props.command, (command) => {
+    if (!command) return
+    if (command.kind === 'reset') {
+        faceFront()
+        zoomGoal = 1
+    }
+    else zoomGoal = clampZoom(zoomGoal * (command.kind === 'zoomIn' ? 0.8 : 1.25))
+    emit('zoom', zoomGoal)
+})
+
+watch(() => props.recentre, (at) => {
+    if (at) faceFront()
+})
+
 const { onBeforeRender } = useLoop()
 
 onBeforeRender(({ delta }) => {
@@ -137,6 +174,8 @@ onBeforeRender(({ delta }) => {
         momentum.x *= decay
         momentum.y *= decay
     }
+
+    if (props.autoRotate && animate && !gesture.isDragging.value) turnGoal.y += delta * AUTO_TURN
 
     const wheel = gesture.consumeWheel()
     if (wheel.delta !== 0) zoomGoal = clampZoom(zoomGoal * (1 + wheel.delta * (wheel.ctrl ? 0.004 : 0.0015)))

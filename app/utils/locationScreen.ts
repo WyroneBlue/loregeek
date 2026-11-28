@@ -49,6 +49,8 @@ export interface LocationScreenState<T extends CatalogLocation> {
     hiddenIndex: number | null
     /** The origin title's chips; empty without an origin or with a single chip. */
     switcher: TitleLocationChip[]
+    /** Every chip of the title Back leads to (also a single one): the start panel and the island's previous/next. */
+    chips: TitleLocationChip[]
     /** Back: the origin title, else the timeline. */
     backPath: string
 }
@@ -69,7 +71,7 @@ export function locationScreenState<T extends CatalogLocation>(input: LocationSc
     if (!location) {
         // Unknown place: the only way out is the title the link came from, if it exists.
         const backPath = input.from && input.titleExists(input.from) ? titlePath(input.from) : TIMELINE_PATH
-        return { location: null, locked: false, canonicalKey: null, originSlug: null, backSlug: null, hiddenIndex: null, switcher: [], backPath }
+        return { location: null, locked: false, canonicalKey: null, originSlug: null, backSlug: null, hiddenIndex: null, switcher: [], chips: [], backPath }
     }
     const locked = isNameLocked(location, input.viewer)
     // ?from= only counts when the place lists that title, so a crafted link cannot pair a title with a place.
@@ -85,6 +87,7 @@ export function locationScreenState<T extends CatalogLocation>(input: LocationSc
         backSlug,
         hiddenIndex: locked ? own?.hiddenIndex ?? null : null,
         switcher: chips.length > 1 ? chips : [],
+        chips,
         backPath: backSlug ? titlePath(backSlug) : TIMELINE_PATH,
     }
 }

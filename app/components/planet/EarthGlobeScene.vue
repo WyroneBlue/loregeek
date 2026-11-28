@@ -59,11 +59,17 @@ const props = defineProps<{
      * to 0 mid-flight (skip) lands at once.
      */
     entryFlight?: number
+    /** Keep turning the globe (the location screen's play button), also on a pin; never under reduced motion. */
+    autoRotate?: boolean
+    /** A new value (a timestamp) turns the camera back to the selected pin, or to the start view on the whole globe. */
+    recentre?: number
 }>()
 
 const emit = defineEmits<{
     hover: [code: string | null]
     select: [code: string | null]
+    /** The camera distance a command aims for (test hook of the location screen's camera rail). */
+    zoom: [distance: number]
 }>()
 
 const GLOBE_RADIUS = 5
@@ -501,19 +507,48 @@ function flyCamera(angleX: number, angleY: number, distance: number, seconds: nu
     gsap.to(cameraDistanceGoal, { value: distance, duration, ease })
 }
 
+/** Camera distance on a pin where the free zone is as tall as on desktop (the tuned value). */
+const PIN_DISTANCE = 12
+/** The free zone's share of the canvas height on desktop, where PIN_DISTANCE was tuned. */
+const PIN_ZONE_SHARE = 0.6
+/** The distance the last pin flight aimed for (the insets watcher below only follows its own value). */
+let lastPinDistance = PIN_DISTANCE
+
+/**
+ * Distance onto a pin: PIN_DISTANCE, further out when the free zone is lower
+ * than on desktop (a phone with the island and panel below the globe), so
+ * about as much of the globe around the pin stays in view. Within the wheel
+ * bounds; never closer than PIN_DISTANCE.
+ */
+function pinDistance(): number {
+    const height = canvasEl.clientHeight
+    if (!height) return PIN_DISTANCE
+    const share = Math.max(0.1, (height - props.insets.top - props.insets.bottom) / height)
+    lastPinDistance = Math.min(30, Math.max(PIN_DISTANCE, PIN_DISTANCE * PIN_ZONE_SHARE / share))
+    return lastPinDistance
+}
+
+// The insets arrive after the first frame (and change with the panels): a camera
+// still resting at its pin distance moves to the new one; a zoom by hand stays.
+watch(() => `${Math.round(props.insets.top)},${Math.round(props.insets.bottom)}`, () => {
+    if (!props.selectedCode || gsap.isTweening(cameraDistanceGoal)) return
+    if (Math.abs(cameraDistanceGoal.value - lastPinDistance) > 0.01) return
+    cameraDistanceGoal.value = pinDistance()
+})
+
 function flyToPin(pin: PinEntry) {
     const targetAngleY = Math.atan2(pin.surfacePos.x, pin.surfacePos.z)
     const targetAngleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
     // Face the pin (within the drag limits), so it lands at the focus point of
     // the free zone (useSceneFraming) instead of under the top band.
-    flyCamera(Math.max(-0.8, Math.min(0.8, targetAngleX)), targetAngleY, 12, 1.2)
+    flyCamera(Math.max(-0.8, Math.min(0.8, targetAngleX)), targetAngleY, pinDistance(), 1.2)
 }
 
 /** Puts the camera on a pin at once (entry), at the same angle and distance as flyToPin. */
 function startOnPin(pin: PinEntry) {
     const angleY = Math.atan2(pin.surfacePos.x, pin.surfacePos.z)
     const angleX = Math.asin(Math.max(-1, Math.min(1, pin.surfacePos.y / GLOBE_RADIUS)))
-    flyCamera(Math.max(-0.8, Math.min(0.8, angleX)), angleY, 12, 0)
+    flyCamera(Math.max(-0.8, Math.min(0.8, angleX)), angleY, pinDistance(), 0)
 }
 
 /** Where the travel approach lands (the entry pin, or the whole globe). */
@@ -545,6 +580,19 @@ watch(() => props.command, (command) => {
     gsap.killTweensOf(cameraDistanceGoal)
     const factor = command.kind === 'zoomIn' ? 0.8 : 1.25
     cameraDistanceGoal.value = Math.max(8, Math.min(30, cameraDistanceGoal.value * factor))
+})
+
+// The distance each command aims for (after the handler above has set it).
+watch(() => props.command, (command) => {
+    if (command) emit('zoom', command.kind === 'reset' ? START_DISTANCE : cameraDistanceGoal.value)
+})
+
+// Recentre (the location screen's camera rail): the selected pin, else the start view.
+watch(() => props.recentre, (at) => {
+    if (!at) return
+    const pin = props.selectedCode ? pins.find(p => p.code === props.selectedCode) : undefined
+    if (pin) flyToPin(pin)
+    else flyCamera(0.3, cameraGoal.y, START_DISTANCE, 1.0)
 })
 
 const { onBeforeRender } = useLoop()
@@ -631,6 +679,10 @@ onBeforeRender(({ delta }) => {
     // Idle auto-rotation
     idleTime += delta
     if (animate && !gesture.isDragging.value && idleTime > 3 && !props.selectedCode) {
+        cameraGoal.y += delta * 0.08
+    }
+    else if (props.autoRotate && animate && !gesture.isDragging.value) {
+        // Play on the location screen: the same turn, also on a pin and without waiting.
         cameraGoal.y += delta * 0.08
     }
 

@@ -18,7 +18,7 @@
         </ul>
 
         <div v-else class="flex flex-col gap-1">
-            <p class="text-meta font-medium text-fg-muted">{{ heading }}</p>
+            <p v-if="showHeading" class="text-meta font-medium text-fg-muted">{{ heading }}</p>
             <ul class="flex flex-col gap-1">
                 <li v-for="item in items" :key="item.id">
                     <NuxtLink
@@ -54,5 +54,7 @@ withDefaults(defineProps<{
     /** "Locaties in Thor" (visible on desktop, the nav label everywhere). */
     heading: string
     variant?: 'chips' | 'list'
-}>(), { variant: 'chips' })
+    /** The visible heading above the list (off where the host shows it, the location screen's start panel). */
+    showHeading?: boolean
+}>(), { variant: 'chips', showHeading: true })
 </script>

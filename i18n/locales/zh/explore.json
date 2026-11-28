@@ -80,7 +80,16 @@
         "wholeEarth": "整个地球",
         "wholeEarthHint": "“整个地球”会取消选中图钉。",
         "earthPlaces": "地球上的地点",
-        "skipTravel": "跳过过渡动画"
+        "skipTravel": "跳过过渡动画",
+        "places": "地点",
+        "panelShow": "显示地点",
+        "panelHide": "隐藏地点",
+        "infoShow": "显示信息",
+        "infoHide": "隐藏信息",
+        "position": "{title}，第 {n} 个地点（共 {total} 个）",
+        "recentre": "居中",
+        "spin": "旋转",
+        "spinStop": "停止旋转"
     },
     "three": {
         "loading": "正在加载 3D",

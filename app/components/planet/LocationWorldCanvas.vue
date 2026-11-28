@@ -18,7 +18,11 @@
             :preset="preset"
             :colors="colors"
             :insets="insets"
+            :command="command"
+            :recentre="recentre"
+            :auto-rotate="autoRotate"
             @state="$emit('state', $event)"
+            @zoom="$emit('zoom', $event)"
         />
     </TresCanvas>
 </template>
@@ -26,6 +30,7 @@
 <script setup lang="ts">
 import LocationWorldScene from './LocationWorldScene.vue'
 import type { Location } from '#shared/schemas'
+import type { CameraCommand } from '~/types/universe'
 import type { SceneInsets } from '~/utils/sceneFraming'
 
 defineProps<{
@@ -34,9 +39,15 @@ defineProps<{
     /** The neutral mist sphere of a place whose name is locked. */
     mist: boolean
     insets: SceneInsets
+    /** The camera rail: zoom in, zoom out, reset. */
+    command?: CameraCommand | null
+    /** A new timestamp turns the world back to the front. */
+    recentre?: number
+    /** Keep turning the world (play). */
+    autoRotate?: boolean
 }>()
 
-defineEmits<{ state: [state: { world: 'mist' | 'world' | 'none' }] }>()
+defineEmits<{ state: [state: { world: 'mist' | 'world' | 'none' }], zoom: [factor: number] }>()
 
 const { preset, motion, colors, canvasKey } = useView3d()
 </script>

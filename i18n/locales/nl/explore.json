@@ -80,7 +80,16 @@
         "wholeEarth": "Hele aarde",
         "wholeEarthHint": "'Hele aarde' laat de pin los.",
         "earthPlaces": "Plekken op aarde",
-        "skipTravel": "Overgang overslaan"
+        "skipTravel": "Overgang overslaan",
+        "places": "Locaties",
+        "panelShow": "Locaties tonen",
+        "panelHide": "Locaties verbergen",
+        "infoShow": "Info tonen",
+        "infoHide": "Info verbergen",
+        "position": "{title}, plek {n} van {total}",
+        "recentre": "Centreren",
+        "spin": "Laten draaien",
+        "spinStop": "Stoppen met draaien"
     },
     "three": {
         "loading": "3D laden",

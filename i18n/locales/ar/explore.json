@@ -80,7 +80,16 @@
         "wholeEarth": "الأرض كلها",
         "wholeEarthHint": "«الأرض كلها» يلغي تحديد الدبوس.",
         "earthPlaces": "أماكن على الأرض",
-        "skipTravel": "تخطي الانتقال"
+        "skipTravel": "تخطي الانتقال",
+        "places": "الأماكن",
+        "panelShow": "إظهار الأماكن",
+        "panelHide": "إخفاء الأماكن",
+        "infoShow": "إظهار المعلومات",
+        "infoHide": "إخفاء المعلومات",
+        "position": "{title}، المكان {n} من {total}",
+        "recentre": "توسيط",
+        "spin": "تدوير",
+        "spinStop": "إيقاف التدوير"
     },
     "three": {
         "loading": "جارٍ تحميل 3D",

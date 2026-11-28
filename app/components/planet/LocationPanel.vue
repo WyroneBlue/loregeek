@@ -38,8 +38,25 @@
             <!-- An action at the end of the head ("Hele aarde" on the globe). -->
             <slot name="head-end" />
             <UiIconButton v-if="closable" :icon="X" :label="$t('location.close')" size="md" class="-me-2 shrink-0" @click="$emit('close')" />
+            <!-- The location screen: the panel folds to its head (a chevron on touch, the panel icon on desktop). -->
+            <button
+                v-if="collapsible"
+                type="button"
+                class="-me-2 inline-flex size-11 shrink-0 items-center justify-center rounded-control-inner text-fg-2 transition-colors duration-150 hover:bg-surface hover:text-fg"
+                :aria-expanded="!collapsed"
+                :aria-controls="bodyId"
+                :aria-label="collapsed ? $t('location.infoShow') : $t('location.infoHide')"
+                :title="collapsed ? $t('location.infoShow') : $t('location.infoHide')"
+                data-testid="location-panel-toggle"
+                @click="collapsed = !collapsed"
+            >
+                <component :is="collapsed ? ChevronUp : ChevronDown" class="size-5 desktop:hidden" aria-hidden="true" />
+                <component :is="collapsed ? PanelRightOpen : PanelRightClose" class="hidden size-5 desktop:block rtl:-scale-x-100" aria-hidden="true" />
+            </button>
         </div>
 
+        <!-- Everything below the head; folded away while collapsed (the head keeps the name, type and counts). -->
+        <div v-show="!collapsed" :id="bodyId" class="contents" data-testid="location-panel-body">
         <template v-if="showLocked">
             <p class="text-sm text-fg-2 desktop:text-[0.9375rem]" data-testid="location-locked-text">{{ lockedText }}</p>
             <div class="flex items-center">
@@ -109,11 +126,12 @@
 
         <!-- Later titles are only counted, never named (no names, no posters). -->
         <p v-if="hiddenCount > 0" class="text-meta text-fg-muted" data-testid="location-later">{{ $t('location.laterTitles', { n: hiddenCount }, hiddenCount) }}</p>
+        </div>
     </section>
 </template>
 
 <script setup lang="ts">
-import { EyeOff, Film, X } from 'lucide-vue-next'
+import { ChevronDown, ChevronUp, EyeOff, Film, PanelRightClose, PanelRightOpen, X } from 'lucide-vue-next'
 import { isOriginOf, locationLockPhase, locationTexts, splitLocationTitles } from '#shared/catalog'
 import type { Location, McuTitle } from '#shared/schemas'
 import { locationLabel } from '~/utils/locationScreen'
@@ -132,10 +150,14 @@ const props = withDefaults(defineProps<{
     headingTag?: 'h1' | 'h2'
     /** The panel is the page (no WebGL): no drag handle, no height cap. */
     asPage?: boolean
-}>(), { variant: 'posters', fromSlug: null, nameLocked: false, hiddenLabel: '', closable: true, headingTag: 'h2', asPage: false })
+    /** Shows the fold toggle (the location screen); `v-model:collapsed` holds the state. */
+    collapsible?: boolean
+}>(), { variant: 'posters', fromSlug: null, nameLocked: false, hiddenLabel: '', closable: true, headingTag: 'h2', asPage: false, collapsible: false })
 
 /** "Toch tonen" for this panel: reveals the extended text and, while locked, the name and the world. */
 const revealed = defineModel<boolean>('revealed', { default: false })
+/** Folded to its head (only with `collapsible`). */
+const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 defineEmits<{ close: [] }>()
 
@@ -146,6 +168,7 @@ const settings = useSettingsStore()
 const toast = useToast()
 const { width } = useViewport()
 const headingId = `location-${useId()}`
+const bodyId = `${headingId}-body`
 const headingEl = ref<HTMLElement | null>(null)
 
 const showAllRows = ref(false)

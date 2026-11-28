@@ -69,20 +69,7 @@
             />
 
             <!-- Focus mode: only the scene and this way back. -->
-            <div v-if="focusMode" class="absolute end-4 top-4 z-20 tablet:end-gutter-d">
-                <button
-                    ref="focusExitButton"
-                    type="button"
-                    class="inline-flex h-11 items-center gap-2 rounded-card border border-border bg-bg-raised px-3.5 text-sm font-semibold text-fg shadow-raised transition-colors duration-150 hover:bg-surface"
-                    aria-keyshortcuts="Escape F"
-                    data-testid="focus-mode-exit"
-                    @click="exitFocusMode"
-                >
-                    <Minimize2 class="size-4.5 shrink-0" aria-hidden="true" />
-                    {{ $t('three.camera.focusExit') }}
-                    <kbd class="hidden rounded-sm border border-border-strong px-1 font-body text-[0.6875rem] leading-4 text-fg-muted desktop:inline" aria-hidden="true">{{ EXIT_KEY }}</kbd>
-                </button>
-            </div>
+            <ThreeFocusExit v-if="focusMode" ref="focusExit" @exit="exitFocusMode" />
 
             <!-- Auto-tour status, just above the bottom panel or dock; a tap anywhere stops the tour. -->
             <div v-if="touring" class="pointer-events-none absolute inset-x-0 z-20 flex justify-center px-4" :style="{ bottom: `${insets.bottom + 12}px` }" role="status">
@@ -143,7 +130,7 @@
                             @click="toggleTour"
                         />
                         <span class="flex-1" />
-                        <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only surface data-testid="focus-mode" @click="toggleFocusMode" />
+                        <ThreePillButton :icon="Maximize2" :label="$t('three.camera.focus')" icon-only surface data-testid="focus-mode" @click="toggleFocus" />
                         <ThreePillButton
                             :icon="SlidersHorizontal"
                             :label="$t('three.settings.open')"
@@ -210,7 +197,7 @@
             <div v-show="!focusMode" class="pointer-events-none absolute inset-0 hidden desktop:block">
                 <div
                     ref="desktopTopBar"
-                    :class="[TOOLBAR, 'start-4 top-[calc(var(--lg-nav-height)+1rem)]']"
+                    :class="[TOOLBAR, 'start-4', SCENE_TOP]"
                     data-testid="scene-toolbar-start"
                     data-zoomable
                 >
@@ -250,90 +237,41 @@
                     </aside>
                 </Transition>
 
-                <div :class="[TOOLBAR, 'end-4 top-[calc(var(--lg-nav-height)+1rem)]']" data-testid="scene-toolbar-end" data-zoomable>
-                    <button
-                        ref="desktopSettingsButton"
-                        type="button"
-                        :class="[TOOLBAR_BUTTON, settingsOpen && 'bg-surface']"
-                        :aria-expanded="settingsOpen"
-                        :aria-controls="`${uid}-popover`"
-                        data-testid="view3d-settings-open-desktop"
-                        @click="settingsOpen = !settingsOpen"
-                    >
-                        <SlidersHorizontal class="size-4.5 shrink-0" aria-hidden="true" />
-                        {{ $t('three.settings.open') }}
-                    </button>
-                    <span class="h-6 w-px bg-border" aria-hidden="true" />
-                    <button
-                        ref="focusToggleButton"
-                        type="button"
-                        :class="TOOLBAR_BUTTON"
-                        aria-keyshortcuts="F"
-                        data-testid="focus-mode-desktop"
-                        @click="toggleFocus"
-                    >
-                        <Maximize2 class="size-4.5 shrink-0" aria-hidden="true" />
-                        {{ $t('three.camera.focus') }}
-                        <kbd class="rounded-sm border border-border-strong px-1 font-body text-[0.6875rem] leading-4 text-fg-muted" aria-hidden="true">{{ FOCUS_KEY }}</kbd>
-                    </button>
-                </div>
+                <ThreeViewToolbar
+                    ref="viewToolbar"
+                    :class="['end-4', SCENE_TOP]"
+                    :settings-open="settingsOpen"
+                    :popover-id="`${uid}-popover`"
+                    data-testid="scene-toolbar-end"
+                    @settings="settingsOpen = !settingsOpen"
+                    @focus="toggleFocus"
+                />
 
-                <div
-                    v-if="settingsOpen && isDesktop"
+                <ThreeSettingsPopover
                     :id="`${uid}-popover`"
-                    ref="popoverEl"
-                    role="dialog"
-                    :aria-labelledby="`${uid}-popover-title`"
-                    class="pointer-events-auto absolute end-4 top-[calc(var(--lg-nav-height)+5rem)] z-10 flex max-h-[calc(100dvh-var(--lg-nav-height)-6rem)] w-[min(1000px,calc(100vw-48px))] origin-top-right flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised rtl:origin-top-left"
-                    data-testid="view3d-popover"
-                    @keydown.esc.stop="closeSettings"
-                >
-                    <!-- v3 desktop popover: three columns, "Standaard herstellen" in the header row. -->
-                    <div class="flex items-center gap-2">
-                        <h2 :id="`${uid}-popover-title`" class="type-display flex-1 text-2xl text-fg">{{ $t('three.settings.title') }}</h2>
-                        <UiButton variant="ghost" size="sm" :icon="RotateCcw" data-testid="view3d-reset" @click="resetSettings">{{ $t('three.settings.reset') }}</UiButton>
-                        <UiIconButton :icon="X" :label="$t('three.settings.close')" size="md" @click="closeSettings" />
-                    </div>
-                    <ThreeView3dSettings layout="columns" />
-                </div>
+                    :open="settingsOpen && isDesktop"
+                    :trigger="desktopSettingsButton"
+                    @update:open="settingsOpen = $event"
+                />
 
                 <!-- Camera: a rail at the bottom end, like a map. -->
-                <div
+                <ThreeCameraRail
                     ref="desktopRail"
-                    :class="[TOOLBAR, 'end-4 bottom-4 flex-col']"
-                    role="group"
-                    :aria-label="$t('three.camera.label')"
+                    class="end-4 bottom-4"
                     data-testid="scene-camera"
-                    data-zoomable
-                >
-                    <button type="button" :class="RAIL_BUTTON" :disabled="hereIndex < 0" :aria-label="$t('three.camera.here')" :title="$t('three.camera.here')" @click="goHere">
-                        <LocateFixed class="size-5 text-accent" aria-hidden="true" />
-                    </button>
-                    <span class="h-px w-6 bg-border" aria-hidden="true" />
-                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.zoomIn')" :title="$t('three.camera.zoomIn')" @click="sendCommand('zoomIn')">
-                        <Plus class="size-5" aria-hidden="true" />
-                    </button>
-                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.zoomOut')" :title="$t('three.camera.zoomOut')" @click="sendCommand('zoomOut')">
-                        <Minus class="size-5" aria-hidden="true" />
-                    </button>
-                    <span class="h-px w-6 bg-border" aria-hidden="true" />
-                    <button type="button" :class="RAIL_BUTTON" :aria-label="$t('three.camera.resetLabel')" :title="$t('three.camera.resetLabel')" @click="sendCommand('reset')">
-                        <RotateCcw class="size-5 rtl:-scale-x-100" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
-                        :class="[RAIL_BUTTON, touring && 'bg-surface text-accent']"
-                        :disabled="!touring && !next"
-                        :aria-label="touring ? $t('three.settings.tour.stop') : $t('three.settings.tour.start')"
-                        :aria-pressed="touring"
-                        :title="touring ? $t('three.settings.tour.stop') : $t('three.settings.tour.start')"
-                        data-tour-toggle
-                        data-testid="tour-toggle-desktop"
-                        @click="toggleTour"
-                    >
-                        <component :is="touring ? Square : Play" class="size-5 rtl:-scale-x-100" aria-hidden="true" />
-                    </button>
-                </div>
+                    :recentre-label="$t('three.camera.here')"
+                    :recentre-disabled="hereIndex < 0"
+                    :reset-label="$t('three.camera.resetLabel')"
+                    :playing="touring"
+                    :play-disabled="!next"
+                    :play-label="touring ? $t('three.settings.tour.stop') : $t('three.settings.tour.start')"
+                    play-testid="tour-toggle-desktop"
+                    @recentre="goHere"
+                    @zoom-in="sendCommand('zoomIn')"
+                    @zoom-out="sendCommand('zoomOut')"
+                    @reset="sendCommand('reset')"
+                    @toggle-play="toggleTour"
+                />
 
                 <!-- The selected title and the scrubber, an island at the bottom centre. -->
                 <section
@@ -442,7 +380,7 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, Minimize2, Minus, PanelLeftClose, PanelLeftOpen, Play, Plus, RotateCcw, SlidersHorizontal, Square, X } from 'lucide-vue-next'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
@@ -452,6 +390,7 @@ import { getSessionStorage, readTimelinePosition, rememberedIndex, writeTimeline
 import { getStorage, readJson, STORAGE_KEYS, writeJson } from '~/utils/storage'
 import { viewTransitionControl } from '~/utils/viewTransition'
 import { flightProfile, TITLE_FLIGHT_SECONDS } from '~/utils/view3d'
+import { SCENE_DOCK_STEP as DOCK_STEP, SCENE_TOOLBAR as TOOLBAR, SCENE_TOOLBAR_BUTTON as TOOLBAR_BUTTON, SCENE_TOP } from '~/utils/sceneChrome'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 // The only way into three.js from here: a separate chunk, fetched once WebGL is confirmed.
@@ -474,7 +413,6 @@ const uid = useId()
 const appSettings = useSettingsStore()
 const view3d = useView3dStore()
 const { settings, profile, motion, transition } = useView3d()
-const { resetSettings } = useView3dReset()
 
 // The hint follows the settings: Per titel or Vrij, and swipe/pinch for touch
 // or wheel/keys for a mouse (the primary pointer decides on mobile and tablet).
@@ -584,9 +522,18 @@ const phaseMarkers = computed<PhaseMarker[]>(() => {
     return phaseStarts(phases).map(index => ({ index, text: t(phaseLabelKey(phases[index] ?? null)) }))
 })
 
-// Focus mode: the scene alone, without navigation and panels (Esc or the button leaves it).
-const { focusMode, toggleFocusMode, exitFocusMode } = useFocusMode()
-onUnmounted(exitFocusMode)
+// Focus mode: the scene alone, without navigation and panels (Esc, F or the button leaves it).
+const focusExit = ref<{ focus: () => void } | null>(null)
+const viewToolbar = ref<{ settingsButton: HTMLButtonElement | null, focusButton: HTMLButtonElement | null } | null>(null)
+const desktopSettingsButton = computed(() => viewToolbar.value?.settingsButton ?? null)
+const { focusMode, toggleFocus, exitFocusMode } = useSceneFocusMode({
+    exit: focusExit,
+    toggle: () => viewToolbar.value?.focusButton ?? null,
+    isDesktop,
+    beforeToggle: () => {
+        settingsOpen.value = false
+    },
+})
 
 // v2 callout 6: the HTML band and panels leave a free zone; the camera puts
 // its focus point there (utils/sceneFraming.ts).
@@ -596,7 +543,7 @@ const mobilePanel = ref<HTMLElement | null>(null)
 const desktopTopBar = ref<HTMLElement | null>(null)
 const desktopAside = ref<HTMLElement | null>(null)
 const desktopDock = ref<HTMLElement | null>(null)
-const desktopRail = ref<HTMLElement | null>(null)
+const desktopRail = ref<ComponentPublicInstance | null>(null)
 const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     container: sceneHost,
     top: [mobileBand, desktopTopBar],
@@ -606,30 +553,8 @@ const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     deps: [focusMode, () => focusedIndex.value, () => props.items.length, () => view3d.overviewOpen],
 })
 
-/** Key caps shown next to Focus and Focus uit (key names, not translated). */
-const FOCUS_KEY = 'F'
-const EXIT_KEY = 'Esc'
-
 /** Bottom island: the full scrubber, or just previous/next with their titles (Weergave → Onderbalk). */
 const simpleDock = computed(() => view3d.dockMode === 'simple')
-const DOCK_STEP = 'flex h-12 items-center gap-2 rounded-control-inner px-1.5 text-fg-2 transition-colors duration-150 hover:bg-surface-hover hover:text-fg disabled:invisible'
-
-/** Desktop variant A: one style for every floating toolbar and its buttons. */
-const TOOLBAR = 'pointer-events-auto absolute flex items-center gap-1 rounded-card border border-border bg-bg-raised p-1 shadow-raised'
-const TOOLBAR_BUTTON = 'inline-flex h-11 shrink-0 items-center gap-2 rounded-control-inner px-3 text-sm font-semibold text-fg transition-colors duration-150 hover:bg-surface'
-const RAIL_BUTTON = 'inline-flex size-11 items-center justify-center rounded-control-inner text-fg transition-colors duration-150 hover:bg-surface disabled:pointer-events-none disabled:opacity-40'
-
-// Focus mode moves keyboard focus to its way out, and back to the toggle when it ends.
-const focusToggleButton = ref<HTMLButtonElement | null>(null)
-const focusExitButton = ref<HTMLButtonElement | null>(null)
-function toggleFocus() {
-    settingsOpen.value = false
-    toggleFocusMode()
-}
-watch(focusMode, (on) => nextTick(() => {
-    if (on) focusExitButton.value?.focus()
-    else if (isDesktop.value && (document.activeElement === document.body || !document.activeElement)) focusToggleButton.value?.focus()
-}))
 
 // Test hook (dev and E2E builds only): the focused poster's height on screen.
 const focusY = ref<number | null>(null)
@@ -717,38 +642,10 @@ function sendCommand(kind: CameraCommand['kind']) {
     command.value = { kind, at: Date.now() }
 }
 
-const desktopSettingsButton = ref<HTMLButtonElement | null>(null)
-const popoverEl = ref<HTMLElement | null>(null)
-
 function closeSettings() {
     settingsOpen.value = false
     if (isDesktop.value) nextTick(() => desktopSettingsButton.value?.focus())
 }
-
-/** Elements a press can give focus to on purpose; a press elsewhere only focuses a container such as <main>. */
-const INTERACTIVE = 'button, a[href], input, select, textarea, [role="button"], [role="radio"], [role="option"], [role="combobox"], [role="switch"], [contenteditable="true"]'
-
-// A press outside the desktop popover closes it (POLISH rule 5). The trigger
-// is excluded: it toggles the popover itself. A press on another control keeps
-// the focus it gives that control; otherwise (the scene, empty space) focus
-// returns to the trigger, after the browser has handled the press.
-function onSettingsPointerDown(event: PointerEvent) {
-    if (!settingsOpen.value || !isDesktop.value) return
-    const target = event.target instanceof Node ? event.target : null
-    if (!target || popoverEl.value?.contains(target) || desktopSettingsButton.value?.contains(target)) return
-    settingsOpen.value = false
-    setTimeout(() => {
-        const active = document.activeElement
-        if (!active || !active.matches(INTERACTIVE)) desktopSettingsButton.value?.focus()
-    }, 0)
-}
-onMounted(() => document.addEventListener('pointerdown', onSettingsPointerDown))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onSettingsPointerDown))
-
-// The desktop popover takes focus when it opens.
-watch([settingsOpen, popoverEl], ([open, el]) => {
-    if (open && el) nextTick(() => el.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus())
-})
 
 // Arrow keys step through the timeline (keyboard access to prev/next);
 // Home/End jump to the first/last title and Enter opens the focused one.

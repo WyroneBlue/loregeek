@@ -29,6 +29,8 @@ describe('location screen state', () => {
         expect(state.originSlug).toBe('thor')
         expect(state.backPath).toBe('/title/thor')
         expect(state.switcher.map(chip => chip.id)).toEqual(['earth', 'asgard', 'jotunheim'])
+        // Phase 5b: the start panel and the island walk the same places.
+        expect(state.chips.map(chip => chip.id)).toEqual(['earth', 'asgard', 'jotunheim'])
         expect(state.hiddenIndex).toBeNull()
     })
 
@@ -37,6 +39,7 @@ describe('location screen state', () => {
         expect(state.originSlug).toBeNull()
         expect(state.backPath).toBe('/timeline')
         expect(state.switcher).toEqual([])
+        expect(state.chips).toEqual([])
     })
 
     it('ignores ?from= when the place does not list that title, or the title does not exist', () => {
@@ -50,6 +53,8 @@ describe('location screen state', () => {
         expect(single).toBeDefined()
         const place = locations.find(location => location.title_slugs.includes(single!.slug))!
         expect(open(place.id, single!.slug).switcher).toEqual([])
+        // The single place is still the title's place list (the island then has no previous/next).
+        expect(open(place.id, single!.slug).chips.map(chip => chip.id)).toEqual([place.id])
     })
 
     it('wants the alias in the URL while the name is locked, whatever key opened it', () => {

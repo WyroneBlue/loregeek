@@ -16,7 +16,7 @@
         <!-- Weergave -->
         <section class="flex flex-col gap-3" :aria-labelledby="`${uid}-display`" data-testid="view3d-group-display">
             <h3 :id="`${uid}-display`" class="text-base font-semibold text-fg">{{ $t('three.settings.groups.display') }}</h3>
-            <div v-if="scene !== 'earth'" class="flex flex-col gap-2">
+            <div v-if="scene === 'timeline' || scene === 'worlds'" class="flex flex-col gap-2">
                 <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.shape') }}</p>
                 <ThreeOptionGrid
                     v-if="scene === 'timeline'"
@@ -87,7 +87,7 @@
         </section>
 
         <!-- Besturing -->
-        <section v-if="scene !== 'worlds'" class="flex flex-col gap-3" :aria-labelledby="`${uid}-controls`" data-testid="view3d-group-controls">
+        <section v-if="scene === 'timeline' || scene === 'earth'" class="flex flex-col gap-3" :aria-labelledby="`${uid}-controls`" data-testid="view3d-group-controls">
             <h3 :id="`${uid}-controls`" class="text-base font-semibold text-fg">{{ $t('three.settings.groups.controls') }}</h3>
             <template v-if="scene === 'timeline'">
                 <div class="flex flex-col gap-2">
@@ -274,8 +274,12 @@ import {
 } from '~/utils/view3d'
 
 withDefaults(defineProps<{
-    /** Which 3D view hosts the settings; options that do not apply there are hidden. */
-    scene?: 'timeline' | 'worlds' | 'earth'
+    /**
+     * Which 3D view hosts the settings; options that do not apply there are
+     * hidden. `earth`: the globe (also on a location screen); `location`: a
+     * world on a location screen (no shape, no controls group).
+     */
+    scene?: 'timeline' | 'worlds' | 'earth' | 'location'
     /** `stack`: one column with the reset button at the bottom; `columns`: the desktop popover's three columns. */
     layout?: 'stack' | 'columns'
 }>(), { scene: 'timeline', layout: 'stack' })

@@ -80,7 +80,16 @@
         "wholeEarth": "Tutta la Terra",
         "wholeEarthHint": "«Tutta la Terra» rilascia il segnaposto.",
         "earthPlaces": "Luoghi sulla Terra",
-        "skipTravel": "Salta la transizione"
+        "skipTravel": "Salta la transizione",
+        "places": "Luoghi",
+        "panelShow": "Mostra luoghi",
+        "panelHide": "Nascondi luoghi",
+        "infoShow": "Mostra info",
+        "infoHide": "Nascondi info",
+        "position": "{title}, luogo {n} di {total}",
+        "recentre": "Centra",
+        "spin": "Ruota",
+        "spinStop": "Ferma la rotazione"
     },
     "three": {
         "loading": "Caricamento 3D",

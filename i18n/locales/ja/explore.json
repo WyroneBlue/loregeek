@@ -80,7 +80,16 @@
         "wholeEarth": "地球全体",
         "wholeEarthHint": "「地球全体」でピンの選択を解除します。",
         "earthPlaces": "地球上の場所",
-        "skipTravel": "トランジションをスキップ"
+        "skipTravel": "トランジションをスキップ",
+        "places": "場所",
+        "panelShow": "場所を表示",
+        "panelHide": "場所を隠す",
+        "infoShow": "情報を表示",
+        "infoHide": "情報を隠す",
+        "position": "{title}・場所 {n}/{total}",
+        "recentre": "中央に戻す",
+        "spin": "回転させる",
+        "spinStop": "回転を止める"
     },
     "three": {
         "loading": "3Dを読み込み中",

@@ -55,6 +55,17 @@ async function visibleMarkup(page: Page): Promise<string> {
     })
 }
 
+/**
+ * The names behind the name lock, as whole names. Matched in the full DOM, so
+ * the "Void" scene theme of the 3D settings (not a place) is allowed.
+ */
+const LOCKED_NAMES = /\b(The Void|Citadel at the End of Time|New Asgard|Ego)\b/
+
+/** The whole document as it stands, nothing removed. */
+async function fullMarkup(page: Page): Promise<string> {
+    return page.evaluate(() => document.documentElement.outerHTML)
+}
+
 test.use({ viewport: { width: 390, height: 844 } })
 
 test.describe('location screen', () => {
@@ -87,11 +98,19 @@ test.describe('location screen', () => {
         await expect(panel.getByTestId('location-later')).toHaveText('+6 latere titels')
         await expect(page.getByRole('button', { name: 'Terug naar Thor' })).toBeVisible()
 
-        // The other places of Thor; switching keeps ?from= and replaces the entry.
-        const switcher = page.getByTestId('location-switcher').filter({ visible: true })
-        await expect(switcher.getByTestId('location-chip')).toHaveCount(3)
-        await expect(switcher.locator('[aria-current="page"]')).toContainText('Asgard')
-        await switcher.getByRole('link', { name: 'Jotunheim' }).click()
+        // The other places of Thor; switching keeps ?from= and replaces the entry. On the 3D
+        // screen the island walks them (phase 5b), on the no-WebGL page the chips.
+        if (await hasWebgl(page)) {
+            const island = page.getByTestId('location-island').filter({ visible: true })
+            await expect(island.getByTestId('location-prev')).toHaveAccessibleName('Vorige: Aarde')
+            await island.getByTestId('location-next').click()
+        }
+        else {
+            const switcher = page.getByTestId('location-switcher').filter({ visible: true })
+            await expect(switcher.getByTestId('location-chip')).toHaveCount(3)
+            await expect(switcher.locator('[aria-current="page"]')).toContainText('Asgard')
+            await switcher.getByRole('link', { name: 'Jotunheim' }).click()
+        }
         await expect(page).toHaveURL(/\/location\/jotunheim\?from=thor$/)
         await expect(page.getByRole('heading', { level: 1, name: 'Jotunheim' })).toBeVisible()
 
@@ -107,20 +126,6 @@ test.describe('location screen', () => {
         await expect(page.getByTestId('location-panel').locator('[data-origin]')).toHaveCount(0)
     })
 
-    test('desktop: Back and the switcher list sit in the start panel (WebGL only)', async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 900 })
-        await seed(page)
-        await page.goto('/location/asgard?from=thor')
-        await expect(page.getByTestId('location-panel')).toBeVisible()
-        test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
-        const aside = page.getByTestId('location-aside')
-        await expect(aside).toBeVisible()
-        await expect(aside.getByRole('button', { name: 'Terug naar Thor' })).toBeVisible()
-        await expect(aside.getByText('Locaties in Thor')).toBeVisible()
-        await expect(aside.getByTestId('location-switcher-item')).toHaveCount(3)
-        await expect(aside.locator('[aria-current="page"]')).toContainText('Asgard')
-        await expect(page.getByTestId('location-screen')).toHaveAttribute('data-scene-world', 'world', { timeout: 15_000 })
-    })
 })
 
 test.describe('name lock', () => {
@@ -140,9 +145,11 @@ test.describe('name lock', () => {
         expect(await page.title()).not.toMatch(NAME_LEAK)
         expect(await visibleMarkup(page)).not.toMatch(NAME_LEAK)
 
-        // The other locked place of Loki is numbered and linked by its alias too.
+        // The other locked place of Loki is numbered and linked by its alias too (the places sheet on the 3D screen).
+        if (await hasWebgl(page)) await page.getByTestId('location-places-open').click()
         const switcher = page.getByTestId('location-switcher').filter({ visible: true })
         await expect(switcher.getByRole('link', { name: 'Verborgen plek 2' })).toHaveAttribute('href', `/location/${locationAlias('citadel-end-of-time')}?from=loki`)
+        expect(await visibleMarkup(page)).not.toMatch(NAME_LEAK)
         await expect(page.getByTestId('location-page')).toHaveAttribute('data-name-locked', 'true')
 
         if (await hasWebgl(page)) {
@@ -193,6 +200,252 @@ test.describe('name lock', () => {
         await page.goto(`/location/${VOID_ALIAS}`)
         await expect(page).toHaveURL(/\/location\/the-void$/)
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Void')
+    })
+})
+
+/**
+ * Phase 5b: the chrome of the 3D timeline (variant A, Rwxnh / zUSUN / n6XCJ3)
+ * on the location screens. Desktop: Back in the top-start toolbar, the
+ * Locaties panel, Weergave and Focus top end, the camera rail bottom end and
+ * the island with previous/next at the bottom centre. Phones: the island
+ * above the place panel and the places as a sheet. Scene state comes from
+ * data attributes (data-camera-zoom, data-spin, data-focus-mode).
+ */
+test.describe('location chrome (3D timeline variant A)', () => {
+    const DESKTOP = { width: 1280, height: 900 }
+
+    async function openScreen(page: Page, path: string, viewport = DESKTOP) {
+        await page.setViewportSize(viewport)
+        await seed(page)
+        await page.goto(path)
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+        test.skip(!(await hasWebgl(page)), 'no WebGL in this headless browser')
+        await expect(page.locator('canvas')).toHaveCount(1, { timeout: 15_000 })
+    }
+
+    test('toolbar Back returns to the title', async ({ page }) => {
+        await openScreen(page, '/location/asgard?from=thor')
+        const toolbar = page.getByTestId('location-toolbar-start')
+        await expect(toolbar).toBeVisible()
+        const back = toolbar.getByTestId('location-back')
+        await expect(back).toHaveText('Terug naar Thor')
+        await back.click()
+        await expect(page).toHaveURL(/\/title\/thor$/)
+    })
+
+    test('left panel lists the title\'s places and collapses', async ({ page }) => {
+        await openScreen(page, '/location/asgard?from=thor')
+        const aside = page.getByTestId('location-aside')
+        await expect(aside.getByRole('heading', { level: 2, name: 'Locaties in Thor' })).toBeVisible()
+        const rows = aside.getByTestId('location-switcher-item')
+        await expect(rows).toHaveCount(3)
+        await expect(rows.nth(1)).toContainText('Asgard')
+        await expect(rows.nth(1)).toContainText('Rijk')
+        await expect(aside.locator('[aria-current="page"]')).toContainText('Asgard')
+
+        const toggle = page.getByTestId('location-places-toggle')
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        await expect(toggle).toHaveAccessibleName('Locaties verbergen')
+        await toggle.click()
+        await expect(aside).toHaveCount(0)
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        await expect(toggle).toHaveText('Locaties')
+        // The free zone grows to the start edge.
+        await expect.poll(async () => Number((await page.locator('[data-scene-insets]').getAttribute('data-scene-insets'))?.split(',')[3] ?? -1)).toBe(0)
+        await toggle.click()
+        await expect(page.getByTestId('location-aside')).toBeVisible()
+
+        // A row switches place with a replace that keeps ?from=.
+        await page.getByTestId('location-aside').getByRole('link', { name: /Jotunheim/ }).click()
+        await expect(page).toHaveURL(/\/location\/jotunheim\?from=thor$/)
+
+        // The place panel on the end side folds to its head and back.
+        const fold = page.getByTestId('location-panel-toggle')
+        await expect(fold).toHaveAccessibleName('Info verbergen')
+        await fold.click()
+        await expect(page.getByTestId('location-panel-body')).toBeHidden()
+        await expect(page.getByRole('heading', { level: 1, name: 'Jotunheim' })).toBeVisible()
+        await expect(fold).toHaveAttribute('aria-expanded', 'false')
+        await fold.click()
+        await expect(page.getByTestId('location-panel-body')).toBeVisible()
+    })
+
+    test('Focus mode hides panels and island (F key)', async ({ page }) => {
+        await openScreen(page, '/location/asgard?from=thor')
+        const screen = page.getByTestId('location-screen')
+        await page.keyboard.press('f')
+        await expect(screen).toHaveAttribute('data-focus-mode', 'on')
+        await expect(page.getByTestId('focus-mode-exit')).toBeFocused()
+        for (const id of ['location-aside', 'location-island', 'location-panel', 'location-toolbar-start', 'location-toolbar-end', 'location-camera']) {
+            await expect(page.getByTestId(id).filter({ visible: true }), id).toHaveCount(0)
+        }
+        // Esc leaves focus mode first; it does not go back.
+        await page.keyboard.press('Escape')
+        await expect(screen).not.toHaveAttribute('data-focus-mode', 'on')
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        await expect(page.getByTestId('location-island').filter({ visible: true })).toHaveCount(1)
+        // The toolbar button and the way out do the same.
+        await page.getByTestId('focus-mode-desktop').click()
+        await expect(screen).toHaveAttribute('data-focus-mode', 'on')
+        await page.getByTestId('focus-mode-exit').click()
+        await expect(screen).not.toHaveAttribute('data-focus-mode', 'on')
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+    })
+
+    test('camera rail zoom and reset work (reset on Earth = Whole Earth)', async ({ page }) => {
+        await openScreen(page, '/location/asgard?from=thor')
+        const screen = page.getByTestId('location-screen')
+        await expect(screen).toHaveAttribute('data-scene-world', 'world', { timeout: 15_000 })
+        const rail = page.getByTestId('location-camera')
+        await rail.getByTestId('camera-zoom-in').click()
+        await expect(screen).toHaveAttribute('data-camera-zoom', '0.80')
+        await rail.getByTestId('camera-zoom-out').click()
+        await rail.getByTestId('camera-zoom-out').click()
+        await expect(screen).toHaveAttribute('data-camera-zoom', '1.25')
+        await rail.getByRole('button', { name: 'Camera resetten' }).click()
+        await expect(screen).toHaveAttribute('data-camera-zoom', '1.00')
+        await rail.getByTestId('camera-recentre').click()
+        await rail.getByTestId('location-spin').click()
+        await expect(screen).toHaveAttribute('data-spin', 'on')
+        await expect(rail.getByTestId('location-spin')).toHaveAttribute('aria-pressed', 'true')
+        await expect(rail.getByTestId('location-spin')).toHaveAccessibleName('Stoppen met draaien')
+
+        // Earth: the globe zooms; reset on a pin is "Hele aarde".
+        await page.goto(NY)
+        await expect(screen).toHaveAttribute('data-pin', 'selected')
+        await expect(page.locator('canvas')).toHaveCount(1, { timeout: 15_000 })
+        await rail.getByTestId('camera-zoom-in').click()
+        await expect(screen).toHaveAttribute('data-camera-zoom', '9.60')
+        const reset = rail.getByTestId('camera-reset')
+        await expect(reset).toHaveAccessibleName('Hele aarde')
+        await reset.click()
+        await expect(page).toHaveURL(/\/location\/earth\?from=the-avengers$/)
+        await expect(screen).toHaveAttribute('data-pin', 'none')
+        await expect(screen).toHaveAttribute('data-camera-zoom', '14.00')
+        await expect(rail.getByTestId('camera-reset')).toHaveAccessibleName('Camera resetten')
+    })
+
+    test('island Prev/Next walks the title\'s places', async ({ page }) => {
+        await openScreen(page, '/location/asgard?from=thor')
+        const island = page.getByTestId('location-island').filter({ visible: true })
+        await expect(island).toHaveAttribute('data-variant', 'dock')
+        await expect(island.getByTestId('location-island-position')).toHaveText('Thor, plek 2 van 3')
+        await expect(island.getByTestId('location-island-name')).toHaveText('Asgard')
+        await expect(island.getByTestId('location-island-meta')).toContainText('Rijk')
+        await expect(island.getByTestId('location-island-meta')).toContainText('gezien')
+        await expect(island.getByTestId('location-prev')).toHaveAccessibleName('Vorige Aarde')
+        const entries = await page.evaluate(() => window.history.length)
+
+        await island.getByTestId('location-next').click()
+        await expect(page).toHaveURL(/\/location\/jotunheim\?from=thor$/)
+        await expect(island.getByTestId('location-island-name')).toHaveText('Jotunheim')
+        await expect(island.getByTestId('location-island-position')).toHaveText('Thor, plek 3 van 3')
+        await expect(island.getByTestId('location-next')).toBeDisabled()
+        // The arrow keys step too, as on the 3D timeline.
+        await page.keyboard.press('ArrowLeft')
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+        expect(await page.evaluate(() => window.history.length)).toBe(entries)
+
+        // Without an origin title there is nothing to walk.
+        await page.goto('/location/asgard')
+        await expect(island.getByTestId('location-island-name')).toHaveText('Asgard')
+        await expect(island.getByTestId('location-prev')).toHaveCount(0)
+        await expect(island.getByTestId('location-next')).toHaveCount(0)
+    })
+
+    test('settings show only location-relevant options', async ({ page }) => {
+        const KEPT = ['view3d-theme', 'view3d-graphics', 'view3d-transition', 'view3d-reduced-motion', 'view3d-easter-eggs']
+        const TIMELINE_ONLY = ['view3d-shape', 'view3d-worlds-layout', 'view3d-dock', 'view3d-movement', 'view3d-scroll-forward', 'view3d-swipe-forward', 'view3d-poster-click', 'view3d-start-at', 'view3d-favorite-hero']
+        await openScreen(page, '/location/asgard?from=thor')
+        await page.getByTestId('view3d-settings-open-desktop').click()
+        const popover = page.getByTestId('view3d-popover')
+        await expect(popover).toBeVisible()
+        await expect(popover.getByTestId('view3d-settings')).toHaveAttribute('data-scene', 'location')
+        for (const id of KEPT) await expect(popover.getByTestId(id), id).toBeVisible()
+        for (const id of [...TIMELINE_ONLY, 'view3d-scroll-speed', 'view3d-invertGlobeDrag', 'view3d-group-controls']) await expect(popover.getByTestId(id), id).toHaveCount(0)
+        await page.keyboard.press('Escape')
+        await expect(popover).toHaveCount(0)
+        await expect(page.getByTestId('view3d-settings-open-desktop')).toBeFocused()
+        await expect(page).toHaveURL(/\/location\/asgard\?from=thor$/)
+
+        // The globe adds its zoom speed and drag direction.
+        await page.goto(NY)
+        await page.getByTestId('view3d-settings-open-desktop').click()
+        await expect(popover.getByTestId('view3d-settings')).toHaveAttribute('data-scene', 'earth')
+        for (const id of [...KEPT, 'view3d-scroll-speed', 'view3d-invertGlobeDrag']) await expect(popover.getByTestId(id), id).toBeVisible()
+        for (const id of TIMELINE_ONLY) await expect(popover.getByTestId(id), id).toHaveCount(0)
+
+        // Phones: the same options in the sheet.
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto('/location/asgard?from=thor')
+        await page.getByTestId('view3d-settings-open').click()
+        const sheet = page.getByTestId('view3d-settings-sheet').filter({ visible: true }).first()
+        await expect(sheet.getByTestId('view3d-settings')).toHaveAttribute('data-scene', 'location')
+        for (const id of TIMELINE_ONLY) await expect(sheet.getByTestId(id), id).toHaveCount(0)
+    })
+
+    test('name lock: no locked name anywhere in the new chrome', async ({ page }) => {
+        await openScreen(page, `/location/${VOID_ALIAS}?from=loki`)
+        const island = page.getByTestId('location-island').filter({ visible: true })
+        await expect(island.getByTestId('location-island-name')).toHaveText('Verborgen plek 1')
+        await expect(island.getByTestId('location-island-name')).toHaveAttribute('title', 'Verborgen plek 1')
+        await expect(island).toHaveAccessibleName('Verborgen plek 1')
+        await expect(page.getByTestId('location-aside').getByRole('link', { name: 'Verborgen plek 2' })).toBeVisible()
+        const check = async () => {
+            expect(new URL(page.url()).pathname).not.toMatch(NAME_LEAK)
+            expect(await page.title()).not.toMatch(NAME_LEAK)
+            expect(await fullMarkup(page)).not.toMatch(LOCKED_NAMES)
+        }
+        await check()
+        // Open settings (its "Void" theme is allowed), step through the places: still no locked name.
+        await page.getByTestId('view3d-settings-open-desktop').click()
+        await expect(page.getByTestId('view3d-popover')).toBeVisible()
+        await check()
+        await page.keyboard.press('Escape')
+        for (const step of ['location-next', 'location-prev'] as const) {
+            const button = island.getByTestId(step)
+            if (await button.isEnabled()) {
+                await button.click()
+                await check()
+            }
+        }
+        // "Toch tonen" is for the panel only: the island and the tab title stay neutral.
+        await page.goto(`/location/${VOID_ALIAS}?from=loki`)
+        await page.getByTestId('location-panel').getByTestId('location-reveal').click()
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Void')
+        await expect(island.getByTestId('location-island-name')).toHaveText('Verborgen plek 1')
+        expect(await page.title()).not.toMatch(NAME_LEAK)
+        // Only the panel shows the name now; the rest of the chrome (with its aria labels and tooltips) does not.
+        for (const id of ['location-island', 'location-aside', 'location-toolbar-start', 'location-camera']) {
+            expect(await page.getByTestId(id).filter({ visible: true }).evaluate(node => node.outerHTML), id).not.toMatch(LOCKED_NAMES)
+        }
+
+        // Phones: the island, the camera row and the places sheet.
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(`/location/${VOID_ALIAS}?from=loki`)
+        await expect(page.getByTestId('location-island').filter({ visible: true })).toBeVisible()
+        await check()
+        await page.getByTestId('location-places-open').click()
+        await expect(page.getByTestId('location-places-sheet').filter({ visible: true }).first()).toBeVisible()
+        await check()
+    })
+
+    test('mobile: the island does not cover the panel', async ({ page }) => {
+        for (const path of ['/location/asgard?from=thor', NY, `/location/${VOID_ALIAS}?from=loki`]) {
+            await openScreen(page, path, { width: 390, height: 844 })
+            const island = page.getByTestId('location-island').filter({ visible: true })
+            const panel = page.getByTestId('location-panel').filter({ visible: true })
+            await expect(island).toHaveAttribute('data-variant', 'sheet')
+            await expect(island.getByTestId('location-next').or(island.getByTestId('camera-recentre')).first()).toBeVisible()
+            const a = (await island.boundingBox())!
+            const b = (await panel.boundingBox())!
+            expect(a.y + a.height, `${path}: island above the panel`).toBeLessThanOrEqual(b.y)
+            expect(a.y, `${path}: island on screen`).toBeGreaterThan(0)
+            expect(b.y + b.height, `${path}: panel on screen`).toBeLessThanOrEqual(844)
+            // The desktop chrome stays out of the way.
+            await expect(page.getByTestId('location-camera')).toBeHidden()
+            await expect(page.getByTestId('location-aside')).toBeHidden()
+        }
     })
 })
 
@@ -266,7 +519,8 @@ test.describe('Earth variant', () => {
         const panel = page.getByTestId('location-panel').filter({ visible: true })
         await expect(panel).toHaveAttribute('data-variant', 'rows')
         await expect(page.getByRole('heading', { level: 1, name: 'New York City' })).toBeVisible()
-        await expect(panel.getByRole('button', { name: 'Hele aarde' })).toBeVisible()
+        // "Hele aarde" is the reset of the camera row (phase 5b), or in the panel head without WebGL.
+        await expect(page.getByRole('button', { name: 'Hele aarde' }).filter({ visible: true })).toHaveCount(1)
         // The origin title is a row, even unwatched (rule 10).
         await expect(panel.locator('a[href="/title/the-avengers"]')).toContainText('je kwam hiervandaan')
         await expect(page.getByRole('button', { name: 'Sluiten' })).toHaveCount(0)
@@ -311,7 +565,7 @@ test.describe('Earth variant', () => {
     test('Hele aarde goes to /location/earth and shows the Earth panel', async ({ page }) => {
         await seed(page)
         await page.goto(NY)
-        await page.getByTestId('location-panel').filter({ visible: true }).getByRole('button', { name: 'Hele aarde' }).click()
+        await page.getByRole('button', { name: 'Hele aarde' }).filter({ visible: true }).click()
         await expect(page).toHaveURL(/\/location\/earth\?from=the-avengers$/)
         const panel = page.getByTestId('location-panel').filter({ visible: true })
         await expect(page.getByRole('heading', { level: 1, name: 'Aarde' })).toBeVisible()
@@ -350,17 +604,27 @@ test.describe('Earth variant', () => {
         await page.goto('/location/earth?from=thor')
         await expect(page.getByRole('heading', { level: 1, name: 'Aarde' })).toBeVisible()
         await expect(page).toHaveTitle(/Aarde/)
+        if (await hasWebgl(page)) await page.getByTestId('location-places-open').click()
         const switcher = page.getByTestId('location-switcher').filter({ visible: true })
-        await expect(switcher.locator('[aria-current="page"]')).toHaveText('Aarde')
+        await expect(switcher.locator('[aria-current="page"]')).toContainText('Aarde')
+        if (await hasWebgl(page)) await page.keyboard.press('Escape')
         expect(await page.getByTestId('location-panel').filter({ visible: true }).innerText()).not.toMatch(/\bEarth\b/)
     })
 
     test('Earth label follows the language (en: Earth)', async ({ page }) => {
         await seed(page, ['iron-man'], { 'loregeek:locale': '"en"' })
         await page.goto('/location/asgard?from=thor')
-        const switcher = page.getByTestId('location-switcher').filter({ visible: true })
-        await expect(switcher.getByRole('link', { name: 'Earth' })).toBeVisible()
-        await switcher.getByRole('link', { name: 'Earth' }).click()
+        await expect(page.getByTestId('location-panel')).toBeVisible()
+        if (await hasWebgl(page)) {
+            const previous = page.getByTestId('location-island').filter({ visible: true }).getByTestId('location-prev')
+            await expect(previous).toHaveText('Earth')
+            await previous.click()
+        }
+        else {
+            const switcher = page.getByTestId('location-switcher').filter({ visible: true })
+            await expect(switcher.getByRole('link', { name: 'Earth' })).toBeVisible()
+            await switcher.getByRole('link', { name: 'Earth' }).click()
+        }
         await expect(page.getByRole('heading', { level: 1, name: 'Earth' })).toBeVisible()
     })
 

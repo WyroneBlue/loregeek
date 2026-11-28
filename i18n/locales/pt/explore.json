@@ -80,7 +80,16 @@
         "wholeEarth": "Terra inteira",
         "wholeEarthHint": "“Terra inteira” solta o marcador.",
         "earthPlaces": "Lugares na Terra",
-        "skipTravel": "Pular a transição"
+        "skipTravel": "Pular a transição",
+        "places": "Locais",
+        "panelShow": "Mostrar locais",
+        "panelHide": "Ocultar locais",
+        "infoShow": "Mostrar informações",
+        "infoHide": "Ocultar informações",
+        "position": "{title}, local {n} de {total}",
+        "recentre": "Centralizar",
+        "spin": "Girar",
+        "spinStop": "Parar de girar"
     },
     "three": {
         "loading": "Carregando 3D",

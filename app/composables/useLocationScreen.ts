@@ -84,7 +84,8 @@ export function useLocationScreen() {
     const backShortLabel = computed(() => backTitle.value ?? t('nav.timeline'))
 
     const switcherHeading = computed(() => (backSlugTitle.value ? t('location.inTitle', { title: backSlugTitle.value.title }) : ''))
-    const switcherItems = computed<LocationSwitcherItem[]>(() => state.value.switcher.flatMap((chip) => {
+    /** A chip as a row or chip; a locked place gets its neutral label, never the name. */
+    function switcherItem(chip: TitleLocationChip): LocationSwitcherItem[] {
         const place = allLocations.find(entry => entry.id === chip.id)
         if (!place) return []
         const hidden = chip.kind === 'locked'
@@ -97,7 +98,33 @@ export function useLocationScreen() {
             to: locationScreenRoute(chip.key, backSlug.value),
             current: chip.id === location.value?.id,
         }]
-    }))
+    }
+    const switcherItems = computed<LocationSwitcherItem[]>(() => state.value.switcher.flatMap(switcherItem))
+    /** Every place of the title Back leads to, also a single one (the start panel and the island). */
+    const placeItems = computed<LocationSwitcherItem[]>(() => state.value.chips.flatMap(switcherItem))
+    /** The place on screen among them; -1 when it is not one of them (a pin switch on the globe). */
+    const placeIndex = computed(() => placeItems.value.findIndex(item => item.current))
+    /** Previous and next place of that title (the island); none at either end or off the list. */
+    const previousPlace = computed(() => (placeIndex.value > 0 ? placeItems.value[placeIndex.value - 1] ?? null : null))
+    const nextPlace = computed(() => (placeIndex.value >= 0 ? placeItems.value[placeIndex.value + 1] ?? null : null))
+
+    /** The place's name as the chrome shows it (island, aria labels): never the name while the lock holds. */
+    const placeLabel = computed(() => {
+        if (!location.value) return ''
+        return locked.value ? hiddenLabel.value : locationLabel(location.value, t)
+    })
+    /** "Rijk · 7 titels · 1 gezien" (the same line as the panel head). */
+    const placeMeta = computed(() => {
+        const place = location.value
+        if (!place) return ''
+        const slugs = place.title_slugs.filter(slug => catalog.title(slug))
+        const seen = slugs.filter(slug => watched.value.has(slug)).length
+        return t('location.meta', {
+            type: t(`location.type_${place.type}`),
+            titles: t('location.titles', { n: slugs.length }, slugs.length),
+            watched: t('location.watched', { n: seen }),
+        })
+    })
 
     /** The world the scene draws; a place on Earth (or Earth itself) gets the globe. */
     const sceneLocation = computed<Location | null>(() => {
@@ -160,10 +187,7 @@ export function useLocationScreen() {
     const wholeEarthRoute = computed(() => locationScreenRoute(EARTH_ID, backSlug.value))
 
     /** Tab title: never the name while the lock holds, even after "Toch tonen". */
-    const documentTitle = computed(() => {
-        if (!location.value) return t('location.notFoundTitle')
-        return locked.value ? hiddenLabel.value : locationLabel(location.value, t)
-    })
+    const documentTitle = computed(() => (location.value ? placeLabel.value : t('location.notFoundTitle')))
 
     // Canonical key in the address bar (also when the lock changes while the screen is open).
     watch(() => [key.value, state.value.canonicalKey] as const, ([current, canonical]) => {
@@ -192,6 +216,13 @@ export function useLocationScreen() {
         backShortLabel,
         switcherHeading,
         switcherItems,
+        placeItems,
+        placeIndex,
+        previousPlace,
+        nextPlace,
+        placeLabel,
+        placeMeta,
+        backTitle,
         documentTitle,
         canonicalKey: computed(() => state.value.canonicalKey),
     }

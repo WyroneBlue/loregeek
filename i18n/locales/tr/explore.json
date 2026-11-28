@@ -80,7 +80,16 @@
         "wholeEarth": "Tüm Dünya",
         "wholeEarthHint": "'Tüm Dünya' işareti bırakır.",
         "earthPlaces": "Dünya'daki yerler",
-        "skipTravel": "Geçişi atla"
+        "skipTravel": "Geçişi atla",
+        "places": "Mekânlar",
+        "panelShow": "Mekânları göster",
+        "panelHide": "Mekânları gizle",
+        "infoShow": "Bilgiyi göster",
+        "infoHide": "Bilgiyi gizle",
+        "position": "{title}, mekân {n}/{total}",
+        "recentre": "Ortala",
+        "spin": "Döndür",
+        "spinStop": "Döndürmeyi durdur"
     },
     "three": {
         "loading": "3D yükleniyor",

@@ -26,8 +26,11 @@
             :unlabelled-codes="unlabelledCodes"
             :entry="entry"
             :entry-flight="entryFlight"
+            :auto-rotate="autoRotate"
+            :recentre="recentre"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
+            @zoom="$emit('zoom', $event)"
         />
         <!-- Hidden collectibles (the hunt, useSceneCollectibles): floating around the globe (utils/stoneModel.ts, STONE_EARTH). -->
         <HiddenStone
@@ -74,6 +77,10 @@ defineProps<{
     entry?: boolean
     /** Travel to the location screen: base seconds of the approach onto the entry pin (0 = the cut). */
     entryFlight?: number
+    /** Keep turning the globe (the location screen's play button). */
+    autoRotate?: boolean
+    /** A new timestamp turns the camera back to the selected pin (or the start view). */
+    recentre?: number
 }>()
 
 defineEmits<{
@@ -82,6 +89,7 @@ defineEmits<{
     stoneFound: [code: string]
     stoneScreen: [code: string, screen: WatcherScreen | null]
     stoneHover: [code: string, over: boolean]
+    zoom: [distance: number]
 }>()
 
 const { preset, motion, behaviour, controls, transition, colors, canvasKey } = useView3d()

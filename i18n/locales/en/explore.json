@@ -80,7 +80,16 @@
         "wholeEarth": "Whole Earth",
         "wholeEarthHint": "'Whole Earth' lets go of the pin.",
         "earthPlaces": "Places on Earth",
-        "skipTravel": "Skip the transition"
+        "skipTravel": "Skip the transition",
+        "places": "Locations",
+        "panelShow": "Show locations",
+        "panelHide": "Hide locations",
+        "infoShow": "Show info",
+        "infoHide": "Hide info",
+        "position": "{title}, place {n} of {total}",
+        "recentre": "Recentre",
+        "spin": "Rotate",
+        "spinStop": "Stop rotating"
     },
     "three": {
         "loading": "Loading 3D",
