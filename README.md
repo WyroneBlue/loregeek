@@ -1,6 +1,6 @@
 # Loregeek
 
-Loregeek (formerly Canon Keeper) helps you watch the MCU in the right order without spoilers. It runs as a web app (Vercel, `mcu.loregeek.com`) and as an Android app (Capacitor, app id `com.loregeek.mcu`).
+Loregeek helps you watch the MCU in the right order without spoilers. It runs as a web app (Vercel, `mcu.loregeek.com`) and as an Android app (Capacitor, app id `com.loregeek.mcu`).
 
 ## Stack
 

@@ -1,6 +1,6 @@
 # Plan: Locations from the title page
 
-Design: `design/canon-keeper.pen`, section BWdUo "LOCATIES · VANAF DE TITELPAGINA". Approved by review chat canon-keeper-3c (round 3, 2026-11-28). User choices: u54Jlf. Rules: uTVdg. Copy: XCZ7B. Motion: tuvfg, F9pCA, v7xzfp.
+Design: `design/loregeek.pen`, section BWdUo "LOCATIES · VANAF DE TITELPAGINA". Approved by review chat canon-keeper-3c (round 3, 2026-11-28). User choices: u54Jlf. Rules: uTVdg. Copy: XCZ7B. Motion: tuvfg, F9pCA, v7xzfp.
 
 One phase = one reviewable commit. Local only: no push, no remote DB. New migrations only; never edit `20261127000000_loregeek_redesign.sql`.
 

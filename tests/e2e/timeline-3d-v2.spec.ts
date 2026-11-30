@@ -2,7 +2,7 @@ import type { ConsoleMessage, Locator, Page } from '@playwright/test'
 import { expect, test } from './fixtures'
 
 /**
- * 3D timeline v2 (design/canon-keeper.pen: XCpku mobile, QSnfV desktop, note
+ * 3D timeline v2 (design/loregeek.pen: XCpku mobile, QSnfV desktop, note
  * dcgrh callouts 1-6) on Tres 5: the top band and the bottom panel or dock
  * around the scene, the collectibles of the hunt hidden in the scenes (a 3D
  * gem with an invisible button over it), and the focused poster at the centre of the

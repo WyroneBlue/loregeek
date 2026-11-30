@@ -4,7 +4,7 @@ Status: decision plan, nothing built. Written 2026-11-27. Nothing here starts be
 
 Trigger: the user compared Loregeek with https://chronologeek.app (web-only fan project by one person, 16 franchises, no accounts, localStorage progress, Google Drive sync, EN/FR/ES/PT, free with Ko-fi).
 
-[V] = verified in the code on 2026-11-27. [A] = assumption. Everything about chronologeek.app and third-party terms (Letterboxd, RAWG, Open Library, Play app-id rules) is [A]. `design/canon-keeper.pen` was not opened for this plan.
+[V] = verified in the code on 2026-11-27. [A] = assumption. Everything about chronologeek.app and third-party terms (Letterboxd, RAWG, Open Library, Play app-id rules) is [A]. `design/loregeek.pen` was not opened for this plan.
 
 ## 0. Corrections to the first gap list
 
@@ -175,7 +175,7 @@ Rules for every twist: spoiler rule holds (nothing unlocks a name or event befor
 
 ## 2. Proposed order
 
-Nothing starts before the release. Per phase: frame in `design/canon-keeper.pen`, approval, build, tests, one commit.
+Nothing starts before the release. Per phase: frame in `design/loregeek.pen`, approval, build, tests, one commit.
 
 | Phase | Content | Schema | Tests |
 |---|---|---|---|

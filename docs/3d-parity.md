@@ -71,7 +71,7 @@ Infinity Stones, Snap and Stan Lee were already restored in phase 11. The Infini
 
 ## 3D timeline v2 (Tres 5)
 
-Design: `design/canon-keeper.pen`, XCpku (mobile), QSnfV (desktop), note dcgrh (callouts 1-6). Tres is on v5 (`@tresjs/core` 5.12, `@tresjs/nuxt` 5.10); the dev-only warning filter for the v4 `onUnmounted` warning is gone.
+Design: `design/loregeek.pen`, XCpku (mobile), QSnfV (desktop), note dcgrh (callouts 1-6). Tres is on v5 (`@tresjs/core` 5.12, `@tresjs/nuxt` 5.10); the dev-only warning filter for the v4 `onUnmounted` warning is gone.
 
 | Callout | Now |
 |---|---|
@@ -84,7 +84,7 @@ Design: `design/canon-keeper.pen`, XCpku (mobile), QSnfV (desktop), note dcgrh (
 
 ## 3D settings v3
 
-Plan: `docs/plan-3d-settings-v3.md`; design: section "3D-INSTELLINGEN V3" in `design/canon-keeper.pen`. Fewer, clearer options.
+Plan: `docs/plan-3d-settings-v3.md`; design: section "3D-INSTELLINGEN V3" in `design/loregeek.pen`. Fewer, clearer options.
 
 | Group | Option | Notes |
 |---|---|---|

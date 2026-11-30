@@ -1,6 +1,6 @@
 /**
  * Camera framing for the 3D scenes behind HTML panels (3D timeline v2,
- * callouts 3 and 6 in design/canon-keeper.pen, note dcgrh).
+ * callouts 3 and 6 in design/loregeek.pen, note dcgrh).
  *
  * The HTML around a scene (top band, bottom panel or dock, desktop side
  * panel) leaves a free zone. The camera keeps looking at its target, but the

@@ -1,6 +1,6 @@
 # 3D view settings v3 — build plan
 
-Approved by the user on 2026-11-27. Design: `design/canon-keeper.pen`, section
+Approved by the user on 2026-11-27. Design: `design/loregeek.pen`, section
 "3D-INSTELLINGEN V3" (y ≈ 84600): mobile sheet, mobile sheet in context,
 desktop 3-column popover, FPS-hint toast, auto-tour state and
 "Note · 3D-instellingen v3 · gedrag" (the behaviour spec, 11 rules).

@@ -1,8 +1,8 @@
-# Multi-Franchise Architectuur voor Canonkeeper
+# Multi-Franchise Architectuur voor Loregeek
 
 ## Context
 
-Canonkeeper is nu 100% MCU-gebouwd. Alle views, data, theming, easter eggs en terminologie zijn hardcoded voor Marvel. Het doel is om dezelfde ervaring aan te bieden voor andere franchises (Fast & Furious, Star Wars, Harry Potter, etc.) waarbij:
+Loregeek is nu 100% MCU-gebouwd. Alle views, data, theming, easter eggs en terminologie zijn hardcoded voor Marvel. Het doel is om dezelfde ervaring aan te bieden voor andere franchises (Fast & Furious, Star Wars, Harry Potter, etc.) waarbij:
 
 - **De List View universeel blijft** — dezelfde component, andere data en terminologie
 - **Alle andere views per franchise uniek zijn** — MCU houdt Universe/Branches/Planets, F&F krijgt bijv. Garage/Tracks, etc.

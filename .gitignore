@@ -45,5 +45,5 @@ playwright-report/
 
 # Local design assets and agent worktrees
 /design/*
-!/design/canon-keeper.pen
+!/design/loregeek.pen
 /.claude/worktrees/

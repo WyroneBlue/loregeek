@@ -6,7 +6,7 @@ Update 2026-11-28 (owner's decision): one app, one database, one Vercel project.
 - On/off lives in the database as a status per franchise (`live`, `maintenance`, `hidden`), switched from the admin. The code register only maps hosts to franchises.
 - Content changes go into a concept first and are published per franchise in one transaction, with a version history and rollback (section 1b).
 - One central admin on `admin.loregeek.com` for all franchises, with a franchise switcher on the content pages.
-- Design frames (design/canon-keeper.pen, row next to the other admin screens): "Desktop · Admin franchises", "Desktop · Admin franchise in onderhoud zetten", "Desktop · Admin franchise publiceren", "Desktop · Admin titels met franchisekeuze".
+- Design frames (design/loregeek.pen, row next to the other admin screens): "Desktop · Admin franchises", "Desktop · Admin franchise in onderhoud zetten", "Desktop · Admin franchise publiceren", "Desktop · Admin titels met franchisekeuze".
 
 Scope is the base only. The app learns which franchise it serves from the host. MCU is the only franchise with content; `wizarding`, `fastfurious` and `starwars` exist as hidden rows. Content for other franchises (titles, recaps, quiz, badges, per-franchise wording, explore views, motifs, seeding, manifest, favicon, canonical tags) is out of scope.
 

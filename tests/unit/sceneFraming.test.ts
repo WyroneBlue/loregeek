@@ -1,5 +1,5 @@
 /**
- * 3D timeline v2 (design/canon-keeper.pen, XCpku / QSnfV, note dcgrh):
+ * 3D timeline v2 (design/loregeek.pen, XCpku / QSnfV, note dcgrh):
  * the camera puts the focused poster at the centre of the free zone between
  * the top band, the bottom panel or dock and the desktop side panel, for all
  * nine layouts and at every zoom level (dolly towards the poster). The other
