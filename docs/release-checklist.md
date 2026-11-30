@@ -5,7 +5,7 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
 ## Supabase
 
 - [ ] Backup/dump van het remote project maken, voor alles.
-- [ ] Migratie-push alleen na expliciete go, nooit impliciet (local-first regel, build-plan sectie 8 MUST 1). Lokaal getest: `npx supabase@2 db reset`, `npm run db:seed`, `npm run db:check-rls`.
+- [x] Migratie-push alleen na expliciete go, nooit impliciet (local-first regel, build-plan sectie 8 MUST 1). Lokaal getest: `npx supabase@2 db reset`, `npm run db:seed`, `npm run db:check-rls`.
 - [x] Build-plan risico 6: bevestig dat er geen echte gebruikers zijn (de migratie verwijdert XP, badges en dubbele titels). Bevestigd door de gebruiker op 2026-11-28.
 - [ ] Auth, redirect URLs toevoegen: `https://mcu.loregeek.com/confirm` en `https://mcu.loregeek.com/reset-password`.
   - De app gebruikt `window.location.origin` (`app/composables/useAuth.ts`). In de Android-app is dat `https://localhost` (`androidScheme: 'https'` in `capacitor.config.ts`); er is geen eigen app-scheme of deep link.
@@ -15,11 +15,11 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
   - Aan: signup geeft geen sessie, de app toont `/check-email`; Site URL en redirects moeten kloppen.
   - Uit: gebruiker is direct ingelogd, `/check-email` komt niet voor.
 - [ ] Secrets/env: `ANTHROPIC_API_KEY`, `TMDB_READ_TOKEN` (of `TMDB_API_KEY`), `SUPABASE_SERVICE_KEY` (nooit in de client).
-- [ ] pg_cron aanzetten (Database > Extensions). De migratie `20261127000000_loregeek_redesign.sql` plant alleen als de extensie al bestaat:
+- [x] pg_cron aanzetten (Database > Extensions). De migratie `20261127000000_loregeek_redesign.sql` plant alleen als de extensie al bestaat:
   - `loregeek-release-notifications` (`5 6 * * *`) roept `public.fn_dispatch_release_notifications()` aan.
   - `loregeek-plan-reminders` (`*/15 * * * *`) roept `public.fn_dispatch_plan_reminders()` aan.
   - `loregeek-purge-rate-limit-logs` (`30 3 * * *`) roept `public.fn_purge_rate_limit_logs()` aan: wist rijen in `review_submissions` en `ai_requests` ouder dan 90 dagen. De privacytekst belooft die 90 dagen, dus **zonder pg_cron klopt de privacytekst niet**.
-  - [ ] Controleer na de push in `cron.job` dat alle drie bestaan; zo niet, extensie aanzetten en het scheduling-blok handmatig draaien.
+  - [x] Controleer na de push in `cron.job` dat alle drie bestaan; zo niet, extensie aanzetten en het scheduling-blok handmatig draaien.
 - [ ] Supabase-regio van het project controleren. De privacytekst zegt nu neutraal "binnen of buiten de EU" met passende waarborgen. Staat alles (Supabase én Vercel-functies) in de EU, dan mag je dat specifieker maken; anders laten zoals het is.
 
 ## Verwerkers (AVG)
