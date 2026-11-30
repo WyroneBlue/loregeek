@@ -182,11 +182,17 @@ export function timelinePositions(shape: View3dShape, count: number, phases: Rea
     }
 }
 
-/** Index of the first title of every phase, in timeline order (phase labels in the scene). */
+/**
+ * Index of the first title of every phase, in timeline order (phase labels in
+ * the scene). A phase that comes back later gets no second label.
+ */
 export function phaseStarts(phases: ReadonlyArray<PhaseLabel | null>): number[] {
     const starts: number[] = []
+    const seen = new Set<PhaseLabel | null>()
     phases.forEach((phase, index) => {
-        if (index === 0 || phases[index - 1] !== phase) starts.push(index)
+        if (seen.has(phase)) return
+        seen.add(phase)
+        starts.push(index)
     })
     return starts
 }

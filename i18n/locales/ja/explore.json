@@ -17,8 +17,8 @@
             "meta": "{n}のユニバース"
         },
         "extras": {
-            "title": "隠し要素",
-            "body": "見つけながら進むイースターエッグ",
+            "title": "イースターエッグ",
+            "body": "進むうちに見つかる小さなサプライズ",
             "meta": "{total}個中{found}個"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "表示",
                 "controls": "操作",
-                "motion": "アニメーション",
-                "extras": "エクストラ"
+                "motion": "アニメーション"
             },
             "layouts": {
                 "phase": "フェーズ",
@@ -122,8 +121,8 @@
                 "void": "ヴォイド"
             },
             "reducedMotionToggle": "モーションを減らす",
-            "easterEggs": "隠し要素",
-            "easterEggsMeta": "インフィニティ・ストーン、ウォッチャー、スタン・リー",
+            "easterEggs": "イースターエッグ",
+            "easterEggsMeta": "自分で見つける隠れたサプライズ",
             "favoriteHeroPlaceholder": "ヒーローを選ぶ",
             "graphics": {
                 "label": "グラフィック",
@@ -191,11 +190,13 @@
                 "detailed": "詳細",
                 "simple": "シンプル",
                 "meta": "詳細では、視聴済み・見逃し・スキップ・現在地を含むタイムライン全体を表示します。"
-            }
+            },
+            "phaseLabels": "フェーズラベル",
+            "phaseLabelsMeta": "各フェーズの始まりにラベルを1つ表示"
         }
     },
     "extras": {
-        "title": "隠し要素",
+        "title": "イースターエッグ",
         "breadcrumb": "探索",
         "intro": "進むうちに出会える小さなサプライズです。急ぐ必要はなく、期限もありません。",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "その他の発見",
         "watcherFound": "3Dタイムラインで発見 · バッジ + {xp} XP",
-        "watcherHint": "3Dタイムラインのどこかで、遠くから見守っています",
         "stanLeeFound": "{n}回登場 · ときどき突然現れます",
-        "stanLeeHint": "ときどき突然現れます",
         "snapFound": "6つのストーンすべて · {date}に発見",
-        "footnote": "6つのストーンをすべて見つけると、1回だけ指を鳴らせます。不要な場合は、設定で隠し要素をオフにしてください。",
+        "footnote": "不要な場合は、設定でイースターエッグをオフにしてください。",
         "settingsLink": "設定",
-        "off": "隠し要素はオフです。設定からオンに戻せます。",
+        "off": "イースターエッグはオフです。設定からオンに戻せます。",
         "notFoundStatus": "未発見",
         "spotLabel": "隠されたなにか",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "6つのストーンすべて",
             "body": "あなたは指を鳴らしました。リストの半分が一瞬消えて…5秒後に戻ってきます。チェックはそのまま残ります。",
             "reduced": "「モーションを減らす」がオンの場合は、このメッセージのみ表示されます。"
-        }
+        },
+        "snapHint": "6つのストーンをすべて見つけると、1回だけ指を鳴らせます。",
+        "setHidden": "まだ秘密"
     },
     "multiverse": {
         "title": "マルチバース",

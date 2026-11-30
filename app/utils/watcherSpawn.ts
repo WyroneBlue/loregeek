@@ -50,7 +50,7 @@ export function turnSpot(spot: Vec3, turn: number): Vec3 {
 
 export interface WatcherRollInput {
     scene: WatcherScene
-    /** "Verborgen extra's" setting. */
+    /** "Easter eggs" setting. */
     enabled: boolean
     /** The Watcher was found before (on this account or device). */
     discovered: boolean

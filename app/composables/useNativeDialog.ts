@@ -136,12 +136,27 @@ export function useNativeDialog(
         onClose()
     }
 
-    /** Closes when the backdrop (the dialog element itself) is clicked. */
-    function handleBackdropClick(event: MouseEvent) {
-        if (event.target === dialog.value) onClose()
+    /** The last press started on the backdrop, not inside the panel. */
+    let pressedBackdrop = false
+
+    function handlePress(event: PointerEvent) {
+        pressedBackdrop = event.target === dialog.value
     }
 
-    onMounted(() => sync(open()))
+    /**
+     * Closes when the backdrop (the dialog element itself) is clicked. A press
+     * that starts in the panel and ends outside it also clicks the dialog (the
+     * panel can shrink or move under the pointer), so the press must have
+     * started on the backdrop too.
+     */
+    function handleBackdropClick(event: MouseEvent) {
+        if (event.target === dialog.value && pressedBackdrop) onClose()
+    }
+
+    onMounted(() => {
+        dialog.value?.addEventListener('pointerdown', handlePress)
+        sync(open())
+    })
     watch(open, sync, { flush: 'post' })
     onBeforeUnmount(() => {
         if (dialog.value?.open) dialog.value.close()

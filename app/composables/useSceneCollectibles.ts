@@ -4,7 +4,7 @@
  * planned for this scene's area today (useCollectibleHunt), usually nothing
  * or one item. On a world (`scene_location`) only the item planned for that
  * very world shows (`locationId`); a forced item shows on any world. An item hides only while
- * "Verborgen extra's" is on and it has not been found yet, and only after
+ * "Easter eggs" is on and it has not been found yet, and only after
  * mount. Every page visit hides it somewhere else (one seed per item per
  * mount).
  *

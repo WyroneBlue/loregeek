@@ -18,7 +18,7 @@
                         :name="name(item.code)"
                         :sub="sub(item)"
                         :earned="item.earned"
-                        :icon="badgeIcon(item.badge.icon)"
+                        :icon="icon(item.badge)"
                     />
                 </NuxtLink>
             </li>
@@ -37,7 +37,6 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next'
 import type { BadgeView } from '~/composables/useBadges'
-import { badgeIcon } from '~/utils/badgeIcons'
 
 defineProps<{
     items: readonly BadgeView[]
@@ -45,6 +44,6 @@ defineProps<{
     total: number
 }>()
 
-const { name, sub } = useBadges()
+const { name, sub, icon } = useBadges()
 const headingId = `profile-badges-${useId()}`
 </script>

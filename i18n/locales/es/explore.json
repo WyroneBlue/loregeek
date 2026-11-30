@@ -17,8 +17,8 @@
             "meta": "{n} universos"
         },
         "extras": {
-            "title": "Extras ocultos",
-            "body": "Easter eggs que encuentras por el camino",
+            "title": "Easter eggs",
+            "body": "Pequeñas sorpresas que encuentras por el camino",
             "meta": "{found} de {total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Vista",
                 "controls": "Controles",
-                "motion": "Animación",
-                "extras": "Extras"
+                "motion": "Animación"
             },
             "layouts": {
                 "phase": "Fases",
@@ -122,8 +121,8 @@
                 "void": "El Vacío"
             },
             "reducedMotionToggle": "Reducir movimiento",
-            "easterEggs": "Extras ocultos",
-            "easterEggsMeta": "Gemas del Infinito, El Vigilante y Stan Lee",
+            "easterEggs": "Easter eggs",
+            "easterEggsMeta": "Sorpresas ocultas para que las descubras",
             "favoriteHeroPlaceholder": "Elige un héroe",
             "graphics": {
                 "label": "Gráficos",
@@ -191,11 +190,13 @@
                 "detailed": "Detallada",
                 "simple": "Sencilla",
                 "meta": "Detallada muestra toda la línea temporal: visto, perdido, omitido y dónde estás."
-            }
+            },
+            "phaseLabels": "Etiquetas de fase",
+            "phaseLabelsMeta": "Una etiqueta donde empieza cada fase"
         }
     },
     "extras": {
-        "title": "Extras ocultos",
+        "title": "Easter eggs",
         "breadcrumb": "Explorar",
         "intro": "Pequeñas sorpresas que encuentras por el camino. No hay prisa y nada caduca.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "También encontrado",
         "watcherFound": "Encontrado en la línea temporal 3D · insignia + {xp} XP",
-        "watcherHint": "Observa desde lejos, en algún lugar de la línea temporal 3D",
         "stanLeeFound": "Ha pasado {n}× · a veces aparece sin más",
-        "stanLeeHint": "A veces aparece sin más",
         "snapFound": "Las seis gemas · encontradas el {date}",
-        "footnote": "Encuentra las seis gemas y podrás chasquear los dedos una vez. ¿Prefieres que no? Desactiva los extras ocultos en Ajustes.",
+        "footnote": "¿Prefieres que no? Desactiva los easter eggs en Ajustes.",
         "settingsLink": "Ajustes",
-        "off": "Los extras ocultos están desactivados. Puedes volver a activarlos en Ajustes.",
+        "off": "Los easter eggs están desactivados. Puedes volver a activarlos en Ajustes.",
         "notFoundStatus": "Aún no encontrado",
         "spotLabel": "Algo escondido",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "Las seis gemas",
             "body": "Has chasqueado los dedos. La mitad de tu lista desaparece un momento… y vuelve en 5 segundos. Tus marcas se conservan.",
             "reduced": "Con 'Reducir movimiento' activado solo ves este mensaje."
-        }
+        },
+        "snapHint": "Encuentra las seis gemas y podrás chasquear los dedos una vez.",
+        "setHidden": "Aún es un secreto"
     },
     "multiverse": {
         "title": "Multiverso",

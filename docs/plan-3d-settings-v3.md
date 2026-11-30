@@ -20,7 +20,11 @@ move behind one Graphics preset; a new Controls group; camera transition modes.
   - standard: quality medium, particles medium, watcher `3d`, drift off
   - fast: quality low, particles low, watcher `sprite`, drift off
 - Removed from the menu, fixed: card size medium, poster titles on, camera follows
-  title on, prev/next buttons on, phase labels **on** (was off), drift via preset.
+  title on, prev/next buttons on, drift via preset.
+- Changed on 2026-11-30: phase labels are a choice again (`phaseLabels`, default off, one label
+  per phase). The groups are tabs (Weergave, Besturing, Animatie); the easter eggs switch moved
+  to Weergave and no longer says what the easter eggs are. The popover is at most 760px wide
+  with two columns per tab.
 - Stays: shape, scene theme, reduced motion, easter eggs (hidden extras).
 - Controls group: movement snap/free; scroll direction (`down` = forward default,
   or `up`); scroll speed `calm | normal | fast`; swipe direction (`left` = forward

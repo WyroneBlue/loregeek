@@ -16,7 +16,7 @@
             @cancel="handleCancel"
             @click="handleBackdropClick"
         >
-            <div ref="panelEl" class="lg-sheet-panel relative flex max-h-[92dvh] flex-col rounded-t-sheet border-t border-border bg-bg-raised pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
+            <div ref="panelEl" :class="['lg-sheet-panel relative flex max-h-[92dvh] flex-col rounded-t-sheet border-t border-border bg-bg-raised pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]', fullHeight && 'h-[92dvh]']">
                 <div ref="zoneEl" class="lg-sheet-drag-zone flex flex-col gap-4 px-4 tablet:px-5" data-sheet-drag-zone>
                     <div class="flex justify-center" aria-hidden="true" data-testid="sheet-grip">
                         <div class="h-1 w-9 rounded-full bg-border-strong" />
@@ -65,6 +65,8 @@ const props = defineProps<{
     description?: string
     /** Accessible name when there is no visible title. */
     ariaLabel?: string
+    /** Always the full 92dvh, for content that changes height while open (tabs stay in place). */
+    fullHeight?: boolean
 }>()
 
 const emit = defineEmits<{

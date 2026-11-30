@@ -357,6 +357,7 @@
                 v-if="!isDesktop"
                 :open="settingsOpen"
                 :title="$t('three.settings.title')"
+                full-height
                 data-testid="view3d-settings-sheet"
                 @update:open="settingsOpen = $event"
             >
@@ -516,8 +517,9 @@ watch(morphingSlug, (slug) => {
     if (!slug && sceneState.value) holdGhost.value = false
 })
 
-// Phase labels: the translated phase name at the first poster of each phase (always on since 3D settings v3).
+// Phase labels: the translated phase name at the first poster of each phase (a 3D setting, off by default).
 const phaseMarkers = computed<PhaseMarker[]>(() => {
+    if (!settings.value.phaseLabels) return []
     const phases = props.items.map(entry => (entry.title.phase ?? null) as PhaseLabel | null)
     return phaseStarts(phases).map(index => ({ index, text: t(phaseLabelKey(phases[index] ?? null)) }))
 })

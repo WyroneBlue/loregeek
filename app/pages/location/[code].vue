@@ -333,7 +333,7 @@
                 />
 
                 <!-- Touch: the settings and the places as sheets (the desktop popover and panel above). -->
-                <UiSheet v-if="!isDesktop" :open="settingsOpen" :title="$t('three.settings.title')" data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
+                <UiSheet v-if="!isDesktop" :open="settingsOpen" :title="$t('three.settings.title')" full-height data-testid="view3d-settings-sheet" @update:open="settingsOpen = $event">
                     <!-- Mounted only while the sheet is rendered, like its siblings: nothing of it sits in the DOM in between. -->
                     <template #default="{ rendered }">
                         <ThreeView3dSettings v-if="rendered" :scene="settingsScene" />

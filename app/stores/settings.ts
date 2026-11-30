@@ -2,7 +2,7 @@
  * Viewing settings that work without an account: experience mode (one stored
  * mode, `loregeek:mode`), order, the spoiler filter, the guest info bar, and
  * the device settings from /settings (language, "Minder beweging",
- * "Verborgen extra's").
+ * "Easter eggs").
  * When signed in, mode and spoiler filter are mirrored to the profile through
  * an attached remote (see plugins/progress-sync.client.ts).
  */
@@ -68,7 +68,7 @@ export const useSettingsStore = defineStore('settings', () => {
      * it. Mirrored onto <html data-reduced-motion> (plugins/reduced-motion.client.ts).
      */
     const reducedMotion = ref<boolean | null>(null)
-    /** "Verborgen extra's": easter eggs (Infinity Stones, The Watcher, Stan Lee). */
+    /** The "Easter eggs" setting (Infinity Stones, The Watcher, Stan Lee); the UI never names them before they are found. */
     const hiddenExtras = ref(true)
     const hydrated = ref(false)
 

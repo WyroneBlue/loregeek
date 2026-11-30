@@ -14,7 +14,7 @@
  *   mounts its slot with its location id, and an item planned for another
  *   world does not show there.
  *
- * Nothing hides while "Verborgen extra's" is off, or before the first
+ * Nothing hides while "Easter eggs" is off, or before the first
  * component has mounted (the extras are read from storage on the client).
  * An automated test build (runtimeConfig public.nativeStub; never deployed)
  * hides nothing on its own either: a random item on a random page would make

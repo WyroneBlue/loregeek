@@ -1,5 +1,5 @@
 <template>
-    <!-- Verborgen extra's (kYhDT / CZjH4). The collectibles per set (the
+    <!-- Easter eggs (kYhDT / CZjH4). The collectibles per set (the
          admin's list, stores/collectibles.ts): a found one is named with its
          date, one that is still hidden is only a "?", never where it is (it
          hides somewhere else every day). Counts come from the extras store
@@ -85,7 +85,9 @@
             </ul>
         </section>
 
-        <p class="text-meta text-fg-muted desktop:text-sm" data-testid="extras-footnote">{{ $t('extras.footnote') }}</p>
+        <p class="text-meta text-fg-muted desktop:text-sm" data-testid="extras-footnote">
+            <template v-if="snapSetStarted">{{ $t('extras.snapHint') }}{{ ' ' }}</template>{{ $t('extras.footnote') }}
+        </p>
     </div>
 </template>
 
@@ -126,7 +128,7 @@ const groups = computed(() => {
         const key = named ? entry.set : OTHER_GROUP
         let group = out.find(candidate => candidate.key === key)
         if (!group) {
-            group = { key, title: t(`extras.sets.${key}`), icon: entry.set === SNAP_SET ? Gem : Sparkles, found: 0, items: [] }
+            group = { key, title: '', icon: entry.set === SNAP_SET ? Gem : Sparkles, found: 0, items: [] }
             out.push(group)
         }
         for (const item of entry.items) {
@@ -135,8 +137,13 @@ const groups = computed(() => {
             group.items.push({ code: item.code, colour: item.colour, name: collectibles.name(item), found: found !== null, date: found ? shortDate(found.foundAt) : '' })
         }
     }
+    // A set is only named once something in it has been found.
+    for (const group of out) group.title = t(group.found > 0 || group.key === OTHER_GROUP ? `extras.sets.${group.key}` : 'extras.setHidden')
     return out
 })
+
+/** The reward for a full set is only mentioned once its first item has been found. */
+const snapSetStarted = computed(() => collectibles.sets.some(entry => entry.set === SNAP_SET && entry.items.some(item => extras.discovery(item.code) !== null)))
 
 const others = computed(() => {
     const watcher = extras.discovery('the_watcher')
@@ -145,17 +152,17 @@ const others = computed(() => {
     const rows = [
         {
             code: 'the_watcher',
-            icon: Eye,
-            name: t('easterEggs.watcher'),
+            icon: watcher ? Eye : Lock,
+            name: watcher ? t('easterEggs.watcher') : t('extras.unknownName'),
             found: watcher !== null,
-            text: watcher ? t('extras.watcherFound', { xp: WATCHER_BADGE_XP }) : t('extras.watcherHint'),
+            text: watcher ? t('extras.watcherFound', { xp: WATCHER_BADGE_XP }) : t('extras.notFoundStatus'),
         },
         {
             code: 'stan_lee',
-            icon: Glasses,
-            name: t('easterEggs.stanLee'),
+            icon: stanLee ? Glasses : Lock,
+            name: stanLee ? t('easterEggs.stanLee') : t('extras.unknownName'),
             found: stanLee !== null,
-            text: stanLee ? t('extras.stanLeeFound', { n: stanLee.count }) : t('extras.stanLeeHint'),
+            text: stanLee ? t('extras.stanLeeFound', { n: stanLee.count }) : t('extras.notFoundStatus'),
         },
     ]
     // The Snap only appears once it happened; before that it stays a surprise.

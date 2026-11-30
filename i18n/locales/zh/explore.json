@@ -17,8 +17,8 @@
             "meta": "{n} 个宇宙"
         },
         "extras": {
-            "title": "隐藏彩蛋",
-            "body": "沿途发现的彩蛋",
+            "title": "彩蛋",
+            "body": "沿途发现的小惊喜",
             "meta": "{found}/{total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "显示",
                 "controls": "操作",
-                "motion": "动画",
-                "extras": "彩蛋"
+                "motion": "动画"
             },
             "layouts": {
                 "phase": "阶段",
@@ -122,8 +121,8 @@
                 "void": "虚空"
             },
             "reducedMotionToggle": "减弱动态效果",
-            "easterEggs": "隐藏彩蛋",
-            "easterEggsMeta": "无限宝石、观察者和 Stan Lee",
+            "easterEggs": "彩蛋",
+            "easterEggsMeta": "等你亲自发现的隐藏惊喜",
             "favoriteHeroPlaceholder": "选择一位英雄",
             "graphics": {
                 "label": "画质",
@@ -191,11 +190,13 @@
                 "detailed": "详细",
                 "simple": "简洁",
                 "meta": "详细模式显示完整时间线：已看、错过、跳过以及你的位置。"
-            }
+            },
+            "phaseLabels": "阶段标签",
+            "phaseLabelsMeta": "在每个阶段开始处显示一个标签"
         }
     },
     "extras": {
-        "title": "隐藏彩蛋",
+        "title": "彩蛋",
         "breadcrumb": "探索",
         "intro": "沿途偶遇的小惊喜。不用着急，也不会过期。",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "其他发现",
         "watcherFound": "在 3D 时间线中发现 · 徽章 + {xp} XP",
-        "watcherHint": "他在远处注视着，就在 3D 时间线的某处",
         "stanLeeFound": "来客串了 {n} 次 · 他有时会突然现身",
-        "stanLeeHint": "他有时会突然现身",
         "snapFound": "集齐六颗宝石 · {date} 发现",
-        "footnote": "集齐六颗宝石，就能打一次响指。不想要？可在“设置”中关闭隐藏彩蛋。",
+        "footnote": "不想要？可在“设置”中关闭彩蛋。",
         "settingsLink": "设置",
-        "off": "隐藏彩蛋已关闭。可在“设置”中重新开启。",
+        "off": "彩蛋已关闭。可在“设置”中重新开启。",
         "notFoundStatus": "尚未发现",
         "spotLabel": "藏着的东西",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "集齐六颗宝石",
             "body": "你打了个响指。你的片单有一半暂时消失了……5 秒后就会回来。你的勾选都会保留。",
             "reduced": "开启“减弱动态效果”后，你只会看到这条消息。"
-        }
+        },
+        "snapHint": "集齐六颗宝石，就能打一次响指。",
+        "setHidden": "仍是秘密"
     },
     "multiverse": {
         "title": "多元宇宙",

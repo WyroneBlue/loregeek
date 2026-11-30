@@ -16,6 +16,7 @@ import {
     type BadgeEvaluation,
 } from '#shared/catalog'
 import type { Badge, BadgeCategory } from '#shared/schemas'
+import { Lock } from 'lucide-vue-next'
 import { badgeIcon } from '~/utils/badgeIcons'
 
 export interface BadgeView extends BadgeEvaluation {
@@ -62,8 +63,13 @@ export function useBadges() {
     const milestones = computed(() => views.value.filter(view => view.category === 'milestone'))
     const earnedCount = computed(() => views.value.filter(view => view.earned).length)
 
+    /** A badge for an easter egg stays a secret (name and icon) until it is earned. */
+    function isSecret(code: string): boolean {
+        return views.value.some(view => view.code === code && view.badge.rule.type === 'easter_egg' && !view.earned)
+    }
+
     function name(code: string): string {
-        return t(`badgeNames.${code}`)
+        return isSecret(code) ? t('extras.setHidden') : t(`badgeNames.${code}`)
     }
 
     /** Grid caption: the earned date ("24 nov"), "Verdiend", or progress. */
@@ -108,7 +114,7 @@ export function useBadges() {
     }
 
     function icon(badge: Badge) {
-        return badgeIcon(badge.icon)
+        return isSecret(badge.code) ? Lock : badgeIcon(badge.icon)
     }
 
     function find(code: string | null): BadgeView | null {

@@ -55,8 +55,9 @@ export type TimelineView = (typeof TIMELINE_VIEWS)[number]
 
 /**
  * Version of the stored blob. v3 folded quality, particle density, Watcher
- * style and drift into `graphics` and fixed card size, poster titles, phase
- * labels, prev/next and camera follow. Older blobs are read field by field.
+ * style and drift into `graphics` and fixed card size, poster titles,
+ * prev/next and camera follow. Phase labels were fixed on for a while and are
+ * a choice again. Older blobs are read field by field.
  */
 export const VIEW3D_SETTINGS_VERSION = 3
 
@@ -65,6 +66,8 @@ export interface View3dSettings {
     shape: View3dShape
     theme: SceneTheme
     graphics: View3dGraphics
+    /** Phase names in the 3D timeline, one per phase; off by default. */
+    phaseLabels: boolean
     /** Besturing */
     movement: View3dMovement
     scrollForward: ScrollForward
@@ -84,6 +87,7 @@ export const DEFAULT_VIEW3D_SETTINGS: Readonly<View3dSettings> = Object.freeze({
     shape: 'spiral',
     theme: 'default',
     graphics: 'standard',
+    phaseLabels: false,
     movement: 'snap',
     scrollForward: 'down',
     scrollSpeed: 'normal',
@@ -177,6 +181,7 @@ export function parseView3dSettings(raw: unknown): View3dSettings {
         shape: oneOf(VIEW3D_SHAPES, source.shape, d.shape),
         theme: oneOf(SCENE_THEMES, source.theme, d.theme),
         graphics: isOneOf(VIEW3D_GRAPHICS, source.graphics) ? source.graphics : nearestGraphics(source),
+        phaseLabels: bool(source.phaseLabels, d.phaseLabels),
         movement: oneOf(VIEW3D_MOVEMENTS, source.movement, d.movement),
         scrollForward: oneOf(SCROLL_FORWARDS, source.scrollForward, d.scrollForward),
         scrollSpeed: oneOf(SCROLL_SPEEDS, source.scrollSpeed, d.scrollSpeed),
@@ -199,8 +204,9 @@ export function serializeView3dSettings(settings: View3dSettings): View3dSetting
  * Maps the pre-rebuild `lorely:settings` blob onto the 3D settings. Language,
  * "Minder beweging" and easter eggs are handled by migrateLegacySettings
  * (utils/storage.ts). Particle density, Watcher style and drift pick the
- * nearest graphics preset; card size, phase labels, prev/next and camera
- * follow are fixed since v3, and autoplayTrailers has no 3D meaning.
+ * nearest graphics preset; card size, prev/next and camera follow are fixed
+ * since v3, phase labels start at their default, and autoplayTrailers has no
+ * 3D meaning.
  */
 export function fromLegacyViewOptions(old: Record<string, unknown>): Partial<View3dSettings> {
     const result: Partial<View3dSettings> = {}

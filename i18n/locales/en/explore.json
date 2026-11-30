@@ -17,8 +17,8 @@
             "meta": "{n} universes"
         },
         "extras": {
-            "title": "Hidden extras",
-            "body": "Easter eggs you find along the way",
+            "title": "Easter eggs",
+            "body": "Small surprises you find along the way",
             "meta": "{found} of {total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Display",
                 "controls": "Controls",
-                "motion": "Animation",
-                "extras": "Extras"
+                "motion": "Animation"
             },
             "layouts": {
                 "phase": "Phases",
@@ -122,8 +121,8 @@
                 "void": "The Void"
             },
             "reducedMotionToggle": "Reduce motion",
-            "easterEggs": "Hidden extras",
-            "easterEggsMeta": "Infinity Stones, The Watcher and Stan Lee",
+            "easterEggs": "Easter eggs",
+            "easterEggsMeta": "Hidden surprises to discover for yourself",
             "favoriteHeroPlaceholder": "Choose a hero",
             "graphics": {
                 "label": "Graphics",
@@ -191,11 +190,13 @@
                 "detailed": "Detailed",
                 "simple": "Simple",
                 "meta": "Detailed shows the whole timeline: watched, missed, skipped and where you are."
-            }
+            },
+            "phaseLabels": "Phase labels",
+            "phaseLabelsMeta": "One label where each phase starts"
         }
     },
     "extras": {
-        "title": "Hidden extras",
+        "title": "Easter eggs",
         "breadcrumb": "Explore",
         "intro": "Small surprises you run into along the way. There is no hurry and nothing expires.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "Also found",
         "watcherFound": "Found in the 3D timeline · badge + {xp} XP",
-        "watcherHint": "He watches from the distance, somewhere in the 3D timeline",
         "stanLeeFound": "Dropped by {n}× · he sometimes just shows up",
-        "stanLeeHint": "He sometimes just shows up",
         "snapFound": "All six stones · found {date}",
-        "footnote": "Find all six stones and you get to snap once. Rather not? Turn hidden extras off in Settings.",
+        "footnote": "Rather not? Turn Easter eggs off in Settings.",
         "settingsLink": "Settings",
-        "off": "Hidden extras are off. You can turn them back on in Settings.",
+        "off": "Easter eggs are off. You can turn them back on in Settings.",
         "notFoundStatus": "Not found yet",
         "spotLabel": "Something hidden",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "All six stones",
             "body": "You snapped your fingers. Half of your list disappears for a moment… and comes back in 5 seconds. Your ticks are kept.",
             "reduced": "With 'Reduce motion' on you only see this message."
-        }
+        },
+        "snapHint": "Find all six stones and you get to snap once.",
+        "setHidden": "Still a secret"
     },
     "multiverse": {
         "title": "Multiverse",

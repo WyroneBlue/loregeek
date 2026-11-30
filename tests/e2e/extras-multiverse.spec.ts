@@ -39,11 +39,11 @@ const settle = (page: Page) => page.waitForTimeout(300)
  */
 const EXPLORE_WITH_SPACE_STONE = '/explore?hunt=space_stone:explore'
 
-test.describe('Verborgen extra\'s', () => {
+test.describe('Easter eggs', () => {
     test('found items carry their name and date, hidden ones only a "?", never where they are', async ({ page }) => {
         await seed(page, { extras: { space_stone: { foundAt: AT, count: 1 }, the_watcher: { foundAt: AT, count: 1 }, stan_lee: { foundAt: AT, count: 3 } } })
         await page.goto('/explore/extras')
-        await expect(page.getByRole('heading', { level: 1, name: 'Verborgen extra\'s' })).toBeVisible()
+        await expect(page.getByRole('heading', { level: 1, name: 'Easter eggs' })).toBeVisible()
         // One group per set, with its own count.
         const set = page.getByTestId('extras-set-infinity_stones')
         await expect(set.getByRole('heading', { level: 2, name: 'Infinity Stones' })).toBeVisible()
@@ -72,6 +72,20 @@ test.describe('Verborgen extra\'s', () => {
         // The Snap stays a surprise until it happened.
         await expect(page.getByTestId('extras-row-snap')).toHaveCount(0)
         await expect(page.getByTestId('extras-footnote')).toContainText('mag je één keer knippen')
+    })
+
+    test('nothing is named before it is found', async ({ page }) => {
+        await seed(page)
+        await page.goto('/explore/extras')
+        await expect(page.getByTestId('extras-set-infinity_stones').getByRole('heading', { level: 2 })).toHaveText('Nog geheim')
+        for (const code of ['the_watcher', 'stan_lee']) await expect(page.getByTestId(`extras-row-${code}`)).toContainText('Nog niet gevonden')
+        await expect(page.getByTestId('extras-footnote')).not.toContainText('knippen')
+        await expect(page.getByTestId('extras-page')).not.toContainText(/Infinity|Stone|stenen|Watcher|Stan Lee|3D/)
+
+        await page.goto('/settings')
+        const row = page.getByTestId('toggle-hidden-extras').locator('xpath=ancestor-or-self::*[contains(., "Easter eggs")][1]')
+        await expect(row).toContainText('Easter eggs')
+        await expect(row).not.toContainText(/Infinity|Watcher|Stan Lee/)
     })
 
     test('nothing found: every item is a "?", counts read 0 van 6', async ({ page }) => {
@@ -135,7 +149,7 @@ test.describe('Verborgen extra\'s', () => {
         await expect(page.locator('[data-testid^="collectible-"]')).toHaveCount(0)
     })
 
-    test('"Verborgen extra\'s" off: nothing to find', async ({ page }) => {
+    test('"Easter eggs" off: nothing to find', async ({ page }) => {
         await seed(page, { extra: { 'loregeek:hidden-extras': 'false' } })
         await page.goto(EXPLORE_WITH_SPACE_STONE)
         await expect(page.getByTestId('explore-hub')).toBeVisible()

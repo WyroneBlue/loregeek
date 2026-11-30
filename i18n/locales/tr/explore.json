@@ -17,8 +17,8 @@
             "meta": "{n} evren"
         },
         "extras": {
-            "title": "Gizli sürprizler",
-            "body": "Yolda bulduğun easter egg'ler",
+            "title": "Easter egg'ler",
+            "body": "Yolda bulduğun küçük sürprizler",
             "meta": "{found}/{total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Görünüm",
                 "controls": "Kontroller",
-                "motion": "Animasyon",
-                "extras": "Ekstralar"
+                "motion": "Animasyon"
             },
             "layouts": {
                 "phase": "Evreler",
@@ -122,8 +121,8 @@
                 "void": "Boşluk"
             },
             "reducedMotionToggle": "Hareketi azalt",
-            "easterEggs": "Gizli sürprizler",
-            "easterEggsMeta": "Sonsuzluk Taşları, Gözcü ve Stan Lee",
+            "easterEggs": "Easter egg'ler",
+            "easterEggsMeta": "Kendin keşfedeceğin gizli sürprizler",
             "favoriteHeroPlaceholder": "Bir kahraman seç",
             "graphics": {
                 "label": "Grafik",
@@ -191,11 +190,13 @@
                 "detailed": "Ayrıntılı",
                 "simple": "Basit",
                 "meta": "Ayrıntılı, tüm zaman çizelgesini gösterir: izlenen, kaçırılan, atlanan ve bulunduğun yer."
-            }
+            },
+            "phaseLabels": "Evre etiketleri",
+            "phaseLabelsMeta": "Her evrenin başladığı yerde bir etiket"
         }
     },
     "extras": {
-        "title": "Gizli sürprizler",
+        "title": "Easter egg'ler",
         "breadcrumb": "Keşfet",
         "intro": "Yol boyunca karşına çıkan küçük sürprizler. Acelesi yok, hiçbir şeyin süresi dolmaz.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "Bunlar da bulundu",
         "watcherFound": "3D zaman çizelgesinde bulundu · rozet + {xp} XP",
-        "watcherHint": "3D zaman çizelgesinde bir yerden, uzaktan izliyor",
         "stanLeeFound": "{n}× uğradı · bazen öylece ortaya çıkıyor",
-        "stanLeeHint": "Bazen öylece ortaya çıkıyor",
         "snapFound": "Altı taşın hepsi · bulundu: {date}",
-        "footnote": "Altı taşın hepsini bul, bir kez şıklatma hakkı kazan. İstemiyor musun? Gizli sürprizleri Ayarlar'dan kapat.",
+        "footnote": "İstemiyor musun? Easter egg'leri Ayarlar'dan kapat.",
         "settingsLink": "Ayarlar",
-        "off": "Gizli sürprizler kapalı. Ayarlar'dan tekrar açabilirsin.",
+        "off": "Easter egg'ler kapalı. Ayarlar'dan tekrar açabilirsin.",
         "notFoundStatus": "Henüz bulunmadı",
         "spotLabel": "Gizli bir şey",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "Altı taşın hepsi",
             "body": "Parmaklarını şıklattın. Listenin yarısı bir anlığına kayboluyor… ve 5 saniye sonra geri geliyor. İşaretlerin korunur.",
             "reduced": "'Hareketi azalt' açıkken sadece bu mesajı görürsün."
-        }
+        },
+        "snapHint": "Altı taşın hepsini bul, bir kez şıklatma hakkı kazan.",
+        "setHidden": "Hâlâ gizli"
     },
     "multiverse": {
         "title": "Çoklu Evren",

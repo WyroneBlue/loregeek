@@ -17,8 +17,8 @@
             "meta": "{n} universos"
         },
         "extras": {
-            "title": "Extras escondidos",
-            "body": "Easter eggs que você encontra pelo caminho",
+            "title": "Easter eggs",
+            "body": "Pequenas surpresas que você encontra pelo caminho",
             "meta": "{found} de {total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Visualização",
                 "controls": "Controles",
-                "motion": "Animação",
-                "extras": "Extras"
+                "motion": "Animação"
             },
             "layouts": {
                 "phase": "Fases",
@@ -122,8 +121,8 @@
                 "void": "O Vazio"
             },
             "reducedMotionToggle": "Reduzir movimento",
-            "easterEggs": "Extras escondidos",
-            "easterEggsMeta": "Joias do Infinito, O Vigia e Stan Lee",
+            "easterEggs": "Easter eggs",
+            "easterEggsMeta": "Surpresas escondidas para você descobrir",
             "favoriteHeroPlaceholder": "Escolha um herói",
             "graphics": {
                 "label": "Gráficos",
@@ -191,11 +190,13 @@
                 "detailed": "Detalhada",
                 "simple": "Simples",
                 "meta": "Detalhada mostra a linha do tempo inteira: visto, perdido, pulado e onde você está."
-            }
+            },
+            "phaseLabels": "Rótulos de fase",
+            "phaseLabelsMeta": "Um rótulo onde cada fase começa"
         }
     },
     "extras": {
-        "title": "Extras escondidos",
+        "title": "Easter eggs",
         "breadcrumb": "Explorar",
         "intro": "Pequenas surpresas que você encontra pelo caminho. Não tem pressa e nada expira.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "Também encontrados",
         "watcherFound": "Encontrado na linha do tempo 3D · insígnia + {xp} XP",
-        "watcherHint": "Ele observa de longe, em algum lugar da linha do tempo 3D",
         "stanLeeFound": "Apareceu {n}× · às vezes ele simplesmente aparece",
-        "stanLeeHint": "Às vezes ele simplesmente aparece",
         "snapFound": "Todas as seis joias · encontradas em {date}",
-        "footnote": "Encontre as seis joias e você pode estalar os dedos uma vez. Prefere não? Desative os extras escondidos em Configurações.",
+        "footnote": "Prefere não? Desative os easter eggs em Configurações.",
         "settingsLink": "Configurações",
-        "off": "Os extras escondidos estão desativados. Você pode reativá-los em Configurações.",
+        "off": "Os easter eggs estão desativados. Você pode reativá-los em Configurações.",
         "notFoundStatus": "Ainda não encontrado",
         "spotLabel": "Algo escondido",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "Todas as seis joias",
             "body": "Você estalou os dedos. Metade da sua lista some por um instante… e volta em 5 segundos. O que você marcou continua salvo.",
             "reduced": "Com 'Reduzir movimento' ativado, você só vê esta mensagem."
-        }
+        },
+        "snapHint": "Encontre as seis joias e você pode estalar os dedos uma vez.",
+        "setHidden": "Ainda é segredo"
     },
     "multiverse": {
         "title": "Multiverso",

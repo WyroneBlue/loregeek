@@ -103,6 +103,13 @@ describe('parseView3dSettings (v3)', () => {
         })
     })
 
+    it('phase labels are off by default and keep a stored choice', () => {
+        expect(DEFAULT_VIEW3D_SETTINGS.phaseLabels).toBe(false)
+        expect(parseView3dSettings({ v: 3, shape: 'helix' }).phaseLabels).toBe(false)
+        expect(parseView3dSettings({ v: 2, phaseLabels: true }).phaseLabels).toBe(true)
+        expect(parseView3dSettings({ v: 3, phaseLabels: 'yes' }).phaseLabels).toBe(false)
+    })
+
     it('ignores the retired Werelden layout in a stored blob and never writes it back', () => {
         const stored = { v: 3, ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', worldsLayout: 'vortex', theme: 'asgard' }
         const parsed = parseView3dSettings(stored)

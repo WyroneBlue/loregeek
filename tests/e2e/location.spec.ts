@@ -354,14 +354,21 @@ test.describe('location chrome (3D timeline variant A)', () => {
     })
 
     test('settings show only location-relevant options', async ({ page }) => {
-        const KEPT = ['view3d-theme', 'view3d-graphics', 'view3d-transition', 'view3d-reduced-motion', 'view3d-easter-eggs']
-        const TIMELINE_ONLY = ['view3d-shape', 'view3d-worlds-layout', 'view3d-dock', 'view3d-movement', 'view3d-scroll-forward', 'view3d-swipe-forward', 'view3d-poster-click', 'view3d-start-at', 'view3d-favorite-hero']
+        const popover = page.getByTestId('view3d-popover')
+        const KEPT = { display: ['view3d-theme', 'view3d-graphics', 'view3d-easter-eggs'], motion: ['view3d-transition', 'view3d-reduced-motion'] }
+        const expectTabs = async (options: Record<string, string[]>) => {
+            await expect(popover.getByRole('tab')).toHaveCount(Object.keys(options).length)
+            for (const [tab, ids] of Object.entries(options)) {
+                await popover.getByTestId(`view3d-tab-${tab}`).click()
+                for (const id of ids) await expect(popover.getByTestId(id), id).toBeVisible()
+            }
+        }
+        const TIMELINE_ONLY = ['view3d-shape', 'view3d-phase-labels', 'view3d-worlds-layout', 'view3d-dock', 'view3d-movement', 'view3d-scroll-forward', 'view3d-swipe-forward', 'view3d-poster-click', 'view3d-start-at', 'view3d-favorite-hero']
         await openScreen(page, '/location/asgard?from=thor')
         await page.getByTestId('view3d-settings-open-desktop').click()
-        const popover = page.getByTestId('view3d-popover')
         await expect(popover).toBeVisible()
         await expect(popover.getByTestId('view3d-settings')).toHaveAttribute('data-scene', 'location')
-        for (const id of KEPT) await expect(popover.getByTestId(id), id).toBeVisible()
+        await expectTabs(KEPT)
         for (const id of [...TIMELINE_ONLY, 'view3d-scroll-speed', 'view3d-invertGlobeDrag', 'view3d-group-controls']) await expect(popover.getByTestId(id), id).toHaveCount(0)
         await page.keyboard.press('Escape')
         await expect(popover).toHaveCount(0)
@@ -372,7 +379,7 @@ test.describe('location chrome (3D timeline variant A)', () => {
         await page.goto(NY)
         await page.getByTestId('view3d-settings-open-desktop').click()
         await expect(popover.getByTestId('view3d-settings')).toHaveAttribute('data-scene', 'earth')
-        for (const id of [...KEPT, 'view3d-scroll-speed', 'view3d-invertGlobeDrag']) await expect(popover.getByTestId(id), id).toBeVisible()
+        await expectTabs({ ...KEPT, controls: ['view3d-scroll-speed', 'view3d-invertGlobeDrag'] })
         for (const id of TIMELINE_ONLY) await expect(popover.getByTestId(id), id).toHaveCount(0)
 
         // Phones: the same options in the sheet.

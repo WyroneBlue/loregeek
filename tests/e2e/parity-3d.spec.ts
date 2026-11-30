@@ -58,7 +58,7 @@ async function tiltUp(page: Page) {
 }
 
 test.describe('3D parity (WebGL only)', () => {
-    test('settings sheet shows the four v3 groups; layout, theme and graphics change the scene', async ({ page }) => {
+    test('settings sheet shows three tabs; layout, theme and graphics change the scene', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
         await seed(page)
         await skipWithoutWebgl(page)
@@ -71,28 +71,63 @@ test.describe('3D parity (WebGL only)', () => {
 
         await page.getByTestId('view3d-settings-open').click()
         const sheet = page.getByTestId('view3d-settings-sheet')
-        for (const group of ['Weergave', 'Besturing', 'Animatie', 'Extra\'s']) {
-            await sheet.getByRole('heading', { level: 3, name: group, exact: true }).scrollIntoViewIfNeeded()
-            await expect(sheet.getByRole('heading', { level: 3, name: group, exact: true })).toBeVisible()
+        await expect(sheet.getByRole('tab')).toHaveText(['Weergave', 'Besturing', 'Animatie'])
+        // Switching keeps the sheet open and the tabs under the finger.
+        const tabTop = async () => Math.round((await sheet.getByRole('tablist').boundingBox())!.y)
+        await page.waitForTimeout(500)
+        const top = await tabTop()
+        for (const [tab, group] of [['controls', 'view3d-movement'], ['motion', 'view3d-transition'], ['display', 'view3d-shape']] as const) {
+            await sheet.getByTestId(`view3d-tab-${tab}`).click()
+            await expect(sheet.getByTestId(group)).toBeVisible()
+            await expect(sheet.getByRole('tabpanel')).toHaveCount(1)
+            expect(Math.abs(await tabTop() - top)).toBeLessThanOrEqual(1)
         }
+        // After scrolling down the tabs are still in view, and a new tab opens at its top.
+        await sheet.getByTestId('view3d-theme').getByRole('radio').last().scrollIntoViewIfNeeded()
+        await expect(sheet.getByTestId('view3d-tab-controls')).toBeInViewport()
+        await sheet.getByTestId('view3d-tab-controls').click()
+        await expect(sheet.getByTestId('view3d-movement')).toBeInViewport()
+        await sheet.getByTestId('view3d-tab-display').click()
+        // A press that starts inside and ends on the backdrop keeps the sheet open.
+        const grip = (await sheet.getByRole('heading', { level: 2 }).boundingBox())!
+        await page.mouse.move(grip.x + 5, grip.y + 5)
+        await page.mouse.down()
+        await page.mouse.move(grip.x + 5, 5)
+        await page.mouse.up()
+        await page.waitForTimeout(400)
+        await expect(sheet).toBeVisible()
+        // The easter eggs are never named.
+        await expect(sheet).toContainText('Easter eggs')
+        await expect(sheet).not.toContainText(/Infinity|Watcher|Stan Lee/)
+        // Phase labels are off until they are switched on.
+        const labels = sheet.getByTestId('view3d-phase-labels')
+        await expect(labels).toHaveAttribute('aria-checked', 'false')
+        await labels.click()
+        await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}')).phaseLabels).toBe(true)
+        await labels.click()
+        await expect.poll(async () => JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}')).phaseLabels).toBe(false)
         // All nine layouts and six scene themes are offered.
         await expect(sheet.getByTestId('view3d-shape').getByRole('radio')).toHaveCount(9)
         await expect(sheet.getByTestId('view3d-theme').getByRole('radio')).toHaveCount(6)
         await expect(sheet.getByTestId('view3d-graphics').getByRole('radio')).toHaveText(['Best', 'Standaard', 'Licht'])
+        await sheet.getByTestId('view3d-tab-motion').click()
         await expect(sheet.getByTestId('view3d-transition').getByRole('radio')).toHaveText(['Vloeiend', 'Vlot', 'Filmisch', 'Direct'])
         for (const id of ['view3d-movement', 'view3d-scroll-forward', 'view3d-scroll-speed', 'view3d-swipe-forward', 'view3d-poster-click', 'view3d-start-at', 'view3d-reduced-motion', 'view3d-easter-eggs', 'view3d-reset']) {
             await expect(sheet.getByTestId(id)).toHaveCount(1)
         }
         // The options v3 removed (fixed now, or part of the graphics preset), and the Earth-only globe drag.
-        for (const id of ['view3d-card-size', 'view3d-phase-labels', 'view3d-cameraAutoReset', 'view3d-layoutDrift', 'view3d-particles', 'view3d-quality', 'view3d-watcher-style', 'view3d-invertGlobeDrag']) {
+        for (const id of ['view3d-card-size', 'view3d-cameraAutoReset', 'view3d-layoutDrift', 'view3d-particles', 'view3d-quality', 'view3d-watcher-style', 'view3d-invertGlobeDrag']) {
             await expect(sheet.getByTestId(id)).toHaveCount(0)
         }
         // A mouse is the only pointer here: the wheel rows show, the swipe row does not.
-        await expect(sheet.getByTestId('view3d-scroll-forward')).toBeAttached()
+        await sheet.getByTestId('view3d-tab-controls').click()
+        await expect(sheet.getByTestId('view3d-scroll-forward')).toBeVisible()
         expect(await sheet.getByTestId('view3d-scroll-forward').evaluate(el => getComputedStyle(el.parentElement!).display)).not.toBe('none')
         expect(await sheet.getByTestId('view3d-swipe-forward').evaluate(el => getComputedStyle(el.parentElement!).display)).toBe('none')
         // The hero picker only shows with "Starten bij: Favoriete held".
         await expect(sheet.getByTestId('view3d-favorite-hero')).toHaveCount(0)
+        await shot(page, 'settings-controls', 390)
+        await sheet.getByTestId('view3d-tab-display').click()
         await shot(page, 'settings', 390)
 
         await sheet.getByRole('radio', { name: 'Fases' }).click()
@@ -306,6 +341,7 @@ test.describe('3D parity (WebGL only)', () => {
         await page.goto('/timeline')
         await page.getByTestId('view3d-settings-open').click()
         const sheet = page.getByTestId('view3d-settings-sheet')
+        await sheet.getByTestId('view3d-tab-controls').click()
         const input = sheet.getByTestId('view3d-favorite-hero').getByRole('combobox')
         await input.scrollIntoViewIfNeeded()
         await input.click()
@@ -341,6 +377,10 @@ test.describe('3D parity (WebGL only)', () => {
         await page.reload()
         await page.getByTestId('view3d-settings-open-desktop').click()
         const popover = page.getByRole('dialog', { name: 'Weergave 3D' })
+        // Opening focuses the open tab; the arrow keys move to the next one.
+        await expect(popover.getByTestId('view3d-tab-display')).toBeFocused()
+        await page.keyboard.press('ArrowRight')
+        await expect(popover.getByTestId('view3d-tab-controls')).toHaveAttribute('aria-selected', 'true')
         const desktopInput = popover.getByTestId('view3d-favorite-hero').getByRole('combobox')
         await desktopInput.scrollIntoViewIfNeeded()
         await desktopInput.click()
@@ -360,7 +400,7 @@ test.describe('3D parity (WebGL only)', () => {
         await expect.poll(storedHero).toBe('loki')
     })
 
-    test('The Watcher stays away with the hidden extras off', async ({ page }) => {
+    test('The Watcher stays away with the easter eggs off', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 })
         await seed(page, { 'loregeek:hidden-extras': 'false' })
         await skipWithoutWebgl(page)
@@ -399,7 +439,7 @@ test.describe('3D parity (WebGL only)', () => {
         await expect(earthSheet.getByTestId('view3d-worlds-layout')).toHaveCount(0)
         await expect(earthSheet.getByTestId('view3d-scroll-speed')).toHaveCount(1)
         await expect(earthSheet.getByTestId('view3d-poster-click')).toHaveCount(0)
-        await earthSheet.getByTestId('view3d-invertGlobeDrag').scrollIntoViewIfNeeded()
+        await earthSheet.getByTestId('view3d-tab-controls').click()
         await earthSheet.getByTestId('view3d-invertGlobeDrag').click()
         const stored = JSON.parse(await page.evaluate(() => localStorage.getItem('loregeek:3d-settings') ?? '{}'))
         expect(stored).toMatchObject({ theme: 'void', invertGlobeDrag: true })

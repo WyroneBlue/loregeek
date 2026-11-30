@@ -1,6 +1,6 @@
 <template>
-    <!-- Desktop 3D settings popover (v3, variant A): three columns, "Standaard
-         herstellen" in the header row. Opens under Weergave in the top-end
+    <!-- Desktop 3D settings popover (v3, variant A): tabs with two columns,
+         "Standaard herstellen" in the header row. Opens under Weergave in the top-end
          toolbar; Esc, × or a press outside closes it and focus returns to the
          trigger. Shared by the 3D timeline and the location screens; `scene`
          filters the options (View3dSettings). Touch hosts use the sheet. -->
@@ -10,7 +10,7 @@
         ref="popoverEl"
         role="dialog"
         :aria-labelledby="`${id}-title`"
-        :class="['pointer-events-auto absolute end-4 z-10 flex max-h-[calc(100dvh-var(--lg-nav-height)-6rem)] w-[min(1000px,calc(100vw-48px))] origin-top-right flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised rtl:origin-top-left', SCENE_PANEL_TOP]"
+        :class="['pointer-events-auto absolute end-4 z-10 flex max-h-[calc(100dvh-var(--lg-nav-height)-6rem)] w-[min(760px,calc(100vw-48px))] origin-top-right flex-col gap-3.5 overflow-y-auto rounded-card border border-border-strong bg-bg-raised p-5 shadow-raised rtl:origin-top-left', SCENE_PANEL_TOP]"
         data-testid="view3d-popover"
         @keydown.esc.stop="close"
     >
@@ -65,8 +65,8 @@ function onPointerDown(event: PointerEvent) {
 onMounted(() => document.addEventListener('pointerdown', onPointerDown))
 onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
 
-// The popover takes focus when it opens.
+// The popover takes focus when it opens: the open tab.
 watch([() => props.open, popoverEl], ([open, el]) => {
-    if (open && el) nextTick(() => el.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus())
+    if (open && el) nextTick(() => el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus())
 })
 </script>

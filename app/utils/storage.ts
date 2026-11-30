@@ -61,7 +61,7 @@ export const STORAGE_KEYS = {
     locale: 'loregeek:locale',
     /** "Minder beweging": true/false overrides the OS preference; absent = follow the OS. */
     reducedMotion: 'loregeek:reduced-motion',
-    /** "Verborgen extra's": easter eggs on or off. */
+    /** The "Easter eggs" setting: on or off. */
     hiddenExtras: 'loregeek:hidden-extras',
     /** The journey-complete screen was shown once (shared/catalog/journey.ts). */
     journeyShown: 'loregeek:journey-complete-shown',

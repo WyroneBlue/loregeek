@@ -17,8 +17,8 @@
             "meta": "{n} universi"
         },
         "extras": {
-            "title": "Extra nascosti",
-            "body": "Easter egg che trovi strada facendo",
+            "title": "Easter egg",
+            "body": "Piccole sorprese che trovi strada facendo",
             "meta": "{found} di {total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Vista",
                 "controls": "Controlli",
-                "motion": "Animazione",
-                "extras": "Extra"
+                "motion": "Animazione"
             },
             "layouts": {
                 "phase": "Fasi",
@@ -122,8 +121,8 @@
                 "void": "Il Vuoto"
             },
             "reducedMotionToggle": "Riduci movimento",
-            "easterEggs": "Extra nascosti",
-            "easterEggsMeta": "Gemme dell'Infinito, l'Osservatore e Stan Lee",
+            "easterEggs": "Easter egg",
+            "easterEggsMeta": "Sorprese nascoste da scoprire da solo",
             "favoriteHeroPlaceholder": "Scegli un eroe",
             "graphics": {
                 "label": "Grafica",
@@ -191,11 +190,13 @@
                 "detailed": "Dettagliata",
                 "simple": "Semplice",
                 "meta": "Dettagliata mostra tutta la timeline: visti, persi, saltati e dove sei."
-            }
+            },
+            "phaseLabels": "Etichette di fase",
+            "phaseLabelsMeta": "Un'etichetta dove inizia ogni fase"
         }
     },
     "extras": {
-        "title": "Extra nascosti",
+        "title": "Easter egg",
         "breadcrumb": "Esplora",
         "intro": "Piccole sorprese che incontri strada facendo. Nessuna fretta, niente scade.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "Trovati anche",
         "watcherFound": "Trovato nella linea temporale 3D · badge + {xp} XP",
-        "watcherHint": "Osserva da lontano, da qualche parte nella linea temporale 3D",
         "stanLeeFound": "Passato {n}× · a volte spunta e basta",
-        "stanLeeHint": "A volte spunta e basta",
         "snapFound": "Tutte e sei le gemme · trovate il {date}",
-        "footnote": "Trova tutte e sei le gemme e potrai schioccare le dita una volta. Preferisci di no? Disattiva gli extra nascosti nelle Impostazioni.",
+        "footnote": "Preferisci di no? Disattiva gli easter egg nelle Impostazioni.",
         "settingsLink": "Impostazioni",
-        "off": "Gli extra nascosti sono disattivati. Puoi riattivarli nelle Impostazioni.",
+        "off": "Gli easter egg sono disattivati. Puoi riattivarli nelle Impostazioni.",
         "notFoundStatus": "Non ancora trovato",
         "spotLabel": "Qualcosa di nascosto",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "Tutte e sei le gemme",
             "body": "Hai schioccato le dita. Metà della tua lista sparisce per un attimo… e torna dopo 5 secondi. Le tue spunte restano.",
             "reduced": "Con 'Riduci movimento' attivo vedi solo questo messaggio."
-        }
+        },
+        "snapHint": "Trova tutte e sei le gemme e potrai schioccare le dita una volta.",
+        "setHidden": "Ancora un segreto"
     },
     "multiverse": {
         "title": "Multiverso",

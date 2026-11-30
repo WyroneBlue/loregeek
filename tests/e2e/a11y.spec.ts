@@ -65,6 +65,7 @@ test.describe('axe on the 3D settings (v3)', () => {
             const settings = page.getByTestId('view3d-settings')
             await expect(settings).toBeVisible()
             await expect(settings).toHaveAttribute('data-layout', width === 390 ? 'stack' : 'columns')
+            await settings.getByTestId('view3d-tab-motion').click()
             // "Minder beweging" forces Direct: the transition stays visible, disabled, with the reason.
             await expect(settings.getByTestId('view3d-transition')).toHaveAttribute('aria-disabled', 'true')
             await expect(settings.getByTestId('view3d-transition-reduced')).toBeVisible()

@@ -72,6 +72,7 @@ describe('3D settings: defaults, persistence and migration', () => {
             shape: 'spiral',
             theme: 'default',
             graphics: 'standard',
+            phaseLabels: false,
             movement: 'snap',
             scrollForward: 'down',
             scrollSpeed: 'normal',
@@ -89,7 +90,7 @@ describe('3D settings: defaults, persistence and migration', () => {
 
     it('reads every option and falls back field by field on broken values', () => {
         const full = {
-            v: 3, shape: 'vortex', theme: 'void', graphics: 'fast', movement: 'free',
+            v: 3, shape: 'vortex', theme: 'void', graphics: 'fast', phaseLabels: true, movement: 'free',
             scrollForward: 'up', scrollSpeed: 'calm', swipeForward: 'right', posterClick: 'open', startAt: 'resume',
             favoriteHero: 'loki', invertGlobeDrag: true, transition: 'cinematic',
         }
@@ -177,8 +178,8 @@ describe('3D timeline: the nine layouts', () => {
         expect(Math.hypot(vortex[0]![0], vortex[0]![2])).toBeGreaterThan(Math.hypot(vortex.at(-1)![0], vortex.at(-1)![2]))
     })
 
-    it('phase labels sit at the first title of each phase run', () => {
-        expect(phaseStarts(['Phase 1', 'Phase 1', 'Phase 2', null, null, 'Phase 1'])).toEqual([0, 2, 3, 5])
+    it('phase labels sit at the first title of each phase, once per phase', () => {
+        expect(phaseStarts(['Phase 1', 'Phase 1', 'Phase 2', null, null, 'Phase 1'])).toEqual([0, 2, 3])
         expect(phaseStarts([])).toEqual([])
     })
 })

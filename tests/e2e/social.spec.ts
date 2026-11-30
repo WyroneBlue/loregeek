@@ -196,7 +196,21 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('badges-title')).toHaveText('Badges · 2 van 17')
         await expect(page.locator('[data-testid="badge-tile"][data-code="first_watch"]')).toContainText('24 nov')
         await expect(page.locator('[data-testid="badge-tile"][data-code="watcher_found"]')).toContainText('25 nov')
+        // Earned: no longer a secret.
+        await expect(page.locator('[data-testid="badge-tile"][data-code="watcher_found"]')).toContainText('De Watcher')
         await expect(page.getByTestId('badges-guest')).toHaveCount(0)
+    })
+
+    test('the easter egg badge stays a secret until it is earned', async ({ page }) => {
+        await signIn(page, { earned: [] }, '/profile/badges')
+        const tile = page.locator('[data-testid="badge-tile"][data-code="watcher_found"]')
+        await expect(tile).toContainText('Nog geheim')
+        await expect(page.getByTestId('badges-page')).not.toContainText('Watcher')
+        await tile.click()
+        const sheet = page.getByTestId('badge-sheet')
+        await expect(sheet.getByTestId('badge-how')).toHaveText('Een verborgen verrassing. Ontdek hem zelf.')
+        await expect(sheet).toContainText('Nog geheim')
+        await expect(sheet).not.toContainText(/Watcher|kijkt mee|tijdlijn/)
     })
 
     test('notifications: empty state (QNmlV) links to the settings', async ({ page }) => {

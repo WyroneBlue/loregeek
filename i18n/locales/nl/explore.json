@@ -17,8 +17,8 @@
             "meta": "{n} universums"
         },
         "extras": {
-            "title": "Verborgen extra's",
-            "body": "Easter eggs die je onderweg vindt",
+            "title": "Easter eggs",
+            "body": "Kleine verrassingen die je onderweg vindt",
             "meta": "{found} van {total}"
         }
     },
@@ -93,8 +93,7 @@
             "groups": {
                 "display": "Weergave",
                 "controls": "Besturing",
-                "motion": "Animatie",
-                "extras": "Extra's"
+                "motion": "Animatie"
             },
             "layouts": {
                 "phase": "Fases",
@@ -122,8 +121,8 @@
                 "void": "De Leegte"
             },
             "reducedMotionToggle": "Minder beweging",
-            "easterEggs": "Verborgen extra's",
-            "easterEggsMeta": "Infinity Stones, De Watcher en Stan Lee",
+            "easterEggs": "Easter eggs",
+            "easterEggsMeta": "Verborgen verrassingen om zelf te ontdekken",
             "favoriteHeroPlaceholder": "Kies een held",
             "graphics": {
                 "label": "Graphics",
@@ -191,11 +190,13 @@
                 "detailed": "Uitgebreid",
                 "simple": "Eenvoudig",
                 "meta": "Uitgebreid toont de hele tijdlijn: gezien, gemist, overgeslagen en waar je bent."
-            }
+            },
+            "phaseLabels": "Fase-labels",
+            "phaseLabelsMeta": "Eén label waar elke fase begint"
         }
     },
     "extras": {
-        "title": "Verborgen extra's",
+        "title": "Easter eggs",
         "breadcrumb": "Ontdek",
         "intro": "Kleine verrassingen die je onderweg tegenkomt. Er is geen haast en niets verloopt.",
         "sets": {
@@ -207,13 +208,11 @@
         "unknownName": "?",
         "othersHeading": "Ook gevonden",
         "watcherFound": "Gevonden in de 3D-tijdlijn · badge + {xp} XP",
-        "watcherHint": "Hij kijkt mee vanuit de verte, ergens in de 3D-tijdlijn",
         "stanLeeFound": "Kwam {n}× langs · hij duikt soms zomaar op",
-        "stanLeeHint": "Hij duikt soms zomaar even op",
         "snapFound": "Alle zes de stenen · gevonden {date}",
-        "footnote": "Vind je alle zes stenen, dan mag je één keer knippen. Liever niet? Zet verborgen extra's uit in Instellingen.",
+        "footnote": "Liever niet? Zet easter eggs uit in Instellingen.",
         "settingsLink": "Instellingen",
-        "off": "Verborgen extra's staan uit. Je kunt ze weer aanzetten in Instellingen.",
+        "off": "Easter eggs staan uit. Je kunt ze weer aanzetten in Instellingen.",
         "notFoundStatus": "Nog niet gevonden",
         "spotLabel": "Iets verstopts",
         "stones": {
@@ -252,7 +251,9 @@
             "title": "Alle zes stenen",
             "body": "Je knipte met je vingers. De helft van je lijst verdwijnt even… en komt over 5 seconden terug. Je vinkjes blijven bewaard.",
             "reduced": "Bij 'Minder beweging' zie je alleen deze melding."
-        }
+        },
+        "snapHint": "Vind je alle zes stenen, dan mag je één keer knippen.",
+        "setHidden": "Nog geheim"
     },
     "multiverse": {
         "title": "Multiverse",
