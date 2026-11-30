@@ -16,6 +16,7 @@ import type { Badge } from '#shared/schemas'
 import { friendProgress, progressGap, rankingNotice } from '#shared/social'
 import { detectLevelUp, levelFromXp, optimisticXp, pendingXpDelta } from '#shared/xp'
 import { badges, mcuTitles, multiverseTitles } from '~/data/catalog'
+import { useBadgesStore } from '~/stores/badges'
 import { useCatalogStore } from '~/stores/catalog'
 import { useProfileStore, type ProfilePatch, type ProfileRemote, type ProfileRow } from '~/stores/profile'
 import { useProgressStore, type ProgressRemote } from '~/stores/progress'
@@ -156,6 +157,41 @@ describe('badge rules (shared/catalog/badges.ts)', () => {
         expect(watchedForRule(byCode('darkhold').rule, new Set())).toEqual([])
         // A skipped title is never suggested.
         expect(nextBadgeSlug(byCode('caps_shield'), { ...watched, skipped: new Set(['thor']) }, order)).toBe('captain-america-the-first-avenger')
+    })
+})
+
+describe('badge celebrations: skip all', () => {
+    beforeEach(() => setActivePinia(createPinia()))
+
+    it('is offered after two dismissals, while more than one badge is left', () => {
+        const store = useBadgesStore()
+        store.celebrate = ['a', 'b', 'c', 'd']
+        expect(store.canSkipAll).toBe(false)
+        store.dismissCelebration()
+        expect(store.canSkipAll).toBe(false)
+        store.dismissCelebration()
+        expect(store.canSkipAll).toBe(true)
+        store.dismissCelebration()
+        expect(store.celebrate).toEqual(['d'])
+        expect(store.canSkipAll).toBe(false)
+    })
+
+    it('empties the queue, and the next run counts from zero', () => {
+        const store = useBadgesStore()
+        store.celebrate = ['a', 'b', 'c', 'd']
+        store.dismissCelebration()
+        store.dismissCelebration()
+        store.skipCelebrations()
+        expect(store.celebrate).toEqual([])
+        store.celebrate = ['e', 'f', 'g']
+        store.dismissCelebration()
+        expect(store.canSkipAll).toBe(false)
+        // Closing the queue one by one resets the count too.
+        store.dismissCelebration()
+        store.dismissCelebration()
+        store.celebrate = ['h', 'i', 'j']
+        store.dismissCelebration()
+        expect(store.canSkipAll).toBe(false)
     })
 })
 

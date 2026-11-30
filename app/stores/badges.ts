@@ -47,12 +47,19 @@ interface StoredBadges {
     recaps: string[]
 }
 
+/** After this many dismissals in one run, the rest can be skipped at once. */
+export const SKIP_ALL_AFTER = 2
+
 export const useBadgesStore = defineStore('badges', () => {
     const earned = ref<Record<string, string>>({})
     const recapsRead = ref<string[]>([])
     const owner = ref<string | null>(null)
     /** Newly awarded badge codes waiting for the BadgeEarned celebration. */
     const celebrate = ref<string[]>([])
+    /** Celebrations dismissed one by one since the queue was last empty. */
+    const dismissedInRun = ref(0)
+    /** With one badge left, the normal button already closes everything. */
+    const canSkipAll = computed(() => dismissedInRun.value >= SKIP_ALL_AFTER && celebrate.value.length > 1)
 
     let storage: KeyValueStorage | null = null
     let remote: BadgesRemote | null = null
@@ -83,7 +90,7 @@ export const useBadgesStore = defineStore('badges', () => {
     async function attachAccount(next: BadgesRemote): Promise<void> {
         remote = next
         owner.value = next.userId
-        celebrate.value = []
+        skipCelebrations()
         const cached = readJson<Partial<StoredBadges>>(storage, STORAGE_KEYS.accountBadges(next.userId), {})
         earned.value = cached.earned && typeof cached.earned === 'object' ? { ...cached.earned } : {}
         recapsRead.value = Array.isArray(cached.recaps) ? [...cached.recaps] : []
@@ -100,7 +107,7 @@ export const useBadgesStore = defineStore('badges', () => {
     function detachAccount(): void {
         remote = null
         owner.value = null
-        celebrate.value = []
+        skipCelebrations()
         loadGuest()
     }
 
@@ -135,6 +142,13 @@ export const useBadgesStore = defineStore('badges', () => {
 
     function dismissCelebration(): void {
         celebrate.value = celebrate.value.slice(1)
+        dismissedInRun.value = celebrate.value.length > 0 ? dismissedInRun.value + 1 : 0
+    }
+
+    /** Empties the queue. The badges stay earned; only the celebrations are skipped. */
+    function skipCelebrations(): void {
+        celebrate.value = []
+        dismissedInRun.value = 0
     }
 
     function context(watched: ReadonlySet<string>): BadgeContext {
@@ -153,6 +167,7 @@ export const useBadgesStore = defineStore('badges', () => {
         recapsRead,
         owner,
         celebrate,
+        canSkipAll,
         isGuest,
         hydrate,
         attachAccount,
@@ -160,6 +175,7 @@ export const useBadgesStore = defineStore('badges', () => {
         evaluate,
         addRecapReads,
         dismissCelebration,
+        skipCelebrations,
         context,
         evaluations,
     }

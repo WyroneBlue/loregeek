@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "Badge verdiend · +{xp} XP",
             "continue": "Verder kijken",
+            "skipAll": "Alles overslaan ({n})",
             "share": "Deel dit"
         },
         "howTo": {

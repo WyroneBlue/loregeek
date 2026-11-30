@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "Insignia conseguida · +{xp} XP",
             "continue": "Seguir viendo",
+            "skipAll": "Omitir todo ({n})",
             "share": "Compartir"
         },
         "howTo": {

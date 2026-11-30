@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "Rozet kazanıldı · +{xp} XP",
             "continue": "İzlemeye devam et",
+            "skipAll": "Tümünü atla ({n})",
             "share": "Paylaş"
         },
         "howTo": {

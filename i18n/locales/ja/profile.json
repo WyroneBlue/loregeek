@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "バッジ獲得 · +{xp} XP",
             "continue": "視聴を続ける",
+            "skipAll": "すべてスキップ ({n})",
             "share": "シェアする"
         },
         "howTo": {

@@ -2,6 +2,7 @@
     <!-- DXUky: celebration for a newly awarded badge (one at a time, queued
          in the badges store). The medal pops in once; with reduced motion it
          simply appears. One primary action; "Deel dit" (ghost) opens the share card.
+         After two dismissals "Alles overslaan" closes the rest of the queue at once.
          `shown` keeps the last badge mounted while the exit animation runs. -->
     <UiDialog
         v-if="isDesktop && shown"
@@ -19,6 +20,7 @@
         <template #actions="{ close }">
             <ShareButton variant="ghost" :milestone="{ kind: 'badge', code: shown }" data-testid="badge-share">{{ $t('badges.celebrate.share') }}</ShareButton>
             <UiButton @click="close">{{ $t('badges.celebrate.continue') }}</UiButton>
+            <UiButton v-if="skipCount" variant="secondary" block data-testid="badge-skip-all" @click="store.skipCelebrations()">{{ $t('badges.celebrate.skipAll', { n: skipCount }) }}</UiButton>
         </template>
     </UiDialog>
     <UiSheet
@@ -39,7 +41,10 @@
             <p class="text-ui text-fg-2">{{ earnedLine(shown) }}</p>
         </div>
         <template #footer="{ close }">
+            <!-- Skip goes on top: the sheet is anchored at the bottom, so the
+                 other buttons stay under the thumb when it appears. -->
             <div class="flex flex-col gap-2">
+                <UiButton v-if="skipCount" variant="secondary" block data-testid="badge-skip-all" @click="store.skipCelebrations()">{{ $t('badges.celebrate.skipAll', { n: skipCount }) }}</UiButton>
                 <UiButton block @click="close">{{ $t('badges.celebrate.continue') }}</UiButton>
                 <ShareButton variant="ghost" block :milestone="{ kind: 'badge', code: shown }" data-testid="badge-share">{{ $t('badges.celebrate.share') }}</ShareButton>
             </div>
@@ -63,10 +68,17 @@ const shown = ref<string | null>(code.value)
 watch(code, (value) => {
     if (value) shown.value = value
 })
+/** Badges the skip button closes (0 = no button); kept during the exit animation, like `shown`. */
+const skipCount = ref(0)
+watch(() => store.celebrate.length, (length) => {
+    if (length > 0) skipCount.value = store.canSkipAll ? length : 0
+}, { immediate: true })
 const medalIcon = computed(() => badgeIcon(badges.find(badge => badge.code === shown.value)?.icon ?? ''))
 
 function onClosed() {
-    if (!code.value) shown.value = null
+    if (code.value) return
+    shown.value = null
+    skipCount.value = 0
 }
 
 function onOpen(open: boolean) {

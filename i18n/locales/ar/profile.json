@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "شارة جديدة · +{xp} XP",
             "continue": "تابع المشاهدة",
+            "skipAll": "تخطَّ الكل ({n})",
             "share": "شارك هذا"
         },
         "howTo": {

@@ -343,6 +343,28 @@ test.describe('mobile 390', () => {
         expect(errors).toEqual([])
     })
 
+    test('badge earned: after two dismissals the rest can be skipped at once', async ({ page }) => {
+        const errors = trackErrors(page)
+        await signIn(page, { awarded: ['first_watch', 'ten_rings', 'caps_shield', 'mjolnir', 'half_way'] }, '/profile')
+        const earned = page.getByTestId('badge-earned')
+        const skipAll = earned.getByTestId('badge-skip-all')
+        const next = earned.getByRole('button', { name: 'Verder kijken' })
+        await expect(earned).toBeVisible({ timeout: 8000 })
+        await expect(skipAll).toHaveCount(0)
+        await next.click()
+        await expect(skipAll).toHaveCount(0)
+        await next.click()
+        await expect(earned.getByRole('heading', { name: 'Het schild van Cap' })).toBeVisible()
+        await expect(skipAll).toHaveText('Alles overslaan (3)')
+        await settle(page)
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/badge-skip-all-390.png` })
+        await skipAll.click()
+        await expect(earned).toBeHidden()
+        // Skipped badges still count as earned.
+        await expect(page.locator('[data-testid="profile-badges"] li[data-code="caps_shield"]')).toHaveAttribute('data-earned', 'true')
+        expect(errors).toEqual([])
+    })
+
     test('sign-out: the timeline shows the guest state and the account cache is gone', async ({ page }) => {
         await signIn(page, {}, '/timeline')
         await expect(page.getByTestId('watched-count')).toHaveText('3')
@@ -360,6 +382,28 @@ test.describe('mobile 390', () => {
 
 test.describe('desktop 1280', () => {
     test.use({ viewport: { width: 1280, height: 900 } })
+
+    test('badge earned: after two dismissals the rest can be skipped at once (dialog)', async ({ page }) => {
+        const errors = trackErrors(page)
+        await signIn(page, { awarded: ['first_watch', 'ten_rings', 'caps_shield', 'mjolnir', 'half_way'] }, '/profile')
+        const earned = page.getByTestId('badge-earned')
+        const skipAll = earned.getByTestId('badge-skip-all')
+        const next = earned.getByRole('button', { name: 'Verder kijken' })
+        await expect(earned).toBeVisible({ timeout: 8000 })
+        await expect(skipAll).toHaveCount(0)
+        await next.click()
+        await expect(skipAll).toHaveCount(0)
+        await next.click()
+        await expect(earned.getByRole('heading', { name: 'Het schild van Cap' })).toBeVisible()
+        await expect(skipAll).toHaveText('Alles overslaan (3)')
+        await settle(page)
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/badge-skip-all-1280.png` })
+        await skipAll.click()
+        await expect(earned).toBeHidden()
+        // Skipped badges still count as earned.
+        await expect(page.locator('[data-testid="profile-badges"] li[data-code="caps_shield"]')).toHaveAttribute('data-earned', 'true')
+        expect(errors).toEqual([])
+    })
 
     test('notifications dropdown (qp6sb) marks an item read and opens it', async ({ page }) => {
         const errors = trackErrors(page)

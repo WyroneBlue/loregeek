@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "Badge earned · +{xp} XP",
             "continue": "Keep watching",
+            "skipAll": "Skip all ({n})",
             "share": "Share this"
         },
         "howTo": {

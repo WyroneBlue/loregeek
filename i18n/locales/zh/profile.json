@@ -350,6 +350,7 @@
         "celebrate": {
             "meta": "获得徽章 · +{xp} XP",
             "continue": "继续观看",
+            "skipAll": "全部跳过 ({n})",
             "share": "分享"
         },
         "howTo": {
