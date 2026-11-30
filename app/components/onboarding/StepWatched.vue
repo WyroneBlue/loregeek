@@ -37,7 +37,7 @@
 
         <ul class="grid grid-cols-3 gap-3 desktop:grid-cols-6 desktop:gap-4" :aria-label="$t('onboarding.watched.titles', { phase: phaseName })" data-testid="pick-grid">
             <li v-for="card in cards" :key="card.lead.slug">
-                <!-- Show with several seasons: the poster ticks all of them, the chips one each. -->
+                <!-- Only the seasons of this phase. With more than one, the poster ticks all of them and the chips one each. -->
                 <button
                     type="button"
                     :aria-pressed="cardState(card)"
@@ -60,13 +60,18 @@
                             <component :is="cardState(card) === 'mixed' ? Minus : Check" class="size-4 desktop:size-4.5" />
                         </span>
                     </span>
-                    <span :class="['line-clamp-2 text-meta desktop:text-sm', cardState(card) === false ? 'font-medium text-fg-2' : 'font-semibold text-fg']">{{ card.lead.title }}</span>
+                    <span :class="['line-clamp-2 text-meta desktop:text-sm', cardState(card) === false ? 'font-medium text-fg-2' : 'font-semibold text-fg']">{{ card.show.title }}</span>
+                    <span
+                        v-if="card.seasons.length === 1"
+                        class="-mt-1 text-meta text-fg-muted"
+                        :data-testid="`season-label-${card.lead.slug}`"
+                    >{{ $t('onboarding.watched.season', { n: card.lead.season_number }) }}</span>
                 </button>
                 <div
-                    v-if="card.seasons.length"
+                    v-if="card.seasons.length > 1"
                     class="mt-1 flex flex-wrap gap-1"
                     role="group"
-                    :aria-label="$t('onboarding.watched.seasons', { title: card.lead.title })"
+                    :aria-label="$t('onboarding.watched.seasons', { title: card.show.title })"
                     :data-testid="`seasons-${card.lead.slug}`"
                 >
                     <button
@@ -121,7 +126,7 @@ watch(groups, (list) => {
 }, { immediate: true })
 
 const current = computed(() => groups.value.find(group => group.phase === currentPhase.value)?.titles ?? [])
-/** Seasons come from every phase; the count and "select all" stay per phase. */
+/** Cards hold only the seasons of this phase; the full list supplies the show name. */
 const cards = computed(() => groupTitleCards(current.value, released.value))
 const phaseName = computed(() => (currentPhase.value ? t(phaseLabelKey(currentPhase.value)) : ''))
 

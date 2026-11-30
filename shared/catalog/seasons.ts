@@ -14,30 +14,34 @@ export function seasonsOf<T extends SeasonTitle>(titles: readonly T[], seriesKey
 }
 
 export interface TitleCard<T extends SeasonTitle> {
-    /** First season of the show (name, poster), or the title itself. */
+    /** First season of the show in this list (poster), or the title itself. */
     lead: T
-    /** Every season in `all`, also from other phases; empty unless the show has more than one. */
+    /** First season of the show overall, for the show name; the title itself for other titles. */
+    show: T
+    /** The seasons in this list only; empty unless the show has more than one season overall. */
     seasons: T[]
 }
 
 /**
- * One card per film or show. Seasons inside `titles` share one card, at the
- * place of the first one. The card lists all seasons found in `all`, so
- * seasons from different phases can be ticked in one place.
+ * One card per film or show for a part of the catalogue, such as one phase.
+ * Seasons inside `titles` share one card, at the place of the first one.
+ * Seasons outside `titles` are never on the card; `all` only tells whether the
+ * show has several seasons and what it is called.
  */
 export function groupTitleCards<T extends SeasonTitle>(titles: readonly T[], all: readonly T[]): TitleCard<T>[] {
     const seen = new Set<string>()
     const cards: TitleCard<T>[] = []
     for (const title of titles) {
-        const seasons = seasonsOf(all, title.series_key)
-        if (seasons.length < 2) {
-            cards.push({ lead: title, seasons: [] })
+        const allSeasons = seasonsOf(all, title.series_key)
+        if (allSeasons.length < 2) {
+            cards.push({ lead: title, show: title, seasons: [] })
             continue
         }
         const key = title.series_key as string
         if (seen.has(key)) continue
         seen.add(key)
-        cards.push({ lead: seasons[0] as T, seasons })
+        const seasons = seasonsOf(titles, key)
+        cards.push({ lead: seasons[0] ?? title, show: allSeasons[0] ?? title, seasons })
     }
     return cards
 }

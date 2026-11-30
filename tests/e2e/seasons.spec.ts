@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 import { freshDevice, stubSupabase, trackErrors } from './supabaseStub'
 
-/** Shows with several seasons: one onboarding card with a chip per season, and season blocks in the timeline. */
+/** Shows with several seasons: onboarding shows only the seasons of the phase, the timeline has a block per season. */
 
 const SCREENSHOTS = process.env.E2E_SCREENSHOT_DIR
 
@@ -9,24 +9,35 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     test.describe(`seasons ${viewport.width}`, () => {
         test.use({ viewport })
 
-        test('season 1 and 2 watched, season 3 open, also visible in the timeline', async ({ page }) => {
+        test('each phase shows only its own seasons, also visible in the timeline', async ({ page }) => {
             const errors = trackErrors(page)
             await stubSupabase(page)
             await freshDevice(page)
             await page.goto('/onboarding?step=3')
             await page.getByTestId('phase-p4').click()
 
-            const card = page.getByTestId('pick-what-if')
+            // Phase 4 has season 1 only: the card names it and needs no chips.
+            const first = page.getByTestId('pick-what-if')
+            await expect(first).toHaveAccessibleName(/What If.*Season 1/)
+            await expect(page.getByTestId('seasons-what-if')).toHaveCount(0)
+            await expect(page.getByTestId('season-label-wandavision')).toHaveCount(0)
+            await first.click()
+            await expect(first).toHaveAttribute('aria-pressed', 'true')
+
+            // Phase 5 has season 2 and 3 on one card, without season 1.
+            await page.getByTestId('phase-p5').click()
+            await expect(page.getByTestId('pick-what-if')).toHaveCount(0)
+            const card = page.getByTestId('pick-what-if-season-2')
             await expect(card).toHaveAttribute('aria-pressed', 'false')
-            const chips = page.getByTestId('seasons-what-if').getByRole('button')
-            await expect(chips).toHaveText(['S1', 'S2', 'S3'])
+            await expect(card).not.toContainText('Season')
+            const chips = page.getByTestId('seasons-what-if-season-2').getByRole('button')
+            await expect(chips).toHaveText(['S2', 'S3'])
             for (const chip of await chips.all()) {
                 const box = await chip.boundingBox()
                 expect(box?.width).toBeGreaterThanOrEqual(44)
                 expect(box?.height).toBeGreaterThanOrEqual(44)
             }
 
-            await page.getByTestId('season-what-if').click()
             await page.getByTestId('season-what-if-season-2').click()
             await expect(card).toHaveAttribute('aria-pressed', 'mixed')
             await expect(page.getByTestId('season-what-if-season-3')).toHaveAttribute('aria-pressed', 'false')
@@ -35,20 +46,25 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
             // No sideways scroll; the chips stay inside their card.
             expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
             if (SCREENSHOTS) {
-                await page.getByTestId('seasons-what-if').scrollIntoViewIfNeeded()
+                await page.getByTestId('seasons-what-if-season-2').scrollIntoViewIfNeeded()
                 await page.screenshot({ path: `${SCREENSHOTS}/onboarding-${viewport.width}.png` })
             }
 
-            // Phase 5 has season 2 and 3: still one card, with the same choices.
-            await page.getByTestId('phase-p5').click()
-            await expect(page.getByTestId('pick-what-if')).toHaveCount(1)
-            await expect(page.getByTestId('season-what-if-season-2')).toHaveAttribute('aria-pressed', 'true')
-
-            // The poster completes the show.
-            await page.getByTestId('pick-what-if').click()
-            await expect(page.getByTestId('pick-what-if')).toHaveAttribute('aria-pressed', 'true')
+            // The poster ticks the seasons of this phase only.
+            await card.click()
+            await expect(card).toHaveAttribute('aria-pressed', 'true')
+            await expect(page.getByTestId('picks-saved')).toContainText('3 picked')
             await page.getByTestId('season-what-if-season-3').click()
-            await expect(page.getByTestId('pick-what-if')).toHaveAttribute('aria-pressed', 'mixed')
+            await expect(card).toHaveAttribute('aria-pressed', 'mixed')
+
+            // Agent Carter: season 1 in phase 2, season 2 in phase 3.
+            await page.getByTestId('phase-p2').click()
+            await expect(page.getByTestId('pick-agent-carter')).toHaveAccessibleName('Agent Carter Season 1')
+            await expect(page.getByTestId('pick-agent-carter-season-2')).toHaveCount(0)
+            await page.getByTestId('phase-p3').click()
+            await expect(page.getByTestId('pick-agent-carter-season-2')).toHaveAccessibleName('Agent Carter Season 2')
+            await expect(page.getByTestId('pick-agent-carter')).toHaveCount(0)
+            if (SCREENSHOTS) await page.screenshot({ path: `${SCREENSHOTS}/carter-${viewport.width}.png` })
 
             await page.goto('/timeline')
             const row = page.locator('[data-testid="title-row"][data-slug="what-if-season-3"]')

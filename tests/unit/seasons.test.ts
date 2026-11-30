@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupTitleCards, seasonsOf, sortTitles, titlesForMode } from '#shared/catalog'
+import { groupByPhase, groupTitleCards, seasonsOf, sortTitles, titlesForMode } from '#shared/catalog'
 import * as catalog from '~/data/catalog'
 
 const all = sortTitles(titlesForMode(catalog.mcuTitles, 'in_depth'), 'release').filter(title => title.release_status === 'released')
@@ -18,15 +18,26 @@ describe('seasonsOf', () => {
 })
 
 describe('groupTitleCards', () => {
-    it('lists seasons from later phases on the card', () => {
+    it('leaves seasons from other phases off the card', () => {
         const card = groupTitleCards(inPhase('Phase 4'), all).find(entry => entry.lead.slug === 'what-if')
-        expect(slugs(card?.seasons ?? [])).toEqual(['what-if', 'what-if-season-2', 'what-if-season-3'])
+        expect(slugs(card?.seasons ?? [])).toEqual(['what-if'])
     })
 
-    it('merges seasons of one phase into one card, led by season 1', () => {
+    it('merges the seasons of one phase into one card with the poster of the first and the name of the show', () => {
         const cards = groupTitleCards(inPhase('Phase 5'), all).filter(entry => entry.lead.series_key === 'what-if')
         expect(cards).toHaveLength(1)
-        expect(cards[0]?.lead.slug).toBe('what-if')
+        expect(cards[0]?.lead.slug).toBe('what-if-season-2')
+        expect(cards[0]?.show.slug).toBe('what-if')
+        expect(slugs(cards[0]?.seasons ?? [])).toEqual(['what-if-season-2', 'what-if-season-3'])
+    })
+
+    it.each(['simple', 'in_depth', 'extreme'] as const)('shows every title exactly once, in its own phase (%s)', (mode) => {
+        const released = sortTitles(titlesForMode(catalog.mcuTitles, mode), 'release').filter(title => title.release_status === 'released')
+        for (const [phase, titles] of groupByPhase(released)) {
+            const shown = groupTitleCards(titles, released).flatMap(card => (card.seasons.length ? card.seasons : [card.lead]))
+            expect(shown.every(title => title.phase === phase)).toBe(true)
+            expect(slugs(shown).sort()).toEqual(slugs(titles).sort())
+        }
     })
 
     it('keeps films and single-season shows as plain cards', () => {
@@ -36,7 +47,7 @@ describe('groupTitleCards', () => {
 
     it('shows no season chips when only one season is available', () => {
         const onlyFirst = all.filter(title => title.slug === 'loki')
-        expect(groupTitleCards(onlyFirst, onlyFirst)).toEqual([{ lead: onlyFirst[0], seasons: [] }])
+        expect(groupTitleCards(onlyFirst, onlyFirst)).toEqual([{ lead: onlyFirst[0], show: onlyFirst[0], seasons: [] }])
     })
 })
 
