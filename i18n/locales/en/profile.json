@@ -86,6 +86,8 @@
         },
         "hideSummaries": "Hide summaries",
         "hideSummariesMeta": "Of titles you haven't watched yet",
+        "creditScenes": "Show number of credits scenes",
+        "creditScenesMeta": "Only how many there are, never what happens",
         "language": "Language",
         "languageChange": "Change language, now {language}",
         "reducedMotion": "Reduce motion",

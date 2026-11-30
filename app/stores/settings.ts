@@ -70,6 +70,8 @@ export const useSettingsStore = defineStore('settings', () => {
     const reducedMotion = ref<boolean | null>(null)
     /** The "Easter eggs" setting (Infinity Stones, The Watcher, Stan Lee); the UI never names them before they are found. */
     const hiddenExtras = ref(true)
+    /** Shows how many credit scenes a title has (never what happens in them). */
+    const creditScenes = ref(true)
     const hydrated = ref(false)
 
     let storage: KeyValueStorage | null = null
@@ -96,6 +98,7 @@ export const useSettingsStore = defineStore('settings', () => {
         const storedMotion = readJson<unknown>(storage, STORAGE_KEYS.reducedMotion, null)
         reducedMotion.value = typeof storedMotion === 'boolean' ? storedMotion : null
         hiddenExtras.value = readJson<unknown>(storage, STORAGE_KEYS.hiddenExtras, true) !== false
+        creditScenes.value = readJson<unknown>(storage, STORAGE_KEYS.creditScenes, true) !== false
         hydrated.value = true
     }
 
@@ -160,6 +163,11 @@ export const useSettingsStore = defineStore('settings', () => {
         writeJson(storage, STORAGE_KEYS.hiddenExtras, on)
     }
 
+    function setCreditScenes(on: boolean): void {
+        creditScenes.value = on
+        writeJson(storage, STORAGE_KEYS.creditScenes, on)
+    }
+
     function dismissGuestBar(tickCount: number): void {
         guestBarDismissedAtTick.value = tickCount
         writeJson(storage, STORAGE_KEYS.guestBar, { dismissedAtTick: tickCount } satisfies GuestBarState)
@@ -182,6 +190,7 @@ export const useSettingsStore = defineStore('settings', () => {
         locale,
         reducedMotion,
         hiddenExtras,
+        creditScenes,
         hydrated,
         hydrate,
         attachRemote,
@@ -193,6 +202,7 @@ export const useSettingsStore = defineStore('settings', () => {
         setLocale,
         setReducedMotion,
         setHiddenExtras,
+        setCreditScenes,
         dismissGuestBar,
         isGuestBarVisible,
     }

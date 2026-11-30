@@ -130,6 +130,11 @@ export function selectMissedSlugs(ordered: readonly HereCandidate[], statusOf: S
     return missed
 }
 
+/** The first index after `current`, or the first one again after the last; null when there are none. `indices` is ascending. */
+export function nextInCycle(indices: readonly number[], current: number): number | null {
+    return indices.find(index => index > current) ?? indices[0] ?? null
+}
+
 function anchorStart(ordered: readonly HereCandidate[], anchorSlug?: string | null): number {
     return Math.max(0, anchorSlug ? ordered.findIndex(title => title.slug === anchorSlug) : -1)
 }

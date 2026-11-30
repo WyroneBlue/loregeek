@@ -86,6 +86,8 @@
         },
         "hideSummaries": "Verberg samenvattingen",
         "hideSummariesMeta": "Van titels die je nog niet hebt gezien",
+        "creditScenes": "Toon aantal aftitelingsscènes",
+        "creditScenesMeta": "Alleen hoeveel er zijn, nooit wat erin gebeurt",
         "language": "Taal",
         "languageChange": "Taal wijzigen, nu {language}",
         "reducedMotion": "Minder beweging",

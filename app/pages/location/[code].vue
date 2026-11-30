@@ -161,6 +161,7 @@
                                 :aria-expanded="placesOpen"
                                 :aria-controls="`${uid}-places`"
                                 :aria-label="placesOpen ? $t('location.panelHide') : $t('location.panelShow')"
+                                :data-tooltip="placesOpen ? $t('location.panelHide') : undefined"
                                 data-testid="location-places-toggle"
                                 @click="placesOpen = !placesOpen"
                             >

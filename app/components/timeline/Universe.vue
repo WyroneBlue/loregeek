@@ -117,7 +117,15 @@
                     data-zoomable
                 >
                     <div class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
-                        <ThreePillButton :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereIndex < 0" surface @click="goHere" />
+                        <ThreePillButton v-if="!hereHidden" :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereDisabled" surface @click="goHere" />
+                        <ThreePillButton
+                            v-if="jumpTarget"
+                            :icon="jumpTarget.icon"
+                            :label="jumpTarget.shortLabel"
+                            surface
+                            :data-testid="`jump-${jumpTarget.kind}`"
+                            @click="goToTarget"
+                        />
                         <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" surface @click="sendCommand('reset')" />
                         <ThreePillButton
                             :icon="touring ? Square : Play"
@@ -207,6 +215,7 @@
                         :aria-expanded="view3d.overviewOpen"
                         :aria-controls="`${uid}-overview`"
                         :aria-label="view3d.overviewOpen ? $t('timeline.overview.hide') : $t('timeline.overview.show')"
+                        :data-tooltip="view3d.overviewOpen ? $t('timeline.overview.hide') : undefined"
                         data-testid="overview-toggle"
                         @click="view3d.setOverviewOpen(!view3d.overviewOpen)"
                     >
@@ -260,7 +269,9 @@
                     class="end-4 bottom-4"
                     data-testid="scene-camera"
                     :recentre-label="$t('three.camera.here')"
-                    :recentre-disabled="hereIndex < 0"
+                    :recentre-disabled="hereDisabled"
+                    :recentre-hint="focusedIsHere ? $t('three.camera.hereNow') : $t('three.camera.hereNone')"
+                    :recentre-hidden="hereHidden"
                     :reset-label="$t('three.camera.resetLabel')"
                     :playing="touring"
                     :play-disabled="!next"
@@ -271,7 +282,21 @@
                     @zoom-out="sendCommand('zoomOut')"
                     @reset="sendCommand('reset')"
                     @toggle-play="toggleTour"
-                />
+                >
+                    <template v-if="jumpTarget" #targets>
+                        <button
+                            type="button"
+                            :class="SCENE_RAIL_BUTTON"
+                            :aria-label="jumpTarget.label"
+                            :data-tooltip="jumpTarget.label"
+                            data-tooltip-side="start"
+                            :data-testid="`jump-${jumpTarget.kind}-desktop`"
+                            @click="goToTarget"
+                        >
+                            <component :is="jumpTarget.icon" class="size-5 text-accent" aria-hidden="true" />
+                        </button>
+                    </template>
+                </ThreeCameraRail>
 
                 <!-- The selected title and the scrubber, an island at the bottom centre. -->
                 <section
@@ -322,6 +347,7 @@
                             :disabled="!previous"
                             :class="[DOCK_STEP, simpleDock ? 'min-w-0 max-w-[45%] pe-3' : 'shrink-0']"
                             :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
+                            :data-tooltip="previous && !simpleDock ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
                             data-testid="focus-prev-desktop"
                             @click="step(-1)"
                         >
@@ -339,6 +365,7 @@
                             :disabled="!next"
                             :class="[DOCK_STEP, simpleDock ? 'min-w-0 max-w-[45%] ps-3' : 'shrink-0']"
                             :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
+                            :data-tooltip="next && !simpleDock ? $t('timeline.view.next', { title: next.title.title }) : undefined"
                             data-testid="focus-next-desktop"
                             @click="step(1)"
                         >
@@ -381,7 +408,8 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { Check, ChevronLeft, ChevronRight, CircleCheck, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
+import { CalendarClock, Check, ChevronLeft, ChevronRight, CircleCheck, ListX, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
+import { nextInCycle } from '#shared/catalog'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
 import type { CameraCommand, PhaseMarker, UniverseItem, UniverseSceneState, WatcherScreen, WatcherVariant } from '~/types/universe'
@@ -391,7 +419,7 @@ import { getSessionStorage, readTimelinePosition, rememberedIndex, writeTimeline
 import { getStorage, readJson, STORAGE_KEYS, writeJson } from '~/utils/storage'
 import { viewTransitionControl } from '~/utils/viewTransition'
 import { flightProfile, TITLE_FLIGHT_SECONDS } from '~/utils/view3d'
-import { SCENE_DOCK_STEP as DOCK_STEP, SCENE_TOOLBAR as TOOLBAR, SCENE_TOOLBAR_BUTTON as TOOLBAR_BUTTON, SCENE_TOP } from '~/utils/sceneChrome'
+import { SCENE_DOCK_STEP as DOCK_STEP, SCENE_RAIL_BUTTON, SCENE_TOOLBAR as TOOLBAR, SCENE_TOOLBAR_BUTTON as TOOLBAR_BUTTON, SCENE_TOP } from '~/utils/sceneChrome'
 import ThreeLoading from '~/components/three/Loading.vue'
 
 // The only way into three.js from here: a separate chunk, fetched once WebGL is confirmed.
@@ -633,6 +661,34 @@ function onSelect(index: number) {
 
 function goHere() {
     if (hereIndex.value >= 0) focus(hereIndex.value)
+}
+
+const hereDisabled = computed(() => hereIndex.value < 0 || focusedIsHere.value)
+
+/**
+ * The second target next to "Hier ben je": the titles the user missed, and
+ * once there is nothing left to watch, the ones still to come. Every click
+ * goes to the next one and starts again after the last.
+ */
+const jumpTarget = computed(() => {
+    const indices = (match: (entry: TimelineItem) => boolean) => props.items.flatMap((entry, index) => (match(entry) ? [index] : []))
+    const missed = indices(entry => entry.missed)
+    if (missed.length > 0) {
+        return { kind: 'missed', icon: ListX, indices: missed, label: t('three.camera.missed', { n: missed.length }), shortLabel: t('three.camera.missedShort', { n: missed.length }) }
+    }
+    const upcoming = props.hereSlug ? [] : indices(entry => entry.title.release_status !== 'released')
+    if (upcoming.length > 0) {
+        return { kind: 'upcoming', icon: CalendarClock, indices: upcoming, label: t('three.camera.upcoming', { n: upcoming.length }), shortLabel: t('three.camera.upcomingShort', { n: upcoming.length }) }
+    }
+    return null
+})
+
+/** Without a "Hier ben je" title the other target takes its place. */
+const hereHidden = computed(() => hereIndex.value < 0 && jumpTarget.value !== null)
+
+function goToTarget() {
+    const index = jumpTarget.value ? nextInCycle(jumpTarget.value.indices, focusedIndex.value) : null
+    if (index !== null) focus(index)
 }
 
 function jumpToPhase(key: string) {

@@ -68,10 +68,17 @@
             "heading": "Correlati",
             "reason": "Stessi personaggi"
         },
+        "creditScenes": {
+            "none": "Nessuna",
+            "extraOnly": "Nessuna, ma un piccolo extra alla fine",
+            "count": "{n} scena | {n} scene",
+            "episodes": "episodio {list} | episodi {list}"
+        },
         "facts": {
             "label": "Dettagli",
             "director": "Regia",
             "setIn": "Si svolge a",
+            "creditScenes": "Scene nei titoli di coda",
             "unknown": "Non ancora noto",
             "importance": "Importanza per la storia",
             "mainStory": "Storia principale",

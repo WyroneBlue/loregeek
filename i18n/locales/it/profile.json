@@ -86,6 +86,8 @@
         },
         "hideSummaries": "Nascondi le trame",
         "hideSummariesMeta": "Dei titoli che non hai ancora visto",
+        "creditScenes": "Mostra il numero di scene nei titoli di coda",
+        "creditScenesMeta": "Solo quante sono, mai cosa succede",
         "language": "Lingua",
         "languageChange": "Cambia lingua, ora {language}",
         "reducedMotion": "Riduci movimento",

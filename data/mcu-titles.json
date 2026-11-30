@@ -57,7 +57,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=8ugaeA-nMTc",
     "story_year": "2010",
-    "story_order": 16
+    "story_order": 16,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 1724,
@@ -118,7 +121,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=dz6eBeW19Lg",
     "story_year": "2011",
-    "story_order": 18
+    "story_order": 18,
+    "credit_scenes": {
+      "scenes": 0
+    }
   },
   {
     "tmdb_id": 10138,
@@ -179,7 +185,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=5fUQkLdJ2kE",
     "story_year": "2011",
-    "story_order": 17
+    "story_order": 17,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 10195,
@@ -240,7 +249,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=uHBnrJowBZE",
     "story_year": "2011",
-    "story_order": 19
+    "story_order": 19,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 1771,
@@ -302,7 +314,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=W4DlMggBPvc",
     "story_year": "1942-1945",
-    "story_order": 2
+    "story_order": 2,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 76122,
@@ -470,7 +485,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=hIR8Ar-Z4hw",
     "story_year": "2012",
-    "story_order": 20
+    "story_order": 20,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 119569,
@@ -522,7 +540,10 @@
     "trailer_url": "https://www.youtube.com/watch?v=Gog0_GKYpIg",
     "story_year": "2012",
     "story_order": 21,
-    "chronology_index": 15
+    "chronology_index": 15,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 68721,
@@ -581,7 +602,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=YLorLVa95Xo",
     "story_year": "2012",
-    "story_order": 22
+    "story_order": 22,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 211387,
@@ -637,7 +661,10 @@
     "trailer_url": null,
     "story_year": "1946",
     "story_order": 4,
-    "chronology_index": 17
+    "chronology_index": 17,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 1403,
@@ -763,7 +790,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=npvJ9FTgZbM",
     "story_year": "2013",
-    "story_order": 24
+    "story_order": 24,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 253980,
@@ -819,7 +849,10 @@
     "trailer_url": "https://www.youtube.com/watch?v=XlJuWdLpdNw",
     "story_year": "2013",
     "story_order": 23,
-    "chronology_index": 19.5
+    "chronology_index": 19.5,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 100402,
@@ -882,7 +915,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=7SlILk2WMTI",
     "story_year": "2014",
-    "story_order": 26
+    "story_order": 26,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 118340,
@@ -945,7 +981,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=3CqymRQ1uUU",
     "story_year": "2014",
-    "story_order": 28
+    "story_order": 28,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 1403,
@@ -1203,7 +1242,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=JAUoeqvedMo",
     "story_year": "2015",
-    "story_order": 30
+    "story_order": 30,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 102899,
@@ -1261,7 +1303,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=cx3joJnXydc",
     "story_year": "2015",
-    "story_order": 31
+    "story_order": 31,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 1403,
@@ -1562,7 +1607,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=dKrVegVI0Us",
     "story_year": "2016",
-    "story_order": 34
+    "story_order": 34,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 1403,
@@ -1741,7 +1789,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=HSzx-zryEgM",
     "story_year": "2016-2017",
-    "story_order": 38
+    "story_order": 38,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 62127,
@@ -1868,7 +1919,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=wUn05hdkhjM",
     "story_year": "2014",
-    "story_order": 29
+    "story_order": 29,
+    "credit_scenes": {
+      "scenes": 5
+    }
   },
   {
     "tmdb_id": 315635,
@@ -1929,7 +1983,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=xEvV3OsE2WM",
     "story_year": "2016-2017",
-    "story_order": 36
+    "story_order": 36,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 62285,
@@ -2054,7 +2111,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=ue80QwXMRHg",
     "story_year": "2017",
-    "story_order": 41
+    "story_order": 41,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 67178,
@@ -2236,7 +2296,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=xjDjIWPwcPU",
     "story_year": "2016",
-    "story_order": 37
+    "story_order": 37,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 38472,
@@ -2355,7 +2418,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=QwievZ1Tx-8",
     "story_year": "2018",
-    "story_order": 46
+    "story_order": 46,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 62126,
@@ -2459,7 +2525,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=UUkn-enk2RU",
     "story_year": "2018",
-    "story_order": 45
+    "story_order": 45,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 62127,
@@ -2681,7 +2750,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=GX33bIOA5aA",
     "story_year": "1995",
-    "story_order": 8
+    "story_order": 8,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 299534,
@@ -2749,7 +2821,11 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=AMSITikqKiM",
     "story_year": "2018-2023",
-    "story_order": 47
+    "story_order": 47,
+    "credit_scenes": {
+      "scenes": 0,
+      "extra": true
+    }
   },
   {
     "tmdb_id": 1403,
@@ -2914,7 +2990,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=LFoz8ZJWmPs",
     "story_year": "2024",
-    "story_order": 56
+    "story_order": 56,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 1403,
@@ -3033,7 +3112,15 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=UBhlqe2OTt4",
     "story_year": "2023",
-    "story_order": 53
+    "story_order": 53,
+    "credit_scenes": {
+      "scenes": 4,
+      "episodes": [
+        7,
+        8,
+        9
+      ]
+    }
   },
   {
     "tmdb_id": 88396,
@@ -3094,7 +3181,14 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=ojGHE581lsM",
     "story_year": "2024",
-    "story_order": 55
+    "story_order": 55,
+    "credit_scenes": {
+      "scenes": 2,
+      "episodes": [
+        5,
+        6
+      ]
+    }
   },
   {
     "tmdb_id": 84958,
@@ -3159,7 +3253,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=nW948Va-l10",
     "story_year": "Buiten de tijd",
-    "story_order": 80
+    "story_order": 80,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        4
+      ]
+    }
   },
   {
     "tmdb_id": 497698,
@@ -3220,7 +3320,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=Fp9pNPdNwjI",
     "story_year": "2016",
-    "story_order": 35
+    "story_order": 35,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 91363,
@@ -3285,7 +3388,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=x9D0uUKJ5KI",
     "story_year": "Multiverse",
-    "story_order": 79
+    "story_order": 79,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        9
+      ]
+    }
   },
   {
     "tmdb_id": 566525,
@@ -3347,7 +3456,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=8YjFbMbfXaQ",
     "story_year": "2024",
-    "story_order": 57
+    "story_order": 57,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 524434,
@@ -3414,7 +3526,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=x_me3xsvDgk",
     "story_year": "5000 v.Chr.-2024",
-    "story_order": 58
+    "story_order": 58,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 88329,
@@ -3474,7 +3589,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=5VYb3B1ETlk",
     "story_year": "2024",
-    "story_order": 59
+    "story_order": 59,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        6
+      ]
+    }
   },
   {
     "tmdb_id": 634649,
@@ -3537,7 +3658,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=1mTjfMFyPi8",
     "story_year": "2024",
-    "story_order": 60
+    "story_order": 60,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 92749,
@@ -3597,7 +3721,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=x7Krla_UxRg",
     "story_year": "2025",
-    "story_order": 63
+    "story_order": 63,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        6
+      ]
+    }
   },
   {
     "tmdb_id": 453395,
@@ -3660,7 +3790,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=Rf8LAYJSOL8",
     "story_year": "2025",
-    "story_order": 64
+    "story_order": 64,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 92782,
@@ -3719,7 +3852,14 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=m9EX0f6V11Y",
     "story_year": "2025",
-    "story_order": 65
+    "story_order": 65,
+    "credit_scenes": {
+      "scenes": 2,
+      "episodes": [
+        1,
+        6
+      ]
+    }
   },
   {
     "tmdb_id": 616037,
@@ -3781,7 +3921,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=Go8nTmfrQd8",
     "story_year": "2025",
-    "story_order": 67
+    "story_order": 67,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 232125,
@@ -3828,7 +3971,13 @@
     "trailer_url": "https://www.youtube.com/watch?v=D7eFpRf4tac",
     "story_year": "2014",
     "story_order": 28.4,
-    "chronology_index": 65.5
+    "chronology_index": 65.5,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        5
+      ]
+    }
   },
   {
     "tmdb_id": 92783,
@@ -3889,7 +4038,17 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=u7JsKhI2An0",
     "story_year": "2025",
-    "story_order": 66
+    "story_order": 66,
+    "credit_scenes": {
+      "scenes": 5,
+      "episodes": [
+        1,
+        2,
+        3,
+        4,
+        9
+      ]
+    }
   },
   {
     "tmdb_id": 894205,
@@ -3948,7 +4107,10 @@
     "trailer_url": "https://www.youtube.com/watch?v=kyaCzFvWbdM",
     "story_year": "Onbekend",
     "story_order": 66.5,
-    "chronology_index": 66.5
+    "chronology_index": 66.5,
+    "credit_scenes": {
+      "scenes": 0
+    }
   },
   {
     "tmdb_id": 505642,
@@ -4014,7 +4176,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=_Z3QKkl1WyM",
     "story_year": "2025",
-    "story_order": 68
+    "story_order": 68,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 774752,
@@ -4080,7 +4245,10 @@
     "trailer_url": "https://www.youtube.com/watch?v=OYhFFQl4fLs",
     "story_year": "2025",
     "story_order": 67.5,
-    "chronology_index": 67.5
+    "chronology_index": 67.5,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 640146,
@@ -4142,7 +4310,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=5WfTEZJnv_8",
     "story_year": "2025",
-    "story_order": 69
+    "story_order": 69,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 447365,
@@ -4208,7 +4379,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=AAE5VZktooM",
     "story_year": "2026",
-    "story_order": 73
+    "story_order": 73,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 114472,
@@ -4322,7 +4496,13 @@
     "trailer_url": "https://www.youtube.com/watch?v=1k8H2CywVqg",
     "story_year": "2014",
     "story_order": 28.7,
-    "chronology_index": 70.5
+    "chronology_index": 70.5,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        3
+      ]
+    }
   },
   {
     "tmdb_id": 84958,
@@ -4387,7 +4567,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=nW948Va-l10",
     "story_year": "Buiten de tijd",
-    "story_order": 81
+    "story_order": 81,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        1
+      ]
+    }
   },
   {
     "tmdb_id": 609681,
@@ -4449,7 +4635,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=uwmDH12MAA4",
     "story_year": "2026",
-    "story_order": 74
+    "story_order": 74,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 91363,
@@ -4502,7 +4691,13 @@
     "trailer_url": "https://www.youtube.com/watch?v=TiEVqZ2Bc_c",
     "story_year": "Multiverse",
     "story_order": 79.3,
-    "chronology_index": 72.5
+    "chronology_index": 72.5,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        4
+      ]
+    }
   },
   {
     "tmdb_id": 122226,
@@ -4559,7 +4754,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=g0f1o-KGWPM",
     "story_year": "2025",
-    "story_order": 71
+    "story_order": 71,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        5
+      ]
+    }
   },
   {
     "tmdb_id": 533535,
@@ -4627,7 +4828,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=Idh8n5XuYIA",
     "story_year": "2024",
-    "story_order": 61
+    "story_order": 61,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 138501,
@@ -4860,7 +5064,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=5PSzFLV-EyQ",
     "story_year": "2025",
-    "story_order": 72
+    "story_order": 72,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 202555,
@@ -4926,7 +5133,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=7xALolZzhSM",
     "story_year": "2026",
-    "story_order": 75
+    "story_order": 75,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        9
+      ]
+    }
   },
   {
     "tmdb_id": 986056,
@@ -4990,7 +5203,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=7rs_HhSA7XY",
     "story_year": "2026",
-    "story_order": 76
+    "story_order": 76,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 114471,
@@ -5045,7 +5261,13 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=r6j-wSIqJJ0",
     "story_year": "2026",
-    "story_order": 77
+    "story_order": 77,
+    "credit_scenes": {
+      "scenes": 1,
+      "episodes": [
+        6
+      ]
+    }
   },
   {
     "tmdb_id": 617126,
@@ -5108,7 +5330,10 @@
     },
     "trailer_url": "https://www.youtube.com/watch?v=LJa5wv93YGM",
     "story_year": "Onbekend",
-    "story_order": 82
+    "story_order": 82,
+    "credit_scenes": {
+      "scenes": 2
+    }
   },
   {
     "tmdb_id": 241388,
@@ -5462,7 +5687,10 @@
     "trailer_url": "https://www.youtube.com/watch?v=P3uI5sLosKU",
     "story_year": "2026",
     "story_order": 89,
-    "chronology_index": 89
+    "chronology_index": 89,
+    "credit_scenes": {
+      "scenes": 1
+    }
   },
   {
     "tmdb_id": 1003596,

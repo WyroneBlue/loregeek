@@ -68,10 +68,17 @@
             "heading": "Hoort bij",
             "reason": "Zelfde personages"
         },
+        "creditScenes": {
+            "none": "Geen",
+            "extraOnly": "Geen, wel een extraatje aan het eind",
+            "count": "{n} scène | {n} scènes",
+            "episodes": "aflevering {list} | afleveringen {list}"
+        },
         "facts": {
             "label": "Gegevens",
             "director": "Regie",
             "setIn": "Speelt zich af in",
+            "creditScenes": "Aftitelingsscènes",
             "unknown": "Nog onbekend",
             "importance": "Belang voor het verhaal",
             "mainStory": "Hoofdverhaal",

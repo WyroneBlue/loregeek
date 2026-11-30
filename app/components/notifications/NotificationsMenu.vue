@@ -17,7 +17,7 @@
                 ref="buttonEl"
                 type="button"
                 :aria-label="unreadCount > 0 ? $t('social.notifications.bellUnread', { n: unreadCount }, unreadCount) : $t('nav.notifications')"
-                :title="$t('nav.notifications')"
+                :data-tooltip="$t('nav.notifications')"
                 aria-haspopup="dialog"
                 :aria-expanded="open"
                 :aria-controls="panelId"

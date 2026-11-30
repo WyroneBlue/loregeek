@@ -86,6 +86,8 @@
         },
         "hideSummaries": "Ocultar resúmenes",
         "hideSummariesMeta": "De títulos que aún no has visto",
+        "creditScenes": "Mostrar el número de escenas en los créditos",
+        "creditScenesMeta": "Solo cuántas hay, nunca lo que ocurre",
         "language": "Idioma",
         "languageChange": "Cambiar idioma, ahora {language}",
         "reducedMotion": "Reducir movimiento",

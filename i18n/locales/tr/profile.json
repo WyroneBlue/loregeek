@@ -86,6 +86,8 @@
         },
         "hideSummaries": "Özetleri gizle",
         "hideSummariesMeta": "Henüz izlemediğin yapımların",
+        "creditScenes": "Jenerik sahnesi sayısını göster",
+        "creditScenesMeta": "Yalnızca kaç tane olduğu, asla ne olduğu değil",
         "language": "Dil",
         "languageChange": "Dili değiştir, şu an {language}",
         "reducedMotion": "Hareketi azalt",

@@ -86,6 +86,8 @@
         },
         "hideSummaries": "إخفاء الملخصات",
         "hideSummariesMeta": "للأعمال التي لم تشاهدها بعد",
+        "creditScenes": "إظهار عدد مشاهد شارة النهاية",
+        "creditScenesMeta": "عددها فقط، وليس ما يحدث فيها أبدًا",
         "language": "اللغة",
         "languageChange": "تغيير اللغة، الحالية {language}",
         "reducedMotion": "تقليل الحركة",

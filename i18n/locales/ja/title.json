@@ -68,10 +68,17 @@
             "heading": "関連作品",
             "reason": "同じキャラクター"
         },
+        "creditScenes": {
+            "none": "なし",
+            "extraOnly": "なし（最後にちょっとしたおまけあり）",
+            "count": "{n}シーン | {n}シーン",
+            "episodes": "第{list}話 | 第{list}話"
+        },
         "facts": {
             "label": "詳細",
             "director": "監督",
             "setIn": "舞台",
+            "creditScenes": "クレジットシーン",
             "unknown": "未定",
             "importance": "物語における重要度",
             "mainStory": "メインストーリー",

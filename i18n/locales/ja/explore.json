@@ -74,6 +74,12 @@
         "camera": {
             "label": "カメラ",
             "here": "現在地へ移動",
+            "missed": "次の見逃し作品 ({n})",
+            "missedShort": "見逃し ({n})",
+            "upcoming": "次の公開予定作品 ({n})",
+            "upcomingShort": "公開予定 ({n})",
+            "hereNow": "すでに現在地にいます",
+            "hereNone": "現在地はこのリストにありません",
             "reset": "リセット",
             "resetLabel": "カメラをリセット",
             "zoomIn": "ズームイン",

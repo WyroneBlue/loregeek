@@ -74,6 +74,12 @@
         "camera": {
             "label": "Câmera",
             "here": "Ir para Você está aqui",
+            "missed": "Próximo título perdido ({n})",
+            "missedShort": "Perdidos ({n})",
+            "upcoming": "Próximo lançamento ({n})",
+            "upcomingShort": "Em breve ({n})",
+            "hereNow": "Você já está em Você está aqui",
+            "hereNone": "Você está aqui não está nesta lista",
             "reset": "Redefinir",
             "resetLabel": "Redefinir câmera",
             "zoomIn": "Aproximar",

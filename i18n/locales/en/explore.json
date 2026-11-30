@@ -74,6 +74,12 @@
         "camera": {
             "label": "Camera",
             "here": "Go to You are here",
+            "missed": "Next missed title ({n})",
+            "missedShort": "Missed ({n})",
+            "upcoming": "Next upcoming title ({n})",
+            "upcomingShort": "Upcoming ({n})",
+            "hereNow": "You are already at You are here",
+            "hereNone": "You are here is not in this list",
             "reset": "Reset",
             "resetLabel": "Reset camera",
             "zoomIn": "Zoom in",

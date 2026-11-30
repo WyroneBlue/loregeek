@@ -35,6 +35,17 @@ export const titleLocalizedSchema = z.partialRecord(
     }),
 )
 
+/**
+ * Scenes during or after the credits: only how many there are, never what
+ * happens in them. Absent = not known. `extra`: something small that is not a
+ * scene (the sound at the end of Endgame). `episodes`: where they are in a series.
+ */
+export const creditScenesSchema = z.strictObject({
+    scenes: z.number().int().min(0),
+    extra: z.literal(true).optional(),
+    episodes: z.array(z.number().int().positive()).min(1).optional(),
+})
+
 const baseTitleShape = {
     tmdb_id: z.number().int().positive(),
     type: titleTypeSchema,
@@ -61,6 +72,7 @@ const baseTitleShape = {
     /** TMDB poster and synopsis for the other interface languages; poster_url and overview are English. */
     localized: titleLocalizedSchema.optional(),
     story_year: nonEmptyString,
+    credit_scenes: creditScenesSchema.optional(),
 }
 
 interface TitleInvariantsInput {
@@ -117,6 +129,7 @@ export const multiverseTitleSchema = z
 export const mcuTitlesSchema = z.array(mcuTitleSchema)
 export const multiverseTitlesSchema = z.array(multiverseTitleSchema)
 
+export type CreditScenes = z.infer<typeof creditScenesSchema>
 export type TitleType = z.infer<typeof titleTypeSchema>
 export type ReleaseStatus = z.infer<typeof releaseStatusSchema>
 export type CanonLevel = z.infer<typeof canonLevelSchema>

@@ -6,7 +6,7 @@
         :aria-pressed="interactive ? status === 'watched' : undefined"
         :aria-label="accessibleLabel"
         :role="interactive ? undefined : 'img'"
-        :title="statusLabel"
+        :data-tooltip="statusLabel"
         :disabled="interactive ? disabled : undefined"
         :data-status="status"
         class="group inline-flex size-11 shrink-0 items-center justify-center rounded-full disabled:pointer-events-none disabled:opacity-40"

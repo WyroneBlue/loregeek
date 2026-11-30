@@ -8,6 +8,7 @@
         :to="to"
         :type="to ? undefined : 'button'"
         :aria-label="iconOnly ? label : undefined"
+        :data-tooltip="iconOnly ? label : undefined"
         :disabled="to ? undefined : disabled"
         :class="[
             'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border text-meta font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40',

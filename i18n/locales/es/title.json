@@ -68,10 +68,17 @@
             "heading": "Relacionados",
             "reason": "Mismos personajes"
         },
+        "creditScenes": {
+            "none": "Ninguna",
+            "extraOnly": "Ninguna, pero hay un pequeño extra al final",
+            "count": "{n} escena | {n} escenas",
+            "episodes": "episodio {list} | episodios {list}"
+        },
         "facts": {
             "label": "Detalles",
             "director": "Dirección",
             "setIn": "Transcurre en",
+            "creditScenes": "Escenas en los créditos",
             "unknown": "Aún no se sabe",
             "importance": "Importancia para la historia",
             "mainStory": "Historia principal",

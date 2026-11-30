@@ -74,6 +74,12 @@
         "camera": {
             "label": "Camera",
             "here": "Naar Hier ben je",
+            "missed": "Volgende gemiste titel ({n})",
+            "missedShort": "Gemist ({n})",
+            "upcoming": "Volgende aankomende titel ({n})",
+            "upcomingShort": "Aankomend ({n})",
+            "hereNow": "Je bent al bij Hier ben je",
+            "hereNone": "Hier ben je staat niet in deze lijst",
             "reset": "Reset",
             "resetLabel": "Camera resetten",
             "zoomIn": "Inzoomen",

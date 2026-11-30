@@ -34,7 +34,7 @@
                 <button
                     type="button"
                     :aria-label="$t('common.close')"
-                    :title="$t('common.close')"
+                    :data-tooltip="$t('common.close')"
                     class="absolute end-4 top-6 inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface-2 text-fg transition-colors duration-150 before:absolute before:-inset-0.5 hover:bg-surface-hover"
                     data-testid="sheet-close"
                     @click="close"

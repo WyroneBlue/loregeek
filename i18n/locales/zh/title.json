@@ -68,10 +68,17 @@
             "heading": "相关作品",
             "reason": "相同角色"
         },
+        "creditScenes": {
+            "none": "无",
+            "extraOnly": "无，但结尾有一个小惊喜",
+            "count": "{n} 个片段 | {n} 个片段",
+            "episodes": "第 {list} 集 | 第 {list} 集"
+        },
         "facts": {
             "label": "详情",
             "director": "导演",
             "setIn": "故事发生于",
+            "creditScenes": "片尾彩蛋",
             "unknown": "暂不清楚",
             "importance": "对主线的重要性",
             "mainStory": "主线故事",

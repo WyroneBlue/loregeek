@@ -74,6 +74,12 @@
         "camera": {
             "label": "Cámara",
             "here": "Ir a Estás aquí",
+            "missed": "Siguiente título que te saltaste ({n})",
+            "missedShort": "Saltados ({n})",
+            "upcoming": "Siguiente título próximo ({n})",
+            "upcomingShort": "Próximos ({n})",
+            "hereNow": "Ya estás en Estás aquí",
+            "hereNone": "Estás aquí no aparece en esta lista",
             "reset": "Restablecer",
             "resetLabel": "Restablecer cámara",
             "zoomIn": "Acercar",

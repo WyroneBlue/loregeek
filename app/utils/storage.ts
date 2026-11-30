@@ -63,6 +63,8 @@ export const STORAGE_KEYS = {
     reducedMotion: 'loregeek:reduced-motion',
     /** The "Easter eggs" setting: on or off. */
     hiddenExtras: 'loregeek:hidden-extras',
+    /** "Aftitelingsscènes" on the title page (only how many there are): on or off. */
+    creditScenes: 'loregeek:credit-scenes',
     /** The journey-complete screen was shown once (shared/catalog/journey.ts). */
     journeyShown: 'loregeek:journey-complete-shown',
     /** Last good titles overlay from the database (stores/catalog.ts); a cache, safe to delete. */

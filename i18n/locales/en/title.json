@@ -68,10 +68,17 @@
             "heading": "Related",
             "reason": "Same characters"
         },
+        "creditScenes": {
+            "none": "None",
+            "extraOnly": "None, but a small extra at the end",
+            "count": "{n} scene | {n} scenes",
+            "episodes": "episode {list} | episodes {list}"
+        },
         "facts": {
             "label": "Details",
             "director": "Director",
             "setIn": "Takes place in",
+            "creditScenes": "Credits scenes",
             "unknown": "Not known yet",
             "importance": "Importance to the story",
             "mainStory": "Main story",

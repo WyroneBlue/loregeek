@@ -5,7 +5,7 @@
         :type="to ? undefined : 'button'"
         :disabled="to ? undefined : disabled"
         :aria-label="label"
-        :title="label"
+        :data-tooltip="label"
         :class="[
             'relative inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-2 transition-colors duration-150',
             'hover:bg-surface-2/50 hover:text-fg active:bg-surface-2 disabled:pointer-events-none disabled:opacity-40',

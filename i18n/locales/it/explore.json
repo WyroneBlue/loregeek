@@ -74,6 +74,12 @@
         "camera": {
             "label": "Camera",
             "here": "Vai a Sei qui",
+            "missed": "Prossimo titolo perso ({n})",
+            "missedShort": "Persi ({n})",
+            "upcoming": "Prossimo titolo in arrivo ({n})",
+            "upcomingShort": "In arrivo ({n})",
+            "hereNow": "Sei già su Sei qui",
+            "hereNone": "Sei qui non è in questo elenco",
             "reset": "Reimposta",
             "resetLabel": "Reimposta camera",
             "zoomIn": "Ingrandisci",

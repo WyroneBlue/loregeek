@@ -16,6 +16,13 @@
                 testid="toggle-spoiler-filter"
                 @update:model-value="settings.setSpoilerFilter($event)"
             />
+            <SettingsToggleRow
+                :title="$t('settings.creditScenes')"
+                :meta="$t('settings.creditScenesMeta')"
+                :model-value="settings.creditScenes"
+                testid="toggle-credit-scenes"
+                @update:model-value="settings.setCreditScenes($event)"
+            />
             <!-- "Spoilers buiten Loregeek": a link to the SpoilerGuard website, on every platform. -->
             <SettingsRow
                 :title="$t('spoilerGuard.title')"

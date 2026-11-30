@@ -251,7 +251,7 @@ import {
     sortTitles,
     type RecapLevel,
 } from '#shared/catalog'
-import type { AnyTitle, PhaseLabel } from '#shared/schemas'
+import type { AnyTitle, CreditScenes, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
 import LocationsBlock from '~/components/location/LocationsBlock.vue'
 import { contextSummaries } from '~/data/catalog'
@@ -467,6 +467,15 @@ const openPrerequisites = computed(() => planChain(slug.value, prerequisiteIndex
 const showJumpIn = computed(() => Boolean(catalog.title(slug.value)) && !isUpcoming.value && status.value !== 'watched' && openPrerequisites.value.length > 0)
 const calendarUrl = computed(() => (title.value ? googleCalendarUrl(title.value.title, title.value.release_date) : ''))
 
+/** "2 scènes", "1 scène · aflevering 6" or "Geen, wel een extraatje": never what happens. */
+function creditScenesLabel({ scenes, extra, episodes }: CreditScenes): string {
+    if (scenes === 0) return t(extra ? 'titlePage.creditScenes.extraOnly' : 'titlePage.creditScenes.none')
+    const count = t('titlePage.creditScenes.count', { n: scenes }, scenes)
+    if (!episodes) return count
+    const list = new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(episodes.map(String))
+    return `${count} · ${t('titlePage.creditScenes.episodes', { list }, episodes.length)}`
+}
+
 const facts = computed(() => {
     const entry = title.value
     if (!entry) return []
@@ -483,6 +492,9 @@ const facts = computed(() => {
         label: t('titlePage.facts.importance'),
         value: isInMode(entry, 'in_depth') ? t('titlePage.facts.mainStory') : t('titlePage.facts.everything'),
     })
+    if (settings.creditScenes && entry.credit_scenes) {
+        result.push({ key: 'creditScenes', label: t('titlePage.facts.creditScenes'), value: creditScenesLabel(entry.credit_scenes) })
+    }
     const watchValue = isUpcoming.value && entry.type === 'movie' ? t('titlePage.facts.cinema') : entry.streaming_platform
     if (watchValue) result.push({ key: 'watch', label: t('titlePage.facts.watch'), value: watchValue, desktopOnly: true })
     return result

@@ -30,6 +30,7 @@
             role="radio"
             :aria-checked="modelValue === n"
             :aria-label="$t('components.stars.option', { n }, n)"
+            :data-tooltip="$t('components.stars.option', { n }, n)"
             :tabindex="n === focusIndex ? 0 : -1"
             :disabled="disabled"
             class="flex size-11 items-center justify-center rounded-control-inner"

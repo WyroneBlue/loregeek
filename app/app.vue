@@ -17,6 +17,7 @@
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>
+        <UiTooltipLayer />
     </div>
 </template>
 

@@ -41,6 +41,7 @@
                             type="button"
                             class="absolute inset-0 m-auto inline-flex size-16 items-center justify-center rounded-full bg-scrim-strong text-fg transition-colors duration-150 hover:bg-bg desktop:size-22"
                             :aria-label="$t('trailer.play', { name: current.name })"
+                            :data-tooltip="$t('trailer.play', { name: current.name })"
                             data-testid="trailer-play"
                             @click="playing = true"
                         >

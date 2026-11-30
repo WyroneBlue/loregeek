@@ -68,10 +68,17 @@
             "heading": "İlgili",
             "reason": "Aynı karakterler"
         },
+        "creditScenes": {
+            "none": "Yok",
+            "extraOnly": "Yok, ama sonda küçük bir ekstra var",
+            "count": "{n} sahne | {n} sahne",
+            "episodes": "bölüm {list} | bölümler {list}"
+        },
         "facts": {
             "label": "Ayrıntılar",
             "director": "Yönetmen",
             "setIn": "Geçtiği dönem",
+            "creditScenes": "Jenerik sahneleri",
             "unknown": "Henüz bilinmiyor",
             "importance": "Hikâyedeki önemi",
             "mainStory": "Ana hikâye",

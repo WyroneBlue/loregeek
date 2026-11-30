@@ -74,6 +74,12 @@
         "camera": {
             "label": "Kamera",
             "here": "Buradasın'a git",
+            "missed": "Sonraki kaçırılan yapım ({n})",
+            "missedShort": "Kaçırılan ({n})",
+            "upcoming": "Sonraki yakında çıkacak yapım ({n})",
+            "upcomingShort": "Yakında ({n})",
+            "hereNow": "Zaten Buradasın konumundasın",
+            "hereNone": "Buradasın bu listede yok",
             "reset": "Sıfırla",
             "resetLabel": "Kamerayı sıfırla",
             "zoomIn": "Yakınlaştır",

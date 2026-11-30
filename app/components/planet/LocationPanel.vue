@@ -45,7 +45,7 @@
                 :aria-expanded="!collapsed"
                 :aria-controls="bodyId"
                 :aria-label="collapsed ? $t('location.infoShow') : $t('location.infoHide')"
-                :title="collapsed ? $t('location.infoShow') : $t('location.infoHide')"
+                :data-tooltip="collapsed ? $t('location.infoShow') : $t('location.infoHide')"
                 data-testid="location-panel-toggle"
                 @click="collapsed = !collapsed"
             >

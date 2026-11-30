@@ -18,6 +18,7 @@
                 type="button"
                 class="inline-flex size-11 items-center justify-center rounded-full bg-overlay text-fg transition-colors duration-150 hover:bg-bg-raised"
                 :aria-label="$t('titlePage.back')"
+                :data-tooltip="$t('titlePage.back')"
                 data-testid="title-back"
                 @click="$emit('back')"
             >

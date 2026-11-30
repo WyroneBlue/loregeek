@@ -86,6 +86,8 @@
         },
         "hideSummaries": "隐藏简介",
         "hideSummariesMeta": "针对你还没看的作品",
+        "creditScenes": "显示片尾彩蛋数量",
+        "creditScenesMeta": "只显示数量，绝不透露内容",
         "language": "语言",
         "languageChange": "更改语言，当前为{language}",
         "reducedMotion": "减弱动态效果",

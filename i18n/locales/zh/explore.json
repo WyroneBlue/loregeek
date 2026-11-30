@@ -74,6 +74,12 @@
         "camera": {
             "label": "镜头",
             "here": "前往“你在这里”",
+            "missed": "下一部错过的作品（{n}）",
+            "missedShort": "错过（{n}）",
+            "upcoming": "下一部即将上映的作品（{n}）",
+            "upcomingShort": "即将上映（{n}）",
+            "hereNow": "你已经在“你在这里”",
+            "hereNone": "“你在这里”不在此列表中",
             "reset": "重置",
             "resetLabel": "重置镜头",
             "zoomIn": "放大",
