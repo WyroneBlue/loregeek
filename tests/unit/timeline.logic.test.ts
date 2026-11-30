@@ -73,12 +73,12 @@ describe('filters', () => {
     const none = lookup({})
 
     it('nothing selected shows everything', () => {
-        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(67)
+        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(68)
         expect(activeFilterCount(emptyFilters())).toBe(0)
     })
 
-    it('counts per type in Hoofdverhaal: films 40, series 22, specials 5', () => {
-        expect(countByType(hoofdverhaal)).toEqual({ movie: 40, series: 22, special: 5 })
+    it('counts per type in Hoofdverhaal: films 40, series 23, specials 5', () => {
+        expect(countByType(hoofdverhaal)).toEqual({ movie: 40, series: 23, special: 5 })
     })
 
     it('combines groups with AND and values with OR', () => {
@@ -95,7 +95,7 @@ describe('filters', () => {
         expect(open).toContain('loki')
         expect(open).not.toContain('iron-man')
         expect(open).not.toContain('thor')
-        expect(open).toHaveLength(65)
+        expect(open).toHaveLength(66)
     })
 
     it('can produce an empty result (series in the queue when none are queued)', () => {
@@ -107,7 +107,7 @@ describe('filters', () => {
         expect(sagasIn(hoofdverhaal)).toEqual(['Infinity Saga', 'Multiverse Saga'])
         expect(sagasIn(alles)).toEqual(['Infinity Saga', 'Multiverse Saga', 'Netflix Saga', 'ABC Saga'])
         const netflix = applyFilters(alles, { types: [], statuses: [], sagas: ['Netflix Saga'] }, none)
-        expect(netflix).toHaveLength(6)
+        expect(netflix).toHaveLength(13)
         const pruned = pruneFilters({ types: ['series', 'special'], statuses: ['queued'], sagas: ['Netflix Saga', 'Infinity Saga'] }, titlesForMode(catalog.mcuTitles, 'simple'))
         expect(pruned).toEqual({ types: [], statuses: ['queued'], sagas: ['Infinity Saga'] })
     })

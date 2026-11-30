@@ -242,7 +242,7 @@ test.describe('Multiverse', () => {
         await page.goto('/timeline')
         await expect(page.getByTestId('timeline-list')).toBeVisible()
         await expect(page.getByTestId('watched-count').first()).toHaveText('1')
-        await expect(page.getByTestId('watched-total').first()).toContainText('van 67')
+        await expect(page.getByTestId('watched-total').first()).toContainText('van 68')
         const counts: Array<[string, number]> = [['sony-verse', 6], ['raimi-verse', 3], ['webb-verse', 2], ['blade-verse', 3]]
         for (const [code, n] of counts) {
             await page.goto(`/explore/multiverse/${code}`)

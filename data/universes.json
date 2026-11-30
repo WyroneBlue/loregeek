@@ -115,8 +115,10 @@
     "is_sacred": false,
     "branch_from": "earth-616",
     "title_slugs": [
-      "daredevil-netflix", "jessica-jones", "luke-cage",
-      "iron-fist", "the-defenders", "the-punisher"
+      "daredevil-netflix", "daredevil-netflix-season-2", "daredevil-netflix-season-3",
+      "jessica-jones", "jessica-jones-season-2", "jessica-jones-season-3",
+      "luke-cage", "luke-cage-season-2", "iron-fist", "iron-fist-season-2",
+      "the-defenders", "the-punisher", "the-punisher-season-2"
     ]
   },
   {

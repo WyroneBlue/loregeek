@@ -27,6 +27,22 @@
                             data-testid="row-title"
                         >{{ title.title }}</span>
                         <span class="text-meta text-fg-muted desktop:text-sm">{{ meta }}</span>
+                        <!-- Which season this row is; one block per season, filled when watched. -->
+                        <span v-if="season" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta font-medium text-fg-2" data-testid="row-season">
+                            <span class="whitespace-nowrap" data-testid="row-season-label">{{ $t('timeline.row.season', { n: season.number, total: season.total }) }}</span>
+                            <span class="flex gap-1" aria-hidden="true">
+                                <span
+                                    v-for="block in season.blocks"
+                                    :key="block.number"
+                                    :class="[
+                                        'block h-2 rounded-full border',
+                                        season.total > 4 ? 'w-2' : 'w-4',
+                                        block.watched ? 'border-accent bg-accent' : block.number === season.number ? 'border-fg-2' : 'border-border-strong',
+                                    ]"
+                                    :data-watched="block.watched"
+                                />
+                            </span>
+                        </span>
                         <span v-if="missed" class="flex items-center gap-1.5 text-meta font-semibold text-accent" data-testid="row-missed">
                             <CircleX class="size-3.5 shrink-0" aria-hidden="true" />
                             {{ $t('timeline.row.missed') }}
@@ -49,6 +65,7 @@
 <script setup lang="ts">
 import { CircleX } from 'lucide-vue-next'
 import type { McuTitle } from '#shared/schemas'
+import type { TimelineSeason } from '~/composables/useTimeline'
 import { TimelineHereMarker } from '#components'
 
 withDefaults(defineProps<{
@@ -56,6 +73,8 @@ withDefaults(defineProps<{
     status: TitleStatus
     /** Already formatted meta line ("2008 · 2u 6m · Film"). */
     meta: string
+    /** Set when the show has more than one season. */
+    season?: TimelineSeason | null
     /** Renders the "Hier ben je" card around the row. */
     here?: boolean
     /** Passed without watching (before the last watched title). */
@@ -63,7 +82,7 @@ withDefaults(defineProps<{
     hereLabel?: string
     /** Line segment colour: done = before the marker, here = the marker, todo = after it. */
     line?: 'done' | 'here' | 'todo'
-}>(), { here: false, missed: false, hereLabel: '', line: 'todo' })
+}>(), { season: null, here: false, missed: false, hereLabel: '', line: 'todo' })
 
 defineEmits<{ toggle: [] }>()
 

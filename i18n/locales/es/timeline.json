@@ -85,7 +85,8 @@
             "queued": "En tu cola",
             "skipped": "Omitido · no cuenta",
             "missed": "Te lo saltaste",
-            "released": "estreno {year}"
+            "released": "estreno {year}",
+            "season": "Temporada {n} de {total}"
         },
         "empty": {
             "title": "No hay títulos con estos filtros",

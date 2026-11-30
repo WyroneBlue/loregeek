@@ -39,7 +39,10 @@
             "selectAll": "{phase} içindeki her şeyi işaretle",
             "clearAll": "{phase} içindeki işaretleri kaldır",
             "titles": "{phase} yapımları",
-            "saved": "Henüz bir şey seçilmedi | {n} seçildi · bu cihaza kaydedildi | {n} seçildi · bu cihaza kaydedildi"
+            "saved": "Henüz bir şey seçilmedi | {n} seçildi · bu cihaza kaydedildi | {n} seçildi · bu cihaza kaydedildi",
+            "seasons": "Sezonlar: {title}",
+            "season": "Sezon {n}",
+            "seasonShort": "S{n}"
         },
         "spoilers": {
             "title": "Spoiler'lara karşı tavrın ne?",

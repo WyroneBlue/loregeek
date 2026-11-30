@@ -39,7 +39,10 @@
             "selectAll": "Alles in {phase} aanvinken",
             "clearAll": "Alles in {phase} uitvinken",
             "titles": "Titels in {phase}",
-            "saved": "Nog niets gekozen | {n} gekozen · bewaard op dit apparaat | {n} gekozen · bewaard op dit apparaat"
+            "saved": "Nog niets gekozen | {n} gekozen · bewaard op dit apparaat | {n} gekozen · bewaard op dit apparaat",
+            "seasons": "Seizoenen van {title}",
+            "season": "Seizoen {n}",
+            "seasonShort": "S{n}"
         },
         "spoilers": {
             "title": "Hoe ga je om met spoilers?",

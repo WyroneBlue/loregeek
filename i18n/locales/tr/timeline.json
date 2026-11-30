@@ -85,7 +85,8 @@
             "queued": "Sıranda",
             "skipped": "Atlandı · sayılmaz",
             "missed": "Kaçırıldı",
-            "released": "çıkış {year}"
+            "released": "çıkış {year}",
+            "season": "Sezon {n} / {total}"
         },
         "empty": {
             "title": "Bu filtrelerle yapım yok",

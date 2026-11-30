@@ -644,17 +644,18 @@
     "type": "series",
     "title": "Agents of S.H.I.E.L.D.",
     "slug": "agents-of-shield",
+    "series_key": "agents-of-shield",
+    "season_number": 1,
     "release_date": "2013-09-24",
     "release_status": "released",
     "chronology_index": 18,
     "phase": "Phase 1-5",
     "saga": "ABC Saga",
-    "runtime_minutes": 5940,
+    "runtime_minutes": 952,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 4,
-    "retcon_notes": "Begon als MCU-canon maar divergeerde door tijdreizen. Canon-status is onduidelijk.",
-    "retcon_mention_slugs": [],
+    "retcon_notes": null,
     "characters": [
       "Phil Coulson",
       "Daisy Johnson / Quake",
@@ -699,7 +700,7 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=T3T-evQZiQo",
-    "story_year": "2013-2020",
+    "story_year": "2013-2014",
     "story_order": 25
   },
   {
@@ -947,16 +948,81 @@
     "story_order": 28
   },
   {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 2",
+    "slug": "agents-of-shield-season-2",
+    "series_key": "agents-of-shield",
+    "season_number": 2,
+    "release_date": "2014-09-23",
+    "release_status": "released",
+    "chronology_index": 23.5,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 954,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Phil Coulson",
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Grant Ward",
+      "Alphonso \"Mack\" Mackenzie",
+      "Bobbi Morse",
+      "Lance Hunter"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/p8Qy60OIf0OaJ29KPw6ld51MSP7.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "In the second season, Coulson and his team look to restore trust from the government and public following S.H.I.E.L.D.'s collapse.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/mWS1XOnHvfLG68RkXKXQnCKjrJy.jpg",
+        "overview": "Agents of S.H.I.E.L.D. regresa para una segunda temporada dinámica y llena de acción, con el recientemente nombrado Director Coulson (Clark Gregg), ahora guardián de los secretos, responsable de la reconstrucción y restauración de la confianza del gobierno y la opinión pública en S.H.I.E.L.D. tras los eventos de Capitán América: El Soldado de Invierno, donde se reveló que los malvados agentes de Hydra se han infiltrado en la organización. Desde que la existencia de superhéroes y alienígenas se convirtió en algo de dominio público después de la batalla de Nueva York, el mundo ha estado intentando entender la nueva realidad. El Agente Phil Coulson, que había muerto a manos de Loki durante la batalla, fue resucitado y regresó a la acción, reuniendo un grupo pequeño pero muy selecto de Agentes de la organización mundial para el cumplimiento de la ley conocida como S.H.I.E.L.D. (Strategic Homeland Intervention Enforcement and Logistics Division). La misión de S.H.I.E.L.D.: proteger a aquellos que no se pueden proteger a sí mismos de las amenazas que no pueden concebir."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/1p2YON1x3vYFI3cjTuV4Vg9PWYq.jpg",
+        "overview": "Na segunda temporada, Coulson e sua equipe procuram restaurar a confiança do governo e do público após o colapso da S.H.I.E.L.D."
+      },
+      "it": {
+        "overview": "Questa seconda stagione vede il Direttore Phil Coulson (interpretato, ancora una volta, da Clark Gregg) doversi confrontare con numerose problematiche e nemici. Inizialmente, le sue incisioni in seguito al Progetto T.A.H.I.T.I. lo porteranno a scontrarsi con l'HYDRA, capeggiata dal Dr. Whitehall, e alla scoperta di una razza di persone con poteri denominata 'Inumani'. Di queste ne faranno parte Raina, che si tramuterà in un 'mostro' capace di vedere brandelli di futuro, e Skye alias Daisy Johnson, in grado di creare scosse di terremoto. Skye si ritroverà, suo malgrado, tra due fuochi incrociati: la divisione dello S.H.I.E.L.D. guidata da Gonzales, che vuole catturarla, e il gruppo degli Inumani, guidati dalla sua vera mamma. La guerra, ovviamente, è inevitabile e porta a numerosi cambiamenti all'interno del team di Coulson."
+      },
+      "tr": {
+        "overview": "ikinci sezonunda, Coulson ve ekibi hükümetin güveni yeniden kazanmaya ve çökmüş S.H.I.E.L.D. imajını tazelemeye çalışacaklar."
+      },
+      "ar": {
+        "overview": "يحاول كولسون وعملاء فريق ش. ي. ل. د. وحلفاؤهم إعادة بناء المنظمة بعد انهيارها عند تسلسل هيدرا. بينما يضطرون للعمل بسرية كهاربين مطلوبين، فإنهم يتابعون ما تبقى من تهديدات من المنظمة الإرهابية."
+      },
+      "zh": {
+        "overview": "神盾局一沦陷，考森在尼克·弗瑞的允许下开始重建组织、收拾残局，而除了招募新人最重要的事情，就是必须创建起与政府机构的信任桥梁。同时，考森在领队在世界各地全力搜查“九头蛇”余党的踪迹，而昔日的伙伴如今沦为背叛者的沃德则是成为了他们唯一的线索。考森感觉自己当初复活期间所产生的“副作用”时不时会涌上心头，也发觉自己的自控能力越来越差，死命刻墙图、甚至为了查明真相而派队员去送死，屡次让神盾局陷入更大的危机。更吃惊的是，丝凯失散多年的父亲突然回归，并在身后也有一个从古到今毫无任何人见过的“异人”组成的联盟。丝凯因此再度为自己的身世产生疑问，也陷入了选择家人或者伙伴、左右为难的局面。"
+      },
+      "ja": {
+        "overview": "シールドの長官であったニック・フューリーに新長官として新生シールドの再建を託されたフィル・コールソン。アメリカ政府に追われる立場から選択肢は限られている中で、彼は残された信頼できるエージェント達、そして自ら選んだ新たなメンバーを招き入れ体制を整えていく。新たなチームで次々と襲いかかるあらゆる脅威から世界を守るべく挑んでいる最中、潜入作戦の実行メンバーが機密情報を第三者に奪われてしまう。"
+      }
+    },
+    "story_year": "2014-2015",
+    "story_order": 29.5
+  },
+  {
     "tmdb_id": 61550,
     "type": "series",
     "title": "Agent Carter",
     "slug": "agent-carter",
+    "series_key": "agent-carter",
+    "season_number": 1,
     "release_date": "2015-01-06",
     "release_status": "released",
     "chronology_index": 24,
     "phase": "Phase 2",
     "saga": "Infinity Saga",
-    "runtime_minutes": 540,
+    "runtime_minutes": 343,
     "streaming_platform": "Disney+",
     "canon_level": "extended",
     "mcu_relevance_score": 5,
@@ -968,7 +1034,9 @@
       "Peggy Carter",
       "Edwin Jarvis",
       "Howard Stark",
-      "Daniel Sousa"
+      "Daniel Sousa",
+      "Jack Thompson",
+      "Dottie Underwood"
     ],
     "teams": [
       "S.H.I.E.L.D.",
@@ -1004,7 +1072,7 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=V13W9gQ_1GA",
-    "story_year": "1946-1947",
+    "story_year": "1946",
     "story_order": 3
   },
   {
@@ -1012,12 +1080,14 @@
     "type": "series",
     "title": "Daredevil (Netflix)",
     "slug": "daredevil-netflix",
+    "series_key": "daredevil-netflix",
+    "season_number": 1,
     "release_date": "2015-04-10",
     "release_status": "released",
     "chronology_index": 25,
     "phase": "Pre-Phase 4",
     "saga": "Netflix Saga",
-    "runtime_minutes": 1560,
+    "runtime_minutes": 712,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 7,
@@ -1029,10 +1099,7 @@
       "Matt Murdock / Daredevil",
       "Kingpin / Wilson Fisk",
       "Foggy Nelson",
-      "Karen Page",
-      "Elektra",
-      "Punisher / Frank Castle",
-      "Bullseye"
+      "Karen Page"
     ],
     "teams": [],
     "franchise": "Daredevil",
@@ -1069,7 +1136,7 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=jAy6NJ_D5vU",
-    "story_year": "2015-2018",
+    "story_year": "2015",
     "story_order": 32
   },
   {
@@ -1197,16 +1264,82 @@
     "story_order": 31
   },
   {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 3",
+    "slug": "agents-of-shield-season-3",
+    "series_key": "agents-of-shield",
+    "season_number": 3,
+    "release_date": "2015-09-29",
+    "release_status": "released",
+    "chronology_index": 27.5,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 954,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Phil Coulson",
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Grant Ward",
+      "Alphonso \"Mack\" Mackenzie",
+      "Bobbi Morse",
+      "Lance Hunter",
+      "Lincoln Campbell"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/y0cxxcvCk9lEG4DEorTz5GxC9sj.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "Many months after their war with a rogue group of Inhumans, the team is still reeling. Coulson is again trying to put the pieces of his once revered organization back together while also dealing with the loss of his hand. His confidante and second in command, Agent Melinda May, has yet to return from an impromptu vacation with ex-husband Andrew; deadly superspy Agent Bobbi Morse is recovering from her traumatic torture at the hands of Grant Ward; Fitz is obsessed with discovering the truth behind the mysterious disappearance of Simmons; and all are on high-alert for the next move from Ward and Hydra.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/dPAP5MgPXYcs9ax2kFmcJ5CQQZP.jpg",
+        "overview": "“Marvel’s Agents of S.H.I.E.L.D.” regresa para una tercera temporada llena de acción con el Director Phil Coulson (Clark Gregg) y la Agente Daisy Johnson (Chloe Bennet) liderando la carga mientras S.H.I.E.L.D. busca en el mundo a más gente con poderes tras el desenlace de su batalla épica con Jiaying y su ejército de Inhumanos. No obstante, Coulson y su equipo pronto descubrirán que no son el único grupo buscando a estos nuevos Inhumanos."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/5F5C9gEUnxO9NuMyxTQn3LK9fPx.jpg",
+        "overview": "Muitos meses após a guerra com um grupo rebelde de Inumanos, a equipe ainda está cambaleando.  Coulson está novamente tentando juntar as peças de sua organização antes reverenciada, enquanto também lida com a perda de sua mão.  Sua confidente e segunda em comando, a agente Melinda May, ainda não voltou de umas férias improvisadas com o ex-marido Andrew;  A superespiã mortal Bobbi Morse está se recuperando de sua tortura traumática nas mãos de Grant Ward;  Fitz está obcecado em descobrir a verdade por trás do misterioso desaparecimento de Simmons;  e todos estão em alerta máximo para o próximo movimento de Ward e Hydra."
+      },
+      "it": {
+        "overview": "In questa terza stagione la squadra di Coulson si ritroverà a dover gestire il crescente problema dei super umani e delle misteriose figure che vogliono sfruttare questa nuova razza per i propri scopi. Tra vecchie conoscenze e nuovi nemici, lo SHIELD scoprirà le origini del’Hydra e della misteriosa entità primordiale tornata sulla Terra per dar vita a una nuova era di Inumani."
+      },
+      "tr": {
+        "overview": "Üçüncü Sezonda maceraya devam ediyoruz."
+      },
+      "ar": {
+        "overview": "يتولى فيل كولسون والعميل جونسون زمام الأمور بينما تبحث ش.ي.ل.د. في كل أرجاء العالم عن أناس ذوي قوة في أعقاب معركتهم الملحمية مع جياينغ وجيشها. ولكن، ليس وحدهم كولسون وفريقه الذين يبحثون عنهم."
+      },
+      "zh": {
+        "overview": "神盾局在经历了与异人族之间的战争之后，激发异人的元素不慎扩散到了全世界，而如今获得异能控制能力的黛西开始积极找寻世界各地进化成异人的人类，并设法协助他们学会控制能力并保护他们。但全世界自从经历了多个外星灾难之后开始对外星生物感到极度恐慌，而由政府创立的新行动小组“高级威胁控制组”却每次都抢先一步找到他们。当考森试图与小组的领导人沟通时，意外得知他们每次找到的顶多只是尸体，于是两方怀疑在他们之间还有另外一伙人马在从中作乱。而一波未平、一波又起，群龙无首的“九头蛇”在沃德的组建下开始另起炉灶，考森不仅要负责调查外星文明来调查异人族，也要试图救出被困在“另外一端”的一分子，甚至世界也再度对神盾局失去了信心。"
+      },
+      "ja": {
+        "overview": "悪の秘密結社ヒドラ、そしてインヒューマンズ(特殊能力者)との死闘の後、シールドのエージェントたちは、新たな任務を担っていた。海に落下して溶け出した未知の物質テリジェン― それがフィッシュオイルに含まれて世の中に出回ることで、世界中で次々とインヒューマンズが覚醒していたのだった。 インヒューマンズの登場で世界は混乱し始める…。スカイは父親に知らされた本名デイジーを名乗り、チームを結成するためにインヒューマンズの保護を試みるが、常に謎の武装集団に先を越されていた。"
+      }
+    },
+    "story_year": "2015-2016",
+    "story_order": 33.7
+  },
+  {
     "tmdb_id": 38472,
     "type": "series",
     "title": "Jessica Jones",
     "slug": "jessica-jones",
+    "series_key": "jessica-jones",
+    "season_number": 1,
     "release_date": "2015-11-20",
     "release_status": "released",
     "chronology_index": 28,
     "phase": "Pre-Phase 4",
     "saga": "Netflix Saga",
-    "runtime_minutes": 780,
+    "runtime_minutes": 698,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 4,
@@ -1252,8 +1385,116 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=nWHUjuJ8zxE",
-    "story_year": "2015-2019",
+    "story_year": "2015",
     "story_order": 33
+  },
+  {
+    "tmdb_id": 61550,
+    "type": "series",
+    "title": "Agent Carter Season 2",
+    "slug": "agent-carter-season-2",
+    "series_key": "agent-carter",
+    "season_number": 2,
+    "release_date": "2016-01-19",
+    "release_status": "released",
+    "chronology_index": 29,
+    "phase": "Phase 3",
+    "saga": "Infinity Saga",
+    "runtime_minutes": 434,
+    "streaming_platform": "Disney+",
+    "canon_level": "extended",
+    "mcu_relevance_score": 5,
+    "retcon_notes": null,
+    "characters": [
+      "Peggy Carter",
+      "Edwin Jarvis",
+      "Daniel Sousa",
+      "Jack Thompson",
+      "Whitney Frost",
+      "Jason Wilkes"
+    ],
+    "teams": [
+      "S.H.I.E.L.D.",
+      "SSR"
+    ],
+    "franchise": "Agent Carter",
+    "poster_url": "https://image.tmdb.org/t/p/w500/h3yPRRiWZk6HrFD2oo3xqpLt6bc.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/MaQ7hbNsiJ30p14UgRdEnXDGMH.jpg",
+    "overview": "Dedicated to the fight against new Atomic Age threats in the wake of World War II, Peggy must now journey from New York City to Los Angeles and she's about to find out that the bright lights of the post-war Hollywood mask a more sinister threat to everyone she is sworn to protect.",
+    "localized": {
+      "nl": {
+        "overview": "Peggy is toegewijd aan de strijd tegen de nieuwe bedreigingen van het atoomtijdperk in de nasleep van de Tweede Wereldoorlog en moet nu van New York City naar Los Angeles reizen om erachter te komen dat de felle lichten van het naoorlogse Hollywood een meer sinistere bedreiging verhullen voor iedereen die ze heeft gezworen te beschermen."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/hTiMqAEeW0EfRUTCHXlxmB3tA2H.jpg",
+        "overview": "Dedicada a lucha contra las nuevas amenazas que surjan de la nueva era atómica tras la Segunda Guerra Mundial, Peggy tendrá que encontrarse a sí misma en el mundo, una vez inicie su nuevo camino desde Nueva York a Los Ángeles. Pero a pesar de sus nuevas amistades, su nueva casa y, tal vez, haber encontrado el amor, su mundo empezará a tambalearse cuando de primera mano conozca una amenaza surgida de uno de los rincones más siniestros de Hollywood, y de la que jurará hacerse cargo, para proteger a sus hallegados y al mundo entero del peligro que se cierne sobre ellos."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/2HVOaDQTSYckt5N2tBVxCS3Nyq2.jpg"
+      },
+      "it": {
+        "overview": "Hayley Atwell torna a vestire i panni dell'eroina Marvel nella serie ispirata alla saga di 'Captain America'."
+      },
+      "zh": {
+        "overview": "《特工卡特》（Marvel’s Agent Carter）第二季转战好莱坞拍摄，演员阵容扩大。Dominic Cooper和Bridget Regan确定回归。Marvel TV今天在纽约漫展上宣布，来自《新闻编辑室》（Newsroom）的Wynn Everett, 以及Lotte Verbeek(The Fault In Our Stars), Currie Graham (Pompeii) 和Reggie Austin(《蛇蝎女佣》Devious Maids)已作为常规加入第二季。"
+      }
+    },
+    "story_year": "1947",
+    "story_order": 4.5
+  },
+  {
+    "tmdb_id": 61889,
+    "type": "series",
+    "title": "Daredevil (Netflix) Season 2",
+    "slug": "daredevil-netflix-season-2",
+    "series_key": "daredevil-netflix",
+    "season_number": 2,
+    "release_date": "2016-03-18",
+    "release_status": "released",
+    "chronology_index": 29.5,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 712,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 7,
+    "retcon_notes": null,
+    "characters": [
+      "Matt Murdock / Daredevil",
+      "Foggy Nelson",
+      "Karen Page",
+      "Elektra",
+      "Punisher / Frank Castle"
+    ],
+    "teams": [],
+    "franchise": "Daredevil",
+    "poster_url": "https://image.tmdb.org/t/p/w500/opHoslNCxkgoCaGhfO66fvCSH83.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/qsnXwGS7KBbX4JLqHvICngtR8qg.jpg",
+    "overview": "Dark forces are tearing Hell's Kitchen apart once again, but this time Daredevil may have to choose between the city and his friends.",
+    "localized": {
+      "es": {
+        "overview": "Justo cuando Matt creía que estaba poniendo en orden la ciudad, nuevas fuerzas surgen en Hell’s Kitchen. Ahora, el hombre sin miedo debe enfrentar a un nuevo adversario, Frank Castle, y a un viejo amor, Elektra Natchios. Frank Castle, un hombre en busca de venganza, renace como The Punisher, capaz de tomar la justicia en sus propias manos. Mientras tanto, Matt debe encontrar un equilibrio entre su deber como abogado y su vida peligrosa como Daredevil en Hell’s Kitchen. La decisión alterará su vida y le ayudará a entender lo que significa ser un héroe."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/tt37OtTjsrCokPnHx0gqamOYhPo.jpg",
+        "overview": "O crime e a violência pairam sobre Hell's Kitchen novamente. Dessa vez, o Demolidor precisa escolher entre a cidade e seus amigos."
+      },
+      "it": {
+        "overview": "Proprio quando Matt pensa di aver riportato un po’  d’ordine in città, a Hell’s Kitchen emergono nuove forze del male. Ora  l’Uomo senza paura deve affrontare un nuovo avversario, Frank Castle, e  anche una vecchia fiamma: Elektra Natchios.\n\nI problemi si  moltiplicano quando Frank Castle ritorna in cerca di vendetta nel  quartiere di Matt, prendendo la giustizia nelle proprie mani, con lo  pseudonimo The Punisher. Nel frattempo Matt deve trovare un equilibrio  tra i suoi doveri nei confronti della comunità in quanto avvocato e la  sua pericolosa vita nei panni del Diavolo di Hell’s Kitchen, trovandosi  di fronte a una scelta cruciale, che lo costringerà a capire veramente  che cosa significhi essere un eroe."
+      },
+      "tr": {
+        "overview": "Karanlık güçler yine Hell’s Kitchen’ı darmadağın etmektedirler ancak bu kez Daredevil, şehir ve arkadaşları arasında bir seçim yapmak zorunda kalabilir."
+      },
+      "ar": {
+        "overview": "تعود قوى مظلمة لتمزّق \"هيلز كيتشن\" من جديد، لكن هذه المرة قد يضطر \"ديرديفل\" للاختيار بين المدينة وأصدقائه."
+      },
+      "zh": {
+        "overview": "菲斯克的残暴统治时期划下句号后，地狱厨房表面上恢复了往日的安宁，但邪恶之根却并未全部去除，一些犯罪余党仍然躲在城市阴暗角落中，准备一举夺下菲斯克留下的势力。然而，螳螂捕蝉、黄雀在后，一个全副武装的神秘侠客“惩罚者”，开始靠一己之力清扫恶势力，但由于暴力手段而引起马特的注意。当马特设法和他接触时，开始慢慢发现他其实受过某种创伤而沦为如此。另一方面，马特的一位“旧情人”突然回归，并说服他一同对抗一个来自日本的神秘组织。马特一边要应对惩罚者的暴力执法，也要尽全力对付潜在的威胁。"
+      }
+    },
+    "story_year": "2015",
+    "story_order": 33.5,
+    "trailer_url": "https://www.youtube.com/watch?v=IMC7H23-sMs"
   },
   {
     "tmdb_id": 271110,
@@ -1324,16 +1565,77 @@
     "story_order": 34
   },
   {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 4",
+    "slug": "agents-of-shield-season-4",
+    "series_key": "agents-of-shield",
+    "season_number": 4,
+    "release_date": "2016-09-20",
+    "release_status": "released",
+    "chronology_index": 31,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 960,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Phil Coulson",
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Alphonso \"Mack\" Mackenzie",
+      "Robbie Reyes / Ghost Rider",
+      "Holden Radcliffe"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/mgyMzTTIFVdKoejD0gKIyaCgWOP.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "Vengeance runs rampant this season as Coulson is a mere agent again, and Daisy has gone rogue after being under Hive's control. How will S.H.I.E.L.D. deal with the arrival of The Ghost Rider?",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/hT0htjtAL79NUNTyRyg9ugto1R.jpg",
+        "overview": "Tras lo sucedido en los Acuerdos de Sokovia, y con Hydra eliminada, S.H.I.E.L.D. ha sido legitimizada otra vez y no necesita volver a operar entre las sombras. Desde que el mundo cree que Coulson está muerto, la organización necesitaba un nuevo director para ser su rostro.  Coulson se encuentra a si mismo de nuevo en el papel de agente y haciendo equipo junto con Mack, y ambos son asignados para seguir y confirmar la presencia de la gente con poderes, los llamados Inhumanos. Han estado intentando encontrar a Daisy/Quake, quien ha desaparecido tras un intento de pagar por sus pecados del pasado. Pero con el mundo creyendo que Daisy es peligrosa que ha derrumbado bancos y puentes, el nuevo Director no tiene reparos en acabar con ella del todo.  La Agente May tiene la tarea de entrenar a un nuevo equipo de especialistas, y Fitz y Simmons han tomado un gran paso en su relación. Pero el nuevo ascenso de Simmons como la Consejera Especial del Director de la Ciencia y la Tecnología, Fitz, al igual que sus otros compañeros, ven difícil confiar en ella desde que se ha convertido en la nueva confidente del director.  Robbie Reyes irrumpirá en las vidas del Agente Coulson y el equipo como un mecánico chatarrero que puede convertir una moneda en una Ghost Rider. ¿Será Robbie un amigo o enemigo de S.H.I.E.L.D., al igual que del resto del mundo? Mientras tanto, Fitz descubre que el genio anti social y amigo Dr. Radcliffe ha comenzado a poner los puntos finales a su nuevo y secreto invento."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/x8WcFuzBkBm0jm6wsv6fxTUB5bv.jpg",
+        "overview": "A vingança corre solta nesta temporada, pois Coulson é um mero agente novamente, e Daisy ficou desonesta depois de estar sob o controle de Hive.  Como a S.H.I.E.L.D. irá lidar com a chegada do Motoqueiro Fantasma?"
+      },
+      "it": {
+        "overview": "Nel tentativo di scongiurare la minaccia dei Life Model Decoys, Daisy e Simmons rimangono intrappolate nella realtà virtuale del Framework, in un mondo molto diverso dal nostro: il controllo è in mano all'organizzazione terroristica Hydra, per la quale lavorano May, Fitz e Daisy, la quale è anche legata sentimentalmente al redivivo Grant Ward. Quanto a Coulson, egli è un insegnante costretto a seguire le linee guida dell'Hydra, che dà la caccia agli Inumani, mentre Simmons è ufficialmente morta. Spetterà a lei e Daisy cercare di riportare tutto alla normalità, ma non sarà facile..."
+      },
+      "tr": {
+        "overview": "Bu sezon intikam hırsı iyice artıyor; Coulson tekrar sıradan bir ajan olurken, Daisy de Hive'ın kontrolü altındayken kendi yoluna gitti. S.H.I.E.L.D., Ghost Rider’ın gelişiyle nasıl başa çıkacak?"
+      },
+      "ar": {
+        "overview": "يجمع العميل فيل كولسون مجموعة صغيرة من العملاء المختارين بعناية فائقة من منظمات تطبيق القانون في جميع أنحاء العالم المعروفة بإسم ش. ي. ل. د. ومعا سوف يحققون بالأشياء الجديدة، الغريبة وغير المعروفة في العالم، يحمون العاديين من غير العاديين."
+      },
+      "zh": {
+        "overview": "“英雄内战”的影响下，神盾局在联合国的规定与《索科维亚协议》的连带责任，回归成为美国政府的直属机构，遵循着未经联合国许可与监督不可擅自行动的约束。这项法案使得众人的行动变得不自在，人工智能的制造也受到不小的冲击。悄悄隐退的黛西，开始利用自己的特殊能力“震波”维持街头秩序，却也造成了市民的恐惧。此举俨然违反联合国的规范，而考森由于卸下局长一职、变回一个普通特工，因此只能无动于衷地听从新上司的安排。与此同时，一个类似于异人的“恶灵骑士”在街头现身，除了黛西想一探究竟外，神盾局也不遗余力，揭开这位私刑者的神秘面纱。另一方面，神盾局之前结识的超人类主义学家霍登·雷德克里夫，开始着手研发另一层次的人工智能，而他的成果也会掀起一场风暴"
+      }
+    },
+    "story_year": "2016-2017",
+    "story_order": 38.5
+  },
+  {
     "tmdb_id": 62126,
     "type": "series",
     "title": "Luke Cage",
     "slug": "luke-cage",
+    "series_key": "luke-cage",
+    "season_number": 1,
     "release_date": "2016-09-30",
     "release_status": "released",
     "chronology_index": 32,
     "phase": "Pre-Phase 4",
     "saga": "Netflix Saga",
-    "runtime_minutes": 780,
+    "runtime_minutes": 704,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 3,
@@ -1377,7 +1679,7 @@
         "overview": "冤罪で服役中に超人的な力と無敵の皮膚を得た男が脱獄し、悪に蝕まれていくハーレムの街を救うため、フード姿の戦うヒーロー、ルーク・ケイジとして立ち上がる。"
       }
     },
-    "story_year": "2016-2018",
+    "story_year": "2016",
     "story_order": 39
   },
   {
@@ -1446,12 +1748,14 @@
     "type": "series",
     "title": "Iron Fist",
     "slug": "iron-fist",
+    "series_key": "iron-fist",
+    "season_number": 1,
     "release_date": "2017-03-17",
     "release_status": "released",
     "chronology_index": 35,
     "phase": "Pre-Phase 4",
     "saga": "Netflix Saga",
-    "runtime_minutes": 780,
+    "runtime_minutes": 726,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 2,
@@ -1498,7 +1802,7 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=f9OKL5no-S0",
-    "story_year": "2017-2018",
+    "story_year": "2017",
     "story_order": 42
   },
   {
@@ -1757,12 +2061,14 @@
     "type": "series",
     "title": "The Punisher",
     "slug": "the-punisher",
+    "series_key": "the-punisher",
+    "season_number": 1,
     "release_date": "2017-11-17",
     "release_status": "released",
     "chronology_index": 40,
     "phase": "Pre-Phase 4",
     "saga": "Netflix Saga",
-    "runtime_minutes": 780,
+    "runtime_minutes": 699,
     "streaming_platform": "Disney+",
     "canon_level": "adjacent",
     "mcu_relevance_score": 3,
@@ -1807,8 +2113,67 @@
       }
     },
     "trailer_url": "https://www.youtube.com/watch?v=s4QV6OZdmWY",
-    "story_year": "2017-2019",
+    "story_year": "2017",
     "story_order": 44
+  },
+  {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 5",
+    "slug": "agents-of-shield-season-5",
+    "series_key": "agents-of-shield",
+    "season_number": 5,
+    "release_date": "2017-12-01",
+    "release_status": "released",
+    "chronology_index": 40.5,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 963,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Phil Coulson",
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Alphonso \"Mack\" Mackenzie",
+      "Elena \"Yo-Yo\" Rodriguez",
+      "Deke Shaw"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/pwZedE4CB3E73lvH9A5yRaszll0.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "Agent Coulson and the team escaped LMD Aida’s Framework and awakened in the real world. Little did they know that Aida was now fully human – and with multiple Inhuman abilities – with the dangerous notion that, with Fitz by her side, she could change the world. After defeating her with the aid of Ghost Rider, the team went out for a celebration but were interrupted by a mysterious man who rendered them frozen. The next thing we see is Coulson onboard a ship … in space. Coulson will discover that some, but not all, of his S.H.I.E.L.D. colleagues were taken with him and placed onboard the ship. As they come in contact with some of the vessel’s inhabitants, it becomes abundantly clear that something has gone terribly awry, and the team will need to figure out their role and delve deeper into this nightmarish mystery to try to right what has gone incredibly wrong.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/tWUkZYrbEtiJIiUjhjCCg61mxsj.jpg",
+        "overview": "El Agente Coulson y el equipo escaparon del Marco de LMD Aida y despertaron en el mundo real. No saben que Aida ahora era completamente humana, y con múltiples habilidades inhumanas, con la peligrosa noción de que, con Fitz a su lado, podría cambiar el mundo. Después de derrotarla con la ayuda de Ghost Rider, el equipo salió para una celebración pero fue interrumpido por un hombre misterioso que los congeló. Lo siguiente que vemos es a Coulson a bordo de un barco ... en el espacio. Coulson descubrirá que algunos, pero no todos, de sus S.H.I.E.L.D. los colegas fueron llevados con él y colocados a bordo del barco. A medida que entran en contacto con algunos de los habitantes de la embarcación, queda muy claro que algo salió terriblemente mal, y el equipo tendrá que descubrir su papel y profundizar en este misterio de pesadilla para tratar de corregir lo que salió increíblemente mal."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/9ihgCIhncSE1fWWPSY2cAVZMsSm.jpg",
+        "overview": "O agente Coulson e a equipe escaparam da estrutura de LMD Aida e despertaram no mundo real.  Mal sabiam eles que Aida agora era totalmente humana – e com múltiplas habilidades Inumanas – com a perigosa noção de que, com Fitz ao seu lado, ela poderia mudar o mundo.  Depois de derrotá-la com a ajuda do Motoqueiro Fantasma, a equipe saiu para uma celebração, mas foi interrompida por um homem misterioso que os congelou.  A próxima coisa que vemos é Coulson a bordo de uma nave... no espaço.  Coulson descobrirá que alguns, mas não todos, de seus membros da S.H.I.E.L.D.  colegas foram levados com ele e colocados a bordo do navio.  À medida que eles entram em contato com alguns dos habitantes do navio, fica claro que algo deu terrivelmente errado, e a equipe precisará descobrir seu papel e se aprofundar nesse mistério de pesadelo para tentar corrigir o que deu incrivelmente errado."
+      },
+      "it": {
+        "overview": "Dopo aver affrontato le vicende legate al Framework lo S.H.I.E.L.D viene inaspettatamente inviato nel futuro, dove la Terra è stata distrutta e i pochi rimasti vivono in schiavitù. La squadra dovrà affrontare varie sfide, ma riusciranno a tornare nel loro tempo. Sarà così che tenteranno di cambiare il corso degli eventi, per evitare che il loop temporale si ripeta e la fine del mondo avvenga ancora una volta."
+      },
+      "tr": {
+        "overview": "Phil Coulson ve ekibi, Dünya'nın yok edilmesinin ardından 2091 yılında distopik bir gelecek uzay istasyonuna kaçırılır ve daha sonra bu zaman çizgisinin günümüzde gerçekleşmesini engellemeye çalışırlar."
+      },
+      "ar": {
+        "overview": "بعد الاستيقاظ من الموسم الرابع ، يجد كولسون وزملاؤه أنفسهم على متن سفينة فضائية. وعند التواصل مع البعض من سكانها ، يصبح من الواضح أن شيئًا ما قد انحرف بشكل رهيب وأن الفريق سيحتاج إلى معرفة دوره في هذا الكابوس."
+      },
+      "zh": {
+        "overview": "在太空中，考森发现，他的一些神盾局同事被带上了飞船。而当他们与船上的一些居民接触时，事情已经出了大问题，团队需要弄清楚他们的角色，并深入研究这个噩梦般的谜团，试图纠正问题的根源。"
+      }
+    },
+    "story_year": "2017-2018",
+    "story_order": 46.3
   },
   {
     "tmdb_id": 284054,
@@ -1872,6 +2237,54 @@
     "trailer_url": "https://www.youtube.com/watch?v=xjDjIWPwcPU",
     "story_year": "2016",
     "story_order": 37
+  },
+  {
+    "tmdb_id": 38472,
+    "type": "series",
+    "title": "Jessica Jones Season 2",
+    "slug": "jessica-jones-season-2",
+    "series_key": "jessica-jones",
+    "season_number": 2,
+    "release_date": "2018-03-08",
+    "release_status": "released",
+    "chronology_index": 41.5,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 673,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Jessica Jones",
+      "Trish Walker",
+      "Malcolm Ducasse",
+      "Jeri Hogarth",
+      "Alisa Jones"
+    ],
+    "teams": [],
+    "franchise": "Jessica Jones",
+    "poster_url": "https://image.tmdb.org/t/p/w500/tKirVNmDmwYjqehjPpyjr1n3U2F.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/fjEOQhzZk2Or7VYUBeMx5ZIwU95.jpg",
+    "overview": "Drowning in anger, Jessica Jones is forced to reckon with her past, her powers and her newfound fame as she dishes out her own messy form of justice. Finally ready to face her past, Jessica hunts down the source of her powers and uncovers a link to a shadowy killer who's terrorizing the city.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/sJufY9n3m7hXQBk9ezBrf3FKQ5T.jpg",
+        "overview": "La segunda temporada de esta inusual heroína de Marvel gira en torno a la culpa, a la soledad de quien no puede superar haber sobrepasado el límite y que, como siempre hace, recurre al alcohol, al sexo ocasional con desconocidos y al gesto torcido para alejar unos fantasmas que son parte de su idiosincrasia. Jessica Jones no es una superheroína porque no quiere serlo. Su único anhelo es intentar mitigar el dolor que la acompaña desde ese accidente de coche del que se culpa en el que falleció su familia. Debió morir con ellos. Eso cree y eso lleva deseando 17 años. Se castiga sumergiéndose en whisky y alejando a todo aquel que intentar romper la coraza de dureza simulada con la que se autoprotege. La fortaleza de Jessica Jones es solo física. Por dentro está más destrozada de lo que es capaz de reconocer. Con su hoja de vida, no es para menos.\n\nHuérfana en plena adolescencia y manipulada por un ser como Kilgrave (David Tennant) que la manejó a su antojo convirtiéndola en amante forzosa y asesina inconsciente, su dramática biografía no ha hecho más que alimentar ese temperamento huraño que se gasta. Muchos ven en ella a una superheroína que salvó a la ciudad de Nueva York de un monstruo como Kilgrave. Ella solo ve, solo se siente, como una asesina. Esta vez (salvo aparición más allá del quinto capítulo), no existe un villano tan perturbador y sólido como el de la primera entrega que tan buenas críticas le generó en su día. Quizá se eche en falta en los primeros episodios, pero acaba por olvidarse su ausencia. Su apuesta más por el género de investigación, con una Jessica Jones al frente de Alias más hosca que nunca, funciona. Mientras intenta pasar página se mete de lleno en su propio caso, averiguar quién experimentó con ella y la convirtió en algo que ni siquiera ella misma sabe qué es. Sus poderes la persiguen. Quiera o no quiera, son parte de ella."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/lwqvBhe3clcDGeDo1HPNRPexNgZ.jpg",
+        "overview": "Jessica encara mais fantasmas do passado enquanto procura a fonte de seus poderes e enfrenta um misterioso e poderoso assassino."
+      },
+      "tr": {
+        "overview": "Güçlerinin kaynağının peşine düşen Jessica, geçmişindeki olumsuzluklara karşı mücadele eder ve son derece güçlü, gizemli bir katille yüzleşir."
+      },
+      "zh": {
+        "overview": "纽约私人女侦探杰茜卡·琼斯在干掉了她的“噩梦”紫人后，开始重拾生活，然而她在整个城市却被称为超级杀手。一个新的案件让她很不情愿去找出，她面对的将是谁？这需要深入挖掘她的过去，探寻其中的未知原因。"
+      }
+    },
+    "story_year": "2017",
+    "story_order": 44.1
   },
   {
     "tmdb_id": 299536,
@@ -1945,6 +2358,51 @@
     "story_order": 46
   },
   {
+    "tmdb_id": 62126,
+    "type": "series",
+    "title": "Luke Cage Season 2",
+    "slug": "luke-cage-season-2",
+    "series_key": "luke-cage",
+    "season_number": 2,
+    "release_date": "2018-06-22",
+    "release_status": "released",
+    "chronology_index": 43,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 763,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 3,
+    "retcon_notes": null,
+    "characters": [
+      "Luke Cage",
+      "Misty Knight",
+      "Mariah Dillard",
+      "Shades",
+      "Bushmaster",
+      "Tilda Johnson"
+    ],
+    "teams": [],
+    "franchise": "Luke Cage",
+    "poster_url": "https://image.tmdb.org/t/p/w500/quTfV803fGaSADzTeEqCbIZnt9d.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/bJOmop22SGTHPo1tiuVAFf4U7B9.jpg",
+    "overview": "As his fame and responsibility soar, Luke Cage finds his life upended by a mysterious newcomer with powers of his own -- and a plan to take over Harlem.",
+    "localized": {
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/c5fdJHwr8tSNNvANaNa6OYABgUK.jpg",
+        "overview": "Famoso e cheio de responsabilidades, Luke vai precisar manter a calma para enfrentar um inimigo que também tem seus próprios poderes e um plano para dominar o Harlem."
+      },
+      "it": {
+        "overview": "Mentre fama e responsabilità crescono, la vita di Luke Cage è sconvolta da un misterioso personaggio dotato di poteri speciali e con un piano per conquistare Harlem."
+      },
+      "zh": {
+        "overview": "卢克在洗脱罪名后，成为了哈莱姆地区的红人，刀枪不入的能力使他名声在外。但名气过大只会增加他保护社区的难度，随着新的强大反派Bushmaster的出现，卢克将面临更严峻的考验。"
+      }
+    },
+    "story_year": "2017",
+    "story_order": 44.2
+  },
+  {
     "tmdb_id": 363088,
     "type": "movie",
     "title": "Ant-Man and the Wasp",
@@ -2002,6 +2460,165 @@
     "trailer_url": "https://www.youtube.com/watch?v=UUkn-enk2RU",
     "story_year": "2018",
     "story_order": 45
+  },
+  {
+    "tmdb_id": 62127,
+    "type": "series",
+    "title": "Iron Fist Season 2",
+    "slug": "iron-fist-season-2",
+    "series_key": "iron-fist",
+    "season_number": 2,
+    "release_date": "2018-09-07",
+    "release_status": "released",
+    "chronology_index": 45,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 526,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 2,
+    "retcon_notes": null,
+    "characters": [
+      "Danny Rand / Iron Fist",
+      "Colleen Wing",
+      "Ward Meachum",
+      "Joy Meachum",
+      "Davos",
+      "Mary Walker",
+      "Misty Knight"
+    ],
+    "teams": [],
+    "franchise": "Iron Fist",
+    "poster_url": "https://image.tmdb.org/t/p/w500/vXYvfCWvz5W0rErCpNIq09urhzW.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/cuckn6IFp9OKu9H8AgD0iEANxhc.jpg",
+    "overview": "As a gang war brews in New York's Chinatown, Danny and Colleen strive to protect the innocent while battling fearsome enemies both old and new.",
+    "localized": {
+      "es": {
+        "overview": "La temporada 2 avanza en la transformación de Danny, un personaje con una historia de madurez como un pez fuera del agua que se abre camino en un mundo nuevo y duro, luchando para descubrir quién es. Esta temporada, Danny ha prometido que con la partida de Matt Murdock, dará un paso al frente y protegerá su ciudad. Pero un giro siniestro en la trama amenaza su propia identidad y debe conquistar a sus villanos para proteger la ciudad y las personas que tiene cerca de su corazón."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/ll2aRPjf0tc4g0oXn7KKTHaQFFP.jpg",
+        "overview": "Em Nova York, uma guerra entre gangues de Chinatown se aproxima. Enquanto isso, Danny e Colleen lutam para proteger inocentes e combater velhos e novos inimigos."
+      },
+      "tr": {
+        "overview": "New York'taki Chinatown'da bir çete savaşı yaklaşırken Danny ve Colleen bir yandan eski ve yeni düşmanlarla savaşıyor, diğer yandan da masumları korumak için uğraşıyor."
+      },
+      "zh": {
+        "overview": "当一场帮派战争在纽约唐人街酝酿时，丹尼和科琳努力保护无辜者，同时与新老可怕的敌人作战。"
+      }
+    },
+    "story_year": "2017-2018",
+    "story_order": 44.3,
+    "trailer_url": "https://www.youtube.com/watch?v=LS9jlm9kxbI"
+  },
+  {
+    "tmdb_id": 61889,
+    "type": "series",
+    "title": "Daredevil (Netflix) Season 3",
+    "slug": "daredevil-netflix-season-3",
+    "series_key": "daredevil-netflix",
+    "season_number": 3,
+    "release_date": "2018-10-19",
+    "release_status": "released",
+    "chronology_index": 45.5,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 676,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 7,
+    "retcon_notes": null,
+    "characters": [
+      "Matt Murdock / Daredevil",
+      "Kingpin / Wilson Fisk",
+      "Foggy Nelson",
+      "Karen Page",
+      "Bullseye",
+      "Ray Nadeem"
+    ],
+    "teams": [],
+    "franchise": "Daredevil",
+    "poster_url": "https://image.tmdb.org/t/p/w500/zH6sgePlr1XX0jSZypbfQmr70Lf.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/qsnXwGS7KBbX4JLqHvICngtR8qg.jpg",
+    "overview": "Missing for months, Matt Murdock reemerges a broken man, putting into question his future as both vigilante Daredevil and lawyer Matthew Murdock. But when his archenemy Wilson Fisk is released from prison, Matt must choose between hiding from the world, or embracing his destiny as a hero.",
+    "localized": {
+      "es": {
+        "overview": "Desaparecido durante meses, Matt Murdock resurge a un hombre roto, poniendo en duda su futuro como vigilante Daredevil y abogado Matthew Murdock. Pero cuando su archienemigo Wilson Fisk es liberado de la prisión, Matt debe elegir entre esconderse del mundo o abrazar su destino como héroe."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/x7zUHG5cko4ZXQO2209Qc2aoyrc.jpg",
+        "overview": "Com Wilson Fisk recuperando poder, Matt Murdock ressurge do caos em que se transformou sua vida preparado para fazer o que for preciso para proteger Hell's Kitchen."
+      },
+      "it": {
+        "overview": "Con Wilson Fisk che riguadagna terreno, Matt Murdock cerca di risorgere dalle ceneri della sua vita, pronto a fare tutto il possibile per proteggere Hell's Kitchen."
+      },
+      "tr": {
+        "overview": "Sarsılan Matt Murdock, Wilson Fisk'in gücünü tekrar kazanmasının ardından küllerinden yeniden doğar. O, Hell's Kitchen'ı korumak için gereken her şeyi yapmaya hazırdır."
+      },
+      "ar": {
+        "overview": "بعد اختفائه لعدة أشهر، يعود \"مات موردوك\" شخصًا محطمًا، ليصبح مستقبله كـ\"ديرديفل\" ومحامٍ \"ماثيو موردوك\" موضع شك. ومع الإفراج عن عدوه اللدود \"ويلسون فيسك\" من السجن، يجد نفسه أمام خيارٍ صعب: الاختباء من العالم أو تقبّل مصيره كبطل."
+      },
+      "zh": {
+        "overview": "失踪数月之后，意志消沉的马特·默多克再度现身，并开始质疑自己“义警”夜魔侠和律师的双重身份。他的劲敌威尔森·菲斯克却在此时使计出狱。马特是继续逃避世界或是作为英雄接受自己的命运，他必须做出选择。"
+      }
+    },
+    "story_year": "2017",
+    "story_order": 44.4,
+    "trailer_url": "https://www.youtube.com/watch?v=n83s6NO1NE0"
+  },
+  {
+    "tmdb_id": 67178,
+    "type": "series",
+    "title": "The Punisher Season 2",
+    "slug": "the-punisher-season-2",
+    "series_key": "the-punisher",
+    "season_number": 2,
+    "release_date": "2019-01-18",
+    "release_status": "released",
+    "chronology_index": 45.75,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 685,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 3,
+    "retcon_notes": null,
+    "characters": [
+      "Punisher / Frank Castle",
+      "Billy Russo / Jigsaw",
+      "Dinah Madani",
+      "John Pilgrim",
+      "Amy Bendix"
+    ],
+    "teams": [],
+    "franchise": "Punisher",
+    "poster_url": "https://image.tmdb.org/t/p/w500/agNYq5XZnGfmYetUMyyM2RdPY70.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/jBGjbSDRxOEudW9rmQbWDzJUKq9.jpg",
+    "overview": "Frank strives to protect a teenager caught in a sinister conspiracy while doing whatever it takes -- and then some -- to end Russo once and for all.",
+    "localized": {
+      "nl": {
+        "overview": "Frank streeft ernaar een tiener te beschermen die verstrikt is geraakt in een sinistere samenzwering, terwijl hij er alles aan doet, en nog wat, om Russo voor eens en voor altijd te beëindigen."
+      },
+      "es": {
+        "overview": "Frank Castle, ex marine convertido en vigilante, llevaba una vida tranquila en la carretera hasta que, de repente, tiene que salvar a una joven chica de ser asesinada. A medida que se ve envuelto en el misterio que rodea a la joven y a aquellos que persiguen la información que ella posee, Castle atrae un nuevo objetivo a su espalda mientras nuevos y viejos enemigos le obligan a enfrentarse a si debe aceptar su destino y abrazar la vida como \"El Castigador\"."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/hKPDE2pDlA7dOwuf05uTFUjDxxX.jpg",
+        "overview": "Enquanto tenta proteger uma adolescente envolvida em uma conspiração sinistra, Frank está disposto a tudo para destruir Russo de uma vez por todas."
+      },
+      "it": {
+        "overview": "Frank cerca di proteggere un adolescente coinvolto in un oscuro complotto mentre fa di tutto e di più pur di distruggere definitivamente Russo."
+      },
+      "ar": {
+        "overview": "يسعى فرانك جاهداً لحماية مراهق متورط في مؤامرة شريرة، بينما يفعل كل ما يلزم - وأكثر من ذلك - لإنهاء روسو نهائياً."
+      },
+      "zh": {
+        "overview": "弗兰克努力保护一名身陷邪恶阴谋的少年，同时不计一切代价也要和鲁索做个了断。"
+      }
+    },
+    "story_year": "2018",
+    "story_order": 46.1,
+    "trailer_url": "https://www.youtube.com/watch?v=jrLhP5sK2wI"
   },
   {
     "tmdb_id": 299537,
@@ -2135,6 +2752,111 @@
     "story_order": 47
   },
   {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 6",
+    "slug": "agents-of-shield-season-6",
+    "series_key": "agents-of-shield",
+    "season_number": 6,
+    "release_date": "2019-05-10",
+    "release_status": "released",
+    "chronology_index": 48,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 576,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Alphonso \"Mack\" Mackenzie",
+      "Elena \"Yo-Yo\" Rodriguez",
+      "Deke Shaw",
+      "Sarge",
+      "Enoch"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/QU0NjcvDonZLKhjRuxRv6AVo5l.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "Last season, the team leaped forward in time to a dystopian future they soon realized must be prevented. While facing multiple timelines and new enemies from faraway planets, they found family, friends, teammates and the courage to pull off their biggest challenge yet. Their next challenge? Coming to grips with the knowledge that bending the laws of space and time may have saved the planet, but it couldn’t save Fitz or Coulson.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/urAj6kEhPKDAl3GlsYv2i7OJrc6.jpg"
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/6WwFZ5oOirY3JrfmRXlgnlYfanD.jpg",
+        "overview": "Na temporada passada, a equipe avançou no tempo para um futuro distópico que logo percebeu que deveria ser evitado.  Ao enfrentar várias linhas do tempo e novos inimigos de planetas distantes, eles encontraram familiares, amigos, companheiros de equipe e a coragem de realizar seu maior desafio até agora.  Seu próximo desafio?  Lidar com o conhecimento de que dobrar as leis do espaço e do tempo pode ter salvado o planeta, mas não poderia salvar Fitz ou Coulson."
+      },
+      "it": {
+        "overview": "Dopo la morte di Coulson, la squadra dovrà affrontare un nuovo nemico, con le sembianze del loro defunto capo, ma che nasconde un segreto riguardante le sue origini. Nel mentre, nello spazio, parte della squadra è alla ricerca di Fitz; una volta ricongiunti, dovranno combattere per salvare il mondo da un'invasione."
+      },
+      "ar": {
+        "overview": "يجمع العميل فيل كولسون مجموعة صغيرة من العملاء المختارين بعناية فائقة من منظمات تطبيق القانون في جميع أنحاء العالم المعروفة بإسم ش. ي. ل. د. ومعا سوف يحققون بالأشياء الجديدة، الغريبة وغير المعروفة في العالم، يحمون العاديين من غير العاديين."
+      },
+      "zh": {
+        "overview": "上一季中，团队穿越时空，来到了一个他们很快意识到必须阻止的反乌托邦未来。面对多个时间线和来自遥远星球的新敌人，他们找到了家人、朋友、队友，并鼓起勇气完成了迄今为止最大的挑战。他们的下一个挑战是什么？他们意识到，扭曲空间和时间定律也许可以拯救地球，但无法拯救菲兹或科尔森。"
+      }
+    },
+    "story_year": "2019",
+    "story_order": 46.6
+  },
+  {
+    "tmdb_id": 38472,
+    "type": "series",
+    "title": "Jessica Jones Season 3",
+    "slug": "jessica-jones-season-3",
+    "series_key": "jessica-jones",
+    "season_number": 3,
+    "release_date": "2019-06-14",
+    "release_status": "released",
+    "chronology_index": 48.5,
+    "phase": "Pre-Phase 4",
+    "saga": "Netflix Saga",
+    "runtime_minutes": 659,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": null,
+    "characters": [
+      "Jessica Jones",
+      "Trish Walker",
+      "Malcolm Ducasse",
+      "Jeri Hogarth",
+      "Erik Gelden",
+      "Gregory Sallinger"
+    ],
+    "teams": [],
+    "franchise": "Jessica Jones",
+    "poster_url": "https://image.tmdb.org/t/p/w500/dOPx3bj3x6eXYXQJUUIHXvWRSSB.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/fjEOQhzZk2Or7VYUBeMx5ZIwU95.jpg",
+    "overview": "Jessica matches wits with a calculating serial killer, and a newly powered Trish goes to extremes to stamp out evil.",
+    "localized": {
+      "es": {
+        "overview": "En la temporada final, Jessica combina el ingenio con un asesino en serie calculador, y una Trish recién potenciada llega a los extremos para acabar con el mal."
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/tXieZw7BX2YccPzj7mVCnjsUoes.jpg",
+        "overview": "Na temporada final, Jessica terá de usar toda a sua inteligência contra um assassino calculista, e Trish usará seus novos poderes ao limite para exterminar o mal."
+      },
+      "tr": {
+        "overview": "Son sezonda, Jessica kurnaz bir seri katille boy ölçüşür ve yeni güç kazanmış olan Trish, kötülüğü ortadan kaldırmak uğruna her yolu dener."
+      },
+      "zh": {
+        "overview": "当杰茜卡与一个很有才智的精神变态者相遇时，她和崔西必须修复她们破裂的关系，然后联合起来击败对手。但一个毁灭性的损失揭示出她们相互矛盾的英雄主义思想，由此她们走上了冲突的道路，而这将永远改变她们两人。"
+      }
+    },
+    "story_year": "2018",
+    "story_order": 46.2,
+    "trailer_url": "https://www.youtube.com/watch?v=kxuPZOCFCd0"
+  },
+  {
     "tmdb_id": 429617,
     "type": "movie",
     "title": "Spider-Man: Far From Home",
@@ -2193,6 +2915,63 @@
     "trailer_url": "https://www.youtube.com/watch?v=LFoz8ZJWmPs",
     "story_year": "2024",
     "story_order": 56
+  },
+  {
+    "tmdb_id": 1403,
+    "type": "series",
+    "title": "Agents of S.H.I.E.L.D. Season 7",
+    "slug": "agents-of-shield-season-7",
+    "series_key": "agents-of-shield",
+    "season_number": 7,
+    "release_date": "2020-05-27",
+    "release_status": "released",
+    "chronology_index": 50,
+    "phase": "Phase 1-5",
+    "saga": "ABC Saga",
+    "runtime_minutes": 573,
+    "streaming_platform": "Disney+",
+    "canon_level": "adjacent",
+    "mcu_relevance_score": 4,
+    "retcon_notes": "Begon als MCU-canon maar divergeerde door tijdreizen. Canon-status is onduidelijk.",
+    "retcon_mention_slugs": [],
+    "characters": [
+      "Phil Coulson",
+      "Daisy Johnson / Quake",
+      "Melinda May",
+      "Leo Fitz",
+      "Jemma Simmons",
+      "Alphonso \"Mack\" Mackenzie",
+      "Elena \"Yo-Yo\" Rodriguez",
+      "Deke Shaw",
+      "Enoch"
+    ],
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "franchise": "S.H.I.E.L.D.",
+    "poster_url": "https://image.tmdb.org/t/p/w500/qM95u55G8xVyfgoSZ2qTlY3MDl6.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/iWopHyAvuIDjGX10Yc3nn6UEebW.jpg",
+    "overview": "Coulson and the Agents of S.H.I.E.L.D. are thrust backward in time and stranded in 1931 New York City. With the all-new Zephyr set to time-jump at any moment, the team must hurry to find out exactly what happened. If they fail, it would mean disaster for the past, present and future of the world.",
+    "localized": {
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/5pllFFU2KKsPSJQGG7bdef5fWUi.jpg"
+      },
+      "pt": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/jkWFOh8Z3GbagXQxi9bUDB79piO.jpg",
+        "overview": "Coulson e os Agentes da S.H.I.E.L.D.  são empurrados para trás no tempo e presos em 1931 na cidade de Nova York.  Com o novo Zephyr pronto para saltar no tempo a qualquer momento, a equipe deve se apressar para descobrir exatamente o que aconteceu.  Se eles falharem, isso significaria um desastre para o passado, presente e futuro do mundo."
+      },
+      "it": {
+        "overview": "Settimo e ultimo capitolo della saga dedicata agli agenti segreti dell'universo Marvel, che viaggiano nel tempo per cercare di impedire l'invasione della Terra da parte dei bellicosi alieni Chronicom."
+      },
+      "ar": {
+        "overview": "يجمع العميل فيل كولسون مجموعة صغيرة من العملاء المختارين بعناية فائقة من منظمات تطبيق القانون في جميع أنحاء العالم المعروفة بإسم ش. ي. ل. د. ومعا سوف يحققون بالأشياء الجديدة، الغريبة وغير المعروفة في العالم، يحمون العاديين من غير العاديين."
+      },
+      "zh": {
+        "overview": "神盾局特工穿越时空，试图阻止长生人入侵地球。"
+      }
+    },
+    "story_year": "Onbekend",
+    "story_order": 47.5
   },
   {
     "tmdb_id": 85271,

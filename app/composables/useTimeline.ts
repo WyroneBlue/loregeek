@@ -8,6 +8,7 @@ import {
     groupByPhase,
     pruneFilters,
     sagasIn,
+    seasonsOf,
     selectHereSlug,
     selectMissedSlugs,
     sortTitles,
@@ -18,10 +19,19 @@ import {
 } from '#shared/catalog'
 import type { McuTitle, PhaseLabel, Saga, TitleType } from '#shared/schemas'
 
+/** Where a season sits in its show, with one block per season. */
+export interface TimelineSeason {
+    number: number
+    total: number
+    blocks: Array<{ number: number, watched: boolean }>
+}
+
 export interface TimelineItem {
     title: McuTitle
     status: TitleStatus
     meta: string
+    /** Null for films and shows without separate seasons. */
+    season: TimelineSeason | null
     here: boolean
     /** Passed without watching: open or queued, before the last watched title (not skipped). */
     missed: boolean
@@ -99,9 +109,19 @@ export function useTimeline() {
         return index === hereIndex.value ? 'here' : 'todo'
     }
 
+    function season(title: McuTitle): TimelineSeason | null {
+        const all = seasonsOf(modeTitles.value, title.series_key)
+        if (all.length < 2 || !title.season_number) return null
+        return {
+            number: title.season_number,
+            total: all.length,
+            blocks: all.map(entry => ({ number: entry.season_number ?? 0, watched: progress.statusOf(entry.slug) === 'watched' })),
+        }
+    }
+
     function item(title: McuTitle): TimelineItem {
         const here = title.slug === hereSlug.value
-        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), here, missed: missedSlugs.value.has(title.slug), line: lineFor(title.slug) }
+        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), season: season(title), here, missed: missedSlugs.value.has(title.slug), line: lineFor(title.slug) }
     }
 
     const items = computed(() => filtered.value.map(item))

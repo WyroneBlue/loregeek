@@ -85,7 +85,8 @@
             "queued": "Nella tua coda",
             "skipped": "Saltato · non conta",
             "missed": "Perso",
-            "released": "uscito nel {year}"
+            "released": "uscito nel {year}",
+            "season": "Stagione {n} di {total}"
         },
         "empty": {
             "title": "Nessun titolo con questi filtri",

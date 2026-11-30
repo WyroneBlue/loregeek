@@ -85,7 +85,8 @@
             "queued": "Na sua fila",
             "skipped": "Pulado · não conta",
             "missed": "Perdido",
-            "released": "lançado em {year}"
+            "released": "lançado em {year}",
+            "season": "Temporada {n} de {total}"
         },
         "empty": {
             "title": "Nenhum título com esses filtros",

@@ -24,9 +24,9 @@ describe('seed mapping', () => {
         expect(() => idFor('not-a-title', slugToId, 'test')).toThrow(/not-a-title/)
     })
 
-    it('maps all 106 titles to the mcu environment, keeping universe_code for multiverse titles', () => {
+    it('maps all 120 titles to the mcu environment, keeping universe_code for multiverse titles', () => {
         const rows = buildTitleRows(allTitles, 7)
-        expect(rows).toHaveLength(106)
+        expect(rows).toHaveLength(120)
         expect(rows.every(r => r.franchise_id === 7)).toBe(true)
         expect(rows.filter(r => r.universe_code !== null)).toHaveLength(27)
         expect(rows.find(r => r.slug === 'logan-fox')?.universe_code).toBe('fox-verse')
@@ -41,7 +41,7 @@ describe('seed mapping', () => {
         expect(buildTitleRows(allTitles, 1).every(r => r.retconned_by === null)).toBe(true)
         const second = buildTitleRows(allTitles, 1, slugToId)
         expect(second.find(r => r.slug === 'spider-man-brand-new-day')?.retconned_by).toEqual([slugToId.get('spider-man-no-way-home')])
-        expect(second.find(r => r.slug === 'agents-of-shield')?.retconned_by).toEqual([])
+        expect(second.find(r => r.slug === 'agents-of-shield-season-7')?.retconned_by).toEqual([])
         expect(second.find(r => r.slug === 'thor')?.retconned_by).toBeNull()
     })
 

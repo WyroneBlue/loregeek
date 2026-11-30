@@ -39,7 +39,10 @@
             "selectAll": "勾选 {phase} 的全部作品",
             "clearAll": "取消勾选 {phase} 的全部作品",
             "titles": "{phase} 中的作品",
-            "saved": "尚未选择任何作品 | 已选 {n} 部 · 已保存在此设备上 | 已选 {n} 部 · 已保存在此设备上"
+            "saved": "尚未选择任何作品 | 已选 {n} 部 · 已保存在此设备上 | 已选 {n} 部 · 已保存在此设备上",
+            "seasons": "《{title}》各季",
+            "season": "第 {n} 季",
+            "seasonShort": "第{n}季"
         },
         "spoilers": {
             "title": "你如何对待剧透？",

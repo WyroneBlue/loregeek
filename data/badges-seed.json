@@ -158,27 +158,27 @@
   {
     "code": "half_way",
     "name": "Halfway There",
-    "description": "Watch 34 of the 67 main story titles.",
+    "description": "Watch 34 of the 68 main story titles.",
     "icon": "half",
     "category": "milestone",
     "xp": 200,
     "rule": {
       "type": "watch_count",
       "count": 34,
-      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "the-avengers", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "the-guardians-of-the-galaxy-holiday-special", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "what-if-season-2", "echo", "deadpool-and-wolverine", "agatha-all-along", "what-if-season-3", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "the-avengers", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "agent-carter-season-2", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "the-guardians-of-the-galaxy-holiday-special", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "what-if-season-2", "echo", "deadpool-and-wolverine", "agatha-all-along", "what-if-season-3", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
     },
     "sort_order": 13
   },
   {
     "code": "infinity_saga",
     "name": "Infinity Saga",
-    "description": "Watch all 29 Infinity Saga titles.",
+    "description": "Watch all 30 Infinity Saga titles.",
     "icon": "infinity",
     "category": "milestone",
     "xp": 200,
     "rule": {
       "type": "watch_all",
-      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "one-shot-a-funny-thing-happened-on-the-way-to-thors-hammer", "the-avengers", "one-shot-item-47", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home"]
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "one-shot-a-funny-thing-happened-on-the-way-to-thors-hammer", "the-avengers", "one-shot-item-47", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "agent-carter-season-2", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home"]
     },
     "sort_order": 14
   },
@@ -218,13 +218,13 @@
   {
     "code": "completionist",
     "name": "Completionist",
-    "description": "Watch all 67 main story titles.",
+    "description": "Watch all 68 main story titles.",
     "icon": "trophy",
     "category": "milestone",
     "xp": 200,
     "rule": {
       "type": "watch_all",
-      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "the-avengers", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "the-guardians-of-the-galaxy-holiday-special", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "what-if-season-2", "echo", "deadpool-and-wolverine", "agatha-all-along", "what-if-season-3", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
+      "slugs": ["iron-man", "the-incredible-hulk", "iron-man-2", "thor", "captain-america-the-first-avenger", "one-shot-the-consultant", "the-avengers", "iron-man-3", "one-shot-agent-carter", "thor-the-dark-world", "one-shot-all-hail-the-king", "captain-america-the-winter-soldier", "guardians-of-the-galaxy", "agent-carter", "avengers-age-of-ultron", "ant-man", "agent-carter-season-2", "captain-america-civil-war", "doctor-strange", "guardians-of-the-galaxy-vol-2", "spider-man-homecoming", "thor-ragnarok", "black-panther", "avengers-infinity-war", "ant-man-and-the-wasp", "captain-marvel", "avengers-endgame", "spider-man-far-from-home", "wandavision", "the-falcon-and-the-winter-soldier", "loki", "black-widow", "what-if", "shang-chi-and-the-legend-of-the-ten-rings", "eternals", "hawkeye", "spider-man-no-way-home", "moon-knight", "doctor-strange-in-the-multiverse-of-madness", "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever", "the-guardians-of-the-galaxy-holiday-special", "ant-man-and-the-wasp-quantumania", "guardians-of-the-galaxy-vol-3", "secret-invasion", "loki-season-2", "the-marvels", "what-if-season-2", "echo", "deadpool-and-wolverine", "agatha-all-along", "what-if-season-3", "your-friendly-neighborhood-spider-man", "captain-america-brave-new-world", "daredevil-born-again", "thunderbolts", "ironheart", "the-fantastic-four-first-steps", "eyes-of-wakanda", "marvel-zombies", "wonder-man", "daredevil-born-again-season-2", "the-punisher-one-last-kill", "spider-man-brand-new-day", "avengers-doomsday", "avengers-secret-wars"]
     },
     "sort_order": 17
   }

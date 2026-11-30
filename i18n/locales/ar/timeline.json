@@ -85,7 +85,8 @@
             "queued": "في قائمة انتظارك",
             "skipped": "تم التخطي · لا يُحتسب",
             "missed": "فاتك",
-            "released": "إصدار {year}"
+            "released": "إصدار {year}",
+            "season": "الموسم {n} من {total}"
         },
         "empty": {
             "title": "لا أعمال بعوامل التصفية هذه",

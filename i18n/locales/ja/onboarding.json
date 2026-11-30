@@ -39,7 +39,10 @@
             "selectAll": "{phase}をすべて選択",
             "clearAll": "{phase}の選択をすべて解除",
             "titles": "{phase}の作品",
-            "saved": "まだ選択されていません | {n}作品を選択 · この端末に保存済み | {n}作品を選択 · この端末に保存済み"
+            "saved": "まだ選択されていません | {n}作品を選択 · この端末に保存済み | {n}作品を選択 · この端末に保存済み",
+            "seasons": "{title}のシーズン",
+            "season": "シーズン{n}",
+            "seasonShort": "S{n}"
         },
         "spoilers": {
             "title": "ネタバレはどうしますか？",

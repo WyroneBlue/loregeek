@@ -36,40 +36,68 @@
         </div>
 
         <ul class="grid grid-cols-3 gap-3 desktop:grid-cols-6 desktop:gap-4" :aria-label="$t('onboarding.watched.titles', { phase: phaseName })" data-testid="pick-grid">
-            <li v-for="title in current" :key="title.slug">
+            <li v-for="card in cards" :key="card.lead.slug">
+                <!-- Show with several seasons: the poster ticks all of them, the chips one each. -->
                 <button
                     type="button"
-                    :aria-pressed="isPicked(title.slug)"
+                    :aria-pressed="cardState(card)"
                     class="group flex w-full flex-col gap-2 text-start desktop:gap-2.5"
-                    :data-testid="`pick-${title.slug}`"
-                    @click="$emit('toggle', title.slug)"
+                    :data-testid="`pick-${card.lead.slug}`"
+                    @click="toggleCard(card)"
                 >
                     <span
                         :class="[
                             'relative block w-full overflow-hidden rounded-poster border-2 transition-colors duration-150',
-                            isPicked(title.slug) ? 'border-accent' : 'border-transparent group-hover:border-border-strong',
+                            cardState(card) === false ? 'border-transparent group-hover:border-border-strong' : 'border-accent',
                         ]"
                     >
-                        <UiPoster :src="title.poster_url" alt="" size="fill" />
+                        <UiPoster :src="card.lead.poster_url" alt="" size="fill" />
                         <span
-                            v-if="isPicked(title.slug)"
+                            v-if="cardState(card) !== false"
                             class="absolute start-1.5 top-1.5 inline-flex size-6.5 items-center justify-center rounded-full bg-accent text-on-accent desktop:start-2 desktop:top-2 desktop:size-7"
                             aria-hidden="true"
                         >
-                            <Check class="size-4 desktop:size-4.5" />
+                            <component :is="cardState(card) === 'mixed' ? Minus : Check" class="size-4 desktop:size-4.5" />
                         </span>
                     </span>
-                    <span :class="['line-clamp-2 text-meta desktop:text-sm', isPicked(title.slug) ? 'font-semibold text-fg' : 'font-medium text-fg-2']">{{ title.title }}</span>
+                    <span :class="['line-clamp-2 text-meta desktop:text-sm', cardState(card) === false ? 'font-medium text-fg-2' : 'font-semibold text-fg']">{{ card.lead.title }}</span>
                 </button>
+                <div
+                    v-if="card.seasons.length"
+                    class="mt-1 flex flex-wrap gap-1"
+                    role="group"
+                    :aria-label="$t('onboarding.watched.seasons', { title: card.lead.title })"
+                    :data-testid="`seasons-${card.lead.slug}`"
+                >
+                    <button
+                        v-for="season in card.seasons"
+                        :key="season.slug"
+                        type="button"
+                        :aria-pressed="isPicked(season.slug)"
+                        :aria-label="$t('onboarding.watched.season', { n: season.season_number })"
+                        class="group inline-flex min-h-11 min-w-11 items-center justify-center"
+                        :data-testid="`season-${season.slug}`"
+                        @click="$emit('toggle', season.slug)"
+                    >
+                        <span
+                            :class="[
+                                'inline-flex h-8 w-full items-center justify-center rounded-full border px-2 text-meta font-semibold transition-colors duration-150',
+                                isPicked(season.slug)
+                                    ? 'border-accent bg-accent text-on-accent'
+                                    : 'border-border-strong bg-surface-2 text-fg-2 group-hover:bg-surface-hover',
+                            ]"
+                        >{{ $t('onboarding.watched.seasonShort', { n: season.season_number }) }}</span>
+                    </button>
+                </div>
             </li>
         </ul>
     </div>
 </template>
 
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next'
-import { groupByPhase, sortTitles, type ExperienceMode } from '#shared/catalog'
-import type { PhaseLabel } from '#shared/schemas'
+import { Check, Minus } from 'lucide-vue-next'
+import { groupByPhase, groupTitleCards, sortTitles, type ExperienceMode, type TitleCard } from '#shared/catalog'
+import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import { phaseKey, phaseLabelKey } from '~/utils/timelineLabels'
 
 const props = defineProps<{
@@ -82,9 +110,9 @@ const emit = defineEmits<{ toggle: [slug: string], setMany: [slugs: string[], pi
 const { t } = useI18n()
 const catalog = useCatalogStore()
 
+const released = computed(() => sortTitles(catalog.forMode(props.mode), 'release').filter(title => title.release_status === 'released'))
 const groups = computed(() => {
-    const released = sortTitles(catalog.forMode(props.mode), 'release').filter(title => title.release_status === 'released')
-    return [...groupByPhase(released)].map(([phase, titles]) => ({ phase, key: phaseKey(phase), titles }))
+    return [...groupByPhase(released.value)].map(([phase, titles]) => ({ phase, key: phaseKey(phase), titles }))
 })
 
 const currentPhase = ref<PhaseLabel | null>(null)
@@ -93,10 +121,28 @@ watch(groups, (list) => {
 }, { immediate: true })
 
 const current = computed(() => groups.value.find(group => group.phase === currentPhase.value)?.titles ?? [])
+/** Seasons come from every phase; the count and "select all" stay per phase. */
+const cards = computed(() => groupTitleCards(current.value, released.value))
 const phaseName = computed(() => (currentPhase.value ? t(phaseLabelKey(currentPhase.value)) : ''))
 
 function isPicked(slug: string): boolean {
     return props.picked.has(slug)
+}
+
+function cardSlugs(card: TitleCard<McuTitle>): string[] {
+    return card.seasons.length ? card.seasons.map(season => season.slug) : [card.lead.slug]
+}
+
+function cardState(card: TitleCard<McuTitle>): boolean | 'mixed' {
+    const slugs = cardSlugs(card)
+    const count = slugs.filter(isPicked).length
+    if (count === 0) return false
+    return count === slugs.length ? true : 'mixed'
+}
+
+function toggleCard(card: TitleCard<McuTitle>) {
+    if (card.seasons.length) emit('setMany', cardSlugs(card), cardState(card) !== true)
+    else emit('toggle', card.lead.slug)
 }
 
 const pickedInPhase = computed(() => current.value.filter(title => isPicked(title.slug)).length)

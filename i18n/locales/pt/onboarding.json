@@ -39,7 +39,10 @@
             "selectAll": "Marcar tudo da {phase}",
             "clearAll": "Desmarcar tudo da {phase}",
             "titles": "Títulos da {phase}",
-            "saved": "Nada escolhido ainda | {n} escolhido · salvo neste aparelho | {n} escolhidos · salvos neste aparelho"
+            "saved": "Nada escolhido ainda | {n} escolhido · salvo neste aparelho | {n} escolhidos · salvos neste aparelho",
+            "seasons": "Temporadas de {title}",
+            "season": "Temporada {n}",
+            "seasonShort": "T{n}"
         },
         "spoilers": {
             "title": "Como você lida com spoilers?",

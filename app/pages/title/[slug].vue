@@ -245,6 +245,7 @@ import {
     planChain,
     readinessCount,
     relatedTitles,
+    seasonsOf,
     selectHereSlug,
     shortTitle,
     sortTitles,
@@ -341,12 +342,8 @@ const positionLabel = computed(() => {
 })
 
 const seasons = computed(() => {
-    const key = title.value?.series_key
-    if (!key) return []
-    return catalog.titles
-        .filter(entry => entry.series_key === key && entry.season_number)
+    return seasonsOf(catalog.titles, title.value?.series_key)
         .map(entry => ({ slug: entry.slug, season_number: entry.season_number as number }))
-        .sort((a, b) => a.season_number - b.season_number)
 })
 
 const credits = ref<TitleCredits | null>(null)

@@ -52,9 +52,9 @@ describe('retcon visibility ("Later aangepast")', () => {
     })
 
     it('a note without mentions needs only the title itself; no note never shows', () => {
-        const shield = title('agents-of-shield')
+        const shield = title('agents-of-shield-season-7')
         expect(shield.retcon_mention_slugs).toEqual([])
-        expect(isRetconVisible(shield, new Set(['agents-of-shield']))).toBe(true)
+        expect(isRetconVisible(shield, new Set(['agents-of-shield-season-7']))).toBe(true)
         expect(isRetconVisible(title('thor'), new Set(['thor']))).toBe(false)
     })
 })

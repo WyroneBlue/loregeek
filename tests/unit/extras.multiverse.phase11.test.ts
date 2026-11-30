@@ -83,9 +83,9 @@ describe('multiverse universes', () => {
         expect(range('blade-verse')).toBe('1998-2004')
     })
 
-    it('multiverse titles never count toward the main progress (40 / 67 / 79 stay)', () => {
+    it('multiverse titles never count toward the main progress (40 / 68 / 93 stay)', () => {
         const statusOf = new Map(multiverseTitles.map(title => [title.slug, 'watched' as const]))
-        const expected = { simple: 40, in_depth: 67, extreme: 79 } as const
+        const expected = { simple: 40, in_depth: 68, extreme: 93 } as const
         for (const mode of ['simple', 'in_depth', 'extreme'] as const) {
             const slugs = titlesForMode(mcuTitles, mode).map(title => title.slug)
             expect(slugs).toHaveLength(expected[mode])

@@ -85,7 +85,8 @@
             "queued": "In wachtrij",
             "skipped": "Overgeslagen · telt niet mee",
             "missed": "Gemist",
-            "released": "uit {year}"
+            "released": "uit {year}",
+            "season": "Seizoen {n} van {total}"
         },
         "empty": {
             "title": "Geen titels met deze filters",

@@ -85,7 +85,8 @@
             "queued": "In your queue",
             "skipped": "Skipped · doesn't count",
             "missed": "Missed",
-            "released": "out {year}"
+            "released": "out {year}",
+            "season": "Season {n} of {total}"
         },
         "empty": {
             "title": "No titles with these filters",

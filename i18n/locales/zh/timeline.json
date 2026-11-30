@@ -85,7 +85,8 @@
             "queued": "在你的待看列表中",
             "skipped": "已跳过 · 不计入进度",
             "missed": "错过",
-            "released": "{year} 年上映"
+            "released": "{year} 年上映",
+            "season": "第 {n} 季，共 {total} 季"
         },
         "empty": {
             "title": "没有符合筛选条件的作品",

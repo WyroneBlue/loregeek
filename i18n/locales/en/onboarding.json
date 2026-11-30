@@ -39,7 +39,10 @@
             "selectAll": "Tick everything in {phase}",
             "clearAll": "Untick everything in {phase}",
             "titles": "Titles in {phase}",
-            "saved": "Nothing picked yet | {n} picked · saved on this device | {n} picked · saved on this device"
+            "saved": "Nothing picked yet | {n} picked · saved on this device | {n} picked · saved on this device",
+            "seasons": "Seasons of {title}",
+            "season": "Season {n}",
+            "seasonShort": "S{n}"
         },
         "spoilers": {
             "title": "How do you handle spoilers?",

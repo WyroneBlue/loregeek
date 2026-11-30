@@ -338,7 +338,7 @@ describe('TMDB proxy', () => {
             ...JSON.parse(read('data/mcu-titles.json')) as Array<{ type: string, tmdb_id: number, season_number: number | null }>,
             ...JSON.parse(read('data/multiverse-titles.json')) as Array<{ type: string, tmdb_id: number, season_number: number | null }>,
         ]
-        expect(titles.length).toBe(106)
+        expect(titles.length).toBe(120)
         for (const title of titles) {
             const type = title.type === 'series' ? 'series' : 'movie'
             expect(isCatalogTmdbTitle(title.tmdb_id, type, title.season_number ?? null)).toBe(true)

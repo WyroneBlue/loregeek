@@ -37,7 +37,7 @@ import ticketProvidersJson from '../../data/ticket-providers-seed.json'
 import timelineBranchesJson from '../../data/timeline-branches.json'
 import universesJson from '../../data/universes.json'
 
-/** Earth-616 titles: the 79 titles of "Alles". */
+/** Earth-616 titles: the 93 titles of "Alles". */
 export const mcuTitles: readonly McuTitle[] = mcuTitlesSchema.parse(mcuTitlesJson)
 /** Titles outside Earth-616 (Fox, Sony, Raimi, Webb, Blade); never count toward progress. */
 export const multiverseTitles: readonly MultiverseTitle[] = multiverseTitlesSchema.parse(multiverseTitlesJson)

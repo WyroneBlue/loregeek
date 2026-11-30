@@ -23,8 +23,13 @@
       "ms-marvel", "thor-love-and-thunder", "she-hulk-attorney-at-law", "black-panther-wakanda-forever",
       "secret-invasion", "echo", "agatha-all-along", "captain-america-brave-new-world",
       "daredevil-born-again", "thunderbolts", "ironheart",
-      "daredevil-netflix", "jessica-jones", "luke-cage", "iron-fist", "the-defenders", "the-punisher",
-      "agents-of-shield", "agent-carter",
+      "daredevil-netflix", "daredevil-netflix-season-2", "daredevil-netflix-season-3",
+      "jessica-jones", "jessica-jones-season-2", "jessica-jones-season-3",
+      "luke-cage", "luke-cage-season-2", "iron-fist", "iron-fist-season-2",
+      "the-defenders", "the-punisher", "the-punisher-season-2",
+      "agents-of-shield", "agents-of-shield-season-2", "agents-of-shield-season-3", "agents-of-shield-season-4",
+      "agents-of-shield-season-5", "agents-of-shield-season-6", "agents-of-shield-season-7",
+      "agent-carter", "agent-carter-season-2",
       "thor-the-dark-world", "the-marvels", "wonder-man", "daredevil-born-again-season-2",
       "eyes-of-wakanda", "spider-man-brand-new-day"
     ],
@@ -538,8 +543,10 @@
     "radius": 0.4,
     "parent_code": "earth",
     "title_slugs": [
-      "daredevil-netflix", "daredevil-born-again", "jessica-jones",
-      "luke-cage", "iron-fist", "the-defenders", "the-punisher",
+      "daredevil-netflix", "daredevil-netflix-season-2", "daredevil-netflix-season-3", "daredevil-born-again",
+      "jessica-jones", "jessica-jones-season-2", "jessica-jones-season-3",
+      "luke-cage", "luke-cage-season-2", "iron-fist", "iron-fist-season-2",
+      "the-defenders", "the-punisher", "the-punisher-season-2",
       "daredevil-born-again-season-2"
     ],
     "lat": 40.76,
@@ -575,7 +582,7 @@
     "position_3d": [-4, 0.5, 3.5],
     "radius": 0.45,
     "parent_code": "earth",
-    "title_slugs": ["iron-man-2", "she-hulk-attorney-at-law", "agent-carter", "captain-marvel", "wonder-man"],
+    "title_slugs": ["iron-man-2", "she-hulk-attorney-at-law", "agent-carter-season-2", "captain-marvel", "wonder-man"],
     "lat": 34.05,
     "lng": -118.24
   },

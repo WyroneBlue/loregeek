@@ -43,21 +43,21 @@ function earned(code: string, ctx: BadgeContext): boolean {
 }
 
 describe('modes', () => {
-    it('Kernfilms / Hoofdverhaal / Alles = 40 / 67 / 79', () => {
+    it('Kernfilms / Hoofdverhaal / Alles = 40 / 68 / 93', () => {
         expect(titlesForMode(catalog.mcuTitles, 'simple')).toHaveLength(40)
-        expect(mainStory).toHaveLength(67)
-        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(79)
+        expect(mainStory).toHaveLength(68)
+        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(93)
     })
 
-    it('Hoofdverhaal per phase is 7 / 9 / 11 / 16 / 15 / 9', () => {
+    it('Hoofdverhaal per phase is 7 / 9 / 12 / 16 / 15 / 9', () => {
         expect(countByPhase(mainStory)).toEqual({
-            'Phase 1': 7, 'Phase 2': 9, 'Phase 3': 11, 'Phase 4': 16, 'Phase 5': 15, 'Phase 6': 9,
+            'Phase 1': 7, 'Phase 2': 9, 'Phase 3': 12, 'Phase 4': 16, 'Phase 5': 15, 'Phase 6': 9,
         })
     })
 
-    it('Infinity Saga has 29 titles, including Agent Carter', () => {
+    it('Infinity Saga has 30 titles, including Agent Carter', () => {
         const saga = titlesInSaga(catalog.mcuTitles, 'Infinity Saga')
-        expect(saga).toHaveLength(29)
+        expect(saga).toHaveLength(30)
         expect(saga.map(t => t.slug)).toContain('agent-carter')
     })
 })
@@ -72,11 +72,11 @@ describe('multiverse', () => {
 })
 
 describe('hours', () => {
-    it('Alles is "± 374" hours, a lower bound with 5 titles lacking a runtime', () => {
+    it('Alles is "± 437" hours, a lower bound with 5 titles lacking a runtime', () => {
         const total = runtimeTotal(titlesForMode(catalog.mcuTitles, 'extreme'))
         expect(total.missingRuntime).toBe(5)
         expect(total.isLowerBound).toBe(true)
-        expect(approxHoursLabel(total)).toBe('± 374')
+        expect(approxHoursLabel(total)).toBe('± 437')
     })
 })
 
@@ -202,8 +202,8 @@ describe('badge rules', () => {
         expect(earned('lore_master', context({ recapsRead: new Set(recaps) }))).toBe(true)
     })
 
-    it('Hoofdverhaal (completionist) needs all 67; half_way needs 34', () => {
-        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 66)) }))).toBe(false)
+    it('Hoofdverhaal (completionist) needs all 68; half_way needs 34', () => {
+        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 67)) }))).toBe(false)
         expect(earned('completionist', context({ watched: new Set(mainSlugs) }))).toBe(true)
         expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 33)) }))).toBe(false)
         expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 34)) }))).toBe(true)

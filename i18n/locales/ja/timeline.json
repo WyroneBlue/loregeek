@@ -85,7 +85,8 @@
             "queued": "視聴予定に追加済み",
             "skipped": "スキップ済み · 進捗に含まれません",
             "missed": "見逃し",
-            "released": "{year}年公開"
+            "released": "{year}年公開",
+            "season": "シーズン{n}（全{total}シーズン）"
         },
         "empty": {
             "title": "このフィルターに一致する作品はありません",

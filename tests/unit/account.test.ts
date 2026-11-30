@@ -159,18 +159,18 @@ describe('avatar = TMDB poster path (profiles_avatar_url_check)', () => {
     })
 })
 
-describe('journey complete (Hoofdverhaal, 67 titles)', () => {
+describe('journey complete (Hoofdverhaal, 68 titles)', () => {
     const main = titlesForMode(mcuTitles, 'in_depth')
     const allWatched = new Map<string, WatchStatus>(main.map(title => [title.slug, 'watched']))
 
-    it('needs every one of the 67 titles watched; skipped does not count', () => {
-        expect(main).toHaveLength(67)
+    it('needs every one of the 68 titles watched; skipped does not count', () => {
+        expect(main).toHaveLength(68)
         expect(isJourneyComplete(mcuTitles, allWatched)).toBe(true)
         const oneSkipped = new Map(allWatched)
         oneSkipped.set(main[0]!.slug, 'skipped')
         expect(isJourneyComplete(mcuTitles, oneSkipped)).toBe(false)
         const oneMissing = new Map(allWatched)
-        oneMissing.delete(main[66]!.slug)
+        oneMissing.delete(main[67]!.slug)
         expect(isJourneyComplete(mcuTitles, oneMissing)).toBe(false)
     })
 

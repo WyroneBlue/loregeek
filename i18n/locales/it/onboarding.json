@@ -39,7 +39,10 @@
             "selectAll": "Spunta tutto in {phase}",
             "clearAll": "Togli la spunta a tutto in {phase}",
             "titles": "Titoli in {phase}",
-            "saved": "Ancora niente di scelto | {n} scelto · salvato su questo dispositivo | {n} scelti · salvati su questo dispositivo"
+            "saved": "Ancora niente di scelto | {n} scelto · salvato su questo dispositivo | {n} scelti · salvati su questo dispositivo",
+            "seasons": "Stagioni di {title}",
+            "season": "Stagione {n}",
+            "seasonShort": "S{n}"
         },
         "spoilers": {
             "title": "Come gestisci gli spoiler?",
