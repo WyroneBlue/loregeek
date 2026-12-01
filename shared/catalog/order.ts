@@ -1,3 +1,5 @@
+import type { ReleaseStatus } from '../schemas/title'
+
 export const SORT_ORDERS = ['release', 'story'] as const
 export type SortOrder = (typeof SORT_ORDERS)[number]
 
@@ -6,6 +8,7 @@ export interface OrderedTitle {
     release_date: string
     chronology_index: number
     story_order: number
+    release_status: ReleaseStatus
 }
 
 /** Release order: release date, then the curated chronology_index, then slug for stability. */
@@ -15,8 +18,16 @@ export function compareByRelease(a: OrderedTitle, b: OrderedTitle): number {
         || a.slug.localeCompare(b.slug)
 }
 
-/** Story (in-universe) order: story_order, ties broken by release order. */
+/**
+ * Story (in-universe) order: story_order, ties broken by release order. Where
+ * a title sits in the story is only known once it is out, so unreleased titles
+ * come last, in release order; their story_order is not used until then.
+ */
 export function compareByStory(a: OrderedTitle, b: OrderedTitle): number {
+    const aOut = a.release_status === 'released'
+    const bOut = b.release_status === 'released'
+    if (aOut !== bOut) return aOut ? -1 : 1
+    if (!aOut) return compareByRelease(a, b)
     return a.story_order - b.story_order || compareByRelease(a, b)
 }
 

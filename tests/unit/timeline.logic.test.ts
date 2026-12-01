@@ -70,6 +70,21 @@ describe('"Hier ben je"', () => {
     })
 })
 
+describe('story order of titles that are not out yet', () => {
+    it('come last, in release order, whatever their story_order says', () => {
+        const firstUnreleased = story.findIndex(title => title.release_status !== 'released')
+        const tail = story.slice(firstUnreleased)
+        expect(tail.every(title => title.release_status !== 'released')).toBe(true)
+        expect(tail.map(title => title.slug)).toEqual(release.filter(title => title.release_status !== 'released').map(title => title.slug))
+        expect(story.findIndex(title => title.slug === 'spider-man-brand-new-day')).toBeLessThan(firstUnreleased)
+    })
+
+    it('use their story_order once they are out', () => {
+        const out = hoofdverhaal.map(title => (title.slug === 'avengers-doomsday' ? { ...title, release_status: 'released' as const, story_order: 0 } : title))
+        expect(sortTitles(out, 'story')[0]?.slug).toBe('avengers-doomsday')
+    })
+})
+
 describe('titles without a phase', () => {
     it('form one group after Phase 6, in release order', () => {
         const groups = [...groupByPhase(release)]

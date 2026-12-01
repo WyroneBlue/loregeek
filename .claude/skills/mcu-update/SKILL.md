@@ -47,13 +47,13 @@ Bewerk JSON met een script dat eerst controleert of opnieuw opslaan precies hetz
 | Recaps en voorkennis | `data/context-summaries.json` |
 | Locaties, quiz, retcons | `data/locations.json`, `data/quiz-questions.json`, `data/retcons-seed.json` |
 
-- **Volgorde:** `chronology_index` beslist alleen bij gelijke releasedatums, `story_order` is de plek in het verhaal. Decimalen mogen (79.5), dus hernummer geen bestaande titels.
+- **Volgorde:** `chronology_index` beslist alleen bij gelijke releasedatums, `story_order` is de plek in het verhaal. Decimalen mogen (79.5), dus hernummer geen bestaande titels. De plek in het verhaal is pas bekend als een titel uit is: tot die tijd zet de app hem in Chronologisch achteraan, op releasedatum, en doet `story_order` niets.
 - **Aftitelingsscènes:** `credit_scenes` bevat alleen aantallen. Een filmpje tijdens of na de aftiteling telt als scène.
   - `{ "scenes": 2 }` of bij een serie `{ "scenes": 2, "episodes": [8] }`
   - `{ "scenes": 0 }` alleen als een bron zegt dat er geen scène is
   - `{ "scenes": 0, "extra": true }` voor iets kleins dat geen scène is (het geluid in Endgame)
   - Onbekend: laat het veld weg. Een uitgebrachte film zonder dit veld laat een test falen, dus zoek dat altijd uit.
-- **Een titel komt uit:** zet `release_status` op `released` en vul speelduur, trailer, streamingdienst en `credit_scenes` in. Bij een serie is de speelduur alle afleveringen samen; zet hem pas op `released` als hij compleet is, tenzij de gebruiker anders wil. Schrijf recaps, quizvragen en locatieteksten als concept en laat ze goedkeuren.
+- **Een titel komt uit:** zet `release_status` op `released`, zoek uit waar hij in het verhaal valt en zet `story_order` goed (vanaf nu telt die mee; controleer zeker Doomsday met 83 en Secret Wars met 84), en vul speelduur, trailer, streamingdienst en `credit_scenes` in. Bij een serie is de speelduur alle afleveringen samen; zet hem pas op `released` als hij compleet is, tenzij de gebruiker anders wil. Schrijf recaps, quizvragen en locatieteksten als concept en laat ze goedkeuren.
 - **Badges:** `half_way` en `completionist` bevatten precies alle titels van het Hoofdverhaal (`core` en `extended`), in de volgorde van het bestand. `half_way.count` is de helft, naar boven afgerond. Laat andere badges staan, tenzij de nieuwe titel echt in de reeks hoort (een nieuwe Thor-film bij Mjolnir); vraag dat eerst.
 - **Aftellen** op het startscherm en "Vandaag in de bioscoop" gaan alleen over films.
 

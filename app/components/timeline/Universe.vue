@@ -119,17 +119,19 @@
                     <div class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
                         <ThreePillButton v-if="!hereHidden" :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereDisabled" surface @click="goHere" />
                         <ThreePillButton
-                            v-if="jumpTarget"
-                            :icon="jumpTarget.icon"
-                            :label="jumpTarget.shortLabel"
+                            v-for="target in jumpTargets"
+                            :key="target.kind"
+                            :icon="target.icon"
+                            :label="target.shortLabel"
                             surface
-                            :data-testid="`jump-${jumpTarget.kind}`"
-                            @click="goToTarget"
+                            :data-testid="`jump-${target.kind}`"
+                            @click="goToTarget(target.indices)"
                         />
-                        <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" surface @click="sendCommand('reset')" />
+                        <ThreePillButton :icon="RotateCcw" :label="$t('three.camera.reset')" icon-only surface @click="sendCommand('reset')" />
                         <ThreePillButton
                             :icon="touring ? Square : Play"
                             :label="touring ? $t('three.settings.tour.stop') : $t('three.settings.tour.start')"
+                            icon-only
                             :active="touring"
                             :disabled="!touring && !next"
                             surface
@@ -283,17 +285,19 @@
                     @reset="sendCommand('reset')"
                     @toggle-play="toggleTour"
                 >
-                    <template v-if="jumpTarget" #targets>
+                    <template #targets>
                         <button
+                            v-for="target in jumpTargets"
+                            :key="target.kind"
                             type="button"
                             :class="SCENE_RAIL_BUTTON"
-                            :aria-label="jumpTarget.label"
-                            :data-tooltip="jumpTarget.label"
+                            :aria-label="target.label"
+                            :data-tooltip="target.label"
                             data-tooltip-side="start"
-                            :data-testid="`jump-${jumpTarget.kind}-desktop`"
-                            @click="goToTarget"
+                            :data-testid="`jump-${target.kind}-desktop`"
+                            @click="goToTarget(target.indices)"
                         >
-                            <component :is="jumpTarget.icon" class="size-5 text-accent" aria-hidden="true" />
+                            <component :is="target.icon" class="size-5 text-accent" aria-hidden="true" />
                         </button>
                     </template>
                 </ThreeCameraRail>
@@ -666,28 +670,27 @@ function goHere() {
 const hereDisabled = computed(() => hereIndex.value < 0 || focusedIsHere.value)
 
 /**
- * The second target next to "Hier ben je": the titles the user missed, and
- * once there is nothing left to watch, the ones still to come. Every click
- * goes to the next one and starts again after the last.
+ * The targets besides "Hier ben je". Upcoming is always there (when the list
+ * has titles that are not out yet), so the end is one click away, whatever the
+ * user still has open. Missed only shows when there are missed titles; it
+ * never stands in the way of the others. Every click goes to the next title
+ * and starts again after the last.
  */
-const jumpTarget = computed(() => {
+const jumpTargets = computed(() => {
     const indices = (match: (entry: TimelineItem) => boolean) => props.items.flatMap((entry, index) => (match(entry) ? [index] : []))
+    const upcoming = indices(entry => entry.title.release_status !== 'released')
     const missed = indices(entry => entry.missed)
-    if (missed.length > 0) {
-        return { kind: 'missed', icon: ListX, indices: missed, label: t('three.camera.missed', { n: missed.length }), shortLabel: t('three.camera.missedShort', { n: missed.length }) }
-    }
-    const upcoming = props.hereSlug ? [] : indices(entry => entry.title.release_status !== 'released')
-    if (upcoming.length > 0) {
-        return { kind: 'upcoming', icon: CalendarClock, indices: upcoming, label: t('three.camera.upcoming', { n: upcoming.length }), shortLabel: t('three.camera.upcomingShort', { n: upcoming.length }) }
-    }
-    return null
+    return [
+        { kind: 'upcoming', icon: CalendarClock, indices: upcoming, label: t('three.camera.upcoming', { n: upcoming.length }), shortLabel: t('three.camera.upcomingShort', { n: upcoming.length }) },
+        { kind: 'missed', icon: ListX, indices: missed, label: t('three.camera.missed', { n: missed.length }), shortLabel: t('three.camera.missedShort', { n: missed.length }) },
+    ].filter(target => target.indices.length > 0)
 })
 
-/** Without a "Hier ben je" title the other target takes its place. */
-const hereHidden = computed(() => hereIndex.value < 0 && jumpTarget.value !== null)
+/** Nothing left to go to as "Hier ben je": the button goes, instead of staying disabled, while there is another target. */
+const hereHidden = computed(() => hereIndex.value < 0 && jumpTargets.value.length > 0)
 
-function goToTarget() {
-    const index = jumpTarget.value ? nextInCycle(jumpTarget.value.indices, focusedIndex.value) : null
+function goToTarget(indices: readonly number[]) {
+    const index = nextInCycle(indices, focusedIndex.value)
     if (index !== null) focus(index)
 }
 

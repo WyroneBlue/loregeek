@@ -59,6 +59,18 @@ test.describe('desktop 1280', () => {
         await expect(heading).toHaveText('The Incredible Hulk')
         await here.click()
         await expect(heading).toHaveText('Captain America: The First Avenger')
+        // Missed titles never stand in the way: the end is one click away.
+        await page.getByTestId('jump-upcoming-desktop').click()
+        await expect(heading).toHaveText('Avengers: Doomsday')
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/jump-three-1280.png` })
+    })
+
+    test('without missed titles there is no missed button, but upcoming stays', async ({ page }) => {
+        await seed(page, ['iron-man'])
+        await openTimeline(page)
+        await expect(page.getByTestId('scene-camera').getByTestId('camera-recentre')).toBeVisible()
+        await expect(page.getByTestId('jump-upcoming-desktop')).toBeVisible()
+        await expect(page.getByTestId('jump-missed-desktop')).toHaveCount(0)
     })
 
     test('with everything watched, the upcoming button takes the place of Hier ben je', async ({ page }) => {
@@ -84,6 +96,31 @@ test.describe('desktop 1280', () => {
     })
 })
 
+test.describe('everything watched except some older titles', () => {
+    const watched = RELEASED.filter(slug => slug !== 'eternals' && slug !== 'thor')
+
+    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+        test(`upcoming and missed stand next to each other, so there is a way back to the end (${viewport.width})`, async ({ page }) => {
+            const desktop = viewport.width === 1280
+            await page.setViewportSize(viewport)
+            await seed(page, watched)
+            await openTimeline(page)
+            const name = desktop
+                ? page.getByTestId('selected-title-desktop').getByRole('heading', { level: 2 })
+                : page.getByTestId('selected-title-name')
+            const upcoming = page.getByTestId(desktop ? 'jump-upcoming-desktop' : 'jump-upcoming')
+            const missed = page.getByTestId(desktop ? 'jump-missed-desktop' : 'jump-missed')
+            await expect(upcoming).toBeVisible()
+            await expect(missed).toBeVisible()
+            await missed.click()
+            await expect(name).toHaveText(/^(Thor|Eternals)$/)
+            await upcoming.click()
+            await expect(name).toHaveText('Avengers: Doomsday')
+            if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/jump-both-${viewport.width}.png` })
+        })
+    }
+})
+
 test.describe('mobile 390', () => {
     test.use({ viewport: { width: 390, height: 844 } })
 
@@ -91,6 +128,11 @@ test.describe('mobile 390', () => {
         await seed(page, ['iron-man', 'thor'])
         await openTimeline(page)
         await expect(page.getByTestId('jump-missed')).toHaveText('Gemist (2)')
+        await expect(page.getByTestId('jump-upcoming')).toBeVisible()
+        // All controls fit on two rows.
+        const tops = await page.getByTestId('scene-panel').getByRole('group', { name: 'Camera' }).getByRole('button')
+            .evaluateAll(buttons => buttons.map(button => Math.round(button.getBoundingClientRect().top)))
+        expect(new Set(tops).size).toBeLessThanOrEqual(2)
         if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/jump-missed-390.png` })
         await page.getByTestId('jump-missed').click()
         await expect(page.getByTestId('selected-title-name')).toHaveText('The Incredible Hulk')
