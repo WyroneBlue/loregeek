@@ -68,18 +68,22 @@
                 </span>
             </div>
         </div>
-        <div class="flex gap-2.5">
-            <div v-for="group in ticks" :key="group.key" class="min-w-0" :style="{ flex: `${group.rows.length} 1 0` }">
+        <div class="flex gap-2.5" data-testid="scrubber-phases">
+            <div v-for="cell in labelCells" :key="cell.key" class="flex min-w-0 justify-between gap-2" :style="{ flex: cell.flex }">
                 <button
+                    v-for="group in cell.groups"
+                    :key="group.key"
                     type="button"
                     :class="[
-                        'block max-w-full truncate rounded-control-inner text-start text-xs transition-colors duration-150 hover:text-fg',
+                        'block min-w-0 truncate rounded-control-inner text-start text-xs transition-colors duration-150 hover:text-fg',
                         group.key === focusedKey ? 'font-semibold text-fg' : 'text-fg-muted',
                     ]"
                     :aria-current="group.key === focusedKey ? 'true' : undefined"
+                    :aria-label="shortLabel(group) !== group.label ? group.label : undefined"
+                    :data-tooltip="shortLabel(group) !== group.label ? group.label : undefined"
                     @click="$emit('focus', group.rows[0]!.index)"
                 >
-                    {{ group.label }}
+                    {{ shortLabel(group) }}
                 </button>
             </div>
         </div>
@@ -141,6 +145,29 @@ const ticks = computed(() => {
     })
     return result
 })
+
+/**
+ * One cell per phase name, as wide as its ticks. The titles after Phase 6 are
+ * too few for their name, so it shares a cell with the phase before it: that
+ * one at the start, this one at the end, with a shorter name in the languages
+ * where the full one does not fit (shortLabel). The flex basis makes up for the gap
+ * between the two groups, so every name stays under its own ticks.
+ */
+const labelCells = computed(() => {
+    const cells = ticks.value.map(group => ({ key: group.key, flex: `${group.rows.length} 1 0`, groups: [group] }))
+    const last = ticks.value.at(-1)
+    const before = ticks.value.at(-2)
+    if (!last || !before || last.key !== phaseKey(null)) return cells
+    return [
+        ...cells.slice(0, -2),
+        { key: `${before.key}-${last.key}`, flex: `${before.rows.length + last.rows.length} 1 0.625rem`, groups: [before, last] },
+    ]
+})
+
+/** The name in the bar; a shorter one has the full name as its tooltip and accessible name. */
+function shortLabel(group: { key: string, label: string }): string {
+    return group.key === phaseKey(null) ? t('timeline.phase.noneShort') : group.label
+}
 
 /** The tick nearest to the pointer: click, or press and drag to scrub. */
 function indexAt(clientX: number): number | null {

@@ -96,6 +96,41 @@ test.describe('desktop 1280', () => {
     })
 })
 
+test.describe('phase names under the scrubber', () => {
+    test.use({ viewport: { width: 1280, height: 900 } })
+
+    test('the last two fit and never overlap, in every language', async ({ page }) => {
+        test.setTimeout(120_000)
+        // Widths only mean something in the real font (the fixture blocks fonts).
+        await page.route('**/*.woff2', route => route.continue())
+        await seed(page, RELEASED)
+        await openTimeline(page)
+        for (const locale of ['nl', 'en', 'es', 'pt', 'it', 'tr', 'ar', 'zh', 'ja']) {
+            await page.evaluate(value => localStorage.setItem('loregeek:locale', JSON.stringify(value)), locale)
+            await page.goto('/timeline')
+            const names = page.getByTestId('scrubber-phases').getByRole('button')
+            await expect(names.last()).toBeVisible()
+            const count = await names.count()
+            for (const selected of [count - 2, count - 1]) {
+                await names.nth(selected).click()
+                await expect(names.nth(selected)).toHaveAttribute('aria-current', 'true')
+                const result = await page.getByTestId('scrubber-phases').evaluate(async (row) => {
+                    await document.fonts.ready
+                    const [before, last] = [...row.querySelectorAll('button')].slice(-2) as [HTMLElement, HTMLElement]
+                    const [a, b] = [before.getBoundingClientRect(), last.getBoundingClientRect()]
+                    return {
+                        font: [...document.fonts].some(face => face.family.includes('Inter') && face.status === 'loaded'),
+                        cut: [before, last].filter(el => el.scrollWidth > el.clientWidth).map(el => el.textContent?.trim()),
+                        apart: a.right <= b.left || b.right <= a.left,
+                    }
+                })
+                expect(result, `${locale}, name ${selected + 1} selected`).toEqual({ font: true, cut: [], apart: true })
+            }
+            if (SCRATCHPAD && ['nl', 'en', 'ar'].includes(locale)) await page.screenshot({ path: `${SCRATCHPAD}/scrubber-${locale}.png` })
+        }
+    })
+})
+
 test.describe('everything watched except some older titles', () => {
     const watched = RELEASED.filter(slug => slug !== 'eternals' && slug !== 'thor')
 

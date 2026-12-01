@@ -69,7 +69,8 @@
             "p5": "Phase 5",
             "p6": "Phase 6",
             "p1to5": "Phase 1–5",
-            "none": "Faz 6'dan sonra"
+            "none": "Phase 6 sonrası",
+            "noneShort": "6 sonrası"
         },
         "phaseCount": "{watched}/{total}",
         "jump": {

@@ -69,7 +69,8 @@
             "p5": "フェーズ5",
             "p6": "フェーズ6",
             "p1to5": "フェーズ1〜5",
-            "none": "フェーズ6以降"
+            "none": "フェーズ6の後",
+            "noneShort": "6の後"
         },
         "phaseCount": "{watched}/{total}",
         "jump": {
