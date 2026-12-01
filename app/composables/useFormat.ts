@@ -26,6 +26,12 @@ export function useFormat() {
         return formatDateIntl(value, locale.value, options)
     }
 
+    /** "18 december", with the year when it is not this year ("5 mei 2028"). */
+    function formatReleaseDate(value: Date): string {
+        const year = value.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
+        return formatDate(value, { day: 'numeric', month: 'long', year })
+    }
+
     function formatRelativeDays(value: Date | string | number, now?: Date | string | number): string {
         return formatRelativeDaysIntl(value, locale.value, now)
     }
@@ -38,5 +44,5 @@ export function useFormat() {
         return new Intl.NumberFormat(locale.value, options).format(value)
     }
 
-    return { formatRuntime, formatDate, formatRelativeDays, formatTimeAgo, formatNumber, daysBetween: calendarDaysBetween }
+    return { formatRuntime, formatDate, formatReleaseDate, formatRelativeDays, formatTimeAgo, formatNumber, daysBetween: calendarDaysBetween }
 }

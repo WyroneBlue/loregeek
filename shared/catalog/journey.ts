@@ -1,6 +1,6 @@
 /**
  * "Reis voltooid" (G9cbK / S1ndWV): the user has watched every title of
- * Hoofdverhaal (in_depth, 68 titles), whatever mode they use. Skipped titles
+ * Hoofdverhaal (in_depth, 73 titles), whatever mode they use. Skipped titles
  * do not count: the journey is complete only when all of them are watched.
  *
  * Trigger rule: the screen opens once, right after the tick that completes the

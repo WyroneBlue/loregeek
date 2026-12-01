@@ -17,7 +17,7 @@ const LOKI_POSTER = '/nKUiJk5g9BEuFj2jJjbWheBpEWR.jpg'
 
 interface CatalogTitle { slug: string, poster_url: string | null, canon_level: string }
 const mcuTitles = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../data/mcu-titles.json'), 'utf8')) as CatalogTitle[]
-/** Hoofdverhaal (in_depth): core + extended, 68 titles. */
+/** Hoofdverhaal (in_depth): core + extended, 73 titles. */
 const MAIN_STORY = mcuTitles.filter(title => title.canon_level === 'core' || title.canon_level === 'extended')
 const settle = (page: Page) => page.waitForTimeout(300)
 const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
@@ -161,7 +161,7 @@ test.describe('mobile 390', () => {
         const errors = trackErrors(page)
         const stub = await signIn(page, { taken: ['taken_name'], redirect: '/profile' })
         await expect(page.getByTestId('profile-name')).toHaveText('Sam')
-        await expect(page.getByTestId('collection-count')).toHaveText('3 of 68')
+        await expect(page.getByTestId('collection-count')).toHaveText('3 of 73')
         await page.getByTestId('profile-edit-link').click()
         await expect(page).toHaveURL(/\/profile\/edit$/)
 
@@ -252,7 +252,7 @@ test.describe('mobile 390', () => {
 
     test('journey complete opens once after the 68th tick and stays reachable from the profile', async ({ page }) => {
         const main = MAIN_STORY
-        expect(main).toHaveLength(68)
+        expect(main).toHaveLength(73)
         const at = '2026-11-26T00:00:00.000Z'
         const entries = Object.fromEntries(main.filter(title => title.slug !== 'iron-man').map(title => [title.slug, { status: 'watched', at }]))
         await freshDevice(page, { 'loregeek:progress': JSON.stringify({ v: 1, entries, ticks: 0 }) })

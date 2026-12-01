@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "In de bioscoop op {date}",
+            "streamingFrom": "Op {platform} vanaf {date}",
             "inDays": "Over {n} dag | Over {n} dagen",
             "inCinemasInDays": "In de bioscoop op {date} · over {n} dag | In de bioscoop op {date} · over {n} dagen",
             "readyTitle": "Klaar voor {date}?",

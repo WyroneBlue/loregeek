@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "{date} tarihinde sinemalarda",
+            "streamingFrom": "{date} tarihinden itibaren {platform} platformunda",
             "inDays": "{n} gün sonra | {n} gün sonra",
             "inCinemasInDays": "{date} tarihinde sinemalarda · {n} gün sonra | {date} tarihinde sinemalarda · {n} gün sonra",
             "readyTitle": "{date} için hazır mısın?",

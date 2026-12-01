@@ -74,15 +74,15 @@ test.describe('mobile 390', () => {
         expect(keys.filter(key => key.startsWith('ck:') || key === 'experience_mode')).toEqual([])
     })
 
-    test('skipping a title on its page shrinks the denominator (68 -> 67)', async ({ page }) => {
+    test('skipping a title on its page shrinks the denominator (73 -> 72)', async ({ page }) => {
         await seed(page, THREE_WATCHED)
         await openTimeline(page)
-        await expect(page.getByTestId('watched-total')).toHaveText('of 68 watched')
+        await expect(page.getByTestId('watched-total')).toHaveText('of 73 watched')
         await row(page, 'thor').getByRole('link').click()
         await expect(page).toHaveURL(/\/title\/thor$/)
         await page.getByRole('button', { name: 'Skip' }).click()
         await page.locator('[data-nav="bottom"]').getByRole('link', { name: 'Timeline' }).click()
-        await expect(page.getByTestId('watched-total')).toHaveText('of 67 watched')
+        await expect(page.getByTestId('watched-total')).toHaveText('of 72 watched')
         await expect(page.getByTestId('watched-count')).toHaveText('3')
         await expect(row(page, 'thor')).toHaveAttribute('data-status', 'skipped')
         await expect(row(page, 'thor')).toContainText('Skipped')
@@ -115,7 +115,7 @@ test.describe('mobile 390', () => {
         await openTimeline(page)
         await page.getByTestId('filter-open').click()
         await page.getByTestId('filter-sheet').getByRole('button', { name: /^Series/ }).click()
-        await expect(page.getByTestId('filter-apply')).toHaveText('Show 23 titles')
+        await expect(page.getByTestId('filter-apply')).toHaveText('Show 25 titles')
         await page.getByTestId('filter-apply').click()
         await expect(row(page, 'iron-man')).toHaveCount(0)
         await expect(row(page, 'loki')).toBeVisible()
@@ -137,11 +137,11 @@ test.describe('mobile 390', () => {
         await expect(firstRow).toHaveAttribute('data-slug', 'iron-man')
     })
 
-    test('mode switch in the sheet changes the counts (68 -> 40 -> 93)', async ({ page }) => {
+    test('mode switch in the sheet changes the counts (73 -> 43 -> 98)', async ({ page }) => {
         await seed(page, {})
         await openTimeline(page)
-        await expect(page.getByTestId('watched-total')).toHaveText('of 68 watched')
-        for (const [label, total] of [['Core films', '40'], ['Everything', '93']] as const) {
+        await expect(page.getByTestId('watched-total')).toHaveText('of 73 watched')
+        for (const [label, total] of [['Core films', '43'], ['Everything', '98']] as const) {
             await page.getByTestId('filter-open').click()
             await page.getByTestId('filter-sheet').getByRole('radio', { name: label }).click()
             await page.getByTestId('filter-apply').click()
@@ -222,7 +222,7 @@ test.describe('desktop 1280', () => {
         const rail = page.getByTestId('filter-rail')
         await expect(rail).toBeVisible()
         await expect(page.getByTestId('filter-open')).toBeHidden()
-        await expect(rail.getByTestId('timeline-progress-rail')).toContainText('3 of 68 watched')
+        await expect(rail.getByTestId('timeline-progress-rail')).toContainText('3 of 73 watched')
         await rail.getByRole('button', { name: /^Series/ }).click()
         await expect(row(page, 'iron-man')).toHaveCount(0)
         await expect(row(page, 'loki')).toBeVisible()

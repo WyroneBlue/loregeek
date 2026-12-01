@@ -63,6 +63,7 @@
                         v-if="isUpcoming"
                         :short-name="shortName"
                         :date-label="releaseDateLabel"
+                        :platform="title.type === 'movie' ? null : title.streaming_platform"
                         :days="daysToRelease"
                         :readiness="readiness"
                         :plan-link="planLink"
@@ -275,7 +276,7 @@ const settings = useSettingsStore()
 const progress = useProgressStore()
 const toast = useToast()
 const { online } = useOnlineStatus()
-const { formatRuntime, formatDate } = useFormat()
+const { formatRuntime, formatDate, formatReleaseDate } = useFormat()
 const { isCovered, reveal, conceal, isRevealed } = useSpoilerFilter()
 const { fetchCredits } = useTMDB()
 /** The Locations block sits in the aside from 1200 px (desktop), else after the summary. */
@@ -457,7 +458,7 @@ const recapSub = computed(() => {
 // Upcoming titles.
 const shortName = computed(() => shortTitle(title.value?.title ?? ''))
 const daysToRelease = computed(() => (title.value ? Math.max(0, daysUntil(title.value.release_date, new Date())) : 0))
-const releaseDateLabel = computed(() => (title.value ? formatDate(parseIsoDate(title.value.release_date), { day: 'numeric', month: 'long' }) : ''))
+const releaseDateLabel = computed(() => (title.value ? formatReleaseDate(parseIsoDate(title.value.release_date)) : ''))
 const readiness = computed(() => readinessCount(slug.value, prerequisiteIndex, watchedSet.value))
 /** "Bekijk de N titels" on an upcoming title leads to the plan flow. */
 const planLink = computed(() => ({ path: '/plan/new', query: { target: slug.value } }))

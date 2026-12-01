@@ -69,7 +69,7 @@
             "p5": "Fase 5",
             "p6": "Fase 6",
             "p1to5": "Fase 1–5",
-            "none": "Overig"
+            "none": "Na fase 6"
         },
         "phaseCount": "{watched} van {total}",
         "jump": {

@@ -72,7 +72,11 @@ test.describe('desktop 1280', () => {
         await upcoming.click()
         await expect(heading).toHaveText('Avengers: Doomsday')
         await upcoming.click()
-        await expect(heading).toHaveText('Avengers: Secret Wars')
+        await expect(heading).toHaveText('Your Friendly Neighborhood Spider-Man Season 2')
+        for (const name of ['Avengers: Secret Wars', 'X-Men', 'Ghost Rider', 'Black Panther III']) {
+            await upcoming.click()
+            await expect(heading).toHaveText(name)
+        }
         await page.mouse.move(400, 400)
         await upcoming.hover()
         await expect(page.getByTestId('tooltip')).toContainText('Volgende aankomende titel')
@@ -95,6 +99,28 @@ test.describe('mobile 390', () => {
 
 test.describe('title page', () => {
     test.use({ viewport: { width: 1280, height: 900 } })
+
+    test('an upcoming series names its service, a film the cinema, both with the year', async ({ page }) => {
+        await seed(page, ['iron-man'])
+        await page.clock.setFixedTime(new Date('2026-11-30T12:00:00'))
+        const panel = page.getByTestId('upcoming-panel')
+        await page.goto('/title/your-friendly-neighborhood-spider-man-season-2')
+        await expect(panel).toContainText('Op Disney+ vanaf 13 januari 2027')
+        await page.goto('/title/ghost-rider')
+        await expect(panel).toContainText('In de bioscoop op 28 juli 2028')
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/ghost-rider-1280.png` })
+    })
+
+    test('the timeline list ends with the titles after Phase 6', async ({ page }) => {
+        await seed(page, ['iron-man'])
+        await page.addInitScript(() => localStorage.setItem('loregeek:timeline-view', '"list"'))
+        await page.goto('/timeline')
+        const row = page.locator('[data-testid="title-row"][data-slug="black-panther-3"]')
+        await row.scrollIntoViewIfNeeded()
+        await expect(row).toBeVisible()
+        await expect(page.getByRole('heading', { name: 'Na fase 6' })).toBeVisible()
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/after-phase-6-1280.png` })
+    })
 
     test('shows how many credit scenes there are, until the setting is off', async ({ page }) => {
         await seed(page, ['iron-man'])

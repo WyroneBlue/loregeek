@@ -43,15 +43,15 @@ function earned(code: string, ctx: BadgeContext): boolean {
 }
 
 describe('modes', () => {
-    it('Kernfilms / Hoofdverhaal / Alles = 40 / 68 / 93', () => {
-        expect(titlesForMode(catalog.mcuTitles, 'simple')).toHaveLength(40)
-        expect(mainStory).toHaveLength(68)
-        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(93)
+    it('Kernfilms / Hoofdverhaal / Alles = 43 / 73 / 98', () => {
+        expect(titlesForMode(catalog.mcuTitles, 'simple')).toHaveLength(43)
+        expect(mainStory).toHaveLength(73)
+        expect(titlesForMode(catalog.mcuTitles, 'extreme')).toHaveLength(98)
     })
 
-    it('Hoofdverhaal per phase is 7 / 9 / 12 / 16 / 15 / 9', () => {
+    it('Hoofdverhaal per phase is 7 / 9 / 12 / 16 / 15 / 11, plus 3 without a phase', () => {
         expect(countByPhase(mainStory)).toEqual({
-            'Phase 1': 7, 'Phase 2': 9, 'Phase 3': 12, 'Phase 4': 16, 'Phase 5': 15, 'Phase 6': 9,
+            'Phase 1': 7, 'Phase 2': 9, 'Phase 3': 12, 'Phase 4': 16, 'Phase 5': 15, 'Phase 6': 11,
         })
     })
 
@@ -72,11 +72,11 @@ describe('multiverse', () => {
 })
 
 describe('hours', () => {
-    it('Alles is "± 437" hours, a lower bound with 5 titles lacking a runtime', () => {
+    it('Alles is "± 445" hours, a lower bound with 9 titles lacking a runtime', () => {
         const total = runtimeTotal(titlesForMode(catalog.mcuTitles, 'extreme'))
-        expect(total.missingRuntime).toBe(5)
+        expect(total.missingRuntime).toBe(9)
         expect(total.isLowerBound).toBe(true)
-        expect(approxHoursLabel(total)).toBe('± 437')
+        expect(approxHoursLabel(total)).toBe('± 445')
     })
 })
 
@@ -202,11 +202,11 @@ describe('badge rules', () => {
         expect(earned('lore_master', context({ recapsRead: new Set(recaps) }))).toBe(true)
     })
 
-    it('Hoofdverhaal (completionist) needs all 68; half_way needs 34', () => {
-        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 67)) }))).toBe(false)
+    it('Hoofdverhaal (completionist) needs all 73; half_way needs 37', () => {
+        expect(earned('completionist', context({ watched: new Set(mainSlugs.slice(0, 72)) }))).toBe(false)
         expect(earned('completionist', context({ watched: new Set(mainSlugs) }))).toBe(true)
-        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 33)) }))).toBe(false)
-        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 34)) }))).toBe(true)
+        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 36)) }))).toBe(false)
+        expect(earned('half_way', context({ watched: new Set(mainSlugs.slice(0, 37)) }))).toBe(true)
     })
 
     it('Web-Shooters counts the 4 MCU Spider-Man films, not the animated series', () => {

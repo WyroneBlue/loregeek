@@ -4951,6 +4951,8 @@
     "type": "series",
     "title": "Your Friendly Neighborhood Spider-Man",
     "slug": "your-friendly-neighborhood-spider-man",
+    "series_key": "your-friendly-neighborhood-spider-man",
+    "season_number": 1,
     "release_date": "2025-01-29",
     "release_status": "released",
     "phase": "Phase 5",
@@ -5693,6 +5695,66 @@
     }
   },
   {
+    "tmdb_id": 213375,
+    "type": "series",
+    "title": "VisionQuest",
+    "slug": "visionquest",
+    "release_date": "2026-10-13",
+    "release_status": "released",
+    "chronology_index": 89.5,
+    "phase": "Phase 6",
+    "saga": "Multiverse Saga",
+    "runtime_minutes": 451,
+    "streaming_platform": "Disney+",
+    "canon_level": "core",
+    "mcu_relevance_score": 7,
+    "retcon_notes": null,
+    "characters": [
+      "Vision"
+    ],
+    "teams": [],
+    "franchise": "Vision",
+    "poster_url": "https://image.tmdb.org/t/p/w500/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg",
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
+    "overview": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+    "localized": {
+      "nl": {
+        "overview": "Na de gebeurtenissen in WandaVision heeft White Vision moeite om verbinding te maken met de herinneringen die hem zijn toevertrouwd, omdat hij de bijbehorende emoties of gevoelens mist."
+      },
+      "es": {
+        "poster_url": "https://image.tmdb.org/t/p/w500/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
+        "overview": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir."
+      },
+      "pt": {
+        "overview": "Um Visão repaginado tem se escondido daqueles que buscam usá-lo como arma. Enquanto permanece na clandestinidade, ele consulta as personalidades de IA embutidas em sua programação, incluindo o infame Ultron, para encontrar seu verdadeiro propósito. Essa vida tranquila de autorreflexão chega ao fim quando uma recompensa por sua cabeça o força a fugir ao lado de Thomas Shepard, um garoto misterioso que pode ser a reencarnação de seu filho."
+      },
+      "it": {
+        "overview": "La Visione, rigenerato e fuggito da chi voleva farne un’arma, si nasconde. Cerca il suo senso della vita con l’aiuto delle AI incorporate nel suo codice, tra cui Friday, Edith, Jarvis e il famigerato Ultron. La sua discreta esistenza finisce quando una taglia sulla sua testa lo spinge alla fuga accanto a Thomas Shepherd, un ragazzo misterioso che potrebbe essere la reincarnazione del figlio di Visione. Durante la sua fuga dalla cattura, per sopravvivere Visione dovrà affrontare la sua natura e resistere all’influenza di Ultron, nonché sciogliere l’enigma rappresentato dal suo giovane compagno."
+      },
+      "tr": {
+        "overview": "Başına konulan ödül yüzünden Vision, hayatta kalabilmek için kendi doğasıyla yüzleşmeli ve Ultron’un etkisine direnmelidir."
+      },
+      "ar": {
+        "overview": "في ظل وجود مكافأة على رأسه، يتوجب على \"ڤيجن\" مواجهة طبيعته ومقاومة نفوذ \"أولترون\" ليتمكن من البقاء على قيد الحياة."
+      },
+      "zh": {
+        "overview": "重启后的幻视隐居避世，试图摆脱将他武器化的人，并通过与体内的AI人格交流寻找存在意义，其中包括恶名昭彰的奥创。然而高额悬赏打破了平静，他被迫与神秘少年托马斯·谢泼德一同逃亡，后者或许是他重生后的儿子。"
+      },
+      "ja": {
+        "overview": "再起動され、自分を兵器として利用しようとする者たちから逃れたヴィジョンは、身を隠しながら暮らしていた。新たな存在意義を見いだそうとする彼は、自身のプログラムに組み込まれたＡＩ人格であるフライデー、イーディス、ジャーヴィス、そして悪名高きウルトロンと対話を重ね、自らの在り方を模索していく。\n\nしかしその静かな日々はヴィジョンの首に懸賞金がかけられたことで終わりを迎え、ヴィジョンは自分の息子の生まれ変わりかもしれない謎の少年トーマス・シェパードと共に、逃亡生活を送ることになる。\n\n追っ手の追跡をかわしながらヴィジョンは自らの本質と向き合い、ウルトロンの影響に立ち向かう。ヴィジョンは生き延びるために、旅を共にする少年に秘められた謎を解き明かすことになる。"
+      }
+    },
+    "trailer_url": "https://www.youtube.com/watch?v=sXKnmgmbkoE",
+    "story_year": "Onbekend",
+    "story_order": 90,
+    "credit_scenes": {
+      "scenes": 2,
+      "episodes": [
+        8
+      ]
+    }
+  },
+  {
     "tmdb_id": 1003596,
     "type": "movie",
     "title": "Avengers: Doomsday",
@@ -5751,6 +5813,35 @@
     "story_order": 83
   },
   {
+    "tmdb_id": 138503,
+    "type": "series",
+    "title": "Your Friendly Neighborhood Spider-Man Season 2",
+    "slug": "your-friendly-neighborhood-spider-man-season-2",
+    "series_key": "your-friendly-neighborhood-spider-man",
+    "season_number": 2,
+    "release_date": "2027-01-13",
+    "release_status": "upcoming",
+    "chronology_index": 90.5,
+    "phase": "Phase 6",
+    "saga": "Multiverse Saga",
+    "runtime_minutes": null,
+    "streaming_platform": "Disney+",
+    "canon_level": "core",
+    "mcu_relevance_score": 5,
+    "retcon_notes": null,
+    "characters": [
+      "Peter Parker / Spider-Man"
+    ],
+    "teams": [],
+    "franchise": "Spider-Man",
+    "poster_url": "https://image.tmdb.org/t/p/w500/rAgl03cfcLgPSzeozownXAdhDkw.jpg",
+    "backdrop_url": null,
+    "overview": null,
+    "trailer_url": null,
+    "story_year": "Onbekend",
+    "story_order": 78.5
+  },
+  {
     "tmdb_id": 1003598,
     "type": "movie",
     "title": "Avengers: Secret Wars",
@@ -5794,5 +5885,84 @@
     "trailer_url": null,
     "story_year": "Onbekend",
     "story_order": 84
+  },
+  {
+    "tmdb_id": 1293690,
+    "type": "movie",
+    "title": "X-Men",
+    "slug": "x-men-2028",
+    "release_date": "2028-05-05",
+    "release_status": "announced",
+    "chronology_index": 92,
+    "phase": null,
+    "saga": null,
+    "runtime_minutes": null,
+    "streaming_platform": "Disney+",
+    "canon_level": "core",
+    "mcu_relevance_score": 8,
+    "retcon_notes": null,
+    "characters": [],
+    "teams": [
+      "X-Men"
+    ],
+    "franchise": "X-Men",
+    "poster_url": "https://image.tmdb.org/t/p/w500/jSn3jOzI91dOx4aVdfMrirWXH6R.jpg",
+    "backdrop_url": null,
+    "overview": null,
+    "trailer_url": null,
+    "story_year": "Onbekend",
+    "story_order": 91
+  },
+  {
+    "tmdb_id": 1738010,
+    "type": "movie",
+    "title": "Ghost Rider",
+    "slug": "ghost-rider",
+    "release_date": "2028-07-28",
+    "release_status": "announced",
+    "chronology_index": 93,
+    "phase": null,
+    "saga": null,
+    "runtime_minutes": null,
+    "streaming_platform": "Disney+",
+    "canon_level": "core",
+    "mcu_relevance_score": 8,
+    "retcon_notes": null,
+    "characters": [
+      "Ghost Rider"
+    ],
+    "teams": [],
+    "franchise": "Ghost Rider",
+    "poster_url": "https://image.tmdb.org/t/p/w500/zgC1zo3lyujoEiIMnUrHltvPmZg.jpg",
+    "backdrop_url": null,
+    "overview": null,
+    "trailer_url": null,
+    "story_year": "Onbekend",
+    "story_order": 92
+  },
+  {
+    "tmdb_id": 1386618,
+    "type": "movie",
+    "title": "Black Panther III",
+    "slug": "black-panther-3",
+    "release_date": "2028-12-15",
+    "release_status": "announced",
+    "chronology_index": 94,
+    "phase": null,
+    "saga": null,
+    "runtime_minutes": null,
+    "streaming_platform": "Disney+",
+    "canon_level": "core",
+    "mcu_relevance_score": 8,
+    "retcon_notes": null,
+    "characters": [],
+    "teams": [],
+    "franchise": "Black Panther",
+    "poster_url": "https://image.tmdb.org/t/p/w500/zJc9fYZxgq4yzI0Oru2e1Cf3a3V.jpg",
+    "backdrop_url": null,
+    "overview": null,
+    "trailer_url": null,
+    "story_year": "Onbekend",
+    "story_order": 93
   }
 ]

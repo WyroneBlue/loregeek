@@ -27,20 +27,20 @@ export interface ReleaseTitle {
     phase: PhaseLabel | null
 }
 
-/** The first title that comes out after today (upcoming or announced), or null. */
+/** The first film that comes out after today (upcoming or announced), or null: the countdown is about cinemas. */
 export function nextUpcomingRelease<T extends ReleaseTitle>(titles: readonly T[], today: Date): T | null {
     let best: T | null = null
     for (const title of titles) {
-        if (title.release_status === 'released') continue
+        if (title.type !== 'movie' || title.release_status === 'released') continue
         if (daysUntil(title.release_date, today) <= 0) continue
         if (!best || title.release_date < best.release_date) best = title
     }
     return best
 }
 
-/** A title released today ("Vandaag in de bioscoop"), or null. */
+/** A film released today ("Vandaag in de bioscoop"), or null. */
 export function releasedToday<T extends ReleaseTitle>(titles: readonly T[], today: Date): T | null {
-    return titles.find(title => daysUntil(title.release_date, today) === 0) ?? null
+    return titles.find(title => title.type === 'movie' && daysUntil(title.release_date, today) === 0) ?? null
 }
 
 /** "Avengers: Doomsday" -> "Doomsday"; titles without a colon stay whole. */

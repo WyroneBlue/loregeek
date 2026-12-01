@@ -65,11 +65,11 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const { formatDate } = useFormat()
+const { formatReleaseDate } = useFormat()
 const headingId = `countdown-${useId()}`
 
 const titleLink = computed(() => `/title/${props.title.slug}`)
-const dateLabel = computed(() => formatDate(parseIsoDate(props.title.release_date), { day: 'numeric', month: 'long' }))
+const dateLabel = computed(() => formatReleaseDate(parseIsoDate(props.title.release_date)))
 
 /** Hidden when the prerequisites of the release are not known yet. */
 const readinessLabel = computed(() => {

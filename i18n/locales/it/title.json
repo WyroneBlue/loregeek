@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "Al cinema dal {date}",
+            "streamingFrom": "Su {platform} dal {date}",
             "inDays": "Tra {n} giorno | Tra {n} giorni",
             "inCinemasInDays": "Al cinema dal {date} · tra {n} giorno | Al cinema dal {date} · tra {n} giorni",
             "readyTitle": "Pronto per il {date}?",

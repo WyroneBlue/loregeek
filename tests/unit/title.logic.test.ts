@@ -229,6 +229,13 @@ describe('countdown', () => {
         expect(nextUpcomingRelease(mcuTitles, new Date(2026, 11, 18))?.slug).toBe('avengers-secret-wars')
     })
 
+    it('counts down to films only: a series never shows as "in cinemas"', () => {
+        const spidey = mcuTitles.find(title => title.slug === 'your-friendly-neighborhood-spider-man-season-2')!
+        expect(nextUpcomingRelease([spidey], new Date(2026, 11, 20))).toBeNull()
+        expect(releasedToday(mcuTitles, new Date(2027, 0, 13))).toBeNull()
+        expect(nextUpcomingRelease(mcuTitles, new Date(2028, 0, 1))?.slug).toBe('x-men-2028')
+    })
+
     it('days are counted in local calendar days', () => {
         expect(daysUntil('2026-12-18', new Date(2026, 11, 17, 23, 59))).toBe(1)
         expect(daysUntil('2026-12-18', new Date(2026, 11, 18, 0, 1))).toBe(0)

@@ -24,9 +24,9 @@ describe('seed mapping', () => {
         expect(() => idFor('not-a-title', slugToId, 'test')).toThrow(/not-a-title/)
     })
 
-    it('maps all 120 titles to the mcu environment, keeping universe_code for multiverse titles', () => {
+    it('maps all 125 titles to the mcu environment, keeping universe_code for multiverse titles', () => {
         const rows = buildTitleRows(allTitles, 7)
-        expect(rows).toHaveLength(120)
+        expect(rows).toHaveLength(125)
         expect(rows.every(r => r.franchise_id === 7)).toBe(true)
         expect(rows.filter(r => r.universe_code !== null)).toHaveLength(27)
         expect(rows.find(r => r.slug === 'logan-fox')?.universe_code).toBe('fox-verse')

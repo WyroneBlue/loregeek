@@ -97,7 +97,7 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('next-up')).toContainText('Up next · Phase 1, title 4 of 7')
         await expect(page.getByTestId('countdown')).toHaveAttribute('data-days', '22')
         await expect(page.getByTestId('countdown-readiness')).toHaveText('8 titles to go before Doomsday')
-        await expect(page.getByTestId('phase-summary')).toHaveText('3 of 7 watched · 3 of 68 total')
+        await expect(page.getByTestId('phase-summary')).toHaveText('3 of 7 watched · 3 of 73 total')
 
         await page.getByTestId('next-up-details').click()
         await expect(page).toHaveURL(/\/title\/thor$/)

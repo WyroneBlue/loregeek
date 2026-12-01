@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "{date}劇場公開",
+            "streamingFrom": "{date}より{platform}で配信",
             "inDays": "あと{n}日 | あと{n}日",
             "inCinemasInDays": "{date}劇場公開 · あと{n}日 | {date}劇場公開 · あと{n}日",
             "readyTitle": "{date}の準備はできていますか？",

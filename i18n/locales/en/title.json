@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "In cinemas on {date}",
+            "streamingFrom": "On {platform} from {date}",
             "inDays": "In {n} day | In {n} days",
             "inCinemasInDays": "In cinemas on {date} · in {n} day | In cinemas on {date} · in {n} days",
             "readyTitle": "Ready for {date}?",

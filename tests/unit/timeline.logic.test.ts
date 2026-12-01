@@ -4,6 +4,7 @@ import {
     applyFilters,
     countByType,
     emptyFilters,
+    groupByPhase,
     mergeProgressEntries,
     OLD_SLUG_REDIRECTS,
     pruneFilters,
@@ -69,16 +70,26 @@ describe('"Hier ben je"', () => {
     })
 })
 
+describe('titles without a phase', () => {
+    it('form one group after Phase 6, in release order', () => {
+        const groups = [...groupByPhase(release)]
+        expect(groups.at(-2)?.[0]).toBe('Phase 6')
+        expect(groups.at(-1)?.[0]).toBeNull()
+        expect(groups.at(-1)?.[1].map(title => title.slug)).toEqual(['x-men-2028', 'ghost-rider', 'black-panther-3'])
+        expect(groups.reduce((sum, [, titles]) => sum + titles.length, 0)).toBe(release.length)
+    })
+})
+
 describe('filters', () => {
     const none = lookup({})
 
     it('nothing selected shows everything', () => {
-        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(68)
+        expect(applyFilters(hoofdverhaal, emptyFilters(), none)).toHaveLength(73)
         expect(activeFilterCount(emptyFilters())).toBe(0)
     })
 
-    it('counts per type in Hoofdverhaal: films 40, series 23, specials 5', () => {
-        expect(countByType(hoofdverhaal)).toEqual({ movie: 40, series: 23, special: 5 })
+    it('counts per type in Hoofdverhaal: films 43, series 25, specials 5', () => {
+        expect(countByType(hoofdverhaal)).toEqual({ movie: 43, series: 25, special: 5 })
     })
 
     it('combines groups with AND and values with OR', () => {
@@ -95,7 +106,7 @@ describe('filters', () => {
         expect(open).toContain('loki')
         expect(open).not.toContain('iron-man')
         expect(open).not.toContain('thor')
-        expect(open).toHaveLength(66)
+        expect(open).toHaveLength(71)
     })
 
     it('can produce an empty result (series in the queue when none are queued)', () => {

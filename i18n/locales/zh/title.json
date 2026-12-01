@@ -92,6 +92,7 @@
         },
         "upcoming": {
             "inCinemas": "{date} 院线上映",
+            "streamingFrom": "{date} 起在 {platform} 播出",
             "inDays": "{n} 天后 | {n} 天后",
             "inCinemasInDays": "{date} 院线上映 · {n} 天后 | {date} 院线上映 · {n} 天后",
             "readyTitle": "准备好迎接 {date} 了吗？",

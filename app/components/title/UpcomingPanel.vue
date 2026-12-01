@@ -6,9 +6,9 @@
         <div class="flex items-center gap-3 rounded-card bg-surface px-4 py-3.5 desktop:bg-transparent desktop:p-0">
             <CalendarDays class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
             <p class="flex min-w-0 flex-col gap-0.5">
-                <span class="text-ui font-semibold text-fg desktop:hidden">{{ $t('titlePage.upcoming.inCinemas', { date: dateLabel }) }}</span>
+                <span class="text-ui font-semibold text-fg desktop:hidden">{{ whereLabel }}</span>
                 <span class="text-meta text-fg-muted desktop:hidden">{{ $t('titlePage.upcoming.inDays', days) }}</span>
-                <span class="hidden text-ui text-fg desktop:inline">{{ $t('titlePage.upcoming.inCinemasInDays', { date: dateLabel, n: days }, days) }}</span>
+                <span class="hidden text-ui text-fg desktop:inline">{{ platform ? `${whereLabel} · ${$t('titlePage.upcoming.inDays', days)}` : $t('titlePage.upcoming.inCinemasInDays', { date: dateLabel, n: days }, days) }}</span>
             </p>
         </div>
 
@@ -69,6 +69,8 @@ import type { CalendarEvent } from '#shared/ics'
 const props = defineProps<{
     shortName: string
     dateLabel: string
+    /** Streaming service of a series or special; null for a film (in cinemas). */
+    platform: string | null
     days: number
     readiness: ReadinessCount
     /** The watch plan for this title (/plan/new?target=...). */
@@ -79,6 +81,12 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ toggleQueue: [] }>()
+
+const { t } = useI18n()
+/** "In de bioscoop op 18 december" or "Op Disney+ vanaf 13 januari 2027". */
+const whereLabel = computed(() => (props.platform
+    ? t('titlePage.upcoming.streamingFrom', { platform: props.platform, date: props.dateLabel })
+    : t('titlePage.upcoming.inCinemas', { date: props.dateLabel })))
 
 const { width } = useViewport()
 const isDesktop = computed(() => width.value >= 1200)

@@ -1,5 +1,5 @@
 <template>
-    <!-- Step 2: q0ghF / FXKza. Counts and hours come from the catalogue (40 / 61 / 68). -->
+    <!-- Step 2: q0ghF / FXKza. Counts and hours come from the catalogue (43 / 73 / 98). -->
     <div class="flex flex-col gap-3 desktop:gap-6" data-testid="onboarding-step-2">
         <OnboardingStepHeading :title="$t('onboarding.mode.title')" :body="$t('onboarding.mode.body')" />
         <div role="radiogroup" :aria-label="$t('onboarding.mode.label')" class="flex flex-col gap-3">

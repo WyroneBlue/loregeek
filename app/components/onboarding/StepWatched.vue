@@ -13,7 +13,7 @@
                 <div class="flex w-max gap-0.5 desktop:gap-1">
                     <UiChip
                         v-for="group in groups"
-                        :key="group.phase"
+                        :key="group.key"
                         :selected="group.phase === currentPhase"
                         :data-testid="`phase-${group.key}`"
                         @update:selected="currentPhase = group.phase"

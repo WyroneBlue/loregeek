@@ -101,7 +101,7 @@ function checkTitleInvariants(title: TitleInvariantsInput, ctx: z.RefinementCtx)
     }
 }
 
-/** A title from data/mcu-titles.json (the 93 titles of "Alles"). */
+/** A title from data/mcu-titles.json (the 98 titles of "Alles"). */
 export const mcuTitleSchema = z
     .strictObject({
         ...baseTitleShape,

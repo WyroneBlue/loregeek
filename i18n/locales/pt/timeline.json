@@ -69,7 +69,7 @@
             "p5": "Fase 5",
             "p6": "Fase 6",
             "p1to5": "Fases 1–5",
-            "none": "Outros"
+            "none": "Depois da Fase 6"
         },
         "phaseCount": "{watched} de {total}",
         "jump": {
