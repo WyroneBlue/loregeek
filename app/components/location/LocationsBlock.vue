@@ -34,17 +34,20 @@
             </li>
         </ul>
 
-        <!-- Measuring row: every chip and the widest "+N more" at their natural width. -->
-        <div ref="measure" class="pointer-events-none invisible absolute start-0 top-0 flex w-max gap-x-2" aria-hidden="true" inert>
-            <LocationChip
-                v-for="item in items"
-                :key="item.key"
-                :kind="item.kind"
-                :label="item.label"
-                :parent="item.parentLabel"
-                data-testid="location-chip-measure"
-            />
-            <LocationChip kind="more" :label="$t('titlePage.locations.more', { n: items.length })" data-testid="location-chip-measure" />
+        <!-- Measuring row: every chip and the widest "+N more" at their natural width.
+             The clipping wrapper keeps the wider-than-screen row from widening the page on mobile. -->
+        <div class="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden" aria-hidden="true" inert>
+            <div ref="measure" class="flex w-max gap-x-2">
+                <LocationChip
+                    v-for="item in items"
+                    :key="item.key"
+                    :kind="item.kind"
+                    :label="item.label"
+                    :parent="item.parentLabel"
+                    data-testid="location-chip-measure"
+                />
+                <LocationChip kind="more" :label="$t('titlePage.locations.more', { n: items.length })" data-testid="location-chip-measure" />
+            </div>
         </div>
     </section>
 </template>

@@ -1,8 +1,15 @@
 <template>
     <!-- Seasons of one series (series_key); each season is its own title and
-         is marked separately. Links, so every season has its own URL. -->
-    <nav :aria-label="$t('titlePage.season.tabs')" data-testid="season-tabs">
-        <ul class="flex gap-0.5 rounded-control bg-surface-2 p-0.75">
+         is marked separately. Links, so every season has its own URL.
+         Many seasons (Agents of S.H.I.E.L.D.: 7) do not fit a phone: the row
+         then scrolls sideways edge to edge instead of widening the page. -->
+    <nav
+        ref="scroller"
+        :aria-label="$t('titlePage.season.tabs')"
+        class="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] tablet:mx-0 tablet:px-0"
+        data-testid="season-tabs"
+    >
+        <ul class="flex w-max min-w-full gap-0.5 rounded-control bg-surface-2 p-0.75">
             <li v-for="season in seasons" :key="season.slug" class="flex flex-1">
                 <NuxtLink
                     :to="`/title/${season.slug}`"
@@ -21,8 +28,23 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
     seasons: ReadonlyArray<{ slug: string, season_number: number }>
     current: string
 }>()
+
+const scroller = ref<HTMLElement | null>(null)
+
+// Keep the current season in view when the row scrolls (later seasons sit off-screen on a phone).
+function revealCurrent() {
+    const row = scroller.value
+    const active = row?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return
+    const rowBox = row.getBoundingClientRect()
+    const activeBox = active.getBoundingClientRect()
+    row.scrollLeft += activeBox.left + activeBox.width / 2 - (rowBox.left + rowBox.width / 2)
+}
+
+onMounted(revealCurrent)
+watch(() => props.current, () => nextTick(revealCurrent))
 </script>
