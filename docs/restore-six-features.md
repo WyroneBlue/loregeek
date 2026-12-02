@@ -485,7 +485,7 @@ needed before commits 3, 4, 6, 7, 8 and 10.
 
 ## Decisions (2026-12-02)
 
-The user accepted all five recommendations below. Designs: section "HERSTEL · ZES FUNCTIES" in `design/loregeek.pen` (item 1 uses section "RECAP · JOUW VERHAAL", which still shows missed titles and must be aligned with decision 1).
+The user accepted recommendations 2 to 5 below. Decision 1 was revisited the same day: the AI recap is the "Jouw verhaal" design (section "RECAP · JOUW VERHAAL"), which also tells what you missed, behind a spoiler warning; opening it is the consent. Watched-only no longer applies. Designs: section "HERSTEL · ZES FUNCTIES" in `design/loregeek.pen` (item 1 uses section "RECAP · JOUW VERHAAL").
 
 ## Open decisions for the user (max 5)
 
