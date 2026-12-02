@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { hasVisibleRetcon, retconLinkKey, visibleRetconLinks } from '#shared/catalog'
+import { hasVisibleRetcon, retconLinkKey, retconNoteKey, visibleRetconLinks } from '#shared/catalog'
 import { mcuTitles, multiverseTitles, retcons } from '~/data/catalog'
 
 const ROOT = resolve(import.meta.dirname, '../..')
@@ -24,6 +24,20 @@ describe('retcon data', () => {
             const messages = JSON.parse(readFileSync(resolve(ROOT, `i18n/locales/${locale}/components.json`), 'utf8'))
             const items = messages.components.retconLinks.items as Record<string, string>
             for (const link of retcons) expect(items[retconLinkKey(link)], `${locale} ${retconLinkKey(link)}`).toBeTruthy()
+            expect(Object.keys(items)).toHaveLength(retcons.length)
+        }
+    })
+})
+
+describe('retcon notes', () => {
+    it('have a translation for every title note in every locale', () => {
+        const noted = [...mcuTitles, ...multiverseTitles].filter(title => title.retcon_notes !== null)
+        expect(noted.length).toBeGreaterThan(0)
+        for (const locale of LOCALES) {
+            const messages = JSON.parse(readFileSync(resolve(ROOT, `i18n/locales/${locale}/components.json`), 'utf8'))
+            const notes = messages.components.retconNotes as Record<string, string>
+            for (const title of noted) expect(notes[retconNoteKey(title.slug)], `${locale} ${title.slug}`).toBeTruthy()
+            expect(Object.keys(notes)).toHaveLength(noted.length)
         }
     })
 })

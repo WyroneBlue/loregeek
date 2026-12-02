@@ -40,6 +40,11 @@ export function hasVisibleRetcon(title: RetconTitle, links: readonly RetconLinkL
     return changedBy.length + changes.length > 0
 }
 
+/** i18n key of a title's translated retcon note (slugs use "-", message keys "_"). */
+export function retconNoteKey(slug: string): string {
+    return slug.replace(/-/g, '_')
+}
+
 /** i18n key of a link's translated description (slugs use "-", message keys "_"). */
 export function retconLinkKey(link: RetconLinkLike): string {
     return `${link.source_slug}__${link.affected_slug}`.replace(/-/g, '_')

@@ -70,8 +70,17 @@ test.describe('mobile 390', () => {
         await expect(card.getByTestId('retcon-note-text')).toHaveCount(0)
         await expect(card.getByTestId('retcon-changed-by')).toContainText('Changed by')
         await expect(card.getByTestId('retcon-link')).toHaveAttribute('href', '/title/spider-man-no-way-home')
-        await expect(card).toContainText('forgetting spell')
+        await expect(card).toContainText('the whole world forgets who Peter Parker is')
         await expect(card).toContainText('You see this because you\'ve watched both titles.')
+        expect(errors).toEqual([])
+    })
+
+    test('the own retcon note is translated (English interface)', async ({ page }) => {
+        const errors = trackErrors(page)
+        await seed(page, { 'the-incredible-hulk': 'watched', 'the-avengers': 'watched' })
+        await stubCredits(page)
+        await page.goto('/title/the-incredible-hulk')
+        await expect(page.getByTestId('retcon-note-text')).toHaveText('Edward Norton was replaced by Mark Ruffalo as Hulk from The Avengers onward.')
         expect(errors).toEqual([])
     })
 

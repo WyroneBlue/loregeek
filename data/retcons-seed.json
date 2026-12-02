@@ -2,61 +2,307 @@
   {
     "source_slug": "spider-man-no-way-home",
     "affected_slug": "venom-let-there-be-carnage-sony",
-    "description": "No Way Home's multiverse-spell trekt Venom kort naar het MCU-universum, waardoor Sony's Spider-Man Universe een directe connectie krijgt met de MCU",
+    "description": "De spreuk van Doctor Strange trekt Eddie Brock uit Let There Be Carnage kort naar het MCU en stuurt hem daarna terug. Zo hangt Sony's Venom-wereld officieel aan het MCU-multiversum.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
     "affected_slug": "deadpool-fox",
-    "description": "Deadpool & Wolverine brengt het Fox X-Men universum officieel in MCU-canon via de TVA en multiverse. Deadpool is nu een MCU-character.",
+    "description": "Deadpool & Wolverine maakt de wereld van de Fox-Deadpoolfilms een officieel universum in het MCU-multiversum, met de TVA als toezichthouder. Wade Wilson uit deze film is dezelfde Deadpool.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
     "affected_slug": "deadpool-2-fox",
-    "description": "Events uit Deadpool 2 zijn nu MCU-relevant doordat Deadpool via de TVA in het MCU terechtkwam",
+    "description": "Deadpool & Wolverine gaat verder met Wade, Vanessa en de vrienden uit Deadpool 2 en vertelt wat er met Cables tijdmachine gebeurde. Zo valt ook deze film binnen het MCU-multiversum.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
     "affected_slug": "logan-fox",
-    "description": "Logan's verhaal wordt gecontextualiseerd als een alternatieve timeline binnen het multiverse, direct gerefereerd in Deadpool & Wolverine",
-    "retcon_type": "timeline_shift"
+    "description": "Deadpool & Wolverine bevestigt dat de dood van Logan uit deze film in zijn universum blijft staan. Volgens de TVA bedreigt juist het verlies van die Wolverine het voortbestaan van dat hele universum.",
+    "retcon_type": "canon_change"
   },
   {
     "source_slug": "deadpool-and-wolverine",
-    "affected_slug": "x-men-days-of-future-past-fox",
-    "description": "De Fox X-Men timeline wordt erkend als een bestaand universum binnen het MCU-multiverse",
+    "affected_slug": "x-men",
+    "description": "Tyler Mane keert terug als Sabretooth, de tegenstander van Wolverine uit X-Men. Daarmee hoort de eerste Fox X-Menfilm bij een universum in het MCU-multiversum.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "deadpool-and-wolverine",
+    "affected_slug": "x2-x-men-united",
+    "description": "Aaron Stanford keert terug als Pyro, de mutant die in X2 de kant van Magneto koos. Zo krijgt de Fox X-Menwereld een officiële plek in het MCU-multiversum.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "deadpool-and-wolverine",
+    "affected_slug": "blade-1998",
+    "description": "Wesley Snipes keert terug als Blade in de Void van de TVA. Daarmee wordt ook zijn Blade-wereld een universum binnen het MCU-multiversum.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "daredevil-born-again",
     "affected_slug": "daredevil-netflix",
-    "description": "Born Again bevestigt dat de Netflix Daredevil-seizoenen canon zijn binnen het MCU. Matt Murdock's geschiedenis blijft intact.",
+    "description": "Born Again gaat verder met dezelfde Matt Murdock, Foggy, Karen en Wilson Fisk als de Netflix-serie. Daarmee tellen de Netflix-seizoenen officieel mee in het MCU.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "daredevil-born-again",
+    "affected_slug": "the-punisher",
+    "description": "Jon Bernthals Frank Castle in Born Again is dezelfde Punisher als in de Netflix-serie. Zo hoort ook zijn Netflix-verhaal bij het MCU.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "the-punisher-one-last-kill",
+    "affected_slug": "the-punisher",
+    "description": "One Last Kill haalt Curtis Hoyle en de herinneringen aan Maria Castle terug uit de Netflix-serie. Het special bouwt zo direct voort op Franks Netflix-verleden.",
     "retcon_type": "canon_change"
   },
   {
     "source_slug": "spider-man-no-way-home",
     "affected_slug": "spider-man-homecoming",
-    "description": "Doctor Strange's vergeet-spell wist alle kennis over Peter Parker's identiteit als Spider-Man, wat alle eerdere Spider-Man MCU-films retroactief beïnvloedt",
+    "description": "Door de spreuk van Doctor Strange vergeet de hele wereld wie Peter Parker is. Alles wat Peter sinds Homecoming opbouwde, bestaat daarna alleen nog in zijn eigen herinnering.",
     "retcon_type": "character_change"
   },
   {
     "source_slug": "spider-man-no-way-home",
     "affected_slug": "spider-man-far-from-home",
-    "description": "De gevolgen van Mysterio's onthulling worden ongedaan gemaakt door Strange's spell. Het publieke verhaal rond Peter Parker verandert.",
+    "description": "De onthulling van Peters identiteit aan het einde van Far From Home wordt teruggedraaid. Na de spreuk van Doctor Strange weet niemand meer dat Peter Parker Spider-Man is.",
     "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "spider-man-no-way-home",
+    "affected_slug": "spider-man-raimi",
+    "description": "Norman Osborn en Tobey Maguires Peter Parker belanden via de spreuk van Doctor Strange in het MCU. De wereld van Raimi's Spider-Man wordt zo een officieel universum in het multiversum.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "spider-man-no-way-home",
+    "affected_slug": "spider-man-2-raimi",
+    "description": "Otto Octavius wordt uit Spider-Man 2 weggerukt vlak voor zijn laatste moment op de rivier. No Way Home vertelt zo een vervolg op zijn verhaal.",
+    "retcon_type": "timeline_shift"
+  },
+  {
+    "source_slug": "spider-man-no-way-home",
+    "affected_slug": "spider-man-3-raimi",
+    "description": "Sandman en Tobey Maguires Peter Parker stappen het MCU in, en Peter vertelt hoe zijn leven na Spider-Man 3 verder ging. De Raimi-trilogie krijgt zo een officieel vervolg.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "spider-man-no-way-home",
+    "affected_slug": "the-amazing-spider-man",
+    "description": "Curt Connors en Andrew Garfields Peter Parker komen via de spreuk naar het MCU. De wereld van The Amazing Spider-Man wordt zo een officieel universum in het multiversum.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "spider-man-no-way-home",
+    "affected_slug": "the-amazing-spider-man-2",
+    "description": "Electro en Andrew Garfields Peter Parker komen naar het MCU, en Peter vertelt hoe hij Gwen Stacy niet kon redden. Zo krijgt het einde van deze film een vervolg.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "morbius-sony",
+    "affected_slug": "spider-man-homecoming",
+    "description": "Adrian Toomes uit Homecoming belandt na de scheuring in het multiversum ineens in de wereld van Morbius. Dit is Sony's eigen koppeling, niet bevestigd door Marvel Studios.",
+    "retcon_type": "canon_change"
   },
   {
     "source_slug": "loki",
     "affected_slug": "avengers-endgame",
-    "description": "Loki's ontsnapping met de Tesseract tijdens de tijdroof van Endgame creëert een nieuwe tijdlijn, wat het hele concept van tijdreizen in de MCU herdefiniëert via de TVA",
+    "description": "Loki ontsnapt tijdens de tijdroof van Endgame met de Tesseract en komt bij de TVA terecht. Volgens de TVA hoorde de tijdroof van de Avengers juist bij de vaste tijdlijn, wat de tijdreisregels van Endgame herschrijft.",
     "retcon_type": "timeline_shift"
   },
   {
     "source_slug": "wandavision",
     "affected_slug": "avengers-age-of-ultron",
-    "description": "WandaVision verklaart Wanda's krachten als Chaos Magic en onthult haar als de Scarlet Witch — een fundamentele herdefiniëring van haar oorsprong uit Age of Ultron",
+    "description": "WandaVision onthult dat Wanda al magie in zich droeg en dat de Mind Stone die alleen versterkte. Ze is de Scarlet Witch, wat de oorsprong van haar krachten uit Age of Ultron herschrijft.",
     "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "spider-man-homecoming",
+    "affected_slug": "iron-man-2",
+    "description": "Het jongetje met het Iron Man-masker dat op de Stark Expo een drone trotseert, is volgens Marvel Studios een jonge Peter Parker. Tom Holland en Kevin Feige bevestigden dat in 2017.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "spider-man-homecoming",
+    "affected_slug": "the-incredible-hulk",
+    "description": "De student in het computerlab aan wie Bruce Banner pizza geeft, is dezelfde man als leraar Roger Harrington. Kevin Feige bevestigde dat in 2019.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "one-shot-the-consultant",
+    "affected_slug": "the-incredible-hulk",
+    "description": "The Consultant onthult dat S.H.I.E.L.D. Tony Stark expres naar generaal Ross stuurde om de vrijlating van Emil Blonsky te saboteren. De slotscène van The Incredible Hulk krijgt zo een nieuwe betekenis.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "one-shot-all-hail-the-king",
+    "affected_slug": "iron-man-3",
+    "description": "De Mandarin uit Iron Man 3 was een rol van acteur Trevor Slattery. All Hail the King onthult dat er wel een echte Mandarin bestaat, die woedend is dat zijn naam werd gebruikt.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "shang-chi-and-the-legend-of-the-ten-rings",
+    "affected_slug": "iron-man-3",
+    "description": "Shang-Chi laat de echte man achter de naam Mandarin zien: Wenwu, de eeuwenoude leider van de Ten Rings. De nep-Mandarin uit Iron Man 3 had zijn naam en symbool geleend.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "shang-chi-and-the-legend-of-the-ten-rings",
+    "affected_slug": "iron-man",
+    "description": "De Ten Rings die Tony Stark in Afghanistan gevangen hielden, blijken bij een eeuwenoude organisatie te horen. Marvel Studios bracht Shang-Chi nadrukkelijk als vervolg op die draad uit Iron Man.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "shang-chi-and-the-legend-of-the-ten-rings",
+    "affected_slug": "one-shot-all-hail-the-king",
+    "description": "Shang-Chi bevestigt dat Trevor Slattery na All Hail the King door de Ten Rings is opgepakt en al jaren gevangen zit. De korte film hoort daarmee echt bij het verhaal.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "thor-the-dark-world",
+    "affected_slug": "captain-america-the-first-avenger",
+    "description": "The Dark World noemt de Tesseract voor het eerst een Infinity Stone. De kosmische kubus waar Red Skull op jaagde, krijgt zo achteraf een veel grotere rol.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "avengers-age-of-ultron",
+    "affected_slug": "the-avengers",
+    "description": "In Age of Ultron blijkt de steen in Loki's scepter de Mind Stone te zijn. Dat verklaart achteraf hoe Loki in The Avengers mensen als Hawkeye kon overnemen.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "thor-ragnarok",
+    "affected_slug": "thor",
+    "description": "In Ragnarok blijkt de Infinity Gauntlet in Odins schatkamer nep, en Asgards vreedzame geschiedenis een verfraaide versie. De schatkamer en het Asgard uit Thor krijgen zo een andere betekenis.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "captain-america-the-winter-soldier",
+    "affected_slug": "captain-america-the-first-avenger",
+    "description": "Arnim Zola onthult dat HYDRA na de oorlog binnen S.H.I.E.L.D. is gegroeid. De overwinning op HYDRA uit The First Avenger blijkt dus nooit compleet te zijn geweest.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "captain-america-the-winter-soldier",
+    "affected_slug": "agents-of-shield",
+    "description": "De HYDRA-infiltratie in S.H.I.E.L.D. zet de eerste helft van het seizoen in een ander licht. Agenten die het team vertrouwde, blijken achteraf voor HYDRA te werken.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "captain-america-civil-war",
+    "affected_slug": "iron-man",
+    "description": "Het auto-ongeluk waarbij Howard en Maria Stark omkwamen, blijkt een moord door de Winter Soldier in opdracht van HYDRA. Dat herschrijft Tony's verleden uit Iron Man.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "captain-marvel",
+    "affected_slug": "captain-america-the-winter-soldier",
+    "description": "Captain Marvel laat zien hoe Nick Fury zijn oog echt verloor: door een krab van de Flerken Goose. Zijn sombere opmerking over vertrouwen in The Winter Soldier krijgt zo een komische uitleg.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "captain-marvel",
+    "affected_slug": "the-avengers",
+    "description": "Nick Fury vernoemt het Avengers Initiative naar Carol Danvers, wier straaljager de roepnaam Avenger droeg. De naam van het team krijgt zo achteraf een herkomst.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "captain-marvel",
+    "affected_slug": "avengers-infinity-war",
+    "description": "Captain Marvel onthult wie er achter de pieper zit die Nick Fury op het laatste moment gebruikt. Carol Danvers gaf hem dat apparaat in de jaren negentig voor noodgevallen.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "avengers-endgame",
+    "affected_slug": "avengers-age-of-ultron",
+    "description": "Steve Rogers tilt in Endgame Mjölnir op en Thor roept dat hij het wist. Daarmee blijkt dat Steve de hamer op het feest in Age of Ultron al liet bewegen en toen al waardig was.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "avengers-endgame",
+    "affected_slug": "agent-carter",
+    "description": "Endgame laat Edwin Jarvis zien, gespeeld door James D'Arcy, de butler uit Agent Carter. Daarmee duikt een personage uit de ABC-serie op in een MCU-film.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "agents-of-shield",
+    "affected_slug": "the-avengers",
+    "description": "Agents of S.H.I.E.L.D. haalt Phil Coulson terug, die in The Avengers door Loki werd neergestoken. Nick Fury liet hem in het geheim weer tot leven wekken.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "guardians-of-the-galaxy-vol-2",
+    "affected_slug": "guardians-of-the-galaxy",
+    "description": "Vol. 2 onthult dat Peter Quills vader Ego is, een levende planeet. Dat verklaart waarom Peter de Infinity Stone in Guardians of the Galaxy kon vasthouden en waarom Yondu hem nooit afleverde.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "guardians-of-the-galaxy-vol-2",
+    "affected_slug": "captain-america-civil-war",
+    "description": "Stan Lee vertelt de Watchers over zijn klusje als pakketbezorger, zijn cameo uit Civil War. Regisseur James Gunn bevestigde dat Stan Lee een informant van de Watchers is.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "black-widow",
+    "affected_slug": "the-avengers",
+    "description": "Black Widow laat zien wat er in Boedapest gebeurde, waar Natasha en Clint in The Avengers zo verschillend over denken. Het was hun missie om de leider van de Red Room uit te schakelen.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "eternals",
+    "affected_slug": "avengers-endgame",
+    "description": "Eternals onthult dat de terugkeer van de helft van al het leven aan het einde van Endgame de energie leverde waardoor een Celestial in de aarde kon ontwaken.",
+    "retcon_type": "timeline_shift"
+  },
+  {
+    "source_slug": "eternals",
+    "affected_slug": "avengers-infinity-war",
+    "description": "De Eternals leefden al duizenden jaren op aarde, maar mochten van Arishem niet ingrijpen tegen Thanos. Dat verklaart achteraf hun afwezigheid in Infinity War.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "thor-love-and-thunder",
+    "affected_slug": "thor",
+    "description": "Love and Thunder onthult dat Thor Mjölnir ooit vroeg om Jane Foster altijd te beschermen. Hun relatie uit Thor krijgt daardoor een blijvende band met de hamer.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "ant-man-and-the-wasp-quantumania",
+    "affected_slug": "ant-man-and-the-wasp",
+    "description": "Quantumania onthult wat Janet van Dyne over haar dertig jaar in het quantumrijk verzweeg: ze hielp daar een gevaarlijke banneling. Haar terugkeer in Ant-Man and the Wasp krijgt zo een donkere voorgeschiedenis.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "agatha-all-along",
+    "affected_slug": "wandavision",
+    "description": "Agatha All Along onthult dat de ziel van Billy, een van Wanda's zoons uit Westview, na het einde van de Hex in het lichaam van tiener William Kaplan terechtkwam.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "captain-america-brave-new-world",
+    "affected_slug": "the-incredible-hulk",
+    "description": "Samuel Sterns, de wetenschapper die in The Incredible Hulk besmet raakte met Banners bloed, keert terug als de Leader. Ook Betty Ross duikt weer op.",
+    "retcon_type": "character_change"
+  },
+  {
+    "source_slug": "captain-america-brave-new-world",
+    "affected_slug": "eternals",
+    "description": "Het versteende lichaam van de Celestial Tiamut uit Eternals heet in Brave New World Celestial Island. Daar wordt een nieuw metaal gevonden: adamantium.",
+    "retcon_type": "canon_change"
+  },
+  {
+    "source_slug": "x-men-days-of-future-past-fox",
+    "affected_slug": "x-men-the-last-stand",
+    "description": "Wolverine verandert in 1973 de geschiedenis, waardoor de gebeurtenissen van The Last Stand in de nieuwe tijdlijn nooit plaatsvinden.",
+    "retcon_type": "timeline_shift"
+  },
+  {
+    "source_slug": "deadpool-2-fox",
+    "affected_slug": "x-men-origins-wolverine",
+    "description": "In de aftiteling van Deadpool 2 reist Wade terug in de tijd en schakelt de Deadpool met dichtgenaaide mond uit Origins uit. Die versie wordt zo bewust geschrapt.",
+    "retcon_type": "timeline_shift"
   }
 ]
