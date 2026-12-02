@@ -136,6 +136,7 @@
             "nextShort": "下一部",
             "panelShow": "显示详情",
             "panelHide": "隐藏详情",
+            "rotating": "旋转中",
             "hereLabel": "你在这里 · {phase}",
             "hereLabelLong": "你在这里 · {phase}，第 {n} 部作品（共 {total} 部）",
             "phaseLabelLong": "{phase}，第 {n} 部作品（共 {total} 部）",
@@ -145,7 +146,7 @@
             "open": "打开",
             "hintSnap": "滚动切换到下一部 · 拖动旋转 · 点击海报 · Home/End 跳到第一部和最后一部",
             "hintFree": "滚动缩放 · 拖动旋转 · 点击海报 · ← → 切换上一部和下一部",
-            "hintTouchSnap": "轻扫切换到下一部 · 拖动旋转 · 双指缩放 · 点按海报",
+            "hintTouchSnap": "滑动浏览标题 · 按住后拖动以旋转 · 双指缩放 · 点按海报",
             "hintTouchFree": "拖动旋转 · 双指缩放 · 点按海报",
             "empty": "没有可在 3D 中显示的作品。请在列表中更改筛选条件。"
         },

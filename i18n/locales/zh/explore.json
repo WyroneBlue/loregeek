@@ -91,6 +91,8 @@
             "open": "视图",
             "title": "3D 视图",
             "shape": "形状",
+            "mirrorLayout": "镜像布局",
+            "mirrorLayoutMeta": "时间线从右侧开始，向左延伸。",
             "movement": "移动方式",
             "snap": "逐部作品",
             "free": "自由",

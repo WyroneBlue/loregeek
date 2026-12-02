@@ -39,6 +39,7 @@
                     @state="sceneState = $event"
                     @focus-y="focusY = $event"
                     @focus-rect="sceneRect = $event"
+                    @rotating="rotating = $event"
                     @watcher-found="onWatcherFound"
                     @watcher-screen="watcherScreen = $event"
                     @watcher-variant="watcherVariant = $event"
@@ -67,6 +68,28 @@
                 @found="onStoneFound(stone.code)"
                 @reveal="onStonePeek(stone.code, $event)"
             />
+
+            <!-- Touch in "Per titel": a held finger rotates the camera. The free zone
+                 gets an accent frame and a "Draaien" label while it does. -->
+            <Transition
+                enter-active-class="transition-opacity duration-150 ease-out"
+                leave-active-class="transition-opacity duration-150 ease-in"
+                enter-from-class="opacity-0"
+                leave-to-class="opacity-0"
+            >
+                <div
+                    v-if="rotating"
+                    class="pointer-events-none absolute inset-x-2 z-10 rounded-sheet border-2 border-accent"
+                    :style="{ top: `${insets.top}px`, bottom: `${insets.bottom + 8}px` }"
+                    role="status"
+                    data-testid="scene-rotating"
+                >
+                    <span class="absolute inset-x-0 top-3 mx-auto flex w-fit items-center gap-1.5 rounded-full border border-accent bg-bg-raised px-3 py-1.5 text-sm font-semibold text-accent shadow-raised">
+                        <Rotate3d class="size-4 shrink-0" aria-hidden="true" />
+                        {{ $t('timeline.view.rotating') }}
+                    </span>
+                </div>
+            </Transition>
 
             <!-- Focus mode: only the scene and this way back. -->
             <ThreeFocusExit v-if="focusMode" ref="focusExit" @exit="exitFocusMode" />
@@ -119,6 +142,20 @@
                     data-testid="scene-panel"
                     data-zoomable
                 >
+                    <!-- Grip (as on UiSheet): tap toggles, drag down folds, drag up unfolds.
+                         Hidden from assistive tech; the chevron is the accessible control. -->
+                    <div
+                        v-if="focused"
+                        class="-mt-3 -mb-1 flex h-6 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+                        aria-hidden="true"
+                        data-testid="scene-panel-grip"
+                        @pointerdown="panelGrip.onPointerdown"
+                        @pointermove="panelGrip.onPointermove"
+                        @pointerup="panelGrip.onPointerup"
+                        @pointercancel="panelGrip.onPointercancel"
+                    >
+                        <div :class="['h-1 w-9 rounded-full transition-colors duration-150', panelGrip.dragging.value ? 'bg-fg-muted' : 'bg-border-strong']" />
+                    </div>
                     <div v-show="!panelCollapsed" class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
                         <ThreePillButton v-if="!hereHidden" :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereDisabled" surface @click="goHere" />
                         <ThreePillButton
@@ -173,7 +210,7 @@
                             </NuxtLink>
                             <UiStatusCheck :status="focused.status" :title="focused.title.title" @toggle="$emit('toggle', focused.title)" />
                         </div>
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
                             <ThreePillButton
                                 :icon="ChevronLeft"
                                 mirror
@@ -181,7 +218,8 @@
                                 :label="previous?.title.title ?? ''"
                                 :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
                                 :disabled="!previous"
-                                class="min-w-0 max-w-[calc(50%-1.75rem)]"
+                                align="start"
+                                class="w-full min-w-0"
                                 data-testid="focus-prev"
                                 @click="step(-1)"
                             />
@@ -203,7 +241,8 @@
                                 :label="next?.title.title ?? ''"
                                 :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
                                 :disabled="!next"
-                                class="min-w-0 max-w-[calc(50%-1.75rem)]"
+                                align="end"
+                                class="w-full min-w-0"
                                 data-testid="focus-next"
                                 @click="step(1)"
                             />
@@ -426,7 +465,7 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, ListX, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
+import { CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, ListX, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, Rotate3d, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
 import { nextInCycle } from '#shared/catalog'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
@@ -546,6 +585,8 @@ onMounted(() => nextTick(() => viewTransitionControl.ready()))
 const hoveredSlug = ref<string | null>(null)
 const command = ref<CameraCommand | null>(null)
 const settingsOpen = ref(false)
+/** Touch in "Per titel": a held finger rotates the camera right now (UniverseScene). */
+const rotating = ref(false)
 
 // Filters can change the list while the view is open: stay on the same title.
 watch(() => props.items.map(entry => entry.title.slug), (slugs, previous) => {
@@ -607,6 +648,7 @@ const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
  * toggle, so the panel then stays open.
  */
 const panelCollapsed = computed(() => view3d.panelCollapsed && focused.value !== null)
+const panelGrip = usePanelFoldDrag({ collapsed: panelCollapsed, setCollapsed: collapsed => view3d.setPanelCollapsed(collapsed) })
 
 /** Bottom island: the full scrubber, or just previous/next with their titles (Weergave → Onderbalk). */
 const simpleDock = computed(() => view3d.dockMode === 'simple')

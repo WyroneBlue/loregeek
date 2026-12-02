@@ -136,6 +136,7 @@
             "nextShort": "Siguiente",
             "panelShow": "Mostrar detalles",
             "panelHide": "Ocultar detalles",
+            "rotating": "Girando",
             "hereLabel": "Estás aquí · {phase}",
             "hereLabelLong": "Estás aquí · {phase}, título {n} de {total}",
             "phaseLabelLong": "{phase}, título {n} de {total}",
@@ -145,7 +146,7 @@
             "open": "Abrir",
             "hintSnap": "Desplázate para el siguiente título · arrastra para girar · haz clic en un póster · Inicio/Fin para el primero y el último",
             "hintFree": "Desplázate para hacer zoom · arrastra para girar · haz clic en un póster · ← → para anterior y siguiente",
-            "hintTouchSnap": "Desliza para el siguiente título · arrastra para girar · pellizca para hacer zoom · toca un póster",
+            "hintTouchSnap": "Desliza entre los títulos · mantén pulsado y arrastra para girar · pellizca para hacer zoom · toca un póster",
             "hintTouchFree": "Arrastra para girar · pellizca para hacer zoom · toca un póster",
             "empty": "No hay títulos que mostrar en 3D. Cambia los filtros en la lista."
         },

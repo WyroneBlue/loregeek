@@ -1,5 +1,6 @@
 import { ref, toValue, watch, onUnmounted, type MaybeRef } from 'vue'
 import { flickDirection, type FlickDirection } from '~/utils/flick'
+import { HOLD_TO_ROTATE_MS, touchIntent, type TouchIntent } from '~/utils/touchIntent'
 
 /** CSS pixels per wheel line (deltaMode 1, Firefox with a mouse wheel). */
 const WHEEL_LINE_PX = 16
@@ -23,7 +24,16 @@ export interface GestureState {
   pointerDirty: boolean
 }
 
-export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
+export interface PointerGestureOptions {
+  /**
+   * Touch only (3D timeline "Per titel"): one finger scrolls through the
+   * titles (`consumeScroll`), holding still first and then dragging rotates
+   * (`consumeDrag`). Two fingers only pinch. Read on every pointer down.
+   */
+  holdToRotate?: () => boolean
+}
+
+export function usePointerGesture(el: MaybeRef<HTMLElement | null>, options: PointerGestureOptions = {}) {
   const isDragging = ref(false)
   const pointerType = ref<'mouse' | 'touch' | 'pen'>('mouse')
   const pointer = { x: 0, y: 0 }
@@ -49,6 +59,28 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
   let frameWheelDelta = 0
   let frameWheelCtrl = false
 
+  /** Hold-to-rotate: what the current touch means (null = not in that mode). */
+  const touchMode = ref<TouchIntent | 'pinch' | null>(null)
+  let holdTimer: ReturnType<typeof setTimeout> | null = null
+  let frameScroll = 0
+  /** The last gesture rotated (so release momentum may spin the camera). */
+  let rotated = false
+
+  function clearHold() {
+    if (holdTimer !== null) clearTimeout(holdTimer)
+    holdTimer = null
+  }
+
+  function startRotate() {
+    clearHold()
+    if (touchMode.value !== 'pending') return
+    touchMode.value = 'rotate'
+    rotated = true
+    frameDelta.x = 0
+    frameDelta.y = 0
+    try { navigator.vibrate?.(10) } catch { /* not allowed without a user gesture */ }
+  }
+
   function onPointerDown(e: PointerEvent) {
     const target = toValue(el)
     if (!target) return
@@ -67,9 +99,18 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
       downAt = performance.now()
       gesturePointers = 1
       flick = null
+      frameScroll = 0
+      const hold = e.pointerType === 'touch' && (options.holdToRotate?.() ?? false)
+      rotated = !hold
+      touchMode.value = hold ? 'pending' : null
+      if (hold) holdTimer = setTimeout(startRotate, HOLD_TO_ROTATE_MS)
     }
     else {
       gesturePointers = Math.max(gesturePointers, activePointers.size)
+      if (touchMode.value !== null) {
+        clearHold()
+        touchMode.value = 'pinch'
+      }
     }
     if (activePointers.size === 2) {
       prevPinchDist = getPinchDist()
@@ -89,8 +130,25 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
 
     if (isDragging.value) {
-      frameDelta.x += e.clientX - prevPos.x
-      frameDelta.y += e.clientY - prevPos.y
+      if (touchMode.value === 'pending') {
+        const intent = touchIntent(e.clientX - dragStartPos.x, e.clientY - dragStartPos.y, performance.now() - downAt)
+        if (intent === 'scroll') {
+          clearHold()
+          touchMode.value = 'scroll'
+          frameScroll += e.clientX - dragStartPos.x
+        }
+        else if (intent === 'rotate') {
+          startRotate()
+        }
+      }
+      else if (touchMode.value === 'scroll') {
+        frameScroll += e.clientX - prevPos.x
+      }
+      // Hold-to-rotate: only a rotating finger turns the camera.
+      if (touchMode.value === null || touchMode.value === 'rotate') {
+        frameDelta.x += e.clientX - prevPos.x
+        frameDelta.y += e.clientY - prevPos.y
+      }
 
       const dx = e.clientX - prevPos.x
       const dy = e.clientY - prevPos.y
@@ -123,19 +181,26 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
       const dx = Math.abs(e.clientX - dragStartPos.x)
       const dy = Math.abs(e.clientY - dragStartPos.y)
       const threshold = pointerType.value === 'touch' ? 15 : 5
-      wasTap = dx < threshold && dy < threshold
-      // A cancelled pointer (the browser took the gesture over) never flicks.
-      flick = single && e.type === 'pointerup'
+      // A hold that turned into rotating is never a tap.
+      wasTap = dx < threshold && dy < threshold && touchMode.value !== 'rotate'
+      // A cancelled pointer (the browser took the gesture over) never flicks;
+      // with hold-to-rotate only a scrolling finger flicks.
+      const mayFlick = touchMode.value === null || touchMode.value === 'scroll'
+      flick = single && mayFlick && e.type === 'pointerup'
         ? flickDirection(e.clientX - dragStartPos.x, e.clientY - dragStartPos.y, performance.now() - downAt, e.pointerType)
         : null
 
       isDragging.value = false
+      clearHold()
+      touchMode.value = null
     }
   }
 
   function onPointerLeave() {
     pointerDirty = false
     isDragging.value = false
+    clearHold()
+    touchMode.value = null
     activePointers.clear()
     prevPinchDist = 0
   }
@@ -165,6 +230,13 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     const d = { delta: frameWheelDelta, ctrl: frameWheelCtrl }
     frameWheelDelta = 0
     frameWheelCtrl = false
+    return d
+  }
+
+  /** Horizontal finger travel of a scrolling touch since the last call (hold-to-rotate only). */
+  function consumeScroll() {
+    const d = frameScroll
+    frameScroll = 0
     return d
   }
 
@@ -223,7 +295,10 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     { immediate: true, flush: 'post' }
   )
 
-  onUnmounted(unbind)
+  onUnmounted(() => {
+    clearHold()
+    unbind()
+  })
 
   return {
     isDragging,
@@ -234,7 +309,12 @@ export function usePointerGesture(el: MaybeRef<HTMLElement | null>) {
     consumeDrag,
     consumeWheel,
     consumePinch,
+    consumeScroll,
     consumeTap,
+    /** Hold-to-rotate: 'pending', 'scroll', 'rotate' or 'pinch' during a touch, else null. */
+    touchMode,
+    /** The last gesture rotated the camera (always true without hold-to-rotate). */
+    didRotate: () => rotated,
     consumeFlick,
     getVelocity,
   }

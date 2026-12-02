@@ -91,6 +91,8 @@
             "open": "Weergave",
             "title": "Weergave 3D",
             "shape": "Vorm",
+            "mirrorLayout": "Vorm spiegelen",
+            "mirrorLayoutMeta": "De tijdlijn begint rechts en loopt naar links.",
             "movement": "Bewegen",
             "snap": "Per titel",
             "free": "Vrij",

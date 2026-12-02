@@ -64,6 +64,8 @@ export const VIEW3D_SETTINGS_VERSION = 3
 export interface View3dSettings {
     /** Weergave */
     shape: View3dShape
+    /** "Vorm spiegelen": the layout mirrored left to right, so the timeline starts on the right. */
+    mirrorLayout: boolean
     theme: SceneTheme
     graphics: View3dGraphics
     /** Phase names in the 3D timeline, one per phase; off by default. */
@@ -85,6 +87,7 @@ export interface View3dSettings {
 
 export const DEFAULT_VIEW3D_SETTINGS: Readonly<View3dSettings> = Object.freeze({
     shape: 'spiral',
+    mirrorLayout: false,
     theme: 'default',
     graphics: 'standard',
     phaseLabels: false,
@@ -179,6 +182,7 @@ export function parseView3dSettings(raw: unknown): View3dSettings {
     const favoriteHero = heroSlug(source.favoriteHero)
     return {
         shape: oneOf(VIEW3D_SHAPES, source.shape, d.shape),
+        mirrorLayout: bool(source.mirrorLayout, d.mirrorLayout),
         theme: oneOf(SCENE_THEMES, source.theme, d.theme),
         graphics: isOneOf(VIEW3D_GRAPHICS, source.graphics) ? source.graphics : nearestGraphics(source),
         phaseLabels: bool(source.phaseLabels, d.phaseLabels),
@@ -349,7 +353,11 @@ export const SCROLL_PROFILES: Readonly<Record<ScrollSpeed, ScrollProfile>> = Obj
 export interface SceneControls {
     /** Title step for a wheel turn with a positive deltaY (towards the user / "down"). */
     wheelStep: 1 | -1
-    /** Title step for a flick to the left (physical; not mirrored in RTL). */
+    /**
+     * Title step for a flick or scroll to the left (physical; not mirrored in
+     * an RTL locale, but flipped with a mirrored layout, so the swipe keeps
+     * pulling the next title in from where it lies).
+     */
     swipeStep: 1 | -1
     scroll: ScrollProfile
     posterClick: PosterClick
@@ -362,10 +370,11 @@ export interface SceneControls {
  * here and by the timeline only, never in the shared pointer composable, so
  * the globe zoom never flips with the timeline's scroll direction.
  */
-export function sceneControls(settings: Pick<View3dSettings, 'scrollForward' | 'scrollSpeed' | 'swipeForward' | 'posterClick' | 'invertGlobeDrag'>): SceneControls {
+export function sceneControls(settings: Pick<View3dSettings, 'scrollForward' | 'scrollSpeed' | 'swipeForward' | 'posterClick' | 'invertGlobeDrag'> & { mirrorLayout?: boolean }): SceneControls {
+    const swipe = settings.swipeForward === 'right' ? -1 : 1
     return {
         wheelStep: settings.scrollForward === 'up' ? -1 : 1,
-        swipeStep: settings.swipeForward === 'right' ? -1 : 1,
+        swipeStep: settings.mirrorLayout ? (-swipe as 1 | -1) : swipe,
         scroll: SCROLL_PROFILES[settings.scrollSpeed] ?? SCROLL_PROFILES.normal,
         posterClick: settings.posterClick,
         globeDragDirection: settings.invertGlobeDrag ? 1 : -1,

@@ -41,6 +41,20 @@
                                 <template #visual="{ option }"><ThreeLayoutIcon :layout="option.value" /></template>
                             </ThreeOptionGrid>
                         </div>
+                        <!-- Right under Vorm: it flips the shape chosen above. -->
+                        <div v-if="scene === 'timeline'" class="flex items-center gap-3 rounded-card bg-surface py-1.5 ps-4 pe-2">
+                            <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                                <span :id="`${uid}-mirror`" class="text-ui font-medium text-fg">{{ $t('three.settings.mirrorLayout') }}</span>
+                                <span :id="`${uid}-mirror-meta`" class="text-meta text-fg-muted">{{ $t('three.settings.mirrorLayoutMeta') }}</span>
+                            </span>
+                            <UiToggleSwitch
+                                :model-value="settings.mirrorLayout"
+                                :aria-labelledby="`${uid}-mirror`"
+                                :aria-describedby="`${uid}-mirror-meta`"
+                                data-testid="view3d-mirror-layout"
+                                @update:model-value="store.update({ mirrorLayout: $event })"
+                            />
+                        </div>
                         <div class="flex flex-col gap-2">
                             <p class="text-meta font-semibold text-fg-2">{{ $t('three.settings.graphics.label') }}</p>
                             <UiSegmentedControl

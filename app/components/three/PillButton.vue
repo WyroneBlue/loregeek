@@ -11,9 +11,10 @@
         :data-tooltip="iconOnly ? label : undefined"
         :disabled="to ? undefined : disabled"
         :class="[
-            'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border text-meta font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40',
+            'inline-flex h-11 min-w-11 shrink-0 items-center gap-1.5 rounded-full border text-meta font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40',
             surface ? 'bg-surface hover:bg-surface-hover' : 'bg-bg-raised/85 hover:bg-surface',
             iconOnly ? 'px-0' : 'px-3',
+            { start: 'justify-start', center: 'justify-center', end: 'justify-end' }[align],
             active ? 'border-accent text-accent' : 'border-border text-fg',
         ]"
     >
@@ -39,5 +40,7 @@ withDefaults(defineProps<{
     disabled?: boolean
     surface?: boolean
     to?: RouteLocationRaw
-}>(), { icon: undefined, to: undefined })
+    /** Content alignment when the button is wider than its content (previous: start, next: end). */
+    align?: 'start' | 'center' | 'end'
+}>(), { icon: undefined, to: undefined, align: 'center' })
 </script>

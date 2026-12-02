@@ -91,6 +91,8 @@
             "open": "Görünüm",
             "title": "3D görünüm",
             "shape": "Şekil",
+            "mirrorLayout": "Şekli aynala",
+            "mirrorLayoutMeta": "Zaman çizelgesi sağdan başlar ve sola doğru ilerler.",
             "movement": "Hareket",
             "snap": "Yapım yapım",
             "free": "Serbest",

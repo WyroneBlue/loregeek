@@ -136,6 +136,7 @@
             "nextShort": "Next",
             "panelShow": "Show details",
             "panelHide": "Hide details",
+            "rotating": "Rotating",
             "hereLabel": "You are here · {phase}",
             "hereLabelLong": "You are here · {phase}, title {n} of {total}",
             "phaseLabelLong": "{phase}, title {n} of {total}",
@@ -145,7 +146,7 @@
             "open": "Open",
             "hintSnap": "Scroll for the next title · drag to rotate · click a poster · Home/End for first and last",
             "hintFree": "Scroll to zoom · drag to rotate · click a poster · ← → for previous and next",
-            "hintTouchSnap": "Swipe for the next title · drag to rotate · pinch to zoom · tap a poster",
+            "hintTouchSnap": "Swipe through the titles · hold, then drag to rotate · pinch to zoom · tap a poster",
             "hintTouchFree": "Drag to rotate · pinch to zoom · tap a poster",
             "empty": "No titles to show in 3D. Change the filters in the list."
         },

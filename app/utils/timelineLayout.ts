@@ -167,8 +167,17 @@ export function phasePositions(phases: ReadonlyArray<PhaseLabel | null>): Vec3[]
     return positions
 }
 
-/** Poster positions for a layout. `phases` (one per title) is only used by "phase". */
-export function timelinePositions(shape: View3dShape, count: number, phases: ReadonlyArray<PhaseLabel | null> = []): Vec3[] {
+/**
+ * Poster positions for a layout. `phases` (one per title) is only used by
+ * "phase". `mirrored` ("Vorm spiegelen") flips every layout left to
+ * right, so a ring that turns from left to right turns the other way.
+ */
+export function timelinePositions(shape: View3dShape, count: number, phases: ReadonlyArray<PhaseLabel | null> = [], mirrored = false): Vec3[] {
+    const positions = layoutPositions(shape, count, phases)
+    return mirrored ? positions.map(([x, y, z]) => [-x, y, z]) : positions
+}
+
+function layoutPositions(shape: View3dShape, count: number, phases: ReadonlyArray<PhaseLabel | null>): Vec3[] {
     switch (shape) {
         case 'phase': return phasePositions(Array.from({ length: count }, (_, i) => phases[i] ?? null))
         case 'galaxy': return galaxyPositions(count)

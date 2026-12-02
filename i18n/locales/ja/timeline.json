@@ -136,6 +136,7 @@
             "nextShort": "次へ",
             "panelShow": "詳細を表示",
             "panelHide": "詳細を隠す",
+            "rotating": "回転中",
             "hereLabel": "現在地 · {phase}",
             "hereLabelLong": "現在地 · {phase}、作品 {n}/{total}",
             "phaseLabelLong": "{phase}、作品 {n}/{total}",
@@ -145,7 +146,7 @@
             "open": "開く",
             "hintSnap": "スクロールで次の作品へ · ドラッグで回転 · ポスターをクリック · Home/Endで最初と最後へ",
             "hintFree": "スクロールでズーム · ドラッグで回転 · ポスターをクリック · ← → で前後へ",
-            "hintTouchSnap": "スワイプで次の作品へ · ドラッグで回転 · ピンチでズーム · ポスターをタップ",
+            "hintTouchSnap": "スワイプでタイトルを移動 · 長押ししてドラッグで回転 · ピンチでズーム · ポスターをタップ",
             "hintTouchFree": "ドラッグで回転 · ピンチでズーム · ポスターをタップ",
             "empty": "3Dで表示できる作品がありません。リストでフィルターを変更してください。"
         },

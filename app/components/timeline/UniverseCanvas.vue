@@ -29,12 +29,14 @@
             :card-scale="1"
             :phase-markers="phaseMarkers"
             :insets="insets"
+            :mirrored="settings.mirrorLayout"
             @hover="$emit('hover', $event)"
             @select="$emit('select', $event)"
             @update:focused-index="$emit('update:focusedIndex', $event)"
             @state="$emit('state', $event)"
             @focus-y="$emit('focusY', $event)"
             @focus-rect="$emit('focusRect', $event)"
+            @rotating="$emit('rotating', $event)"
         />
         <TheWatcher
             v-if="watcherPosition"
@@ -102,6 +104,7 @@ defineEmits<{
     state: [state: UniverseSceneState]
     focusY: [ratio: number]
     focusRect: [rect: ScreenRect]
+    rotating: [active: boolean]
     watcherFound: []
     watcherScreen: [screen: WatcherScreen | null]
     watcherVariant: [variant: WatcherVariant]
@@ -116,7 +119,7 @@ const { enabled: fpsHintEnabled, minFps: fpsMinFps, onSlow: onSlowFrames } = use
 
 // The bust and the stones stand behind the whole layout, however wide the shape is.
 const layoutRadius = computed(() => layoutReach(
-    timelinePositions(settings.value.shape, props.items.length, props.items.map(item => item.phase)),
+    timelinePositions(settings.value.shape, props.items.length, props.items.map(item => item.phase), settings.value.mirrorLayout),
 ))
 </script>
 

@@ -70,6 +70,7 @@ describe('3D settings: defaults, persistence and migration', () => {
     it('defaults keep the rebuilt look (spiral, MCU colours, standard graphics, smooth flights)', () => {
         expect(DEFAULT_VIEW3D_SETTINGS).toEqual({
             shape: 'spiral',
+            mirrorLayout: false,
             theme: 'default',
             graphics: 'standard',
             phaseLabels: false,
@@ -90,13 +91,13 @@ describe('3D settings: defaults, persistence and migration', () => {
 
     it('reads every option and falls back field by field on broken values', () => {
         const full = {
-            v: 3, shape: 'vortex', theme: 'void', graphics: 'fast', phaseLabels: true, movement: 'free',
+            v: 3, shape: 'vortex', mirrorLayout: true, theme: 'void', graphics: 'fast', phaseLabels: true, movement: 'free',
             scrollForward: 'up', scrollSpeed: 'calm', swipeForward: 'right', posterClick: 'open', startAt: 'resume',
             favoriteHero: 'loki', invertGlobeDrag: true, transition: 'cinematic',
         }
         const { v: _v, ...expected } = full
         expect(parseView3dSettings(full)).toEqual(expected)
-        expect(parseView3dSettings({ shape: 'cube', theme: 'pink', favoriteHero: 'batman', graphics: 'ultra', transition: 'warp', startAt: 'end' }))
+        expect(parseView3dSettings({ shape: 'cube', mirrorLayout: 'yes', theme: 'pink', favoriteHero: 'batman', graphics: 'ultra', transition: 'warp', startAt: 'end' }))
             .toEqual(DEFAULT_VIEW3D_SETTINGS)
         // A phase 10 blob (no version) still reads; low quality is nearest to Snel.
         expect(parseView3dSettings({ shape: 'helix', quality: 'low' })).toEqual({ ...DEFAULT_VIEW3D_SETTINGS, shape: 'helix', graphics: 'fast' })

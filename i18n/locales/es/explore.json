@@ -91,6 +91,8 @@
             "open": "Vista",
             "title": "Vista 3D",
             "shape": "Forma",
+            "mirrorLayout": "Reflejar la forma",
+            "mirrorLayoutMeta": "La línea temporal empieza a la derecha y avanza hacia la izquierda.",
             "movement": "Movimiento",
             "snap": "Por título",
             "free": "Libre",

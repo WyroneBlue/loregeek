@@ -91,6 +91,8 @@
             "open": "View",
             "title": "3D view",
             "shape": "Shape",
+            "mirrorLayout": "Mirror layout",
+            "mirrorLayoutMeta": "The timeline starts on the right and runs to the left.",
             "movement": "Movement",
             "snap": "Per title",
             "free": "Free",

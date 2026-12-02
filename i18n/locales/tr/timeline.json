@@ -136,6 +136,7 @@
             "nextShort": "Sonraki",
             "panelShow": "Ayrıntıları göster",
             "panelHide": "Ayrıntıları gizle",
+            "rotating": "Döndürülüyor",
             "hereLabel": "Buradasın · {phase}",
             "hereLabelLong": "Buradasın · {phase}, yapım {n}/{total}",
             "phaseLabelLong": "{phase}, yapım {n}/{total}",
@@ -145,7 +146,7 @@
             "open": "Aç",
             "hintSnap": "Sonraki yapım için kaydır · döndürmek için sürükle · bir postere tıkla · ilk ve son için Home/End",
             "hintFree": "Yakınlaştırmak için kaydır · döndürmek için sürükle · bir postere tıkla · önceki ve sonraki için ← →",
-            "hintTouchSnap": "Sonraki yapım için hızlıca kaydır · döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
+            "hintTouchSnap": "Başlıklar arasında kaydır · basılı tutup sürükleyerek döndür · yakınlaştırmak için sıkıştır · bir postere dokun",
             "hintTouchFree": "Döndürmek için sürükle · yakınlaştırmak için iki parmakla sıkıştır · bir postere dokun",
             "empty": "3D'de gösterilecek yapım yok. Listeden filtreleri değiştir."
         },

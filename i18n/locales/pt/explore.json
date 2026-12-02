@@ -91,6 +91,8 @@
             "open": "Visualização",
             "title": "Visualização 3D",
             "shape": "Forma",
+            "mirrorLayout": "Espelhar a forma",
+            "mirrorLayoutMeta": "A cronologia começa à direita e segue para a esquerda.",
             "movement": "Movimento",
             "snap": "Por título",
             "free": "Livre",

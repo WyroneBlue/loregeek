@@ -136,6 +136,7 @@
             "nextShort": "Volgende",
             "panelShow": "Details tonen",
             "panelHide": "Details verbergen",
+            "rotating": "Draaien",
             "hereLabel": "Hier ben je · {phase}",
             "hereLabelLong": "Hier ben je · {phase}, titel {n} van {total}",
             "phaseLabelLong": "{phase}, titel {n} van {total}",
@@ -145,7 +146,7 @@
             "open": "Open",
             "hintSnap": "Scroll voor de volgende titel · sleep om te draaien · klik op een poster · Home/End voor eerste en laatste",
             "hintFree": "Scroll om te zoomen · sleep om te draaien · klik op een poster · ← → voor vorige en volgende",
-            "hintTouchSnap": "Veeg voor de volgende titel · sleep om te draaien · knijp om te zoomen · tik op een poster",
+            "hintTouchSnap": "Veeg door de titels · houd vast en sleep om te draaien · knijp om te zoomen · tik op een poster",
             "hintTouchFree": "Sleep om te draaien · knijp om te zoomen · tik op een poster",
             "empty": "Geen titels om in 3D te tonen. Pas de filters aan in de lijst."
         },

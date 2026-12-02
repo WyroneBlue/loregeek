@@ -31,6 +31,7 @@ import { gsap } from 'gsap'
 import { useLoop, useTres } from '@tresjs/core'
 import type { PhaseLabel } from '#shared/schemas'
 import { boundsOf, overviewDistance, stepIndex, timelinePositions } from '~/utils/timelineLayout'
+import { scrollSteps } from '~/utils/touchIntent'
 import {
     clampDollyFactor, dollyToward, orbitPosition, timelineFocusMinDistance, timelineFocusPose,
     TIMELINE_CARD, TIMELINE_FOV, TIMELINE_MAX_DISTANCE,
@@ -64,6 +65,8 @@ const props = defineProps<{
     phaseMarkers: PhaseMarker[]
     /** Pixels the HTML covers around the scene; the focus point sits in the rest (v2 callout 6). */
     insets: SceneInsets
+    /** Layout mirrored left to right ("Vorm spiegelen"). */
+    mirrored: boolean
 }>()
 
 const emit = defineEmits<{
@@ -76,6 +79,8 @@ const emit = defineEmits<{
     focusY: [ratio: number]
     /** Where the focused poster sits on screen (CSS px), for the poster morph to the title page. */
     focusRect: [rect: ScreenRect]
+    /** Touch in "Per titel": a held finger now rotates the camera (true) or no longer does (false). */
+    rotating: [active: boolean]
 }>()
 
 const { showFps, sample } = useRenderStats()
@@ -423,7 +428,7 @@ const pathFrom = { value: new Color(props.colors.pathFrom) }
 const pathTo = { value: new Color(props.colors.pathTo) }
 
 function computePositions(): Vector3[] {
-    return timelinePositions(props.shape, props.items.length, props.items.map(item => item.phase))
+    return timelinePositions(props.shape, props.items.length, props.items.map(item => item.phase), props.mirrored)
         .map(([x, y, z]) => new Vector3(x, y, z))
 }
 
@@ -626,6 +631,12 @@ watch(() => props.shape, () => {
     reportState()
 })
 
+// "Vorm spiegelen" mirrors the layout; the camera stays on the focused title.
+watch(() => props.mirrored, () => {
+    applyShape(props.motion.animateCamera)
+    flyToCard(props.focusedIndex)
+})
+
 buildCards()
 
 // Phase labels (Fase-labels): one small name plate above the first poster of each phase.
@@ -702,9 +713,15 @@ onMounted(reportState)
 // Camera rig: cameraCenter + camState are composed in the frame callback. GSAP owns them
 // while `cameraTweening`; drag/wheel targets take over again afterwards.
 const canvasEl = renderer.domElement
-const gesture = usePointerGesture(canvasEl)
+// Touch in "Per titel": a drag scrolls through the titles, hold-then-drag rotates.
+const gesture = usePointerGesture(canvasEl, { holdToRotate: () => props.movement === 'snap' })
+watch(() => gesture.touchMode.value === 'rotate', active => emit('rotating', active))
 const momentum = { x: 0, y: 0 }
 let wasDraggingPrev = false
+/** Finger travel of the current scrolling touch not yet turned into a title step. */
+let scrollTravel = 0
+/** The current touch already stepped by scrolling, so its release flick adds nothing. */
+let scrolledThisGesture = false
 
 const camState = { distance: 18, angleX: 0, angleY: 0.15 }
 const targetAngle = { x: 0, y: 0.15 }
@@ -998,6 +1015,24 @@ onBeforeRender(({ delta }) => {
 
     const sens = 0.004 * (gesture.pointerType.value === 'touch' ? 1.5 : 1)
 
+    if (gesture.isDragging.value && !wasDraggingPrev) {
+        scrollTravel = 0
+        scrolledThisGesture = false
+    }
+    const scroll = gesture.consumeScroll()
+    if (scroll !== 0) {
+        idleTime = 0
+        scrollTravel += scroll
+        const { steps, rest } = scrollSteps(scrollTravel)
+        if (steps !== 0) {
+            momentum.x = 0
+            momentum.y = 0
+            stepFocus(steps * props.controls.swipeStep)
+            scrollTravel = rest
+            scrolledThisGesture = true
+        }
+    }
+
     if (gesture.isDragging.value) {
         const drag = gesture.consumeDrag()
         killCameraTweens()
@@ -1042,7 +1077,8 @@ onBeforeRender(({ delta }) => {
     const pinch = gesture.consumePinch()
     if (pinch !== 0) zoomBy(Math.max(0.05, 1 - pinch), props.movement === 'snap' ? 'focused' : 'ahead')
 
-    if (!gesture.isDragging.value && wasDraggingPrev) {
+    // Release momentum only after rotating (never after scrolling through titles).
+    if (!gesture.isDragging.value && wasDraggingPrev && gesture.didRotate()) {
         const vel = gesture.getVelocity()
         momentum.x = vel.x
         momentum.y = vel.y
@@ -1052,7 +1088,7 @@ onBeforeRender(({ delta }) => {
     // Swipe: a quick sideways touch flick steps one title in Per titel (its
     // short drag is undone by the flight); in Vrij it stays a rotation.
     const flick = gesture.consumeFlick()
-    if (flick && props.movement === 'snap') {
+    if (flick && props.movement === 'snap' && !scrolledThisGesture) {
         momentum.x = 0
         momentum.y = 0
         stepFocus(flick === 'left' ? props.controls.swipeStep : -props.controls.swipeStep)

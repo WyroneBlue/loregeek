@@ -91,6 +91,8 @@
             "open": "表示",
             "title": "3D表示",
             "shape": "形",
+            "mirrorLayout": "形を左右反転",
+            "mirrorLayoutMeta": "タイムラインが右から始まり、左へ進みます。",
             "movement": "動き",
             "snap": "1作品ずつ",
             "free": "自由",
