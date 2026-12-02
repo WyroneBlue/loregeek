@@ -46,7 +46,7 @@
 
                 <div class="flex items-center gap-2 desktop:gap-2.5">
                     <span class="w-7 shrink-0 desktop:w-8"><UiPoster :src="currentTitle?.poster_url" alt="" size="fill" /></span>
-                    <p class="text-meta font-semibold text-fg-2 desktop:text-sm" data-testid="quiz-context">{{ $t('quiz.round.about', { title: currentTitle?.title ?? current.title_slug, phase: phaseName }) }}</p>
+                    <p class="text-meta font-semibold text-fg-2 desktop:text-sm" data-testid="quiz-context">{{ $t('quiz.round.about', { title: currentTitle?.title ?? current.title_slug, phase: questionPhaseName }) }}</p>
                 </div>
 
                 <h2 :id="questionId" class="text-[1.375rem] leading-snug font-semibold text-fg desktop:text-[1.875rem]" data-testid="quiz-question">{{ current.question }}</h2>
@@ -140,8 +140,10 @@
 <script setup lang="ts">
 import { ArrowLeft, CircleAlert, CircleCheck, CircleX, Lock, WifiOff } from 'lucide-vue-next'
 import {
+    allPhasesSummary,
     emptyRound,
     MAIN_PHASES,
+    mixedRoundQuestions,
     phaseQuizSummaries,
     recordAnswer,
     retryRound,
@@ -161,13 +163,19 @@ const catalog = useCatalogStore()
 const progress = useProgressStore()
 const rewards = useRewardsSyncRequest()
 const { online } = useOnlineStatus()
-const { fetchIndex, fetchQuestions, answer } = useQuiz()
+const user = useSupabaseUser()
+const { fetchIndex, fetchQuestions, fetchAnswerStats, answer } = useQuiz()
 
+/** /quiz/all: one round over every phase ("Alle fases"). */
+const isAll = computed(() => route.params.phase === 'all')
 const phase = computed(() => {
     const n = Number(route.params.phase)
     return Number.isInteger(n) && n >= 1 && n <= MAIN_PHASES.length ? MAIN_PHASES[n - 1]! : null
 })
-const phaseName = computed(() => (phase.value ? t(phaseLabelKey(phase.value)) : ''))
+const phaseName = computed(() => {
+    if (isAll.value) return t('quiz.all.title')
+    return phase.value ? t(phaseLabelKey(phase.value)) : ''
+})
 
 const uid = useId()
 const questionId = `quiz-question-${uid}`
@@ -188,6 +196,12 @@ const resultEl = ref<HTMLElement | null>(null)
 const current = computed(() => questions.value[position.value] ?? null)
 const currentTitle = computed(() => (current.value ? catalog.title(current.value.title_slug) : undefined))
 const isLast = computed(() => position.value >= questions.value.length - 1)
+/** The phase of the current question: in "Alle fases" each question names its own phase. */
+const questionPhaseName = computed(() => {
+    const label = currentTitle.value?.phase
+    if (!isAll.value) return phaseName.value
+    return label ? t(phaseLabelKey(label)) : ''
+})
 const lastAnswer = computed<QuizRoundAnswer | null>(() => (current.value ? round.value.answers.find(a => a.questionId === current.value!.id) ?? null : null))
 
 const ordered = computed(() => sortTitles(catalog.titles, 'release'))
@@ -227,7 +241,7 @@ const unavailableBody = computed(() => ({
 
 async function load() {
     const target = phase.value
-    if (!target) {
+    if (!target && !isAll.value) {
         state.value = 'missing'
         return
     }
@@ -241,7 +255,9 @@ async function load() {
         await progress.flushPending().catch(() => undefined)
         const index = await fetchIndex()
         indexEntries.value = index
-        const ids = roundQuestions(index, ordered.value, target, watched.value).map(q => q.id)
+        const ids = target
+            ? roundQuestions(index, ordered.value, target, watched.value).map(q => q.id)
+            : mixedRoundQuestions(index, ordered.value, watched.value, await answeredIds(), Date.now() % 2147483647).map(q => q.id)
         if (ids.length === 0) {
             state.value = 'locked'
             return
@@ -262,6 +278,18 @@ async function load() {
         state.value = online.value ? 'error' : 'offline'
     }
 }
+/** Questions answered before, so "Alle fases" can put new ones first (empty when this fails). */
+async function answeredIds(): Promise<Set<number>> {
+    const id = user.value?.id
+    if (!id) return new Set()
+    try {
+        return new Set((await fetchAnswerStats(id)).map(row => row.question_id))
+    }
+    catch {
+        return new Set()
+    }
+}
+
 onMounted(load)
 watch(() => route.params.phase, load)
 
@@ -320,6 +348,11 @@ const reviewItems = computed(() => questions.value.flatMap((q) => {
 
 /** "Kijk Thor om de volgende 2 vragen van Fase 1 vrij te spelen": the one title the hub also names. */
 const unlockNext = computed(() => {
+    const titleOf = (slug: string) => catalog.title(slug)?.title ?? slug
+    if (isAll.value) {
+        const summary = allPhasesSummary(phaseQuizSummaries(indexEntries.value, ordered.value, watched.value))
+        return summary.nextSlug ? t('quiz.result.unlockNextAll', { title: titleOf(summary.nextSlug) }) : null
+    }
     if (!phase.value) return null
     const summary = phaseQuizSummaries(indexEntries.value, ordered.value, watched.value).find(entry => entry.phase === phase.value)
     return unlockNextText(summary, phaseName.value, t, slug => catalog.title(slug)?.title ?? slug)

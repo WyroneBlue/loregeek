@@ -51,7 +51,22 @@
             "yourAnswer": "あなた：{chosen} · 正解：{answer}",
             "unlockNext": "{title}を観ると、{phase}の次の問題が解放されます。 | {title}を観ると、{phase}の次の{n}問が解放されます。",
             "again": "もう一度",
-            "done": "完了"
+            "done": "完了",
+            "unlockNextAll": "{title}を観ると新しい問題が解放されます。"
+        },
+        "all": {
+            "title": "全フェーズ",
+            "startLabel": "全フェーズのクイズを始める",
+            "status": "観た作品からシャッフルで{n}問 | 観た作品からシャッフルで{n}問",
+            "statusFresh": "シャッフルで{n}問。まだ答えていない問題から出題します。 | シャッフルで{n}問。まだ答えていない{fresh}問から出題します。",
+            "locked": "ロック中 · まず{title}を観よう"
+        },
+        "totals": {
+            "label": "あなたのクイズスコア",
+            "answered": "回答数",
+            "correct": "正解",
+            "score": "スコア",
+            "note": "各問題の最初の回答だけを数えます。やり直しても変わりません。"
         }
     }
 }

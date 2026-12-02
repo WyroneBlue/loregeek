@@ -45,6 +45,13 @@ export function useQuiz() {
         return new Set((data ?? []).map(row => row.question_id))
     }
 
+    /** The user's first attempts (read-own): totals and "never answered" both come from here. */
+    async function fetchAnswerStats(userId: string): Promise<{ question_id: number, first_correct: boolean }[]> {
+        const { data, error } = await client.from('quiz_answers').select('question_id, first_correct').eq('user_id', userId)
+        if (error) throw error
+        return data ?? []
+    }
+
     async function answer(questionId: number, option: number): Promise<QuizAnswerResult> {
         const { data, error } = await client.rpc('fn_answer_quiz', { p_question_id: questionId, p_answer: option })
         if (error) throw error
@@ -53,5 +60,5 @@ export function useQuiz() {
         return result
     }
 
-    return { fetchIndex, fetchQuestions, fetchAnsweredIds, answer }
+    return { fetchIndex, fetchQuestions, fetchAnsweredIds, fetchAnswerStats, answer }
 }

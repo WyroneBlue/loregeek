@@ -51,7 +51,22 @@
             "yourAnswer": "你的答案：{chosen} · 正确答案：{answer}",
             "unlockNext": "看完《{title}》即可解锁 {phase} 的下一道题。 | 看完《{title}》即可解锁 {phase} 的下 {n} 道题。",
             "again": "再来一次",
-            "done": "完成"
+            "done": "完成",
+            "unlockNextAll": "看 {title} 即可解锁新题目。"
+        },
+        "all": {
+            "title": "全部阶段",
+            "startLabel": "开始全部阶段的测验",
+            "status": "从你看过的内容中随机抽取 {n} 题 | 从你看过的内容中随机抽取 {n} 题",
+            "statusFresh": "随机 {n} 题，先出你还没答过的那题。 | 随机 {n} 题，先出你还没答过的 {fresh} 题。",
+            "locked": "未解锁 · 先看 {title}"
+        },
+        "totals": {
+            "label": "你的测验成绩",
+            "answered": "已答",
+            "correct": "答对",
+            "score": "得分",
+            "note": "每题只计第一次作答。重玩不会改变它。"
         }
     }
 }

@@ -258,3 +258,87 @@ export function recordAnswer(round: QuizRound, questionId: number, chosen: numbe
 export function retryRound(): QuizRound {
     return emptyRound()
 }
+
+/** Most questions in one "Alle fases" round. */
+export const MIXED_ROUND_SIZE = 10
+
+/** Small deterministic PRNG (mulberry32): the same seed always gives the same order. */
+function seededRandom(seed: number): () => number {
+    let state = seed >>> 0
+    return () => {
+        state = (state + 0x6D2B79F5) >>> 0
+        let t = state
+        t = Math.imul(t ^ (t >>> 15), t | 1)
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+}
+
+/** Fisher-Yates shuffle driven by a seed; the input is not changed. */
+export function seededShuffle<T>(items: readonly T[], seed: number): T[] {
+    const random = seededRandom(seed)
+    const result = [...items]
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1))
+        ;[result[i], result[j]] = [result[j]!, result[i]!]
+    }
+    return result
+}
+
+/**
+ * The questions of an "Alle fases" round: unlocked questions of every main
+ * phase, the ones never answered first, each group shuffled with the seed,
+ * capped at `size`. Only watched titles count, exactly as in a phase round.
+ */
+export function mixedRoundQuestions<T extends QuizIndexEntry>(
+    questions: readonly T[],
+    titles: readonly QuizTitle[],
+    watched: ReadonlySet<string>,
+    answered: ReadonlySet<number>,
+    seed: number,
+    size = MIXED_ROUND_SIZE,
+): T[] {
+    const inMainPhase = new Set(titles.filter(t => t.phase !== null && (MAIN_PHASES as readonly string[]).includes(t.phase)).map(t => t.slug))
+    const playable = questions.filter(q => inMainPhase.has(q.title_slug) && watched.has(q.title_slug))
+    const fresh = playable.filter(q => !answered.has(q.id))
+    const seen = playable.filter(q => answered.has(q.id))
+    return [...seededShuffle(fresh, seed), ...seededShuffle(seen, seed + 1)].slice(0, size)
+}
+
+/** The "Alle fases" card: the phase summaries added up, naming one title at most. */
+export function allPhasesSummary(summaries: readonly PhaseQuizSummary[]): Omit<PhaseQuizSummary, 'phase'> {
+    const first = summaries.find(s => s.nextSlug !== null)
+    return {
+        total: summaries.reduce((sum, s) => sum + s.total, 0),
+        unlocked: summaries.reduce((sum, s) => sum + s.unlocked, 0),
+        nextSlug: first?.nextSlug ?? null,
+        nextCount: first?.nextCount ?? 0,
+    }
+}
+
+/** Unanswered unlocked questions: what the "Alle fases" round puts first. */
+export function freshUnlockedCount(
+    questions: readonly QuizIndexEntry[],
+    titles: readonly QuizTitle[],
+    watched: ReadonlySet<string>,
+    answered: ReadonlySet<number>,
+): number {
+    return mixedRoundQuestions(questions, titles, watched, answered, 0, Number.POSITIVE_INFINITY).filter(q => !answered.has(q.id)).length
+}
+
+export interface QuizTotals {
+    answered: number
+    correct: number
+    /** Percentage 0-100, null when nothing was answered yet. */
+    score: number | null
+}
+
+/**
+ * Totals over the user's first attempts (quiz_answers rows). A retry never
+ * changes them, so they match the XP the server gave.
+ */
+export function quizTotals(rows: readonly { first_correct: boolean }[]): QuizTotals {
+    const answered = rows.length
+    const correct = rows.filter(r => r.first_correct).length
+    return { answered, correct, score: answered === 0 ? null : Math.round((correct / answered) * 100) }
+}

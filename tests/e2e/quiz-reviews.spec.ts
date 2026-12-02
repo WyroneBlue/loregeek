@@ -29,9 +29,18 @@ interface QuizStub {
 }
 
 /** quiz_questions (explicit columns only, like the real column grant) and fn_answer_quiz. */
-async function stubQuiz(page: Page, watched: readonly string[]): Promise<QuizStub> {
+async function stubQuiz(page: Page, watched: readonly string[], previous: ReadonlyArray<{ id: number, correct: boolean }> = []): Promise<QuizStub> {
     const stub: QuizStub = { selects: [], answers: [] }
     const firstAnswers = new Map<number, number>()
+    for (const p of previous) {
+        const q = QUIZ.find(entry => entry.id === p.id)!
+        firstAnswers.set(p.id, p.correct ? q.correct_index : (q.correct_index + 1) % q.options.length)
+    }
+    // Read-own first attempts: the hub totals and "never answered first" in Alle fases.
+    await page.route(`${SUPABASE_STUB_URL}/rest/v1/quiz_answers**`, route => json(route, 200, [...firstAnswers].map(([id, answer]) => ({
+        question_id: id,
+        first_correct: answer === QUIZ.find(q => q.id === id)!.correct_index,
+    }))))
     await page.route(`${SUPABASE_STUB_URL}/rest/v1/quiz_questions**`, (route) => {
         const url = new URL(route.request().url())
         stub.selects.push(url.search)
@@ -150,6 +159,11 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('quiz-hub')).not.toContainText('Captain America: The First Avenger')
         // A guest's Start goes to sign-in (fn_answer_quiz needs an account).
         await expect(page.getByTestId('quiz-start')).toHaveAttribute('href', /\/login\?redirect=(%2F|\/)quiz(%2F|\/)1$/)
+        // "Alle fases": open for a guest too, Start goes to sign-in; no totals without an account.
+        await expect(page.getByTestId('quiz-all')).toHaveAttribute('data-state', 'open')
+        await expect(page.getByTestId('quiz-all-status')).toHaveText('3 vragen door elkaar uit alles wat je zag')
+        await expect(page.getByTestId('quiz-all-start')).toHaveAttribute('href', /\/login\?redirect=(%2F|\/)quiz(%2F|\/)all$/)
+        await expect(page.getByTestId('quiz-totals')).toHaveCount(0)
         expect(quiz.selects.length).toBeGreaterThan(0)
         for (const search of quiz.selects) {
             expect(search).not.toContain('*')
@@ -223,6 +237,47 @@ test.describe('mobile 390', () => {
 
         expect(quiz.answers.filter(a => a.xp > 0).map(a => a.id)).toEqual([question(1).id, question(3).id])
         expect(quiz.answers.slice(3).every(a => !a.first && a.xp === 0)).toBe(true)
+        expect(errors).toEqual([])
+    })
+
+    test('quiz "Alle fases" (account): totals, unanswered first, mixed phases, no XP on retry', async ({ page }) => {
+        const errors = trackErrors(page)
+        const watched = ['iron-man', 'the-incredible-hulk', 'iron-man-3']
+        const quiz = await stubQuiz(page, watched, [{ id: 1, correct: true }])
+        await signIn(page, watched, '/quiz')
+
+        // Totals count first attempts from quiz_answers.
+        await expect(page.getByTestId('quiz-total-answered')).toContainText('1')
+        await expect(page.getByTestId('quiz-total-correct')).toContainText('1')
+        await expect(page.getByTestId('quiz-total-score')).toContainText('100%')
+        await expect(page.getByTestId('quiz-all-status')).toHaveText('4 vragen door elkaar. Eerst de 3 die je nog niet beantwoordde.')
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/quiz-all-hub-390.png`, fullPage: true })
+
+        await page.getByTestId('quiz-all-start').click()
+        await expect(page).toHaveURL(/\/quiz\/all$/)
+        await expect(heading(page)).toHaveText('Vraag 1 van 4')
+
+        // Only unlocked questions are fetched; the one answered before comes last.
+        const textSelect = decodeURIComponent(quiz.selects.find(search => search.includes('question'))!)
+        expect(textSelect).toMatch(/id=in\.\((?:\d+,){3}\d+\)/)
+        const contexts: string[] = []
+        const seen: number[] = []
+        for (let i = 0; i < 4; i++) {
+            contexts.push((await page.getByTestId('quiz-context').textContent()) ?? '')
+            const q = await answer(page, true)
+            seen.push(q.id)
+            await page.getByTestId('quiz-next').click()
+        }
+        expect(seen.at(-1)).toBe(1)
+        expect(contexts.some(c => c.includes('Fase 1'))).toBe(true)
+        expect(contexts).toContain('Over Iron Man 3 · Fase 2')
+
+        // Result: question 1 was answered before, so it earns nothing; the hub names one title.
+        await expect(page.getByTestId('quiz-score')).toHaveText('4 van 4')
+        await expect(page.getByTestId('quiz-score-xp')).toHaveText('goed · +75 XP')
+        await expect(page.getByTestId('quiz-unlock-next')).toHaveText('Kijk Thor om nieuwe vragen vrij te spelen.')
+        expect(quiz.answers.find(a => a.id === 1)).toMatchObject({ first: false, xp: 0 })
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/quiz-all-result-390.png`, fullPage: true })
         expect(errors).toEqual([])
     })
 

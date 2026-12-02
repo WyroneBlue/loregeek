@@ -51,7 +51,22 @@
             "yourAnswer": "Tu: {chosen} · Giusta: {answer}",
             "unlockNext": "Guarda {title} per sbloccare la prossima domanda di {phase}. | Guarda {title} per sbloccare le prossime {n} domande di {phase}.",
             "again": "Ancora",
-            "done": "Fatto"
+            "done": "Fatto",
+            "unlockNextAll": "Guarda {title} per sbloccare nuove domande."
+        },
+        "all": {
+            "title": "Tutte le fasi",
+            "startLabel": "Inizia il quiz su tutte le fasi",
+            "status": "{n} domanda mista da tutto ciò che hai visto | {n} domande miste da tutto ciò che hai visto",
+            "statusFresh": "{n} domande miste. Prima quella a cui non hai ancora risposto. | {n} domande miste. Prima le {fresh} a cui non hai ancora risposto.",
+            "locked": "Bloccato · Guarda prima {title}"
+        },
+        "totals": {
+            "label": "Il tuo punteggio del quiz",
+            "answered": "Risposte",
+            "correct": "Giuste",
+            "score": "Punteggio",
+            "note": "Conta il tuo primo tentativo per domanda. Rigiocare non lo cambia."
         }
     }
 }

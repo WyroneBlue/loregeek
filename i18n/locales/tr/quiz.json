@@ -51,7 +51,22 @@
             "yourAnswer": "Sen: {chosen} · Doğru: {answer}",
             "unlockNext": "Sıradaki {phase} sorusunu açmak için şunu izle: {title}. | Sıradaki {n} {phase} sorusunu açmak için şunu izle: {title}.",
             "again": "Tekrar",
-            "done": "Bitti"
+            "done": "Bitti",
+            "unlockNextAll": "Yeni soruların kilidini açmak için {title} izle."
+        },
+        "all": {
+            "title": "Tüm fazlar",
+            "startLabel": "Tüm fazlar için quizi başlat",
+            "status": "İzlediğin her şeyden karışık {n} soru | İzlediğin her şeyden karışık {n} soru",
+            "statusFresh": "Karışık {n} soru. Önce henüz yanıtlamadığın soru. | Karışık {n} soru. Önce henüz yanıtlamadığın {fresh} soru.",
+            "locked": "Kilitli · Önce {title} izle"
+        },
+        "totals": {
+            "label": "Quiz puanın",
+            "answered": "Yanıtlanan",
+            "correct": "Doğru",
+            "score": "Puan",
+            "note": "Her soru için ilk denemen sayılır. Tekrar oynamak bunu değiştirmez."
         }
     }
 }

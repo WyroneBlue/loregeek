@@ -51,7 +51,22 @@
             "yourAnswer": "Jij: {chosen} · Goed: {answer}",
             "unlockNext": "Kijk {title} om de volgende vraag van {phase} vrij te spelen. | Kijk {title} om de volgende {n} vragen van {phase} vrij te spelen.",
             "again": "Opnieuw",
-            "done": "Klaar"
+            "done": "Klaar",
+            "unlockNextAll": "Kijk {title} om nieuwe vragen vrij te spelen."
+        },
+        "all": {
+            "title": "Alle fases",
+            "startLabel": "Start de quiz over alle fases",
+            "status": "{n} vraag door elkaar uit alles wat je zag | {n} vragen door elkaar uit alles wat je zag",
+            "statusFresh": "{n} vragen door elkaar. Eerst de vraag die je nog niet beantwoordde. | {n} vragen door elkaar. Eerst de {fresh} die je nog niet beantwoordde.",
+            "locked": "Op slot · Kijk eerst {title}"
+        },
+        "totals": {
+            "label": "Jouw quizscore",
+            "answered": "Beantwoord",
+            "correct": "Goed",
+            "score": "Score",
+            "note": "Telt je eerste poging per vraag. Opnieuw spelen verandert dit niet."
         }
     }
 }

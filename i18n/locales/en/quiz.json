@@ -51,7 +51,22 @@
             "yourAnswer": "You: {chosen} · Right: {answer}",
             "unlockNext": "Watch {title} to unlock the next question of {phase}. | Watch {title} to unlock the next {n} questions of {phase}.",
             "again": "Again",
-            "done": "Done"
+            "done": "Done",
+            "unlockNextAll": "Watch {title} to unlock new questions."
+        },
+        "all": {
+            "title": "All phases",
+            "startLabel": "Start the quiz across all phases",
+            "status": "{n} mixed question from everything you watched | {n} mixed questions from everything you watched",
+            "statusFresh": "{n} mixed questions. The one you haven't answered comes first. | {n} mixed questions. The {fresh} you haven't answered come first.",
+            "locked": "Locked · Watch {title} first"
+        },
+        "totals": {
+            "label": "Your quiz score",
+            "answered": "Answered",
+            "correct": "Correct",
+            "score": "Score",
+            "note": "Counts your first attempt per question. Playing again doesn't change it."
         }
     }
 }
