@@ -91,7 +91,7 @@
                         </template>
                     </TitleActions>
 
-                    <TitleRetconNote v-if="retconVisible && title.retcon_notes" :note="title.retcon_notes" />
+                    <TitleRetconNote v-if="retconCardVisible" :note="retconVisible ? title.retcon_notes : null" :slug="title.slug" />
 
                     <!-- Rating and reviews (Jka4F): right below the status for a watched title. -->
                     <TitleReviews v-if="reviewsPlacement === 'top'" :slug="title.slug" :title="shortName" />
@@ -191,7 +191,11 @@
                     <section v-if="credits?.cast.length && (castVisible || !title.overview)" class="flex flex-col gap-2" aria-labelledby="cast-heading" data-testid="cast-section">
                         <h2 id="cast-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('titlePage.cast.heading') }}</h2>
                         <UiSpoilerCover :covered="!castVisible" :body="coverBody" data-testid="cast-cover" @reveal="reveal(title.slug)">
-                            <p class="text-ui text-fg-2 desktop:text-base" data-testid="title-cast">{{ credits.cast.join(', ') }}</p>
+                            <!-- Photos and roles (TitleCastList); the plain name line stays for an older cached response. -->
+                            <div v-if="credits.people?.length" data-testid="title-cast">
+                                <TitleCastList :people="credits.people" :detail="castListDetail" :label="$t('titlePage.cast.heading')" />
+                            </div>
+                            <p v-else class="text-ui text-fg-2 desktop:text-base" data-testid="title-cast">{{ credits.cast.join(', ') }}</p>
                         </UiSpoilerCover>
                     </section>
 
@@ -238,7 +242,9 @@ import { ArrowLeft, CalendarPlus, ChevronRight, CircleCheck, EyeOff, History, Pl
 import {
     buildPrerequisiteIndex,
     canShowTitleBackdrop,
+    castDetail,
     daysUntil,
+    hasVisibleRetcon,
     isInMode,
     isRetconVisible,
     parseIsoDate,
@@ -255,7 +261,7 @@ import {
 import type { AnyTitle, CreditScenes, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
 import LocationsBlock from '~/components/location/LocationsBlock.vue'
-import { contextSummaries } from '~/data/catalog'
+import { contextSummaries, retcons } from '~/data/catalog'
 import { isLocationChipReturn, readLocationChipReturn } from '~/utils/locationChips'
 import { getSessionStorage } from '~/utils/timelinePosition'
 
@@ -384,6 +390,8 @@ const reviewsPlacement = computed<'top' | 'bottom' | null>(() => {
 })
 
 const retconVisible = computed(() => (title.value ? isRetconVisible(title.value, watchedSet.value) : false))
+/** The "Later aangepast" card: its own note or a link where both titles are watched. */
+const retconCardVisible = computed(() => (title.value ? hasVisibleRetcon(title.value, retcons, watchedSet.value) : false))
 /** "Zelfde personages": with the spoiler filter on, never a later unwatched title (no character returns revealed). */
 const related = computed(() => (title.value
     ? relatedTitles(title.value, catalog.titles, 4, {
@@ -407,6 +415,13 @@ const earlierOpen = computed(() => {
 /** "Hier ben je": the next-up title in the active mode (from the jump-in anchor, if any). */
 const hereSlug = useHereSlug()
 const castVisible = useCastVisible(slug)
+/** Roles stay hidden on the "Hier ben je" title until it is watched or revealed (castDetail). */
+const castListDetail = computed(() => castDetail({
+    spoilerFilterOn: settings.spoilerFilter,
+    watched: progress.statusOf(slug.value) === 'watched',
+    isHere: hereSlug.value === slug.value,
+    revealed: isRevealed(slug.value),
+}) === 'names' ? 'names' : 'full')
 
 /** Release day: the key-art backdrop waits until the user reaches the title's phase (as on home). */
 const backdrop = computed(() => {
