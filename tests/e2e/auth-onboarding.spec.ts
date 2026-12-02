@@ -58,7 +58,7 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('onboarding-step')).toHaveText('Step 5 of 5')
         await expect(page.getByTestId('onboarding-step-5')).toContainText('We\'ll bring your 2 picked titles along.')
         await expect(page.getByTestId('provider-google')).toBeVisible()
-        await expect(page.getByTestId('provider-apple')).toBeVisible()
+        await expect(page.getByTestId('provider-apple')).toHaveCount(0)
         await expect(page.getByTestId('continue-email')).toHaveAttribute('href', '/signup')
         await page.getByTestId('onboarding-later').click()
 

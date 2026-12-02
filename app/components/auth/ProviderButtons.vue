@@ -1,5 +1,5 @@
 <template>
-    <!-- Google and Apple (per design). A provider that is not configured in Supabase shows a friendly error. -->
+    <!-- Google; Apple (also in the design) is hidden until it is set up. A provider that is not configured in Supabase shows a friendly error. -->
     <div class="flex flex-col gap-2.5" data-testid="provider-buttons">
         <AuthSocialButton
             v-for="provider in PROVIDERS"
@@ -21,7 +21,8 @@ import type { AuthFailure } from '~/utils/authErrors'
 const props = withDefaults(defineProps<{ redirect?: string | null }>(), { redirect: null })
 const emit = defineEmits<{ error: [failure: AuthFailure], start: [] }>()
 
-const PROVIDERS: readonly OAuthProvider[] = ['google', 'apple']
+/** Add 'apple' once Sign in with Apple is configured in Supabase. */
+const PROVIDERS: readonly OAuthProvider[] = ['google']
 
 const { signInWithProvider } = useAuth()
 const busy = ref<OAuthProvider | null>(null)
