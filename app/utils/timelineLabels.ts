@@ -54,11 +54,12 @@ function orList(values: string[], locale: string): string {
  * Saga". Several statuses at once fall back to the generic title.
  */
 export function emptyFilterTitle(
-    filters: { types: readonly TitleType[], statuses: readonly string[], sagas: readonly Saga[] },
+    filters: { types: readonly TitleType[], statuses: readonly string[], sagas: readonly Saga[], characters?: readonly string[], teams?: readonly string[] },
     t: Translate,
     locale: string,
 ): string {
-    if (filters.statuses.length > 1) return t('timeline.empty.title')
+    // Character and team filters: names would make the sentence long, so the generic title.
+    if (filters.statuses.length > 1 || filters.characters?.length || filters.teams?.length) return t('timeline.empty.title')
     let what = filters.types.length
         ? orList(filters.types.map(type => t(`timeline.empty.subject.${type}`)), locale)
         : t('timeline.empty.subject.titles')

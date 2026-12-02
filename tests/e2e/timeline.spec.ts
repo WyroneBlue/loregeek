@@ -110,6 +110,25 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('filter-open')).toHaveText('Filter')
     })
 
+    test('character filter in the sheet: Loki from the here title, applied with the count', async ({ page }) => {
+        await seed(page, THREE_WATCHED)
+        await openTimeline(page)
+        await page.getByTestId('filter-open').click()
+        const sheet = page.getByTestId('filter-sheet')
+        await sheet.getByRole('combobox', { name: 'Add a character' }).fill('Loki')
+        await page.getByRole('option', { name: 'Loki' }).click()
+        await expect(sheet.getByTestId('filter-characters-chip')).toHaveText('Loki')
+        await expect(sheet.getByTestId('filter-people-strict')).toBeVisible()
+        await expect(page.getByTestId('filter-apply')).toHaveText('Show 1 title')
+        await page.getByTestId('filter-apply').click()
+        await expect(row(page, 'thor')).toBeVisible()
+        await expect(row(page, 'iron-man')).toHaveCount(0)
+        await expect(page.getByTestId('timeline-people-hidden')).toBeVisible()
+        // The closed sheet keeps its own chip in the DOM: use the active-filter list on the page.
+        await page.getByRole('list', { name: 'Active filters' }).getByRole('button', { name: 'Remove filter Loki' }).click()
+        await expect(row(page, 'iron-man')).toBeVisible()
+    })
+
     test('active filter chips can be removed one by one', async ({ page }) => {
         await seed(page, {})
         await openTimeline(page)
@@ -227,6 +246,33 @@ test.describe('desktop 1280', () => {
         await expect(row(page, 'iron-man')).toHaveCount(0)
         await expect(row(page, 'loki')).toBeVisible()
         await expect(rail.getByRole('button', { name: /^Phase 1/ })).toHaveAttribute('aria-current', 'location')
+    })
+
+    test('character filter: only names you may see, later matches hidden without a count', async ({ page }) => {
+        await seed(page, THREE_WATCHED)
+        const errors = await openTimeline(page)
+        const rail = page.getByTestId('filter-rail')
+        const picker = rail.getByRole('combobox', { name: 'Add a character' })
+
+        // Thanos only appears in later titles: not offered while the spoiler filter is on.
+        await picker.fill('Thanos')
+        await expect(page.getByTestId('filter-characters-picker-list')).toContainText('No name found')
+        await picker.fill('Tony')
+        await page.getByRole('option', { name: /^Tony Stark/ }).click()
+
+        await expect(rail.getByTestId('filter-characters-chip')).toHaveCount(1)
+        await expect(row(page, 'iron-man')).toBeVisible()
+        await expect(row(page, 'iron-man-2')).toBeVisible()
+        await expect(row(page, 'the-avengers')).toHaveCount(0)
+        await expect(row(page, 'loki')).toHaveCount(0)
+        await expect(page.getByTestId('timeline-people-hidden')).toHaveText('Later titles stay hidden until you get there.')
+        await expect(page.getByTestId('timeline-people-hidden')).not.toContainText(/\d/)
+        if (SCRATCHPAD) await page.screenshot({ path: `${SCRATCHPAD}/timeline-character-filter-1280.png` })
+
+        await rail.getByTestId('filter-characters-chip').click()
+        await expect(row(page, 'the-avengers')).toBeVisible()
+        await expect(page.getByTestId('timeline-people-hidden')).toHaveCount(0)
+        expect(errors).toEqual([])
     })
 })
 

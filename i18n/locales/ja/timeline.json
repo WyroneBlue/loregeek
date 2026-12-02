@@ -36,7 +36,16 @@
             "applyNone": "該当作品なし",
             "active": "適用中のフィルター",
             "remove": "フィルター「{label}」を解除",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "キャラクター",
+            "teams": "チーム",
+            "add": {
+                "characters": "キャラクターを追加",
+                "teams": "チームを追加"
+            },
+            "noMatch": "名前が見つかりません",
+            "laterHidden": "この先の作品は、そこに着くまで非表示のままです。",
+            "peopleStrict": "観た作品と今いる作品の名前だけが表示されます。すべての名前を見るにはネタバレフィルターをオフにしてください。"
         },
         "types": {
             "movie": "映画",

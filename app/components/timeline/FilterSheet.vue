@@ -16,6 +16,8 @@
                 :type-counts="typeCounts"
                 :mode-counts="modeCounts"
                 :sagas="sagas"
+                :character-options="people.characterOptions.value"
+                :team-options="people.teamOptions.value"
                 variant="sheet"
             />
         </div>
@@ -63,6 +65,7 @@ watch(() => props.open, (open) => {
 }, { immediate: true })
 
 const modeTitles = computed(() => catalog.forMode(draftMode.value))
+const people = useTimelinePeople(draftMode)
 const typeCounts = computed(() => countByType(modeTitles.value))
 const sagas = computed(() => sagasIn(modeTitles.value))
 const modeCounts = computed(() =>
@@ -71,10 +74,10 @@ const modeCounts = computed(() =>
 
 // A mode switch can leave filter values the new mode cannot match.
 watch(draftMode, () => {
-    draft.value = pruneFilters(draft.value, modeTitles.value)
+    draft.value = pruneFilters(draft.value, modeTitles.value, people.optionKeys.value)
 })
 
-const resultCount = computed(() => applyFilters(modeTitles.value, draft.value, progress.watchStatusOf).length)
+const resultCount = computed(() => applyFilters(modeTitles.value, draft.value, progress.watchStatusOf, people.allowed.value).length)
 
 function clearDraft() {
     draft.value = emptyFilters()

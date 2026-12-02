@@ -199,6 +199,12 @@
                         </TransitionGroup>
                     </section>
                 </div>
+
+                <!-- A character or team filter hid later titles: no count, a count would tell how often someone returns. -->
+                <p v-if="peopleHidden" class="flex items-center gap-2 ps-1 pb-7 text-sm text-fg-muted tablet:ps-0" data-testid="timeline-people-hidden">
+                    <EyeOff class="size-4 shrink-0" aria-hidden="true" />
+                    {{ $t('timeline.filter.laterHidden') }}
+                </p>
             </template>
 
             <!-- Hunt slot after the list, so nothing moves (also there while the list loads, so the item never jumps). -->
@@ -215,7 +221,7 @@
 </template>
 
 <script setup lang="ts">
-import { CloudOff, Search, SlidersHorizontal, WifiOff, X } from 'lucide-vue-next'
+import { CloudOff, EyeOff, Search, SlidersHorizontal, WifiOff, X } from 'lucide-vue-next'
 import type { ExperienceMode, SortOrder, TimelineFilters } from '#shared/catalog'
 import { getSessionStorage, readTimelinePosition, writeTimelinePosition } from '~/utils/timelinePosition'
 
@@ -245,6 +251,7 @@ const {
     activeChips,
     isEmpty,
     emptyTitle,
+    peopleHidden,
     setFilters,
     removeFilter,
     clearFilters,

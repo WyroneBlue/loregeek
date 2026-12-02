@@ -1,11 +1,15 @@
 import { SAGAS, TITLE_TYPES, type ReleaseStatus, type Saga, type TitleType } from '../schemas/title'
 import type { WatchStatus } from './progress'
+import { peopleKeysOf, type PeopleKind } from './people'
+
+export * from './people'
 
 /** Status lookup by slug; undefined means "open" (no status yet). */
 export type StatusLookup = (slug: string) => WatchStatus | undefined
 
 // ---------------------------------------------------------------------------
-// Filters: mode is a setting; the filters are type + status + saga.
+// Filters: mode is a setting; the filters are type + status + saga, plus
+// characters and teams (canonical keys, see people.ts).
 // Within a group any selected value matches; groups combine with AND.
 // Nothing selected in a group means "everything" ("Kies je niets, dan zie je alles").
 // ---------------------------------------------------------------------------
@@ -18,14 +22,21 @@ export interface TimelineFilters {
     types: TitleType[]
     statuses: StatusFilter[]
     sagas: Saga[]
+    characters: string[]
+    teams: string[]
 }
 
 export function emptyFilters(): TimelineFilters {
-    return { types: [], statuses: [], sagas: [] }
+    return { types: [], statuses: [], sagas: [], characters: [], teams: [] }
 }
 
 export function activeFilterCount(filters: TimelineFilters): number {
-    return filters.types.length + filters.statuses.length + filters.sagas.length
+    return filters.types.length + filters.statuses.length + filters.sagas.length + filters.characters.length + filters.teams.length
+}
+
+/** True when a character or team filter is set: then spoiler gating applies. */
+export function hasPeopleFilter(filters: TimelineFilters): boolean {
+    return filters.characters.length > 0 || filters.teams.length > 0
 }
 
 export function matchesStatusFilter(status: WatchStatus | undefined, filter: StatusFilter): boolean {
@@ -43,9 +54,20 @@ export interface FilterableTitle {
     slug: string
     type: TitleType
     saga: Saga | null
+    characters?: readonly string[]
+    teams?: readonly string[]
 }
 
+function matchesPeople(title: FilterableTitle, kind: PeopleKind, wanted: readonly string[]): boolean {
+    if (wanted.length === 0) return true
+    const keys = peopleKeysOf({ characters: title.characters ?? [], teams: title.teams ?? [] }, kind)
+    return wanted.some(key => keys.has(key))
+}
+
+/** Every filter group except the spoiler gate of the people filters. */
 export function matchesFilters(title: FilterableTitle, filters: TimelineFilters, statusOf: StatusLookup): boolean {
+    if (!matchesPeople(title, 'characters', filters.characters)) return false
+    if (!matchesPeople(title, 'teams', filters.teams)) return false
     if (filters.types.length > 0 && !filters.types.includes(title.type)) return false
     if (filters.sagas.length > 0 && (title.saga === null || !filters.sagas.includes(title.saga))) return false
     if (filters.statuses.length > 0) {
@@ -55,8 +77,20 @@ export function matchesFilters(title: FilterableTitle, filters: TimelineFilters,
     return true
 }
 
-export function applyFilters<T extends FilterableTitle>(titles: readonly T[], filters: TimelineFilters, statusOf: StatusLookup): T[] {
-    return titles.filter(title => matchesFilters(title, filters, statusOf))
+/**
+ * The filtered list. With a character or team filter, `peopleAllowed` hides
+ * matches the viewer may not see yet (a later title that shows the character
+ * again); without one it is not consulted.
+ */
+export function applyFilters<T extends FilterableTitle>(titles: readonly T[], filters: TimelineFilters, statusOf: StatusLookup, peopleAllowed?: (title: T) => boolean): T[] {
+    const gate = hasPeopleFilter(filters) && peopleAllowed ? peopleAllowed : null
+    return titles.filter(title => matchesFilters(title, filters, statusOf) && (!gate || gate(title)))
+}
+
+/** Whether a character or team filter left out titles the viewer may not see yet (never how many). */
+export function hasHiddenPeopleMatches<T extends FilterableTitle>(titles: readonly T[], filters: TimelineFilters, statusOf: StatusLookup, peopleAllowed: (title: T) => boolean): boolean {
+    if (!hasPeopleFilter(filters)) return false
+    return titles.some(title => !peopleAllowed(title) && matchesFilters(title, filters, statusOf))
 }
 
 /** Titles per type ("Films · 40"); types without titles are 0. */
@@ -72,14 +106,24 @@ export function sagasIn(titles: readonly { saga: Saga | null }[]): Saga[] {
     return SAGAS.filter(saga => present.has(saga))
 }
 
-/** Drops filter values that the current mode cannot match (e.g. Netflix Saga after leaving Alles). */
-export function pruneFilters(filters: TimelineFilters, titles: readonly FilterableTitle[]): TimelineFilters {
+/**
+ * Drops filter values that the current mode cannot match (e.g. Netflix Saga
+ * after leaving Alles). With `people`, character and team keys that are no
+ * longer offered are dropped too.
+ */
+export function pruneFilters(
+    filters: TimelineFilters,
+    titles: readonly FilterableTitle[],
+    people?: { characters: ReadonlySet<string>, teams: ReadonlySet<string> },
+): TimelineFilters {
     const types = countByType(titles)
     const sagas = new Set(sagasIn(titles))
     return {
         types: filters.types.filter(type => types[type] > 0),
         statuses: [...filters.statuses],
         sagas: filters.sagas.filter(saga => sagas.has(saga)),
+        characters: people ? filters.characters.filter(key => people.characters.has(key)) : [...filters.characters],
+        teams: people ? filters.teams.filter(key => people.teams.has(key)) : [...filters.teams],
     }
 }
 

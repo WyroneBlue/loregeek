@@ -36,7 +36,16 @@
             "applyNone": "没有作品",
             "active": "已选筛选条件",
             "remove": "移除筛选条件：{label}",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "角色",
+            "teams": "团队",
+            "add": {
+                "characters": "添加角色",
+                "teams": "添加团队"
+            },
+            "noMatch": "未找到名字",
+            "laterHidden": "后面的作品会一直隐藏，直到你看到那里。",
+            "peopleStrict": "你只能看到已看作品和当前作品里的名字。关闭剧透过滤即可看到全部名字。"
         },
         "types": {
             "movie": "电影",

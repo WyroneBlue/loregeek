@@ -36,7 +36,16 @@
             "applyNone": "Geen titels",
             "active": "Actieve filters",
             "remove": "Filter {label} weghalen",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "Personage",
+            "teams": "Team",
+            "add": {
+                "characters": "Voeg personage toe",
+                "teams": "Voeg team toe"
+            },
+            "noMatch": "Geen naam gevonden",
+            "laterHidden": "Latere titels blijven verborgen tot je daar bent.",
+            "peopleStrict": "Je ziet alleen namen uit titels die je hebt gezien of waar je nu bent. Zet het spoilerfilter uit voor alle namen."
         },
         "types": {
             "movie": "Films",

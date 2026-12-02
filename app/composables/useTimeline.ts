@@ -5,6 +5,7 @@ import {
     countByType,
     emptyFilters,
     EXPERIENCE_MODES,
+    hasHiddenPeopleMatches,
     groupByPhase,
     pruneFilters,
     sagasIn,
@@ -51,6 +52,8 @@ export type ActiveFilterChip =
     | { key: 'types', value: TitleType, label: string }
     | { key: 'statuses', value: StatusFilter, label: string }
     | { key: 'sagas', value: Saga, label: string }
+    | { key: 'characters', value: string, label: string }
+    | { key: 'teams', value: string, label: string }
 
 /**
  * View model for /timeline: everything is derived from the stores (mode,
@@ -85,7 +88,10 @@ export function useTimeline() {
     const missedSlugs = computed(() => selectMissedSlugs(ordered.value, progress.watchStatusOf, anchor.value))
     const orderIndex = computed(() => new Map(ordered.value.map((title, index) => [title.slug, index])))
 
-    const filtered = computed(() => applyFilters(ordered.value, filters.value, progress.watchStatusOf))
+    const people = useTimelinePeople(() => settings.mode)
+    const filtered = computed(() => applyFilters(ordered.value, filters.value, progress.watchStatusOf, people.allowed.value))
+    /** A character or team filter hid later titles: say so, without a count. */
+    const peopleHidden = computed(() => hasHiddenPeopleMatches(ordered.value, filters.value, progress.watchStatusOf, people.allowed.value))
     const filterCount = computed(() => activeFilterCount(filters.value))
     const isEmpty = computed(() => filtered.value.length === 0)
     /** Names the active filters ("Je hebt geen series in je wachtrij"). */
@@ -165,10 +171,12 @@ export function useTimeline() {
         ...filters.value.types.map(value => ({ key: 'types' as const, value, label: t(typesLabelKey(value)) })),
         ...filters.value.statuses.map(value => ({ key: 'statuses' as const, value, label: t(`timeline.statusFilter.${value}`) })),
         ...filters.value.sagas.map(value => ({ key: 'sagas' as const, value, label: t(sagaLabelKey(value)) })),
+        ...filters.value.characters.map(value => ({ key: 'characters' as const, value, label: people.labelOf('characters', value) })),
+        ...filters.value.teams.map(value => ({ key: 'teams' as const, value, label: people.labelOf('teams', value) })),
     ])
 
     function setFilters(next: TimelineFilters): void {
-        filters.value = pruneFilters(next, modeTitles.value)
+        filters.value = pruneFilters(next, modeTitles.value, people.optionKeys.value)
     }
 
     function removeFilter(chip: ActiveFilterChip): void {
@@ -221,6 +229,7 @@ export function useTimeline() {
         activeChips,
         isEmpty,
         emptyTitle,
+        peopleHidden,
         setFilters,
         removeFilter,
         clearFilters,

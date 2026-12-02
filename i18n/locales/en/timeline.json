@@ -36,7 +36,16 @@
             "applyNone": "No titles",
             "active": "Active filters",
             "remove": "Remove filter {label}",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "Character",
+            "teams": "Team",
+            "add": {
+                "characters": "Add a character",
+                "teams": "Add a team"
+            },
+            "noMatch": "No name found",
+            "laterHidden": "Later titles stay hidden until you get there.",
+            "peopleStrict": "You only see names from titles you've watched or where you are now. Turn the spoiler filter off for every name."
         },
         "types": {
             "movie": "Films",

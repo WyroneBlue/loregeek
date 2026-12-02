@@ -36,7 +36,16 @@
             "applyNone": "Nenhum título",
             "active": "Filtros ativos",
             "remove": "Remover filtro {label}",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "Personagem",
+            "teams": "Equipa",
+            "add": {
+                "characters": "Adiciona uma personagem",
+                "teams": "Adiciona uma equipa"
+            },
+            "noMatch": "Nenhum nome encontrado",
+            "laterHidden": "Os títulos posteriores ficam escondidos até lá chegares.",
+            "peopleStrict": "Só vês nomes de títulos que viste ou onde estás agora. Desliga o filtro de spoilers para ver todos."
         },
         "types": {
             "movie": "Filmes",

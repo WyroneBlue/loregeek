@@ -109,15 +109,15 @@ describe('filters', () => {
 
     it('combines groups with AND and values with OR', () => {
         const status = lookup({ 'loki': 'queued', 'iron-man': 'queued', 'thor': 'watched' })
-        const series = applyFilters(hoofdverhaal, { types: ['series'], statuses: ['queued'], sagas: [] }, status)
+        const series = applyFilters(hoofdverhaal, { types: ['series'], statuses: ['queued'], sagas: [], characters: [], teams: [] }, status)
         expect(series.map(t => t.slug)).toEqual(['loki'])
-        const either = applyFilters(hoofdverhaal, { types: [], statuses: ['queued', 'watched'], sagas: [] }, status)
+        const either = applyFilters(hoofdverhaal, { types: [], statuses: ['queued', 'watched'], sagas: [], characters: [], teams: [] }, status)
         expect(either.map(t => t.slug).sort()).toEqual(['iron-man', 'loki', 'thor'])
     })
 
     it('"Nog niet gezien" excludes watched and skipped but keeps queued', () => {
         const status = lookup({ 'iron-man': 'watched', 'thor': 'skipped', 'loki': 'queued' })
-        const open = applyFilters(hoofdverhaal, { types: [], statuses: ['unwatched'], sagas: [] }, status).map(t => t.slug)
+        const open = applyFilters(hoofdverhaal, { types: [], statuses: ['unwatched'], sagas: [], characters: [], teams: [] }, status).map(t => t.slug)
         expect(open).toContain('loki')
         expect(open).not.toContain('iron-man')
         expect(open).not.toContain('thor')
@@ -125,17 +125,17 @@ describe('filters', () => {
     })
 
     it('can produce an empty result (series in the queue when none are queued)', () => {
-        expect(applyFilters(hoofdverhaal, { types: ['series'], statuses: ['queued'], sagas: [] }, none)).toEqual([])
+        expect(applyFilters(hoofdverhaal, { types: ['series'], statuses: ['queued'], sagas: [], characters: [], teams: [] }, none)).toEqual([])
     })
 
     it('saga filter and mode pruning', () => {
         const alles = titlesForMode(catalog.mcuTitles, 'extreme')
         expect(sagasIn(hoofdverhaal)).toEqual(['Infinity Saga', 'Multiverse Saga'])
         expect(sagasIn(alles)).toEqual(['Infinity Saga', 'Multiverse Saga', 'Netflix Saga', 'ABC Saga'])
-        const netflix = applyFilters(alles, { types: [], statuses: [], sagas: ['Netflix Saga'] }, none)
+        const netflix = applyFilters(alles, { types: [], statuses: [], sagas: ['Netflix Saga'], characters: [], teams: [] }, none)
         expect(netflix).toHaveLength(13)
-        const pruned = pruneFilters({ types: ['series', 'special'], statuses: ['queued'], sagas: ['Netflix Saga', 'Infinity Saga'] }, titlesForMode(catalog.mcuTitles, 'simple'))
-        expect(pruned).toEqual({ types: [], statuses: ['queued'], sagas: ['Infinity Saga'] })
+        const pruned = pruneFilters({ types: ['series', 'special'], statuses: ['queued'], sagas: ['Netflix Saga', 'Infinity Saga'], characters: [], teams: [] }, titlesForMode(catalog.mcuTitles, 'simple'))
+        expect(pruned).toEqual({ types: [], statuses: ['queued'], sagas: ['Infinity Saga'], characters: [], teams: [] })
     })
 })
 

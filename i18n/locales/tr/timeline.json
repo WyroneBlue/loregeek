@@ -36,7 +36,16 @@
             "applyNone": "Yapım yok",
             "active": "Etkin filtreler",
             "remove": "{label} filtresini kaldır",
-            "withCount": "{label} · {n}"
+            "withCount": "{label} · {n}",
+            "characters": "Karakter",
+            "teams": "Takım",
+            "add": {
+                "characters": "Karakter ekle",
+                "teams": "Takım ekle"
+            },
+            "noMatch": "İsim bulunamadı",
+            "laterHidden": "Sonraki yapımlar sen oraya gelene kadar gizli kalır.",
+            "peopleStrict": "Yalnızca izlediğin yapımlardaki ve şu an bulunduğun yapımdaki isimleri görürsün. Tüm isimler için spoiler filtresini kapat."
         },
         "types": {
             "movie": "Filmler",

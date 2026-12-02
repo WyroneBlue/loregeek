@@ -28,6 +28,8 @@
             :type-counts="typeCounts"
             :mode-counts="modeCounts"
             :sagas="sagas"
+            :character-options="people.characterOptions.value"
+            :team-options="people.teamOptions.value"
             variant="rail"
             @update:filters="$emit('update:filters', $event)"
             @update:mode="$emit('update:mode', $event)"
@@ -46,7 +48,7 @@
 import type { ExperienceMode, SortOrder, TimelineFilters } from '#shared/catalog'
 import type { Saga, TitleType } from '#shared/schemas'
 
-defineProps<{
+const props = defineProps<{
     watched: number
     total: number
     hours: number
@@ -67,6 +69,8 @@ defineEmits<{
     'update:filters': [value: TimelineFilters]
     'jump': [key: string]
 }>()
+
+const people = useTimelinePeople(() => props.mode)
 
 const { t } = useI18n()
 const orderId = `order-${useId()}`
