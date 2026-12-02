@@ -124,6 +124,8 @@
             "next": "التالي: {title}",
             "previousShort": "السابق",
             "nextShort": "التالي",
+            "panelShow": "إظهار التفاصيل",
+            "panelHide": "إخفاء التفاصيل",
             "hereLabel": "أنت هنا · {phase}",
             "hereLabelLong": "أنت هنا · {phase}، العمل {n} من {total}",
             "phaseLabelLong": "{phase}، العمل {n} من {total}",

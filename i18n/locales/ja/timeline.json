@@ -124,6 +124,8 @@
             "next": "次へ：{title}",
             "previousShort": "前へ",
             "nextShort": "次へ",
+            "panelShow": "詳細を表示",
+            "panelHide": "詳細を隠す",
             "hereLabel": "現在地 · {phase}",
             "hereLabelLong": "現在地 · {phase}、作品 {n}/{total}",
             "phaseLabelLong": "{phase}、作品 {n}/{total}",

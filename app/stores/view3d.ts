@@ -24,6 +24,8 @@ export const useView3dStore = defineStore('view3d', () => {
     const overviewOpen = ref(true)
     /** Desktop 3D timeline: the island shows the scrubber with legend, or just previous/next. */
     const dockMode = ref<'detailed' | 'simple'>('detailed')
+    /** Mobile and tablet 3D timeline: the bottom panel shows only previous/next. */
+    const panelCollapsed = ref(false)
     const hydrated = ref(false)
     let storage: KeyValueStorage | null = null
     /** Nothing was stored under `loregeek:3d-settings` at hydration: the first-visit auto-pick may still run. */
@@ -37,6 +39,7 @@ export const useView3dStore = defineStore('view3d', () => {
         timelineView.value = parseTimelineView(readJson<unknown>(storage, STORAGE_KEYS.timelineView, null))
         overviewOpen.value = readJson<unknown>(storage, STORAGE_KEYS.timelineOverview, true) !== false
         dockMode.value = readJson<unknown>(storage, STORAGE_KEYS.timelineDock, 'detailed') === 'simple' ? 'simple' : 'detailed'
+        panelCollapsed.value = readJson<unknown>(storage, STORAGE_KEYS.timelinePanelCollapsed, false) === true
         hydrated.value = true
     }
 
@@ -92,5 +95,11 @@ export const useView3dStore = defineStore('view3d', () => {
         writeJson(storage, STORAGE_KEYS.timelineDock, mode)
     }
 
-    return { settings, timelineView, overviewOpen, dockMode, hydrated, hydrate, ensureHydrated, update, reset, autoPickGraphics, setTimelineView, setOverviewOpen, setDockMode }
+    function setPanelCollapsed(collapsed: boolean): void {
+        ensureHydrated()
+        panelCollapsed.value = collapsed
+        writeJson(storage, STORAGE_KEYS.timelinePanelCollapsed, collapsed)
+    }
+
+    return { settings, timelineView, overviewOpen, dockMode, panelCollapsed, hydrated, hydrate, ensureHydrated, update, reset, autoPickGraphics, setTimelineView, setOverviewOpen, setDockMode, setPanelCollapsed }
 })

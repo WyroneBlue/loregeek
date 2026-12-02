@@ -124,6 +124,8 @@
             "next": "下一部：《{title}》",
             "previousShort": "上一部",
             "nextShort": "下一部",
+            "panelShow": "显示详情",
+            "panelHide": "隐藏详情",
             "hereLabel": "你在这里 · {phase}",
             "hereLabelLong": "你在这里 · {phase}，第 {n} 部作品（共 {total} 部）",
             "phaseLabelLong": "{phase}，第 {n} 部作品（共 {total} 部）",

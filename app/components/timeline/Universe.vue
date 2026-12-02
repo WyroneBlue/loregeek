@@ -109,14 +109,17 @@
 
                 <div class="flex-1" />
 
-                <!-- 2 · Bottom panel: camera controls, the selected title, prev/next and (5) the hint. -->
+                <!-- 2 · Bottom panel: camera controls, the selected title, prev/next and (5) the hint.
+                     Collapsible: folded, only previous/next and the toggle between them stay. -->
                 <section
+                    :id="`${uid}-panel`"
                     ref="mobilePanel"
                     class="pointer-events-auto flex flex-col gap-2.5 rounded-t-sheet border border-b-0 border-border bg-bg-raised px-4 pt-3 pb-3 tablet:mx-auto tablet:w-full tablet:max-w-xl"
+                    :data-collapsed="panelCollapsed || undefined"
                     data-testid="scene-panel"
                     data-zoomable
                 >
-                    <div class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
+                    <div v-show="!panelCollapsed" class="flex flex-wrap items-center gap-2" role="group" :aria-label="$t('three.camera.label')">
                         <ThreePillButton v-if="!hereHidden" :icon="LocateFixed" :label="$t('three.camera.here')" :disabled="hereDisabled" surface @click="goHere" />
                         <ThreePillButton
                             v-for="target in jumpTargets"
@@ -154,6 +157,7 @@
 
                     <template v-if="focused">
                         <div
+                            v-show="!panelCollapsed"
                             class="flex items-center gap-3 rounded-card border border-accent bg-surface p-3"
                             :aria-label="focused.title.title"
                             role="group"
@@ -169,7 +173,7 @@
                             </NuxtLink>
                             <UiStatusCheck :status="focused.status" :title="focused.title.title" @toggle="$emit('toggle', focused.title)" />
                         </div>
-                        <div class="flex justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2">
                             <ThreePillButton
                                 :icon="ChevronLeft"
                                 mirror
@@ -177,9 +181,19 @@
                                 :label="previous?.title.title ?? ''"
                                 :aria-label="previous ? $t('timeline.view.previous', { title: previous.title.title }) : undefined"
                                 :disabled="!previous"
-                                class="max-w-[48%]"
+                                class="min-w-0 max-w-[calc(50%-1.75rem)]"
                                 data-testid="focus-prev"
                                 @click="step(-1)"
+                            />
+                            <ThreePillButton
+                                :icon="panelCollapsed ? ChevronUp : ChevronDown"
+                                :label="panelCollapsed ? $t('timeline.view.panelShow') : $t('timeline.view.panelHide')"
+                                icon-only
+                                surface
+                                :aria-expanded="!panelCollapsed"
+                                :aria-controls="`${uid}-panel`"
+                                data-testid="scene-panel-toggle"
+                                @click="view3d.setPanelCollapsed(!panelCollapsed)"
                             />
                             <ThreePillButton
                                 :icon="ChevronRight"
@@ -189,14 +203,14 @@
                                 :label="next?.title.title ?? ''"
                                 :aria-label="next ? $t('timeline.view.next', { title: next.title.title }) : undefined"
                                 :disabled="!next"
-                                class="max-w-[48%]"
+                                class="min-w-0 max-w-[calc(50%-1.75rem)]"
                                 data-testid="focus-next"
                                 @click="step(1)"
                             />
                         </div>
                     </template>
                     <p v-else class="py-3 text-center text-ui text-fg-2">{{ $t('timeline.view.empty') }}</p>
-                    <p class="text-center text-xs text-fg-muted" data-testid="scene-hint">{{ $t(hintKey(coarsePointer)) }}</p>
+                    <p v-show="!panelCollapsed" class="text-center text-xs text-fg-muted" data-testid="scene-hint">{{ $t(hintKey(coarsePointer)) }}</p>
                 </section>
             </div>
 
@@ -412,7 +426,7 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
-import { CalendarClock, Check, ChevronLeft, ChevronRight, CircleCheck, ListX, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
+import { CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, ListX, LocateFixed, Maximize2, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, SlidersHorizontal, Square } from 'lucide-vue-next'
 import { nextInCycle } from '#shared/catalog'
 import type { McuTitle, PhaseLabel } from '#shared/schemas'
 import type { TimelineItem } from '~/composables/useTimeline'
@@ -584,8 +598,15 @@ const { insets, freeZoneClearance, insetsAttr } = useSceneInsets({
     bottom: [mobilePanel, desktopDock],
     left: [desktopAside],
     right: [desktopRail],
-    deps: [focusMode, () => focusedIndex.value, () => props.items.length, () => view3d.overviewOpen],
+    deps: [focusMode, () => focusedIndex.value, () => props.items.length, () => view3d.overviewOpen, () => view3d.panelCollapsed],
 })
+
+/**
+ * Mobile and tablet: the bottom panel folded to previous/next (stored on this
+ * device). Without a focused title there is no previous/next row with the
+ * toggle, so the panel then stays open.
+ */
+const panelCollapsed = computed(() => view3d.panelCollapsed && focused.value !== null)
 
 /** Bottom island: the full scrubber, or just previous/next with their titles (Weergave → Onderbalk). */
 const simpleDock = computed(() => view3d.dockMode === 'simple')

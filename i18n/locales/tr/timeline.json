@@ -124,6 +124,8 @@
             "next": "Sonraki: {title}",
             "previousShort": "Önceki",
             "nextShort": "Sonraki",
+            "panelShow": "Ayrıntıları göster",
+            "panelHide": "Ayrıntıları gizle",
             "hereLabel": "Buradasın · {phase}",
             "hereLabelLong": "Buradasın · {phase}, yapım {n}/{total}",
             "phaseLabelLong": "{phase}, yapım {n}/{total}",

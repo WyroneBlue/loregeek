@@ -124,6 +124,8 @@
             "next": "Siguiente: {title}",
             "previousShort": "Anterior",
             "nextShort": "Siguiente",
+            "panelShow": "Mostrar detalles",
+            "panelHide": "Ocultar detalles",
             "hereLabel": "Estás aquí · {phase}",
             "hereLabelLong": "Estás aquí · {phase}, título {n} de {total}",
             "phaseLabelLong": "{phase}, título {n} de {total}",

@@ -124,6 +124,8 @@
             "next": "Volgende: {title}",
             "previousShort": "Vorige",
             "nextShort": "Volgende",
+            "panelShow": "Details tonen",
+            "panelHide": "Details verbergen",
             "hereLabel": "Hier ben je · {phase}",
             "hereLabelLong": "Hier ben je · {phase}, titel {n} van {total}",
             "phaseLabelLong": "{phase}, titel {n} van {total}",

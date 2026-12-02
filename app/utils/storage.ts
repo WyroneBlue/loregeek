@@ -81,6 +81,8 @@ export const STORAGE_KEYS = {
     timelineOverview: 'loregeek:timeline-overview',
     /** Desktop 3D timeline: the bottom island with the full scrubber ('detailed') or plain previous/next ('simple'). */
     timelineDock: 'loregeek:timeline-dock',
+    /** Mobile and tablet 3D timeline: the bottom panel collapsed to previous/next only (true) or open (false). */
+    timelinePanelCollapsed: 'loregeek:timeline-panel-collapsed',
     /** When the install card was dismissed (ISO time); hidden again for INSTALL_SNOOZE_DAYS. */
     installDismissed: 'loregeek:install-dismissed',
 } as const
