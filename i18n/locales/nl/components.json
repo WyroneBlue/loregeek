@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "Rollen zie je nadat je de titel hebt gezien."
+        },
+        "retconLinks": {
+            "title": "Later aangepast",
+            "changedBy": "Aangepast door",
+            "changes": "Past aan",
+            "seen": "Je ziet dit omdat je beide titels hebt gezien.",
+            "link": "Open {title}",
+            "types": {
+                "canon_change": "Wordt canon",
+                "timeline_shift": "Tijdlijn verschuift",
+                "character_change": "Personage verandert"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "De multiversum-spreuk uit No Way Home trekt Venom kort naar het MCU. Zo raakt Sony's Spider-Man-universum direct aan het MCU.",
+                "deadpool_and_wolverine__deadpool_fox": "Deadpool & Wolverine haalt het X-Men-universum van Fox via de TVA in de MCU-canon. Deadpool is nu een MCU-personage.",
+                "deadpool_and_wolverine__deadpool_2_fox": "Wat er in Deadpool 2 gebeurt, telt nu mee: Deadpool komt via de TVA in het MCU terecht.",
+                "deadpool_and_wolverine__logan_fox": "Het verhaal van Logan wordt een andere tijdlijn binnen het multiversum, waar Deadpool & Wolverine direct naar verwijst.",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "De X-Men-tijdlijn van Fox telt nu als een bestaand universum binnen het MCU-multiversum.",
+                "daredevil_born_again__daredevil_netflix": "Born Again bevestigt dat de Daredevil-seizoenen van Netflix canon zijn in het MCU. Matt Murdock en Kingpin lopen gewoon door.",
+                "spider_man_no_way_home__spider_man_homecoming": "De vergeetspreuk van Doctor Strange wist bij iedereen dat Peter Parker Spider-Man is. Wat je in Homecoming zag, krijgt zo een ander slot.",
+                "spider_man_no_way_home__spider_man_far_from_home": "De onthulling door Mysterio wordt door de spreuk van Strange ongedaan gemaakt. Niemand weet nog wie Spider-Man is.",
+                "loki__avengers_endgame": "Loki ontsnapt tijdens de tijdroof met de Tesseract. Daaruit ontstaat een nieuwe tijdlijn, los van wat je in Endgame zag.",
+                "wandavision__avengers_age_of_ultron": "WandaVision legt de krachten van Wanda uit als chaosmagie en onthult dat zij de Scarlet Witch is."
+            }
         }
     }
 }

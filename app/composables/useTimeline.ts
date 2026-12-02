@@ -7,6 +7,7 @@ import {
     EXPERIENCE_MODES,
     hasHiddenPeopleMatches,
     groupByPhase,
+    hasVisibleRetcon,
     pruneFilters,
     sagasIn,
     seasonsOf,
@@ -19,6 +20,7 @@ import {
     type TimelineFilters,
 } from '#shared/catalog'
 import type { McuTitle, PhaseLabel, Saga, TitleType } from '#shared/schemas'
+import { retcons } from '~/data/catalog'
 
 /** Where a season sits in its show, with one block per season. */
 export interface TimelineSeason {
@@ -36,6 +38,8 @@ export interface TimelineItem {
     here: boolean
     /** Passed without watching: open or queued, before the last watched title (not skipped). */
     missed: boolean
+    /** "Later aangepast": a visible retcon note or link (both titles watched). */
+    retcon: boolean
     line: 'done' | 'here' | 'todo'
 }
 
@@ -86,6 +90,11 @@ export function useTimeline() {
     const hereSlug = computed(() => selectHereSlug(ordered.value, progress.watchStatusOf, anchor.value))
     const hereIndex = computed(() => (hereSlug.value ? ordered.value.findIndex(title => title.slug === hereSlug.value) : -1))
     const missedSlugs = computed(() => selectMissedSlugs(ordered.value, progress.watchStatusOf, anchor.value))
+    const watchedSlugs = computed(() => {
+        const set = new Set<string>()
+        for (const [slug, status] of progress.statusMap) if (status === 'watched') set.add(slug)
+        return set
+    })
     const orderIndex = computed(() => new Map(ordered.value.map((title, index) => [title.slug, index])))
 
     const people = useTimelinePeople(() => settings.mode)
@@ -127,7 +136,7 @@ export function useTimeline() {
 
     function item(title: McuTitle): TimelineItem {
         const here = title.slug === hereSlug.value
-        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), season: season(title), here, missed: missedSlugs.value.has(title.slug), line: lineFor(title.slug) }
+        return { title, status: progress.statusOf(title.slug), meta: meta(title, here), season: season(title), here, missed: missedSlugs.value.has(title.slug), retcon: hasVisibleRetcon(title, retcons, watchedSlugs.value), line: lineFor(title.slug) }
     }
 
     const items = computed(() => filtered.value.map(item))

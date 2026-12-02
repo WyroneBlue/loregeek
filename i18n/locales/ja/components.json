@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "役名はこの作品を観たあとに表示されます。"
+        },
+        "retconLinks": {
+            "title": "後から変更",
+            "changedBy": "変更した作品",
+            "changes": "変更する作品",
+            "seen": "両方の作品を観たので表示されています。",
+            "link": "{title}を開く",
+            "types": {
+                "canon_change": "正史になる",
+                "timeline_shift": "タイムラインが変わる",
+                "character_change": "キャラクターが変わる"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "『ノー・ウェイ・ホーム』のマルチバースの呪文でヴェノムが一時的にMCUへ。ソニーのスパイダーマン・ユニバースがMCUと直接つながります。",
+                "deadpool_and_wolverine__deadpool_fox": "『デッドプール&ウルヴァリン』はTVAを通じてフォックスのX-MEN世界をMCUの正史に加えます。デッドプールはMCUのキャラクターになりました。",
+                "deadpool_and_wolverine__deadpool_2_fox": "『デッドプール2』の出来事も正史に。デッドプールはTVAを通じてMCUにやって来ます。",
+                "deadpool_and_wolverine__logan_fox": "『LOGAN/ローガン』の物語はマルチバースの別のタイムラインとなり、『デッドプール&ウルヴァリン』で直接触れられます。",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "フォックスのX-MENのタイムラインは、MCUのマルチバースに実在する宇宙として扱われます。",
+                "daredevil_born_again__daredevil_netflix": "『ボーン・アゲイン』はNetflix版『デアデビル』の各シーズンがMCUの正史であると確定させます。マット・マードックとキングピンの物語は続きます。",
+                "spider_man_no_way_home__spider_man_homecoming": "ドクター・ストレンジの忘却の呪文で、ピーター・パーカーがスパイダーマンだという記憶が皆から消え、『ホームカミング』は別の結末を迎えます。",
+                "spider_man_no_way_home__spider_man_far_from_home": "ストレンジの呪文がミステリオの暴露を打ち消します。もう誰もスパイダーマンの正体を知りません。",
+                "loki__avengers_endgame": "ロキはタイム泥棒の最中に四次元キューブを持って逃げます。そこから『エンドゲーム』とは別の新しいタイムラインが生まれます。",
+                "wandavision__avengers_age_of_ultron": "『ワンダヴィジョン』はワンダの力をケイオス・マジックとして説明し、彼女がスカーレット・ウィッチだと明かします。"
+            }
         }
     }
 }

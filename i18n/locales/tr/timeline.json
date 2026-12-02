@@ -96,7 +96,8 @@
             "skipped": "Atlandı · sayılmaz",
             "missed": "Kaçırıldı",
             "released": "çıkış {year}",
-            "season": "Sezon {n} / {total}"
+            "season": "Sezon {n} / {total}",
+            "retcon": "Sonradan değişti"
         },
         "empty": {
             "title": "Bu filtrelerle yapım yok",

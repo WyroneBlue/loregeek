@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "Vais ver as personagens depois de veres este título."
+        },
+        "retconLinks": {
+            "title": "Alterado depois",
+            "changedBy": "Alterado por",
+            "changes": "Altera",
+            "seen": "Vês isto porque viste os dois títulos.",
+            "link": "Abrir {title}",
+            "types": {
+                "canon_change": "Passa a ser cânone",
+                "timeline_shift": "A linha temporal muda",
+                "character_change": "A personagem muda"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "O feitiço do multiverso de No Way Home leva o Venom ao MCU por instantes e liga o universo Homem-Aranha da Sony diretamente ao MCU.",
+                "deadpool_and_wolverine__deadpool_fox": "Deadpool & Wolverine traz o universo X-Men da Fox para o cânone do MCU através da TVA. O Deadpool é agora uma personagem do MCU.",
+                "deadpool_and_wolverine__deadpool_2_fox": "O que acontece em Deadpool 2 passa a contar: o Deadpool chega ao MCU através da TVA.",
+                "deadpool_and_wolverine__logan_fox": "A história de Logan passa a ser outra linha temporal do multiverso, referida diretamente em Deadpool & Wolverine.",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "A linha temporal dos X-Men da Fox conta agora como um universo existente no multiverso do MCU.",
+                "daredevil_born_again__daredevil_netflix": "Born Again confirma que as temporadas de Daredevil da Netflix são cânone no MCU. Matt Murdock e o Kingpin continuam.",
+                "spider_man_no_way_home__spider_man_homecoming": "O feitiço de esquecimento do Doutor Estranho apaga de todos que Peter Parker é o Homem-Aranha, e Homecoming fica com outro final.",
+                "spider_man_no_way_home__spider_man_far_from_home": "O feitiço do Estranho desfaz a revelação do Mysterio. Já ninguém sabe quem é o Homem-Aranha.",
+                "loki__avengers_endgame": "O Loki foge com o Tesseract durante o assalto no tempo. Daí nasce uma nova linha temporal, à parte do que viste em Endgame.",
+                "wandavision__avengers_age_of_ultron": "WandaVision explica os poderes da Wanda como magia do caos e revela que ela é a Feiticeira Escarlate."
+            }
         }
     }
 }

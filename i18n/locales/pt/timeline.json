@@ -96,7 +96,8 @@
             "skipped": "Pulado · não conta",
             "missed": "Perdido",
             "released": "lançado em {year}",
-            "season": "Temporada {n} de {total}"
+            "season": "Temporada {n} de {total}",
+            "retcon": "Alterado depois"
         },
         "empty": {
             "title": "Nenhum título com esses filtros",

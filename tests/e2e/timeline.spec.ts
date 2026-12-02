@@ -129,6 +129,16 @@ test.describe('mobile 390', () => {
         await expect(row(page, 'iron-man')).toBeVisible()
     })
 
+    test('"Later aangepast" row tag only when both titles of a retcon are watched', async ({ page }) => {
+        await seed(page, { 'spider-man-homecoming': 'watched' })
+        await openTimeline(page)
+        // Homecoming has no own note; its link to No Way Home needs both watched.
+        await expect(row(page, 'spider-man-homecoming').getByTestId('row-retcon')).toHaveCount(0)
+        await circle(page, 'spider-man-no-way-home').click()
+        await expect(row(page, 'spider-man-homecoming').getByTestId('row-retcon')).toHaveText('Changed later')
+        await expect(row(page, 'spider-man-no-way-home').getByTestId('row-retcon')).toHaveText('Changed later')
+    })
+
     test('active filter chips can be removed one by one', async ({ page }) => {
         await seed(page, {})
         await openTimeline(page)

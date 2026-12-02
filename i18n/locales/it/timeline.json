@@ -96,7 +96,8 @@
             "skipped": "Saltato · non conta",
             "missed": "Perso",
             "released": "uscito nel {year}",
-            "season": "Stagione {n} di {total}"
+            "season": "Stagione {n} di {total}",
+            "retcon": "Cambiato in seguito"
         },
         "empty": {
             "title": "Nessun titolo con questi filtri",

@@ -96,7 +96,8 @@
             "skipped": "已跳过 · 不计入进度",
             "missed": "错过",
             "released": "{year} 年上映",
-            "season": "第 {n} 季，共 {total} 季"
+            "season": "第 {n} 季，共 {total} 季",
+            "retcon": "后来被改写"
         },
         "empty": {
             "title": "没有符合筛选条件的作品",

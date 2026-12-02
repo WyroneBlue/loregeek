@@ -96,7 +96,8 @@
             "skipped": "Omitido · no cuenta",
             "missed": "Te lo saltaste",
             "released": "estreno {year}",
-            "season": "Temporada {n} de {total}"
+            "season": "Temporada {n} de {total}",
+            "retcon": "Cambiado después"
         },
         "empty": {
             "title": "No hay títulos con estos filtros",

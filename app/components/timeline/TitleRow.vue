@@ -54,6 +54,11 @@
                             <component :is="TITLE_STATUS_ICON[status]" class="size-3.5 shrink-0" aria-hidden="true" />
                             {{ $t(status === 'queued' ? 'timeline.row.queued' : 'timeline.row.skipped') }}
                         </span>
+                        <!-- Only when both titles of a retcon are watched (hasVisibleRetcon). -->
+                        <span v-if="retcon" class="flex items-center gap-1.5 text-meta font-semibold text-queued" data-testid="row-retcon">
+                            <RotateCcw class="size-3.5 shrink-0" aria-hidden="true" />
+                            {{ $t('timeline.row.retcon') }}
+                        </span>
                     </span>
                 </NuxtLink>
                 <UiStatusCheck :status="status" :title="title.title" @toggle="$emit('toggle')" />
@@ -63,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { CircleX } from 'lucide-vue-next'
+import { CircleX, RotateCcw } from 'lucide-vue-next'
 import type { McuTitle } from '#shared/schemas'
 import type { TimelineSeason } from '~/composables/useTimeline'
 import { TimelineHereMarker } from '#components'
@@ -79,10 +84,12 @@ withDefaults(defineProps<{
     here?: boolean
     /** Passed without watching (before the last watched title). */
     missed?: boolean
+    /** "Later aangepast" tag. */
+    retcon?: boolean
     hereLabel?: string
     /** Line segment colour: done = before the marker, here = the marker, todo = after it. */
     line?: 'done' | 'here' | 'todo'
-}>(), { season: null, here: false, missed: false, hereLabel: '', line: 'todo' })
+}>(), { season: null, here: false, missed: false, retcon: false, hereLabel: '', line: 'todo' })
 
 defineEmits<{ toggle: [] }>()
 

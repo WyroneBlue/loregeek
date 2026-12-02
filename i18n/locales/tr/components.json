@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "Rolleri bu yapımı izledikten sonra görürsün."
+        },
+        "retconLinks": {
+            "title": "Sonradan değişti",
+            "changedBy": "Değiştiren",
+            "changes": "Değiştirdiği",
+            "seen": "Bunu iki yapımı da izlediğin için görüyorsun.",
+            "link": "{title} aç",
+            "types": {
+                "canon_change": "Kanon oluyor",
+                "timeline_shift": "Zaman çizelgesi kayıyor",
+                "character_change": "Karakter değişiyor"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "No Way Home'daki çoklu evren büyüsü Venom'u kısa süreliğine MCU'ya çeker ve Sony'nin Örümcek Adam evrenini doğrudan MCU'ya bağlar.",
+                "deadpool_and_wolverine__deadpool_fox": "Deadpool & Wolverine, Fox'un X-Men evrenini TVA aracılığıyla MCU kanonuna taşır. Deadpool artık bir MCU karakteri.",
+                "deadpool_and_wolverine__deadpool_2_fox": "Deadpool 2'de olanlar artık sayılıyor: Deadpool TVA aracılığıyla MCU'ya gelir.",
+                "deadpool_and_wolverine__logan_fox": "Logan'ın hikâyesi çoklu evrende başka bir zaman çizelgesi olur ve Deadpool & Wolverine'de doğrudan anılır.",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "Fox'un X-Men zaman çizelgesi artık MCU çoklu evreninde var olan bir evren sayılıyor.",
+                "daredevil_born_again__daredevil_netflix": "Born Again, Netflix'teki Daredevil sezonlarının MCU kanonu olduğunu doğrular. Matt Murdock ve Kingpin devam eder.",
+                "spider_man_no_way_home__spider_man_homecoming": "Doktor Strange'in unutma büyüsü, Peter Parker'ın Örümcek Adam olduğunu herkesin aklından siler; Homecoming başka bir sonla kapanır.",
+                "spider_man_no_way_home__spider_man_far_from_home": "Strange'in büyüsü Mysterio'nun ifşasını geri alır. Artık kimse Örümcek Adam'ın kim olduğunu bilmiyor.",
+                "loki__avengers_endgame": "Loki zaman soygununda Tesseract ile kaçar. Böylece Endgame'de gördüğünden ayrı, yeni bir zaman çizelgesi doğar.",
+                "wandavision__avengers_age_of_ultron": "WandaVision, Wanda'nın güçlerini kaos büyüsü olarak açıklar ve onun Scarlet Witch olduğunu ortaya koyar."
+            }
         }
     }
 }

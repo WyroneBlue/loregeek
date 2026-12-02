@@ -96,7 +96,8 @@
             "skipped": "スキップ済み · 進捗に含まれません",
             "missed": "見逃し",
             "released": "{year}年公開",
-            "season": "シーズン{n}（全{total}シーズン）"
+            "season": "シーズン{n}（全{total}シーズン）",
+            "retcon": "後から変更"
         },
         "empty": {
             "title": "このフィルターに一致する作品はありません",

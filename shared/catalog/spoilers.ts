@@ -15,6 +15,36 @@ export function isRetconVisible(title: RetconTitle, watched: ReadonlySet<string>
     return (title.retcon_mention_slugs ?? []).every(slug => watched.has(slug))
 }
 
+export interface RetconLinkLike {
+    source_slug: string
+    affected_slug: string
+}
+
+/**
+ * Links between titles ("Aangepast door" / "Past aan") that this viewer may
+ * see: only when both titles are watched, whatever the spoiler filter says,
+ * exactly like the note. A self-reference is never a link.
+ */
+export function visibleRetconLinks<T extends RetconLinkLike>(slug: string, links: readonly T[], watched: ReadonlySet<string>): { changedBy: T[], changes: T[] } {
+    const visible = links.filter(link => link.source_slug !== link.affected_slug && watched.has(link.source_slug) && watched.has(link.affected_slug))
+    return {
+        changedBy: visible.filter(link => link.affected_slug === slug),
+        changes: visible.filter(link => link.source_slug === slug),
+    }
+}
+
+/** The "Later aangepast" row tag: a visible note or at least one visible link. */
+export function hasVisibleRetcon(title: RetconTitle, links: readonly RetconLinkLike[], watched: ReadonlySet<string>): boolean {
+    if (isRetconVisible(title, watched)) return true
+    const { changedBy, changes } = visibleRetconLinks(title.slug, links, watched)
+    return changedBy.length + changes.length > 0
+}
+
+/** i18n key of a link's translated description (slugs use "-", message keys "_"). */
+export function retconLinkKey(link: RetconLinkLike): string {
+    return `${link.source_slug}__${link.affected_slug}`.replace(/-/g, '_')
+}
+
 export interface SpoilerLocation {
     description_safe: string
     description: string

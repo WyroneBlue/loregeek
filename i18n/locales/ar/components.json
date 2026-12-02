@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "سترى الأدوار بعد أن تشاهد هذا العنوان."
+        },
+        "retconLinks": {
+            "title": "تغيّر لاحقًا",
+            "changedBy": "غيّره",
+            "changes": "يغيّر",
+            "seen": "ترى هذا لأنك شاهدت العنوانين.",
+            "link": "افتح {title}",
+            "types": {
+                "canon_change": "يصبح جزءًا من القصة الرسمية",
+                "timeline_shift": "يتغيّر الخط الزمني",
+                "character_change": "تتغيّر الشخصية"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "تعويذة الأكوان المتعددة في No Way Home تجذب فينوم إلى MCU لوقت قصير، فيرتبط عالم سبايدر مان من سوني مباشرة بـ MCU.",
+                "deadpool_and_wolverine__deadpool_fox": "يُدخل Deadpool & Wolverine عالم X-Men من فوكس إلى القصة الرسمية لـ MCU عبر TVA. ديدبول الآن شخصية من MCU.",
+                "deadpool_and_wolverine__deadpool_2_fox": "ما يحدث في Deadpool 2 صار يُحتسب: يصل ديدبول إلى MCU عبر TVA.",
+                "deadpool_and_wolverine__logan_fox": "تصبح قصة Logan خطًا زمنيًا آخر في الأكوان المتعددة، ويُشار إليها مباشرة في Deadpool & Wolverine.",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "يُعدّ الخط الزمني لـ X-Men من فوكس الآن كونًا قائمًا داخل الأكوان المتعددة لـ MCU.",
+                "daredevil_born_again__daredevil_netflix": "يؤكد Born Again أن مواسم Daredevil على نتفليكس جزء من القصة الرسمية لـ MCU. وتستمر قصة مات ميردوك وكينغبين.",
+                "spider_man_no_way_home__spider_man_homecoming": "تعويذة النسيان من دكتور سترينج تمحو من ذاكرة الجميع أن بيتر باركر هو سبايدر مان، فتنتهي Homecoming نهاية مختلفة.",
+                "spider_man_no_way_home__spider_man_far_from_home": "تلغي تعويذة سترينج ما كشفه ميستيريو. لم يعد أحد يعرف من هو سبايدر مان.",
+                "loki__avengers_endgame": "يهرب لوكي بالتسراكت أثناء سرقة الزمن، فيولد خط زمني جديد منفصل عمّا رأيته في Endgame.",
+                "wandavision__avengers_age_of_ultron": "يفسّر WandaVision قوى واندا على أنها سحر الفوضى ويكشف أنها الساحرة القرمزية."
+            }
         }
     }
 }

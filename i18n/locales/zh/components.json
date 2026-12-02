@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "看完这部作品后就能看到角色名。"
+        },
+        "retconLinks": {
+            "title": "后来被改写",
+            "changedBy": "被改写自",
+            "changes": "改写了",
+            "seen": "你两部作品都看过，所以能看到这条信息。",
+            "link": "打开{title}",
+            "types": {
+                "canon_change": "成为正史",
+                "timeline_shift": "时间线改变",
+                "character_change": "角色改变"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "《英雄无归》里的多元宇宙咒语把毒液短暂拉进漫威电影宇宙，让索尼的蜘蛛侠宇宙与之直接相连。",
+                "deadpool_and_wolverine__deadpool_fox": "《死侍与金刚狼》借由时间变异管理局把福克斯的X战警宇宙纳入漫威电影宇宙正史。死侍现在是漫威电影宇宙的角色。",
+                "deadpool_and_wolverine__deadpool_2_fox": "《死侍2》里发生的事现在也算数：死侍通过时间变异管理局来到漫威电影宇宙。",
+                "deadpool_and_wolverine__logan_fox": "《金刚狼3：殊死一战》的故事成为多元宇宙中的另一条时间线，《死侍与金刚狼》里直接提到了它。",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "福克斯的X战警时间线现在被视为漫威电影宇宙多元宇宙中真实存在的一个宇宙。",
+                "daredevil_born_again__daredevil_netflix": "《夜魔侠：重生》确认网飞版《夜魔侠》各季是漫威电影宇宙正史。马特·默多克和金并的故事继续下去。",
+                "spider_man_no_way_home__spider_man_homecoming": "奇异博士的遗忘咒语让所有人忘记彼得·帕克就是蜘蛛侠，《英雄归来》因此有了不同的结局。",
+                "spider_man_no_way_home__spider_man_far_from_home": "奇异博士的咒语抹去了神秘客的揭露。再也没人知道蜘蛛侠是谁。",
+                "loki__avengers_endgame": "洛基在时间劫案中带着宇宙魔方逃走，由此产生一条新的时间线，与你在《终局之战》里看到的分开。",
+                "wandavision__avengers_age_of_ultron": "《旺达幻视》把旺达的力量解释为混沌魔法，并揭示她就是绯红女巫。"
+            }
         }
     }
 }

@@ -45,6 +45,30 @@
         },
         "castList": {
             "rolesHidden": "Vedrai i ruoli dopo aver visto questo titolo."
+        },
+        "retconLinks": {
+            "title": "Cambiato in seguito",
+            "changedBy": "Cambiato da",
+            "changes": "Cambia",
+            "seen": "Lo vedi perché hai visto entrambi i titoli.",
+            "link": "Apri {title}",
+            "types": {
+                "canon_change": "Diventa canone",
+                "timeline_shift": "La linea temporale cambia",
+                "character_change": "Il personaggio cambia"
+            },
+            "items": {
+                "spider_man_no_way_home__venom_let_there_be_carnage_sony": "L'incantesimo del multiverso di No Way Home porta Venom per poco nel MCU, collegando direttamente l'universo Spider-Man di Sony al MCU.",
+                "deadpool_and_wolverine__deadpool_fox": "Deadpool & Wolverine porta l'universo X-Men della Fox nel canone del MCU tramite la TVA. Deadpool ora è un personaggio del MCU.",
+                "deadpool_and_wolverine__deadpool_2_fox": "Quello che succede in Deadpool 2 ora conta: Deadpool arriva nel MCU tramite la TVA.",
+                "deadpool_and_wolverine__logan_fox": "La storia di Logan diventa un'altra linea temporale del multiverso, citata direttamente in Deadpool & Wolverine.",
+                "deadpool_and_wolverine__x_men_days_of_future_past_fox": "La linea temporale degli X-Men della Fox ora conta come un universo esistente nel multiverso del MCU.",
+                "daredevil_born_again__daredevil_netflix": "Born Again conferma che le stagioni di Daredevil su Netflix sono canone nel MCU. Matt Murdock e Kingpin proseguono.",
+                "spider_man_no_way_home__spider_man_homecoming": "L'incantesimo dell'oblio di Doctor Strange cancella in tutti il ricordo che Peter Parker è Spider-Man, e Homecoming ha un altro finale.",
+                "spider_man_no_way_home__spider_man_far_from_home": "L'incantesimo di Strange annulla la rivelazione di Mysterio. Nessuno sa più chi è Spider-Man.",
+                "loki__avengers_endgame": "Loki fugge con il Tesseract durante il furto nel tempo. Nasce così una nuova linea temporale, separata da quello che hai visto in Endgame.",
+                "wandavision__avengers_age_of_ultron": "WandaVision spiega i poteri di Wanda come magia del caos e rivela che è Scarlet Witch."
+            }
         }
     }
 }

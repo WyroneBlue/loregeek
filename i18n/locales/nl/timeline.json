@@ -96,7 +96,8 @@
             "skipped": "Overgeslagen · telt niet mee",
             "missed": "Gemist",
             "released": "uit {year}",
-            "season": "Seizoen {n} van {total}"
+            "season": "Seizoen {n} van {total}",
+            "retcon": "Later aangepast"
         },
         "empty": {
             "title": "Geen titels met deze filters",

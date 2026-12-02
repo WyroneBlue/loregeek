@@ -96,7 +96,8 @@
             "skipped": "تم التخطي · لا يُحتسب",
             "missed": "فاتك",
             "released": "إصدار {year}",
-            "season": "الموسم {n} من {total}"
+            "season": "الموسم {n} من {total}",
+            "retcon": "تغيّر لاحقًا"
         },
         "empty": {
             "title": "لا أعمال بعوامل التصفية هذه",
