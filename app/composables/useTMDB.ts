@@ -7,10 +7,34 @@ import type { TitleType } from '#shared/schemas'
  * Responses are validated before use; anything unexpected counts as "no data".
  */
 
+export interface CastMember {
+    name: string
+    character: string | null
+    /** Full image URL (TMDB w185), or null for the initials placeholder. */
+    photo: string | null
+}
+
 export interface TitleCredits {
     directors: string[]
     cast: string[]
+    /** Cast with role and photo; absent in an older cached response. */
+    people?: CastMember[]
     episodeCount: number | null
+}
+
+const PROFILE_PATH = /^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/
+
+/** Server `people` -> cast members; anything malformed is dropped, a bad path becomes no photo. */
+export function parseCastMembers(value: unknown): CastMember[] {
+    if (!Array.isArray(value)) return []
+    return value.flatMap((entry) => {
+        const person = (typeof entry === 'object' && entry !== null ? entry : {}) as Record<string, unknown>
+        const name = typeof person.name === 'string' ? person.name.trim() : ''
+        if (!name) return []
+        const character = typeof person.character === 'string' && person.character.trim() ? person.character.trim() : null
+        const path = typeof person.profile_path === 'string' && PROFILE_PATH.test(person.profile_path) ? person.profile_path : null
+        return [{ name, character, photo: path ? `https://image.tmdb.org/t/p/w185${path}` : null }]
+    })
 }
 
 export interface TmdbTitleRef {
@@ -31,6 +55,7 @@ export function parseCredits(value: unknown): TitleCredits | null {
     return {
         directors: stringList(record.directors),
         cast: stringList(record.cast),
+        ...(Array.isArray(record.people) ? { people: parseCastMembers(record.people) } : {}),
         episodeCount: typeof episodes === 'number' && episodes > 0 ? episodes : null,
     }
 }

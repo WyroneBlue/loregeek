@@ -42,6 +42,9 @@
         "stars": {
             "value": "5つ星中{n}",
             "option": "星{n}つ | 星{n}つ"
+        },
+        "castList": {
+            "rolesHidden": "役名はこの作品を観たあとに表示されます。"
         }
     }
 }

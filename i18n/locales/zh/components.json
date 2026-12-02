@@ -42,6 +42,9 @@
         "stars": {
             "value": "{n} 星（满分 5 星）",
             "option": "{n} 星 | {n} 星"
+        },
+        "castList": {
+            "rolesHidden": "看完这部作品后就能看到角色名。"
         }
     }
 }

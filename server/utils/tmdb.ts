@@ -14,6 +14,10 @@ const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p'
 
 /** Cast names shown on the title page ("Met"). */
 const CAST_LIMIT = 5
+/** Cast members with photo and role (CastList). */
+const PEOPLE_LIMIT = 10
+/** A TMDB image path ("/abc123.jpg"); anything else is dropped, never put in a URL. */
+const PROFILE_PATH = /^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/
 /** Directors shown in the facts ("Regie"). */
 const DIRECTOR_LIMIT = 2
 
@@ -120,9 +124,33 @@ function names(people: unknown, limit: number, job?: string): string[] {
     return result
 }
 
+export interface TmdbCastMember {
+    name: string
+    character: string | null
+    /** TMDB profile image path, validated (see PROFILE_PATH). */
+    profile_path: string | null
+}
+
+/** Billed cast with role and photo, in TMDB order, without duplicate names. */
+export function castMembers(people: unknown, limit = PEOPLE_LIMIT): TmdbCastMember[] {
+    const result: TmdbCastMember[] = []
+    for (const entry of list(people)) {
+        const person = record(entry)
+        const name = typeof person.name === 'string' ? person.name.trim() : ''
+        if (!name || result.some(member => member.name === name)) continue
+        const character = typeof person.character === 'string' && person.character.trim() ? person.character.trim() : null
+        const path = typeof person.profile_path === 'string' && PROFILE_PATH.test(person.profile_path) ? person.profile_path : null
+        result.push({ name, character, profile_path: path })
+        if (result.length >= limit) break
+    }
+    return result
+}
+
 export interface TmdbCredits {
     directors: string[]
     cast: string[]
+    /** The cast with role and photo (up to 10). */
+    people: TmdbCastMember[]
     /** Episodes in the season (series with a season number), else null. */
     episodeCount: number | null
 }
@@ -136,7 +164,7 @@ export interface TmdbCredits {
 export async function fetchTmdbCredits(tmdbId: number, type: TmdbTitleType, season: number | null): Promise<TmdbCredits> {
     if (type === 'movie') {
         const data = await tmdbFetch<Json>(`/movie/${tmdbId}/credits`)
-        return { directors: names(data.crew, DIRECTOR_LIMIT, 'Director'), cast: names(data.cast, CAST_LIMIT), episodeCount: null }
+        return { directors: names(data.crew, DIRECTOR_LIMIT, 'Director'), cast: names(data.cast, CAST_LIMIT), people: castMembers(data.cast), episodeCount: null }
     }
     if (season !== null) {
         const data = await tmdbFetch<Json>(`/tv/${tmdbId}/season/${season}`, { append_to_response: 'credits' })
@@ -145,6 +173,7 @@ export async function fetchTmdbCredits(tmdbId: number, type: TmdbTitleType, seas
         return {
             directors: names(crew, DIRECTOR_LIMIT, 'Director'),
             cast: names(record(data.credits).cast, CAST_LIMIT),
+            people: castMembers(record(data.credits).cast),
             episodeCount: episodes.length || null,
         }
     }
@@ -152,6 +181,7 @@ export async function fetchTmdbCredits(tmdbId: number, type: TmdbTitleType, seas
     return {
         directors: names(data.created_by, DIRECTOR_LIMIT),
         cast: names(record(data.credits).cast, CAST_LIMIT),
+        people: castMembers(record(data.credits).cast),
         episodeCount: typeof data.number_of_episodes === 'number' ? data.number_of_episodes : null,
     }
 }

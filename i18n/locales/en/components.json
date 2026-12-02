@@ -42,6 +42,9 @@
         "stars": {
             "value": "{n} out of 5 stars",
             "option": "{n} star | {n} stars"
+        },
+        "castList": {
+            "rolesHidden": "You'll see the roles once you've watched this title."
         }
     }
 }

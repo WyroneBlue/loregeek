@@ -42,6 +42,9 @@
         "stars": {
             "value": "5 üzerinden {n} yıldız",
             "option": "{n} yıldız | {n} yıldız"
+        },
+        "castList": {
+            "rolesHidden": "Rolleri bu yapımı izledikten sonra görürsün."
         }
     }
 }

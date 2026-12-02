@@ -119,6 +119,20 @@ export function isCastVisible(viewer: CastViewer): boolean {
     return !viewer.spoilerFilterOn || viewer.watched || viewer.isHere || viewer.revealed
 }
 
+/** How much of the cast a viewer may see: photos, names and roles; names only; or nothing. */
+export type CastDetail = 'full' | 'names' | 'hidden'
+
+/**
+ * Cast detail on the title page. Roles can give a surprise away (a cameo, who
+ * someone turns out to be), so the "Hier ben je" title shows photos and actor
+ * names but no roles until it is watched or revealed with "Toon toch". Later
+ * unwatched titles keep the whole cast under the synopsis cover.
+ */
+export function castDetail(viewer: CastViewer): CastDetail {
+    if (!viewer.spoilerFilterOn || viewer.watched || viewer.revealed) return 'full'
+    return viewer.isHere ? 'names' : 'hidden'
+}
+
 /**
  * contains_spoilers for a new review: the author's "Bevat spoilers" switch OR
  * the classifier's estimate. The estimate can only add the flag, never clear
