@@ -1,14 +1,15 @@
 import type { Ref } from 'vue'
 import {
     buildPrerequisiteIndex,
-    buildRecapLevels,
-    defaultRecapLevel,
-    hasPublishedRecap,
+    buildRecapList,
+    planRecapStory,
     readingMinutes,
-    recapRowLevel,
+    recapRowVisible,
     sortTitles,
+    storyMinutes,
     type RecapItem,
-    type RecapLevel,
+    type StoryFacts,
+    type StoryTitle,
 } from '#shared/catalog'
 import type { McuTitle } from '#shared/schemas'
 import type { Database } from '~~/types/supabase'
@@ -20,6 +21,10 @@ const prerequisiteIndex = buildPrerequisiteIndex(contextSummaries)
 const recapTexts: ReadonlyMap<string, string> = new Map(
     publishedRecaps.flatMap(entry => (entry.summary ? [[entry.title_slug, entry.summary] as const] : [])),
 )
+/** Curated facts for the story preview (same source the server prompt uses after seeding). */
+const storyFacts: ReadonlyMap<string, StoryFacts> = new Map(publishedRecaps.flatMap(entry => (entry.summary
+    ? [[entry.title_slug, { summary: entry.summary, keyEvents: entry.key_events, keyCharacters: entry.key_characters }] as const]
+    : [])))
 
 export interface RecapEntry extends RecapItem {
     title: McuTitle | undefined
@@ -27,14 +32,13 @@ export interface RecapEntry extends RecapItem {
 
 /**
  * View model for "Wat vooraf ging" (RecapSheet and the recap row on the
- * title page). Recaps come from the bundled, published context summaries;
- * levels follow shared/catalog/recap.ts.
+ * title page): the per-title list of the whole chain, and a preview of what
+ * "Jouw verhaal" would cover (missed count, reading time) for the row.
+ * Recaps come from the bundled, published context summaries.
  */
 export function useRecap(slug: Ref<string>) {
     const catalog = useCatalogStore()
-    const settings = useSettingsStore()
     const progress = useProgressStore()
-    const anchor = useHereAnchor()
 
     const watched = computed(() => {
         const set = new Set<string>()
@@ -42,44 +46,39 @@ export function useRecap(slug: Ref<string>) {
         return set
     })
 
-    /** Release order of the active mode; titles outside the mode use "Alles". */
-    const ordered = computed(() => {
-        const inMode = catalog.forMode(settings.mode)
-        const source = inMode.some(title => title.slug === slug.value) ? inMode : catalog.titles
-        return sortTitles(source, 'release').map(title => title.slug)
+    const ordered = computed(() => sortTitles(catalog.titles, 'release').map(title => title.slug))
+
+    const items = computed<RecapEntry[]>(() => buildRecapList({
+        target: slug.value,
+        ordered: ordered.value,
+        index: prerequisiteIndex,
+        summaries: recapTexts,
+        watched: watched.value,
+    }).map(item => ({ ...item, title: catalog.title(item.slug) })))
+
+    const missedCount = computed(() => items.value.filter(item => !item.watched).length)
+
+    /** The story the server would write for this progress (same rules), for the row's subtitle. */
+    const storyPreview = computed(() => {
+        const titles = new Map<string, StoryTitle>(catalog.titles.map(title => [title.slug, {
+            slug: title.slug,
+            title: title.title,
+            releaseDate: title.release_date,
+            chronologyIndex: title.chronology_index,
+            relevance: title.mcu_relevance_score,
+        }]))
+        const plan = planRecapStory({ target: slug.value, index: prerequisiteIndex, titles, facts: storyFacts, watched: watched.value })
+        return { missed: plan.missed.length, minutes: storyMinutes(plan.targetWords), hasStory: plan.segments.length > 0 }
     })
 
-    const levels = computed(() => {
-        const raw = buildRecapLevels({
-            target: slug.value,
-            ordered: ordered.value,
-            index: prerequisiteIndex,
-            summaries: recapTexts,
-            watched: watched.value,
-        })
-        const withTitle = (items: RecapItem[]): RecapEntry[] => items.map(item => ({ ...item, title: catalog.title(item.slug) }))
-        return { for_me: withTitle(raw.for_me), detailed: withTitle(raw.detailed), missed: withTitle(raw.missed) }
-    })
-
-    const defaultLevel = computed<RecapLevel>(() => defaultRecapLevel({
-        slug: slug.value,
-        jumpInTarget: settings.jumpInTarget,
-        anchorSlug: anchor.value,
-    }))
-
-    const defaultItems = computed(() => levels.value[defaultLevel.value])
-
-    function minutesFor(items: readonly RecapItem[]): number {
-        return readingMinutes(items)
+    function minutesFor(list: readonly RecapItem[]): number {
+        return readingMinutes(list)
     }
 
-    /** Title page row only for a title with a published recap (d3TY0). */
-    const hasRecap = computed(() => hasPublishedRecap(slug.value, recapTexts))
+    /** Row on the title page: the chain has recap text and the title is not watched yet. */
+    const rowVisible = computed(() => recapRowVisible(items.value, watched.value.has(slug.value)))
 
-    /** Level the title-page row opens and describes; null hides the row. */
-    const rowLevel = computed(() => recapRowLevel(levels.value, defaultLevel.value))
-
-    return { levels, defaultLevel, defaultItems, minutesFor, hasRecap, rowLevel }
+    return { items, missedCount, storyPreview, minutesFor, rowVisible }
 }
 
 /**

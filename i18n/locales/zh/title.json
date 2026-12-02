@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "前情提要",
-            "sub": "{min} 分钟补课：{titles}",
-            "missed": "仅错过的 · {n} 部作品 | 仅错过的 · {n} 部作品"
+            "story": "你的故事 · 错过 {n} 部 · {min} 分钟",
+            "refresher": "你的故事 · 复习 · {min} 分钟",
+            "perTitle": "按作品 · {n} 条回顾 · {min} 分钟 | 按作品 · {n} 条回顾 · {min} 分钟"
         },
         "synopsis": {
             "heading": "简介",
@@ -113,25 +114,48 @@
         "title": "前情提要",
         "sub": "观看《{title}》前需要了解的内容 · 阅读约 {min} 分钟",
         "subEmpty": "观看《{title}》前需要了解的内容",
-        "levels": "回顾详细程度",
-        "level": {
-            "for_me": "为我定制",
-            "detailed": "详细",
+        "tabs": "回顾类型",
+        "tab": {
+            "story": "你的故事",
+            "perTitle": "按作品"
+        },
+        "story": {
+            "seen": "已看",
+            "missed": "错过",
+            "spoiler": "含有你还没看的 {n} 部作品的剧透：{titles}。 | 含有你还没看的 {n} 部作品的剧透：{titles}。",
+            "notCovered": "未包含：{titles}（暂无回顾）。",
+            "aiNote": "由 AI 根据我们的回顾撰写，可能有错误。",
+            "savedOn": "故事保存于 {date}。",
+            "loadingTitle": "正在写你的故事…",
+            "loadingBody": "需要几秒钟。写好后即使离线也能看。",
+            "failedTitle": "你的故事暂时写不出来",
+            "failedBody": "过一会儿再试。按作品的回顾你仍然可以阅读。",
+            "quotaTitle": "今天的故事次数用完了",
+            "quotaBody": "明天可以再试。按作品的回顾你仍然可以阅读。",
+            "offlineTitle": "你已离线",
+            "offlineBody": "现在无法写你的故事。按作品的回顾你仍然可以阅读。",
+            "emptyTitle": "暂时没有故事",
+            "emptyBody": "《{title}》之前的作品还没有回顾。可以按作品看看需要哪些。",
+            "guestTitle": "登录查看你的故事",
+            "guestBody": "有了账号，我们会把你看过和错过的内容写成一个故事。没有账号，也可以按作品阅读回顾。",
+            "signIn": "登录",
+            "retry": "重试",
+            "perTitle": "按作品查看"
+        },
+        "filter": {
+            "label": "哪些作品",
+            "all": "全部 · {n}",
             "missed": "仅错过的 · {n}"
         },
-        "hint": "为我定制：你最近看过的作品。详细：此作品承接的全部内容。仅错过的：你跳过的作品。",
-        "noteForMe": "仅包含你已看过的作品。",
         "noteUnwatched": "也包含你还没看的作品。",
         "noRecap": "此作品暂无回顾。",
         "notWatched": "尚未观看",
         "emptyTitle": {
-            "for_me": "暂无需要回顾的内容",
-            "detailed": "无需前置知识",
+            "all": "无需前置知识",
             "missed": "没有错过任何内容"
         },
         "empty": {
-            "for_me": "在《{title}》之前，你还没看过任何有回顾的作品。选择“详细”可查看此作品承接的全部内容。",
-            "detailed": "《{title}》不承接之前的作品，可以直接开看。",
+            "all": "《{title}》不承接之前的作品，可以直接开看。",
             "missed": "《{title}》所承接的内容你一部都没错过。"
         },
         "done": "完成"

@@ -74,7 +74,8 @@
             "what": "Cosa succede",
             "here": "“Sei qui” si sposta su {title}",
             "open": "Quel titolo resta aperto nella tua lista; non conta come saltato | I {n} titoli restano aperti nella tua lista; non contano come saltati",
-            "recap": "Il riepilogo di {title} si apre su “Solo quelli persi”",
+            "recapStory": "Poi si apre la tua storia: quello che ti sei perso, in pochi minuti",
+            "recapList": "Poi vedrai i riepiloghi di quello che ti sei perso",
             "plan": "Crea invece un piano di visione",
             "jump": "Sì, inizia subito"
         },

@@ -35,6 +35,7 @@ Alles hieronder doe jij zelf (of keur je expliciet goed). Niets gebeurt implicie
   - `TMDB_READ_TOKEN` = de v4 "API Read Access Token" uit je TMDB-account; die gaat als `Authorization: Bearer` header mee. Alleen als die ontbreekt valt de server terug op `TMDB_API_KEY` (v3, in de query string); zet bij voorkeur alleen de read token.
   - `NUXT_WEB_ORIGIN=https://mcu.loregeek.com`: de web-origin in de CORS-allowlist van `/api/*` (naast `https://localhost` en `capacitor://localhost` voor de Android-app).
   - Optioneel `NUXT_AI_DAILY_QUOTA` (standaard 20): AI-recaps per gebruiker per 24 uur.
+  - Optioneel `NUXT_AI_RECAPS_ENABLED=false`: zet "Jouw verhaal" uit zonder de key weg te halen (de AI-controle van reviews blijft werken). Zonder key staat "Jouw verhaal" altijd uit en zie je alleen de recaps per titel.
 - [ ] `NUXT_PUBLIC_API_BASE` is voor de native build (absolute API-origin, bv. `https://mcu.loregeek.com`); op Vercel leeg laten (zelfde origin).
 - [ ] Subdomein `mcu.loregeek.com`: domein toevoegen in Vercel + DNS-record.
 - [ ] Na deploy: security headers (CSP) lezen de Supabase-URL uit de config. Test inloggen en kijk of er geen CSP-fouten in de browserconsole staan.

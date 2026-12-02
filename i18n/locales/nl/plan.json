@@ -74,7 +74,8 @@
             "what": "Wat er gebeurt",
             "here": "‘Hier ben je’ springt naar {title}",
             "open": "Die titel blijft open in je lijst; hij telt niet als overgeslagen | De {n} titels blijven open in je lijst; ze tellen niet als overgeslagen",
-            "recap": "Bij {title} staat de recap op ‘Alleen gemist’",
+            "recapStory": "Daarna opent jouw verhaal: wat je miste, in een paar minuten",
+            "recapList": "Daarna zie je de recaps van wat je miste",
             "plan": "Toch een kijkplan maken",
             "jump": "Ja, direct instappen"
         },

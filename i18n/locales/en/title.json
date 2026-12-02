@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Previously",
-            "sub": "Catch up in {min} min: {titles}",
-            "missed": "Only missed · {n} title | Only missed · {n} titles"
+            "story": "Your story · {n} missed · {min} min",
+            "refresher": "Your story · refresher · {min} min",
+            "perTitle": "Per title · {n} recap · {min} min | Per title · {n} recaps · {min} min"
         },
         "synopsis": {
             "heading": "Summary",
@@ -113,26 +114,49 @@
         "title": "Previously",
         "sub": "What you need to know before {title} · {min} min read",
         "subEmpty": "What you need to know before {title}",
-        "levels": "Recap level",
-        "level": {
-            "for_me": "For me",
-            "detailed": "Detailed",
-            "missed": "Only missed · {n}"
+        "tabs": "Kind of recap",
+        "tab": {
+            "story": "Your story",
+            "perTitle": "Per title"
         },
-        "hint": "For me: the latest titles you watched. Detailed: everything this title builds on. Only missed: what you skipped.",
-        "noteForMe": "Only includes titles you've already watched.",
+        "story": {
+            "seen": "Seen",
+            "missed": "Missed",
+            "spoiler": "Contains spoilers for {n} title you haven't seen: {titles}. | Contains spoilers for {n} titles you haven't seen: {titles}.",
+            "notCovered": "Not included: {titles} (no recap yet).",
+            "aiNote": "Written with AI from our recaps. May contain mistakes.",
+            "savedOn": "Story saved on {date}.",
+            "loadingTitle": "Writing your story…",
+            "loadingBody": "This takes a few seconds. After that it's ready, even offline.",
+            "failedTitle": "Your story isn't working right now",
+            "failedBody": "Try again in a moment. You can still read the recaps per title.",
+            "quotaTitle": "You've used today's stories",
+            "quotaBody": "You can try again tomorrow. You can still read the recaps per title.",
+            "offlineTitle": "You're offline",
+            "offlineBody": "Your story can't be written right now. You can still read the recaps per title.",
+            "emptyTitle": "No story yet",
+            "emptyBody": "There are no recaps yet for the titles before {title}. See per title what it needs.",
+            "guestTitle": "Sign in for your story",
+            "guestBody": "With an account we write one story about what you saw and missed. Without one, you can read the recaps per title.",
+            "signIn": "Sign in",
+            "retry": "Try again",
+            "perTitle": "View per title"
+        },
+        "filter": {
+            "label": "Which titles",
+            "all": "All {n}",
+            "missed": "Missed only · {n}"
+        },
         "noteUnwatched": "Also includes titles you haven't watched yet.",
         "noRecap": "No recap for this title yet.",
         "notWatched": "Not watched yet",
         "emptyTitle": {
-            "for_me": "Nothing to refresh yet",
-            "detailed": "No prior knowledge needed",
+            "all": "No background needed",
             "missed": "Nothing missed"
         },
         "empty": {
-            "for_me": "You haven't watched anything with a recap before {title} yet. Choose Detailed for everything this title builds on.",
-            "detailed": "{title} doesn't build on earlier titles. You can start right away.",
-            "missed": "You haven't missed anything {title} builds on."
+            "all": "{title} doesn't build on earlier titles. You can start right away.",
+            "missed": "You haven't missed anything {title} needs."
         },
         "done": "Done"
     },

@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Anteriormente",
-            "sub": "Ponte al día en {min} min: {titles}",
-            "missed": "Solo lo omitido · {n} título | Solo lo omitido · {n} títulos"
+            "story": "Tu historia · {n} omitidos · {min} min",
+            "refresher": "Tu historia · repaso rápido · {min} min",
+            "perTitle": "Por título · {n} repaso · {min} min | Por título · {n} repasos · {min} min"
         },
         "synopsis": {
             "heading": "Resumen",
@@ -113,25 +114,48 @@
         "title": "Anteriormente",
         "sub": "Lo que debes saber antes de {title} · {min} min de lectura",
         "subEmpty": "Lo que debes saber antes de {title}",
-        "levels": "Nivel del repaso",
-        "level": {
-            "for_me": "Para mí",
-            "detailed": "Detallado",
+        "tabs": "Tipo de repaso",
+        "tab": {
+            "story": "Tu historia",
+            "perTitle": "Por título"
+        },
+        "story": {
+            "seen": "Visto",
+            "missed": "Omitido",
+            "spoiler": "Contiene spoilers de {n} título que no has visto: {titles}. | Contiene spoilers de {n} títulos que no has visto: {titles}.",
+            "notCovered": "No incluidos: {titles} (aún sin repaso).",
+            "aiNote": "Escrito con IA a partir de nuestros repasos. Puede contener errores.",
+            "savedOn": "Historia guardada el {date}.",
+            "loadingTitle": "Escribiendo tu historia…",
+            "loadingBody": "Tarda unos segundos. Después queda lista, incluso sin conexión.",
+            "failedTitle": "Tu historia no funciona ahora mismo",
+            "failedBody": "Inténtalo de nuevo en un momento. Los repasos por título los puedes leer igualmente.",
+            "quotaTitle": "Has usado las historias de hoy",
+            "quotaBody": "Mañana podrás volver a intentarlo. Los repasos por título los puedes leer igualmente.",
+            "offlineTitle": "Sin conexión",
+            "offlineBody": "Ahora mismo no se puede escribir tu historia. Los repasos por título los puedes leer igualmente.",
+            "emptyTitle": "Aún no hay historia",
+            "emptyBody": "Todavía no hay repasos de los títulos anteriores a {title}. Mira por título lo que necesita.",
+            "guestTitle": "Inicia sesión para ver tu historia",
+            "guestBody": "Con una cuenta escribimos una sola historia sobre lo que viste y te perdiste. Sin cuenta, puedes leer los repasos por título.",
+            "signIn": "Iniciar sesión",
+            "retry": "Reintentar",
+            "perTitle": "Ver por título"
+        },
+        "filter": {
+            "label": "Qué títulos",
+            "all": "Todos · {n}",
             "missed": "Solo lo omitido · {n}"
         },
-        "hint": "Para mí: los últimos títulos que viste. Detallado: todo aquello en lo que se basa este título. Solo lo omitido: lo que te saltaste.",
-        "noteForMe": "Solo incluye títulos que ya has visto.",
         "noteUnwatched": "También incluye títulos que aún no has visto.",
         "noRecap": "Aún no hay repaso para este título.",
         "notWatched": "Aún no visto",
         "emptyTitle": {
-            "for_me": "Nada que repasar todavía",
-            "detailed": "No necesitas saber nada antes",
+            "all": "No necesitas saber nada antes",
             "missed": "No te has perdido nada"
         },
         "empty": {
-            "for_me": "Aún no has visto nada con repaso antes de {title}. Elige Detallado para ver todo aquello en lo que se basa este título.",
-            "detailed": "{title} no se basa en títulos anteriores. Puedes empezar ya.",
+            "all": "{title} no se basa en títulos anteriores. Puedes empezar ya.",
             "missed": "No te has perdido nada de lo que necesita {title}."
         },
         "done": "Listo"

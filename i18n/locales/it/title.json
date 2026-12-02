@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Nelle puntate precedenti",
-            "sub": "Recupera in {min} min: {titles}",
-            "missed": "Solo quelli persi · {n} titolo | Solo quelli persi · {n} titoli"
+            "story": "La tua storia · {n} persi · {min} min",
+            "refresher": "La tua storia · ripasso · {min} min",
+            "perTitle": "Per titolo · {n} riepilogo · {min} min | Per titolo · {n} riepiloghi · {min} min"
         },
         "synopsis": {
             "heading": "Trama",
@@ -113,25 +114,48 @@
         "title": "Nelle puntate precedenti",
         "sub": "Cosa devi sapere prima di {title} · {min} min di lettura",
         "subEmpty": "Cosa devi sapere prima di {title}",
-        "levels": "Livello del riepilogo",
-        "level": {
-            "for_me": "Per me",
-            "detailed": "Dettagliato",
+        "tabs": "Tipo di riepilogo",
+        "tab": {
+            "story": "La tua storia",
+            "perTitle": "Per titolo"
+        },
+        "story": {
+            "seen": "Visto",
+            "missed": "Perso",
+            "spoiler": "Contiene spoiler su {n} titolo che non hai visto: {titles}. | Contiene spoiler su {n} titoli che non hai visto: {titles}.",
+            "notCovered": "Non inclusi: {titles} (ancora nessun riepilogo).",
+            "aiNote": "Scritto con l'IA a partire dai nostri riepiloghi. Può contenere errori.",
+            "savedOn": "Storia salvata il {date}.",
+            "loadingTitle": "Sto scrivendo la tua storia…",
+            "loadingBody": "Ci vogliono pochi secondi. Poi è pronta, anche offline.",
+            "failedTitle": "La tua storia non funziona al momento",
+            "failedBody": "Riprova tra poco. I riepiloghi per titolo puoi leggerli comunque.",
+            "quotaTitle": "Hai usato le storie di oggi",
+            "quotaBody": "Domani potrai riprovare. I riepiloghi per titolo puoi leggerli comunque.",
+            "offlineTitle": "Sei offline",
+            "offlineBody": "Al momento la tua storia non può essere scritta. I riepiloghi per titolo puoi leggerli comunque.",
+            "emptyTitle": "Ancora nessuna storia",
+            "emptyBody": "Non ci sono ancora riepiloghi per i titoli prima di {title}. Guarda per titolo cosa serve.",
+            "guestTitle": "Accedi per la tua storia",
+            "guestBody": "Con un account scriviamo un'unica storia su ciò che hai visto e perso. Senza account, puoi leggere i riepiloghi per titolo.",
+            "signIn": "Accedi",
+            "retry": "Riprova",
+            "perTitle": "Vedi per titolo"
+        },
+        "filter": {
+            "label": "Quali titoli",
+            "all": "Tutti · {n}",
             "missed": "Solo quelli persi · {n}"
         },
-        "hint": "Per me: gli ultimi titoli che hai visto. Dettagliato: tutto ciò su cui si basa questo titolo. Solo quelli persi: ciò che hai saltato.",
-        "noteForMe": "Include solo titoli che hai già visto.",
         "noteUnwatched": "Include anche titoli che non hai ancora visto.",
         "noRecap": "Ancora nessun riepilogo per questo titolo.",
         "notWatched": "Non ancora visto",
         "emptyTitle": {
-            "for_me": "Ancora niente da ripassare",
-            "detailed": "Non serve sapere niente prima",
+            "all": "Non serve sapere niente prima",
             "missed": "Non ti sei perso niente"
         },
         "empty": {
-            "for_me": "Non hai ancora visto niente con un riepilogo prima di {title}. Scegli Dettagliato per tutto ciò su cui si basa questo titolo.",
-            "detailed": "{title} non si basa su titoli precedenti. Puoi iniziare subito.",
+            "all": "{title} non si basa su titoli precedenti. Puoi iniziare subito.",
             "missed": "Non ti sei perso niente di ciò su cui si basa {title}."
         },
         "done": "Fatto"

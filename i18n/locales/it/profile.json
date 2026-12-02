@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "IA",
-                    "body": "Le nuove recensioni vengono verificate da un modello di IA di Anthropic. Per questo inviamo solo il testo della recensione, il titolo e la lingua, non il tuo nome né la tua email. Il modello può approvare una recensione, rifiutarla o passarla a una persona. Quando chiedi un riepilogo, un modello di IA di Anthropic lo scrive a partire dalle trame dei titoli; con 'Per me' inviamo anche quali di quei titoli hai già visto, ma nulla che ti identifichi."
+                    "body": "Le nuove recensioni vengono verificate da un modello di IA di Anthropic. Per questo inviamo solo il testo della recensione, il titolo e la lingua, non il tuo nome né la tua email. Il modello può approvare una recensione, rifiutarla o passarla a una persona. Quando apri 'La tua storia', un modello di IA di Anthropic la scrive a partire dai nostri riepiloghi; per questo inviamo quali dei titoli precedenti hai già visto, ma nulla che ti identifichi."
                 },
                 "services": {
                     "title": "Servizi che lavorano per noi",

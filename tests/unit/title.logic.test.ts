@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import {
     buildPrerequisiteIndex,
-    buildRecapLevels,
+    buildRecapList,
+    defaultRecapTab,
+    filterRecapList,
     canShowKeyArt,
     daysUntil,
-    defaultRecapLevel,
     filterTrailerVideos,
     heroTitleStyle,
     isRetconVisible,
@@ -13,7 +14,8 @@ import {
     phasePosition,
     readinessCount,
     readingMinutes,
-    recapRowLevel,
+    recapListNote,
+    recapRowVisible,
     relatedTitles,
     releasedToday,
     shortTitle,
@@ -147,9 +149,8 @@ describe('TMDB credits parsing', () => {
 
 const BP_CHAIN = ['captain-america-civil-war', 'avengers-age-of-ultron', 'captain-america-the-winter-soldier', 'ant-man', 'the-avengers', 'iron-man', 'captain-america-the-first-avenger', 'thor']
 
-describe('recap levels', () => {
-    const watchedThree = new Set(['iron-man', 'the-incredible-hulk', 'iron-man-2'])
-    const levelsFor = (target: string, watched: Set<string>) => buildRecapLevels({
+describe('recap list and row', () => {
+    const listFor = (target: string, watched: Set<string>) => buildRecapList({
         target,
         ordered: inDepthOrder.map(entry => entry.slug),
         index,
@@ -157,63 +158,46 @@ describe('recap levels', () => {
         watched,
     })
 
-    it('title-page row: describes the default level only, hides an empty "Voor mij" (no "Gedetailleerd" fallback)', () => {
-        // Black Panther, only Iron Man watched (Iron Man has no published recap): "Voor mij" is empty -> no row,
-        // even though "Gedetailleerd" has 8 titles (it would list titles the user has not seen).
-        const bp = levelsFor('black-panther', new Set(['iron-man']))
-        expect(bp.for_me).toEqual([])
-        expect(recapRowLevel(bp, 'for_me')).toBeNull()
-        expect(bp.detailed).toHaveLength(8)
-        expect(bp.detailed.some(item => item.summary)).toBe(true)
-        // After "Direct instappen" the row opens and describes "Alleen gemist · 7".
-        expect(recapRowLevel(bp, defaultRecapLevel({ slug: 'black-panther', jumpInTarget: 'black-panther', anchorSlug: 'black-panther' }))).toBe('missed')
-        expect(bp.missed).toHaveLength(7)
-        // Thor with three watched: "Voor mij" has text, so it stays.
-        expect(recapRowLevel(levelsFor('thor', watchedThree), 'for_me')).toBe('for_me')
-        // Nothing missed after a jump-in, or no prerequisites at all: no row.
-        const allSeen = levelsFor('black-panther', new Set(BP_CHAIN))
-        expect(recapRowLevel(allSeen, 'missed')).toBeNull()
-        const empty = { for_me: [], detailed: [], missed: [] }
-        expect(recapRowLevel(empty, 'for_me')).toBeNull()
-        // A level whose titles have no recap text counts as empty.
-        expect(recapRowLevel({ for_me: [], detailed: [{ slug: 'x', summary: null, watched: false }], missed: [] }, 'for_me')).toBeNull()
+    it('title-page row: shown while unwatched when the chain has any recap text, also for unseen titles', () => {
+        // Black Panther with only Iron Man watched: the chain has text (the old "Voor mij" rule hid this row).
+        const bp = listFor('black-panther', new Set(['iron-man']))
+        expect(bp).toHaveLength(8)
+        expect(recapRowVisible(bp, false)).toBe(true)
+        // Gone once the title itself is watched.
+        expect(recapRowVisible(bp, true)).toBe(false)
+        // No prerequisites, or none with text: no row.
+        expect(recapRowVisible(listFor('iron-man', new Set()), false)).toBe(false)
+        expect(recapRowVisible([{ slug: 'x', summary: null, watched: false }], false)).toBe(false)
     })
 
-    it('"Voor mij" is the default, also when nothing was missed (no auto-switch)', () => {
-        expect(defaultRecapLevel({ slug: 'thor', jumpInTarget: null, anchorSlug: null })).toBe('for_me')
-        const levels = levelsFor('the-avengers', new Set(['iron-man', 'iron-man-2', 'thor', 'captain-america-the-first-avenger', 'the-incredible-hulk']))
-        expect(levels.missed).toEqual([])
-        expect(defaultRecapLevel({ slug: 'the-avengers', jumpInTarget: null, anchorSlug: null })).toBe('for_me')
+    it('the sheet opens on the story when its tab is shown, on the list otherwise', () => {
+        expect(defaultRecapTab(true)).toBe('story')
+        expect(defaultRecapTab(false)).toBe('per_title')
     })
 
-    it('"Alleen gemist" only for the jump-in target that is also the anchor', () => {
-        expect(defaultRecapLevel({ slug: 'black-panther', jumpInTarget: 'black-panther', anchorSlug: 'black-panther' })).toBe('missed')
-        expect(defaultRecapLevel({ slug: 'black-panther', jumpInTarget: 'black-panther', anchorSlug: 'thor' })).toBe('for_me')
-        expect(defaultRecapLevel({ slug: 'thor', jumpInTarget: 'black-panther', anchorSlug: 'black-panther' })).toBe('for_me')
+    it('the list follows the chain in release order; "Alleen gemist" drops watched titles', () => {
+        const list = listFor('the-avengers', new Set(['iron-man']))
+        expect(list[0]?.slug).toBe('iron-man')
+        expect(list.map(item => item.slug)).toEqual(BP_CHAIN.filter(slug => list.some(item => item.slug === slug)).sort((a, b) => list.findIndex(i => i.slug === a) - list.findIndex(i => i.slug === b)))
+        const missed = filterRecapList(list, true)
+        expect(missed.map(item => item.slug)).not.toContain('iron-man')
+        expect(missed.every(item => !item.watched)).toBe(true)
+        expect(filterRecapList(list, false)).toHaveLength(list.length)
+        expect(readingMinutes(list)).toBeGreaterThanOrEqual(1)
     })
 
-    it('Thor "Voor mij": the latest watched titles with a recap (Iron Man 2, then Hulk)', () => {
-        const levels = levelsFor('thor', watchedThree)
-        expect(levels.for_me.map(item => item.slug)).toEqual(['iron-man-2', 'the-incredible-hulk'])
-        expect(levels.for_me.every(item => item.watched && item.summary)).toBe(true)
-        expect(levels.detailed).toEqual([])
-        expect(readingMinutes(levels.for_me)).toBeGreaterThanOrEqual(1)
+    it('the note only appears when the list shows unseen titles', () => {
+        const list = listFor('black-panther', new Set(BP_CHAIN))
+        expect(recapListNote(list)).toBeNull()
+        expect(recapListNote(listFor('black-panther', new Set()))).toBe('noteUnwatched')
     })
 
-    it('Doomsday: 8 prerequisites, none with a published recap (stub stays text-less)', () => {
-        const levels = levelsFor('avengers-doomsday', new Set())
-        expect(levels.for_me).toEqual([])
-        expect(levels.detailed).toHaveLength(8)
-        expect(levels.missed).toHaveLength(8)
-        expect(levels.detailed.every(item => item.summary === null)).toBe(true)
+    it('Doomsday: 8 prerequisites, none with a published recap, so no row (stub stays text-less)', () => {
+        const list = listFor('avengers-doomsday', new Set())
+        expect(list).toHaveLength(8)
+        expect(list.every(item => item.summary === null)).toBe(true)
+        expect(recapRowVisible(list, false)).toBe(false)
         expect(recapTexts.has('avengers-doomsday')).toBe(false)
-    })
-
-    it('"Gedetailleerd" follows the chain in release order; "Alleen gemist" drops watched titles', () => {
-        const levels = levelsFor('the-avengers', new Set(['iron-man']))
-        expect(levels.detailed[0]?.slug).toBe('iron-man')
-        expect(levels.missed.map(item => item.slug)).not.toContain('iron-man')
-        expect(levels.missed.length).toBe(levels.detailed.length - 1)
     })
 })
 

@@ -74,7 +74,8 @@
             "what": "Qué pasa",
             "here": "“Estás aquí” pasa a {title}",
             "open": "Ese título sigue pendiente en tu lista; no cuenta como omitido | Los {n} títulos siguen pendientes en tu lista; no cuentan como omitidos",
-            "recap": "El repaso de {title} se abre en “Solo lo omitido”",
+            "recapStory": "Después se abre tu historia: lo que te perdiste, en unos minutos",
+            "recapList": "Después verás los repasos de lo que te perdiste",
             "plan": "Mejor crear un plan de visionado",
             "jump": "Sí, empezar directamente"
         },

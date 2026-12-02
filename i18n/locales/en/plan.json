@@ -74,7 +74,8 @@
             "what": "What happens",
             "here": "“You are here” moves to {title}",
             "open": "That title stays open in your list; it doesn't count as skipped | The {n} titles stay open in your list; they don't count as skipped",
-            "recap": "The recap for {title} opens on “Only missed”",
+            "recapStory": "Then your story opens: what you missed, in a few minutes",
+            "recapList": "Then you'll see the recaps of what you missed",
             "plan": "Make a watch plan instead",
             "jump": "Yes, jump straight in"
         },

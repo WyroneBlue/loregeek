@@ -108,13 +108,13 @@ for (const width of [390, 1280]) {
             expect(errors).toEqual([])
         })
 
-        test('"Direct instappen": confirm, Hier ben je moves, earlier titles stay open, recap opens on "Only missed", undo', async ({ page }) => {
+        test('"Direct instappen": confirm, Hier ben je moves, earlier titles stay open, "Previously" opens after the jump, undo', async ({ page }) => {
             const errors = trackErrors(page)
             await seed(page, { 'iron-man': 'watched' })
             await page.goto('/title/black-panther')
-            // Recap row before the jump: "Voor mij" is empty, so there is no row (no fallback to "Detailed").
+            // The chain has recap texts, so the row is there before the jump too (per title without AI).
             await expect(page.getByTestId('title-heading')).toHaveText('Black Panther')
-            await expect(page.getByTestId('open-recap')).toHaveCount(0)
+            await expect(page.getByTestId('open-recap')).toContainText(/Per title · \d+ recaps/)
 
             await page.getByTestId('open-jump-in').click()
             await openDialog(page).getByTestId('jump-in-direct').click()
@@ -124,35 +124,26 @@ for (const width of [390, 1280]) {
             await expect(sheet).toContainText('Jump straight in?')
             await expect(sheet).toContainText('“You are here” moves to Black Panther')
             await expect(sheet).toContainText('The 7 titles stay open in your list; they don\'t count as skipped')
-            await expect(sheet).toContainText('The recap for Black Panther opens on “Only missed”')
+            await expect(sheet).toContainText('Then you\'ll see the recaps of what you missed')
             await expect(sheet.getByTestId('jump-in-confirm-plan')).toHaveAttribute('data-variant', 'primary')
             await expect(sheet.getByTestId('jump-in-confirm')).toHaveAttribute('data-variant', 'ghost')
             await shot(page, `direct-${width}`)
 
             await sheet.getByTestId('jump-in-confirm').click()
-            await expect(openDialog(page)).toHaveCount(0)
-            await expect(page.getByRole('status', { name: 'Notifications' })).toContainText('You start at Black Panther')
             expect(await page.evaluate(() => localStorage.getItem('loregeek:jump-in-target'))).toBe('"black-panther"')
 
-            // Recap of the target: the row says "Only missed · 7 titles" and opens there.
-            await expect(page.getByTestId('open-recap')).toContainText('Only missed · 7 titles')
-            await page.getByTestId('open-recap').click()
-            await expect(openDialog(page).getByRole('radio', { name: /Only missed/ })).toHaveAttribute('aria-checked', 'true')
-            await expect(openDialog(page).getByTestId('recap-items')).toHaveAttribute('data-level', 'missed')
-            // Only "For me" is built from watched titles; the other levels say they may hold unwatched ones.
-            await expect(openDialog(page)).toContainText('Also includes titles you haven\'t watched yet.')
-            await expect(openDialog(page)).not.toContainText('Only includes titles you\'ve already watched.')
-            await openDialog(page).getByRole('button', { name: 'Done' }).click()
-
-            // Another title never opens on "Only missed": with "For me" empty it has no row, and the
-            // deep link opens on "For me" (its empty state).
-            await page.goto('/title/captain-america-civil-war')
-            await expect(page.getByTestId('title-heading')).toHaveText('Captain America: Civil War')
-            await expect(page.getByTestId('open-recap')).toHaveCount(0)
-            await page.goto('/title/captain-america-civil-war?recap=1')
-            await expect(openDialog(page).getByTestId('recap-empty')).toBeVisible()
-            await expect(openDialog(page).getByRole('radio', { name: /For me/ })).toHaveAttribute('aria-checked', 'true')
-            await expect(openDialog(page).getByRole('radio', { name: /Only missed/ })).toHaveAttribute('aria-checked', 'false')
+            // "Previously" opens by itself on the target: without AI the per-title list, everything in it.
+            const recap = page.getByTestId('recap-sheet')
+            await expect(recap).toBeVisible()
+            await expect(recap).toHaveAttribute('data-tab', 'per_title')
+            await expect(recap.getByTestId('recap-items').getByRole('listitem')).toHaveCount(8)
+            await expect(recap.getByRole('button', { name: /Missed only · 7/ })).toBeVisible()
+            await expect(recap).toContainText('Also includes titles you haven\'t watched yet.')
+            // The "Undo" toast waits until the sheet closes (behind a modal it could not be clicked).
+            await expect(page.getByRole('status', { name: 'Notifications' })).not.toContainText('You start at Black Panther')
+            await recap.getByRole('button', { name: 'Done' }).click()
+            await expect(openDialog(page)).toHaveCount(0)
+            await expect(page.getByRole('status', { name: 'Notifications' })).toContainText('You start at Black Panther')
 
             // Timeline: "Hier ben je" is Black Panther, earlier titles stay open (not skipped).
             await page.goto('/timeline')
@@ -174,6 +165,8 @@ test.describe('undo', () => {
         await page.getByTestId('open-jump-in').click()
         await openDialog(page).getByTestId('jump-in-direct').click()
         await openDialog(page).getByTestId('jump-in-confirm').click()
+        // "Previously" opens first; the "Undo" toast appears once it is closed.
+        await page.getByTestId('recap-sheet').getByRole('button', { name: 'Done' }).click()
         await page.getByRole('status', { name: 'Notifications' }).getByRole('button', { name: 'Undo' }).click()
         await expect.poll(() => page.evaluate(() => localStorage.getItem('loregeek:jump-in-target'))).toBeNull()
         await page.goto('/timeline')

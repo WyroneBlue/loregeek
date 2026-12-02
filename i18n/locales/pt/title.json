@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Anteriormente",
-            "sub": "Fique em dia em {min} min: {titles}",
-            "missed": "Só o que perdi · {n} título | Só o que perdi · {n} títulos"
+            "story": "Sua história · {n} perdidos · {min} min",
+            "refresher": "Sua história · revisão rápida · {min} min",
+            "perTitle": "Por título · {n} recapitulação · {min} min | Por título · {n} recapitulações · {min} min"
         },
         "synopsis": {
             "heading": "Resumo",
@@ -113,25 +114,48 @@
         "title": "Anteriormente",
         "sub": "O que você precisa saber antes de {title} · {min} min de leitura",
         "subEmpty": "O que você precisa saber antes de {title}",
-        "levels": "Nível da recapitulação",
-        "level": {
-            "for_me": "Para mim",
-            "detailed": "Detalhado",
+        "tabs": "Tipo de recapitulação",
+        "tab": {
+            "story": "Sua história",
+            "perTitle": "Por título"
+        },
+        "story": {
+            "seen": "Visto",
+            "missed": "Perdido",
+            "spoiler": "Contém spoilers de {n} título que você não viu: {titles}. | Contém spoilers de {n} títulos que você não viu: {titles}.",
+            "notCovered": "Não incluídos: {titles} (ainda sem recapitulação).",
+            "aiNote": "Escrito com IA a partir das nossas recapitulações. Pode conter erros.",
+            "savedOn": "História salva em {date}.",
+            "loadingTitle": "Escrevendo sua história…",
+            "loadingBody": "Leva alguns segundos. Depois ela fica pronta, mesmo offline.",
+            "failedTitle": "Sua história não está funcionando agora",
+            "failedBody": "Tente de novo daqui a pouco. As recapitulações por título você ainda pode ler.",
+            "quotaTitle": "Você usou as histórias de hoje",
+            "quotaBody": "Amanhã você pode tentar de novo. As recapitulações por título você ainda pode ler.",
+            "offlineTitle": "Você está offline",
+            "offlineBody": "Sua história não pode ser escrita agora. As recapitulações por título você ainda pode ler.",
+            "emptyTitle": "Ainda sem história",
+            "emptyBody": "Ainda não há recapitulações dos títulos antes de {title}. Veja por título o que ele pede.",
+            "guestTitle": "Entre para ver sua história",
+            "guestBody": "Com uma conta, escrevemos uma só história sobre o que você viu e perdeu. Sem conta, você pode ler as recapitulações por título.",
+            "signIn": "Entrar",
+            "retry": "Tentar de novo",
+            "perTitle": "Ver por título"
+        },
+        "filter": {
+            "label": "Quais títulos",
+            "all": "Todos · {n}",
             "missed": "Só o que perdi · {n}"
         },
-        "hint": "Para mim: os últimos títulos que você assistiu. Detalhado: tudo em que este título se baseia. Só o que perdi: o que você pulou.",
-        "noteForMe": "Inclui só títulos que você já assistiu.",
         "noteUnwatched": "Inclui também títulos que você ainda não assistiu.",
         "noRecap": "Ainda não há recapitulação para este título.",
         "notWatched": "Ainda não assistido",
         "emptyTitle": {
-            "for_me": "Nada para relembrar ainda",
-            "detailed": "Nenhum conhecimento prévio necessário",
+            "all": "Nenhum conhecimento prévio necessário",
             "missed": "Nada perdido"
         },
         "empty": {
-            "for_me": "Você ainda não assistiu a nada com recapitulação antes de {title}. Escolha Detalhado para ver tudo em que este título se baseia.",
-            "detailed": "{title} não depende de títulos anteriores. Você pode começar agora mesmo.",
+            "all": "{title} não depende de títulos anteriores. Você pode começar agora mesmo.",
             "missed": "Você não perdeu nada em que {title} se baseia."
         },
         "done": "Pronto"

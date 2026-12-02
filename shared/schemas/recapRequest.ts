@@ -1,18 +1,17 @@
 import { z } from 'zod'
-import './common'
+import { slugSchema } from './common'
 
 /** Locales the recap model can write in (server/utils/recapAi.ts RECAP_LANGUAGE_NAMES). */
 export const RECAP_LOCALES = ['en', 'nl', 'es', 'pt', 'it', 'tr', 'ar', 'zh', 'ja'] as const
 
 /**
- * Body of POST /api/summary/generate. "Voor mij" (`for-me`) is the default
- * scope (build note); levels are never switched implicitly.
+ * Body of POST /api/summary/generate ("Jouw verhaal"). The server works out
+ * the viewer's gap from their own progress; the client only names the title
+ * (by slug, so it works before the id map is loaded) and the language.
  */
 export const recapGenerateBodySchema = z.object({
-    title_id: z.number().int().positive(),
-    mode: z.enum(['per-title', 'flowing-story']).default('flowing-story'),
-    scope: z.enum(['detailed', 'for-me', 'missed-only']).default('for-me'),
+    slug: slugSchema.max(120),
     locale: z.enum(RECAP_LOCALES).default('en'),
-})
+}).strict()
 
 export type RecapGenerateBody = z.output<typeof recapGenerateBodySchema>

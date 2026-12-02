@@ -284,7 +284,7 @@
 - **Adapt:** `app/pages/title/[slug].vue`, `TitleHero`, `TitleActions`, `PreviouslyOn` (logic into `RecapSheet`), `Videos`, `CastCarousel`, `RelatedTitles`, `StreamingLink`, `TicketLinks`, `useContextSummaries`, `useTMDB`, `server/utils/tmdb.ts`, `server/api/tmdb/[tmdbId]/videos.get.ts`, `server/api/summary/generate.post.ts`.
 - **Logic:**
   - One primary action per state.
-  - Recap default is "Voor mij" and never auto-switches (remove the jump to `detailed`).
+  - Recap default is "Voor mij" and never auto-switches (remove the jump to `detailed`). **Replaced 2026-12-02 by "Jouw verhaal"**, see the decision under phase 6.
   - Trailers: only Trailer and Teaser.
   - Director and cast from TMDB credits.
   - Retcon block only when this title and all mentioned titles are watched.
@@ -323,8 +323,8 @@
 - **Logic:**
   - Recursive prerequisite chain minus watched; "Alleen de directe" is level one only.
   - Finish date from tempo.
-  - Jump-in sets `here_title_id`, leaves earlier titles open, and makes that target's recap default to "Alleen gemist". It is never a primary button.
-  - **Recap row (decision, hardening 2):** the "Wat vooraf ging" row on the title page describes and opens the default level only. Without a jump-in it shows only when "Voor mij" has recap text, otherwise it is hidden (no fallback to "Gedetailleerd", which lists titles the user has not seen). With a jump-in it stays on "Alleen gemist". In the RecapSheet the note "Bevat alleen titels die je al hebt gezien" shows only on "Voor mij"; "Gedetailleerd" and "Alleen gemist" say "Bevat ook titels die je nog niet zag" (`recapRowLevel`, `recapNoteKey` in `shared/catalog/recap.ts`).
+  - Jump-in sets `here_title_id` and leaves earlier titles open. It is never a primary button. After confirming, "Wat vooraf ging" opens on the target (since 2026-12-02; it used to set the recap default to "Alleen gemist").
+  - **"Jouw verhaal" (decision 2026-12-02, replaces the hardening-2 recap row and the three levels):** "Wat vooraf ging" has two tabs. "Jouw verhaal" is one AI-written story of the whole prerequisite chain, built server-side from the viewer's own progress (`shared/catalog/recapStory.ts`, `POST /api/summary/generate`): unseen titles covered (direct prerequisites in full), seen titles one sentence only where they connect, never the target or later titles, never invented text for titles without a recap. "Per titel" is the curated list of the chain with an "Alleen gemist" filter. The story tab exists only with AI on (key set and `NUXT_AI_RECAPS_ENABLED` not off, `GET /api/summary/status`); guests see a sign-in prompt there. Without AI there are no tabs, only the list. The sheet opens on the story when its tab is shown and never switches by itself. The title-page row shows while the title is unwatched and its chain has any recap text (`recapRowVisible`). Design: section "RECAP · JOUW VERHAAL" in `design/loregeek.pen`.
 - **Acceptance:** unit test: Black Panther gives 8, minus Iron Man gives 7 + goal; direct gives 1. Playwright: create a plan, home shows the plan card.
 - **Tier:** opus; plan UI and jump-in sheet are parallel.
 
@@ -452,7 +452,7 @@
 | Artifacts merged into badges, 17 total, Infinity Gauntlet, Web-shooters | 0, 1, 8 |
 | Director and cast from TMDB credits | 3 |
 | Retcon block visibility; Brand New Day note | 0, 3 |
-| Recap default "Voor mij" | 3 |
+| Recap default "Voor mij" (replaced by "Jouw verhaal", 2026-12-02) | 3 |
 | Trailers: Trailer and Teaser only | 3 |
 | Release-day hero without characters | 3 |
 | `profiles`: `display_name`, username rules, avatar = poster | 1, 4, 5 |
@@ -467,7 +467,7 @@
 | 3D settings and reduced motion | 10 |
 | Admin recaps as draft | 1, 14 |
 | `spoilerguard_url` (was `spoilerguard_download_url`) | 1, 13 |
-| Recap exception after jump-in | 6 |
+| Recap after jump-in (opens "Wat vooraf ging" since 2026-12-02) | 6 |
 | Feature flag confirmation | 14 |
 | Brand: name Loregeek / LOREGEEK | 0 (user-facing only; rest is question 1) |
 | Brand: Logo as inline SVG with `currentColor` | 0 |
@@ -543,7 +543,7 @@
 - **Awarding is server-side only:** `POST /api/badges/evaluate` evaluates `shared/catalog/badges.ts` against the database (watched progress, `recap_reads`, `easter_egg_discoveries`, rule JSON from `badges`) and inserts missing `user_badges` with the service role (`ON CONFLICT DO NOTHING`, so the trigger's 200 XP and badge notification happen once). The client calls it after each accepted progress/anchor change (debounced 800 ms), after recap reads and after an extra is found; client-side evaluation is display only. Guests see progress and a sign-in prompt.
 - **Spoiler-safe badge sheet:** the "next title" line appears only for badges whose public text already names the set (`BADGES_WITH_PUBLIC_SET`); Darkhold, Tesseract and Infinity Gauntlet only list watched titles plus counts, and their how-to text never names the titles.
 - **XP display:** `profiles.xp_total` plus the optimistic delta of watch changes the server has not counted (pending, or sent but not refetched); every pending change remembers the status the server knew (`from`). After each flush the profile is refetched; a higher level shows a toast (the `level_up` list item comes from `fn_recalc_xp`).
-- **"Hier ben je" offline:** for accounts the anchor is cached in the per-account progress cache and queued like progress (`progress.setHere`, sent by `flushPending`); `useHereAnchor` reads that local value, so the recap default works offline.
+- **"Hier ben je" offline:** for accounts the anchor is cached in the per-account progress cache and queued like progress (`progress.setHere`, sent by `flushPending`); `useHereAnchor` reads that local value, so "Hier ben je" works offline.
 - **Sign-out on a shared device:** every `loregeek:*:<userId>` key is removed (progress, plan, badges); device preferences, guest state and the catalogue overlay stay. Pending changes are flushed first; when some are still unsent, a confirmation shows "Je hebt nog N wijzigingen die niet zijn opgeslagen".
 - **Desktop Community (W4fQ4r)** is `/friends` at ≥ 1200 px (friends left, ranking card right); `/leaderboard` stays the standalone ranking (nj606).
 - **Deferred:** remote push delivery (the switch only stores `push_enabled`), "Deel dit" on the badge celebration (phase 12 sharing), guest recap reads (not tracked locally), friend request rows show `@username` instead of level and "22 van 61" (`fn_friend_profiles` only returns progress for accepted friends).

@@ -80,7 +80,7 @@ export const SCREENS: Screen[] = [
         open: async (page, locale = 'en') => {
             await seedGuest(page, locale)
             await stubTmdb(page)
-            await page.goto('/title/thor')
+            await page.goto('/title/the-avengers')
             await page.getByTestId('open-recap').click()
             await expect(page.getByTestId('recap-items')).toBeVisible()
         },

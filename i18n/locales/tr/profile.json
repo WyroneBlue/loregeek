@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "Yapay zekâ",
-                    "body": "Yeni incelemeler Anthropic'in bir yapay zekâ modeli tarafından kontrol edilir. Bunun için yalnızca incelemenin metnini, yapımın adını ve dili göndeririz; adını veya e-posta adresini göndermeyiz. Model bir incelemeyi onaylayabilir, reddedebilir ya da bir insana iletebilir. Bir özet istediğinde, Anthropic'in bir yapay zekâ modeli bunu yapımların özetlerinden yazar; 'Bana özel' seçeneğinde bu yapımlardan hangilerini izlediğini de göndeririz, ama seni tanımlayan hiçbir şeyi göndermeyiz."
+                    "body": "Yeni incelemeler Anthropic'in bir yapay zekâ modeli tarafından kontrol edilir. Bunun için yalnızca incelemenin metnini, yapımın adını ve dili göndeririz; adını veya e-posta adresini göndermeyiz. Model bir incelemeyi onaylayabilir, reddedebilir ya da bir insana iletebilir. 'Hikâyen'i açtığında, Anthropic'in bir yapay zekâ modeli bunu özetlerimizden yazar; bunun için önceki yapımlardan hangilerini izlediğini göndeririz, ama seni tanımlayan hiçbir şeyi göndermeyiz."
                 },
                 "services": {
                     "title": "Bizim için çalışan hizmetler",

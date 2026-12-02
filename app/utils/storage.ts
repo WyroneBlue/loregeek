@@ -22,8 +22,7 @@ export const STORAGE_KEYS = {
     guestBar: 'loregeek:guest-bar',
     /**
      * Target slug of the last "Direct instappen" jump (utils/jumpIn.ts). For
-     * guests it is also the "Hier ben je" anchor; the recap of that title
-     * opens on "Alleen gemist".
+     * guests it is also the "Hier ben je" anchor.
      */
     jumpInTarget: 'loregeek:jump-in-target',
     /** Guest watch plan (stores/watchPlan.ts); moved into the account on login. */
@@ -34,6 +33,10 @@ export const STORAGE_KEYS = {
     progress: 'loregeek:progress',
     /** Per-account cache of synced progress plus unsynced changes (and the "Hier ben je" anchor). */
     accountProgress: (userId: string) => `loregeek:progress:${userId}`,
+    /** Per-account cache of the last "Jouw verhaal" stories (composables/useRecapStory.ts), for offline reading. */
+    accountRecapStories: (userId: string) => `loregeek:recap-stories:${userId}`,
+    /** Last known answer of GET /api/summary/status (whether "Jouw verhaal" is on); a cache, safe to delete. */
+    aiRecaps: 'loregeek:ai-recaps',
     /** Per-account cache of earned badges (with dates), recaps read and extras found. */
     accountBadges: (userId: string) => `loregeek:badges:${userId}`,
     /** Guest discoveries of hidden extras (stores/extras.ts); moved into the account on sign-in. */

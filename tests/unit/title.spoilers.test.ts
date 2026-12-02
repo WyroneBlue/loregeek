@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { hasPublishedRecap, isCastVisible } from '#shared/catalog'
-import { publishedRecaps } from '~/data/catalog'
+import { buildPrerequisiteIndex, buildRecapList, isCastVisible, recapRowVisible } from '#shared/catalog'
+import { contextSummaries, publishedRecaps } from '~/data/catalog'
 
 describe('cast visibility (review SHOULD 1)', () => {
     const base = { spoilerFilterOn: true, watched: false, isHere: false, revealed: false }
@@ -17,13 +17,17 @@ describe('cast visibility (review SHOULD 1)', () => {
     })
 })
 
-describe('recap row (review SHOULD 2, d3TY0)', () => {
+describe('recap row (review SHOULD 2, d3TY0; chain rule since "Jouw verhaal")', () => {
     const texts = new Map(publishedRecaps.flatMap(entry => (entry.summary ? [[entry.title_slug, entry.summary] as const] : [])))
+    const index = buildPrerequisiteIndex(contextSummaries)
+    const visible = (slug: string) => recapRowVisible(buildRecapList({ target: slug, ordered: [], index, summaries: texts, watched: new Set() }), false)
 
-    it('shows only for titles with a published recap', () => {
-        expect(hasPublishedRecap('thor', texts)).toBe(true)
-        expect(hasPublishedRecap('avengers-endgame', texts)).toBe(true)
-        expect(hasPublishedRecap('avengers-doomsday', texts)).toBe(false)
-        expect(hasPublishedRecap('iron-man', texts)).toBe(false)
+    it('shows when the chain has a published recap, also without an own recap', () => {
+        expect(visible('the-avengers')).toBe(true)
+        expect(visible('avengers-endgame')).toBe(true)
+        // Doomsday: none of its 8 prerequisites has text yet; Iron Man and Thor have no prerequisites.
+        expect(visible('avengers-doomsday')).toBe(false)
+        expect(visible('iron-man')).toBe(false)
+        expect(visible('thor')).toBe(false)
     })
 })

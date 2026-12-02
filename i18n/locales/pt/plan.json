@@ -74,7 +74,8 @@
             "what": "O que acontece",
             "here": "“Você está aqui” passa para {title}",
             "open": "Esse título continua em aberto na sua lista; não conta como pulado | Os {n} títulos continuam em aberto na sua lista; não contam como pulados",
-            "recap": "A recapitulação de {title} abre em “Só o que perdi”",
+            "recapStory": "Depois sua história abre: o que você perdeu, em poucos minutos",
+            "recapList": "Depois você vê as recapitulações do que perdeu",
             "plan": "Criar um plano de maratona em vez disso",
             "jump": "Sim, ir direto"
         },

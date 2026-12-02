@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "AI",
-                    "body": "Nieuwe reviews worden gecontroleerd door een AI-model van Anthropic. Daarvoor sturen we alleen de tekst van je review, de titel en de taal, niet je naam of e-mailadres. Het model kan een review goedkeuren, weigeren of doorsturen naar een mens. Vraag je een recap aan, dan schrijft een AI-model van Anthropic die op basis van de samenvattingen van de titels; bij 'Voor mij' sturen we ook mee welke van die titels je al hebt gezien, maar niets waaraan je te herkennen bent."
+                    "body": "Nieuwe reviews worden gecontroleerd door een AI-model van Anthropic. Daarvoor sturen we alleen de tekst van je review, de titel en de taal, niet je naam of e-mailadres. Het model kan een review goedkeuren, weigeren of doorsturen naar een mens. Open je 'Jouw verhaal', dan schrijft een AI-model van Anthropic dat op basis van onze recaps; daarvoor sturen we mee welke van de titels ervoor je al hebt gezien, maar niets waaraan je te herkennen bent."
                 },
                 "services": {
                     "title": "Diensten die voor ons werken",

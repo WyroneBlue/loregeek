@@ -94,6 +94,8 @@ export default defineNuxtConfig({
         anthropicApiKey: process.env.ANTHROPIC_API_KEY,
         // Paid AI calls per user per 24 hours (server/utils/aiQuota.ts); override with NUXT_AI_DAILY_QUOTA.
         aiDailyQuota: 20,
+        // "Jouw verhaal" (AI recaps) on/off, independent of review moderation; override with NUXT_AI_RECAPS_ENABLED=false.
+        aiRecapsEnabled: true,
         // Extra CORS origin for /api/* besides the Capacitor origins, e.g.
         // https://mcu.loregeek.com (server/utils/cors.ts); override with NUXT_WEB_ORIGIN.
         webOrigin: process.env.NUXT_WEB_ORIGIN || '',

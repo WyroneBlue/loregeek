@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "IA",
-                    "body": "Las nuevas reseñas las revisa un modelo de IA de Anthropic. Para ello solo enviamos el texto de tu reseña, el título y el idioma, no tu nombre ni tu correo. El modelo puede aprobar una reseña, rechazarla o pasarla a una persona. Si pides un repaso, un modelo de IA de Anthropic lo escribe a partir de los resúmenes de los títulos; con 'Para mí' también enviamos cuáles de esos títulos ya has visto, pero nada que te identifique."
+                    "body": "Las nuevas reseñas las revisa un modelo de IA de Anthropic. Para ello solo enviamos el texto de tu reseña, el título y el idioma, no tu nombre ni tu correo. El modelo puede aprobar una reseña, rechazarla o pasarla a una persona. Cuando abres 'Tu historia', un modelo de IA de Anthropic la escribe a partir de nuestros repasos; para ello enviamos cuáles de los títulos anteriores ya has visto, pero nada que te identifique."
                 },
                 "services": {
                     "title": "Servicios que trabajan para nosotros",

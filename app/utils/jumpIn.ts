@@ -8,8 +8,9 @@
  *   settings.jumpInTarget (`loregeek:jump-in-target`).
  * - Leaves every earlier title open; nothing is marked skipped, so progress
  *   counts do not change.
- * - Sets settings.jumpInTarget, so that title's recap opens on "Alleen gemist"
- *   (shared/catalog/recap.ts defaultRecapLevel).
+ * - Sets settings.jumpInTarget (the guest's "Hier ben je" anchor). The
+ *   caller then opens "Wat vooraf ging" on the target: the story when AI is
+ *   on, the per-title list otherwise.
  * - Returns an undo that restores the previous anchor and jump target.
  */
 import type { useProfileStore } from '~/stores/profile'

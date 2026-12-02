@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "IA",
-                    "body": "Novas críticas são analisadas por um modelo de IA da Anthropic. Para isso enviamos apenas o texto da sua crítica, o título e o idioma, não seu nome nem seu e-mail. O modelo pode aprovar uma crítica, recusá-la ou encaminhá-la para uma pessoa. Quando você pede uma recapitulação, um modelo de IA da Anthropic a escreve a partir dos resumos dos títulos; em 'Para mim' também enviamos quais desses títulos você já assistiu, mas nada que identifique você."
+                    "body": "Novas críticas são analisadas por um modelo de IA da Anthropic. Para isso enviamos apenas o texto da sua crítica, o título e o idioma, não seu nome nem seu e-mail. O modelo pode aprovar uma crítica, recusá-la ou encaminhá-la para uma pessoa. Quando você abre 'Sua história', um modelo de IA da Anthropic a escreve a partir das nossas recapitulações; para isso enviamos quais dos títulos anteriores você já assistiu, mas nada que identifique você."
                 },
                 "services": {
                     "title": "Serviços que trabalham para nós",

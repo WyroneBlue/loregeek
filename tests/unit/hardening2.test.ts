@@ -7,8 +7,8 @@ import {
     canShowKeyArt,
     canShowTitleBackdrop,
     isRelatedAllowed,
-    recapNoteKey,
-    recapRowLevel,
+    recapListNote,
+    recapRowVisible,
     relatedTitles,
     reviewOrderSlugs,
     runtimeTotal,
@@ -17,7 +17,6 @@ import {
     sortTitles,
     splitLocationTitles,
     titlesForMode,
-    type RecapLevels,
     type WatchStatus,
 } from '#shared/catalog'
 import { badges, mcuTitles, multiverseTitles } from '~/data/catalog'
@@ -59,25 +58,19 @@ class MemoryStorage implements ListableStorage {
     }
 }
 
-describe('recap row and note (review SHOULD 9)', () => {
-    const text = (slug: string) => ({ slug, summary: 'recap', watched: false })
-    const levels = (over: Partial<RecapLevels>): RecapLevels => ({ for_me: [], detailed: [], missed: [], ...over })
+describe('recap row and note (review SHOULD 9, updated for "Jouw verhaal")', () => {
+    const text = (slug: string, watched = false) => ({ slug, summary: 'recap', watched })
 
-    it('without a jump-in the row shows only when "Voor mij" has text; no fallback to "Gedetailleerd"', () => {
-        expect(recapRowLevel(levels({ detailed: [text('thor')] }), 'for_me')).toBeNull()
-        expect(recapRowLevel(levels({ for_me: [{ ...text('thor'), watched: true }] }), 'for_me')).toBe('for_me')
+    it('the row shows whenever the chain has recap text, seen or not', () => {
+        expect(recapRowVisible([text('thor')], false)).toBe(true)
+        expect(recapRowVisible([text('thor', true)], false)).toBe(true)
+        expect(recapRowVisible([{ slug: 'thor', summary: null, watched: false }], false)).toBe(false)
     })
 
-    it('with a jump-in the row keeps "Alleen gemist"', () => {
-        expect(recapRowLevel(levels({ missed: [text('thor')], detailed: [text('thor')] }), 'missed')).toBe('missed')
-        expect(recapRowLevel(levels({ detailed: [text('thor')] }), 'missed')).toBeNull()
-    })
-
-    it('"Bevat alleen titels die je al hebt gezien" only on "Voor mij"', () => {
-        expect(recapNoteKey('for_me', 2)).toBe('noteForMe')
-        expect(recapNoteKey('detailed', 3)).toBe('noteUnwatched')
-        expect(recapNoteKey('missed', 1)).toBe('noteUnwatched')
-        expect(recapNoteKey('detailed', 0)).toBeNull()
+    it('"Bevat ook titels die je nog niet zag" only when the list shows unseen titles', () => {
+        expect(recapListNote([text('thor', true)])).toBeNull()
+        expect(recapListNote([text('thor', true), text('hulk')])).toBe('noteUnwatched')
+        expect(recapListNote([])).toBeNull()
         expect(loadLocale('nl', 'title').recap.noteUnwatched).toBe('Bevat ook titels die je nog niet zag.')
         expect(loadLocale('en', 'title').recap.noteUnwatched).toBe('Also includes titles you haven\'t watched yet.')
     })

@@ -88,7 +88,7 @@ async function expectTargets44(page: Page, scope: string) {
 test.describe('mobile 390', () => {
     test.use({ viewport: { width: 390, height: 844 } })
 
-    test('home -> Thor title page -> recap opens on "For me" as a sheet', async ({ page }) => {
+    test('home -> Thor title page; a title with prerequisites opens "Previously" as a sheet (per title without AI)', async ({ page }) => {
         const errors = trackErrors(page)
         await seed(page, THREE_WATCHED)
         await stubTmdb(page)
@@ -103,29 +103,35 @@ test.describe('mobile 390', () => {
         await expect(page).toHaveURL(/\/title\/thor$/)
         await expect(page.getByTestId('title-heading')).toHaveText('Thor')
         await expect(page.getByTestId('title-cast')).toContainText('Chris Hemsworth')
-        await expect(page.getByTestId('open-recap')).toContainText('Iron Man 2 and The Incredible Hulk')
+        // Thor builds on nothing, so it has no "Previously" row.
+        await expect(page.getByTestId('open-recap')).toHaveCount(0)
 
+        // The Avengers builds on Iron Man, Captain America and Thor. Without AI (the static build has no
+        // /api/summary/status) the row describes the per-title recaps and the sheet has no tabs.
+        await page.goto('/title/the-avengers')
+        await expect(page.getByTestId('open-recap')).toContainText(/Per title · \d+ recaps? · \d+ min/)
         await page.getByTestId('open-recap').click()
         const sheet = openDialog(page)
         await expect(sheet).toBeVisible()
         expect(await sheet.evaluate(el => el.matches(':modal'))).toBe(true)
-        await expect(sheet.getByRole('radio', { name: 'For me' })).toHaveAttribute('aria-checked', 'true')
-        await expect(sheet.getByTestId('recap-items')).toHaveAttribute('data-level', 'for_me')
-        await expect(sheet.getByTestId('recap-items').getByRole('heading')).toHaveText(['Iron Man 2', 'The Incredible Hulk'])
-        await expect(sheet.getByRole('radio', { name: 'Only missed · 0' })).toBeVisible()
+        await expect(sheet).toHaveAttribute('data-tab', 'per_title')
+        await expect(sheet.getByTestId('recap-tabs')).toHaveCount(0)
+        await expect(sheet.getByTestId('recap-items')).toHaveAttribute('data-filter', 'all')
+        await expect(sheet.getByTestId('recap-items').getByRole('heading')).toHaveText(['Iron Man', 'Thor', 'Captain America: The First Avenger'])
 
         // Mobile: a bottom sheet across the full width.
         const box = await sheet.boundingBox()
         expect(box?.width).toBeCloseTo(390, 0)
         expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(844)
 
-        // Choosing another level is the user's call; closing and reopening starts on "For me" again.
-        await sheet.getByRole('radio', { name: 'Detailed' }).click()
-        await expect(sheet.getByTestId('recap-empty')).toBeVisible()
+        // The filter is the user's call; closing and reopening starts on everything again.
+        await sheet.getByRole('button', { name: /Missed only · 2/ }).click()
+        await expect(sheet.getByTestId('recap-items')).toHaveAttribute('data-filter', 'missed')
+        await expect(sheet.getByTestId('recap-items').getByRole('heading')).toHaveText(['Thor', 'Captain America: The First Avenger'])
         await sheet.getByRole('button', { name: 'Done' }).click()
         await expect(openDialog(page)).toHaveCount(0)
         await page.getByTestId('open-recap').click()
-        await expect(openDialog(page).getByRole('radio', { name: 'For me' })).toHaveAttribute('aria-checked', 'true')
+        await expect(openDialog(page).getByTestId('recap-items')).toHaveAttribute('data-filter', 'all')
         expect(errors).toEqual([])
     })
 
@@ -141,7 +147,7 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('synopsis-cover')).toContainText(/You haven't watched \d+ earlier titles yet\./)
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
 
-        // d3TY0: no published recap for Doomsday, so no "What came before" row.
+        // d3TY0: none of Doomsday's prerequisites has a published recap yet, so no "Previously" row.
         await expect(page.getByTestId('open-recap')).toHaveCount(0)
 
         // Phase 6: "Make a watch plan · 9 titles" (8 prerequisites + Doomsday) leads to the plan.
@@ -154,9 +160,7 @@ test.describe('mobile 390', () => {
         // The empty state stays reachable through the deep link.
         await page.goto('/title/avengers-doomsday?recap=1')
         const sheet = openDialog(page)
-        await expect(sheet.getByRole('radio', { name: 'For me' })).toHaveAttribute('aria-checked', 'true')
-        await expect(sheet.getByTestId('recap-empty')).toContainText('Nothing to refresh yet')
-        await sheet.getByRole('radio', { name: 'Only missed · 8' }).click()
+        await expect(sheet).toHaveAttribute('data-tab', 'per_title')
         await expect(sheet.getByTestId('recap-items').getByRole('listitem')).toHaveCount(8)
         await expect(sheet.getByText('No recap for this title yet.').first()).toBeVisible()
     })
@@ -324,11 +328,11 @@ test.describe('desktop 1280', () => {
     test('recap is a centred dialog on desktop', async ({ page }) => {
         await seed(page, THREE_WATCHED)
         await stubTmdb(page)
-        await page.goto('/title/thor')
-        await expect(page.getByTestId('title-facts').last()).toContainText('Kenneth Branagh')
+        await page.goto('/title/the-avengers')
+        await expect(page.getByTestId('title-heading')).toBeVisible()
         await page.getByTestId('open-recap').click()
         const dialog = openDialog(page)
-        await expect(dialog.getByRole('radio', { name: 'For me' })).toHaveAttribute('aria-checked', 'true')
+        await expect(dialog.getByTestId('recap-items')).toBeVisible()
         await expect(dialog).toHaveAttribute('data-variant', 'dialog')
         const box = await dialog.boundingBox()
         expect(box?.width).toBeCloseTo(560, 0)
@@ -388,7 +392,7 @@ test.describe('screenshots', () => {
         await page.setViewportSize({ width: 390, height: 844 })
         await seed(page, THREE_WATCHED, NL)
         await stubTmdb(page)
-        await page.goto('/title/thor')
+        await page.goto('/title/the-avengers')
         await page.getByTestId('open-recap').click()
         await settle(page)
         await page.screenshot({ path: `${SCRATCHPAD}/phase3-recap-390.png` })
@@ -410,7 +414,7 @@ test.describe('screenshots', () => {
         await page.setViewportSize({ width: 1280, height: 900 })
         await seed(page, THREE_WATCHED, NL)
         await stubTmdb(page)
-        await page.goto('/title/thor')
+        await page.goto('/title/the-avengers')
         await page.getByTestId('open-recap').click()
         await settle(page)
         await page.screenshot({ path: `${SCRATCHPAD}/phase3-recap-1280.png` })

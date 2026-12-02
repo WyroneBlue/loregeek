@@ -137,13 +137,13 @@
                         <ChevronRight class="size-5 shrink-0 text-fg-muted rtl:-scale-x-100" aria-hidden="true" />
                     </button>
 
-                    <!-- "Wat vooraf ging": only for a title with a published recap (d3TY0), not once watched. -->
+                    <!-- "Wat vooraf ging" (Recap-rij varianten): while not watched and the chain has recap text. -->
                     <button
-                        v-if="status !== 'watched' && hasRecap && rowLevel"
+                        v-if="rowVisible"
                         type="button"
                         class="flex min-h-11 items-center gap-3.5 rounded-card bg-surface py-3.5 ps-4 pe-3 text-start transition-colors duration-150 hover:bg-surface-hover desktop:py-4 desktop:ps-4.5 desktop:pe-4"
                         data-testid="open-recap"
-                        @click="openRecapFromRow"
+                        @click="recapOpen = true"
                     >
                         <History class="size-5.5 shrink-0 text-accent" aria-hidden="true" />
                         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -222,8 +222,8 @@
                 </aside>
             </div>
 
-            <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" :start-level="recapStartLevel" />
-            <PlanJumpInSheet v-if="showJumpIn || jumpInOpen" v-model:open="jumpInOpen" :slug="title.slug" />
+            <TitleRecapSheet v-model:open="recapOpen" :slug="title.slug" />
+            <PlanJumpInSheet v-if="showJumpIn || jumpInOpen" v-model:open="jumpInOpen" :slug="title.slug" @jumped="recapOpen = true" />
             <TitleTrailerSheet
                 v-model:open="trailerOpen"
                 :title="title.title"
@@ -256,7 +256,6 @@ import {
     selectHereSlug,
     shortTitle,
     sortTitles,
-    type RecapLevel,
 } from '#shared/catalog'
 import type { AnyTitle, CreditScenes, PhaseLabel } from '#shared/schemas'
 import type { TitleCredits } from '~/composables/useTMDB'
@@ -435,39 +434,34 @@ const coverBody = computed(() => (earlierOpen.value > 0
     ? t('titlePage.synopsis.coverEarlier', earlierOpen.value)
     : t('titlePage.synopsis.coverTitle', { title: title.value?.title ?? '' })))
 
-// Recap row: describes and opens the level from recapRowLevel ("Voor mij", or "Alleen gemist" after a
-// jump-in; hidden when that level has no recap text, never a fallback to "Gedetailleerd").
-const { levels, minutesFor, hasRecap, rowLevel } = useRecap(slug)
-/** Set by the row; the deep link (?recap=1) leaves it null and opens on the default level. */
-const recapStartLevel = ref<RecapLevel | null>(null)
-
-function openRecapFromRow() {
-    recapStartLevel.value = rowLevel.value
-    recapOpen.value = true
-}
+// Recap row: "Jouw verhaal · 2 gemist · 3 min" when the story tab is on (also for guests, who get a
+// sign-in prompt there), "Per titel · 13 recaps · 6 min" otherwise.
+const { items: recapItems, storyPreview, minutesFor, rowVisible } = useRecap(slug)
+const aiRecaps = useAiRecapsAvailable()
+onMounted(() => void aiRecaps.check())
 
 // Deep link (?recap=1) opens the sheet directly, also for a title without a recap (empty state).
 onMounted(() => {
     if (route.query.recap !== undefined) recapOpen.value = true
 })
+const deferredToast = useDeferredToast()
 watch(recapOpen, (open) => {
-    if (!open) recapStartLevel.value = null
+    // "Undo" after "Direct instappen" waits for this sheet to close (useDeferredToast).
+    if (!open) deferredToast.flush()
     if (!open && route.query.recap !== undefined) {
         const { recap: _recap, ...query } = route.query
         void router.replace({ query })
     }
 })
 const recapSub = computed(() => {
-    const level = rowLevel.value
-    if (!level) return ''
-    if (level === 'missed') {
-        const n = levels.value.missed.length
-        return t('titlePage.recapRow.missed', { n }, n)
+    const preview = storyPreview.value
+    if (aiRecaps.available.value === true && preview.hasStory) {
+        return preview.missed > 0
+            ? t('titlePage.recapRow.story', { n: preview.missed, min: preview.minutes })
+            : t('titlePage.recapRow.refresher', { min: preview.minutes })
     }
-    const shown = levels.value.for_me.filter(item => item.summary)
-    const names = shown.map(item => item.title?.title ?? item.slug)
-    const list = new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(names)
-    return t('titlePage.recapRow.sub', { min: minutesFor(shown), titles: list })
+    const shown = recapItems.value.filter(item => item.summary)
+    return t('titlePage.recapRow.perTitle', { n: shown.length, min: minutesFor(shown) }, shown.length)
 })
 
 // Upcoming titles.

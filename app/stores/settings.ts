@@ -50,8 +50,7 @@ export const useSettingsStore = defineStore('settings', () => {
     const guestBarDismissedAtTick = ref<number | null>(null)
     /**
      * Target of the last "Direct instappen" jump (set by the jump-in flow in
-     * phase 6). That title's recap opens on "Alleen gemist" while it is also
-     * the "Hier ben je" anchor; everywhere else the recap opens on "Voor mij".
+     * phase 6). For guests it is the "Hier ben je" anchor (utils/jumpIn.ts).
      */
     const jumpInTarget = ref<string | null>(null)
     /**

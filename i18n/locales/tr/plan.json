@@ -74,7 +74,8 @@
             "what": "Ne olacak",
             "here": "“Buradasın” işareti {title} yapımına geçer",
             "open": "O yapım listende açık kalır; atlanmış sayılmaz | {n} yapım listende açık kalır; atlanmış sayılmaz",
-            "recap": "{title} özeti “Sadece kaçırılanlar” ile açılır",
+            "recapStory": "Sonra hikâyen açılır: kaçırdıkların, birkaç dakikada",
+            "recapList": "Sonra kaçırdıklarının özetlerini görürsün",
             "plan": "Bunun yerine izleme planı oluştur",
             "jump": "Evet, doğrudan başla"
         },

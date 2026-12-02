@@ -175,20 +175,32 @@ describe('in-flight dedupe', () => {
         expect(route).toContain('readZodBody(event, recapGenerateBodySchema)')
         const claimAt = route.indexOf("await claimAiRequest(db, user.id, 'recap', dailyQuota)")
         expect(claimAt).toBeGreaterThan(route.indexOf('dedupeInflight(inflightRecaps, cacheKey'))
-        expect(claimAt).toBeLessThan(route.indexOf('anthropic.messages.create'))
-        expect(claimAt).toBeLessThan(route.indexOf('writeRecapText('))
+        expect(claimAt).toBeGreaterThan(-1)
+        expect(claimAt).toBeLessThan(route.indexOf('writeRecapJson('))
         expect(claimAt).toBeGreaterThan(route.indexOf('if (cachedRecap?.content)'))
         expect(route).toContain("codedError(429, 'ai_quota_exceeded'")
+    })
+
+    it('the recap route is unavailable without a key or with the switch off, and never returns curated text as a story', () => {
+        const route = read('server/api/summary/generate.post.ts')
+        const gateAt = route.indexOf('if (!aiRecapsAvailable(config))')
+        expect(gateAt).toBeGreaterThan(-1)
+        expect(gateAt).toBeLessThan(route.indexOf('requireUser(event)'))
+        expect(route).toContain("codedError(503, 'ai_unavailable'")
+        expect(route).toContain("codedError(502, 'ai_failed'")
+        expect(route).not.toMatch(/fallback/i)
+        expect(read('server/api/summary/status.get.ts')).toContain('available: aiRecapsAvailable(useRuntimeConfig())')
+        expect(read('nuxt.config.ts')).toMatch(/aiRecapsEnabled: true,/)
     })
 })
 
 describe('recap request body (Zod)', () => {
-    it('fills the defaults ("Voor mij", flowing story, en)', () => {
-        expect(recapGenerateBodySchema.parse({ title_id: 7 })).toEqual({ title_id: 7, mode: 'flowing-story', scope: 'for-me', locale: 'en' })
+    it('fills the default locale', () => {
+        expect(recapGenerateBodySchema.parse({ slug: 'thor' })).toEqual({ slug: 'thor', locale: 'en' })
     })
 
-    it('rejects bad ids, modes, scopes and locales', () => {
-        for (const body of [{}, { title_id: 0 }, { title_id: '7' }, { title_id: 1.5 }, { title_id: 7, mode: 'essay' }, { title_id: 7, scope: 'all' }, { title_id: 7, locale: 'xx' }]) {
+    it('rejects bad slugs, locales, ids and the old mode/scope fields', () => {
+        for (const body of [{}, { slug: '' }, { slug: 'Thor' }, { slug: '../thor' }, { slug: 'thor', locale: 'xx' }, { title_id: 7 }, { slug: 'thor', mode: 'flowing-story' }, { slug: 'thor', scope: 'for-me' }]) {
             expect(recapGenerateBodySchema.safeParse(body).success, JSON.stringify(body)).toBe(false)
         }
     })

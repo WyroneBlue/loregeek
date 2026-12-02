@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Önceki bölümlerde",
-            "sub": "{min} dakikada yetiş: {titles}",
-            "missed": "Sadece kaçırılanlar · {n} yapım | Sadece kaçırılanlar · {n} yapım"
+            "story": "Hikâyen · {n} kaçırılan · {min} dk",
+            "refresher": "Hikâyen · hatırlatma · {min} dk",
+            "perTitle": "Yapım başına · {n} özet · {min} dk | Yapım başına · {n} özet · {min} dk"
         },
         "synopsis": {
             "heading": "Özet",
@@ -113,25 +114,48 @@
         "title": "Önceki bölümlerde",
         "sub": "{title} öncesi bilmen gerekenler · {min} dk okuma",
         "subEmpty": "{title} öncesi bilmen gerekenler",
-        "levels": "Özet düzeyi",
-        "level": {
-            "for_me": "Bana özel",
-            "detailed": "Ayrıntılı",
+        "tabs": "Özet türü",
+        "tab": {
+            "story": "Hikâyen",
+            "perTitle": "Yapım başına"
+        },
+        "story": {
+            "seen": "İzlendi",
+            "missed": "Kaçırıldı",
+            "spoiler": "İzlemediğin {n} yapımın spoiler'ını içerir: {titles}. | İzlemediğin {n} yapımın spoiler'ını içerir: {titles}.",
+            "notCovered": "Dahil değil: {titles} (henüz özet yok).",
+            "aiNote": "Özetlerimizden yapay zekâ ile yazıldı. Hata içerebilir.",
+            "savedOn": "Hikâye {date} tarihinde kaydedildi.",
+            "loadingTitle": "Hikâyen yazılıyor…",
+            "loadingBody": "Birkaç saniye sürer. Sonra hazır olur, çevrimdışıyken bile.",
+            "failedTitle": "Hikâyen şu an çalışmıyor",
+            "failedBody": "Birazdan tekrar dene. Yapım başına özetleri yine de okuyabilirsin.",
+            "quotaTitle": "Bugünkü hikâye hakkını kullandın",
+            "quotaBody": "Yarın tekrar deneyebilirsin. Yapım başına özetleri yine de okuyabilirsin.",
+            "offlineTitle": "Çevrimdışısın",
+            "offlineBody": "Hikâyen şu an yazılamıyor. Yapım başına özetleri yine de okuyabilirsin.",
+            "emptyTitle": "Henüz hikâye yok",
+            "emptyBody": "{title} öncesindeki yapımlar için henüz özet yok. Neye ihtiyaç olduğunu yapım başına gör.",
+            "guestTitle": "Hikâyen için giriş yap",
+            "guestBody": "Hesapla, izlediklerin ve kaçırdıkların hakkında tek bir hikâye yazarız. Hesap olmadan yapım başına özetleri okuyabilirsin.",
+            "signIn": "Giriş yap",
+            "retry": "Tekrar dene",
+            "perTitle": "Yapım başına gör"
+        },
+        "filter": {
+            "label": "Hangi yapımlar",
+            "all": "Tümü · {n}",
             "missed": "Sadece kaçırılanlar · {n}"
         },
-        "hint": "Bana özel: izlediğin son yapımlar. Ayrıntılı: bu yapımın üzerine kurulu olduğu her şey. Sadece kaçırılanlar: atladıkların.",
-        "noteForMe": "Sadece izlediğin yapımları içerir.",
         "noteUnwatched": "Henüz izlemediğin yapımları da içerir.",
         "noRecap": "Bu yapım için henüz özet yok.",
         "notWatched": "Henüz izlenmedi",
         "emptyTitle": {
-            "for_me": "Henüz tazelenecek bir şey yok",
-            "detailed": "Ön bilgi gerekmiyor",
+            "all": "Ön bilgi gerekmiyor",
             "missed": "Kaçırılan bir şey yok"
         },
         "empty": {
-            "for_me": "{title} öncesinde özeti olan hiçbir şey henüz izlemedin. Bu yapımın üzerine kurulu olduğu her şey için Ayrıntılı'yı seç.",
-            "detailed": "{title} önceki yapımların üzerine kurulu değil. Hemen başlayabilirsin.",
+            "all": "{title} önceki yapımların üzerine kurulu değil. Hemen başlayabilirsin.",
             "missed": "{title} için gereken hiçbir şeyi kaçırmadın."
         },
         "done": "Tamam"

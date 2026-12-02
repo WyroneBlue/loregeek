@@ -2,7 +2,6 @@ import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
     buildPrerequisiteIndex,
-    defaultRecapLevel,
     finishDate,
     orderIndex,
     planChain,
@@ -256,7 +255,7 @@ describe('plan progress and completion', () => {
 })
 
 describe('direct jump-in', () => {
-    it('guest: "Hier ben je" moves to the target, earlier titles stay open (not skipped), recap opens on "Alleen gemist"', async () => {
+    it('guest: "Hier ben je" moves to the target, earlier titles stay open (not skipped)', async () => {
         const s = stores()
         s.progress.setStatus('iron-man', 'watched')
         const before = JSON.stringify(s.progress.entries)
@@ -272,11 +271,6 @@ describe('direct jump-in', () => {
         expect(JSON.stringify(s.progress.entries)).toBe(before)
         expect(s.progress.statusOf('thor')).toBe('open')
         expect(Object.values(s.progress.entries).some(entry => entry.status === 'skipped')).toBe(false)
-        // Recap default: "Alleen gemist" only for the jump-in target.
-        expect(defaultRecapLevel({ slug: 'black-panther', jumpInTarget: s.settings.jumpInTarget, anchorSlug: anchor })).toBe('missed')
-        expect(defaultRecapLevel({ slug: 'thor', jumpInTarget: s.settings.jumpInTarget, anchorSlug: anchor })).toBe('for_me')
-        expect(defaultRecapLevel({ slug: 'captain-america-civil-war', jumpInTarget: s.settings.jumpInTarget, anchorSlug: anchor })).toBe('for_me')
-
         await undo()
         expect(s.settings.jumpInTarget).toBeNull()
         expect(selectHereSlug(released, s.progress.watchStatusOf, hereAnchorSlug(s))).toBe('the-incredible-hulk')

@@ -284,7 +284,7 @@
                 },
                 "ai": {
                     "title": "AI",
-                    "body": "New reviews are checked by an AI model from Anthropic. For that we only send the text of your review, the title and the language, not your name or email address. The model can approve a review, refuse it or pass it on to a person. When you ask for a recap, an AI model from Anthropic writes it from the summaries of the titles involved; with 'For me' we also send which of those titles you already watched, but nothing that identifies you."
+                    "body": "New reviews are checked by an AI model from Anthropic. For that we only send the text of your review, the title and the language, not your name or email address. The model can approve a review, refuse it or pass it on to a person. When you open 'Your story', an AI model from Anthropic writes it from our recaps; for that we send which of the earlier titles you already watched, but nothing that identifies you."
                 },
                 "services": {
                     "title": "Services that work for us",

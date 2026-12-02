@@ -345,8 +345,9 @@ async function start() {
     await navigateTo('/')
 }
 
+/** After "Direct instappen" the title opens with "Wat vooraf ging" (the story, or the list without AI). */
 function onJumped(slug: string) {
-    void navigateTo(`/title/${slug}`)
+    void navigateTo({ path: `/title/${slug}`, query: { recap: '1' } })
 }
 
 function goBack() {

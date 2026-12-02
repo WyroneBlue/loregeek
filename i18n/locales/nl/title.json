@@ -44,8 +44,9 @@
         },
         "recapRow": {
             "title": "Wat vooraf ging",
-            "sub": "Bijpraten in {min} min: {titles}",
-            "missed": "Alleen gemist · {n} titel | Alleen gemist · {n} titels"
+            "story": "Jouw verhaal · {n} gemist · {min} min",
+            "refresher": "Jouw verhaal · opfrisser · {min} min",
+            "perTitle": "Per titel · {n} recap · {min} min | Per titel · {n} recaps · {min} min"
         },
         "synopsis": {
             "heading": "Samenvatting",
@@ -113,25 +114,48 @@
         "title": "Wat vooraf ging",
         "sub": "Wat je moet weten voor {title} · {min} min lezen",
         "subEmpty": "Wat je moet weten voor {title}",
-        "levels": "Niveau van de recap",
-        "level": {
-            "for_me": "Voor mij",
-            "detailed": "Gedetailleerd",
+        "tabs": "Soort recap",
+        "tab": {
+            "story": "Jouw verhaal",
+            "perTitle": "Per titel"
+        },
+        "story": {
+            "seen": "Gezien",
+            "missed": "Gemist",
+            "spoiler": "Bevat spoilers van {n} titel die je nog niet zag: {titles}. | Bevat spoilers van {n} titels die je nog niet zag: {titles}.",
+            "notCovered": "Niet meegenomen: {titles} (nog geen recap).",
+            "aiNote": "Geschreven met AI op basis van onze recaps. Kan fouten bevatten.",
+            "savedOn": "Bewaard verhaal van {date}.",
+            "loadingTitle": "Je verhaal wordt geschreven…",
+            "loadingBody": "Dat duurt een paar seconden. Daarna staat het klaar, ook als je offline bent.",
+            "failedTitle": "Je verhaal lukt nu even niet",
+            "failedBody": "Probeer het zo opnieuw. De recaps per titel kun je wel gewoon lezen.",
+            "quotaTitle": "Je verhalen voor vandaag zijn op",
+            "quotaBody": "Morgen kan het weer. De recaps per titel kun je wel lezen.",
+            "offlineTitle": "Je bent offline",
+            "offlineBody": "Je verhaal kan nu niet worden geschreven. De recaps per titel kun je wel lezen.",
+            "emptyTitle": "Nog geen verhaal mogelijk",
+            "emptyBody": "Voor de titels vóór {title} zijn nog geen recaps. Kijk per titel wat er nodig is.",
+            "guestTitle": "Log in voor jouw verhaal",
+            "guestBody": "Met een account schrijven we één verhaal over wat jij zag en miste. Zonder account lees je de recaps per titel.",
+            "signIn": "Inloggen",
+            "retry": "Opnieuw proberen",
+            "perTitle": "Bekijk per titel"
+        },
+        "filter": {
+            "label": "Welke titels",
+            "all": "Alle {n}",
             "missed": "Alleen gemist · {n}"
         },
-        "hint": "Voor mij: de laatste titels die jij zag. Gedetailleerd: alles wat deze titel nodig heeft. Alleen gemist: wat je oversloeg.",
-        "noteForMe": "Bevat alleen titels die je al hebt gezien.",
         "noteUnwatched": "Bevat ook titels die je nog niet zag.",
         "noRecap": "Nog geen recap voor deze titel.",
         "notWatched": "Nog niet gezien",
         "emptyTitle": {
-            "for_me": "Nog niets om op te frissen",
-            "detailed": "Geen voorkennis nodig",
+            "all": "Geen voorkennis nodig",
             "missed": "Niets gemist"
         },
         "empty": {
-            "for_me": "Je hebt vóór {title} nog niets met een recap gezien. Kies Gedetailleerd voor alles wat deze titel nodig heeft.",
-            "detailed": "{title} bouwt niet voort op eerdere titels. Je kunt meteen beginnen.",
+            "all": "{title} bouwt niet voort op eerdere titels. Je kunt meteen beginnen.",
             "missed": "Je hebt niets gemist van wat {title} nodig heeft."
         },
         "done": "Klaar"
