@@ -158,7 +158,19 @@
             "all": "{title} لا يعتمد على أعمال سابقة. يمكنك البدء فورًا.",
             "missed": "لم يفتك شيء مما يعتمد عليه {title}."
         },
-        "done": "تم"
+        "done": "تم",
+        "clips": {
+            "heading": "لحظات مفصلية",
+            "count": "مقطع رسمي واحد | {n} مقاطع رسمية",
+            "listLabel": "مقاطع من {title}",
+            "play": "تشغيل المقطع: {label}",
+            "frameTitle": "مقطع: {label}",
+            "source": "مقطع رسمي · {channel}",
+            "watchOnYoutube": "على YouTube",
+            "watchOnYoutubeLabel": "شاهد {label} على YouTube",
+            "offline": "تحتاج إلى اتصال بالإنترنت لمشاهدة المقاطع.",
+            "note": "مقاطع من قنوات رسمية على YouTube."
+        }
     },
     "trailer": {
         "label": "إعلان {title}",

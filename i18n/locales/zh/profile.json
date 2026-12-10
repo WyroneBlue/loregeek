@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "其他方",
-                    "body": "你的设备会直接从 TMDB 加载海报和背景图；只有在你点击播放时，才会从 YouTube（youtube-nocookie.com，属于 Google）加载预告片。通过 Google 或 Apple 登录会经过这些公司。它们会看到你的 IP 地址，并遵循各自的隐私政策。日历和购票按钮只会打开一个链接，我们不会随之发送任何关于你的数据。"
+                    "body": "你的设备会直接从 TMDB 加载海报和背景图；只有在你点击播放时，才会从 YouTube（youtube-nocookie.com，属于 Google）加载预告片或片段。通过 Google 或 Apple 登录会经过这些公司。它们会看到你的 IP 地址，并遵循各自的隐私政策。日历和购票按钮只会打开一个链接，我们不会随之发送任何关于你的数据。"
                 },
                 "android": {
                     "title": "在 Android 上",

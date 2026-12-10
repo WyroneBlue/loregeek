@@ -270494,6 +270494,3282 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "JGBD2",
+          "x": 0,
+          "y": 90000,
+          "name": "Section · RECAP · CLIPS",
+          "fill": "$accent-soft",
+          "cornerRadius": 10,
+          "padding": [
+            16,
+            24
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "I9R95k",
+              "name": "Label",
+              "fill": "$accent",
+              "content": "RECAP · CLIPS (OFFICIËLE YOUTUBE-CLIPS)",
+              "fontFamily": "$font-display",
+              "fontSize": 34,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "b0xGyI",
+          "x": 0,
+          "y": 90140,
+          "name": "Mobile · Recap · Per titel met clips",
+          "clip": true,
+          "width": 390,
+          "height": 1223,
+          "fill": "#04060C",
+          "layout": "vertical",
+          "justifyContent": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "E66lY",
+              "name": "Sheet",
+              "width": "fill_container",
+              "fill": "$bg-raised",
+              "cornerRadius": [
+                20,
+                20,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                12,
+                16,
+                24,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gCF1H",
+                  "name": "Handle wrap",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "ts5o9",
+                      "name": "Handle",
+                      "fill": "$border-strong",
+                      "width": 36,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YhrlQ",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lwgKD",
+                      "name": "Title",
+                      "fill": "$text",
+                      "content": "WAT VOORAF GING",
+                      "fontFamily": "$font-display",
+                      "fontSize": 26,
+                      "fontWeight": "800",
+                      "letterSpacing": 0.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "KvVrT",
+                      "name": "Sub",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Voor Avengers: Doomsday · 6 min lezen",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k2ssLo",
+                  "name": "Tabs",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$surface-2",
+                  "cornerRadius": "$r-control",
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cZaKP",
+                      "name": "Tab Jouw verhaal",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 8,
+                      "stroke": "#00000000",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "j4ZBse",
+                          "name": "Text",
+                          "fill": "$text-muted",
+                          "content": "Jouw verhaal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gBFV5",
+                      "name": "Tab Per titel",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Rwxlj",
+                          "name": "Text",
+                          "fill": "$text",
+                          "content": "Per titel",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jZz4d",
+                  "name": "Filter Row",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TYHyq",
+                      "name": "Filter Alles",
+                      "fill": "$surface",
+                      "cornerRadius": 999,
+                      "stroke": "$border-strong",
+                      "strokeWidth": 1,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N9jo0",
+                          "name": "Filter Alles Label",
+                          "fill": "$text",
+                          "content": "Alle 29",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GQqcP",
+                      "name": "Filter Gemist",
+                      "cornerRadius": 999,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Tk42x",
+                          "name": "Filter Gemist Label",
+                          "fill": "$text-2",
+                          "content": "Alleen gemist · 1",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z4kRq",
+                  "name": "Recap List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tQmiG",
+                      "name": "Recap Avengers: Infinity War",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "gKlqc",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/avengers-infinity-war-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 48,
+                          "height": 72
+                        },
+                        {
+                          "type": "frame",
+                          "id": "E5AoR",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "suVfj",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Avengers: Infinity War",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dGBzz",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Thanos verzamelt de zes Infinity Stones en wist met één knip de helft van al het leven uit.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "J5pRF",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                6,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "IohsM",
+                                  "name": "Clip Thanos knipt met zijn vingers",
+                                  "width": "fill_container",
+                                  "gap": 10,
+                                  "padding": [
+                                    6,
+                                    0
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "nmkvQ",
+                                      "name": "Play Dot",
+                                      "width": 28,
+                                      "height": 28,
+                                      "fill": "$accent-soft",
+                                      "cornerRadius": 14,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "B7hZE",
+                                          "name": "Play Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$accent"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "A5DOA",
+                                      "name": "Clip Label",
+                                      "fill": "$text",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Thanos knipt met zijn vingers",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h1HOa",
+                      "name": "Recap Avengers: Endgame",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "e4YSL",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/avengers-endgame-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 48,
+                          "height": 72
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nddHF",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m9yjG",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Avengers: Endgame",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "BscZw",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Vijf jaar later reizen de Avengers door de tijd om de Stones terug te halen en Thanos te verslaan.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "n60pWm",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                6,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Plaxc",
+                                  "name": "Clip Player",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "padding": [
+                                    4,
+                                    0,
+                                    8,
+                                    0
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "UwPpe",
+                                      "name": "Video",
+                                      "clip": true,
+                                      "width": "fill_container",
+                                      "height": 166,
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "images/avengers-endgame-backdrop.jpg",
+                                        "mode": "cover"
+                                      },
+                                      "cornerRadius": "$r-card",
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "EK6b9",
+                                          "name": "Play",
+                                          "width": 52,
+                                          "height": 52,
+                                          "fill": "#070A12CC",
+                                          "cornerRadius": 26,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "z8QPY",
+                                              "name": "Play Icon",
+                                              "width": 22,
+                                              "height": 22,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$text"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "dSS2z",
+                                      "name": "Clip Meta",
+                                      "width": "fill_container",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "EobRH",
+                                          "name": "Clip Meta Text",
+                                          "width": "fill_container",
+                                          "layout": "vertical",
+                                          "gap": 2,
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "V1Mars",
+                                              "name": "Clip Label",
+                                              "fill": "$text",
+                                              "textGrowth": "fixed-width",
+                                              "width": "fill_container",
+                                              "content": "Captain America tilt Mjölnir op",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "600"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "RzTFz",
+                                              "name": "Clip Source",
+                                              "fill": "$text-muted",
+                                              "content": "Officiële clip · Marvel Entertainment",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 12,
+                                              "fontWeight": "normal"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "TUDkH",
+                                          "name": "YouTube Link",
+                                          "gap": 4,
+                                          "padding": [
+                                            8,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "bU6kE",
+                                              "name": "YouTube Label",
+                                              "fill": "$text-2",
+                                              "content": "Op YouTube",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 12,
+                                              "fontWeight": "600"
+                                            },
+                                            {
+                                              "type": "icon",
+                                              "id": "ja5li",
+                                              "name": "External Icon",
+                                              "width": 14,
+                                              "height": 14,
+                                              "icon": "arrow-up-right",
+                                              "library": "lucide",
+                                              "fill": "$text-2"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "KefVO",
+                                  "name": "Clip Portalen: iedereen keert terug",
+                                  "width": "fill_container",
+                                  "gap": 10,
+                                  "padding": [
+                                    6,
+                                    0
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "eh2xl",
+                                      "name": "Play Dot",
+                                      "width": 28,
+                                      "height": 28,
+                                      "fill": "$accent-soft",
+                                      "cornerRadius": 14,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "Ey3xs",
+                                          "name": "Play Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$accent"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "uUFmW",
+                                      "name": "Clip Label",
+                                      "fill": "$text",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Portalen: iedereen keert terug",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LLzpx",
+                      "name": "Recap Spider-Man: No Way Home",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "PZrXC",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/spider-man-no-way-home-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 48,
+                          "height": 72
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zUSpq",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uuTZv",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Spider-Man: No Way Home",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rJY7C",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Een mislukte spreuk van Strange haalt schurken en twee andere Spider-Men uit andere universums.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZgQbO",
+                              "name": "Not Watched",
+                              "fill": "$accent",
+                              "content": "Nog niet gezien",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "a6WuHa",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                6,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "c2qvyt",
+                                  "name": "Clip De drie Spider-Men ontmoeten elkaar",
+                                  "width": "fill_container",
+                                  "gap": 10,
+                                  "padding": [
+                                    6,
+                                    0
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "kFhn5",
+                                      "name": "Play Dot",
+                                      "width": 28,
+                                      "height": 28,
+                                      "fill": "$accent-soft",
+                                      "cornerRadius": 14,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "BnICX",
+                                          "name": "Play Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$accent"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Isi9b",
+                                      "name": "Clip Label",
+                                      "fill": "$text",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "De drie Spider-Men ontmoeten elkaar",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qkY1D",
+                      "name": "Recap Loki · Seizoen 2",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "t0XPV",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/loki-backdrop.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 48,
+                          "height": 72
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tLxbu",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q4kxqu",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Loki · Seizoen 2",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "K5KvV2",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Loki neemt de plaats in van He Who Remains en houdt de tijdlijnen bij elkaar.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "pmZUg",
+                  "name": "Note",
+                  "fill": "$text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Bevat ook titels die je nog niet zag.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "ruV8z",
+                  "type": "ref",
+                  "ref": "SUWjo",
+                  "name": "Done",
+                  "width": "fill_container",
+                  "variant": {
+                    "kind": "secondary"
+                  },
+                  "descendants": {
+                    "QaCyH": {
+                      "content": "Klaar"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "eBQ4x",
+          "x": 470,
+          "y": 90140,
+          "name": "Mobile · Recap · Jouw verhaal met clips",
+          "clip": true,
+          "width": 390,
+          "height": 1260,
+          "fill": "#04060C",
+          "layout": "vertical",
+          "justifyContent": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "irLrN",
+              "name": "Sheet",
+              "width": "fill_container",
+              "fill": "$bg-raised",
+              "cornerRadius": [
+                20,
+                20,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                12,
+                16,
+                24,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GTYjw",
+                  "name": "Handle wrap",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "isS4i",
+                      "name": "Handle",
+                      "fill": "$border-strong",
+                      "width": 36,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "wcKP0",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ueh18",
+                      "name": "Title",
+                      "fill": "$text",
+                      "content": "WAT VOORAF GING",
+                      "fontFamily": "$font-display",
+                      "fontSize": 26,
+                      "fontWeight": "800",
+                      "letterSpacing": 0.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "EfkhI",
+                      "name": "Sub",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Voor Avengers: Infinity War · 3 min lezen",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "L0qA8h",
+                  "name": "Tabs",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$surface-2",
+                  "cornerRadius": "$r-control",
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "XeZlK",
+                      "name": "Tab Jouw verhaal",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Jm1mo",
+                          "name": "Text",
+                          "fill": "$text",
+                          "content": "Jouw verhaal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jry8v",
+                      "name": "Tab Per titel",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "cornerRadius": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "R9IAN",
+                          "name": "Text",
+                          "fill": "$text-muted",
+                          "content": "Per titel",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uhQGq",
+                  "name": "Spoiler line",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "H3gpa",
+                      "name": "Spoiler Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "eye",
+                      "library": "lucide",
+                      "fill": "$text-muted"
+                    },
+                    {
+                      "type": "text",
+                      "id": "F7exUD",
+                      "name": "Spoiler Text",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Bevat spoilers van 2 titels die je nog niet zag: Age of Ultron en Black Panther.",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SNbFZ",
+                  "name": "Story",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SBIvY",
+                      "name": "Part The Avengers, Winter Soldier, Guardians",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "I1smE",
+                          "name": "Part Label",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pDoUl",
+                              "name": "Chip",
+                              "fill": "$surface-2",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Nn5la",
+                                  "name": "Chip Label",
+                                  "fill": "$text-muted",
+                                  "content": "GEZIEN",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "qw9bl",
+                              "name": "Part Titles",
+                              "fill": "$text-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The Avengers, Winter Soldier, Guardians",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "m2ToMS",
+                          "name": "Part Body",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Je weet nog hoe Loki met de Chitauri New York aanviel en de Avengers voor het eerst samen vochten. Zijn scepter bleek een Infinity Stone te bevatten: de Mind Stone. Later leerde je de Guardians kennen en zag je S.H.I.E.L.D. vallen.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "W72mK",
+                          "name": "Part Clips",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "padding": [
+                            2,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yQXBS",
+                              "name": "Clip De Avengers verzamelen zich in New York",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "padding": [
+                                6,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "nM5Bn",
+                                  "name": "Play Dot",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": 14,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "u2HZ1",
+                                      "name": "Play Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "play",
+                                      "library": "lucide",
+                                      "fill": "$text-2"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zOERY",
+                                  "name": "Clip Label",
+                                  "fill": "$text-2",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "De Avengers verzamelen zich in New York",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Mehyl",
+                      "name": "Part Age of Ultron",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "l4J6b",
+                          "name": "Part Label",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xFhOj",
+                              "name": "Chip",
+                              "fill": "$accent-soft",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sX9NV",
+                                  "name": "Chip Label",
+                                  "fill": "$accent",
+                                  "content": "GEMIST",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "MVqXP",
+                              "name": "Part Titles",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Age of Ultron",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "A729jq",
+                          "name": "Part Body",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Hier begint wat je miste. Tony bouwt met de scepter de AI Ultron om de aarde te beschermen, maar Ultron keert zich tegen de mensheid. Uit de Mind Stone ontstaat Vision, die zich bij de Avengers aansluit. De tweeling Wanda en Pietro Maximoff kiest ook hun kant; Pietro overleeft de laatste strijd niet. Hulk verdwijnt in een Quinjet en Thor krijgt visioenen over de Infinity Stones.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VPvzC",
+                          "name": "Part Clips",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "padding": [
+                            2,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "J4eN5T",
+                              "name": "Clip Ultron neemt het woord",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "padding": [
+                                6,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "AEQh9",
+                                  "name": "Play Dot",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 14,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "l2Z3UF",
+                                      "name": "Play Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "play",
+                                      "library": "lucide",
+                                      "fill": "$accent"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bkwkk",
+                                  "name": "Clip Label",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Ultron neemt het woord",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yhNux",
+                              "name": "Clip Vision tilt Mjölnir op",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "padding": [
+                                6,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "e1Q1MF",
+                                  "name": "Play Dot",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 14,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "FcMI9",
+                                      "name": "Play Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "play",
+                                      "library": "lucide",
+                                      "fill": "$accent"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "U7Yq4",
+                                  "name": "Clip Label",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vision tilt Mjölnir op",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hOzqi",
+                      "name": "Part Civil War, Doctor Strange, Ragnarok",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cYGWY",
+                          "name": "Part Label",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zJy1u",
+                              "name": "Chip",
+                              "fill": "$surface-2",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "G1L2TJ",
+                                  "name": "Chip Label",
+                                  "fill": "$text-muted",
+                                  "content": "GEZIEN",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "YGsPO",
+                              "name": "Part Titles",
+                              "fill": "$text-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Civil War, Doctor Strange, Ragnarok",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "XKP6m",
+                          "name": "Part Body",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Daarna zag je hoe de Sokovia Accords de Avengers uit elkaar dreven: Tony en Steve staan sindsdien tegenover elkaar. Doctor Strange werd de bewaker van de Time Stone en Thor verloor Asgard.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j7VNAb",
+                          "name": "Part Clips",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "padding": [
+                            2,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "MqR5n",
+                              "name": "Clip Het gevecht op het vliegveld",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "padding": [
+                                6,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "q9eH5",
+                                  "name": "Play Dot",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": 14,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "rfDqo",
+                                      "name": "Play Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "play",
+                                      "library": "lucide",
+                                      "fill": "$text-2"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aODKU",
+                                  "name": "Clip Label",
+                                  "fill": "$text-2",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Het gevecht op het vliegveld",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UxA1G",
+                      "name": "Part Black Panther",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QYcuu",
+                          "name": "Part Label",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cghbp",
+                              "name": "Chip",
+                              "fill": "$accent-soft",
+                              "cornerRadius": 4,
+                              "padding": [
+                                2,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "P6jPi",
+                                  "name": "Chip Label",
+                                  "fill": "$accent",
+                                  "content": "GEMIST",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "VM0su",
+                              "name": "Part Titles",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Black Panther",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "WyiHW",
+                          "name": "Part Body",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Wat je nog niet weet: T'Challa wordt koning van Wakanda, het verborgen land dat op vibranium is gebouwd. Na een strijd om de troon met zijn neef Killmonger besluit hij Wakanda voor de rest van de wereld te openen.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "B735IE",
+                          "name": "Part Clips",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "padding": [
+                            2,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "paD6l",
+                              "name": "Clip T'Challa tegen Killmonger",
+                              "width": "fill_container",
+                              "gap": 10,
+                              "padding": [
+                                6,
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Z0H5d",
+                                  "name": "Play Dot",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 14,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "MmYWU",
+                                      "name": "Play Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "play",
+                                      "library": "lucide",
+                                      "fill": "$accent"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "RcXpr",
+                                  "name": "Clip Label",
+                                  "fill": "$text",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "T'Challa tegen Killmonger",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "noGZT",
+                  "name": "Story Meta",
+                  "width": "fill_container",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    12,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dvVsA",
+                      "name": "Not Covered",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Niet meegenomen: Iron Man en Ant-Man (nog geen recap).",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WhNqA",
+                      "name": "AI Note",
+                      "fill": "$text-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Geschreven met AI op basis van onze recaps. Kan fouten bevatten.",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "U6W7bm",
+                  "type": "ref",
+                  "ref": "SUWjo",
+                  "name": "Done",
+                  "width": "fill_container",
+                  "variant": {
+                    "kind": "secondary"
+                  },
+                  "descendants": {
+                    "QaCyH": {
+                      "content": "Klaar"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "L44A3",
+          "x": 940,
+          "y": 90140,
+          "name": "Mobile · Titelpagina · Filmrecap met sleutelmomenten",
+          "clip": true,
+          "width": 390,
+          "height": 620,
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 28,
+          "padding": [
+            24,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "f4Cyx",
+              "name": "Movie Recap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QoRSW",
+                  "name": "Heading",
+                  "fill": "$text",
+                  "content": "FILMRECAP",
+                  "fontFamily": "$font-poster",
+                  "fontSize": 24,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "text",
+                  "id": "rtgkJ",
+                  "name": "Recap Body",
+                  "fill": "$text",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Thanos verzamelt alle zes Infinity Stones om de helft van al het leven in het universum uit te wissen. De Avengers, de Guardians en hun bondgenoten proberen hem op meerdere plekken tegelijk te stoppen, maar falen.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "UjKbM",
+                  "name": "Events Heading",
+                  "fill": "$text-2",
+                  "content": "Wat er gebeurt",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "p2Eh58",
+                  "name": "Events",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zznXN",
+                      "name": "Event",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "pz2BX",
+                          "name": "Event Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "corner-down-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "G897j",
+                          "name": "Event Text",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Thanos doodt Loki en Heimdall",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z64sFH",
+                      "name": "Event",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Qzrmr",
+                          "name": "Event Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "corner-down-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tSD39",
+                          "name": "Event Text",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Gamora sterft: Thanos offert haar voor de Soul Stone",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pUlC6",
+                      "name": "Event",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ssx4N",
+                          "name": "Event Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "corner-down-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "OUI5A",
+                          "name": "Event Text",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Doctor Strange geeft de Time Stone vrijwillig aan Thanos",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "egkGJ",
+                      "name": "Event",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Z8q43B",
+                          "name": "Event Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "corner-down-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "i87d23",
+                          "name": "Event Text",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Vision sterft als de Mind Stone uit hem wordt gerukt",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gC43c",
+                      "name": "Event",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "U2Usq",
+                          "name": "Event Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "corner-down-right",
+                          "library": "lucide",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jazNC",
+                          "name": "Event Text",
+                          "fill": "$text-2",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "De Snap: de helft van al het leven verdwijnt",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "phs1d",
+                  "name": "Moments",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "X0ABp",
+                      "name": "Moments Head",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        4,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f84Qa2",
+                          "name": "Moments Heading",
+                          "fill": "$text",
+                          "content": "Sleutelmomenten",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "EnDX0",
+                          "name": "Moments Count",
+                          "fill": "$text-muted",
+                          "content": "2 officiële clips",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X553z",
+                      "name": "Clip Thanos knipt met zijn vingers",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        6,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TgDdK",
+                          "name": "Play Dot",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$accent-soft",
+                          "cornerRadius": 14,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "bie5L",
+                              "name": "Play Icon",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "play",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ga7kO",
+                          "name": "Clip Label",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Thanos knipt met zijn vingers",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y8CyrZ",
+                      "name": "Clip Thor arriveert in Wakanda",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        6,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "W5qFA",
+                          "name": "Play Dot",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$accent-soft",
+                          "cornerRadius": 14,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "i4xPPV",
+                              "name": "Play Icon",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "play",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "q35lL",
+                          "name": "Clip Label",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Thor arriveert in Wakanda",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "t50Fb",
+                  "name": "Source",
+                  "fill": "$text-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Onze recap, niet met AI geschreven. Clips van officiële Marvel-kanalen op YouTube.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pd48L",
+          "x": 1410,
+          "y": 90140,
+          "name": "Desktop · Recap dialoog · Per titel met clips",
+          "clip": true,
+          "width": 1440,
+          "height": 1400,
+          "fill": "#04060C",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Yqpj2",
+              "name": "Dialog",
+              "width": 640,
+              "fill": "$bg-raised",
+              "cornerRadius": "$r-sheet",
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 20,
+              "padding": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xhHUn",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "pIXVm",
+                      "name": "Text",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kN5fB",
+                          "name": "Title",
+                          "fill": "$text",
+                          "content": "WAT VOORAF GING",
+                          "fontFamily": "$font-display",
+                          "fontSize": 29,
+                          "fontWeight": "800",
+                          "letterSpacing": 0.5
+                        },
+                        {
+                          "type": "text",
+                          "id": "XEkT4",
+                          "name": "Sub",
+                          "fill": "$text-muted",
+                          "content": "Voor Avengers: Doomsday · 6 min lezen",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "P4FaE",
+                      "name": "Close",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uoKHm",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iCZtx",
+                  "name": "Tabs",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$surface-2",
+                  "cornerRadius": "$r-control",
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "IJMax",
+                      "name": "Tab Jouw verhaal",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z7j7q7",
+                          "name": "Text",
+                          "fill": "$text-muted",
+                          "content": "Jouw verhaal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tqN0B",
+                      "name": "Tab Per titel",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sG33f",
+                          "name": "Text",
+                          "fill": "$text",
+                          "content": "Per titel",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oU6Ll",
+                  "name": "Filter Row",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "imS1B",
+                      "name": "Filter Alles",
+                      "fill": "$surface",
+                      "cornerRadius": 999,
+                      "stroke": "$border-strong",
+                      "strokeWidth": 1,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I7oxzK",
+                          "name": "Filter Alles Label",
+                          "fill": "$text",
+                          "content": "Alle 29",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x6bbCq",
+                      "name": "Filter Gemist",
+                      "cornerRadius": 999,
+                      "stroke": "$border",
+                      "strokeWidth": 1,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oYE4c",
+                          "name": "Filter Gemist Label",
+                          "fill": "$text-2",
+                          "content": "Alleen gemist · 1",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "alXNc",
+                  "name": "Recap List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 22,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vzqUk",
+                      "name": "Recap Avengers: Infinity War",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "XLar2",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/avengers-infinity-war-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 56,
+                          "height": 84
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IwQUB",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "n74cNJ",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Avengers: Infinity War",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "p3As1",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Thanos verzamelt de zes Infinity Stones en wist met één knip de helft van al het leven uit.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "I1DLQe",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                4,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Yt2m4",
+                                  "name": "Clip Pair",
+                                  "width": "fill_container",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "KMDDN",
+                                      "name": "Clip Thanos knipt met zijn vingers",
+                                      "width": "fill_container",
+                                      "gap": 10,
+                                      "padding": [
+                                        6,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "oaMVE",
+                                          "name": "Play Dot",
+                                          "width": 28,
+                                          "height": 28,
+                                          "fill": "$accent-soft",
+                                          "cornerRadius": 14,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "UiJxd",
+                                              "name": "Play Icon",
+                                              "width": 13,
+                                              "height": 13,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$accent"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "x0gyKF",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Thanos knipt met zijn vingers",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "X2ydo",
+                                      "name": "Clip Thor arriveert in Wakanda",
+                                      "width": "fill_container",
+                                      "gap": 10,
+                                      "padding": [
+                                        6,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "pp9VL",
+                                          "name": "Play Dot",
+                                          "width": 28,
+                                          "height": 28,
+                                          "fill": "$accent-soft",
+                                          "cornerRadius": 14,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "L7y0OC",
+                                              "name": "Play Icon",
+                                              "width": 13,
+                                              "height": 13,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$accent"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "VcCrF",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Thor arriveert in Wakanda",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "px79Q",
+                      "name": "Recap Avengers: Endgame",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "J22nxr",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/avengers-endgame-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 56,
+                          "height": 84
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xYXtX",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vp6kZ",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Avengers: Endgame",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "e6gFVD",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Vijf jaar later reizen de Avengers door de tijd om de Stones terug te halen en Thanos te verslaan.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rEhZN",
+                              "name": "Clip Player",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "padding": [
+                                8,
+                                0,
+                                4,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "E7NrFO",
+                                  "name": "Video",
+                                  "clip": true,
+                                  "width": "fill_container",
+                                  "height": 288,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/avengers-endgame-backdrop.jpg",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": "$r-card",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "OYhBw",
+                                      "name": "Play",
+                                      "width": 64,
+                                      "height": 64,
+                                      "fill": "#070A12CC",
+                                      "cornerRadius": 32,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "CYj4u",
+                                          "name": "Play Icon",
+                                          "width": 28,
+                                          "height": 28,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$text"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "QhpSx",
+                                  "name": "Clip Meta",
+                                  "width": "fill_container",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "y7aIl",
+                                      "name": "Clip Meta Text",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 2,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Ggr0C",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "content": "Captain America tilt Mjölnir op",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "JPCkU",
+                                          "name": "Clip Source",
+                                          "fill": "$text-muted",
+                                          "content": "Officiële clip · Marvel Entertainment",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 12,
+                                          "fontWeight": "normal"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "DPQZ2",
+                                      "name": "YouTube Link",
+                                      "gap": 4,
+                                      "padding": [
+                                        8,
+                                        4
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "S5QLP",
+                                          "name": "YouTube Label",
+                                          "fill": "$text-2",
+                                          "content": "Op YouTube",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 13,
+                                          "fontWeight": "600"
+                                        },
+                                        {
+                                          "type": "icon",
+                                          "id": "V7VXZ",
+                                          "name": "External Icon",
+                                          "width": 14,
+                                          "height": 14,
+                                          "icon": "arrow-up-right",
+                                          "library": "lucide",
+                                          "fill": "$text-2"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GIU4n",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                4,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "tJHTi",
+                                  "name": "Clip Pair",
+                                  "width": "fill_container",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Lltpg",
+                                      "name": "Clip Portalen: iedereen keert terug",
+                                      "width": "fill_container",
+                                      "gap": 10,
+                                      "padding": [
+                                        6,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "ZOSOP",
+                                          "name": "Play Dot",
+                                          "width": 28,
+                                          "height": 28,
+                                          "fill": "$accent-soft",
+                                          "cornerRadius": 14,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "pkxdQ",
+                                              "name": "Play Icon",
+                                              "width": 13,
+                                              "height": 13,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$accent"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "c1TF0",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Portalen: iedereen keert terug",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "L3VW1Y",
+                                      "name": "Clip Tony knipt met zijn vingers",
+                                      "width": "fill_container",
+                                      "gap": 10,
+                                      "padding": [
+                                        6,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "Ztc9a",
+                                          "name": "Play Dot",
+                                          "width": 28,
+                                          "height": 28,
+                                          "fill": "$accent-soft",
+                                          "cornerRadius": 14,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "QgiLJ",
+                                              "name": "Play Icon",
+                                              "width": 13,
+                                              "height": 13,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$accent"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "hyREZ",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Tony knipt met zijn vingers",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "A9zLgz",
+                      "name": "Recap Spider-Man: No Way Home",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": "$r-poster",
+                          "id": "FefYB",
+                          "name": "Poster",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/spider-man-no-way-home-poster.jpg",
+                            "mode": "cover"
+                          },
+                          "width": 56,
+                          "height": 84
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tWDpE",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "EHYXu",
+                              "name": "Title",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Spider-Man: No Way Home",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WM5OP",
+                              "name": "Body",
+                              "fill": "$text-2",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Een mislukte spreuk van Strange haalt schurken en twee andere Spider-Men uit andere universums.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Z0i0v1",
+                              "name": "Not Watched",
+                              "fill": "$accent",
+                              "content": "Nog niet gezien",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kaVQv",
+                              "name": "Clips",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "padding": [
+                                4,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "u5DrV",
+                                  "name": "Clip Pair",
+                                  "width": "fill_container",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "CAuy1",
+                                      "name": "Clip De drie Spider-Men ontmoeten elkaar",
+                                      "width": "fill_container",
+                                      "gap": 10,
+                                      "padding": [
+                                        6,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "f5Bwbi",
+                                          "name": "Play Dot",
+                                          "width": 28,
+                                          "height": 28,
+                                          "fill": "$accent-soft",
+                                          "cornerRadius": 14,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "icon",
+                                              "id": "l71LlP",
+                                              "name": "Play Icon",
+                                              "width": 13,
+                                              "height": 13,
+                                              "icon": "play",
+                                              "library": "lucide",
+                                              "fill": "$accent"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "F2D62q",
+                                          "name": "Clip Label",
+                                          "fill": "$text",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "De drie Spider-Men ontmoeten elkaar",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 14,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "hVM45",
+                                      "name": "Clip Spacer",
+                                      "width": "fill_container",
+                                      "height": 1
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "skNot",
+                  "name": "Footer",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ym0zT",
+                      "name": "Note",
+                      "fill": "$text-muted",
+                      "content": "Bevat ook titels die je nog niet zag. Clips van officiële kanalen op YouTube.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "id": "DWe1O",
+                      "type": "ref",
+                      "ref": "SUWjo",
+                      "name": "Done",
+                      "height": 44,
+                      "variant": {
+                        "kind": "secondary"
+                      },
+                      "descendants": {
+                        "QaCyH": {
+                          "content": "Klaar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "onuqt",
+          "x": 940,
+          "y": 90840,
+          "name": "Mobile · Recap · Clips offline",
+          "width": 390,
+          "fill": "$bg-raised",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            20,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "UGUV4",
+              "name": "Recap Avengers: Endgame",
+              "width": "fill_container",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": "$r-poster",
+                  "id": "knqxM",
+                  "name": "Poster",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/avengers-endgame-poster.jpg",
+                    "mode": "cover"
+                  },
+                  "width": 48,
+                  "height": 72
+                },
+                {
+                  "type": "frame",
+                  "id": "oC1pp",
+                  "name": "Text",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "M7qLx",
+                      "name": "Title",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Avengers: Endgame",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UEwrl",
+                      "name": "Body",
+                      "fill": "$text-2",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Vijf jaar later reizen de Avengers door de tijd om de Stones terug te halen en Thanos te verslaan.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k7Eli",
+                      "name": "Clips",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        6,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "y5n1X",
+                          "name": "Clip Portalen: iedereen keert terug",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "padding": [
+                            6,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "chmmz",
+                              "name": "Play Dot",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "$surface-2",
+                              "cornerRadius": 14,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "JzhGu",
+                                  "name": "Play Icon",
+                                  "width": 13,
+                                  "height": 13,
+                                  "icon": "play",
+                                  "library": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Yr7mu",
+                              "name": "Clip Label",
+                              "fill": "$text-muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Captain America tilt Mjölnir op",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s4zsUZ",
+                          "name": "Offline Line",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "gBVWm",
+                              "name": "Offline Icon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "wifi-off",
+                              "library": "lucide",
+                              "fill": "$text-muted"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bxC0i",
+                              "name": "Offline Text",
+                              "fill": "$text-muted",
+                              "content": "Clips kijken kan alleen met internet.",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zaKV2",
+          "x": 2900,
+          "y": 90140,
+          "name": "Note · Recap-clips · gedrag",
+          "width": 760,
+          "fill": "$surface",
+          "cornerRadius": "$r-card",
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 32,
+          "children": [
+            {
+              "type": "text",
+              "id": "up5gW",
+              "name": "Note Title",
+              "fill": "$text",
+              "content": "RECAP-CLIPS · GEDRAG (akkoord 10-12)",
+              "fontFamily": "$font-display",
+              "fontSize": 22,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "JYwaK",
+              "name": "Note Line 1",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "1. Waar: onder elke titel in Per titel, onder de segmenten van Jouw verhaal en als Sleutelmomenten in de filmrecap op de titelpagina. Zolang de filmrecap nog niet gebouwd is, staat het blok los onder de synopsis, achter dezelfde spoilerafdekking.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "tKfJ7",
+              "name": "Note Line 2",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "2. Bron: alleen zelf uitgezochte clips van wereldwijde officiële kanalen (Marvel Entertainment, Spider-Man, Disney+ en andere die een script bevestigt). Geen fan-, regionale of gelicentieerde kanalen. Is er geen officiële clip, dan toont de app niets.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "Z1faA",
+              "name": "Note Line 3",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "3. Volgorde: belangrijkste moment eerst. Per titel hooguit 4. In Jouw verhaal: gemiste segmenten tot 3 clips, geziene segmenten hooguit 1 per titel, gedempt.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "j65TK",
+              "name": "Note Line 4",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "4. Afspelen: een tik vervangt de rij door een speler (16:9) die meteen start; de TMDB-achtergrond staat eronder tot de video laadt. Er is steeds maar één speler; de vorige sluit. De speler verdwijnt bij een tabwissel, een filterwissel en bij sluiten. De iframe (youtube-nocookie) laadt pas na de tik.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "se5a2",
+              "name": "Note Line 5",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "5. Beeld voor het afspelen: de TMDB-achtergrond van de titel, nooit een YouTube-thumbnail. Er gaat niets naar Google tot iemand op afspelen tikt.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "s72sQS",
+              "name": "Note Line 6",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "6. Onder de speler: het label, 'Officiële clip · <kanaal>' en altijd een link naar YouTube, want sommige video's mogen niet ingesloten worden of zijn per land geblokkeerd.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "F8fqp",
+              "name": "Note Line 7",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "7. Spoilers: het openen van Wat vooraf ging is de toestemming, net als bij de tekst. Op de titelpagina afgedekt zolang de titel niet als gezien staat. We tonen alleen ons eigen label, nooit de YouTube-titel.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "xuZKW",
+              "name": "Note Line 8",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "8. Offline: de rijen zijn uitgeschakeld. In de recap-sheet staat één gedempte regel onderaan in de noot (niet per titel); op de titelpagina staat hij onder de lijst.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "OKVTi",
+              "name": "Note Line 9",
+              "fill": "$text-2",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "9. Desktop: rijen in twee kolommen, speler zo breed als de tekstkolom. Labels zijn Nederlandse data, net als de recaptekst.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
         }
       ]
     }

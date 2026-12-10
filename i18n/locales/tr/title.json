@@ -158,7 +158,19 @@
             "all": "{title} önceki yapımların üzerine kurulu değil. Hemen başlayabilirsin.",
             "missed": "{title} için gereken hiçbir şeyi kaçırmadın."
         },
-        "done": "Tamam"
+        "done": "Tamam",
+        "clips": {
+            "heading": "Önemli anlar",
+            "count": "{n} resmi klip | {n} resmi klip",
+            "listLabel": "{title} klipleri",
+            "play": "Klibi oynat: {label}",
+            "frameTitle": "Klip: {label}",
+            "source": "Resmi klip · {channel}",
+            "watchOnYoutube": "YouTube'da",
+            "watchOnYoutubeLabel": "{label} klibini YouTube'da izle",
+            "offline": "Klipleri izlemek için internet bağlantısı gerekir.",
+            "note": "YouTube'daki resmi kanallardan klipler."
+        }
     },
     "trailer": {
         "label": "{title} fragmanı",

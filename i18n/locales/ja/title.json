@@ -158,7 +158,19 @@
             "all": "{title}は前の作品とつながっていません。すぐに観始められます。",
             "missed": "{title}につながる作品で見逃したものはありません。"
         },
-        "done": "完了"
+        "done": "完了",
+        "clips": {
+            "heading": "名場面",
+            "count": "公式クリップ {n} 本",
+            "listLabel": "{title} のクリップ",
+            "play": "クリップを再生: {label}",
+            "frameTitle": "クリップ: {label}",
+            "source": "公式クリップ · {channel}",
+            "watchOnYoutube": "YouTube で見る",
+            "watchOnYoutubeLabel": "{label} を YouTube で見る",
+            "offline": "クリップの視聴にはインターネット接続が必要です。",
+            "note": "YouTube の公式チャンネルのクリップです。"
+        }
     },
     "trailer": {
         "label": "{title}の予告編",

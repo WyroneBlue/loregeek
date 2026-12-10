@@ -180,6 +180,17 @@
                         </UiSpoilerCover>
                     </section>
 
+                    <!-- Key moments (RECAP · CLIPS): official clips of this title, behind the same cover and reveal as the synopsis. -->
+                    <section v-if="!isUpcoming && ownMoments.length > 0" class="flex flex-col gap-3" aria-labelledby="moments-heading" data-testid="moments-section">
+                        <div class="flex items-baseline gap-2">
+                            <h2 id="moments-heading" class="type-display text-[1.375rem] leading-none text-fg desktop:text-[1.625rem]">{{ $t('recap.clips.heading') }}</h2>
+                            <span class="text-meta text-fg-muted">{{ $t('recap.clips.count', { n: ownMoments.length }, ownMoments.length) }}</span>
+                        </div>
+                        <UiSpoilerCover :covered="isCovered(title.slug)" :body="coverBody" data-testid="moments-cover" @reveal="reveal(title.slug)">
+                            <TitleClipList v-model:active-key="activeMoment" :items="ownMoments" :label="$t('recap.clips.listLabel', { title: shortName })" />
+                        </UiSpoilerCover>
+                    </section>
+
                     <!-- Locations (DsG3b / w6tAG): after the summary on mobile and tablet; in the aside on desktop. -->
                     <LocationsBlock v-if="!isDesktopLayout" :slug="title.slug" />
 
@@ -307,6 +318,12 @@ watch(slug, () => {
 
 const status = computed(() => progress.statusOf(slug.value))
 const isUpcoming = computed(() => title.value?.release_status !== 'released')
+const keyMoments = useKeyMoments()
+const ownMoments = computed(() => (title.value ? keyMoments.forTitle(title.value.slug) : []))
+const activeMoment = ref<string | null>(null)
+watch(() => title.value?.slug, () => {
+    activeMoment.value = null
+})
 /** Trailer and watch links sit next to the buttons on desktop while the title is still open. */
 const linksInline = computed(() => !isUpcoming.value && status.value !== 'watched')
 

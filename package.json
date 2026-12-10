@@ -21,7 +21,8 @@
     "test:e2e": "playwright test",
     "lint:all": "eslint .",
     "db:seed": "tsx scripts/seed.ts",
-    "db:check-rls": "tsx scripts/check-rls.ts"
+    "db:check-rls": "tsx scripts/check-rls.ts",
+    "clips:check": "tsx scripts/verify-clips.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

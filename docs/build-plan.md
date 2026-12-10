@@ -285,7 +285,7 @@
 - **Logic:**
   - One primary action per state.
   - Recap default is "Voor mij" and never auto-switches (remove the jump to `detailed`). **Replaced 2026-12-02 by "Jouw verhaal"**, see the decision under phase 6.
-  - Trailers: only Trailer and Teaser.
+  - Trailers: only Trailer and Teaser. **Amended 2026-12-10:** curated scene clips from allowlisted official channels appear in the recap surfaces and as "Sleutelmomenten" on the title page (`data/key-moments.json`, `shared/catalog/clips.ts`, checked with `npm run clips:check`); the TMDB trailer feed still never shows clips.
   - Director and cast from TMDB credits.
   - Retcon block only when this title and all mentioned titles are watched.
   - Release-day hero uses a typographic title card until the user reaches that phase.
@@ -453,7 +453,7 @@
 | Director and cast from TMDB credits | 3 |
 | Retcon block visibility; Brand New Day note | 0, 3 |
 | Recap default "Voor mij" (replaced by "Jouw verhaal", 2026-12-02) | 3 |
-| Trailers: Trailer and Teaser only | 3 |
+| Trailers: Trailer and Teaser only (recap clips curated, 2026-12-10) | 3 |
 | Release-day hero without characters | 3 |
 | `profiles`: `display_name`, username rules, avatar = poster | 1, 4, 5 |
 | Notification preferences | 1, 8 |

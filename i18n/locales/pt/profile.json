@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Outras partes",
-                    "body": "Seu aparelho carrega pôsteres e fundos diretamente do TMDB, e um trailer do YouTube (youtube-nocookie.com, do Google) só quando você aperta o play. Entrar com Google ou Apple passa por essas empresas. Elas veem seu endereço IP e seguem suas próprias políticas de privacidade. Os botões de agenda e de ingressos só abrem um link; não enviamos dados sobre você."
+                    "body": "Seu aparelho carrega pôsteres e fundos diretamente do TMDB, e um trailer ou clipe do YouTube (youtube-nocookie.com, do Google) só quando você aperta o play. Entrar com Google ou Apple passa por essas empresas. Elas veem seu endereço IP e seguem suas próprias políticas de privacidade. Os botões de agenda e de ingressos só abrem um link; não enviamos dados sobre você."
                 },
                 "android": {
                     "title": "No Android",

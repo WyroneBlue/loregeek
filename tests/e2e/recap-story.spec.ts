@@ -179,6 +179,33 @@ test.describe('mobile 390', () => {
     })
 })
 
+test.describe('clips in the story', () => {
+    test.use({ viewport: { width: 390, height: 844 } })
+
+    test('a missed segment shows its official clip; a segment without clips shows none', async ({ page }) => {
+        await stubRecapApi(page, true, [{ status: 200, body: { ...STORY, story: {
+            segments: [
+                { kind: 'seen', slugs: ['the-avengers'], text: 'Je weet nog hoe Loki New York aanviel.' },
+                { kind: 'missed', slugs: ['avengers-infinity-war'], text: 'Thanos verzamelt de Stones en knipt.' },
+            ],
+            missed: ['avengers-infinity-war'],
+            notCovered: [],
+        } } }])
+        await page.route(/youtube-nocookie\.com/, route => route.fulfill({ status: 200, contentType: 'text/html', body: '' }))
+        await signIn(page, '/title/avengers-endgame')
+        await page.getByTestId('open-recap').click()
+        const story = recap(page).getByTestId('recap-story')
+        await expect(story.locator('section').nth(0).getByTestId('clip-list')).toHaveCount(0)
+        const missed = story.locator('section').nth(1)
+        await missed.getByRole('button', { name: 'Speel clip: Thanos knipt met zijn vingers' }).click()
+        await expect(missed.getByTestId('video-iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/8BLyXCJis_I/)
+        await expect(recap(page).getByTestId('recap-note')).toContainText('Clips van officiële kanalen op YouTube.')
+
+        await recap(page).getByRole('radio', { name: 'Per titel' }).click()
+        await expect(recap(page).getByTestId('video-iframe')).toHaveCount(0)
+    })
+})
+
 test.describe('desktop 1280', () => {
     test.use({ viewport: { width: 1280, height: 900 } })
 

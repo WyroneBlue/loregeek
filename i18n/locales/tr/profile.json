@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Diğer taraflar",
-                    "body": "Cihazın posterleri ve arka planları doğrudan TMDB'den, fragmanı ise yalnızca oynat'a bastığında YouTube'dan (youtube-nocookie.com, Google'a ait) yükler. Google veya Apple ile giriş bu şirketler üzerinden yapılır. Onlar IP adresini görür ve kendi gizlilik politikalarına tabidir. Takvim ve bilet düğmeleri yalnızca bir bağlantı açar; seninle ilgili hiçbir veri göndermeyiz."
+                    "body": "Cihazın posterleri ve arka planları doğrudan TMDB'den, fragmanı veya klibi ise yalnızca oynat'a bastığında YouTube'dan (youtube-nocookie.com, Google'a ait) yükler. Google veya Apple ile giriş bu şirketler üzerinden yapılır. Onlar IP adresini görür ve kendi gizlilik politikalarına tabidir. Takvim ve bilet düğmeleri yalnızca bir bağlantı açar; seninle ilgili hiçbir veri göndermeyiz."
                 },
                 "android": {
                     "title": "Android'de",

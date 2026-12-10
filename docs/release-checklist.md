@@ -75,6 +75,7 @@ Loregeek linkt alleen naar de website van SpoilerGuard; er worden geen gegevens 
 
 ## Content sign-off
 
+- [ ] `npm run clips:check`: elke recap-clip in `data/key-moments.json` bestaat nog, mag ingesloten worden en komt van een toegestaan officieel kanaal. Een dode clip blijft tot de volgende release in een geïnstalleerde Android-build staan.
 - [x] Statustabel bovenaan `docs/content-drafts.md`: alle blokken goedgekeurd op 2026-11-27 (gedelegeerd aan Claude door de gebruiker). Concept-label en -noot zijn uit `Document.vue`.
 - [ ] **Laatste release blocker: de twee placeholders invullen**, in alle 9 locales (`i18n/locales/*/profile.json`):
   - `legal.contactPlaceholder` = `[contact e-mail]` (nl/en; per taal vertaald, bv. es `[correo de contacto]`) → het echte contactadres.

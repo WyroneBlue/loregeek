@@ -45,6 +45,13 @@
                             <span :class="['min-w-0 text-sm font-semibold', segment.kind === 'missed' ? 'text-fg' : 'text-fg-muted']">{{ names(segment.slugs) }}</span>
                         </h3>
                         <p :class="segment.kind === 'missed' ? 'text-ui leading-relaxed text-fg' : 'text-sm leading-relaxed text-fg-2'">{{ segment.text }}</p>
+                        <TitleClipList
+                            v-model:active-key="activeClip"
+                            :items="moments.forSegment(segment.slugs, segment.kind)"
+                            :muted="segment.kind === 'seen'"
+                            :offline-note="false"
+                            :label="$t('recap.clips.listLabel', { title: names(segment.slugs) })"
+                        />
                     </section>
                 </article>
 
@@ -86,6 +93,13 @@
                             <p v-if="item.summary" class="text-sm text-fg-2 desktop:text-ui">{{ item.summary }}</p>
                             <p v-else class="text-sm text-fg-muted">{{ $t('recap.noRecap') }}</p>
                             <p v-if="!item.watched" class="text-meta font-medium text-accent">{{ $t('recap.notWatched') }}</p>
+                            <TitleClipList
+                                v-model:active-key="activeClip"
+                                class="pt-1.5"
+                                :items="moments.forTitle(item.slug)"
+                                :offline-note="false"
+                                :label="$t('recap.clips.listLabel', { title: item.title?.title ?? item.slug })"
+                            />
                         </div>
                     </li>
                 </ol>
@@ -142,6 +156,12 @@ const storyTabShown = computed(() => ai.available.value === true)
 
 const tab = ref<RecapTab>(defaultRecapTab(storyTabShown.value))
 const onlyMissed = ref(false)
+const moments = useKeyMoments()
+/** The one clip that plays (design: one player per sheet); closes on tab switch, filter change and close. */
+const activeClip = ref<string | null>(null)
+watch([() => props.open, tab, onlyMissed, slugRef], () => {
+    activeClip.value = null
+})
 
 // Every time the sheet opens it starts on the default tab; after that only the user changes it.
 watch(() => props.open, (isOpen) => {
@@ -214,11 +234,14 @@ const noteLines = computed(() => {
         const lines: string[] = []
         if (story.value.notCovered.length > 0) lines.push(t('recap.story.notCovered', { titles: names(story.value.notCovered) }))
         if (savedAt.value) lines.push(t('recap.story.savedOn', { date: formatDate(savedAt.value, { day: 'numeric', month: 'long' }) }))
+        if (story.value.segments.some(segment => moments.forSegment(segment.slugs, segment.kind).length > 0)) lines.push(t(online.value ? 'recap.clips.note' : 'recap.clips.offline'))
         lines.push(t('recap.story.aiNote'))
         return lines
     }
     const key = recapListNote(listed.value)
-    return key ? [t(`recap.${key}`)] : []
+    const lines = key ? [t(`recap.${key}`)] : []
+    if (listed.value.some(item => moments.forTitle(item.slug).length > 0)) lines.push(t(online.value ? 'recap.clips.note' : 'recap.clips.offline'))
+    return lines
 })
 
 // Signed-in users: the recaps on screen count as read (lore_master badge), in the story too.

@@ -158,7 +158,19 @@
             "all": "{title} bouwt niet voort op eerdere titels. Je kunt meteen beginnen.",
             "missed": "Je hebt niets gemist van wat {title} nodig heeft."
         },
-        "done": "Klaar"
+        "done": "Klaar",
+        "clips": {
+            "heading": "Sleutelmomenten",
+            "count": "{n} officiële clip | {n} officiële clips",
+            "listLabel": "Clips van {title}",
+            "play": "Speel clip: {label}",
+            "frameTitle": "Clip: {label}",
+            "source": "Officiële clip · {channel}",
+            "watchOnYoutube": "Op YouTube",
+            "watchOnYoutubeLabel": "Bekijk {label} op YouTube",
+            "offline": "Clips kijken kan alleen met internet.",
+            "note": "Clips van officiële kanalen op YouTube."
+        }
     },
     "trailer": {
         "label": "Trailer van {title}",

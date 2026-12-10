@@ -62,6 +62,7 @@ Bewerk JSON met een script dat eerst controleert of opnieuw opslaan precies hetz
 1. Draai `npx vitest run`. Na nieuwe titels falen eerst de vaste aantallen. Pas elk aantal bewust aan en controleer dat het klopt met wat je toevoegde. Faalt er iets anders dan een aantal, dan is dat een echt gevolg: zoek het uit.
 2. Zoek ook de aantallen in `tests/e2e` (titels per modus, uren, "van N", "Show N titles") en in comments. Bereken de uren met `runtimeTotal` en `approxHoursLabel`; schat ze niet.
 3. Draai `npx nuxt typecheck` en `npm run lint`.
+   Draai ook `npm run clips:check`. Krijgt een uitgebrachte titel een recap, zoek dan met `npm run clips:check -- --candidates <slug>` officiële clips van de sleutelmomenten en leg ze ter goedkeuring voor (alleen kanalen uit `CLIP_CHANNELS` in `shared/schemas/keyMoment.ts`).
 4. Draai de browsertests headless met een eigen lane, bijvoorbeeld `E2E_LANE=mcu E2E_PORT=4395 npx playwright test <bestanden>`. Neem minstens `jump-tooltips`, `auth-onboarding`, `timeline`, `home-title`, `profile-settings`, `extras-multiverse`, `seasons`, `social`, `admin` en `bundle` mee. Volg de browserregels uit CLAUDE.md (geheugen checken, dev server met rust laten).
 5. Bekijk een nieuwe titel in de lijst, in 3D en op de titelpagina. Let op de datum met jaartal, en bij een serie op het platform in plaats van de bioscoop.
 6. Faalt een test soms wel en soms niet, vergelijk dan met een build van vóór je wijziging voordat je hem wisselvallig noemt.

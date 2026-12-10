@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Andere partijen",
-                    "body": "Je apparaat laadt posters en achtergronden rechtstreeks bij TMDB, en een trailer pas bij YouTube (youtube-nocookie.com, van Google) als je op afspelen drukt. Inloggen met Google of Apple loopt via die bedrijven. Zij zien dan je IP-adres en volgen hun eigen privacybeleid. Knoppen voor je agenda of kaartjes openen alleen een link; daarbij sturen we geen gegevens over jou mee."
+                    "body": "Je apparaat laadt posters en achtergronden rechtstreeks bij TMDB, en een trailer of clip pas bij YouTube (youtube-nocookie.com, van Google) als je op afspelen drukt. Inloggen met Google of Apple loopt via die bedrijven. Zij zien dan je IP-adres en volgen hun eigen privacybeleid. Knoppen voor je agenda of kaartjes openen alleen een link; daarbij sturen we geen gegevens over jou mee."
                 },
                 "android": {
                     "title": "Op Android",

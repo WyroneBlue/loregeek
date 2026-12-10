@@ -158,7 +158,19 @@
             "all": "{title} no se basa en títulos anteriores. Puedes empezar ya.",
             "missed": "No te has perdido nada de lo que necesita {title}."
         },
-        "done": "Listo"
+        "done": "Listo",
+        "clips": {
+            "heading": "Momentos clave",
+            "count": "{n} clip oficial | {n} clips oficiales",
+            "listLabel": "Clips de {title}",
+            "play": "Reproducir clip: {label}",
+            "frameTitle": "Clip: {label}",
+            "source": "Clip oficial · {channel}",
+            "watchOnYoutube": "En YouTube",
+            "watchOnYoutubeLabel": "Ver {label} en YouTube",
+            "offline": "Necesitas conexión a internet para ver los clips.",
+            "note": "Clips de canales oficiales en YouTube."
+        }
     },
     "trailer": {
         "label": "Tráiler de {title}",

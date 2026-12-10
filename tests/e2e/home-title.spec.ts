@@ -171,7 +171,7 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('synopsis-cover')).toContainText('You haven\'t watched 2 earlier titles yet.')
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
         expect(await page.content()).not.toContain('Tony Stark')
-        await page.getByRole('button', { name: 'Show anyway' }).click()
+        await page.getByTestId('synopsis-cover').getByRole('button', { name: 'Show anyway' }).click()
         await expect(page.getByTestId('synopsis')).toBeVisible()
         await page.getByRole('button', { name: 'Hide summary' }).click()
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
@@ -187,7 +187,7 @@ test.describe('mobile 390', () => {
         await expect(page.getByTestId('title-cast')).toHaveCount(0)
         expect(await page.content()).not.toContain('Chris Hemsworth')
         // One reveal opens synopsis and cast together.
-        await page.getByRole('button', { name: 'Show anyway' }).click()
+        await page.getByTestId('synopsis-cover').getByRole('button', { name: 'Show anyway' }).click()
         await expect(page.getByTestId('synopsis')).toBeVisible()
         await expect(page.getByTestId('title-cast')).toContainText('Chris Hemsworth')
     })

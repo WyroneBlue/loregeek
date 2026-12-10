@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Other parties",
-                    "body": "Your device loads posters and backdrops directly from TMDB, and a trailer from YouTube (youtube-nocookie.com, owned by Google) only when you press play. Signing in with Google or Apple goes through those companies. They see your IP address and follow their own privacy policies. Calendar and ticket buttons only open a link; we send no data about you with it."
+                    "body": "Your device loads posters and backdrops directly from TMDB, and a trailer or clip from YouTube (youtube-nocookie.com, owned by Google) only when you press play. Signing in with Google or Apple goes through those companies. They see your IP address and follow their own privacy policies. Calendar and ticket buttons only open a link; we send no data about you with it."
                 },
                 "android": {
                     "title": "On Android",

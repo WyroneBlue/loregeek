@@ -158,7 +158,19 @@
             "all": "{title} doesn't build on earlier titles. You can start right away.",
             "missed": "You haven't missed anything {title} needs."
         },
-        "done": "Done"
+        "done": "Done",
+        "clips": {
+            "heading": "Key moments",
+            "count": "{n} official clip | {n} official clips",
+            "listLabel": "Clips from {title}",
+            "play": "Play clip: {label}",
+            "frameTitle": "Clip: {label}",
+            "source": "Official clip · {channel}",
+            "watchOnYoutube": "On YouTube",
+            "watchOnYoutubeLabel": "Watch {label} on YouTube",
+            "offline": "You need an internet connection to watch clips.",
+            "note": "Clips from official channels on YouTube."
+        }
     },
     "trailer": {
         "label": "Trailer for {title}",

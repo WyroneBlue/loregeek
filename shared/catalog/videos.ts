@@ -2,6 +2,10 @@
  * Trailer rule (build note): from the TMDB videos endpoint only type Trailer
  * and Teaser are shown, never clips, featurettes or behind-the-scenes. Used by
  * the server route and again on the client as a guard.
+ *
+ * Since 2026-12-10 scene clips do appear, but only in the recap surfaces and
+ * only curated from allowlisted official channels (shared/catalog/clips.ts);
+ * the TMDB trailer feed itself still never shows clips.
  */
 export const TRAILER_TYPES = ['Trailer', 'Teaser'] as const
 export type TrailerType = (typeof TRAILER_TYPES)[number]
@@ -52,7 +56,14 @@ export function filterTrailerVideos(raw: unknown): TrailerVideo[] {
         .map(entry => entry.video)
 }
 
-/** Privacy-friendly embed URL (no cookies until the viewer plays the video). */
-export function youtubeEmbedUrl(key: string): string {
-    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=1&rel=0`
+/**
+ * Privacy-friendly embed URL (no cookies until the viewer plays the video).
+ * `start`/`end` (seconds) trim a key-moment clip; playsinline keeps it inside
+ * the sheet on iOS instead of jumping to fullscreen.
+ */
+export function youtubeEmbedUrl(key: string, range: { start?: number, end?: number } = {}): string {
+    const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1' })
+    if (range.start) params.set('start', String(range.start))
+    if (range.end) params.set('end', String(range.end))
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?${params.toString()}`
 }

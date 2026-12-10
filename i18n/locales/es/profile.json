@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Otras partes",
-                    "body": "Tu dispositivo carga los pósters y fondos directamente desde TMDB, y un tráiler desde YouTube (youtube-nocookie.com, de Google) solo cuando pulsas reproducir. Iniciar sesión con Google o Apple pasa por esas empresas. Ellas ven tu dirección IP y siguen su propia política de privacidad. Los botones de calendario y de entradas solo abren un enlace; no enviamos datos sobre ti."
+                    "body": "Tu dispositivo carga los pósters y fondos directamente desde TMDB, y un tráiler o clip desde YouTube (youtube-nocookie.com, de Google) solo cuando pulsas reproducir. Iniciar sesión con Google o Apple pasa por esas empresas. Ellas ven tu dirección IP y siguen su propia política de privacidad. Los botones de calendario y de entradas solo abren un enlace; no enviamos datos sobre ti."
                 },
                 "android": {
                     "title": "En Android",

@@ -5,6 +5,7 @@ import type { z } from 'zod'
 import {
     badgesSchema,
     contextSummariesSchema,
+    keyMomentsSchema,
     locationsSchema,
     mcuTitlesSchema,
     multiverseTitlesSchema,
@@ -25,6 +26,7 @@ const FILES: Record<string, z.ZodType> = {
     'multiverse-titles.json': multiverseTitlesSchema,
     'locations.json': locationsSchema,
     'context-summaries.json': contextSummariesSchema,
+    'key-moments.json': keyMomentsSchema,
     'quiz-questions.json': quizQuestionsSchema,
     'retcons-seed.json': retconsSchema,
     'ticket-providers-seed.json': ticketProvidersSchema,
@@ -77,6 +79,7 @@ describe('referential integrity', () => {
         for (const u of catalog.universes) add(`universe ${u.code}`, u.title_slugs)
         for (const b of catalog.timelineBranches) add(`branch ${b.id}`, [b.source_title_slug])
         for (const s of catalog.contextSummaries) add(`summary ${s.title_slug}`, [s.title_slug, ...s.prerequisite_slugs])
+        for (const k of catalog.keyMoments) add(`moments ${k.title_slug}`, [k.title_slug])
         for (const q of quizQuestions) add(`quiz ${q.id}`, [q.title_slug])
         for (const r of catalog.retcons) add('retcon seed', [r.source_slug, r.affected_slug])
         for (const [term, slug] of Object.entries(spoilerTerms)) add(`term ${term}`, [slug])

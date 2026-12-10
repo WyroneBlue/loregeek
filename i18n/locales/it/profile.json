@@ -292,7 +292,7 @@
                 },
                 "external": {
                     "title": "Altre parti",
-                    "body": "Il tuo dispositivo carica poster e sfondi direttamente da TMDB, e un trailer da YouTube (youtube-nocookie.com, di Google) solo quando premi play. L'accesso con Google o Apple passa da quelle aziende. Loro vedono il tuo indirizzo IP e seguono la propria informativa sulla privacy. I pulsanti per calendario e biglietti aprono solo un link; non inviamo dati su di te."
+                    "body": "Il tuo dispositivo carica poster e sfondi direttamente da TMDB, e un trailer o una clip da YouTube (youtube-nocookie.com, di Google) solo quando premi play. L'accesso con Google o Apple passa da quelle aziende. Loro vedono il tuo indirizzo IP e seguono la propria informativa sulla privacy. I pulsanti per calendario e biglietti aprono solo un link; non inviamo dati su di te."
                 },
                 "android": {
                     "title": "Su Android",

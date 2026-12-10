@@ -158,7 +158,19 @@
             "all": "《{title}》不承接之前的作品，可以直接开看。",
             "missed": "《{title}》所承接的内容你一部都没错过。"
         },
-        "done": "完成"
+        "done": "完成",
+        "clips": {
+            "heading": "关键时刻",
+            "count": "{n} 个官方片段",
+            "listLabel": "{title} 的片段",
+            "play": "播放片段：{label}",
+            "frameTitle": "片段：{label}",
+            "source": "官方片段 · {channel}",
+            "watchOnYoutube": "在 YouTube 上看",
+            "watchOnYoutubeLabel": "在 YouTube 上观看 {label}",
+            "offline": "观看片段需要连接互联网。",
+            "note": "片段来自 YouTube 官方频道。"
+        }
     },
     "trailer": {
         "label": "《{title}》预告片",

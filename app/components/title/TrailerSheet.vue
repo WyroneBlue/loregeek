@@ -24,31 +24,14 @@
             />
 
             <template v-else>
-                <div class="relative aspect-video w-full overflow-hidden rounded-card bg-bg">
-                    <iframe
-                        v-if="playing"
-                        :key="current.key"
-                        :src="youtubeEmbedUrl(current.key)"
-                        :title="$t('trailer.frameTitle', { name: current.name })"
-                        class="absolute inset-0 size-full border-0"
-                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                    />
-                    <template v-else>
-                        <img v-if="backdrop" :src="backdrop" alt="" class="absolute inset-0 size-full object-cover" decoding="async" @error="hideBrokenImage">
-                        <button
-                            type="button"
-                            class="absolute inset-0 m-auto inline-flex size-16 items-center justify-center rounded-full bg-scrim-strong text-fg transition-colors duration-150 hover:bg-bg desktop:size-22"
-                            :aria-label="$t('trailer.play', { name: current.name })"
-                            :data-tooltip="$t('trailer.play', { name: current.name })"
-                            data-testid="trailer-play"
-                            @click="playing = true"
-                        >
-                            <Play class="size-7 desktop:size-9.5" aria-hidden="true" />
-                        </button>
-                    </template>
-                </div>
+                <UiVideoFrame
+                    v-model:playing="playing"
+                    :video-key="current.key"
+                    :frame-title="$t('trailer.frameTitle', { name: current.name })"
+                    :play-label="$t('trailer.play', { name: current.name })"
+                    :poster="backdrop"
+                    play-test-id="trailer-play"
+                />
 
                 <div v-if="others.length > 0" class="flex flex-col gap-2 desktop:flex-row desktop:items-center desktop:gap-2.5">
                     <h3 class="text-sm font-semibold text-fg-2">{{ $t('trailer.more') }}</h3>
@@ -73,7 +56,7 @@
 
 <script setup lang="ts">
 import { Play, VideoOff } from 'lucide-vue-next'
-import { youtubeEmbedUrl, type TrailerVideo } from '#shared/catalog'
+import type { TrailerVideo } from '#shared/catalog'
 import type { TitleType } from '#shared/schemas'
 
 const props = defineProps<{

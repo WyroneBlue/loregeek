@@ -10,6 +10,7 @@
 import {
     badgesSchema,
     contextSummariesSchema,
+    keyMomentsSchema,
     locationsSchema,
     mcuTitlesSchema,
     multiverseTitlesSchema,
@@ -19,6 +20,7 @@ import {
     universesSchema,
     type Badge,
     type ContextSummary,
+    type TitleKeyMoments,
     type Location,
     type McuTitle,
     type MultiverseTitle,
@@ -29,6 +31,7 @@ import {
 } from '#shared/schemas'
 import badgesJson from '../../data/badges-seed.json'
 import contextSummariesJson from '../../data/context-summaries.json'
+import keyMomentsJson from '../../data/key-moments.json'
 import locationsJson from '../../data/locations.json'
 import mcuTitlesJson from '../../data/mcu-titles.json'
 import multiverseTitlesJson from '../../data/multiverse-titles.json'
@@ -44,6 +47,8 @@ export const multiverseTitles: readonly MultiverseTitle[] = multiverseTitlesSche
 export const locations: readonly Location[] = locationsSchema.parse(locationsJson)
 /** Includes stubs with `summary: null` that only carry prerequisites. */
 export const contextSummaries: readonly ContextSummary[] = contextSummariesSchema.parse(contextSummariesJson)
+/** Curated official key-moment clips per title (shared/catalog/clips.ts). */
+export const keyMoments: readonly TitleKeyMoments[] = keyMomentsSchema.parse(keyMomentsJson)
 export const retcons: readonly Retcon[] = retconsSchema.parse(retconsJson)
 export const ticketProviders: readonly TicketProvider[] = ticketProvidersSchema.parse(ticketProvidersJson)
 export const universes: readonly Universe[] = universesSchema.parse(universesJson)

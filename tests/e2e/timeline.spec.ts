@@ -300,7 +300,7 @@ test.describe('title pages', () => {
     test('covered spoiler content is not in the DOM until revealed', async ({ page }) => {
         await seed(page, {})
         await page.goto('/title/thor')
-        const cover = page.getByRole('button', { name: 'Show anyway' })
+        const cover = page.getByTestId('synopsis-cover').getByRole('button', { name: 'Show anyway' })
         await expect(cover).toBeVisible()
         await expect(page.getByTestId('synopsis')).toHaveCount(0)
         // A phrase only the synopsis has: location chips (e.g. "Asgard") are not spoilers and stay visible.
